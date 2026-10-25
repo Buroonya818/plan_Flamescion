@@ -1,5 +1,17 @@
 # Flamescion · 留学申请规划（云端共享／离线本地）
 
+<p align="center">
+  <a href="https://app.netlify.com/projects/kiana-planflamescion-applymaster/deploys"><img alt="Netlify deploy status" src="https://api.netlify.com/api/v1/badges/b4ce07ff-8563-4765-8e88-077edea2cff1/deploy-status"></a>
+  <a href="https://react.dev"><img alt="React 19" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black"></a>
+  <a href="https://www.typescriptlang.org"><img alt="TypeScript 7" src="https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white"></a>
+  <a href="https://vite.dev"><img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white"></a>
+  <a href="https://nodejs.org"><img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-339933?logo=node.js&logoColor=white"></a>
+  <a href="https://www.netlify.com/platform/"><img alt="Netlify Functions and Blobs" src="https://img.shields.io/badge/Netlify-Functions%20%2B%20Blobs-00C7B7?logo=netlify&logoColor=white"></a>
+  <a href="https://vitest.dev"><img alt="Vitest 5" src="https://img.shields.io/badge/Vitest-5-6E9F18?logo=vitest&logoColor=white"></a>
+  <a href="https://playwright.dev"><img alt="Playwright end-to-end tests" src="https://img.shields.io/badge/Playwright-E2E-2EAD33?logo=playwright&logoColor=white"></a>
+  <a href="https://www.npmjs.com"><img alt="npm with package-lock" src="https://img.shields.io/badge/npm-package--lock-CB3837?logo=npm&logoColor=white"></a>
+</p>
+
 React + TypeScript + Vite 构建的五语言申请工作台。默认初始化 `programs.xlsx` 中的 22 个专业，测试版可在高级管理员模式增删／配置；全新使用时所有申请状态、日期、备注和金额从空白开始，不包含演示进度。旧版完整 20 专业存档可无损升级，只补齐空白的第 21、22 个专业。
 
 源码仓库（私有）：https://github.com/Buroonya818/plan_Flamescion 。使用 npm 与 `package-lock.json`；私人备份／环境秘密／本机 `.netlify` 状态不进入版本库，完整忽略规则见 `.gitignore`。

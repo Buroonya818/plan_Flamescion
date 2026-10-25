@@ -199,6 +199,11 @@
 
 ## 6. 变更与验证记录
 
+### 2026-10-26 — README技术栈徽章
+
+- 在README标题下新增居中的9个徽章：Netlify部署状态、React 19、TypeScript 7、Vite 8、Node.js 24、Netlify Functions+Blobs、Vitest 5、Playwright E2E、npm+package-lock，并链接到各自官网或Netlify部署页。
+- 逐一请求9个徽章图片URL，均返回200 `image/svg+xml`（其中Playwright一次网络超时，重试通过）。仅改README，不改版本、依赖、应用代码或部署配置；文档改动将同步到test与main，不重新部署应用。
+
 ### 2026-10-25 — Phase13.8 / 1.2.0 验收发布
 
 - 用户确认当前版本过关，要求加新版号提交test并推main开始部署。版本从1.2.0-beta.2提升为正式1.2.0；保留beta.2历史测试记录，新增已验收版本记录与CHANGELOG。
