@@ -5,6 +5,7 @@
 ## 当前发布与 `test` 试用边界
 
 - **当前发布为1.2.0，账号层默认关闭；已完成test提交、main快进与Production部署`6ade14fefcefef4f46fc542c`。** 现有1.1.0云库和单存档入口保持；真实旧库绑定／复制和密码选择仍由用户后续手动操作，详见仅仓库维护文档[`ACCOUNT_MAINTENANCE.md`](ACCOUNT_MAINTENANCE.md)。
+- 本次main推送触发的Netlify Git自动构建被平台以“Unrecognized Git contributor”阻止，并非代码构建失败；上述Production部署通过CLI完成。若以后依赖Git自动构建，需先验证提交邮箱／Netlify账户成员身份；日常更新也可继续使用本机CLI部署。
 - 本机账号试用使用`npm run dev:accounts`与5175独立持久化库，不是5173默认生产代理。仅服务器`FLAMESCION_ACCOUNTS=1`才启用账号层，所有者初始化需要`ACCOUNT_SETUP_TOKEN`、原管理密码及手动设置的新登录密码；当前不改生产环境变量。
 - 账号层正常入口仍需账号登录；beta.2新增`?view=用户名`只读分享，无需账号登录，只提供详细／录取。详细保护开启时须该用户查看密码，关闭后持链接者可读完整备注、金额及备份；录取始终仅安全投影，分享没有管理入口或写权限。旧`?share=用户名`Offer链接保留兼容。下文单存档操作描述仅适用于正式1.1.0或账号开关未启用的部署。
 

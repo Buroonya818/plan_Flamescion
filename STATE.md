@@ -208,6 +208,7 @@
 - 已完成：发布提交**ab75782**（44 files，+2069/−128）先推test，再main快进并推送成功；无force push。Netlify CLI目标项目与siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`核对一致，Production部署**6ade14fefcefef4f46fc542c**成功live。
 - 线上只读核验：首页200、入口index-D-oI2pho.js、SHA256 `3a13f79993b9847ab187f977cae4b7465f1bf6ad20f5115052d2836434184478`与本地dist一致；initialized／detailPasswordSet／detailPasswordRequired均true，匿名data401；account-status `enabled:false`，账号层未启用。没有读取业务明细、没有登录生产管理员、没有写入或迁移真实数据、没有设置密码。
 - 线上继续为1.1.0单存档行为，但界面版本为1.2.0；启用账号须在Netlify设置`FLAMESCION_ACCOUNTS=1`与`ACCOUNT_SETUP_TOKEN`，再执行所有者初始化。本次刻意未设置这两个变量，避免未迁移档案被锁定或误建空账号。
+- 已知部署渠道问题：main推送触发的Netlify Git自动构建被平台以“Unrecognized Git contributor / 仅允许已验证账户成员推送私有仓库”阻止，不是应用构建失败；本次改用CLI Production部署成功。后续如依赖Git自动构建，需先在GitHub／Netlify验证提交邮箱或调整提交身份，再重新触发。
 - 最终本地验证：npm test **172/172**、build/typecheck通过（index-D-oI2pho.js 536.22kB／gzip171.70kB）、test:cloud-build通过；版本变更前已通过53本地／13云端／9账号浏览器及preview／账号重启。保留既有包体警告。
 
 ### 2026-10-25 — Phase13.7 / 查看密码设置修复
