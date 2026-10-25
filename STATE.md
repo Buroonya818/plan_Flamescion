@@ -9,8 +9,8 @@
 | 最近更新 | 2026-10-25 |
 | 当前阶段 | Phase14.4／1.1.0已上线，Phase13账号暂停 |
 | 阶段状态 | 用户请求全部实现、test推送隔离核验及main正式部署已完成 |
-| 当前断点 | 应用f7b6471／发布提交5244010已推main，Production部署6addf6949fbea6b21adba0b6 ready；线上JS哈希／版本／两入口眼睛／文字删除／默认保护及匿名401已只读核验 |
-| 下一步骤 | 用户刷新正式网站使用，后续更新继续先test；本轮发布已完成，不自动扩展功能或推进账号系统。分支与文档同步后回test，保留用户5173服务 |
+| 当前断点 | 1.1.0已上线并核验；发布文档2badbc6已推main和test，已回test，现仅保存最终断点记录。应用f7b6471，Production部署6addf6949fbea6b21adba0b6；无功能待办 |
+| 下一步骤 | 用户刷新正式网站使用，后续更新继续先test；不自动扩展功能或推进账号系统。保留用户5173服务 |
 | 是否已开始开发 | 是 |
 | 是否已有可运行项目 | 有；完整应用、生产构建、单元测试、浏览器测试与文档齐备 |
 | 当前阻塞 | 无；未修改生产业务数据／密码／访问开关，不重新初始化云库 |
@@ -197,6 +197,7 @@
 - 线上首页200，入口index-BlavOMMr.js，SHA256为209fe2bcc6e0993e6db2bc6a467cc39d0263b52a4b9b5d76036c6facff672be7，与已验证dist逐字节一致；status initialized=true、detailPasswordSet=true、detailPasswordRequired=true，匿名data仍401。原库状态及保护保持，未读取真实明细。
 - 独立Edge390px只读检查：v1.1.0版本记录可打开，主页指定两段文字均不存在，管理员／查看输入框眼睛切换与输入保留正常，无pageerror／页面横溢。浏览器拦截所有非GET／HEAD，实际应用POST／PUT为0，未真实管理员登录或触发业务／凭据修改。截图test-results/phase14-live-home.png仅含公开首页。
 - README／CHANGELOG／CLOUD_DEPLOY／PLAN／ACCEPTANCE及本文件记录已上线结果，正保存最终文档并同步main／test。无活跃子agent／agent常驻服务；用户自管5173进程47328未停止。
+- 发布核验文档提交2badbc6已实际推送main，并将test快进至同提交后推送；当前已回test。最后diff空白检查通过，实际查看公开首页截图；5173仍为用户原47328，5174／4173无监听。本STATE最终断点提交同样同步两分支；无未完成开发／发布动作，不再启动新功能。
 
 ### 2026-10-25 — Phase14.4 / 最终验证与发布准备
 
