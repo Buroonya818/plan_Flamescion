@@ -13,7 +13,7 @@ describe('administrator guide and release metadata', () => {
     expect(APP_VERSION).toBe(lock.version)
     expect(APP_VERSION).toBe(lock.packages[''].version)
     expect(APP_VERSION).toBe(RELEASE_NOTES[0].version)
-    expect(RELEASE_NOTES[0].status).toBe('testing')
+    expect(RELEASE_NOTES[0].status).toBe('accepted')
   })
   it('records unique versions, real dates, review states and feature changes', () => {
     expect(new Set(RELEASE_NOTES.map(r => r.version)).size).toBe(RELEASE_NOTES.length)

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useApplicationData } from './hooks/useApplicationData'
 import { useCloudData } from './hooks/useCloudData'
 import { clearApplicationProgress, formatUpdatedAt, localDate, parseBackup, tasksFor, updateProgress } from './lib/domain'
-import { AUTH_KEY, VIEWER_KEY } from './lib/auth'
+import { AUTH_KEY, DETAIL_ACCESS_KEY, VIEWER_KEY } from './lib/auth'
 import type { AppData, Progress, SortMode, StageKey, StatusFilter, ViewMode } from './types'
 import { CHANNEL_KEY, cloudRequest, initialCloudMode, isLoopback } from './lib/cloud'
 import { Icon } from './components/Icon'
@@ -17,6 +17,8 @@ import { AdvancedAdmin } from './components/AdvancedAdmin'
 import { CustomizationContext } from './components/CustomizationContext'
 import { currentLocale, Localized, tr, useLocale } from './lib/i18n'
 import { AdminGuide } from './components/Information'
+import { AdminLogin } from './components/AdminLogin'
+import { Modal } from './components/Modal'
 
 function download(text: string, filename: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }))
@@ -36,15 +38,15 @@ export default function App() {
     setMode(null); setCloud(next)
   }
   useEffect(() => {
-    const onStorage = (event: StorageEvent) => { if (!cloud) setMode(current => event.key === null || current === 'admin' && event.key === AUTH_KEY || current === 'detail' && event.key === VIEWER_KEY ? null : current) }
+    const onStorage = (event: StorageEvent) => { if (!cloud) setMode(current => event.key === null || current === 'admin' && event.key === AUTH_KEY || current === 'detail' && [VIEWER_KEY, DETAIL_ACCESS_KEY].includes(event.key ?? '') ? null : current) }
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
   }, [cloud])
-  const props = { mode: mode!, onExit: () => setMode(null), onCloud: () => channel(true) }
+  const props = { mode: mode!, onExit: () => setMode(null), onCloud: () => channel(true), onMode: setMode }
   return mode ? cloud ? <CloudWorkspace key={`cloud-${mode}`} {...props} /> : <LocalWorkspace key={`local-${mode}`} {...props} /> : <ModeSelector key={String(cloud)} cloud={cloud} onChannel={channel} onSelect={setMode} />
 }
 
-interface WorkspaceProps { mode: ViewMode; onExit: () => void; onCloud: () => void }
+interface WorkspaceProps { mode: ViewMode; onExit: () => void; onCloud: () => void; onMode: (mode: ViewMode) => void }
 interface DataStore {
   data: AppData; error: string; raw: string | null; savedAt: Date | null
   commit: (next: AppData, replace?: boolean, businessChange?: boolean) => boolean | Promise<boolean>
@@ -58,10 +60,12 @@ function CloudWorkspace(props: WorkspaceProps) {
   const store = useCloudData(props.mode)
   return <CustomizationContext.Provider value={store.data.customization}><Workspace {...props} cloud store={store} /></CustomizationContext.Provider>
 }
-function Workspace({ mode, onExit, onCloud, cloud, store }: WorkspaceProps & { cloud: boolean; store: DataStore }) {
+function Workspace({ mode, onExit, onCloud, onMode, cloud, store }: WorkspaceProps & { cloud: boolean; store: DataStore }) {
   const editable = mode === 'admin'
   const { data, commit, error, raw, savedAt, busy = false, ready = true, reload } = store
-  const [tool, setTool] = useState<'migration' | 'password' | 'viewer' | 'advanced' | 'guide' | null>(null)
+  const [tool, setTool] = useState<'migration' | 'password' | 'viewer' | 'advanced' | 'guide' | 'login' | 'logout' | null>(null)
+  const [switching, setSwitching] = useState(false)
+  const [switchError, setSwitchError] = useState('')
   const [advanced, setAdvanced] = useState(false)
   const [viewSort, setViewSort] = useState<SortMode | null>(null)
   const sortMode = editable ? data.sortMode : viewSort ?? data.sortMode
@@ -82,10 +86,12 @@ function Workspace({ mode, onExit, onCloud, cloud, store }: WorkspaceProps & { c
 
   function notify(text: string, isError = false) { setNotice({ text, error: isError }) }
 
-  async function exit() {
-    if (busy) return
-    try { if (cloud && mode !== 'large') await cloudRequest(editable ? 'logout' : 'detail-logout', 'POST', {}); onExit() }
-    catch (failure) { notify(failure instanceof Error ? failure.message : '登出失败，请重试。', true) }
+  async function exit(toDetail = false) {
+    if (busy || switching) return
+    setSwitching(true); setSwitchError('')
+    try { if (cloud && mode !== 'large') await cloudRequest(toDetail ? 'switch-to-detail' : editable ? 'logout' : 'detail-logout', 'POST', {}); if (toDetail) onMode('detail'); else onExit() }
+    catch (failure) { const message = failure instanceof Error ? failure.message : '登出失败，请重试。'; setSwitchError(message); notify(message, true) }
+    finally { setSwitching(false) }
   }
 
   async function importFile(file: File) {
@@ -122,7 +128,11 @@ function Workspace({ mode, onExit, onCloud, cloud, store }: WorkspaceProps & { c
 
   return <Localized><div className="app-shell">
     <header className="app-header"><div className="brand"><div className="brand-mark"><Icon name="plane" size={25} /></div><div><div className="brand-eyebrow">FLAMESCION <span>· 申请工作台</span></div><h1>留学申请规划</h1></div></div>
-      <div className="header-actions"><span className={`local-status ${error ? 'has-error' : ''}`}><Icon name="shield" size={15} />{editable ? '管理员模式' : '详细模式 · 只读'} · {busy ? '正在保存到云端…' : error ? '保存需要处理' : savedAt ? `已保存于 ${savedAt.toLocaleTimeString(currentLocale(), { hour12: false })}` : cloud ? '云端共享存档' : '本地存档'}</span><div className="backup-actions"><button className="button small" onClick={() => { download(JSON.stringify(data, null, 2), `Flamescion-申请备份-${localDate()}.json`); notify('备份已导出，请妥善保存 JSON 文件。') }}><Icon name="download" size={15} />导出备份</button>{editable && <><button className="button small" disabled={importing || busy} onClick={() => fileInput.current?.click()}><Icon name="upload" size={15} />{importing ? '正在校验…' : '导入备份'}</button><button className="button small danger-quiet" disabled={busy} onClick={async () => { if (window.confirm(tr(`确定清空${cloud ? '云端共享' : '全部'}申请进度和 6 个全局任务吗？此操作无法撤销，建议先导出备份。${data.programs.length} 个专业、原始指标和自定义置顶将保留。`)) && await commit(clearApplicationProgress(data), true)) { setFilter(null); setHighlighted(null); setEditor(null); notify(`全部进度已清空，${data.programs.length} 个专业及其基础指标已保留。`) } }}><Icon name="trash" size={15} />清空进度</button><button className="button small" disabled={busy} onClick={() => setTool(cloud ? 'password' : 'migration')}>{cloud ? '修改云端密码' : '迁移到云端'}</button><button className="button small" disabled={busy} onClick={() => setTool('viewer')}>设置查看密码</button></>}<button className="button small" disabled={busy} onClick={() => void exit()}>{editable ? '管理员登出' : '返回模式选择'}</button></div></div>
+      <div className="header-actions"><span className={`local-status ${error ? 'has-error' : ''}`}><Icon name="shield" size={15} />{editable ? '管理员模式' : '详细模式 · 只读'} · {busy ? '正在保存到云端…' : error ? '保存需要处理' : savedAt ? `已保存于 ${savedAt.toLocaleTimeString(currentLocale(), { hour12: false })}` : cloud ? '云端共享存档' : '本地存档'}</span><div className="backup-actions">
+        <button className="button small" onClick={() => { download(JSON.stringify(data, null, 2), `Flamescion-申请备份-${localDate()}.json`); notify('备份已导出，请妥善保存 JSON 文件。') }}><Icon name="download" size={15} />导出备份</button>
+        {editable ? <><button className="button small" disabled={importing || busy} onClick={() => fileInput.current?.click()}><Icon name="upload" size={15} />{importing ? '正在校验…' : '导入备份'}</button><button className="button small danger-quiet" disabled={busy} onClick={async () => { if (window.confirm(tr(`确定清空${cloud ? '云端共享' : '全部'}申请进度和 6 个全局任务吗？此操作无法撤销，建议先导出备份。${data.programs.length} 个专业、原始指标和自定义置顶将保留。`)) && await commit(clearApplicationProgress(data), true)) { setFilter(null); setHighlighted(null); setEditor(null); notify(`全部进度已清空，${data.programs.length} 个专业及其基础指标已保留。`) } }}><Icon name="trash" size={15} />清空进度</button><button className="button small" disabled={busy} onClick={() => setTool(cloud ? 'password' : 'migration')}>{cloud ? '修改云端密码' : '迁移到云端'}</button><button className="button small" disabled={busy} onClick={() => setTool('viewer')}>设置查看密码</button></> : <button className="button small" disabled={switching} onClick={() => setTool('login')}>进入管理员模式</button>}
+        <button className="button small" disabled={busy || switching} onClick={() => { if (editable) { setSwitchError(''); setTool('logout') } else void exit() }}>{editable ? '管理员登出' : '返回模式选择'}</button>
+      </div></div>
       {editable && <input ref={fileInput} type="file" accept=".json,application/json" hidden aria-label="选择备份 JSON 文件" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file) }} />}
     </header>
     {editable && <div className="advanced-toolbar"><button className="button small" disabled={busy} onClick={() => setTool('guide')}>管理员使用说明</button><button className="button small" disabled={busy} onClick={() => { if (advanced) { setAdvanced(false); setTool(null) } else if (window.confirm(tr('进入高级管理员模式？可增删院校／专业、修改标签和进度档位。请先备份；删除数据无法撤销。'))) { setAdvanced(true); setTool('advanced') } }}>{advanced ? '退出高级管理员模式' : '高级管理员模式'}</button>{advanced && <button className="button small primary" disabled={busy} onClick={() => setTool('advanced')}>管理院校、标签与档位</button>}</div>}
@@ -135,13 +145,15 @@ function Workspace({ mode, onExit, onCloud, cloud, store }: WorkspaceProps & { c
       <ProgramTable programs={data.programs} sortMode={sortMode} pinnedIds={data.pinnedIds} readOnly={!editable} onPins={async pinnedIds => { if (await commit({ ...data, pinnedIds })) notify('自定义置顶顺序已保存。') }} filter={filter} highlighted={highlighted} onSort={async sortMode => { if (editable) await commit({ ...data, sortMode }, false, false); else setViewSort(sortMode) }} onClearFilter={() => setFilter(null)} onEdit={(id, stage) => setEditor({ id, stage })} />
       <GlobalTasks data={data} readOnly={!editable} onToggle={async (key, value) => { if (await commit({ ...data, globals: { ...data.globals, [key]: value } })) notify('入学准备清单已更新。') }} />
     </main>
-    <footer className="app-footer"><span><Icon name="shield" size={15} />{cloud ? '详细数据由查看密码保护，只有管理员可修改；录取模式公开 Offer 名称与录取日期。' : '你的进度、备注和金额只保存在此浏览器，不上传服务器。'}</span><span>{cloud ? '约每 30 秒检查更新；离线不会自动保存。' : '记得定期导出备份，为每一步留一份底。'}</span></footer>
+    <footer className="app-footer"><span><Icon name="shield" size={15} />{cloud ? '只有管理员可修改数据或访问设置。' : '你的进度、备注和金额只保存在此浏览器，不上传服务器。'}</span><span>{cloud ? '约每 30 秒检查更新；离线不会自动保存。' : '记得定期导出备份，为每一步留一份底。'}</span></footer>
     {notice && <div role={notice.error ? 'alert' : 'status'} className={`toast ${notice.error ? 'toast-error' : ''}`}><Icon name={notice.error ? 'close' : 'check'} size={18} /><span>{notice.text}</span><button className="icon-button" aria-label="关闭提示" onClick={() => setNotice(null)}><Icon name="close" size={15} /></button></div>}
     {editor && target && <ProgressEditor key={`${editor.id}-${editor.stage}-${editable ? '' : JSON.stringify(target.stages[editor.stage])}`} program={target} stage={editor.stage} readOnly={!editable} onClose={() => setEditor(null)} onSave={saveProgress} />}
     {tool === 'migration' && !cloud && <CloudMigration onClose={() => setTool(null)} onComplete={onCloud} />}
     {tool === 'password' && cloud && <CloudPassword onClose={() => setTool(null)} onChanged={() => { setTool(null); void reload?.(); notify('云端管理员密码已修改，其他设备的旧会话已失效。') }} />}
-    {tool === 'viewer' && editable && <ViewerPassword cloud={cloud} onClose={() => setTool(null)} onChanged={async () => { await reload?.(); setTool(null); notify('查看密码已保存，旧查看会话已失效；管理员密码不变。') }} />}
+    {tool === 'viewer' && editable && <ViewerPassword cloud={cloud} onClose={() => setTool(null)} onChanged={async () => { await reload?.(); setTool(null); notify('查看密码或访问设置已保存，管理员密码与申请数据不变。') }} />}
     {tool === 'advanced' && editable && advanced && <AdvancedAdmin data={data} onClose={() => setTool(null)} onSave={async next => { const ok = await commit(next); if (ok) { setFilter(null); setEditor(null); setHighlighted(null); notify('高级配置已保存。') } return ok }} />}
     {tool === 'guide' && editable && <AdminGuide onClose={() => setTool(null)} />}
+    {tool === 'login' && !editable && <AdminLogin cloud={cloud} onClose={() => setTool(null)} onSuccess={() => onMode('admin')} />}
+    {tool === 'logout' && editable && <Modal title="管理员登出" onClose={() => { if (!switching) setTool(null) }}><p className="information-intro">退出管理权限后，可返回主页或免密进入详细模式。</p>{switchError && <p className="form-error" role="alert">{switchError}</p>}<div className="login-actions"><button className="button" disabled={switching} onClick={() => setTool(null)}>取消</button><button className="button" disabled={switching} onClick={() => void exit()}>返回主页</button><button className="button primary" disabled={switching} onClick={() => void exit(true)}>进入详细模式</button></div></Modal>}
   </div></Localized>
 }

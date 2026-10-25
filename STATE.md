@@ -7,10 +7,10 @@
 | 项目 | 当前记录 |
 |---|---|
 | 最近更新 | 2026-10-25 |
-| 当前阶段 | Phase14：test管理员说明／录取模式更名／版本记录；Phase12已上线，Phase13账号暂停 |
-| 阶段状态 | Phase12已发布；Phase14三项实现与隔离验证完成，待用户验收；账号暂停 |
-| 当前断点 | test的1.1.0-beta.1已本地提交d6f06bc，141单测／49本地+10云端浏览器及其余验证通过；main远程仍b06f3ff，生产仍Phase12原产物，新版未推送／未上线 |
-| 下一步骤 | 用户在本地test运行npm run dev验收三项；等待后续授权才合main／部署beta。账号系统继续暂停 |
+| 当前阶段 | Phase14.4：密码眼睛／模式升级降级／可选查看密码；Phase13账号暂停 |
+| 阶段状态 | 已获开发、推test及验证通过后直接main发布授权；正实施扩展需求 |
+| 当前断点 | 1.1.0最终build／152单测／53本地+13云端浏览器全部通过，13启动器／打包／双Cookie代理／预览／Excel通过；文档及截图收口，准备审计并推test，尚未部署 |
+| 下一步骤 | 审计提交推test，核验Netlify发布ID与生产资产未变；快进main推送及完整部署，再只读线上核验和记录。保留用户5173服务 |
 | 是否已开始开发 | 是 |
 | 是否已有可运行项目 | 有；完整应用、生产构建、单元测试、浏览器测试与文档齐备 |
 | 当前阻塞 | 无；生产发布成功，不读取私人备份／业务明细，不重新初始化云库 |
@@ -86,7 +86,7 @@
 | 11 | 详细模式独立密码与 Offer 录取日期 | 代码及隔离验收完成，待用户更新 | 99 单测、46 浏览器、13 启动器、构建／打包／代理／生产预览／Excel 通过；真实部署未执行 |
 | 12 | 五语言、高级管理员与可扩展存档 | 用户验收，已main发布 | c3852ca应用／b06f3ff发布文档已推main；Netlify deploy6addc885a0de37f9dabe494a，静态哈希／原库状态／匿名401核验通过 |
 | 13 | 未来多账号注册登录 | 仅规划，未开始实现 | PLAN顶部账号隔离／激活码／旧库迁移规划已写，须用户后续单独确认 |
-| 14 | 管理员说明、录取模式名称、版本记录 | test实现与隔离验收完成，待用户验收 | 1.1.0-beta.1；141单测、49本地+10云端浏览器、13启动器、构建／打包／代理／预览／Excel通过；不合main／不部署 |
+| 14 | 管理员说明、模式名称、版本与密码权限完善 | 1.1.0隔离验收通过，已获发布授权 | 152单测、53本地+13云端浏览器、13启动器、构建／打包／双Cookie代理／预览／Excel通过；正准备test推送及main发布 |
 
 ## 5. 各阶段步骤
 
@@ -189,6 +189,30 @@
 - [ ] 用户重新部署完整前后端，并在管理员中设置查看密码／补录日期；不重新初始化已有云库。
 
 ## 6. 变更与验证记录
+
+### 2026-10-25 — Phase14.4 / 最终验证与发布准备
+
+- 最后实际验证：build含typecheck通过，index-BlavOMMr.js 471.80kB／gzip153.28kB；152/152单测、53/53本地浏览器、13/13隔离云端浏览器；13/13启动器、Functions独立打包／静态安全、真实回环双Cookie代理、最终dist生产预览持久化、Excel22条全通过。未降低密码强度或权限断言。
+- 实际查看password-eye-mobile.png及1.1.0英文更新记录截图。云端降级网络失败在dialog内有错误，保持管理模式；成功后真实撤销原管理令牌。关闭／重新开启保护跨设备验证，生产从未关闭访问保护。
+- README／CLOUD_DEPLOY／PLAN／CHANGELOG／ACCEPTANCE已更新最新规则、授权及结果；旧beta.1保留历史。Netlify CLI身份／siteId／URL重新匹配；远程main仍b06f3ff，无远程test，准备审计并首次推test。
+- 变更范围：src/components/{PasswordInput,AdminLogin,ViewerPassword,ModeSelector,CloudModeSelector,CloudTools,Icon,Information}、App／styles、auth／cloud、data/information及locales/access/messages；server/handler、单测／e2e／双Cookie代理脚本及版本／文档。无用户素材、私人备份或真实业务数据改动，无子agent。用户5173服务47328保留。
+
+### 2026-10-25 — Phase14.4 / 实现与首轮验证
+
+- 新增PasswordInput／AdminLogin／locales/access及access单测／本地e2e；入口／查看密码／改密／迁移共用眼睛控件（不读已存明文）。App新增详细升级、管理登出选择及只读降级，设置弹窗可开关保护并要求管理密码和公开确认，主页两段指定文字已删除。
+- server/handler新增detail-access和switch-to-detail；旧库缺detailPasswordRequired默认true，非法字段拒绝；设置CAS保留数据／凭据／时间，降级签独立只读令牌并撤销管理令牌，主页登出也撤销已有查看令牌。新增5项服务端安全回归及6项本地设置／眼睛单测。
+- 本地访问设置单独DETAIL_ACCESS_KEY，不进备份；原application键与密码不变。cloudStatus带保护状态，只有管理status返回设置revision。版本准备1.1.0（当前testing），含beta.1旧条目及累计功能，五语言指南同步。
+- 实际首轮：build/typecheck通过（471.62kB／gzip153.19kB），152/152单测，12/12隔离云端浏览器，13/13启动器；本地52项51通过，唯一德语旧测试未适配新登出弹窗，不是权限断言失败，已补“Zur Startseite”待重跑。
+- 检测到用户自管5173进程47328，保留并由Playwright独立上下文复用；测试5174临时服务已回收。无子agent，未读取私人备份／日常profile，无真实业务库写入。尚未推test或main／未部署。
+- 后续专项实际通过：advanced7/7、access4/4（含五语言320px真实眼睛／设置／升降级）、云端13/13（新增两入口眼睛不提交／不授予权限），启动器及Excel22条、Functions打包、生产预览持久化均通过。增强真实代理冒烟验证两个Set-Cookie独立传递、原管理令牌撤销、只读登出失效，通过。
+- 版本1.1.0改为已验证状态，保留beta.1测试历史；package／lock及指南／翻译／CHANGELOG同步。补降级网络失败在弹窗内显示且不假切模式，追加云端失败用例待最终跑。README／CLOUD_DEPLOY／PLAN最新权限与授权已更新，ACCEPTANCE待最终结果。
+
+### 2026-10-25 — Phase14.4 / 授权与架构
+
+- 用户追加详细转管理（重新管理密码验证）、管理登出主页／详细选择（免查看密码但撤销管理权限）、管理员可开关查看密码、删除主页指定两段文字；连同眼睛及上一轮三项一起验证后直接上线。
+- 已实际读取PLAN全文／STATE全文／AGENT／AGENT_LIMITS；核查入口、密码表单、App、cloud hook、auth、server与测试。无子agent；尚无本轮应用修改或验证结果。
+- Netlify只读API核对siteId、仓库和生产分支：github Buroonya818/plan_Flamescion，repo_branch=main、allowed_branches=[main]，stop_builds=false；test推送不触发此站生产构建。只过滤输出配置，不输出环境值／令牌。Git fetch成功，原生产deploy未变。
+- 采用私有文档detailPasswordRequired缺失默认true；设置不进申请JSON／不改业务时间。关闭须管理员确认公开完整详细信息，开启需既有查看密码并轮换查看epoch。管理员降级服务端签只读会话并撤销原管理令牌，所有写接口仍管理鉴权。
 
 ### 2026-10-25 — Phase14 / 最终测试完成
 
@@ -560,7 +584,7 @@
 - README、CLOUD_DEPLOY、PLAN、pre-plan、ACCEPTANCE 已同步。用户操作：重新部署完整前后端，管理员「设置查看密码」；编辑录取状态 Offer 的「录取日期」。无新环境变量，不需要重建／清空云库；未上线者继续按原部署指引操作。
 - 未部署真实 Netlify、未生成真实秘密、未读取／修改私人 JSON 或日常浏览器存档；无子 agent／新增常驻服务。真实部署与真实数据核验仍待用户，不能把隔离测试视为已上线。
 
-**当前下一步：Phase12已正式发布，Phase14的1.1.0-beta.1仅在test完成开发／隔离验证，等待用户验收；不把beta自动合并main或部署。不要初始化已有云库；Phase13账号继续暂停。**
+**当前下一步：1.1.0已完成全部隔离验证，按用户授权先推test核验不影响生产，再推main／部署；不重新初始化云库，不改现有业务数据／密码，Phase13账号继续暂停。**
 
 维护本文件时必须：
 

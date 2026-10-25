@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { APP_VERSION, ADMIN_GUIDE } from '../src/data/information'
+import { APP_VERSION, ADMIN_GUIDE, RELEASE_NOTES } from '../src/data/information'
 import { createInitialData, STORAGE_KEY } from '../src/lib/domain'
 import { enterAdmin, enterDetail, setViewerPassword, visitAdmin } from './helpers'
 
@@ -22,11 +22,12 @@ test('administrator guide covers advanced features and navigation without changi
   await expect(page.getByRole('button', { name: '高级管理员模式', exact: true })).toBeVisible()
   await setViewerPassword(page)
   await page.getByRole('button', { name: '管理员登出', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '返回主页', exact: true }).click()
   await enterDetail(page)
   await expect(page.getByRole('button', { name: '管理员使用说明', exact: true })).toHaveCount(0)
 })
 
-test('five languages translate the guide and version records, retaining pending review status', async ({ page }) => {
+test('five languages translate the guide and records, distinguishing verified release from beta', async ({ page }) => {
   await visitAdmin(page)
   const before = await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)
   for (const [locale, guide, notes, modes] of [
@@ -47,7 +48,8 @@ test('five languages translate the guide and version records, retaining pending 
     await expect(dialog.getByRole('heading', { name: `v${APP_VERSION}`, exact: true })).toBeVisible()
     await expect(dialog.getByRole('heading', { name: 'v1.0.0', exact: true })).toBeVisible()
     if (locale === 'en') {
-      await expect(dialog).toContainText('Test release · Pending review')
+      await expect(dialog.locator('.release-note').first()).toContainText('Verified version')
+      await expect(dialog.locator('.release-note').nth(1)).toContainText('Test release · Pending review')
       await expect(dialog).toContainText('Account registration remains on hold')
       await page.screenshot({ path: 'test-results/phase14-release-notes-en.png' })
     }
@@ -75,7 +77,7 @@ test('admission rename preserves public read-only Offer behavior and stored user
   await expect(page.locator('.offer-page')).not.toContainText('大字模式')
   await expect(page.getByRole('button', { name: '管理员使用说明', exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: '版本更新说明', exact: true }).click()
-  await expect(page.getByRole('dialog').locator('.release-note')).toHaveCount(2)
+  await expect(page.getByRole('dialog').locator('.release-note')).toHaveCount(RELEASE_NOTES.length)
   await page.keyboard.press('Escape')
   expect(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)).toBe(raw)
   await page.getByRole('button', { name: '返回模式选择', exact: true }).click()

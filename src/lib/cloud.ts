@@ -23,7 +23,7 @@ export async function cloudRequest<T>(action: string, method = 'GET', body?: unk
   return value as T
 }
 
-export interface CloudStatus { initialized: boolean; authenticated: boolean; setupAvailable: boolean; detailPasswordSet: boolean }
+export interface CloudStatus { initialized: boolean; authenticated: boolean; setupAvailable: boolean; detailPasswordSet: boolean; detailPasswordRequired: boolean; revision?: string }
 export interface CloudSnapshot { data: AppData; revision: string; authenticated?: boolean }
 export function parseSnapshot(value: CloudSnapshot): CloudSnapshot {
   if (typeof value.revision !== 'string' || !value.revision) throw new CloudError('云端版本标识无效，已停止写入。')

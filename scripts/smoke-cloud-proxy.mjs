@@ -46,9 +46,17 @@ try {
   assert.doesNotMatch(setCookie, /;\s*Secure/)
   const cookie = setCookie.split(';')[0]
   assert.equal((await (await request('status', undefined, cookie)).json()).authenticated, true)
-  assert.equal((await request('logout', {}, cookie)).status, 200)
+  const downgraded = await request('switch-to-detail', {}, cookie)
+  assert.equal(downgraded.status, 200)
+  assert.equal(downgraded.headers['set-cookie'].length, 2)
+  assert.match(downgraded.headers['set-cookie'][0], /Max-Age=0/)
+  const viewerCookie = downgraded.headers['set-cookie'][1].split(';')[0]
+  assert.doesNotMatch(downgraded.headers['set-cookie'][1], /;\s*Secure/)
+  assert.equal((await request('data', undefined, viewerCookie)).status, 200)
   assert.equal((await (await request('status', undefined, cookie)).json()).authenticated, false)
-  console.log('PASS: real loopback Vite proxy rewrites Origin, carries opaque sessions, strips Secure only locally, and logs out against an isolated backend.')
+  assert.equal((await request('detail-logout', {}, viewerCookie)).status, 200)
+  assert.equal((await request('data', undefined, viewerCookie)).status, 401)
+  console.log('PASS: real loopback proxy rewrites Origin, carries two separate downgrade cookies, revokes administrator access and logs out the read-only session against an isolated backend.')
 } finally {
   if (previous === undefined) delete process.env.FLAMESCION_CLOUD_URL
   else process.env.FLAMESCION_CLOUD_URL = previous

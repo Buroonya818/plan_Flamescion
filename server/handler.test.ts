@@ -61,7 +61,7 @@ describe('云端初始化与公开读取', () => {
   it('未初始化不创建数据，不接受任意访客抢先设置密码', async () => {
     const repo = new MemoryRepository()
     const handler = createHandler(repo, { setupToken: token })
-    expect(await (await call(handler, 'status')).json()).toEqual({ initialized: false, authenticated: false, detailPasswordSet: false, setupAvailable: true })
+    expect(await (await call(handler, 'status')).json()).toEqual({ initialized: false, authenticated: false, detailPasswordSet: false, detailPasswordRequired: true, setupAvailable: true })
     expect((await call(handler, 'data')).status).toBe(409)
     expect(repo.entries.size).toBe(0)
     expect((await call(handler, 'bootstrap', 'POST', { setupToken: 'wrong' })).status).toBe(403)
@@ -129,6 +129,7 @@ describe('详细模式独立密码与角色隔离', () => {
     const entry = repo.entries.get(PLANNER_KEY)!
     const legacy = structuredClone(entry.data) as Record<string, unknown>
     delete legacy.viewerCredential; delete legacy.viewerEpoch
+    delete legacy.detailPasswordRequired
     repo.entries.set(PLANNER_KEY, { ...entry, data: legacy })
     expect((await call(handler, 'data')).status).toBe(401)
     expect((await call(handler, 'detail-login', 'POST', { password })).status).toBe(403)
@@ -136,6 +137,83 @@ describe('详细模式独立密码与角色隔离', () => {
     expect(repo.entries.get(PLANNER_KEY)?.data).toEqual(legacy)
     expect((await call(handler, 'detail-password', 'POST', { adminPassword: password, newPassword: viewPassword }, cookie)).status).toBe(200)
     expect((await (await call(handler, 'status')).json()).detailPasswordSet).toBe(true)
+  })
+  it('管理员可免查看密码降级，但原管理令牌和伪装后的只读令牌均不能写入', async () => {
+    const { handler, cookie, snapshot } = await initialized()
+    const switched = await call(handler, 'switch-to-detail', 'POST', {}, cookie)
+    expect(switched.status).toBe(200)
+    const cookies = switched.headers.getSetCookie()
+    expect(cookies).toHaveLength(2)
+    expect(cookies[0]).toContain(`${COOKIE_NAME}=;`)
+    const viewer = cookies[1].split(';')[0]
+    expect(viewer).toContain(VIEWER_COOKIE_NAME)
+    expect((await (await call(handler, 'data', 'GET', undefined, viewer)).json()).data).toEqual(snapshot.data)
+    expect((await call(handler, 'data')).status).toBe(401)
+    for (const unauthorized of [cookie, viewer, viewer.replace(VIEWER_COOKIE_NAME, COOKIE_NAME)]) {
+      expect((await call(handler, 'save', 'PUT', snapshot, unauthorized)).status).toBe(401)
+      expect((await call(handler, 'detail-access', 'POST', { adminPassword: password, passwordRequired: false }, unauthorized)).status).toBe(401)
+    }
+    expect((await call(handler, 'switch-to-detail', 'POST', {}, cookie)).status).toBe(401)
+    expect((await call(handler, 'login', 'POST', { password: 'wrong-password' }, viewer)).status).toBe(401)
+    expect((await call(handler, 'login', 'POST', { password }, viewer)).status).toBe(200)
+  })
+  it('过期管理员不能换取查看会话，降级失败不返回虚假会话', async () => {
+    const { handler, cookie, setNow, repo } = await initialized()
+    repo.failWrites = true
+    expect((await call(handler, 'switch-to-detail', 'POST', {}, cookie)).status).toBe(503)
+    expect((await (await call(handler, 'status', 'GET', undefined, cookie)).json()).authenticated).toBe(true)
+    repo.failWrites = false
+    setNow(Date.parse('2026-10-26T00:00:00Z'))
+    expect((await call(handler, 'switch-to-detail', 'POST', {}, cookie)).status).toBe(401)
+  })
+  it('关闭查看保护必须管理认证、正确密码、公开确认与条件版本；只开放读取', async () => {
+    const { handler, cookie, snapshot, viewer, repo } = await withViewer()
+    const status = await (await call(handler, 'status', 'GET', undefined, cookie)).json()
+    const body = { adminPassword: password, passwordRequired: false, revision: status.revision, sharingConfirmed: true }
+    for (const unauthorized of ['', viewer]) expect((await call(handler, 'detail-access', 'POST', body, unauthorized)).status).toBe(401)
+    expect((await call(handler, 'detail-access', 'POST', { ...body, adminPassword: 'incorrect' }, cookie)).status).toBe(401)
+    expect((await call(handler, 'detail-access', 'POST', { ...body, sharingConfirmed: false }, cookie)).status).toBe(400)
+    expect((await call(handler, 'detail-access', 'POST', { ...body, revision: 'stale' }, cookie)).status).toBe(409)
+    expect((await call(handler, 'detail-access', 'POST', { ...body, passwordRequired: 'false' }, cookie)).status).toBe(400)
+    expect((await call(handler, 'detail-access', 'POST', body, cookie, { origin: 'https://wrong.invalid' })).status).toBe(403)
+    expect((await call(handler, 'detail-access', 'POST', body, cookie, {}, { ...context, production: false })).status).toBe(403)
+    const before = structuredClone(repo.entries.get(PLANNER_KEY)!.data) as Record<string, unknown>
+    expect((await call(handler, 'detail-access', 'POST', body, cookie)).status).toBe(200)
+    const read = await (await call(handler, 'data')).json()
+    expect(read.data).toEqual(snapshot.data)
+    expect(read.authenticated).toBe(false)
+    expect(read.data).not.toHaveProperty('detailPasswordRequired')
+    expect((repo.entries.get(PLANNER_KEY)!.data as Record<string, unknown>).credential).toEqual(before.credential)
+    expect((repo.entries.get(PLANNER_KEY)!.data as Record<string, unknown>).viewerCredential).toEqual(before.viewerCredential)
+    expect((await call(handler, 'save', 'PUT', snapshot)).status).toBe(401)
+    const safe = await (await call(handler, 'offers')).text()
+    expect(safe).not.toContain('private note')
+    const enabled = { ...body, passwordRequired: true, revision: read.revision }
+    expect((await call(handler, 'detail-access', 'POST', enabled, cookie)).status).toBe(200)
+    expect((await call(handler, 'data')).status).toBe(401)
+    expect((await call(handler, 'data', 'GET', undefined, viewer)).status).toBe(401)
+    expect((await call(handler, 'detail-login', 'POST', { password: viewPassword })).status).toBe(200)
+  })
+  it('访问设置失败不开放数据，开启前需查看密码，并发设置不会互相覆盖', async () => {
+    const { handler, cookie, repo } = await initialized()
+    const status = await (await call(handler, 'status', 'GET', undefined, cookie)).json()
+    const body = { adminPassword: password, passwordRequired: false, revision: status.revision, sharingConfirmed: true }
+    repo.failWrites = true
+    expect((await call(handler, 'detail-access', 'POST', body, cookie)).status).toBe(503)
+    expect((await call(handler, 'data')).status).toBe(401)
+    repo.failWrites = false
+    const concurrent = await Promise.all([call(handler, 'detail-access', 'POST', body, cookie), call(handler, 'detail-access', 'POST', body, cookie)])
+    expect(concurrent.map(r => r.status).sort()).toEqual([200, 409])
+    const latest = await (await call(handler, 'status', 'GET', undefined, cookie)).json()
+    expect((await call(handler, 'detail-access', 'POST', { ...body, passwordRequired: true, revision: latest.revision }, cookie)).status).toBe(400)
+  })
+  it('非法保护字段拒绝读取而非免密，管理主页登出同时撤销已有查看会话', async () => {
+    const { handler, cookie, viewer, repo } = await withViewer()
+    expect((await call(handler, 'logout', 'POST', {}, `${cookie}; ${viewer}`)).headers.getSetCookie()).toHaveLength(2)
+    expect((await call(handler, 'data', 'GET', undefined, viewer)).status).toBe(401)
+    const entry = repo.entries.get(PLANNER_KEY)!
+    repo.entries.set(PLANNER_KEY, { ...entry, data: { ...(entry.data as object), detailPasswordRequired: 'false' } })
+    expect((await call(handler, 'data')).status).toBe(503)
   })
   it('两种密码互不通用，查看会话不能编辑／改密，替换 Cookie 名也不能提权', async () => {
     const { handler, viewer, snapshot } = await withViewer()

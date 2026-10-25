@@ -21,7 +21,7 @@ function ReleaseNotes({ onClose }: { onClose: () => void }) {
     <div className="information-body">
       <p className="information-intro">当前版本 <strong data-verbatim>v{APP_VERSION}</strong>。测试版先在test验收，通过后再发布到main；注册登录仍暂不推进。</p>
       {RELEASE_NOTES.map(release => <article className="release-note" key={release.version}>
-        <header><h3 data-verbatim>v{release.version}</h3><time dateTime={release.date}>{release.date}</time><span className={`status-badge tone-${release.status === 'testing' ? 'purple' : 'green'}`}>{release.status === 'testing' ? '测试版 · 待验收' : '已验收基线'}</span></header>
+        <header><h3 data-verbatim>v{release.version}</h3><time dateTime={release.date}>{release.date}</time><span className={`status-badge tone-${release.status === 'testing' ? 'purple' : 'green'}`}>{release.status === 'testing' ? '测试版 · 待验收' : '已验证版本'}</span></header>
         <h4>{release.title}</h4><ul>{release.changes.map(text => <li key={text}>{text}</li>)}</ul>
       </article>)}
       <p className="field-hint">此处记录功能版本，不是存档格式版本。更早阶段未单独编号，不补造发布记录。</p>

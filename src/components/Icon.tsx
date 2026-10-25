@@ -17,6 +17,8 @@ const paths = {
   edit: 'm16 3 5 5-12 12H4v-5L16 3Zm-2 2 5 5',
   spark: 'm12 3 3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6Z',
   chart: 'M3 3v18h18M7 14l4-4 4 3 6-8',
+  eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  eyeOff: 'm3 3 18 18M10.6 5.1 12 5c6.5 0 10 7 10 7a19 19 0 0 1-3.2 3.8M6.2 6.2A22 22 0 0 0 2 12s3.5 7 10 7a11 11 0 0 0 5.8-1.8M9.9 9.9a3 3 0 0 0 4.2 4.2',
 }
 
 export function Icon({ name, size = 18, style }: { name: keyof typeof paths; size?: number; style?: CSSProperties }) {

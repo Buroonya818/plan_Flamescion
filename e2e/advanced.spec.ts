@@ -129,6 +129,7 @@ test('zero-program v2, custom original text and read-only controls remain correc
   await expect(page.locator('.cell-note').first()).toContainText('申请总览')
   await expect(page.locator('tbody .status-badge').first()).toHaveText('保存')
   await page.getByRole('button', { name: 'Administrator abmelden', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Zur Startseite', exact: true }).click()
   await page.getByRole('button', { name: 'Detailansicht', exact: false }).first().click()
   await page.getByLabel('Lesepasswort', { exact: true }).fill(VIEW_PASSWORD)
   await page.getByRole('button', { name: 'Anmelden', exact: true }).click()

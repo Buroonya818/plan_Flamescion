@@ -18,7 +18,7 @@ const equal = (a: string, b: string) => timingSafeEqual(Buffer.from(digest(a), '
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 
 type Role = 'admin' | 'detail'
-interface Document { version: 1; data: AppData; credential: Credential; authEpoch: string; viewerCredential: Credential | null; viewerEpoch: string | null }
+interface Document { version: 1; data: AppData; credential: Credential; authEpoch: string; viewerCredential: Credential | null; viewerEpoch: string | null; detailPasswordRequired: boolean }
 interface Session { epoch: string; expires: number; role: Role }
 export interface CloudContext { ip: string; production: boolean }
 interface Options { setupToken?: string; origin?: string; now?: () => number }
@@ -41,9 +41,9 @@ async function matches(password: string, credential: Credential) {
   const hash = await derive(password, Buffer.from(credential.salt, 'hex'), credential.iterations, 32, 'sha256')
   return timingSafeEqual(hash, Buffer.from(credential.hash, 'hex'))
 }
-function response(body: unknown, status = 200, cookie?: string): Response {
-  const headers: Record<string, string> = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Netlify-CDN-Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' }
-  if (cookie) headers['Set-Cookie'] = cookie
+function response(body: unknown, status = 200, cookies: string | string[] = []): Response {
+  const headers = new Headers({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Netlify-CDN-Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' })
+  for (const cookie of typeof cookies === 'string' ? [cookies] : cookies) headers.append('Set-Cookie', cookie)
   return new Response(JSON.stringify(body), { status, headers })
 }
 function sessionToken(request: Request, role: Role = 'admin'): string | null {
@@ -128,21 +128,22 @@ export function createHandler(repo: Repository, options: Options = {}) {
       if (!object(raw) || raw.version !== 1 || typeof raw.authEpoch !== 'string' || raw.authEpoch.length < 16) throw new Error('schema')
       const viewerCredential = raw.viewerCredential === undefined || raw.viewerCredential === null ? null : credentialFrom(raw.viewerCredential)
       if (viewerCredential && (typeof raw.viewerEpoch !== 'string' || raw.viewerEpoch.length < 16)) throw new Error('viewer epoch')
-      return { entry, doc: { version: 1, authEpoch: raw.authEpoch, credential: credentialFrom(raw.credential), data: parseBackup(raw.data), viewerCredential, viewerEpoch: viewerCredential ? raw.viewerEpoch as string : null } }
+      if (raw.detailPasswordRequired !== undefined && typeof raw.detailPasswordRequired !== 'boolean') throw new Error('access setting')
+      if (raw.viewerEpoch != null && (typeof raw.viewerEpoch !== 'string' || raw.viewerEpoch.length < 16)) throw new Error('viewer epoch')
+      return { entry, doc: { version: 1, authEpoch: raw.authEpoch, credential: credentialFrom(raw.credential), data: parseBackup(raw.data), viewerCredential, viewerEpoch: typeof raw.viewerEpoch === 'string' ? raw.viewerEpoch : null, detailPasswordRequired: raw.detailPasswordRequired !== false } }
     } catch { throw new HttpError(503, '云端存档无法校验，已停止写入。请在 Netlify 备份数据库后检查，不要重新初始化。') }
   }
   async function authenticated(request: Request, doc: Document, role: Role = 'admin'): Promise<boolean> {
-    if (role === 'detail' && !doc.viewerCredential) return false
     const token = sessionToken(request, role)
     if (!token) return false
     const session = await repo.read(`sessions/${digest(token)}`)
     const value = session?.data
     // Only old administrator sessions may omit role; a detail session can never upgrade itself.
-    return object(value) && (value.role === role || role === 'admin' && value.role === undefined) && typeof value.expires === 'number' && value.expires > now() && value.epoch === (role === 'admin' ? doc.authEpoch : doc.viewerEpoch)
+    return object(value) && (value.role === role || role === 'admin' && value.role === undefined) && typeof value.expires === 'number' && value.expires > now() && value.epoch === (role === 'admin' ? doc.authEpoch : doc.viewerEpoch ?? doc.authEpoch)
   }
   async function newSession(doc: Document, role: Role = 'admin'): Promise<string> {
     const token = randomBytes(32).toString('hex')
-    const result = await repo.write(`sessions/${digest(token)}`, { epoch: (role === 'admin' ? doc.authEpoch : doc.viewerEpoch)!, expires: now() + SESSION_MS, role } satisfies Session, null)
+    const result = await repo.write(`sessions/${digest(token)}`, { epoch: role === 'admin' ? doc.authEpoch : doc.viewerEpoch ?? doc.authEpoch, expires: now() + SESSION_MS, role } satisfies Session, null)
     if (!result.modified) throw new HttpError(503, '无法创建登录会话，请重试。')
     return cookieFor(token, SESSION_MS / 1000, role)
   }
@@ -164,7 +165,7 @@ export function createHandler(repo: Repository, options: Options = {}) {
     try {
       const url = new URL(request.url)
       const action = url.searchParams.get('action') ?? 'status'
-      const method = ({ status: 'GET', data: 'GET', offers: 'GET', save: 'PUT', bootstrap: 'POST', login: 'POST', logout: 'POST', password: 'POST', 'detail-login': 'POST', 'detail-logout': 'POST', 'detail-password': 'POST' } as Record<string, string>)[action]
+      const method = ({ status: 'GET', data: 'GET', offers: 'GET', save: 'PUT', bootstrap: 'POST', login: 'POST', logout: 'POST', password: 'POST', 'detail-login': 'POST', 'detail-logout': 'POST', 'detail-password': 'POST', 'detail-access': 'POST', 'switch-to-detail': 'POST' } as Record<string, string>)[action]
       if (!method) throw new HttpError(404, '接口不存在。')
       if (request.method !== method) throw new HttpError(405, '请求方法不受支持。')
       if (method !== 'GET') {
@@ -172,11 +173,14 @@ export function createHandler(repo: Repository, options: Options = {}) {
         if (request.headers.get('origin') !== origin) throw new HttpError(403, '请求来源无效，请从正式网站操作。')
       }
       const current = await planner()
-      if (action === 'status') return response({ initialized: current !== null, authenticated: current ? await authenticated(request, current.doc) : false, detailPasswordSet: Boolean(current?.doc.viewerCredential), setupAvailable: (options.setupToken?.length ?? 0) >= 32 })
+      if (action === 'status') {
+        const admin = current ? await authenticated(request, current.doc) : false
+        return response({ initialized: current !== null, authenticated: admin, detailPasswordSet: Boolean(current?.doc.viewerCredential), detailPasswordRequired: current?.doc.detailPasswordRequired ?? true, setupAvailable: (options.setupToken?.length ?? 0) >= 32, ...(admin ? { revision: current!.entry.etag } : {}) })
+      }
       if (action === 'data' || action === 'offers') {
         if (!current) throw new HttpError(409, '云端尚未初始化，请先从原本机迁移存档。')
         const admin = await authenticated(request, current.doc)
-        if (action === 'data' && !admin && !await authenticated(request, current.doc, 'detail')) throw new HttpError(401, '请使用独立查看密码登录详细模式，或登录管理员。')
+        if (action === 'data' && current.doc.detailPasswordRequired && !admin && !await authenticated(request, current.doc, 'detail')) throw new HttpError(401, '请使用独立查看密码登录详细模式，或登录管理员。')
         return response({ data: publicData(current.doc.data, action === 'offers'), revision: current.entry.etag, authenticated: admin })
       }
       if (action === 'logout' || action === 'detail-logout') {
@@ -184,6 +188,11 @@ export function createHandler(repo: Repository, options: Options = {}) {
         const role = action === 'logout' ? 'admin' : 'detail'
         const token = sessionToken(request, role)
         if (token) await repo.delete(`sessions/${digest(token)}`)
+        if (role === 'admin') {
+          const viewerToken = sessionToken(request, 'detail')
+          if (viewerToken) await repo.delete(`sessions/${digest(viewerToken)}`)
+          return response({ ok: true }, 200, [cookieFor('', 0), cookieFor('', 0, 'detail')])
+        }
         return response({ ok: true }, 200, cookieFor('', 0, role))
       }
       if (action === 'bootstrap') {
@@ -197,7 +206,7 @@ export function createHandler(repo: Repository, options: Options = {}) {
         const credential = body.credential !== undefined ? credentialFrom(body.credential) : await makeCredential(passwordFrom(body.password))
         const viewerCredential = body.viewerCredential === undefined || body.viewerCredential === null ? null : credentialFrom(body.viewerCredential)
         if (viewerCredential && equal(viewerCredential.hash, credential.hash) && viewerCredential.salt === credential.salt) throw new HttpError(400, '查看密码必须独立于管理员密码。')
-        const doc: Document = { version: 1, data, credential, authEpoch: randomUUID(), viewerCredential, viewerEpoch: viewerCredential ? randomUUID() : null }
+        const doc: Document = { version: 1, data, credential, authEpoch: randomUUID(), viewerCredential, viewerEpoch: viewerCredential ? randomUUID() : null, detailPasswordRequired: true }
         const result = await repo.write(PLANNER_KEY, doc, null)
         if (!result.modified || !result.etag) throw new HttpError(409, '另一页面已初始化云端，请刷新并登录；未覆盖已有数据。')
         // If session creation fails the database still exists; a normal login can recover safely.
@@ -216,6 +225,28 @@ export function createHandler(repo: Repository, options: Options = {}) {
       }
       if (!await authenticated(request, current.doc)) throw new HttpError(401, '管理员会话已失效，请返回模式选择重新登录。')
       const body = await readBody(request)
+      if (action === 'switch-to-detail') {
+        const viewerCookie = await newSession(current.doc, 'detail')
+        const token = sessionToken(request)!
+        await repo.delete(`sessions/${digest(token)}`)
+        const previousViewer = sessionToken(request, 'detail')
+        if (previousViewer) await repo.delete(`sessions/${digest(previousViewer)}`)
+        // Clear both privileges in the browser; the old administrator token is revoked server-side.
+        return response({ ok: true }, 200, [cookieFor('', 0), viewerCookie])
+      }
+      if (action === 'detail-access') {
+        await rateLimit(context.ip, action)
+        if (!await matches(passwordFrom(body.adminPassword), current.doc.credential)) throw new HttpError(401, '管理员密码不正确。')
+        if (typeof body.passwordRequired !== 'boolean') throw new HttpError(400, '查看密码设置无效。')
+        if (body.revision !== current.entry.etag) throw new HttpError(409, '访问设置已变化，请重新打开设置后重试。')
+        if (!body.passwordRequired && body.sharingConfirmed !== true) throw new HttpError(400, '关闭密码将公开全部详细数据，请先确认。')
+        if (body.passwordRequired && !current.doc.viewerCredential) throw new HttpError(400, '请先设置查看密码，再开启密码保护。')
+        if (body.passwordRequired === current.doc.detailPasswordRequired) return response({ ok: true, revision: current.entry.etag })
+        const next: Document = { ...current.doc, detailPasswordRequired: body.passwordRequired, viewerEpoch: randomUUID() }
+        const result = await repo.write(PLANNER_KEY, next, current.entry.etag)
+        if (!result.modified) throw new HttpError(409, '访问设置已变化，请重新打开设置后重试。')
+        return response({ ok: true, revision: result.etag })
+      }
       if (action === 'detail-password') {
         await rateLimit(context.ip, action)
         if (!await matches(passwordFrom(body.adminPassword), current.doc.credential)) throw new HttpError(401, '管理员密码不正确。')
