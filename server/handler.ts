@@ -1,6 +1,7 @@
 import { createHash, pbkdf2, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto'
 import { promisify } from 'node:util'
-import { createInitialData, parseBackup } from '../src/lib/domain'
+import { createInitialData, createProgram, parseBackup } from '../src/lib/domain'
+import { defaultCustomization } from '../src/lib/customization'
 import type { AppData } from '../src/types'
 import type { Credential } from '../src/lib/auth'
 import type { Entry, Repository } from './repository'
@@ -80,17 +81,29 @@ function inputData(value: unknown): AppData {
 export function serverStamped(previous: AppData, input: AppData, now: number): AppData {
   const at = new Date(now).toISOString()
   const byId = new Map(previous.programs.map(program => [program.id, program]))
-  let changed = JSON.stringify(previous.globals) !== JSON.stringify(input.globals) || JSON.stringify(previous.pinnedIds) !== JSON.stringify(input.pinnedIds)
+  let changed = JSON.stringify(previous.globals) !== JSON.stringify(input.globals) || JSON.stringify(previous.pinnedIds) !== JSON.stringify(input.pinnedIds) || JSON.stringify(previous.customization) !== JSON.stringify(input.customization) || previous.programs.length !== input.programs.length
   const programs = input.programs.map(program => {
-    const before = byId.get(program.id)!
-    const stageChanged = JSON.stringify(before.stages) !== JSON.stringify(program.stages)
+    const before = byId.get(program.id)
+    const stageChanged = !before || JSON.stringify({ ...before, updatedAt: null }) !== JSON.stringify({ ...program, updatedAt: null })
     changed ||= stageChanged
-    return { ...program, updatedAt: stageChanged ? at : before.updatedAt }
+    return { ...program, updatedAt: stageChanged ? at : before!.updatedAt }
   })
   return { ...input, programs, updatedAt: changed ? at : previous.updatedAt }
 }
 function publicData(data: AppData, large: boolean): AppData {
   if (!large) return data
+  if (data.schemaVersion === 2) {
+    // Never expose catalogs (which may contain private labels), non-Offer schools, or custom progress.
+    const safe = createInitialData()
+    return { ...safe, schemaVersion: 2, customization: defaultCustomization(), updatedAt: data.updatedAt,
+      pinnedIds: data.pinnedIds.filter(id => data.programs.some(p => p.id === id && p.stages.admission.status === 'Offer')),
+      programs: data.programs.filter(p => p.stages.admission.status === 'Offer').map(p => {
+        const blank = createProgram({ ...p, priority: 'E', difficulty: 'D稳妥', difficultyCode: 'D', url: '' })
+        blank.stages.admission.status = 'Offer'; blank.stages.admission.offerDate = p.stages.admission.offerDate ?? ''
+        return { ...blank, updatedAt: p.updatedAt }
+      }),
+    }
+  }
   const safe = createInitialData(data.sortMode)
   safe.updatedAt = data.updatedAt
   const offers = new Set(data.programs.filter(program => program.stages.admission.status === 'Offer').map(program => program.id))

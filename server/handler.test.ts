@@ -3,6 +3,8 @@ import { COOKIE_NAME, VIEWER_COOKIE_NAME, createHandler, PLANNER_KEY, SITE_ORIGI
 import { MemoryRepository } from './testing'
 import { createInitialData } from '../src/lib/domain'
 import { createCredential } from '../src/lib/auth'
+import { extended } from '../src/lib/customization'
+import { parseBackup } from '../src/lib/domain'
 
 const token = 'test-initialization-token-not-production-00001'
 const password = 'test-shared-password'
@@ -29,6 +31,33 @@ async function initialized() {
 }
 
 describe('云端初始化与公开读取', () => {
+  it('v2 supports dynamic collections with ETag, rejects invalid references and protects public projections', async () => {
+    const { handler, cookie, snapshot, setNow } = await initialized()
+    const data = extended(snapshot.data)
+    data.customization!.priority.push({ id: 'custom-private', label: 'private-tag', color: '#123456' })
+    data.programs[0].school = 'private-non-offer-school'
+    data.programs[21].id = 'custom-offer'; data.programs[21].priority = 'custom-private'
+    data.programs[21].stages.admission.offerDate = '2026-10-20'
+    data.pinnedIds = ['custom-offer']
+    setNow(Date.parse('2026-10-25T00:05:00.000Z'))
+    const save = await call(handler, 'save', 'PUT', { data, revision: snapshot.revision }, cookie)
+    expect(save.status).toBe(200)
+    const result = await save.json()
+    expect(result.data.programs[21].updatedAt).toBe('2026-10-25T00:05:00.000Z')
+    expect((await call(handler, 'save', 'PUT', { data, revision: snapshot.revision }, cookie)).status).toBe(409)
+    const invalid = structuredClone(data); invalid.programs[0].priority = 'unknown'
+    expect((await call(handler, 'save', 'PUT', { data: invalid, revision: result.revision }, cookie)).status).toBe(400)
+    expect((await call(handler, 'save', 'PUT', { data, revision: result.revision })).status).toBe(401)
+    const safe = await (await call(handler, 'offers')).json()
+    expect(() => parseBackup(safe.data)).not.toThrow()
+    expect(safe.data.programs).toHaveLength(1)
+    expect(safe.data.programs[0].id).toBe('custom-offer')
+    expect(safe.data.programs[0].stages.admission.offerDate).toBe('2026-10-20')
+    for (const secret of ['private-tag', 'private-non-offer-school', 'private note', '1234.56']) expect(JSON.stringify(safe)).not.toContain(secret)
+    const empty = extended(result.data); empty.programs = []; empty.pinnedIds = []
+    expect((await call(handler, 'save', 'PUT', { data: empty, revision: result.revision }, cookie)).status).toBe(200)
+    expect((await (await call(handler, 'data', 'GET', undefined, cookie)).json()).data.programs).toEqual([])
+  })
   it('未初始化不创建数据，不接受任意访客抢先设置密码', async () => {
     const repo = new MemoryRepository()
     const handler = createHandler(repo, { setupToken: token })
@@ -149,7 +178,9 @@ describe('详细模式独立密码与角色隔离', () => {
     expect((await (await call(handler, 'data', 'GET', undefined, viewer)).json()).data).toEqual(snapshot.data)
     expect((await call(handler, 'detail-login', 'POST', { password: viewPassword })).status).toBe(200)
   })
-  it('查看登录也受独立持久限速，凭据不泄露，大字仍可匿名读取', async () => {
+  // Twenty real 600k-round PBKDF2 checks can exceed 5s alongside browser tests.
+  // Keep every security assertion and production iteration count unchanged.
+  it('查看登录也受独立持久限速，凭据不泄露，大字仍可匿名读取', { timeout: 15000 }, async () => {
     const { handler, cookie, viewer, repo } = await withViewer()
     const raw = repo.entries.get(PLANNER_KEY)!.data as { viewerCredential: { hash: string } }
     const data = await (await call(handler, 'data', 'GET', undefined, viewer)).text()

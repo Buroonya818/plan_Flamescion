@@ -37,6 +37,50 @@ async function device(context: BrowserContext, id: string) {
   return page
 }
 
+test('高级配置云端跨设备共享，冲突保留配置草稿，动态 Offer 安全公开', async ({ page, browser }, info) => {
+  await bootstrap(page)
+  const otherContext = await browser.newContext()
+  try {
+    const other = await device(otherContext, info.testId)
+    await cloudLogin(other)
+    other.once('dialog', d => d.accept())
+    await other.getByRole('button', { name: '高级管理员模式', exact: true }).click()
+    const draft = other.getByRole('dialog')
+    await draft.getByRole('button', { name: '编辑专业 1', exact: true }).click()
+    await draft.getByLabel('专业名称', { exact: true }).fill('另一设备尚未保存的配置')
+    await draft.getByRole('button', { name: '保留到配置草稿', exact: true }).click()
+
+    page.once('dialog', d => d.accept())
+    await page.getByRole('button', { name: '高级管理员模式', exact: true }).click()
+    const editor = page.getByRole('dialog')
+    await editor.getByRole('button', { name: '新增院校 / 专业', exact: true }).click()
+    await editor.getByLabel('院校名称', { exact: true }).fill('云端新大学')
+    await editor.getByLabel('院校简称', { exact: true }).fill('CLOUD')
+    await editor.getByLabel('专业名称', { exact: true }).fill('云端新专业')
+    await editor.getByRole('button', { name: '保留到配置草稿', exact: true }).click()
+    await editor.getByRole('button', { name: '保存配置', exact: true }).click()
+    await expect(page.locator('tbody tr')).toHaveCount(23)
+    await draft.getByRole('button', { name: '保存配置', exact: true }).click()
+    await expect(draft.getByRole('alert')).toContainText('草稿已保留')
+    await expect(draft).toContainText('另一设备尚未保存的配置')
+    await draft.getByRole('button', { name: '取消', exact: true }).click()
+    other.once('dialog', d => d.accept())
+    await other.getByRole('button', { name: '载入云端最新数据', exact: true }).click()
+    await expect(other.locator('tbody tr')).toHaveCount(23)
+    await expect(other.locator('.program-name').last()).toHaveText('云端新专业')
+    const newest = page.locator('tbody tr').last()
+    await newest.getByRole('button', { name: /^录取状态/ }).click()
+    await page.getByRole('dialog').getByRole('button', { name: 'Offer', exact: true }).click()
+    await page.getByRole('dialog').getByLabel('录取日期', { exact: false }).fill('2026-10-25')
+    await page.getByRole('dialog').getByRole('button', { name: '保存', exact: true }).click()
+    const safe = await (await page.request.get('/api/cloud?action=offers')).json()
+    expect(safe.data.programs).toHaveLength(1)
+    expect(safe.data.programs[0].school).toBe('云端新大学')
+    expect(safe.data.programs[0].stages.admission.offerDate).toBe('2026-10-25')
+    expect(JSON.stringify(safe)).not.toContain('另一设备尚未保存的配置')
+  } finally { await otherContext.close() }
+})
+
 test('首次迁移完整本地存档及原密码，不改原文；新设备同密码和同数据', async ({ page, browser }, info) => {
   const data = createInitialData('custom')
   data.pinnedIds = ['program-022', 'program-006']

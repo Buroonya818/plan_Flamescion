@@ -16,7 +16,7 @@ try {
   const file = join(directory, 'test-api.mjs')
   await build({ entryPoints: ['server/test-plugin.ts'], outfile: file, bundle: true, platform: 'node', format: 'esm', packages: 'external', logLevel: 'silent' })
   const { cloudTestPlugin } = await import(pathToFileURL(file).href)
-  remote = await createServer({ configFile: false, plugins: [cloudTestPlugin(true)], server: { host: '127.0.0.1', port: 0 } })
+  remote = await createServer({ root: directory, configFile: false, plugins: [cloudTestPlugin(true)], server: { host: '127.0.0.1', port: 0 } })
   await remote.listen()
   const remoteUrl = `http://127.0.0.1:${remote.httpServer.address().port}`
   process.env.FLAMESCION_CLOUD_URL = remoteUrl

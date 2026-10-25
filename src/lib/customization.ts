@@ -1,0 +1,72 @@
+import { DIFFICULTY_COLORS, PRIORITY_COLORS, PROGRAMS } from '../data/programs'
+import { GLOBAL_TASKS, STAGES } from '../data/stages'
+import type { AppData, Customization, GlobalKey, StatusOption, Tag } from '../types'
+
+export const TONE_COLORS = { gray: '#E8ECF1', darkgray: '#4B5563', orange: '#FFEDD5', purple: '#EDE9FE', green: '#DCFCE7', yellow: '#FEF9C3', blue: '#DBEAFE', red: '#FEE2E2' }
+export function defaultCustomization(): Customization {
+  return {
+    priority: Object.entries(PRIORITY_COLORS).map(([id, color]) => ({ id, label: id, color })),
+    difficulty: Object.entries(DIFFICULTY_COLORS).map(([id, color]) => ({ id, label: PROGRAMS.find(p => p.difficultyCode === id)!.difficulty, color })),
+    stages: Object.fromEntries(STAGES.map(s => [s.key, s.options.map(o => ({ ...o }))])) as Customization['stages'],
+    globals: Object.fromEntries(GLOBAL_TASKS.map(g => [g.key, [
+      { value: 'false', label: '未完成', tone: 'gray', advances: false, complete: false },
+      { value: 'true', label: '已完成', tone: 'green', advances: true, complete: true },
+    ]])) as Customization['globals'],
+  }
+}
+export const configFor = (data: Pick<AppData, 'customization'>) => data.customization ?? defaultCustomization()
+export const globalOption = (data: AppData, key: GlobalKey) => configFor(data).globals[key].find(o => o.value === String(data.globals[key]))!
+export const globalComplete = (data: AppData, key: GlobalKey) => globalOption(data, key)?.complete === true
+export function contrast(color: string): string {
+  if (color === 'transparent') return '#101824'
+  const rgb = color.slice(1).match(/../g)!.map(v => { const n = parseInt(v, 16) / 255; return n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4 })
+  return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2] > .179 ? '#101824' : '#FFFFFF'
+}
+export const optionStyle = (o: StatusOption | undefined) => o?.color ? { backgroundColor: o.color, color: contrast(o.color) } : undefined
+export const customId = () => `custom-${crypto.randomUUID()}`
+export const extended = (data: AppData): AppData => ({ ...structuredClone(data), schemaVersion: 2, customization: structuredClone(configFor(data)) })
+
+const object = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
+const text = (v: unknown, max = 120): v is string => typeof v === 'string' && v.trim().length > 0 && v.length <= max
+const color = (v: unknown): v is string => typeof v === 'string' && (v === 'transparent' || /^#[0-9a-f]{6}$/i.test(v))
+const id = (v: unknown): v is string => typeof v === 'string' && /^[A-Za-z0-9][A-Za-z0-9_-]{0,99}$/.test(v)
+export function parseCustomization(raw: unknown): Customization {
+  if (!object(raw) || !object(raw.stages) || !object(raw.globals)) throw new Error('标签配置格式无效。')
+  const defaults = defaultCustomization()
+  function tags(value: unknown, base: Tag[]): Tag[] {
+    if (!Array.isArray(value) || value.length > 200) throw new Error('标签列表无效或超过 200 项。')
+    const seen = new Set<string>()
+    const result = value.map(v => {
+      if (!object(v) || !id(v.id) || !text(v.label) || !color(v.color) || seen.has(v.id)) throw new Error('标签名称、颜色或标识无效。')
+      seen.add(v.id)
+      return { id: v.id, label: v.label, color: v.color }
+    })
+    if (base.some(t => !seen.has(t.id))) throw new Error('不能移除内置标签。')
+    return result
+  }
+  function options(value: unknown, base: readonly StatusOption[]): StatusOption[] {
+    if (!Array.isArray(value) || value.length > 100) throw new Error('进度档位列表无效或超过 100 项。')
+    const seen = new Set<string>()
+    const result = value.map(v => {
+      if (!object(v) || !text(v.value) || seen.has(v.value) || typeof v.complete !== 'boolean' || typeof v.advances !== 'boolean' || !(typeof v.tone === 'string' && Object.hasOwn(TONE_COLORS, v.tone)) || v.color !== undefined && !color(v.color) || v.label !== undefined && !text(v.label)) throw new Error('进度档位名称、颜色或语义无效。')
+      const builtIn = base.find(o => o.value === v.value)
+      if (builtIn ? v.complete !== builtIn.complete || v.advances !== builtIn.advances || v.label !== builtIn.label : !id(v.value) || !v.value.startsWith('custom-') || !text(v.label)) throw new Error('不能改变内置状态含义，自定义状态需稳定标识。')
+      seen.add(v.value)
+      return { value: v.value, tone: v.tone, complete: v.complete, advances: v.advances, ...(v.label !== undefined ? { label: v.label } : {}), ...(v.color !== undefined ? { color: v.color } : {}) } as StatusOption
+    })
+    if (base.some(o => !seen.has(o.value))) throw new Error('不能移除内置进度档位。')
+    return result
+  }
+  return {
+    priority: tags(raw.priority, defaults.priority), difficulty: tags(raw.difficulty, defaults.difficulty),
+    stages: Object.fromEntries(STAGES.map(s => [s.key, options((raw.stages as Record<string, unknown>)[s.key], s.options)])) as Customization['stages'],
+    globals: Object.fromEntries(GLOBAL_TASKS.map(g => [g.key, options((raw.globals as Record<string, unknown>)[g.key], defaults.globals[g.key])])) as Customization['globals'],
+  }
+}
+
+export function programInfo(raw: Record<string, unknown>, config: Customization) {
+  if (!id(raw.id) || !Number.isSafeInteger(raw.serial) || (raw.serial as number) < 1 || (raw.serial as number) > 1_000_000 || !text(raw.school, 200) || !text(raw.schoolCode, 100) || !text(raw.nameZh, 500) || typeof raw.nameEn !== 'string' || raw.nameEn.length > 500 || typeof raw.url !== 'string' || raw.url.length > 2000) throw new Error('专业基础信息无效。')
+  if (raw.url) { try { if (!['https:', 'http:'].includes(new URL(raw.url).protocol)) throw new Error() } catch { throw new Error('官网链接必须是 HTTP 或 HTTPS 地址，或留空。') } }
+  if (!config.priority.some(t => t.id === raw.priority) || !config.difficulty.some(t => t.id === raw.difficultyCode) || typeof raw.difficulty !== 'string' || raw.difficulty.length > 120) throw new Error('专业引用了未知指标标签。')
+  return { id: raw.id, serial: raw.serial as number, school: raw.school, schoolCode: raw.schoolCode, nameZh: raw.nameZh, nameEn: raw.nameEn, url: raw.url, priority: raw.priority as string, difficultyCode: raw.difficultyCode as string, difficulty: raw.difficulty }
+}

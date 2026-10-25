@@ -5,15 +5,20 @@ import type { MissingItem, Program, Progress, StageKey } from '../types'
 import { Modal } from './Modal'
 import { MoneyFields } from './MoneyFields'
 import { Icon } from './Icon'
+import { useCustomization } from './CustomizationContext'
+import { optionStyle } from '../lib/customization'
+import { tr } from '../lib/i18n'
 
 export function ProgressEditor({ program, stage, onClose, onSave, readOnly = false }: { program: Program; stage: StageKey; onClose: () => void; onSave: (progress: Progress) => boolean | Promise<boolean>; readOnly?: boolean }) {
-  const config = STAGES.find(item => item.key === stage)!
+  const customization = useCustomization()
+  const base = STAGES.find(item => item.key === stage)!
+  const config = { ...base, options: customization?.stages[stage] ?? base.options }
   const [draft, setDraft] = useState(() => structuredClone(program.stages[stage]))
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   async function save(value: Progress) {
     if (readOnly || saving) return
-    const message = progressError(stage, value)
+    const message = progressError(stage, value, customization)
     if (message) { setError(message); return }
     setSaving(true)
     try {
@@ -21,17 +26,17 @@ export function ProgressEditor({ program, stage, onClose, onSave, readOnly = fal
       else setError('未能保存，请查看页面顶部的存储提示。编辑内容已保留。')
     } finally { setSaving(false) }
   }
-  return <Modal title={`${readOnly ? '查看' : '事件'} · ${config.label}`} onClose={() => { if (!saving) onClose() }} wide>
-    <div className="program-strip"><span className="mini-serial">{String(program.serial).padStart(2, '0')}</span><div><strong>{program.school}</strong><span> · {program.nameZh}</span><small>{program.nameEn}</small></div></div>
+  return <Modal title={`${tr(readOnly ? '查看' : '事件')} · ${tr(config.label)}`} onClose={() => { if (!saving) onClose() }} wide>
+    <div className="program-strip" data-verbatim><span className="mini-serial">{String(program.serial).padStart(2, '0')}</span><div><strong>{program.school}</strong><span> · {program.nameZh}</span><small>{program.nameEn}</small></div></div>
     <form onSubmit={event => { event.preventDefault(); void save(draft) }}
-      onInvalidCapture={event => { const field = event.target as HTMLInputElement; field.setCustomValidity('请填写有效的日期或非负数字。'); setError('请检查输入：日期必须有效，金额必须是非负数字。') }}
+      onInvalidCapture={event => { const field = event.target as HTMLInputElement; field.setCustomValidity(tr('请填写有效的日期或非负数字。')); setError('请检查输入：日期必须有效，金额必须是非负数字。') }}
       onInputCapture={event => { const field = event.target as HTMLInputElement; if (typeof field.setCustomValidity === 'function') field.setCustomValidity('') }}>
       {readOnly && <p className="readonly-caption">详细模式 · 只读，修改请返回并选择管理员模式。</p>}
       <fieldset className="editor-fieldset" disabled={readOnly || saving}><div className="editor-grid">
         <div className="status-picker"><div className="field-label">进度档位</div>
-          {config.options.map(option => <button key={option.value} type="button" className={`status-option tone-${option.tone} ${draft.status === option.value ? 'selected' : ''}`} aria-pressed={draft.status === option.value}
+          {config.options.map(option => <button data-verbatim={option.value.startsWith('custom-')} key={option.value} type="button" style={optionStyle(option)} className={`status-option tone-${option.tone} ${draft.status === option.value ? 'selected' : ''}`} aria-pressed={draft.status === option.value}
             onClick={() => { setDraft({ ...draft, status: option.value }); setError('') }}>
-            {draft.status === option.value && <Icon name="check" size={16} />}{option.value}
+            {draft.status === option.value && <Icon name="check" size={16} />}{option.label ?? option.value}
           </button>)}
           <button className="text-button unset-button" type="button" aria-pressed={draft.status === null} onClick={() => setDraft({ ...draft, status: null })}>{draft.status === null ? '当前：未设置' : '暂不设置状态'}</button>
           {stage === 'recommendation' && draft.status === '部分提交' && <fieldset className="missing-fields"><legend>部分提交缺少</legend>
@@ -48,7 +53,7 @@ export function ProgressEditor({ program, stage, onClose, onSave, readOnly = fal
         </div>
       </div></fieldset>
       {error && <p role="alert" className="form-error">{error}</p>}
-      {readOnly ? <div className="modal-footer"><span /><button type="button" className="button" onClick={onClose}>关闭</button></div> : <div className="modal-footer"><button type="button" className="button danger-quiet" disabled={saving} onClick={() => { if (window.confirm(`清除「${program.nameZh}」的${config.label}？将一并清除该环节日期、备注、缺少项目和金额，其他环节不受影响。`)) void save(emptyProgress(stage)) }}><Icon name="trash" size={16} />清除</button>
+      {readOnly ? <div className="modal-footer"><span /><button type="button" className="button" onClick={onClose}>关闭</button></div> : <div className="modal-footer"><button type="button" className="button danger-quiet" disabled={saving} onClick={() => { if (window.confirm(tr(`清除「${program.nameZh}」的${tr(config.label)}？将一并清除该环节日期、备注、缺少项目和金额，其他环节不受影响。`))) void save(emptyProgress(stage)) }}><Icon name="trash" size={16} />清除</button>
         <div><button type="button" className="button" disabled={saving} onClick={onClose}>取消</button><button type="submit" className="button primary" disabled={saving}><Icon name="check" size={16} />{saving ? '正在保存…' : '保存'}</button></div>
       </div>}
     </form>

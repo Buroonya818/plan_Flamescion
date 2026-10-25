@@ -4,6 +4,7 @@ import type { CloudStatus } from '../lib/cloud'
 import { createInitialData } from '../lib/domain'
 import type { ViewMode } from '../types'
 import { Icon } from './Icon'
+import { Localized } from '../lib/i18n'
 
 export function CloudModeSelector({ onSelect, onLocal }: { onSelect: (mode: ViewMode) => void; onLocal: () => void }) {
   const [status, setStatus] = useState<CloudStatus | null>(null)
@@ -40,7 +41,7 @@ export function CloudModeSelector({ onSelect, onLocal }: { onSelect: (mode: View
     finally { setBusy(false) }
   }
 
-  return <main className="mode-page"><section className="mode-panel panel" aria-labelledby="mode-title">
+  return <Localized><main className="mode-page"><section className="mode-panel panel" aria-labelledby="mode-title">
     <div className="mode-brand"><Icon name="plane" size={32} /><span>FLAMESCION · CLOUD</span></div>
     <span className="eyebrow">所有设备，共享同一份进展</span><h1 id="mode-title">选择查看模式</h1><p className="mode-intro">云端共享存档 · 管理员密码由服务器验证</p>
     {loginMode === null ? <><div className="mode-options">
@@ -59,5 +60,5 @@ export function CloudModeSelector({ onSelect, onLocal }: { onSelect: (mode: View
     {error && <p role="alert" className="form-error">{error}</p>}
     <div className="channel-controls"><span>{busy ? '正在连接云端…' : '当前：云端共享存档'}</span><button className="text-button" disabled={busy} onClick={() => void refresh()}>重新连接</button>{isLoopback() && <button className="button" disabled={busy} onClick={onLocal}>返回离线本地存档</button>}</div>
     <p className="mode-privacy"><Icon name="shield" size={14} />详细模式由独立密码保护，大字仅公开 Offer 名称、录取日期和修改时间。只有管理员可修改数据或设置查看密码。</p>
-  </section></main>
+  </section></main></Localized>
 }

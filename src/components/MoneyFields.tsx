@@ -1,12 +1,13 @@
 import { CURRENCIES } from '../data/stages'
 import { referenceCny } from '../lib/domain'
 import type { Currency, Money } from '../types'
+import { currentLocale, Localized } from '../lib/i18n'
 
-export const formatAmount = (value: number) => value.toLocaleString('zh-CN', { maximumFractionDigits: 2 })
+export const formatAmount = (value: number) => value.toLocaleString(currentLocale(), { maximumFractionDigits: 2 })
 
 export function MoneyFields({ money, onChange }: { money: Money; onChange: (money: Money) => void }) {
   const reference = referenceCny(money)
-  return <fieldset className="money-fields"><legend>金额记录</legend>
+  return <Localized><fieldset className="money-fields"><legend>金额记录</legend>
     {(['planned', 'actual'] as const).map(kind => {
       const label = kind === 'planned' ? '计划金额' : '实际金额'
       const currencyKey = kind === 'planned' ? 'plannedCurrency' : 'actualCurrency'
@@ -25,5 +26,5 @@ export function MoneyFields({ money, onChange }: { money: Money; onChange: (mone
     </label>}
     {reference !== null ? <div className="money-reference">实际人民币参考金额 <strong>{formatAmount(reference)} CNY</strong></div>
       : <p className="field-hint">{money.actual === null ? '实际付款后再记录实际金额；计划和实际的币种相互独立。' : '未填写汇率，暂不计算人民币参考金额。'}</p>}
-  </fieldset>
+  </fieldset></Localized>
 }

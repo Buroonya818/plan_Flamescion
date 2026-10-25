@@ -3,6 +3,7 @@ import { loadEnv } from 'vite'
 import type { ProxyOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import { cloudTestPlugin } from './server/test-plugin'
+import { traditionalUiPlugin } from './scripts/i18n-plugin.ts'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
@@ -20,11 +21,11 @@ export default defineConfig(({ mode }) => {
     },
   } }
   return {
-  plugins: [react(), ...(mode === 'test' && env.FLAMESCION_TEST_CLOUD === '1' ? [cloudTestPlugin()] : [])],
+  plugins: [react(), traditionalUiPlugin(), ...(mode === 'test' && env.FLAMESCION_TEST_CLOUD === '1' ? [cloudTestPlugin()] : [])],
   server: { host: '127.0.0.1', proxy, watch: { ignored: ['**/test-results/**', '**/cloud-test-results/**', '**/playwright-report/**'] } },
   preview: { host: '127.0.0.1', proxy },
   test: {
-    include: ['src/**/*.test.ts', 'server/**/*.test.ts'],
+    include: ['src/**/*.test.{ts,tsx}', 'server/**/*.test.ts'],
     environment: 'node',
   },
   }

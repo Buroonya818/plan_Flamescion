@@ -4,7 +4,7 @@ export type Tone = 'gray' | 'darkgray' | 'orange' | 'purple' | 'green' | 'yellow
 export type Currency = 'CNY' | 'HKD' | 'SGD' | 'GBP' | 'USD'
 export type SortMode = 'serial' | 'priority' | 'difficulty' | 'progress' | 'custom'
 export type ViewMode = 'detail' | 'large' | 'admin'
-export type Priority = 'A' | 'B' | 'C' | 'D' | 'E'
+export type Priority = string
 export type MissingItem = 'WM' | '实习' | '校内'
 export type GlobalKey = 'housing' | 'flight' | 'savings' | 'medical' | 'uncon' | 'visa'
 
@@ -44,19 +44,30 @@ export interface Program extends ProgramInfo {
 }
 
 export interface AppData {
-  schemaVersion: 1
+  schemaVersion: 1 | 2
   programs: Program[]
-  globals: Record<GlobalKey, boolean>
+  globals: Record<GlobalKey, boolean | string>
   sortMode: SortMode
   pinnedIds: string[]
   updatedAt: string | null
+  customization?: Customization
 }
 
 export interface StatusOption {
   value: string
+  label?: string
+  color?: string
   tone: Tone
   advances: boolean
   complete: boolean
+}
+
+export interface Tag { id: string; label: string; color: string }
+export interface Customization {
+  priority: Tag[]
+  difficulty: Tag[]
+  stages: Record<StageKey, StatusOption[]>
+  globals: Record<GlobalKey, StatusOption[]>
 }
 
 export interface StageConfig {

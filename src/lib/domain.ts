@@ -1,7 +1,8 @@
 import { PROGRAMS } from '../data/programs'
 import { CURRENCIES, GLOBAL_TASKS, SORT_OPTIONS, STAGES } from '../data/stages'
 import { STAGE_KEYS } from '../types'
-import type { AppData, Money, Program, ProgramInfo, Progress, SortMode, StageKey, StatusFilter, Task } from '../types'
+import type { AppData, Customization, Money, Program, ProgramInfo, Progress, SortMode, StageKey, StatusFilter, Task } from '../types'
+import { parseCustomization, programInfo } from './customization'
 
 export const STORAGE_KEY = 'flamescion.applications.v1'
 export const LEGACY_PROGRAM_COUNT = 20
@@ -11,7 +12,7 @@ export const emptyProgress = (stage: StageKey): Progress => ({
   ...(stage === 'admission' ? { offerDate: '' } : {}),
 })
 
-function createProgram(info: ProgramInfo): Program {
+export function createProgram(info: ProgramInfo): Program {
   return { ...info, updatedAt: null, stages: Object.fromEntries(STAGE_KEYS.map(key => [key, emptyProgress(key)])) as Program['stages'] }
 }
 
@@ -23,11 +24,11 @@ export function createInitialData(sortMode: SortMode = 'serial'): AppData {
   }
 }
 
-export function optionFor(stage: StageKey, status: string | null) {
-  return STAGES.find(config => config.key === stage)?.options.find(option => option.value === status)
+export function optionFor(stage: StageKey, status: string | null, customization?: Customization) {
+  return (customization?.stages[stage] ?? STAGES.find(config => config.key === stage)?.options)?.find(option => option.value === status)
 }
 
-export const isComplete = (stage: StageKey, status: string | null) => optionFor(stage, status)?.complete === true
+export const isComplete = (stage: StageKey, status: string | null, customization?: Customization) => optionFor(stage, status, customization)?.complete === true
 export const isBottom = (program: Program) => program.stages.admission.status === '拒信' || program.stages.decision.status === '已放弃'
 const bottomRank = (program: Program) => program.stages.admission.status === '拒信' ? 2 : program.stages.decision.status === '已放弃' ? 1 : 0
 
@@ -41,10 +42,14 @@ export const STATUS_RANKS: Record<StageKey, readonly (readonly string[])[]> = {
   decision: [['已放弃'], ['未开始'], ['计划决断'], ['已接受']],
   deposit: [['未缴纳'], ['计划缴纳'], ['已缴纳']],
 }
-const statusRank = (program: Program, key: StageKey) => STATUS_RANKS[key].findIndex(group => group.includes(program.stages[key].status ?? '')) + 1
+const statusRank = (program: Program, key: StageKey, customization?: Customization) => {
+  const status = program.stages[key].status
+  const builtIn = STATUS_RANKS[key].findIndex(group => group.includes(status ?? '')) + 1
+  return builtIn || (status && customization ? STATUS_RANKS[key].length + customization.stages[key].findIndex(o => o.value === status) + 1 : 0)
+}
 
-export function furthestStage(program: Program): number {
-  return STAGE_KEYS.reduce((rank, key, index) => optionFor(key, program.stages[key].status)?.advances ? index + 1 : rank, 0)
+export function furthestStage(program: Program, customization?: Customization): number {
+  return STAGE_KEYS.reduce((rank, key, index) => optionFor(key, program.stages[key].status, customization)?.advances ? index + 1 : rank, 0)
 }
 
 export function compareDifficulty(left: string, right: string): number {
@@ -54,28 +59,31 @@ export function compareDifficulty(left: string, right: string): number {
   return a[1].localeCompare(b[1]) || (a[2] ? Number(a[2]) : -1) - (b[2] ? Number(b[2]) : -1)
 }
 
-export function sortPrograms(programs: readonly Program[], mode: SortMode, pinnedIds: readonly string[] = []): Program[] {
+export function sortPrograms(programs: readonly Program[], mode: SortMode, pinnedIds: readonly string[] = [], customization?: Customization): Program[] {
   const pins = new Map(pinnedIds.map((id, index) => [id, index]))
   return [...programs].sort((a, b) => {
     let result = 0
-    if (mode === 'priority') result = a.priority.localeCompare(b.priority)
-    if (mode === 'difficulty') result = compareDifficulty(a.difficultyCode, b.difficultyCode)
+    const priorityOrder = () => customization ? customization.priority.findIndex(t => t.id === a.priority) - customization.priority.findIndex(t => t.id === b.priority) : a.priority.localeCompare(b.priority)
+    if (mode === 'priority') result = priorityOrder()
+    if (mode === 'difficulty') result = customization && (a.difficultyCode.startsWith('custom-') || b.difficultyCode.startsWith('custom-'))
+      ? customization.difficulty.findIndex(t => t.id === a.difficultyCode) - customization.difficulty.findIndex(t => t.id === b.difficultyCode)
+      : compareDifficulty(a.difficultyCode, b.difficultyCode)
     if (mode === 'progress') {
       result = bottomRank(a) - bottomRank(b)
-      if (!result && !isBottom(a)) result = furthestStage(b) - furthestStage(a)
+       if (!result && !isBottom(a)) result = furthestStage(b, customization) - furthestStage(a, customization)
       if (!result && !isBottom(a)) {
-        const stage = furthestStage(a)
+        const stage = furthestStage(a, customization)
         // 优先比较当前最远阶段，再往前比较；未来环节仅登记「未开始」不应盖过 Offer 等真实进展。
         const keys = stage ? STAGE_KEYS.slice(0, stage) : STAGE_KEYS
         for (const key of [...keys].reverse()) {
-          result = statusRank(b, key) - statusRank(a, key)
+          result = statusRank(b, key, customization) - statusRank(a, key, customization)
           if (result) break
         }
       }
     }
     if (mode === 'custom') {
       result = (pins.get(a.id) ?? Infinity) - (pins.get(b.id) ?? Infinity)
-      if (!result) result = a.priority.localeCompare(b.priority)
+      if (!result) result = priorityOrder()
     }
     return result || a.serial - b.serial
   })
@@ -85,16 +93,16 @@ export function filterPrograms(programs: readonly Program[], filter: StatusFilte
   return filter ? programs.filter(program => program.stages[filter.stage].status === filter.status) : [...programs]
 }
 
-export function tasksFor(programs: readonly Program[]): Task[] {
+export function tasksFor(programs: readonly Program[], customization?: Customization): Task[] {
   return programs.flatMap(program => STAGE_KEYS.flatMap(stage => {
     const task = program.stages[stage]
-    return task.date && !isComplete(stage, task.status) ? [{ programId: program.id, stage, date: task.date }] : []
+    return task.date && !isComplete(stage, task.status, customization) ? [{ programId: program.id, stage, date: task.date }] : []
   }))
 }
 
-export function statusCounts(programs: readonly Program[], stage: StageKey): Map<string | null, number> {
+export function statusCounts(programs: readonly Program[], stage: StageKey, customization?: Customization): Map<string | null, number> {
   const counts = new Map<string | null, number>([[null, 0]])
-  for (const option of STAGES.find(config => config.key === stage)!.options) counts.set(option.value, 0)
+  for (const option of customization?.stages[stage] ?? STAGES.find(config => config.key === stage)!.options) counts.set(option.value, 0)
   for (const program of programs) {
     const status = program.stages[stage].status
     counts.set(status, (counts.get(status) ?? 0) + 1)
@@ -119,17 +127,15 @@ export function movePin(ids: readonly string[], id: string, delta: -1 | 1): stri
 }
 
 export function clearApplicationProgress(data: AppData): AppData {
-  const blank = createInitialData(data.sortMode)
   const updatedAt = new Date().toISOString()
-  const existing = new Map(data.programs.map(program => [program.id, program]))
-  return { ...blank, pinnedIds: [...data.pinnedIds], updatedAt, programs: blank.programs.map(program => {
-    const previous = existing.get(program.id)!
+  return { ...data, globals: createInitialData().globals, updatedAt, programs: data.programs.map(previous => {
+    const program = createProgram(previous)
     return { ...program, updatedAt: JSON.stringify(program.stages) !== JSON.stringify(previous.stages) ? updatedAt : previous.updatedAt }
   }) }
 }
 
-export function formatUpdatedAt(value: string | null): string {
-  return value ? new Date(value).toLocaleString('zh-CN', { hour12: false }) : '尚无修改记录'
+export function formatUpdatedAt(value: string | null, locale = 'zh-CN'): string {
+  return value ? new Date(value).toLocaleString(locale, { hour12: false }) : '尚无修改记录'
 }
 
 function parseUpdatedAt(value: unknown): string | null {
@@ -169,8 +175,8 @@ const validNumber = (value: unknown): value is number | null => value === null |
 const validCurrency = (value: unknown) => CURRENCIES.some(currency => currency.value === value)
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 
-export function progressError(stage: StageKey, progress: Progress): string | null {
-  if (progress.status !== null && !optionFor(stage, progress.status)) return '无效的进度状态。'
+export function progressError(stage: StageKey, progress: Progress, customization?: Customization): string | null {
+  if (progress.status !== null && !optionFor(stage, progress.status, customization)) return '无效的进度状态。'
   if (progress.date && !isDate(progress.date)) return '请选择有效的计划日期。'
   if (stage === 'admission') {
     if (progress.offerDate !== undefined && (typeof progress.offerDate !== 'string' || progress.offerDate !== '' && !isDate(progress.offerDate))) return '请选择有效的录取日期。'
@@ -191,19 +197,26 @@ export function progressError(stage: StageKey, progress: Progress): string | nul
 
 /** 校验完成前不修改当前存档；只重建白名单字段，不信任导入对象。 */
 export function parseBackup(input: unknown): AppData {
-  if (!isObject(input) || input.schemaVersion !== 1) throw new Error('不支持的备份版本，请选择本应用导出的 JSON 文件。')
-  if (!Array.isArray(input.programs) || ![LEGACY_PROGRAM_COUNT, PROGRAMS.length].includes(input.programs.length)) {
+  if (!isObject(input) || ![1, 2].includes(input.schemaVersion as number)) throw new Error('不支持的备份版本，请选择本应用导出的 JSON 文件。')
+  const v2 = input.schemaVersion === 2
+  const customization = v2 ? parseCustomization(input.customization) : undefined
+  if (!v2 && input.customization !== undefined) throw new Error('旧版本不能包含扩展标签配置。')
+  if (!Array.isArray(input.programs) || (v2 ? input.programs.length > 1000 : ![LEGACY_PROGRAM_COUNT, PROGRAMS.length].includes(input.programs.length))) {
+    if (v2) throw new Error('专业列表无效或超过 1000 项。')
     throw new Error(`备份必须包含完整的 ${PROGRAMS.length} 个专业，或完整的旧版 ${LEGACY_PROGRAM_COUNT} 个专业。`)
   }
   // 仅允许完整的旧集合 1–20 或当前完整集合；不把任意缺项的数据当作可迁移存档。
   const expectedPrograms = input.programs.length === LEGACY_PROGRAM_COUNT ? PROGRAMS.slice(0, LEGACY_PROGRAM_COUNT) : PROGRAMS
   const ids = new Set<string>()
+  const serials = new Set<number>()
   const programs = input.programs.map((raw): Program => {
     if (!isObject(raw)) throw new Error('专业记录格式无效。')
-    const seed = expectedPrograms.find(program => program.id === raw.id)
+    const seed = v2 ? programInfo(raw, customization!) : expectedPrograms.find(program => program.id === raw.id)
     if (!seed || ids.has(seed.id)) throw new Error('备份含未知或重复的专业 ID。')
     ids.add(seed.id)
-    for (const key of Object.keys(seed) as (keyof typeof seed)[]) {
+    if (serials.has(seed.serial)) throw new Error('专业序号重复。')
+    serials.add(seed.serial)
+    for (const key of v2 ? [] : Object.keys(seed) as (keyof typeof seed)[]) {
       if (raw[key] !== seed[key]) throw new Error(`专业 ${seed.serial} 的基础信息与原始数据不一致。`)
     }
     if (!isObject(raw.stages)) throw new Error(`专业 ${seed.serial} 缺少进度数据。`)
@@ -218,7 +231,7 @@ export function parseBackup(input: unknown): AppData {
         money = { planned: m.planned, actual: m.actual, plannedCurrency: m.plannedCurrency, actualCurrency: m.actualCurrency, exchangeRate: m.exchangeRate } as Money
       } else if (value.money !== null) throw new Error('非金额环节包含了无效金额。')
       const progress = { status: value.status, date: value.date, note: value.note, missing: [...value.missing], money, ...(key === 'admission' ? { offerDate: value.offerDate === undefined ? '' : value.offerDate } : value.offerDate === undefined ? {} : { offerDate: value.offerDate }) } as Progress
-      const error = progressError(key, progress)
+      const error = progressError(key, progress, customization)
       if (error) throw new Error(`专业 ${seed.serial}：${error}`)
       stages[key] = progress
     }
@@ -227,15 +240,16 @@ export function parseBackup(input: unknown): AppData {
   if (!isObject(input.globals)) throw new Error('缺少申请后全局任务。')
   const globals = {} as AppData['globals']
   for (const task of GLOBAL_TASKS) {
-    if (typeof input.globals[task.key] !== 'boolean') throw new Error('全局任务状态无效。')
-    globals[task.key] = input.globals[task.key] as boolean
+    const value = input.globals[task.key]
+    if (typeof value !== 'boolean' && !(v2 && typeof value === 'string' && value.startsWith('custom-') && customization!.globals[task.key].some(o => o.value === value))) throw new Error('全局任务状态无效。')
+    globals[task.key] = value as boolean | string
   }
   // 同版本早期备份允许缺少排序偏好；异常偏好恢复为默认值，不影响业务数据。
   const sortMode = SORT_OPTIONS.some(option => option.value === input.sortMode) ? input.sortMode as SortMode : 'serial'
   const pinnedIds = input.pinnedIds === undefined ? [] : input.pinnedIds
   if (!Array.isArray(pinnedIds) || pinnedIds.some(id => typeof id !== 'string' || !ids.has(id)) || new Set(pinnedIds).size !== pinnedIds.length) throw new Error('自定义置顶列表包含未知或重复的专业 ID。')
   const byId = new Map(programs.map(program => [program.id, program]))
-  return { schemaVersion: 1, programs: PROGRAMS.map(seed => byId.get(seed.id) ?? createProgram(seed)), globals, sortMode, pinnedIds: [...pinnedIds], updatedAt: parseUpdatedAt(input.updatedAt) }
+  return { schemaVersion: v2 ? 2 : 1, programs: v2 ? programs : PROGRAMS.map(seed => byId.get(seed.id) ?? createProgram(seed)), globals, sortMode, pinnedIds: [...pinnedIds], updatedAt: parseUpdatedAt(input.updatedAt), ...(customization ? { customization } : {}) }
 }
 
 export interface LoadResult { data: AppData; error: string; raw: string | null }
