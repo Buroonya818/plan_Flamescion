@@ -4,7 +4,8 @@
 
 ## 当前发布与 `test` 试用边界
 
-- 本轮1.1.0已获验证通过后直接发布授权，正在发布准备；实际提交、test隔离及生产部署结果见STATE。2026-10-25已只读核验Netlify关联仓库与`repo_branch=main`、`allowed_branches=[main]`，因此推test不会触发本项目生产构建；仓库无GitHub Actions部署工作流。若今后改构建分支配置，须重新核对。
+- 1.1.0已于2026-10-25发布，应用`f7b6471`／发布提交`5244010`，Netlify Production部署`6addf6949fbea6b21adba0b6`为ready。入口`index-BlavOMMr.js`的SHA256为`209fe2bcc6e0993e6db2bc6a467cc39d0263b52a4b9b5d76036c6facff672be7`，与验收构建一致；initialized／detailPasswordSet／detailPasswordRequired均true，匿名data401，线上入口眼睛实测通过。
+- 已只读核验关联仓库与`repo_branch=main`、`allowed_branches=[main]`；test先推送后旧生产ID／资产哈希／401都不变。仓库无GitHub Actions部署工作流。若今后改构建分支配置，须重新核对；应用数据库仍不因分支自动隔离。
 - 访问密码新增可选开关，**部署默认保留开启**：旧库缺字段也按开启。只有管理员用管理密码保存并确认公开风险后才关闭；关闭将允许匿名读取完整进度、备注、金额和备份，写入始终管理认证。重新开启需先设查看密码，并轮换查看epoch。不把生产网站作为关闭开关的测试环境。
 
 - Phase12已于2026-10-25按用户授权合并／推送main（应用提交`c3852ca`）并部署，Netlify deploy ID为`6addc885a0de37f9dabe494a`。生产入口`index-Cq7N_wPL.js`的SHA-256与验收构建一致；status仍initialized=true、detailPasswordSet=true，匿名data返回401。
