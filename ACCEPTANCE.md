@@ -1,8 +1,8 @@
 # 测试验收与发布记录
 
-## 当前发布：Phase13 / 1.2.0（已验收，部署记录见 STATE）
+## 当前发布：Phase13 / 1.2.0（已验收并上线）
 
-重设计及实现位于`test`，本轮不提交／推送、不合main、不部署，不操作生产初始化／密码／档案。下方1.1.0的发布授权与“账号暂停”仅为历史，不延伸到本轮。
+用户已验收1.2.0并授权提交test、推main及部署。代码已推送两分支并部署到现有Netlify站点。**账号层默认关闭**：本次未设置`FLAMESCION_ACCOUNTS=1`，未启用初始化令牌，未迁移真实存档、未设置真实密码；现有1.1.0云库和单存档入口保持原行为。
 
 ### 功能与安全验收
 
@@ -29,11 +29,11 @@
 | Functions／静态包、真实回环代理 | 通过；无测试凭据／私人JSON／服务端适配器泄漏，双Cookie安全代理回归通过 |
 | 最终dist生产预览 | 通过；隔离profile关闭重开后密码／进度／任务／排序／置顶／时间持久化，背景加载 |
 | 截图复核 | 已实际查看account-test-results/kiana-workspace.png、account-de-mobile.png、viewer-settings-password-hidden.png及viewer-settings-password-visible.png |
-| 生产只读核验 | 首页200；仍为index-BlavOMMr.js及已接受1.1.0的SHA256，初始化／查看密码／保护均true，匿名data401；生产写入0 |
+| 生产部署与只读核验 | Production部署`6ade14fefcefef4f46fc542c`已live；首页200，入口index-D-oI2pho.js，SHA256 `3a13f79993b9847ab187f977cae4b7465f1bf6ad20f5115052d2836434184478`，与本地dist一致；initialized／detailPasswordSet／detailPasswordRequired均true，匿名data401；account-status返回`enabled:false`，账号层未启用；生产写入0 |
 
 首轮多套并行导致真实PBKDF2超时，分批重跑后全部通过，没有降低迭代或增加本轮超时预算。修复了Gateway故障时仅本机返回离线的入口和版本测试定位；繁中断言按现有OpenCC输出“賬號登錄”核对。已有npm home／Vite未来loader警告，以及当前主JS超过500kB的非阻塞包体警告保留，未用隐藏警告替代优化或测试。
 
-手动试用与密码设置见`ACCOUNT_MAINTENANCE.md`；使用5175隔离服务，不连接生产、不读取日常浏览器存档。无真实默认密码，无子agent，无新增常驻服务。隔离测试不等于真实迁移／线上账号已创建，正式部署须用户另行批准。
+手动试用与密码设置见`ACCOUNT_MAINTENANCE.md`；使用5175隔离服务，不连接生产、不读取日常浏览器存档。无真实默认密码，无子agent，无新增常驻服务。账号功能虽已随1.2.0部署，但线上默认关闭；真实迁移／初始化仍待用户手动批准执行。
 
 ## 当前发布：Phase14.4 / 1.1.0（已上线）
 

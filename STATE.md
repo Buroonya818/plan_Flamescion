@@ -7,10 +7,10 @@
 | 项目 | 当前记录 |
 |---|---|
 | 最近更新 | 2026-10-25 |
-| 当前阶段 | Phase13.7：1.2.0验收发布（账号层默认关闭） |
-| 阶段状态 | 用户已验收并授权提交test、快进main及部署；真实账号迁移仍待所有者手动执行 |
-| 当前断点 | 1.2.0发布内容准备完成：版本／lock／公开说明／README／CHANGELOG已更新；最终172/172单测、build通过（index-D-oI2pho.js 536.22kB／gzip171.70kB），待提交／推送／main合并与Netlify部署 |
-| 下一步骤 | 审计暂存内容→提交并推test→快进main推送→Netlify Production部署→只读核验首页／资产／匿名401与账号开关默认关闭→回填发布记录 |
+| 当前阶段 | Phase13.8：1.2.0已发布（账号层默认关闭） |
+| 阶段状态 | 用户已验收并授权；test／main已推送，Production部署完成并只读核验；真实账号迁移仍待所有者手动执行 |
+| 当前断点 | 应用提交ab75782已推test→main；Netlify Production部署6ade14fefcefef4f46fc542c live。首页200、index-D-oI2pho.js、SHA256 3a13f...4478与本地一致；原库初始化／查看密码／保护均true，匿名data401；account-status enabled:false，账号层未启用，生产写入0 |
+| 下一步骤 | 回填发布文档并同步两分支；用户刷新正式站点即可继续原单存档使用。账号启用／真实Kiana迁移须另行批准并手动初始化 |
 | 是否已开始开发 | 是 |
 | 是否已有可运行项目 | 有；完整应用、生产构建、单元测试、浏览器测试与文档齐备 |
 | 当前阻塞 | 代码开发无阻塞；真实Kiana绑定、test副本和admin密码需用户在后续初始化向导手动执行，不在生产测试 |
@@ -205,6 +205,10 @@
 - 本次部署只更新代码，账号层由`FLAMESCION_ACCOUNTS=1`显式启用；默认不设置该变量，现有1.1.0云库、模式入口及查看保护继续按原单存档逻辑运行。真实Kiana绑定、test复制、admin及其余密码仍未执行。
 - 发布前最终验证：npm test **172/172**、build/typecheck通过（index-D-oI2pho.js 536.22kB／gzip171.70kB）；版本元数据变更前已通过53/53本地、13/13云端、9/9账号浏览器与cloud-build／preview／账号重启持久化。
 - 待执行：暂存审计、commit、推test、main快进、Netlify Production部署与只读核验；结果将回填。
+- 已完成：发布提交**ab75782**（44 files，+2069/−128）先推test，再main快进并推送成功；无force push。Netlify CLI目标项目与siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`核对一致，Production部署**6ade14fefcefef4f46fc542c**成功live。
+- 线上只读核验：首页200、入口index-D-oI2pho.js、SHA256 `3a13f79993b9847ab187f977cae4b7465f1bf6ad20f5115052d2836434184478`与本地dist一致；initialized／detailPasswordSet／detailPasswordRequired均true，匿名data401；account-status `enabled:false`，账号层未启用。没有读取业务明细、没有登录生产管理员、没有写入或迁移真实数据、没有设置密码。
+- 线上继续为1.1.0单存档行为，但界面版本为1.2.0；启用账号须在Netlify设置`FLAMESCION_ACCOUNTS=1`与`ACCOUNT_SETUP_TOKEN`，再执行所有者初始化。本次刻意未设置这两个变量，避免未迁移档案被锁定或误建空账号。
+- 最终本地验证：npm test **172/172**、build/typecheck通过（index-D-oI2pho.js 536.22kB／gzip171.70kB）、test:cloud-build通过；版本变更前已通过53本地／13云端／9账号浏览器及preview／账号重启。保留既有包体警告。
 
 ### 2026-10-25 — Phase13.7 / 查看密码设置修复
 
