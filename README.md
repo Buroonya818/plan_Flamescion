@@ -1,4 +1,4 @@
-# Flamescion · 留学申请规划（云端共享／离线本地）
+# Plan_Flamescion · 留学申请规划（云端共享／离线本地）
 
 <p align="center">
   <a href="https://app.netlify.com/projects/kiana-planflamescion-applymaster/deploys"><img alt="Netlify deploy status" src="https://api.netlify.com/api/v1/badges/b4ce07ff-8563-4765-8e88-077edea2cff1/deploy-status"></a>
@@ -20,7 +20,7 @@
   <span style="font-size: 22px; font-weight: bold; font-style: italic;">
     ——琪亚娜·卡斯兰娜
   </span>
-</div>
+  <br><br>
 </div>
 
 React + TypeScript + Vite 构建的五语言申请工作台。测试版可在高级管理员模式增删／配置；全新使用时所有申请状态、日期、备注和金额从空白开始，不包含演示进度。
