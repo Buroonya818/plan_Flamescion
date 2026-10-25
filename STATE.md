@@ -9,11 +9,11 @@
 | 最近更新 | 2026-10-25 |
 | 当前阶段 | Phase12 发布；Phase14 管理员说明／录取模式更名／版本记录准备；Phase13账号暂停 |
 | 阶段状态 | 用户已验收Phase12并授权提交main及部署；新增三项仅在test开发验收 |
-| 当前断点 | 已完整复读规则／PLAN／STATE，核对工作区为上一轮未提交的test、origin/main仍6284933；Git fetch成功。Netlify本机已链接既有site，公开status显示已初始化且查看密码已设置 |
-| 下一步骤 | 先验证／审计并提交Phase12，快进main并推送；核对Netlify身份和站点后部署完整前后端。然后回test实现Phase14，不上线新增功能 |
+| 当前断点 | 应用提交c3852ca已上线，deploy6addc885a0de37f9dabe494a；首页／JS哈希／原云库状态／匿名详细401已核验；补发布文档后回test |
+| 下一步骤 | 发布核验文档提交main后，切test快进并实现Phase14三项；不部署新增功能 |
 | 是否已开始开发 | 是 |
 | 是否已有可运行项目 | 有；完整应用、生产构建、单元测试、浏览器测试与文档齐备 |
-| 当前阻塞 | Git可用；Netlify身份／部署权限待检查；不读取私人备份或重新初始化云库 |
+| 当前阻塞 | 无；生产发布成功，不读取私人备份／业务明细，不重新初始化云库 |
 | 当前本地预览 | 本轮测试临时服务均由脚本回收，不启停用户自管进程；无agent常驻预览 |
 
 **执行边界：用户已明确授权 Phase 10 云端数据库与管理员密码上云，覆盖原「不新增后端」限制。保留已有素材／私人备份／旧浏览器存档；不向生产库写测试数据，不擅自创建收费资源。没有子 agent 委派授权，不启动子 agent。**
@@ -196,6 +196,8 @@
 - 已读取Netlify链接的siteId（非秘密），只读公开status返回initialized=true、detailPasswordSet=true；没有读取业务明细、密码或私人JSON，没有调用生产写接口。尚未部署，身份待CLI确认。
 - PLAN已写发布／测试分离和Phase14细则；不将新三项夹带进本次已验收发布。当前无子agent或后台服务。
 - 已通过现有Netlify CLI登录确认目标项目名／URL／siteId均匹配既有站点；未输出或写入令牌，未新增site。重新执行Phase12 `npm run build`、`npm test`133/133与diff空白检查通过；构建hash仍为index-Cq7N_wPL.js，应用源码未夹带本轮新功能。
+- 已审计36个暂存源码／测试／文档文件，未含私人路径或高置信令牌模式；提交c3852ca，main快进合并并推送，远程哈希一致。Netlify CLI按Production构建并上传完整前端与planner Function，部署6addc885a0de37f9dabe494a已live，没有新增site、初始化、改密或业务写入。
+- 生产只读核验：首页200，入口index-Cq7N_wPL.js，SHA256为a54564fba0f26f9837757c48464660cf1215537c059a82bff706906557feab53，与本地一致；status仍initialized=true、detailPasswordSet=true；匿名data为401。未获取申请明细。当前补发布文档，随后切test开发，不夹带新增功能上线。
 
 ### 2026-10-25 — Phase 12 / Step 12.6 最终交付
 
