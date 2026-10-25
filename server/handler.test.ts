@@ -1,0 +1,280 @@
+import { describe, expect, it } from 'vitest'
+import { COOKIE_NAME, VIEWER_COOKIE_NAME, createHandler, PLANNER_KEY, SITE_ORIGIN } from './handler'
+import { MemoryRepository } from './testing'
+import { createInitialData } from '../src/lib/domain'
+import { createCredential } from '../src/lib/auth'
+
+const token = 'test-initialization-token-not-production-00001'
+const password = 'test-shared-password'
+const context = { ip: 'test-ip', production: true }
+type Handler = ReturnType<typeof createHandler>
+function call(handler: Handler, action: string, method = 'GET', body?: unknown, cookie = '', extraHeaders: Record<string, string> = {}, ctx = context) {
+  return handler(new Request(`${SITE_ORIGIN}/api/cloud?action=${action}`, { method, headers: { origin: SITE_ORIGIN, 'content-type': 'application/json', cookie, ...extraHeaders }, body: body === undefined ? undefined : JSON.stringify(body) }), ctx)
+}
+async function initialized() {
+  const repo = new MemoryRepository()
+  let now = Date.parse('2026-10-25T00:00:00.000Z')
+  const handler = createHandler(repo, { setupToken: token, now: () => now })
+  const data = createInitialData('custom')
+  data.pinnedIds = ['program-022']
+  data.programs[21].stages.admission.status = 'Offer'
+  data.programs[21].stages.admission.note = 'private note not for offers API'
+  data.programs[0].stages.fee.money!.planned = 1234.56
+  const credential = await createCredential(password)
+  const response = await call(handler, 'bootstrap', 'POST', { setupToken: token, credential, data, publicReadConfirmed: true })
+  expect(response.status).toBe(201)
+  const cookie = response.headers.get('set-cookie')!.split(';')[0]
+  const snapshot = await response.json()
+  return { repo, handler, cookie, credential, snapshot, setNow: (value: number) => { now = value } }
+}
+
+describe('云端初始化与公开读取', () => {
+  it('未初始化不创建数据，不接受任意访客抢先设置密码', async () => {
+    const repo = new MemoryRepository()
+    const handler = createHandler(repo, { setupToken: token })
+    expect(await (await call(handler, 'status')).json()).toEqual({ initialized: false, authenticated: false, detailPasswordSet: false, setupAvailable: true })
+    expect((await call(handler, 'data')).status).toBe(409)
+    expect(repo.entries.size).toBe(0)
+    expect((await call(handler, 'bootstrap', 'POST', { setupToken: 'wrong' })).status).toBe(403)
+    expect(await repo.read(PLANNER_KEY)).toBeNull()
+    const missingConfig = createHandler(repo)
+    expect((await call(missingConfig, 'bootstrap', 'POST', {})).status).toBe(503)
+  })
+  it('迁移保留全部数据和原密码，公开接口与申请备份均无密码派生值或会话', async () => {
+    const { handler, cookie, credential, snapshot } = await initialized()
+    const response = await call(handler, 'data', 'GET', undefined, cookie)
+    const body = await response.json()
+    expect(body.data).toEqual(snapshot.data)
+    expect(body.data.programs[0].stages.fee.money.planned).toBe(1234.56)
+    expect(body.data.pinnedIds).toEqual(['program-022'])
+    expect(JSON.stringify(body)).not.toContain(credential.hash)
+    expect(JSON.stringify(body)).not.toContain('credential')
+    expect(JSON.stringify(body)).not.toContain(cookie)
+    expect(response.headers.get('cache-control')).toBe('no-store')
+    expect((await call(handler, 'login', 'POST', { password })).status).toBe(200)
+    expect((await call(handler, 'login', 'POST', { password: 'incorrect' })).status).toBe(401)
+  })
+  it('大字 API 不包含备注、金额、日期、全局任务等私有细节', async () => {
+    const { handler } = await initialized()
+    const body = await (await call(handler, 'offers')).json()
+    expect(JSON.stringify(body)).not.toContain('private note')
+    expect(JSON.stringify(body)).not.toContain('1234.56')
+    expect(body.data.programs.filter((p: { stages: { admission: { status: string } } }) => p.stages.admission.status === 'Offer')).toHaveLength(1)
+    expect(Object.values(body.data.globals)).toEqual([false, false, false, false, false, false])
+  })
+  it('再次迁移拒绝，云端与本地差异不被静默覆盖', async () => {
+    const { handler, snapshot, cookie } = await initialized()
+    expect((await call(handler, 'bootstrap', 'POST', { setupToken: token, data: createInitialData() })).status).toBe(409)
+    expect((await (await call(handler, 'data', 'GET', undefined, cookie)).json()).data).toEqual(snapshot.data)
+  })
+  it('并发首次初始化只有一个成功，另一请求不得覆盖', async () => {
+    const repo = new MemoryRepository()
+    const handler = createHandler(repo, { setupToken: token })
+    const credential = await createCredential(password)
+    const body = { setupToken: token, credential, data: createInitialData(), publicReadConfirmed: true }
+    const results = await Promise.all([call(handler, 'bootstrap', 'POST', body), call(handler, 'bootstrap', 'POST', body)])
+    expect(results.map(response => response.status).sort()).toEqual([201, 409])
+  })
+  it('所有者也需确认公开读取，非法数据不得部分迁移', async () => {
+    const repo = new MemoryRepository()
+    const handler = createHandler(repo, { setupToken: token })
+    const credential = await createCredential(password)
+    expect((await call(handler, 'bootstrap', 'POST', { setupToken: token, credential, data: createInitialData() })).status).toBe(400)
+    expect((await call(handler, 'bootstrap', 'POST', { setupToken: token, credential, data: {}, publicReadConfirmed: true })).status).toBe(400)
+    expect(await repo.read(PLANNER_KEY)).toBeNull()
+  })
+})
+
+describe('详细模式独立密码与角色隔离', () => {
+  const viewPassword = 'independent-viewer-password'
+  async function withViewer() {
+    const base = await initialized()
+    const result = await call(base.handler, 'detail-password', 'POST', { adminPassword: password, newPassword: viewPassword }, base.cookie)
+    expect(result.status).toBe(200)
+    const login = await call(base.handler, 'detail-login', 'POST', { password: viewPassword })
+    expect(login.status).toBe(200)
+    return { ...base, viewer: login.headers.get('set-cookie')!.split(';')[0] }
+  }
+  it('旧库无查看密码时关闭匿名读取，管理员可设置且数据原文不因读取改写', async () => {
+    const { handler, repo, cookie, snapshot } = await initialized()
+    const entry = repo.entries.get(PLANNER_KEY)!
+    const legacy = structuredClone(entry.data) as Record<string, unknown>
+    delete legacy.viewerCredential; delete legacy.viewerEpoch
+    repo.entries.set(PLANNER_KEY, { ...entry, data: legacy })
+    expect((await call(handler, 'data')).status).toBe(401)
+    expect((await call(handler, 'detail-login', 'POST', { password })).status).toBe(403)
+    expect((await (await call(handler, 'data', 'GET', undefined, cookie)).json()).data).toEqual(snapshot.data)
+    expect(repo.entries.get(PLANNER_KEY)?.data).toEqual(legacy)
+    expect((await call(handler, 'detail-password', 'POST', { adminPassword: password, newPassword: viewPassword }, cookie)).status).toBe(200)
+    expect((await (await call(handler, 'status')).json()).detailPasswordSet).toBe(true)
+  })
+  it('两种密码互不通用，查看会话不能编辑／改密，替换 Cookie 名也不能提权', async () => {
+    const { handler, viewer, snapshot } = await withViewer()
+    expect((await call(handler, 'detail-login', 'POST', { password })).status).toBe(401)
+    expect((await call(handler, 'login', 'POST', { password: viewPassword })).status).toBe(401)
+    const read = await (await call(handler, 'data', 'GET', undefined, viewer)).json()
+    expect(read.data).toEqual(snapshot.data)
+    expect(read.authenticated).toBe(false)
+    expect((await call(handler, 'save', 'PUT', snapshot, viewer)).status).toBe(401)
+    expect((await call(handler, 'password', 'POST', { oldPassword: password, newPassword: viewPassword }, viewer)).status).toBe(401)
+    expect((await call(handler, 'detail-password', 'POST', { adminPassword: password, newPassword: 'other-password' }, viewer)).status).toBe(401)
+    expect((await call(handler, 'save', 'PUT', snapshot, viewer.replace(VIEWER_COOKIE_NAME, COOKIE_NAME))).status).toBe(401)
+  })
+  it('只有管理员可设置，不允许查看／管理密码相同；修改查看密码只失效查看角色', async () => {
+    const { handler, cookie, viewer, snapshot } = await withViewer()
+    expect((await call(handler, 'detail-password', 'POST', { adminPassword: 'wrong-password', newPassword: 'another-viewer-password' }, cookie)).status).toBe(401)
+    expect((await call(handler, 'detail-password', 'POST', { adminPassword: password, newPassword: password }, cookie)).status).toBe(400)
+    expect((await call(handler, 'password', 'POST', { oldPassword: password, newPassword: viewPassword }, cookie)).status).toBe(400)
+    expect((await call(handler, 'detail-password', 'POST', { adminPassword: password, newPassword: 'updated-viewer-password' }, cookie)).status).toBe(200)
+    expect((await call(handler, 'data', 'GET', undefined, viewer)).status).toBe(401)
+    expect((await call(handler, 'detail-login', 'POST', { password: viewPassword })).status).toBe(401)
+    expect((await call(handler, 'detail-login', 'POST', { password: 'updated-viewer-password' })).status).toBe(200)
+    expect((await (await call(handler, 'data', 'GET', undefined, cookie)).json()).data).toEqual(snapshot.data)
+  })
+  it('查看登出和过期后拒绝读取，管理员会话不受查看登出影响', async () => {
+    const { handler, cookie, viewer, setNow } = await withViewer()
+    expect((await call(handler, 'detail-logout', 'POST', {}, `${cookie}; ${viewer}`)).headers.get('set-cookie')).toContain(VIEWER_COOKIE_NAME)
+    expect((await call(handler, 'data', 'GET', undefined, viewer)).status).toBe(401)
+    expect((await call(handler, 'data', 'GET', undefined, cookie)).status).toBe(200)
+    const login = await call(handler, 'detail-login', 'POST', { password: viewPassword })
+    const next = login.headers.get('set-cookie')!.split(';')[0]
+    setNow(Date.parse('2026-10-26T00:00:00.000Z'))
+    expect((await call(handler, 'data', 'GET', undefined, next)).status).toBe(401)
+  })
+  it('管理员改密不替换查看密码或查看会话，两角色仍独立', async () => {
+    const { handler, cookie, viewer, snapshot } = await withViewer()
+    const result = await call(handler, 'password', 'POST', { oldPassword: password, newPassword: 'new-independent-admin-password' }, cookie)
+    expect(result.status).toBe(200)
+    expect((await call(handler, 'data', 'GET', undefined, cookie)).status).toBe(401)
+    expect((await (await call(handler, 'data', 'GET', undefined, viewer)).json()).data).toEqual(snapshot.data)
+    expect((await call(handler, 'detail-login', 'POST', { password: viewPassword })).status).toBe(200)
+  })
+  it('查看登录也受独立持久限速，凭据不泄露，大字仍可匿名读取', async () => {
+    const { handler, cookie, viewer, repo } = await withViewer()
+    const raw = repo.entries.get(PLANNER_KEY)!.data as { viewerCredential: { hash: string } }
+    const data = await (await call(handler, 'data', 'GET', undefined, viewer)).text()
+    expect(data).not.toContain(raw.viewerCredential.hash)
+    const offers = await call(handler, 'offers')
+    expect(offers.status).toBe(200)
+    expect(await offers.text()).not.toContain(raw.viewerCredential.hash)
+    // One successful detail login already consumed one attempt in this window.
+    for (let count = 0; count < 19; count++) expect((await call(handler, 'detail-login', 'POST', { password: 'wrong-view-password' })).status).toBe(401)
+    expect((await call(handler, 'detail-login', 'POST', { password: viewPassword })).status).toBe(429)
+    expect((await call(handler, 'data', 'GET', undefined, cookie)).status).toBe(200)
+  })
+  it('录取日期独立于计划日期保存并进入公开 Offer 投影，非法日期拒绝覆盖', async () => {
+    const { handler, cookie, snapshot } = await initialized()
+    const next = structuredClone(snapshot.data)
+    next.programs[21].stages.admission.date = '2027-01-01'
+    next.programs[21].stages.admission.offerDate = '2026-10-20'
+    const result = await (await call(handler, 'save', 'PUT', { data: next, revision: snapshot.revision }, cookie)).json()
+    const safe = await (await call(handler, 'offers')).json()
+    expect(safe.data.programs[21].stages.admission.offerDate).toBe('2026-10-20')
+    expect(safe.data.programs[21].stages.admission.date).toBe('')
+    next.programs[21].stages.admission.offerDate = '2026-02-30'
+    expect((await call(handler, 'save', 'PUT', { data: next, revision: result.revision }, cookie)).status).toBe(400)
+    expect((await (await call(handler, 'offers')).json()).data.programs[21].stages.admission.offerDate).toBe('2026-10-20')
+  })
+})
+
+describe('服务端权限与会话', () => {
+  it('未登录和伪造 Cookie 不能写入，即使绕过前端只读按钮', async () => {
+    const { handler, snapshot } = await initialized()
+    const body = { data: createInitialData(), revision: snapshot.revision }
+    expect((await call(handler, 'save', 'PUT', body)).status).toBe(401)
+    expect((await call(handler, 'save', 'PUT', body, `${COOKIE_NAME}=${'a'.repeat(64)}`)).status).toBe(401)
+    expect((await call(handler, 'password', 'POST', { oldPassword: password, newPassword: password })).status).toBe(401)
+  })
+  it('Cookie 为不透明 Secure HttpOnly SameSite=Strict；服务端仅保留令牌哈希', async () => {
+    const { handler, repo } = await initialized()
+    const response = await call(handler, 'login', 'POST', { password })
+    const header = response.headers.get('set-cookie')!
+    expect(header).toContain('HttpOnly'); expect(header).toContain('Secure'); expect(header).toContain('SameSite=Strict')
+    const cookie = header.split(';')[0]
+    const rawToken = cookie.split('=')[1]
+    expect(rawToken).toMatch(/^[a-f0-9]{64}$/)
+    expect([...repo.entries.keys()].join()).not.toContain(rawToken)
+    expect(JSON.stringify([...repo.entries.values()])).not.toContain(rawToken)
+    expect((await (await call(handler, 'status', 'GET', undefined, cookie)).json()).authenticated).toBe(true)
+  })
+  it('登出后旧令牌不能继续写入；过期也不能写入', async () => {
+    const { handler, cookie, snapshot, setNow } = await initialized()
+    expect((await call(handler, 'logout', 'POST', {}, cookie)).headers.get('set-cookie')).toContain('Max-Age=0')
+    expect((await call(handler, 'save', 'PUT', snapshot, cookie)).status).toBe(401)
+    const login = await call(handler, 'login', 'POST', { password })
+    const nextCookie = login.headers.get('set-cookie')!.split(';')[0]
+    setNow(Date.parse('2026-10-26T00:00:00.000Z'))
+    expect((await call(handler, 'save', 'PUT', snapshot, nextCookie)).status).toBe(401)
+  })
+  it('旧密码错误不改密；改密后所有旧设备会话失效，新密码全站可用', async () => {
+    const { handler, cookie, snapshot } = await initialized()
+    expect((await call(handler, 'password', 'POST', { oldPassword: 'wrong-password', newPassword: 'new-strong-password' }, cookie)).status).toBe(401)
+    const response = await call(handler, 'password', 'POST', { oldPassword: password, newPassword: 'new-strong-password' }, cookie)
+    expect(response.status).toBe(200)
+    expect((await call(handler, 'save', 'PUT', snapshot, cookie)).status).toBe(401)
+    expect((await call(handler, 'login', 'POST', { password })).status).toBe(401)
+    expect((await call(handler, 'login', 'POST', { password: 'new-strong-password' })).status).toBe(200)
+    const next = await call(handler, 'data', 'GET', undefined, response.headers.get('set-cookie')!.split(';')[0])
+    expect((await next.json()).data).toEqual(snapshot.data)
+  })
+  it('来源、方法、JSON 格式及部署环境均验证，预览不写生产库', async () => {
+    const { handler, cookie, snapshot } = await initialized()
+    expect((await call(handler, 'save', 'PUT', snapshot, cookie, { origin: 'https://attacker.invalid' })).status).toBe(403)
+    expect((await call(handler, 'save', 'PUT', snapshot, cookie, { origin: 'null' })).status).toBe(403)
+    expect((await call(handler, 'save', 'POST', snapshot, cookie)).status).toBe(405)
+    expect((await call(handler, 'save', 'PUT', snapshot, cookie, { 'content-type': 'text/plain' })).status).toBe(415)
+    expect((await call(handler, 'save', 'PUT', snapshot, cookie, {}, { ...context, production: false })).status).toBe(403)
+    expect((await call(handler, 'unknown')).status).toBe(404)
+    expect((await call(handler, 'login', 'POST', { password }, '', { 'content-length': String(6 * 1024 * 1024) })).status).toBe(413)
+  })
+  it('登录次数跨 handler 实例持久化并限速，不能用无服务器冷启动绕过', async () => {
+    const { handler, repo } = await initialized()
+    for (let i = 0; i < 20; i++) expect((await call(handler, 'login', 'POST', { password: 'bad-password' })).status).toBe(401)
+    const other = createHandler(repo, { now: () => Date.parse('2026-10-25T00:00:00.000Z') })
+    expect((await call(other, 'login', 'POST', { password })).status).toBe(429)
+    expect((await call(other, 'login', 'POST', { password }, '', {}, { ...context, ip: 'another-ip' })).status).toBe(200)
+  })
+})
+
+describe('条件写入与数据保护', () => {
+  it('服务端记录真实业务时间，排序／重复保存不更新时间，非法数据不覆盖', async () => {
+    const { handler, cookie, snapshot } = await initialized()
+    const next = structuredClone(snapshot.data)
+    next.programs[0].stages.ps.status = 'PS完成'
+    next.programs[0].updatedAt = '2099-01-01T00:00:00.000Z'
+    next.updatedAt = '2099-01-01T00:00:00.000Z'
+    const saved = await (await call(handler, 'save', 'PUT', { data: next, revision: snapshot.revision }, cookie)).json()
+    expect(saved.data.updatedAt).toBe('2026-10-25T00:00:00.000Z')
+    expect(saved.data.programs[0].updatedAt).toBe(saved.data.updatedAt)
+    expect(saved.data.programs[21].updatedAt).toBeNull()
+    const sorted = structuredClone(saved.data); sorted.sortMode = 'difficulty'
+    const sortResult = await (await call(handler, 'save', 'PUT', { data: sorted, revision: saved.revision }, cookie)).json()
+    expect(sortResult.data.updatedAt).toBe(saved.data.updatedAt)
+    const repeat = await (await call(handler, 'save', 'PUT', sortResult, cookie)).json()
+    expect(repeat.revision).toBe(sortResult.revision)
+    const bad = structuredClone(repeat.data); bad.programs.pop()
+    expect((await call(handler, 'save', 'PUT', { data: bad, revision: repeat.revision }, cookie)).status).toBe(400)
+    expect((await (await call(handler, 'data', 'GET', undefined, cookie)).json()).data).toEqual(repeat.data)
+  })
+  it('并发管理员只有一个条件写入成功，导入／清空也不能越过旧版本保护', async () => {
+    const { handler, cookie, snapshot } = await initialized()
+    const one = structuredClone(snapshot.data); one.globals.housing = true
+    const two = structuredClone(snapshot.data); two.globals.visa = true
+    const results = await Promise.all([call(handler, 'save', 'PUT', { data: one, revision: snapshot.revision }, cookie), call(handler, 'save', 'PUT', { data: two, revision: snapshot.revision }, cookie)])
+    expect(results.map(response => response.status).sort()).toEqual([200, 409])
+    expect((await call(handler, 'save', 'PUT', { data: createInitialData(), revision: snapshot.revision, replace: true }, cookie)).status).toBe(409)
+  })
+  it('损坏存储和服务异常不回退为空库、不返回凭据或 SDK 私密错误', async () => {
+    const { repo, handler, cookie, snapshot, credential } = await initialized()
+    repo.failWrites = true
+    const next = structuredClone(snapshot.data); next.globals.visa = true
+    const failed = await call(handler, 'save', 'PUT', { data: next, revision: snapshot.revision }, cookie)
+    expect(failed.status).toBe(503)
+    expect(await failed.text()).not.toContain(credential.hash)
+    const entry = repo.entries.get(PLANNER_KEY)!
+    repo.entries.set(PLANNER_KEY, { ...entry, data: { version: 99 } })
+    expect((await call(handler, 'data')).status).toBe(503)
+    expect((await call(handler, 'bootstrap', 'POST', {})).status).toBe(503)
+    expect(repo.entries.get(PLANNER_KEY)?.data).toEqual({ version: 99 })
+  })
+})

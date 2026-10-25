@@ -1,0 +1,78 @@
+import { useState } from 'react'
+import { GLOBAL_TASKS, STAGES } from '../data/stages'
+import { localDate, monthDays, optionFor, statusCounts } from '../lib/domain'
+import type { AppData, GlobalKey, Program, StageKey, StatusFilter, Task } from '../types'
+import { StatusBadge } from './Badges'
+import { Icon } from './Icon'
+import { Modal } from './Modal'
+
+export function Overview({ programs, tasks }: { programs: Program[]; tasks: Task[] }) {
+  const stats = [
+    { label: 'PS 已完成', value: programs.filter(p => p.stages.ps.status === 'PS完成').length, tone: 'purple', unit: '份文书', icon: 'edit' },
+    { label: '网申已递交', value: programs.filter(p => p.stages.application.status === '已递交').length, tone: 'blue', unit: '个申请', icon: 'plane' },
+    { label: '已获得 Offer', value: programs.filter(p => p.stages.admission.status === 'Offer').length, tone: 'green', unit: '个好消息', icon: 'spark' },
+    { label: '待办任务', value: tasks.length, tone: 'orange', unit: '项已安排', icon: 'calendar' },
+  ] as const
+  const submitted = stats[1].value
+  return <section className="panel overview-panel" aria-labelledby="overview-heading">
+    <div className="section-heading"><h2 id="overview-heading"><Icon name="chart" />申请总览</h2><span className="subtle-label">你的目标，一目了然</span></div>
+    <div className="overview-hero"><div><span className="hero-label">目标申请专业</span><div className="hero-number">{programs.length}<span>个</span></div><span className="hero-caption">跨越 {new Set(programs.map(p => p.school)).size} 所院校，奔赴下一段旅程</span></div><div className="hero-symbol"><Icon name="plane" size={42} /></div></div>
+    <div className="overview-stats">{stats.map(stat => <div className={`stat-card stat-${stat.tone}`} key={stat.label}><span className="stat-icon"><Icon name={stat.icon} size={17} /></span><span className="stat-label">{stat.label}</span><div className="stat-number">{stat.value}<small>{stat.unit}</small></div></div>)}</div>
+    <div className="overview-progress"><div><span>网申递交情况</span><strong>{submitted} / {programs.length}</strong></div><div className="track"><span style={{ width: `${submitted / programs.length * 100}%` }} /></div><p>不必一步到位，每一次推进都值得记录。</p></div>
+  </section>
+}
+
+export function TaskCalendar({ tasks, programs, onOpen, readOnly = false }: { tasks: Task[]; programs: Program[]; onOpen: (id: string, stage: StageKey) => void; readOnly?: boolean }) {
+  const [month, setMonth] = useState(() => { const now = new Date(); return { year: now.getFullYear(), month: now.getMonth() } })
+  const [selectedDate, setSelectedDate] = useState<string | null>(null)
+  const today = localDate()
+  const counts = new Map<string, number>()
+  for (const task of tasks) counts.set(task.date, (counts.get(task.date) ?? 0) + 1)
+  const dayTasks = tasks.filter(task => task.date === selectedDate)
+  function move(delta: number) { const next = new Date(month.year, month.month + delta, 1); setMonth({ year: next.getFullYear(), month: next.getMonth() }) }
+  return <section className="panel calendar-panel" aria-labelledby="calendar-heading">
+    <div className="section-heading"><h2 id="calendar-heading"><Icon name="calendar" />任务日历</h2><span className="subtle-label">点击日期查看待办</span></div>
+    <div className="calendar-inner"><div className="calendar-toolbar"><div className="month-controls"><button className="icon-button" aria-label="上个月" onClick={() => move(-1)}><Icon name="left" size={16} /></button><h3>{month.year} 年 {month.month + 1} 月</h3><button className="icon-button" aria-label="下个月" onClick={() => move(1)}><Icon name="right" size={16} /></button></div><button className="today-button" onClick={() => { const now = new Date(); setMonth({ year: now.getFullYear(), month: now.getMonth() }) }}>回到今天</button></div>
+      <div className="weekdays">{['一','二','三','四','五','六','日'].map(day => <span key={day}>{day}</span>)}</div>
+      <div className="calendar-grid">{monthDays(month.year, month.month).map(day => {
+        const count = counts.get(day.date) ?? 0
+        return <button key={day.date} data-testid={`day-${day.date}`} aria-label={`${day.date}，${count} 个待办任务`} aria-current={day.date === today ? 'date' : undefined} className={`calendar-day ${day.inMonth ? '' : 'outside-month'} ${day.date === today ? 'is-today' : ''} ${count ? 'has-tasks' : ''}`} onClick={() => setSelectedDate(day.date)}><span>{day.day}</span>{count > 0 && <strong className="task-count">{count}</strong>}</button>
+      })}</div>
+      <div className="calendar-legend"><span><i className="legend-dot" />数字 = 当天未完成任务数</span><span>{tasks.length ? `已安排 ${tasks.length} 项待办` : '设置计划日期，待办会出现在这里'}</span></div>
+    </div>
+    {selectedDate && <Modal title={`${selectedDate} · 待办任务`} onClose={() => setSelectedDate(null)}>
+      <p className="day-intro">{dayTasks.length ? `共 ${dayTasks.length} 项未完成任务，点击可${readOnly ? '查看' : '编辑'}对应进度。` : '这一天没有已安排的未完成任务。'}</p>
+      <div className="day-task-list">{dayTasks.map(task => {
+        const program = programs.find(p => p.id === task.programId)!
+        const progress = program.stages[task.stage]
+        return <button key={`${task.programId}-${task.stage}`} className="day-task" onClick={() => { setSelectedDate(null); onOpen(task.programId, task.stage) }}><span className="mini-serial">{String(program.serial).padStart(2, '0')}</span><div><strong>{program.school} · {program.nameZh}</strong><div className="task-meta"><span>{STAGES.find(s => s.key === task.stage)!.label}</span><StatusBadge stage={task.stage} status={progress.status} /></div><small>计划日期：{task.date}</small>{progress.note && <p>{progress.note}</p>}</div><Icon name="right" size={17} /></button>
+      })}</div>
+      <div className="modal-footer"><span /><button className="button" onClick={() => setSelectedDate(null)}>关闭</button></div>
+    </Modal>}
+  </section>
+}
+
+export function StageSummary({ data, filter, onFilter }: { data: AppData; filter: StatusFilter | null; onFilter: (filter: StatusFilter) => void }) {
+  const [tab, setTab] = useState('during')
+  const tabs = [{ id: 'before', label: '申请前', desc: '材料筹备' }, { id: 'during', label: '申请中', desc: '申请与录取跟进' }, { id: 'after', label: '申请后', desc: '入学后置' }]
+  const complete = Object.values(data.globals).filter(Boolean).length
+  return <section className="panel summary-panel" aria-labelledby="summary-heading"><div className="section-heading"><h2 id="summary-heading"><Icon name="chart" />阶段汇总</h2><span className="subtle-label">统计全部 {data.programs.length} 个专业 · 点击状态筛选</span></div>
+    <div className="stage-tabs" role="tablist" aria-label="申请阶段">{tabs.map((item, index) => <button key={item.id} id={`tab-${item.id}`} role="tab" aria-selected={tab === item.id} aria-controls="stage-content" tabIndex={tab === item.id ? 0 : -1} className={`stage-tab tab-${item.id} ${tab === item.id ? 'active' : ''}`} onClick={() => setTab(item.id)} onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); const next = tabs[(index + (event.key === 'ArrowRight' ? 1 : 2)) % 3]; setTab(next.id); document.getElementById(`tab-${next.id}`)?.focus() } }}><span>{item.label}</span><span className="tab-separator">|</span>{item.desc}</button>)}</div>
+    <div id="stage-content" role="tabpanel" aria-labelledby={`tab-${tab}`}>
+      {tab === 'after' ? <div className="post-summary"><div className="post-summary-icon"><Icon name="plane" size={30} /></div><div><h3>入学准备，统一管理</h3><p>6 个全局任务，不按专业重复填写，也不受 Offer 状态限制。</p></div><a href="#post-tasks" className="button">查看全局任务 <Icon name="right" size={15} /></a><span className="post-ratio">{complete}<small> / 6 已完成</small></span></div>
+        : <div className="summary-grid">{STAGES.filter(stage => tab !== 'before' || stage.key === 'ps').map((stage, index) => {
+          const counts = statusCounts(data.programs, stage.key)
+          return <article className="summary-card" key={stage.key}><div className="summary-card-heading"><h3><span className="stage-number">{index + 1}</span>{stage.label}</h3><span>共 {data.programs.length}</span></div><div className="summary-rows">{[...counts].map(([status, count]) => {
+            const tone = optionFor(stage.key, status)?.tone ?? 'gray'
+            const selected = filter?.stage === stage.key && filter.status === status
+            return <button key={status ?? '__unset'} className={`summary-row ${selected ? 'is-filtered' : ''}`} aria-label={`筛选${stage.label}：${status ?? '未设置'}，${count} 个专业`} aria-pressed={selected} onClick={() => onFilter({ stage: stage.key, status })}><span className="summary-status">{status ?? '未设置'}</span><span className="summary-track"><span className={`bar-${tone}`} style={{ width: `${count / data.programs.length * 100}%` }} /></span><strong>{count}</strong><small>{Math.round(count / data.programs.length * 100)}%</small></button>
+          })}</div></article>
+        })}</div>}
+    </div>
+  </section>
+}
+
+export function GlobalTasks({ globals, onToggle, readOnly = false }: { globals: AppData['globals']; onToggle: (key: GlobalKey) => void; readOnly?: boolean }) {
+  const complete = Object.values(globals).filter(Boolean).length
+  return <section className="panel post-panel" id="post-tasks" aria-labelledby="post-heading"><div className="section-heading"><div><span className="eyebrow">开启下一段旅程</span><h2 id="post-heading"><Icon name="plane" />申请后 · 入学准备</h2></div><span className="global-total">已完成 <strong>{complete}</strong> / 6</span></div><p className="post-caption">{readOnly ? '详细模式 · 只读查看全局准备清单。' : '你的全局准备清单。无论申请进展如何，都可以从这里开始。'}</p><div className="global-grid">{GLOBAL_TASKS.map((task, index) => <button key={task.key} disabled={readOnly} className={`global-card ${globals[task.key] ? 'is-complete' : ''}`} aria-pressed={globals[task.key]} aria-label={`${task.label}：${globals[task.key] ? '已完成' : '未完成'}`} onClick={() => onToggle(task.key)}><span className="global-icon">{globals[task.key] ? <Icon name="check" size={21} /> : String(index + 1).padStart(2, '0')}</span><div><strong>{task.label}</strong><small>{task.hint}</small></div><span className={`status-badge tone-${globals[task.key] ? 'green' : 'gray'}`}>{globals[task.key] ? '已完成' : '未完成'}</span></button>)}</div></section>
+}

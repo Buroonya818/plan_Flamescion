@@ -1,0 +1,238 @@
+import { createHash, pbkdf2, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto'
+import { promisify } from 'node:util'
+import { createInitialData, parseBackup } from '../src/lib/domain'
+import type { AppData } from '../src/types'
+import type { Credential } from '../src/lib/auth'
+import type { Entry, Repository } from './repository'
+
+export const SITE_ORIGIN = 'https://kiana-planflamescion-applymaster.netlify.app'
+export const COOKIE_NAME = 'flamescion_session'
+export const VIEWER_COOKIE_NAME = 'flamescion_viewer'
+export const PLANNER_KEY = 'planner-v1'
+const MAX_BODY = 5 * 1024 * 1024
+const SESSION_MS = 8 * 60 * 60 * 1000
+const derive = promisify(pbkdf2)
+const digest = (value: string) => createHash('sha256').update(value).digest('hex')
+const equal = (a: string, b: string) => timingSafeEqual(Buffer.from(digest(a), 'hex'), Buffer.from(digest(b), 'hex'))
+const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
+
+type Role = 'admin' | 'detail'
+interface Document { version: 1; data: AppData; credential: Credential; authEpoch: string; viewerCredential: Credential | null; viewerEpoch: string | null }
+interface Session { epoch: string; expires: number; role: Role }
+export interface CloudContext { ip: string; production: boolean }
+interface Options { setupToken?: string; origin?: string; now?: () => number }
+class HttpError extends Error { constructor(public status: number, message: string) { super(message) } }
+
+function credentialFrom(value: unknown): Credential {
+  if (!object(value) || value.version !== 1 || ![210_000, 600_000].includes(Number(value.iterations)) || typeof value.iterations !== 'number' || typeof value.salt !== 'string' || !/^[a-f0-9]{32}$/.test(value.salt) || typeof value.hash !== 'string' || !/^[a-f0-9]{64}$/.test(value.hash)) throw new HttpError(400, '密码派生记录格式无效。')
+  return { version: 1, salt: value.salt, hash: value.hash, iterations: value.iterations }
+}
+function passwordFrom(value: unknown): string {
+  if (typeof value !== 'string' || value.length < 6 || value.length > 256 || !value.trim()) throw new HttpError(400, '密码需为 6–256 位，建议使用至少 12 位的独立强密码。')
+  return value
+}
+async function makeCredential(password: string): Promise<Credential> {
+  const salt = randomBytes(16).toString('hex')
+  const hash = (await derive(password, Buffer.from(salt, 'hex'), 600_000, 32, 'sha256')).toString('hex')
+  return { version: 1, salt, hash, iterations: 600_000 }
+}
+async function matches(password: string, credential: Credential) {
+  const hash = await derive(password, Buffer.from(credential.salt, 'hex'), credential.iterations, 32, 'sha256')
+  return timingSafeEqual(hash, Buffer.from(credential.hash, 'hex'))
+}
+function response(body: unknown, status = 200, cookie?: string): Response {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Netlify-CDN-Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' }
+  if (cookie) headers['Set-Cookie'] = cookie
+  return new Response(JSON.stringify(body), { status, headers })
+}
+function sessionToken(request: Request, role: Role = 'admin'): string | null {
+  const name = role === 'admin' ? COOKIE_NAME : VIEWER_COOKIE_NAME
+  const value = request.headers.get('cookie')?.split(';').map(pair => pair.trim()).find(pair => pair.startsWith(`${name}=`))?.slice(name.length + 1)
+  return value && /^[a-f0-9]{64}$/.test(value) ? value : null
+}
+const cookieFor = (token: string, age = SESSION_MS / 1000, role: Role = 'admin') => `${role === 'admin' ? COOKIE_NAME : VIEWER_COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${age}`
+
+async function readBody(request: Request): Promise<Record<string, unknown>> {
+  if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type') ?? '')) throw new HttpError(415, '请使用 JSON 请求。')
+  if (Number(request.headers.get('content-length')) > MAX_BODY) throw new HttpError(413, '请求不能超过 5 MB。')
+  const reader = request.body?.getReader()
+  if (!reader) throw new HttpError(400, '请求缺少 JSON 数据。')
+  const chunks: Uint8Array[] = []
+  let length = 0
+  while (true) {
+    const { value, done } = await reader.read()
+    if (done) break
+    length += value.byteLength
+    if (length > MAX_BODY) { await reader.cancel(); throw new HttpError(413, '请求不能超过 5 MB。') }
+    chunks.push(value)
+  }
+  try {
+    const value: unknown = JSON.parse(Buffer.concat(chunks).toString('utf8'))
+    if (!object(value)) throw new Error('object')
+    return value
+  } catch { throw new HttpError(400, '不是有效的 JSON 对象。') }
+}
+function inputData(value: unknown): AppData {
+  try { return parseBackup(value) } catch (error) { throw new HttpError(400, error instanceof Error ? error.message : '申请数据无效。') }
+}
+
+// Server clock is authoritative; client timestamps cannot forge modification history.
+export function serverStamped(previous: AppData, input: AppData, now: number): AppData {
+  const at = new Date(now).toISOString()
+  const byId = new Map(previous.programs.map(program => [program.id, program]))
+  let changed = JSON.stringify(previous.globals) !== JSON.stringify(input.globals) || JSON.stringify(previous.pinnedIds) !== JSON.stringify(input.pinnedIds)
+  const programs = input.programs.map(program => {
+    const before = byId.get(program.id)!
+    const stageChanged = JSON.stringify(before.stages) !== JSON.stringify(program.stages)
+    changed ||= stageChanged
+    return { ...program, updatedAt: stageChanged ? at : before.updatedAt }
+  })
+  return { ...input, programs, updatedAt: changed ? at : previous.updatedAt }
+}
+function publicData(data: AppData, large: boolean): AppData {
+  if (!large) return data
+  const safe = createInitialData(data.sortMode)
+  safe.updatedAt = data.updatedAt
+  const offers = new Set(data.programs.filter(program => program.stages.admission.status === 'Offer').map(program => program.id))
+  safe.pinnedIds = data.pinnedIds.filter(id => offers.has(id))
+  for (const program of safe.programs) if (offers.has(program.id)) {
+    program.stages.admission.status = 'Offer'
+    program.stages.admission.offerDate = data.programs.find(item => item.id === program.id)!.stages.admission.offerDate ?? ''
+    program.updatedAt = data.programs.find(item => item.id === program.id)!.updatedAt
+  }
+  return safe
+}
+
+export function createHandler(repo: Repository, options: Options = {}) {
+  const now = options.now ?? Date.now
+  const origin = new URL(options.origin ?? SITE_ORIGIN).origin
+
+  async function planner(): Promise<{ doc: Document; entry: Entry } | null> {
+    const entry = await repo.read(PLANNER_KEY)
+    if (!entry) return null
+    try {
+      const raw = entry.data
+      if (!object(raw) || raw.version !== 1 || typeof raw.authEpoch !== 'string' || raw.authEpoch.length < 16) throw new Error('schema')
+      const viewerCredential = raw.viewerCredential === undefined || raw.viewerCredential === null ? null : credentialFrom(raw.viewerCredential)
+      if (viewerCredential && (typeof raw.viewerEpoch !== 'string' || raw.viewerEpoch.length < 16)) throw new Error('viewer epoch')
+      return { entry, doc: { version: 1, authEpoch: raw.authEpoch, credential: credentialFrom(raw.credential), data: parseBackup(raw.data), viewerCredential, viewerEpoch: viewerCredential ? raw.viewerEpoch as string : null } }
+    } catch { throw new HttpError(503, '云端存档无法校验，已停止写入。请在 Netlify 备份数据库后检查，不要重新初始化。') }
+  }
+  async function authenticated(request: Request, doc: Document, role: Role = 'admin'): Promise<boolean> {
+    if (role === 'detail' && !doc.viewerCredential) return false
+    const token = sessionToken(request, role)
+    if (!token) return false
+    const session = await repo.read(`sessions/${digest(token)}`)
+    const value = session?.data
+    // Only old administrator sessions may omit role; a detail session can never upgrade itself.
+    return object(value) && (value.role === role || role === 'admin' && value.role === undefined) && typeof value.expires === 'number' && value.expires > now() && value.epoch === (role === 'admin' ? doc.authEpoch : doc.viewerEpoch)
+  }
+  async function newSession(doc: Document, role: Role = 'admin'): Promise<string> {
+    const token = randomBytes(32).toString('hex')
+    const result = await repo.write(`sessions/${digest(token)}`, { epoch: (role === 'admin' ? doc.authEpoch : doc.viewerEpoch)!, expires: now() + SESSION_MS, role } satisfies Session, null)
+    if (!result.modified) throw new HttpError(503, '无法创建登录会话，请重试。')
+    return cookieFor(token, SESSION_MS / 1000, role)
+  }
+  async function rateLimit(ip: string, action: string) {
+    const key = `limits/${digest(`${action}:${ip || 'unknown'}`)}`
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const entry = await repo.read(key)
+      const value = entry?.data
+      const active = object(value) && typeof value.start === 'number' && now() - value.start < 15 * 60 * 1000 && typeof value.count === 'number'
+      const count = active ? value.count as number : 0
+      if (count >= 20) throw new HttpError(429, '尝试过于频繁，请 15 分钟后重试。')
+      const result = await repo.write(key, { start: active ? value.start : now(), count: count + 1 }, entry?.etag ?? null)
+      if (result.modified) return
+    }
+    throw new HttpError(429, '请求过于密集，请稍后重试。')
+  }
+
+  return async (request: Request, context: CloudContext): Promise<Response> => {
+    try {
+      const url = new URL(request.url)
+      const action = url.searchParams.get('action') ?? 'status'
+      const method = ({ status: 'GET', data: 'GET', offers: 'GET', save: 'PUT', bootstrap: 'POST', login: 'POST', logout: 'POST', password: 'POST', 'detail-login': 'POST', 'detail-logout': 'POST', 'detail-password': 'POST' } as Record<string, string>)[action]
+      if (!method) throw new HttpError(404, '接口不存在。')
+      if (request.method !== method) throw new HttpError(405, '请求方法不受支持。')
+      if (method !== 'GET') {
+        if (!context.production) throw new HttpError(403, '预览部署禁止写入生产数据库，请使用正式站点。')
+        if (request.headers.get('origin') !== origin) throw new HttpError(403, '请求来源无效，请从正式网站操作。')
+      }
+      const current = await planner()
+      if (action === 'status') return response({ initialized: current !== null, authenticated: current ? await authenticated(request, current.doc) : false, detailPasswordSet: Boolean(current?.doc.viewerCredential), setupAvailable: (options.setupToken?.length ?? 0) >= 32 })
+      if (action === 'data' || action === 'offers') {
+        if (!current) throw new HttpError(409, '云端尚未初始化，请先从原本机迁移存档。')
+        const admin = await authenticated(request, current.doc)
+        if (action === 'data' && !admin && !await authenticated(request, current.doc, 'detail')) throw new HttpError(401, '请使用独立查看密码登录详细模式，或登录管理员。')
+        return response({ data: publicData(current.doc.data, action === 'offers'), revision: current.entry.etag, authenticated: admin })
+      }
+      if (action === 'logout' || action === 'detail-logout') {
+        await readBody(request)
+        const role = action === 'logout' ? 'admin' : 'detail'
+        const token = sessionToken(request, role)
+        if (token) await repo.delete(`sessions/${digest(token)}`)
+        return response({ ok: true }, 200, cookieFor('', 0, role))
+      }
+      if (action === 'bootstrap') {
+        if (current) throw new HttpError(409, '云端已有存档，禁止重复初始化。请登录云端管理员并明确导入备份。')
+        if (!options.setupToken || options.setupToken.length < 32) throw new HttpError(503, '站点所有者尚未配置 CLOUD_SETUP_TOKEN，请先按 CLOUD_DEPLOY.md 设置并重新部署。')
+        await rateLimit(context.ip, 'bootstrap')
+        const body = await readBody(request)
+        if (typeof body.setupToken !== 'string' || body.setupToken.length > 256 || !equal(body.setupToken, options.setupToken)) throw new HttpError(403, '站点初始化令牌不正确。')
+        if (body.sharingConfirmed !== true && body.publicReadConfirmed !== true) throw new HttpError(400, '请确认数据上云，以及大字模式会公开 Offer 名称与录取日期。')
+        const data = inputData(body.data)
+        const credential = body.credential !== undefined ? credentialFrom(body.credential) : await makeCredential(passwordFrom(body.password))
+        const viewerCredential = body.viewerCredential === undefined || body.viewerCredential === null ? null : credentialFrom(body.viewerCredential)
+        if (viewerCredential && equal(viewerCredential.hash, credential.hash) && viewerCredential.salt === credential.salt) throw new HttpError(400, '查看密码必须独立于管理员密码。')
+        const doc: Document = { version: 1, data, credential, authEpoch: randomUUID(), viewerCredential, viewerEpoch: viewerCredential ? randomUUID() : null }
+        const result = await repo.write(PLANNER_KEY, doc, null)
+        if (!result.modified || !result.etag) throw new HttpError(409, '另一页面已初始化云端，请刷新并登录；未覆盖已有数据。')
+        // If session creation fails the database still exists; a normal login can recover safely.
+        return response({ ok: true, data, revision: result.etag }, 201, await newSession(doc))
+      }
+      if (!current) throw new HttpError(409, '云端尚未初始化，请先迁移本机存档。')
+      if (action === 'login' || action === 'detail-login') {
+        const role = action === 'login' ? 'admin' : 'detail'
+        await rateLimit(context.ip, action)
+        const body = await readBody(request)
+        const password = passwordFrom(body.password)
+        const credential = role === 'admin' ? current.doc.credential : current.doc.viewerCredential
+        if (!credential) throw new HttpError(403, '尚未设置详细模式查看密码，请联系管理员在管理员模式中设置。')
+        if (!await matches(password, credential)) throw new HttpError(401, '密码不正确，请重试。')
+        return response({ ok: true }, 200, await newSession(current.doc, role))
+      }
+      if (!await authenticated(request, current.doc)) throw new HttpError(401, '管理员会话已失效，请返回模式选择重新登录。')
+      const body = await readBody(request)
+      if (action === 'detail-password') {
+        await rateLimit(context.ip, action)
+        if (!await matches(passwordFrom(body.adminPassword), current.doc.credential)) throw new HttpError(401, '管理员密码不正确。')
+        const password = passwordFrom(body.newPassword)
+        if (await matches(password, current.doc.credential)) throw new HttpError(400, '查看密码不能与管理员密码相同。')
+        const next: Document = { ...current.doc, viewerCredential: await makeCredential(password), viewerEpoch: randomUUID() }
+        const result = await repo.write(PLANNER_KEY, next, current.entry.etag)
+        if (!result.modified) throw new HttpError(409, '云端状态已改变，请刷新后重试，查看密码未修改。')
+        return response({ ok: true })
+      }
+      if (action === 'password') {
+        await rateLimit(context.ip, 'password')
+        if (!await matches(passwordFrom(body.oldPassword), current.doc.credential)) throw new HttpError(401, '原密码不正确。')
+        const password = passwordFrom(body.newPassword)
+        if (current.doc.viewerCredential && await matches(password, current.doc.viewerCredential)) throw new HttpError(400, '管理员密码不能与查看密码相同。')
+        const next: Document = { ...current.doc, credential: await makeCredential(password), authEpoch: randomUUID() }
+        const result = await repo.write(PLANNER_KEY, next, current.entry.etag)
+        if (!result.modified) throw new HttpError(409, '云端状态已改变，请刷新后重试，密码尚未变更。')
+        return response({ ok: true }, 200, await newSession(next))
+      }
+      if (typeof body.revision !== 'string' || body.revision !== current.entry.etag) throw new HttpError(409, '另一设备已修改云端存档。当前修改未保存，请导出或保留草稿，再载入最新数据。')
+      const data = serverStamped(current.doc.data, inputData(body.data), now())
+      if (JSON.stringify(data) === JSON.stringify(current.doc.data)) return response({ data, revision: current.entry.etag })
+      const result = await repo.write(PLANNER_KEY, { ...current.doc, data }, current.entry.etag)
+      if (!result.modified || !result.etag) throw new HttpError(409, '保存期间另一设备已更新数据，当前修改未覆盖云端，请载入最新数据后重试。')
+      return response({ data, revision: result.etag })
+    } catch (failure) {
+      if (failure instanceof HttpError) return response({ error: failure.message }, failure.status)
+      // Never return SDK details, environment variables, credential records, or request bodies.
+      return response({ error: '云端服务暂不可用，无法确认保存结果。请保留草稿并检查 Netlify Functions／Blobs 配置后重试。' }, 503)
+    }
+  }
+}

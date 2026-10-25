@@ -1,0 +1,31 @@
+import { parseBackup } from './domain'
+import type { AppData } from '../types'
+
+export const CLOUD_SITE = 'https://kiana-planflamescion-applymaster.netlify.app'
+export const CHANNEL_KEY = 'flamescion.storage-channel.v1'
+export const isLoopback = () => ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname)
+export function initialCloudMode(): boolean {
+  if (!isLoopback()) return true
+  try { return localStorage.getItem(CHANNEL_KEY) === 'cloud' } catch { return false }
+}
+export class CloudError extends Error { constructor(message: string, public status = 0) { super(message) } }
+
+export async function cloudRequest<T>(action: string, method = 'GET', body?: unknown): Promise<T> {
+  let result: Response
+  try {
+    result = await fetch(`/api/cloud?action=${encodeURIComponent(action)}`, { method, credentials: 'same-origin', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(15000), headers: body === undefined ? {} : { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) })
+  } catch { throw new CloudError('无法连接云端，无法确认保存结果。请保留草稿并检查网络；不会改为离线保存。') }
+  let value: Record<string, unknown>
+  try { value = await result.json() as Record<string, unknown> }
+  catch { throw new CloudError('云端接口尚不可用。请按 CLOUD_DEPLOY.md 部署 Netlify Functions，不能仅上传 dist。', result.status) }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) throw new CloudError('云端接口返回了无效数据，已停止操作。', result.status)
+  if (!result.ok) throw new CloudError(typeof value.error === 'string' ? value.error : '云端请求失败，请稍后重试。', result.status)
+  return value as T
+}
+
+export interface CloudStatus { initialized: boolean; authenticated: boolean; setupAvailable: boolean; detailPasswordSet: boolean }
+export interface CloudSnapshot { data: AppData; revision: string; authenticated?: boolean }
+export function parseSnapshot(value: CloudSnapshot): CloudSnapshot {
+  if (typeof value.revision !== 'string' || !value.revision) throw new CloudError('云端版本标识无效，已停止写入。')
+  return { ...value, data: parseBackup(value.data) }
+}

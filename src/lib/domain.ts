@@ -1,0 +1,255 @@
+import { PROGRAMS } from '../data/programs'
+import { CURRENCIES, GLOBAL_TASKS, SORT_OPTIONS, STAGES } from '../data/stages'
+import { STAGE_KEYS } from '../types'
+import type { AppData, Money, Program, ProgramInfo, Progress, SortMode, StageKey, StatusFilter, Task } from '../types'
+
+export const STORAGE_KEY = 'flamescion.applications.v1'
+export const LEGACY_PROGRAM_COUNT = 20
+export const emptyMoney = (): Money => ({ planned: null, plannedCurrency: 'CNY', actual: null, actualCurrency: 'CNY', exchangeRate: null })
+export const emptyProgress = (stage: StageKey): Progress => ({
+  status: null, date: '', note: '', missing: [], money: stage === 'fee' || stage === 'deposit' ? emptyMoney() : null,
+  ...(stage === 'admission' ? { offerDate: '' } : {}),
+})
+
+function createProgram(info: ProgramInfo): Program {
+  return { ...info, updatedAt: null, stages: Object.fromEntries(STAGE_KEYS.map(key => [key, emptyProgress(key)])) as Program['stages'] }
+}
+
+export function createInitialData(sortMode: SortMode = 'serial'): AppData {
+  return {
+    schemaVersion: 1, sortMode, pinnedIds: [], updatedAt: null,
+    programs: PROGRAMS.map(createProgram),
+    globals: Object.fromEntries(GLOBAL_TASKS.map(task => [task.key, false])) as AppData['globals'],
+  }
+}
+
+export function optionFor(stage: StageKey, status: string | null) {
+  return STAGES.find(config => config.key === stage)?.options.find(option => option.value === status)
+}
+
+export const isComplete = (stage: StageKey, status: string | null) => optionFor(stage, status)?.complete === true
+export const isBottom = (program: Program) => program.stages.admission.status === '拒信' || program.stages.decision.status === '已放弃'
+const bottomRank = (program: Program) => program.stages.admission.status === '拒信' ? 2 : program.stages.decision.status === '已放弃' ? 1 : 0
+
+// 等权状态放在同一档；未设置永远为 0。与待办结束判定、最远阶段判定互相独立。
+export const STATUS_RANKS: Record<StageKey, readonly (readonly string[])[]> = {
+  ps: [['PS未完成'], ['PS待修改'], ['PS完成']],
+  application: [['未开始'], ['计划递交'], ['已递交']],
+  fee: [['待缴费'], ['已缴费']],
+  recommendation: [['未开始'], ['部分提交'], ['不需要·需二次确认'], ['全部提交']],
+  admission: [['拒信'], ['等待中'], ['补充材料'], ['笔试', '面试'], ['WL'], ['Offer']],
+  decision: [['已放弃'], ['未开始'], ['计划决断'], ['已接受']],
+  deposit: [['未缴纳'], ['计划缴纳'], ['已缴纳']],
+}
+const statusRank = (program: Program, key: StageKey) => STATUS_RANKS[key].findIndex(group => group.includes(program.stages[key].status ?? '')) + 1
+
+export function furthestStage(program: Program): number {
+  return STAGE_KEYS.reduce((rank, key, index) => optionFor(key, program.stages[key].status)?.advances ? index + 1 : rank, 0)
+}
+
+export function compareDifficulty(left: string, right: string): number {
+  const a = left.match(/^([A-Z]+)(\d*)/)
+  const b = right.match(/^([A-Z]+)(\d*)/)
+  if (!a || !b) return left.localeCompare(right)
+  return a[1].localeCompare(b[1]) || (a[2] ? Number(a[2]) : -1) - (b[2] ? Number(b[2]) : -1)
+}
+
+export function sortPrograms(programs: readonly Program[], mode: SortMode, pinnedIds: readonly string[] = []): Program[] {
+  const pins = new Map(pinnedIds.map((id, index) => [id, index]))
+  return [...programs].sort((a, b) => {
+    let result = 0
+    if (mode === 'priority') result = a.priority.localeCompare(b.priority)
+    if (mode === 'difficulty') result = compareDifficulty(a.difficultyCode, b.difficultyCode)
+    if (mode === 'progress') {
+      result = bottomRank(a) - bottomRank(b)
+      if (!result && !isBottom(a)) result = furthestStage(b) - furthestStage(a)
+      if (!result && !isBottom(a)) {
+        const stage = furthestStage(a)
+        // 优先比较当前最远阶段，再往前比较；未来环节仅登记「未开始」不应盖过 Offer 等真实进展。
+        const keys = stage ? STAGE_KEYS.slice(0, stage) : STAGE_KEYS
+        for (const key of [...keys].reverse()) {
+          result = statusRank(b, key) - statusRank(a, key)
+          if (result) break
+        }
+      }
+    }
+    if (mode === 'custom') {
+      result = (pins.get(a.id) ?? Infinity) - (pins.get(b.id) ?? Infinity)
+      if (!result) result = a.priority.localeCompare(b.priority)
+    }
+    return result || a.serial - b.serial
+  })
+}
+
+export function filterPrograms(programs: readonly Program[], filter: StatusFilter | null): Program[] {
+  return filter ? programs.filter(program => program.stages[filter.stage].status === filter.status) : [...programs]
+}
+
+export function tasksFor(programs: readonly Program[]): Task[] {
+  return programs.flatMap(program => STAGE_KEYS.flatMap(stage => {
+    const task = program.stages[stage]
+    return task.date && !isComplete(stage, task.status) ? [{ programId: program.id, stage, date: task.date }] : []
+  }))
+}
+
+export function statusCounts(programs: readonly Program[], stage: StageKey): Map<string | null, number> {
+  const counts = new Map<string | null, number>([[null, 0]])
+  for (const option of STAGES.find(config => config.key === stage)!.options) counts.set(option.value, 0)
+  for (const program of programs) {
+    const status = program.stages[stage].status
+    counts.set(status, (counts.get(status) ?? 0) + 1)
+  }
+  return counts
+}
+
+export function updateProgress(data: AppData, id: string, stage: StageKey, progress: Progress): AppData {
+  if (!data.programs.some(program => program.id === id)) throw new Error('未找到目标专业，操作已停止。')
+  const target = data.programs.find(program => program.id === id)!
+  if (JSON.stringify(target.stages[stage]) === JSON.stringify(progress)) return data
+  const updatedAt = new Date().toISOString()
+  return { ...data, updatedAt, programs: data.programs.map(program => program.id === id ? { ...program, updatedAt, stages: { ...program.stages, [stage]: structuredClone(progress) } } : program) }
+}
+
+export function movePin(ids: readonly string[], id: string, delta: -1 | 1): string[] {
+  const next = [...ids]
+  const index = next.indexOf(id)
+  const destination = index + delta
+  if (index >= 0 && destination >= 0 && destination < next.length) [next[index], next[destination]] = [next[destination], next[index]]
+  return next
+}
+
+export function clearApplicationProgress(data: AppData): AppData {
+  const blank = createInitialData(data.sortMode)
+  const updatedAt = new Date().toISOString()
+  const existing = new Map(data.programs.map(program => [program.id, program]))
+  return { ...blank, pinnedIds: [...data.pinnedIds], updatedAt, programs: blank.programs.map(program => {
+    const previous = existing.get(program.id)!
+    return { ...program, updatedAt: JSON.stringify(program.stages) !== JSON.stringify(previous.stages) ? updatedAt : previous.updatedAt }
+  }) }
+}
+
+export function formatUpdatedAt(value: string | null): string {
+  return value ? new Date(value).toLocaleString('zh-CN', { hour12: false }) : '尚无修改记录'
+}
+
+function parseUpdatedAt(value: unknown): string | null {
+  if (value === undefined || value === null) return null
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value) || !Number.isFinite(Date.parse(value)) || new Date(value).toISOString() !== value) throw new Error('最新修改时间格式无效。')
+  return value
+}
+
+export function isDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const [year, month, day] = value.split('-').map(Number)
+  if (year < 1000 || year > 9999) return false
+  const date = new Date(year, month - 1, day)
+  return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day
+}
+
+export function localDate(date = new Date()): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+}
+
+export function monthDays(year: number, month: number): { date: string; inMonth: boolean; day: number }[] {
+  const first = new Date(year, month, 1)
+  const offset = (first.getDay() + 6) % 7
+  return Array.from({ length: 42 }, (_, index) => {
+    const date = new Date(year, month, index - offset + 1)
+    return { date: localDate(date), day: date.getDate(), inMonth: date.getMonth() === month }
+  })
+}
+
+export function referenceCny(money: Money): number | null {
+  if (money.actual === null) return null
+  const value = money.actualCurrency === 'CNY' ? money.actual : money.exchangeRate === null ? null : money.actual * money.exchangeRate
+  return value !== null && Number.isFinite(value) ? value : null
+}
+
+const validNumber = (value: unknown): value is number | null => value === null || typeof value === 'number' && Number.isFinite(value) && value >= 0
+const validCurrency = (value: unknown) => CURRENCIES.some(currency => currency.value === value)
+const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
+
+export function progressError(stage: StageKey, progress: Progress): string | null {
+  if (progress.status !== null && !optionFor(stage, progress.status)) return '无效的进度状态。'
+  if (progress.date && !isDate(progress.date)) return '请选择有效的计划日期。'
+  if (stage === 'admission') {
+    if (progress.offerDate !== undefined && (typeof progress.offerDate !== 'string' || progress.offerDate !== '' && !isDate(progress.offerDate))) return '请选择有效的录取日期。'
+  } else if (progress.offerDate !== undefined) return '只有录取环节支持录取日期。'
+  if (typeof progress.note !== 'string' || progress.note.length > 10000) return '备注最多 10000 字。'
+  if (!Array.isArray(progress.missing) || progress.missing.some(item => !['WM', '实习', '校内'].includes(item)) || new Set(progress.missing).size !== progress.missing.length) return '网推缺少项目无效。'
+  if (stage !== 'recommendation' && progress.missing.length > 0) return '该环节不支持网推缺少项目。'
+  const moneyStage = stage === 'fee' || stage === 'deposit'
+  if (!moneyStage) return progress.money === null ? null : '该环节不支持金额数据。'
+  const money = progress.money
+  if (!money || !validNumber(money.planned) || !validNumber(money.actual) || !validNumber(money.exchangeRate)) return '金额必须是非负的有限数字，未填写请留空。'
+  if (!validCurrency(money.plannedCurrency) || !validCurrency(money.actualCurrency)) return '请选择有效币种。'
+  if (money.exchangeRate !== null && money.exchangeRate <= 0) return '人民币汇率必须大于 0。'
+  if ((progress.status === '已缴费' || progress.status === '已缴纳') && money.actual === null) return '已付款状态必须填写实际金额及币种。'
+  if (money.actual !== null && money.actualCurrency !== 'CNY' && money.exchangeRate !== null && referenceCny(money) === null) return '人民币参考金额超出可计算范围。'
+  return null
+}
+
+/** 校验完成前不修改当前存档；只重建白名单字段，不信任导入对象。 */
+export function parseBackup(input: unknown): AppData {
+  if (!isObject(input) || input.schemaVersion !== 1) throw new Error('不支持的备份版本，请选择本应用导出的 JSON 文件。')
+  if (!Array.isArray(input.programs) || ![LEGACY_PROGRAM_COUNT, PROGRAMS.length].includes(input.programs.length)) {
+    throw new Error(`备份必须包含完整的 ${PROGRAMS.length} 个专业，或完整的旧版 ${LEGACY_PROGRAM_COUNT} 个专业。`)
+  }
+  // 仅允许完整的旧集合 1–20 或当前完整集合；不把任意缺项的数据当作可迁移存档。
+  const expectedPrograms = input.programs.length === LEGACY_PROGRAM_COUNT ? PROGRAMS.slice(0, LEGACY_PROGRAM_COUNT) : PROGRAMS
+  const ids = new Set<string>()
+  const programs = input.programs.map((raw): Program => {
+    if (!isObject(raw)) throw new Error('专业记录格式无效。')
+    const seed = expectedPrograms.find(program => program.id === raw.id)
+    if (!seed || ids.has(seed.id)) throw new Error('备份含未知或重复的专业 ID。')
+    ids.add(seed.id)
+    for (const key of Object.keys(seed) as (keyof typeof seed)[]) {
+      if (raw[key] !== seed[key]) throw new Error(`专业 ${seed.serial} 的基础信息与原始数据不一致。`)
+    }
+    if (!isObject(raw.stages)) throw new Error(`专业 ${seed.serial} 缺少进度数据。`)
+    const stages = {} as Program['stages']
+    for (const key of STAGE_KEYS) {
+      const value = raw.stages[key]
+      if (!isObject(value) || !(value.status === null || typeof value.status === 'string') || typeof value.date !== 'string' || typeof value.note !== 'string' || !Array.isArray(value.missing)) throw new Error(`专业 ${seed.serial} 的 ${key} 数据无效。`)
+      let money: Money | null = null
+      if (key === 'fee' || key === 'deposit') {
+        if (!isObject(value.money)) throw new Error(`专业 ${seed.serial} 缺少金额字段。`)
+        const m = value.money
+        money = { planned: m.planned, actual: m.actual, plannedCurrency: m.plannedCurrency, actualCurrency: m.actualCurrency, exchangeRate: m.exchangeRate } as Money
+      } else if (value.money !== null) throw new Error('非金额环节包含了无效金额。')
+      const progress = { status: value.status, date: value.date, note: value.note, missing: [...value.missing], money, ...(key === 'admission' ? { offerDate: value.offerDate === undefined ? '' : value.offerDate } : value.offerDate === undefined ? {} : { offerDate: value.offerDate }) } as Progress
+      const error = progressError(key, progress)
+      if (error) throw new Error(`专业 ${seed.serial}：${error}`)
+      stages[key] = progress
+    }
+    return { ...seed, stages, updatedAt: parseUpdatedAt(raw.updatedAt) }
+  })
+  if (!isObject(input.globals)) throw new Error('缺少申请后全局任务。')
+  const globals = {} as AppData['globals']
+  for (const task of GLOBAL_TASKS) {
+    if (typeof input.globals[task.key] !== 'boolean') throw new Error('全局任务状态无效。')
+    globals[task.key] = input.globals[task.key] as boolean
+  }
+  // 同版本早期备份允许缺少排序偏好；异常偏好恢复为默认值，不影响业务数据。
+  const sortMode = SORT_OPTIONS.some(option => option.value === input.sortMode) ? input.sortMode as SortMode : 'serial'
+  const pinnedIds = input.pinnedIds === undefined ? [] : input.pinnedIds
+  if (!Array.isArray(pinnedIds) || pinnedIds.some(id => typeof id !== 'string' || !ids.has(id)) || new Set(pinnedIds).size !== pinnedIds.length) throw new Error('自定义置顶列表包含未知或重复的专业 ID。')
+  const byId = new Map(programs.map(program => [program.id, program]))
+  return { schemaVersion: 1, programs: PROGRAMS.map(seed => byId.get(seed.id) ?? createProgram(seed)), globals, sortMode, pinnedIds: [...pinnedIds], updatedAt: parseUpdatedAt(input.updatedAt) }
+}
+
+export interface LoadResult { data: AppData; error: string; raw: string | null }
+
+export function loadData(storage: Pick<Storage, 'getItem'>): LoadResult {
+  let raw: string | null = null
+  try {
+    raw = storage.getItem(STORAGE_KEY)
+    return { data: raw !== null ? parseBackup(JSON.parse(raw)) : createInitialData(), error: '', raw: null }
+  } catch {
+    return { data: createInitialData(), raw, error: '本地存档无法读取或格式损坏。为避免覆盖原始数据，已停止自动写入；请先备份原文，再导入有效备份或确认清空。' }
+  }
+}
+
+export function saveData(storage: Pick<Storage, 'setItem'>, data: AppData): void {
+  storage.setItem(STORAGE_KEY, JSON.stringify(data))
+}

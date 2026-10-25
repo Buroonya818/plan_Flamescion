@@ -1,0 +1,66 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { CloudError, cloudRequest, parseSnapshot } from '../lib/cloud'
+import type { CloudSnapshot } from '../lib/cloud'
+import { createInitialData } from '../lib/domain'
+import type { AppData, ViewMode } from '../types'
+
+export function useCloudData(mode: ViewMode) {
+  const [data, setData] = useState(createInitialData)
+  const [error, setError] = useState('')
+  const [ready, setReady] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [savedAt, setSavedAt] = useState<Date | null>(null)
+  const snapshot = useRef<CloudSnapshot | null>(null)
+  const active = useRef(false)
+  const writing = useRef(false)
+  const generation = useRef(0)
+  const expired = useRef(false)
+
+  const reload = useCallback(async (replace = true) => {
+    if (writing.current) return
+    const read = ++generation.current
+    try {
+      const result = parseSnapshot(await cloudRequest<CloudSnapshot>(mode === 'large' ? 'offers' : 'data'))
+      if (!active.current || read !== generation.current) return
+      if (mode === 'admin' && result.authenticated !== true) { expired.current = true; throw new CloudError('管理员会话已失效，请登出并重新登录。', 401) }
+      if (mode === 'admin' && snapshot.current && !replace && result.revision !== snapshot.current.revision && JSON.stringify(result.data) !== JSON.stringify(snapshot.current.data)) {
+        setError('另一设备已修改云端存档。当前版本与草稿已保留；请先导出需要保留的内容，再载入最新数据。')
+        return
+      }
+      snapshot.current = result
+      setData(result.data); setReady(true); setError(''); expired.current = false
+    } catch (failure) {
+      if (active.current && read === generation.current && mode === 'detail' && failure instanceof CloudError && [401, 403].includes(failure.status)) { snapshot.current = null; setData(createInitialData()); setReady(false) }
+      if (active.current && read === generation.current) setError(failure instanceof Error ? failure.message : '云端读取失败。')
+    }
+  }, [mode])
+
+  useEffect(() => {
+    active.current = true
+    void reload()
+    const refresh = () => { if (document.visibilityState === 'visible') void reload(false) }
+    const timer = window.setInterval(refresh, 30000)
+    window.addEventListener('focus', refresh)
+    document.addEventListener('visibilitychange', refresh)
+    return () => { active.current = false; generation.current++; window.clearInterval(timer); window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh) }
+  }, [reload])
+
+  async function commit(next: AppData, _replace = false, _businessChange = true): Promise<boolean> {
+    if (mode !== 'admin' || !active.current || writing.current || !snapshot.current || expired.current) return false
+    writing.current = true; generation.current++; setBusy(true)
+    try {
+      const result = parseSnapshot(await cloudRequest<CloudSnapshot>('save', 'PUT', { data: next, revision: snapshot.current.revision }))
+      if (!active.current) return false
+      snapshot.current = result
+      setData(result.data); setError(''); setSavedAt(new Date())
+      return true
+    } catch (failure) {
+      if (failure instanceof CloudError && failure.status === 401) expired.current = true
+      if (active.current) setError(failure instanceof Error ? failure.message : '云端保存失败，请保留草稿。')
+      return false
+    } finally { writing.current = false; if (active.current) setBusy(false) }
+  }
+
+  // A network-backed store never falls back to or overwrites the legacy offline key.
+  return { data, commit, error, raw: null, savedAt, ready, busy, reload: () => reload(true) }
+}

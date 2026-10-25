@@ -1,0 +1,58 @@
+# Dependencies, build output and caches
+node_modules/
+dist/
+coverage/
+.cache/
+.vite/
+*.tsbuildinfo
+*.log
+
+# Secrets and local hosting/account state; only the placeholder example is shared
+.env
+.env.*
+!.env.example
+.netlify/
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Personal application exports: root JSON is opt-in, not opt-out
+/*.json
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+Flamescion-*.json
+*申请备份*.json
+*.backup.json
+*.bak
+*.backup
+backups/
+private/
+secrets/
+
+# Browser sessions, traces and test output may contain private data
+test-results/
+cloud-test-results/
+playwright-report/
+playwright/.auth/
+.auth/
+browser-profile/
+browser-profiles/
+*.har
+
+# Local-only launcher and obsolete alternative lockfile (npm is canonical)
+/opencode2.ps1
+/pnpm-lock.yaml
+
+# Editor, OS, Excel and Python temporary files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*.xlsx
+.venv/
+__pycache__/
+*.py[cod]
