@@ -37,6 +37,29 @@ async function device(context: BrowserContext, id: string) {
   return page
 }
 
+test('管理员说明与版本浏览不写云端，录取模式仍只请求公开Offer接口', async ({ page }) => {
+  await bootstrap(page)
+  const before = await (await page.request.get('/api/cloud?action=data')).json()
+  await page.getByRole('button', { name: '管理员使用说明', exact: true }).click()
+  await expect(page.getByRole('dialog')).toContainText('高级管理员')
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: '版本更新说明', exact: true }).click()
+  await expect(page.getByRole('dialog')).toContainText('1.1.0-beta.1')
+  await page.keyboard.press('Escape')
+  const after = await (await page.request.get('/api/cloud?action=data')).json()
+  expect(after.revision).toBe(before.revision)
+  expect(after.data).toEqual(before.data)
+  await page.getByRole('button', { name: '管理员登出', exact: true }).click()
+  const actions: string[] = []
+  page.on('request', request => { if (request.url().includes('/api/cloud?')) actions.push(new URL(request.url()).searchParams.get('action') ?? '') })
+  await page.getByRole('button', { name: '录取模式', exact: false }).click()
+  await expect(page.locator('.offer-header .eyebrow')).toContainText('录取模式')
+  await expect(page.locator('.offer-empty')).toBeVisible()
+  expect(actions).toContain('offers')
+  expect(actions).not.toContain('data')
+  expect(actions).not.toContain('save')
+})
+
 test('高级配置云端跨设备共享，冲突保留配置草稿，动态 Offer 安全公开', async ({ page, browser }, info) => {
   await bootstrap(page)
   const otherContext = await browser.newContext()
@@ -284,9 +307,9 @@ test('窄手机云端初始化不横溢，大字请求仅取 Offer 安全投影'
   await page.locator('input[type=file]').setInputFiles({ name: 'offers.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data)) })
   await expect(row(page, 22).getByRole('button', { name: /^录取状态/ })).toContainText('Offer')
   await page.getByRole('button', { name: '管理员登出', exact: true }).click()
-  await expect(page.getByRole('button', { name: '大字模式' })).toBeEnabled()
+  await expect(page.getByRole('button', { name: '录取模式' })).toBeEnabled()
   const result = page.waitForResponse(response => response.url().endsWith('/api/cloud?action=offers'))
-  await page.getByRole('button', { name: '大字模式' }).click()
+  await page.getByRole('button', { name: '录取模式' }).click()
   const safe = await (await result).text()
   expect(safe).not.toContain('大字接口不能收到的备注')
   expect(safe).not.toContain('12345')

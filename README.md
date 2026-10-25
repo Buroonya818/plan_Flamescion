@@ -4,6 +4,18 @@ React + TypeScript + Vite 构建的五语言申请工作台。默认初始化 `p
 
 源码仓库（私有）：https://github.com/Buroonya818/plan_Flamescion 。使用 npm 与 `package-lock.json`；私人备份／环境秘密／本机 `.netlify` 状态不进入版本库，完整忽略规则见 `.gitignore`。
 
+## 当前 `test`：1.1.0-beta.1（待用户验收，未上线）
+
+本地测试版已完成开发与自动化检查，**没有合并main或部署新功能**；正式站点仍是下方已验收1.0.0基线。
+
+1. 管理员登录后点击 **管理员使用说明**：可查普通编辑、日期／金额、日历／筛选／排序／置顶、全局任务、备份／清空、密码／云端／离线，以及高级增删院校／专业、标签／档位／颜色和草稿保存。支持目录定位、五语言及键盘关闭，查看说明不改存档。
+2. **大字模式改称录取模式**：仅改展示名称。内部`large`、大字布局、Offer筛选、公开字段、排序、日期与权限不变；用户自己填写的旧名称不被改写。
+3. 页面顶部所有模式都有 **版本更新说明**：展示当前版本、日期、测试／已验收状态和功能变化。当前1.1.0-beta.1标为待验收；已发布1.0.0作为基线，功能版本不是存档schemaVersion。
+
+运行`npm run dev`后在本地试用；不要把test分支当成独立云库。注册／账号登录／激活码继续暂不推进。
+
+后续每次更新同步`package.json`、`package-lock.json`根版本、`src/data/information.ts`首条记录及[`CHANGELOG.md`](CHANGELOG.md)；说明翻译维护于`src/locales/information.ts`。仍先test验收，再经用户授权发布main。
+
 ## 已发布：多语言与高级管理员（1.0.0 基线）
 
 Phase12已由用户验收，应用提交`c3852ca`已合并并推送main，并于2026-10-25部署到既有Netlify站点。生产JS哈希与验收构建一致，原云库／查看密码配置仍在，匿名详细接口仍返回401。下一轮管理员说明／模式更名／版本记录将在test测试，未包含在此已发布版本。启动命令不变。
@@ -198,6 +210,7 @@ uv run --no-project --no-config --offline --python 3.12 python scripts/verify-ex
 ```text
 src/
   data/           22 个专业、Excel 配色、状态与任务配置
+                   information.ts 管理员指南、版本及更新条目
   lib/            排序、时间、待办、金额、备份校验、本地密码及单元测试
   hooks/          本地存储与冲突保护
   components/     模式选择、Offer 大字、表格、弹窗、金额、总览与日历
@@ -209,6 +222,7 @@ server/           数据条件写入、认证、会话、限速与后端测试
 netlify/functions/ Netlify Functions 入口与强一致 Blobs 适配
 netlify.toml      前后端部署及安全响应头
 CLOUD_DEPLOY.md   手动部署、初始化令牌、保留原密码迁移步骤
+CHANGELOG.md      版本更新记录与后续维护约定
 scripts/          启动器、脚本测试、生产预览及 Excel 复核
 public/           本地图标
 启动留学申请网站.cmd  Windows 双击启动并打开默认浏览器

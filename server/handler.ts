@@ -192,7 +192,7 @@ export function createHandler(repo: Repository, options: Options = {}) {
         await rateLimit(context.ip, 'bootstrap')
         const body = await readBody(request)
         if (typeof body.setupToken !== 'string' || body.setupToken.length > 256 || !equal(body.setupToken, options.setupToken)) throw new HttpError(403, '站点初始化令牌不正确。')
-        if (body.sharingConfirmed !== true && body.publicReadConfirmed !== true) throw new HttpError(400, '请确认数据上云，以及大字模式会公开 Offer 名称与录取日期。')
+        if (body.sharingConfirmed !== true && body.publicReadConfirmed !== true) throw new HttpError(400, '请确认数据上云，以及录取模式会公开 Offer 名称与录取日期。')
         const data = inputData(body.data)
         const credential = body.credential !== undefined ? credentialFrom(body.credential) : await makeCredential(passwordFrom(body.password))
         const viewerCredential = body.viewerCredential === undefined || body.viewerCredential === null ? null : credentialFrom(body.viewerCredential)

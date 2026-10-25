@@ -30,7 +30,7 @@ export function CloudMigration({ onClose, onComplete }: { onClose: () => void; o
       <p className="cloud-warning">仅用于云端首次初始化。云端已有数据时会拒绝；此时请登录云端管理员，导入本地导出的申请 JSON，不能用初始化覆盖。</p>
       <fieldset className="editor-fieldset" disabled={busy}>
         <label>站点初始化令牌<input type="password" autoComplete="off" minLength={32} maxLength={256} required value={token} onChange={event => setToken(event.target.value)} /></label>
-        <label className="consent-label"><input type="checkbox" required checked={confirmed} onChange={event => setConfirmed(event.target.checked)} />我同意上传数据；大字会公开 Offer 名称及录取日期，详细信息由独立查看密码保护。已设置的本地查看密码会一同迁移。</label>
+        <label className="consent-label"><input type="checkbox" required checked={confirmed} onChange={event => setConfirmed(event.target.checked)} />我同意上传数据；录取模式会公开 Offer 名称及录取日期，详细信息由独立查看密码保护。已设置的本地查看密码会一同迁移。</label>
       </fieldset>
       {error && <p className="form-error" role="alert">{error}</p>}
       <div className="modal-footer"><button type="button" className="button" disabled={busy} onClick={onClose}>取消</button><button className="button primary" disabled={busy}>{busy ? '正在迁移…' : '上传现有数据和密码'}</button></div>

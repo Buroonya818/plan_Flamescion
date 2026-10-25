@@ -1,3 +1,5 @@
+import { informationMessages } from './information'
+
 // UI-only catalog. Stable data values and user text are never translated on save.
 // Columns: Simplified Chinese (aliases separated by ~), English, Japanese, German.
 const rows = `
@@ -7,7 +9,7 @@ const rows = `
 选择查看模式|Choose a mode|表示モードを選択|Modus auswählen
 按你需要的方式，查看每一份申请的进展。|Track every application, your way.|自分に合った方法で出願状況を確認。|Verfolge jede Bewerbung auf deine Weise.
 详细模式|Detailed view|詳細モード|Detailansicht
-大字模式|Large-text view|大文字モード|Großschriftansicht
+录取模式|Admission view|合格モード|Zulassungsansicht
 管理员模式|Administrator mode|管理者モード|Administratormodus
 详细模式 · 只读|Detailed view · Read only|詳細モード · 読み取り専用|Detailansicht · Nur lesen
 独立查看密码 · 完整只读工作台~独立查看密码 · 完整只读进度|Separate viewer password · Full read-only access|専用閲覧パスワード · 全情報の閲覧|Eigenes Lesepasswort · Vollständige Leseansicht
@@ -43,20 +45,20 @@ const rows = `
 重新连接|Reconnect|再接続|Erneut verbinden
 首次迁移请先进入本地管理员，点击「迁移到云端」，可保留原进度和密码。|For the first migration, sign in locally and choose “Migrate to cloud” to retain your progress and password.|初回移行はローカル管理者として「クラウドに移行」を選ぶと進捗とパスワードを保持できます。|Zur ersten Migration lokal anmelden und „In die Cloud migrieren“ wählen. Fortschritte und Passwort bleiben erhalten.
 数据只保存在当前浏览器，三个模式共用一份存档；本地密码非服务器安全认证。|Data stays in this browser. All modes share one copy; the local password is not server authentication.|データはこのブラウザーに保存されます。全モードで共用し、ローカルパスワードはサーバー認証ではありません。|Daten bleiben in diesem Browser. Alle Modi nutzen dieselbe Kopie; das lokale Passwort ist keine Serverauthentifizierung.
-详细模式由独立密码保护，大字仅公开 Offer 名称、录取日期和修改时间。只有管理员可修改数据或设置查看密码。~详细数据由查看密码保护，只有管理员可修改；大字公开 Offer 名称与录取日期。|Details require a viewer password. The public large-text view shows only Offer names and dates. Only administrators may edit.|詳細は閲覧パスワードで保護。公開大文字モードは合格名・日付のみ表示し、編集は管理者限定です。|Details sind passwortgeschützt. Die öffentliche Großschriftansicht zeigt nur Zusagen und Daten. Nur Administratoren dürfen bearbeiten.
+详细模式由独立密码保护，录取模式仅公开 Offer 名称、录取日期和修改时间。只有管理员可修改数据或设置查看密码。~详细数据由查看密码保护，只有管理员可修改；录取模式公开 Offer 名称与录取日期。|Details require a viewer password. The public admission view shows only Offer names and dates. Only administrators may edit.|詳細は閲覧パスワードで保護。公開合格モードは合格名・日付のみ表示し、編集は管理者限定です。|Details sind passwortgeschützt. Die öffentliche Zulassungsansicht zeigt nur Zusagen und Daten. Nur Administratoren dürfen bearbeiten.
 站点所有者 · 首次云端初始化|Site owner · First cloud setup|サイト所有者 · 初回クラウド設定|Website-Eigentümer · Cloud-Ersteinrichtung
 站点初始化令牌|Site setup token|サイト初期設定トークン|Einrichtungstoken der Website
 初始化空白云端|Initialize an empty cloud store|空のクラウドを初期化|Leeren Cloud-Speicher einrichten
 需要所有者初始化令牌；已有本地存档建议从本机迁移。详细查看密码由管理员另外设置。|An owner setup token is required. Migrate existing local data instead; set a separate viewer password later.|所有者トークンが必要です。既存ローカルデータは移行し、閲覧パスワードは別途設定してください。|Ein Eigentümer-Token ist erforderlich. Vorhandene lokale Daten migrieren; Lesepasswort separat festlegen.
 使用云端管理员密码，无需用户名。清空浏览器存储不能重置此密码。|Use the cloud administrator password, without a username. Clearing browser storage will not reset it.|ユーザー名は不要です。ブラウザーデータを消してもクラウド管理者パスワードはリセットされません。|Cloud-Administratorpasswort verwenden. Das Löschen des Browserspeichers setzt es nicht zurück.
 云端尚未初始化。有本机旧进度？请先从原地址的本地管理员「迁移到云端」，可保留原密码与数据。仅空白新站点才在此初始化。|Cloud not initialized. Migrate existing data from the original local administrator view. Initialize here only for an empty new site.|クラウドは未初期化です。既存データは元のローカル管理者画面から移行してください。ここでの初期化は新規サイト専用です。|Cloud noch nicht eingerichtet. Bestehende Daten aus der ursprünglichen lokalen Adminansicht migrieren. Hier nur neue leere Websites einrichten.
-我确认数据上云，大字模式会公开 Offer 名称与录取日期；详细信息需要独立查看密码。|I agree to cloud storage and public Offer names and dates; details require a separate viewer password.|クラウド保存と合格名・日付の公開に同意します。詳細には専用閲覧パスワードが必要です。|Ich stimme Cloud-Speicherung und öffentlichen Zusagenamen und Daten zu; Details benötigen ein Lesepasswort.
+我确认数据上云，录取模式会公开 Offer 名称与录取日期；详细信息需要独立查看密码。|I agree to cloud storage and public Offer names and dates; details require a separate viewer password.|クラウド保存と合格名・日付の公開に同意します。詳細には専用閲覧パスワードが必要です。|Ich stimme Cloud-Speicherung und öffentlichen Zusagenamen und Daten zu; Details benötigen ein Lesepasswort.
 首次迁移到云端|First cloud migration|初回クラウド移行|Erste Cloud-Migration
 迁移到云端|Migrate to cloud|クラウドに移行|In die Cloud migrieren
 目标：|Destination: |移行先：|Ziel: 
 上传全部专业进度、备注、金额、全局任务、排序、置顶、修改时间及当前密码派生值；原管理员密码不变。不会删除本地原存档。|Upload all application data, settings and password hashes. Your password and original local copy are retained.|全出願データ・設定・パスワードの派生値を送信します。元のパスワードとローカルデータは保持されます。|Alle Bewerbungsdaten, Einstellungen und Passwort-Hashes hochladen. Passwort und lokale Originalkopie bleiben erhalten.
 仅用于云端首次初始化。云端已有数据时会拒绝；此时请登录云端管理员，导入本地导出的申请 JSON，不能用初始化覆盖。|First setup only. An existing cloud store cannot be overwritten; sign in and explicitly import a JSON backup instead.|初回設定専用です。既存クラウドは上書きできません。管理者ログイン後にJSONを明示的にインポートしてください。|Nur für die Ersteinrichtung. Bestehende Cloud-Daten nicht überschreiben; stattdessen anmelden und JSON-Backup importieren.
-我同意上传数据；大字会公开 Offer 名称及录取日期，详细信息由独立查看密码保护。已设置的本地查看密码会一同迁移。|I agree to upload data and publish Offer names and dates. Details remain protected; an existing viewer password will migrate too.|データ送信と合格名・日付の公開に同意します。詳細は保護され、既存の閲覧パスワードも移行されます。|Ich stimme dem Upload und öffentlichen Zusagenamen und Daten zu. Details bleiben geschützt; das Lesepasswort wird mitgenommen.
+我同意上传数据；录取模式会公开 Offer 名称及录取日期，详细信息由独立查看密码保护。已设置的本地查看密码会一同迁移。|I agree to upload data and publish Offer names and dates. Details remain protected; an existing viewer password will migrate too.|データ送信と合格名・日付の公開に同意します。詳細は保護され、既存の閲覧パスワードも移行されます。|Ich stimme dem Upload und öffentlichen Zusagenamen und Daten zu. Details bleiben geschützt; das Lesepasswort wird mitgenommen.
 上传现有数据和密码|Upload existing data and password|既存データとパスワードを送信|Vorhandene Daten und Passwort hochladen
 正在迁移…|Migrating…|移行中…|Migration läuft…
 修改云端密码~修改云端管理员密码|Change cloud administrator password|クラウド管理者パスワード変更|Cloud-Administratorpasswort ändern
@@ -122,7 +124,7 @@ const rows = `
 校内|University|学内|Hochschule
 只修改当前专业的此环节，不会自动填写其他进度。|Changes affect only this stage of this program; other stages are never filled automatically.|この専攻のこの段階だけを変更します。他の進捗は自動入力されません。|Nur diese Phase dieses Studiengangs wird geändert. Andere Phasen werden nicht automatisch ergänzt.
 设置日期后，未结束的任务会计入任务日历。|Unfinished tasks with a date appear in the calendar.|日付を設定した未完了タスクはカレンダーに表示されます。|Unabgeschlossene Aufgaben mit Datum erscheinen im Kalender.
-Offer 实际录取日期，将显示在大字模式；不替代任务计划日期。|The actual Offer date appears in large-text mode. It is separate from the planned task date.|実際の合格日を大文字モードに表示します。タスク予定日とは別です。|Das tatsächliche Zusagedatum erscheint in der Großschriftansicht und ist vom Aufgabentermin getrennt.
+Offer 实际录取日期，将显示在录取模式；不替代任务计划日期。|The actual Offer date appears in admission view. It is separate from the planned task date.|実際の合格日を合格モードに表示します。タスク予定日とは別です。|Das tatsächliche Zusagedatum erscheint in der Zulassungsansicht und ist vom Aufgabentermin getrennt.
 详细模式 · 只读，修改请返回并选择管理员模式。|Read only. Return and choose administrator mode to edit.|読み取り専用。編集するには管理者モードに戻ってください。|Nur Lesen. Zum Bearbeiten in den Administratormodus wechseln.
 金额记录|Amounts|金額記録|Beträge
 计划金额|Planned amount|予定金額|Geplanter Betrag
@@ -211,7 +213,7 @@ PS 已完成|PS completed|PS完了|PS abgeschlossen
 确认最终入学资格|Confirm final enrollment eligibility|最終入学資格を確認|Endgültige Zulassung bestätigen
 签证进度|Visa|ビザ|Visum
 为远行准备最后一张通行证|Prepare your final travel document|渡航の最後の書類を準備|Das letzte Reisedokument vorbereiten
-FLAMESCION · 大字模式|FLAMESCION · Large-text view|FLAMESCION · 大文字モード|FLAMESCION · Großschriftansicht
+FLAMESCION · 录取模式|FLAMESCION · Admission view|FLAMESCION · 合格モード|FLAMESCION · Zulassungsansicht
 我的 Offer|My Offers|獲得した合格|Meine Zusagen
 目前还没有 Offer|No Offers yet|まだ合格通知はありません|Noch keine Zusagen
 每一步，都离目标更近|Every step brings you closer|一歩ずつ目標へ|Mit jedem Schritt näher am Ziel
@@ -352,6 +354,7 @@ export const messages: Record<string, readonly [string, string, string]> = Objec
   const [keys, en, ja, de] = line.split('|')
   return keys.split('~').map(key => [key, [en, ja, de]])
 }))
+Object.assign(messages, informationMessages)
 
 // Equivalent failure cases share concise, actionable messages. No original data is changed.
 const errors: [string[], string, string, string][] = [
@@ -377,7 +380,7 @@ const errors: [string[], string, string, string][] = [
   [['请使用 JSON 请求。', '请求缺少 JSON 数据。', '不是有效的 JSON 对象。', '申请数据无效。'], 'Invalid request data. Nothing was saved.', 'リクエストが無効です。保存していません。', 'Ungültige Anfragedaten. Nichts gespeichert.'],
   [['无法创建登录会话，请重试。'], 'Cannot create a session. Please try signing in again.', 'セッションを作成できません。再ログインしてください。', 'Sitzung kann nicht erstellt werden. Erneut anmelden.'],
   [['接口不存在。', '请求方法不受支持。', '请求来源无效，请从正式网站操作。'], 'Request not allowed. Use the official website.', 'リクエストが許可されていません。正式サイトから操作してください。', 'Anfrage nicht erlaubt. Offizielle Website verwenden.'],
-  [['请确认数据上云，以及大字模式会公开 Offer 名称与录取日期。'], 'Please confirm cloud storage and public Offer names and dates.', 'クラウド保存と合格名・日付の公開を確認してください。', 'Cloud-Speicherung und öffentliche Zusagenamen und Daten bestätigen.'],
+  [['请确认数据上云，以及录取模式会公开 Offer 名称与录取日期。', '请确认数据上云，以及大字模式会公开 Offer 名称与录取日期。'], 'Please confirm cloud storage and public Offer names and dates.', 'クラウド保存と合格名・日付の公開を確認してください。', 'Cloud-Speicherung und öffentliche Zusagenamen und Daten bestätigen.'],
   [['官网链接必须是 HTTP 或 HTTPS 地址，或留空。'], 'The official URL must use HTTP or HTTPS, or be blank.', '公式URLはHTTP／HTTPSを使用するか、空欄にしてください。', 'Offizielle URL muss HTTP oder HTTPS verwenden oder leer bleiben.'],
   [['标签配置格式无效。', '标签列表无效或超过 200 项。', '标签名称、颜色或标识无效。', '专业引用了未知指标标签。'], 'Invalid tag settings. Check names, IDs, colors and references (maximum 200 tags).', 'タグ設定が無効です。名前・ID・色・参照を確認してください（最大200件）。', 'Ungültige Tags. Namen, IDs, Farben und Verweise prüfen (höchstens 200).'],
   [['进度档位列表无效或超过 100 项。', '进度档位名称、颜色或语义无效。', '无效的进度状态。'], 'Invalid progress level. Check its name, color and completion meaning (maximum 100 levels).', '進捗段階が無効です。名前・色・完了の意味を確認してください（最大100件）。', 'Ungültige Fortschrittsstufe. Name, Farbe und Abschlussbedeutung prüfen (höchstens 100).'],

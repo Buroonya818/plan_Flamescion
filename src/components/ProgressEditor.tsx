@@ -47,7 +47,7 @@ export function ProgressEditor({ program, stage, onClose, onSave, readOnly = fal
         <div className="editor-details">
           <label>计划日期 <span className="optional">选填</span><input type="date" min="1000-01-01" max="9999-12-31" value={draft.date} onChange={event => setDraft({ ...draft, date: event.target.value })} /></label>
           <p className="field-hint">设置日期后，未结束的任务会计入任务日历。</p>
-          {stage === 'admission' && draft.status === 'Offer' && <><label>录取日期 <span className="optional">选填</span><input type="date" min="1000-01-01" max="9999-12-31" value={draft.offerDate ?? ''} onChange={event => setDraft({ ...draft, offerDate: event.target.value })} /></label><p className="field-hint">Offer 实际录取日期，将显示在大字模式；不替代任务计划日期。</p></>}
+          {stage === 'admission' && draft.status === 'Offer' && <><label>录取日期 <span className="optional">选填</span><input type="date" min="1000-01-01" max="9999-12-31" value={draft.offerDate ?? ''} onChange={event => setDraft({ ...draft, offerDate: event.target.value })} /></label><p className="field-hint">Offer 实际录取日期，将显示在录取模式；不替代任务计划日期。</p></>}
           <label>备注 <span className="optional">选填</span><textarea value={draft.note} maxLength={10000} rows={4} placeholder="记录材料要求、提醒事项或下一步…" onChange={event => setDraft({ ...draft, note: event.target.value })} /></label>
           {draft.money && <MoneyFields money={draft.money} onChange={money => setDraft({ ...draft, money })} />}
         </div>

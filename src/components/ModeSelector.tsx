@@ -62,7 +62,7 @@ function LocalModeSelector({ onSelect, onCloud }: { onSelect: (mode: ViewMode) =
     <span className="eyebrow">{tr('一段新的旅程，从这里开始')}</span><h1 id="mode-title">{tr('选择查看模式')}</h1><p className="mode-intro">{tr('按你需要的方式，查看每一份申请的进展。')}</p>
     {loginMode === null ? <div className="mode-options">
       <button className="mode-card" onClick={openDetail}><Icon name="list" size={26} /><strong>{tr('详细模式')}</strong><span>{tr('独立查看密码 · 完整只读工作台')}</span></button>
-      <button className="mode-card" onClick={() => onSelect('large')}><Icon name="spark" size={26} /><strong>{tr('大字模式')}</strong><span>{tr('仅 Offer 院校、专业及修改时间')}</span></button>
+      <button className="mode-card" onClick={() => onSelect('large')}><Icon name="spark" size={26} /><strong>{tr('录取模式')}</strong><span>{tr('仅 Offer 院校、专业及修改时间')}</span></button>
       <button className="mode-card" onClick={openAdmin}><Icon name="shield" size={26} /><strong>{tr('管理员模式')}</strong><span>{tr('仅需密码 · 可编辑全部进度')}</span></button>
     </div> : <form className="login-form" onSubmit={event => { event.preventDefault(); void login() }}>
       <h2>{tr(admin ? setup ? '首次使用 · 设置管理员密码' : '管理员登录' : '详细模式登录')}</h2><p>{tr(admin ? setup ? '请自行设置密码，无需用户名。密码仅用于此浏览器的本地编辑锁。' : '输入管理员密码即可编辑，无需用户名。' : '请输入管理员设置的独立查看密码，只能查看，不能编辑。')}</p>

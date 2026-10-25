@@ -243,7 +243,7 @@ test('大字仅当前 Offer 名称与时间，实时同步其他管理员页面�
   data.programs[21].stages.admission.status = 'Offer'
   data.programs[5].stages.admission.status = 'WL'
   await seed(page, data)
-  await page.getByRole('button', { name: '大字模式' }).click()
+  await page.getByRole('button', { name: '录取模式' }).click()
   await expect(page.locator('.offer-card')).toHaveCount(2)
   await expect(page.getByTestId('offer-program-001')).toContainText('新加坡国立大学')
   await expect(page.getByTestId('offer-program-022')).toContainText('计算机科学理学硕士')
@@ -311,7 +311,7 @@ test('模式页、大字及自定义置顶在桌面平板手机无横溢，背�
   for (const width of [1440, 820, 320]) {
     await page.setViewportSize({ width, height: 1000 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-    await page.getByRole('button', { name: '大字模式' }).click()
+    await page.getByRole('button', { name: '录取模式' }).click()
     await expect(page.locator('.offer-card')).toHaveCount(1)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.getByRole('button', { name: '返回模式选择', exact: true }).click()
@@ -380,7 +380,7 @@ test('Offer 录取日期独立编辑、刷新保留、出现在大字；旧记�
   await second.getByRole('button', { name: 'Offer', exact: true }).click()
   await second.getByRole('button', { name: '保存', exact: true }).click()
   await page.getByRole('button', { name: '管理员登出', exact: true }).click()
-  await page.getByRole('button', { name: '大字模式' }).click()
+  await page.getByRole('button', { name: '录取模式' }).click()
   await expect(page.getByTestId('offer-program-001').locator('.offer-date')).toHaveText('录取日期：2026-10-20')
   await expect(page.getByTestId('offer-program-002').locator('.offer-date')).toHaveText('录取日期未设置')
   await expect(page.locator('.offer-page')).not.toContainText('2027-01-01')
