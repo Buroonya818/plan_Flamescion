@@ -12,7 +12,17 @@
   <a href="https://www.npmjs.com"><img alt="npm with package-lock" src="https://img.shields.io/badge/npm-package--lock-CB3837?logo=npm&logoColor=white"></a>
 </p>
 
-React + TypeScript + Vite 构建的五语言申请工作台。默认初始化 `programs.xlsx` 中的 22 个专业，测试版可在高级管理员模式增删／配置；全新使用时所有申请状态、日期、备注和金额从空白开始，不包含演示进度。旧版完整 20 专业存档可无损升级，只补齐空白的第 21、22 个专业。
+<div align="center">
+  <span style="font-size: 30px; font-weight: bold; font-style: italic;">
+    当执拗的黑暗填满长夜的时候，它或许是在等待一颗划破自己的流星。
+  </span>
+  <br>
+  <span style="font-size: 22px; font-weight: bold; font-style: italic;">
+    ——琪亚娜·卡斯兰娜
+  </span>
+</div>
+
+React + TypeScript + Vite 构建的五语言申请工作台。测试版可在高级管理员模式增删／配置；全新使用时所有申请状态、日期、备注和金额从空白开始，不包含演示进度。
 
 源码仓库（私有）：https://github.com/Buroonya818/plan_Flamescion 。使用 npm 与 `package-lock.json`；私人备份／环境秘密／本机 `.netlify` 状态不进入版本库，完整忽略规则见 `.gitignore`。
 
