@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useApplicationData } from './hooks/useApplicationData'
 import { useCloudData } from './hooks/useCloudData'
 import { clearApplicationProgress, formatUpdatedAt, localDate, parseBackup, tasksFor, updateProgress } from './lib/domain'
@@ -19,6 +19,10 @@ import { currentLocale, Localized, tr, useLocale } from './lib/i18n'
 import { AdminGuide } from './components/Information'
 import { AdminLogin } from './components/AdminLogin'
 import { Modal } from './components/Modal'
+import { AccountGateway, useAccount } from './components/AccountGateway'
+import { UserCode } from './components/AccountTools'
+import { PublicOffers } from './components/PublicOffers'
+import { ShareModeSelector } from './components/ShareModeSelector'
 
 function download(text: string, filename: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }))
@@ -32,6 +36,7 @@ export default function App() {
   useLocale()
   const [cloud, setCloud] = useState(initialCloudMode)
   const [mode, setMode] = useState<ViewMode | null>(null)
+  const resetMode = useCallback(() => setMode(null), [])
   function channel(next: boolean) {
     if (!next && !isLoopback()) return
     try { localStorage.setItem(CHANNEL_KEY, next ? 'cloud' : 'local') } catch { /* Channel choice is optional; legacy data is never changed. */ }
@@ -43,10 +48,20 @@ export default function App() {
     return () => window.removeEventListener('storage', onStorage)
   }, [cloud])
   const props = { mode: mode!, onExit: () => setMode(null), onCloud: () => channel(true), onMode: setMode }
-  return mode ? cloud ? <CloudWorkspace key={`cloud-${mode}`} {...props} /> : <LocalWorkspace key={`local-${mode}`} {...props} /> : <ModeSelector key={String(cloud)} cloud={cloud} onChannel={channel} onSelect={setMode} />
+  const share = new URLSearchParams(window.location.search).get('share')
+  const sharedUser = new URLSearchParams(window.location.search).get('view')
+  if (sharedUser !== null) return <SharedAccount key={sharedUser} username={sharedUser} />
+  if (cloud && share) return <PublicOffers username={share} />
+  const content = mode ? cloud ? <CloudWorkspace key={`cloud-${mode}`} {...props} /> : <LocalWorkspace key={`local-${mode}`} {...props} /> : <ModeSelector key={String(cloud)} cloud={cloud} onChannel={channel} onSelect={setMode} />
+  return cloud ? <AccountGateway onReset={resetMode} onLocal={isLoopback() ? () => channel(false) : undefined}>{content}</AccountGateway> : content
 }
 
-interface WorkspaceProps { mode: ViewMode; onExit: () => void; onCloud: () => void; onMode: (mode: ViewMode) => void }
+function SharedAccount({ username }: { username: string }) {
+  const [mode, setMode] = useState<'detail' | 'large' | null>(null)
+  return mode ? <CloudWorkspace key={mode} mode={mode} sharedUser={username} onExit={() => setMode(null)} onCloud={() => {}} onMode={() => {}} /> : <ShareModeSelector username={username} onSelect={setMode} />
+}
+
+interface WorkspaceProps { mode: ViewMode; onExit: () => void; onCloud: () => void; onMode: (mode: ViewMode) => void; sharedUser?: string }
 interface DataStore {
   data: AppData; error: string; raw: string | null; savedAt: Date | null
   commit: (next: AppData, replace?: boolean, businessChange?: boolean) => boolean | Promise<boolean>
@@ -57,13 +72,15 @@ function LocalWorkspace(props: WorkspaceProps) {
   return <CustomizationContext.Provider value={store.data.customization}><Workspace {...props} cloud={false} store={store} /></CustomizationContext.Provider>
 }
 function CloudWorkspace(props: WorkspaceProps) {
-  const store = useCloudData(props.mode)
+  const store = useCloudData(props.mode, props.sharedUser)
   return <CustomizationContext.Provider value={store.data.customization}><Workspace {...props} cloud store={store} /></CustomizationContext.Provider>
 }
-function Workspace({ mode, onExit, onCloud, onMode, cloud, store }: WorkspaceProps & { cloud: boolean; store: DataStore }) {
-  const editable = mode === 'admin'
+function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: WorkspaceProps & { cloud: boolean; store: DataStore }) {
+  const shared = sharedUser !== undefined
+  const editable = !shared && mode === 'admin'
+  const account = useAccount()
   const { data, commit, error, raw, savedAt, busy = false, ready = true, reload } = store
-  const [tool, setTool] = useState<'migration' | 'password' | 'viewer' | 'advanced' | 'guide' | 'login' | 'logout' | null>(null)
+  const [tool, setTool] = useState<'migration' | 'password' | 'viewer' | 'advanced' | 'guide' | 'login' | 'logout' | 'code' | null>(null)
   const [switching, setSwitching] = useState(false)
   const [switchError, setSwitchError] = useState('')
   const [advanced, setAdvanced] = useState(false)
@@ -89,7 +106,7 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store }: WorkspacePro
   async function exit(toDetail = false) {
     if (busy || switching) return
     setSwitching(true); setSwitchError('')
-    try { if (cloud && mode !== 'large') await cloudRequest(toDetail ? 'switch-to-detail' : editable ? 'logout' : 'detail-logout', 'POST', {}); if (toDetail) onMode('detail'); else onExit() }
+    try { if (cloud && mode !== 'large') await cloudRequest(shared ? 'share-logout' : toDetail ? 'switch-to-detail' : editable ? 'logout' : 'detail-logout', 'POST', {}, shared ? { publicUser: sharedUser! } : {}); if (toDetail && !shared) onMode('detail'); else onExit() }
     catch (failure) { const message = failure instanceof Error ? failure.message : '登出失败，请重试。'; setSwitchError(message); notify(message, true) }
     finally { setSwitching(false) }
   }
@@ -130,12 +147,12 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store }: WorkspacePro
     <header className="app-header"><div className="brand"><div className="brand-mark"><Icon name="plane" size={25} /></div><div><div className="brand-eyebrow">FLAMESCION <span>· 申请工作台</span></div><h1>留学申请规划</h1></div></div>
       <div className="header-actions"><span className={`local-status ${error ? 'has-error' : ''}`}><Icon name="shield" size={15} />{editable ? '管理员模式' : '详细模式 · 只读'} · {busy ? '正在保存到云端…' : error ? '保存需要处理' : savedAt ? `已保存于 ${savedAt.toLocaleTimeString(currentLocale(), { hour12: false })}` : cloud ? '云端共享存档' : '本地存档'}</span><div className="backup-actions">
         <button className="button small" onClick={() => { download(JSON.stringify(data, null, 2), `Flamescion-申请备份-${localDate()}.json`); notify('备份已导出，请妥善保存 JSON 文件。') }}><Icon name="download" size={15} />导出备份</button>
-        {editable ? <><button className="button small" disabled={importing || busy} onClick={() => fileInput.current?.click()}><Icon name="upload" size={15} />{importing ? '正在校验…' : '导入备份'}</button><button className="button small danger-quiet" disabled={busy} onClick={async () => { if (window.confirm(tr(`确定清空${cloud ? '云端共享' : '全部'}申请进度和 6 个全局任务吗？此操作无法撤销，建议先导出备份。${data.programs.length} 个专业、原始指标和自定义置顶将保留。`)) && await commit(clearApplicationProgress(data), true)) { setFilter(null); setHighlighted(null); setEditor(null); notify(`全部进度已清空，${data.programs.length} 个专业及其基础指标已保留。`) } }}><Icon name="trash" size={15} />清空进度</button><button className="button small" disabled={busy} onClick={() => setTool(cloud ? 'password' : 'migration')}>{cloud ? '修改云端密码' : '迁移到云端'}</button><button className="button small" disabled={busy} onClick={() => setTool('viewer')}>设置查看密码</button></> : <button className="button small" disabled={switching} onClick={() => setTool('login')}>进入管理员模式</button>}
+        {editable ? <><button className="button small" disabled={importing || busy} onClick={() => fileInput.current?.click()}><Icon name="upload" size={15} />{importing ? '正在校验…' : '导入备份'}</button><button className="button small danger-quiet" disabled={busy} onClick={async () => { if (window.confirm(tr(`确定清空${cloud ? '云端共享' : '全部'}申请进度和 6 个全局任务吗？此操作无法撤销，建议先导出备份。${data.programs.length} 个专业、原始指标和自定义置顶将保留。`)) && await commit(clearApplicationProgress(data), true)) { setFilter(null); setHighlighted(null); setEditor(null); notify(`全部进度已清空，${data.programs.length} 个专业及其基础指标已保留。`) } }}><Icon name="trash" size={15} />清空进度</button><button className="button small" disabled={busy} onClick={() => setTool(cloud ? 'password' : 'migration')}>{cloud ? '修改云端密码' : '迁移到云端'}</button><button className="button small" disabled={busy} onClick={() => setTool('viewer')}>设置查看密码</button></> : !shared && <button className="button small" disabled={switching} onClick={() => setTool('login')}>进入管理员模式</button>}
         <button className="button small" disabled={busy || switching} onClick={() => { if (editable) { setSwitchError(''); setTool('logout') } else void exit() }}>{editable ? '管理员登出' : '返回模式选择'}</button>
       </div></div>
       {editable && <input ref={fileInput} type="file" accept=".json,application/json" hidden aria-label="选择备份 JSON 文件" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file) }} />}
     </header>
-    {editable && <div className="advanced-toolbar"><button className="button small" disabled={busy} onClick={() => setTool('guide')}>管理员使用说明</button><button className="button small" disabled={busy} onClick={() => { if (advanced) { setAdvanced(false); setTool(null) } else if (window.confirm(tr('进入高级管理员模式？可增删院校／专业、修改标签和进度档位。请先备份；删除数据无法撤销。'))) { setAdvanced(true); setTool('advanced') } }}>{advanced ? '退出高级管理员模式' : '高级管理员模式'}</button>{advanced && <button className="button small primary" disabled={busy} onClick={() => setTool('advanced')}>管理院校、标签与档位</button>}</div>}
+    {editable && <div className="advanced-toolbar"><button className="button small" disabled={busy} onClick={() => setTool('guide')}>管理员使用说明</button><button className="button small" disabled={busy} onClick={() => { if (advanced) { setAdvanced(false); setTool(null) } else if (window.confirm(tr('进入高级管理员模式？可增删院校／专业、修改标签和进度档位。请先备份；删除数据无法撤销。'))) { setAdvanced(true); setTool('advanced') } }}>{advanced ? '退出高级管理员模式' : '高级管理员模式'}</button>{advanced && <button className="button small primary" disabled={busy} onClick={() => setTool('advanced')}>管理院校、标签与档位</button>}{cloud && account?.role === 'user' && <><button className="button small" disabled={busy} onClick={() => setTool('code')}>动态验证码</button>{!data.programs.length && <button className="button small primary" disabled={busy} onClick={() => { setAdvanced(true); setTool('advanced') }}>添加第一个院校 / 专业</button>}</>}</div>}
     <main>
       <div className="page-intro"><p>把复杂的申请，变成清晰的下一步。</p><span><i className="live-dot" />{data.programs.length} 个目标专业 · {cloud ? '云端共享管理' : '全程本地管理'}</span></div>
       <p className="latest-update">信息最新修改时间：<time dateTime={data.updatedAt ?? undefined}>{formatUpdatedAt(data.updatedAt, currentLocale())}</time></p>
@@ -153,7 +170,8 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store }: WorkspacePro
     {tool === 'viewer' && editable && <ViewerPassword cloud={cloud} onClose={() => setTool(null)} onChanged={async () => { await reload?.(); setTool(null); notify('查看密码或访问设置已保存，管理员密码与申请数据不变。') }} />}
     {tool === 'advanced' && editable && advanced && <AdvancedAdmin data={data} onClose={() => setTool(null)} onSave={async next => { const ok = await commit(next); if (ok) { setFilter(null); setEditor(null); setHighlighted(null); notify('高级配置已保存。') } return ok }} />}
     {tool === 'guide' && editable && <AdminGuide onClose={() => setTool(null)} />}
-    {tool === 'login' && !editable && <AdminLogin cloud={cloud} onClose={() => setTool(null)} onSuccess={() => onMode('admin')} />}
+    {tool === 'code' && editable && cloud && account?.role === 'user' && <UserCode onClose={() => setTool(null)} />}
+    {tool === 'login' && !editable && !shared && <AdminLogin cloud={cloud} onClose={() => setTool(null)} onSuccess={() => onMode('admin')} />}
     {tool === 'logout' && editable && <Modal title="管理员登出" onClose={() => { if (!switching) setTool(null) }}><p className="information-intro">退出管理权限后，可返回主页或免密进入详细模式。</p>{switchError && <p className="form-error" role="alert">{switchError}</p>}<div className="login-actions"><button className="button" disabled={switching} onClick={() => setTool(null)}>取消</button><button className="button" disabled={switching} onClick={() => void exit()}>返回主页</button><button className="button primary" disabled={switching} onClick={() => void exit(true)}>进入详细模式</button></div></Modal>}
   </div></Localized>
 }

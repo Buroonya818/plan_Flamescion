@@ -48,9 +48,9 @@ test('five languages translate the guide and records, distinguishing verified re
     await expect(dialog.getByRole('heading', { name: `v${APP_VERSION}`, exact: true })).toBeVisible()
     await expect(dialog.getByRole('heading', { name: 'v1.0.0', exact: true })).toBeVisible()
     if (locale === 'en') {
-      await expect(dialog.locator('.release-note').first()).toContainText('Verified version')
-      await expect(dialog.locator('.release-note').nth(1)).toContainText('Test release · Pending review')
-      await expect(dialog).toContainText('Account registration remains on hold')
+      await expect(dialog.locator('.release-note').first()).toContainText(APP_VERSION.includes('-') ? 'Test release · Pending review' : 'Verified version')
+      await expect(dialog.locator('.release-note').filter({ has: page.getByRole('heading', { name: 'v1.1.0-beta.1', exact: true }) })).toContainText('Test release · Pending review')
+      await expect(dialog).toContainText('Account features depend on deployment settings')
       await page.screenshot({ path: 'test-results/phase14-release-notes-en.png' })
     }
     await page.keyboard.press('Escape')

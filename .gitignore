@@ -35,6 +35,7 @@ secrets/
 # Browser sessions, traces and test output may contain private data
 test-results/
 cloud-test-results/
+account-test-results/
 playwright-report/
 playwright/.auth/
 .auth/

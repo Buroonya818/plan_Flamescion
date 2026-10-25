@@ -79,7 +79,7 @@ test('可选查看密码跨设备生效，恢复保护撤销匿名查看且保�
   await dialog.getByLabel('管理员密码', { exact: true }).fill(TEST_PASSWORD)
   await dialog.getByLabel('详细模式需要密码').uncheck()
   page.once('dialog', d => d.accept())
-  await dialog.getByRole('button', { name: '保存访问设置', exact: true }).click()
+  await dialog.getByRole('button', { name: '保存设置', exact: true }).click()
   await expect(dialog).toHaveCount(0)
   const otherContext = await browser.newContext()
   try {
@@ -92,7 +92,7 @@ test('可选查看密码跨设备生效，恢复保护撤销匿名查看且保�
     await page.getByRole('button', { name: '设置查看密码', exact: true }).click()
     await dialog.getByLabel('管理员密码', { exact: true }).fill(TEST_PASSWORD)
     await dialog.getByLabel('详细模式需要密码').check()
-    await dialog.getByRole('button', { name: '保存访问设置', exact: true }).click()
+    await dialog.getByRole('button', { name: '保存设置', exact: true }).click()
     await expect(dialog).toHaveCount(0)
     await other.evaluate(() => window.dispatchEvent(new Event('focus')))
     await expect(other.locator('tbody tr')).toHaveCount(0)
@@ -375,9 +375,11 @@ test('云端密码修改全站生效，旧会话失效，登出使旧 Cookie 失
 
 test('服务不可用不展示空白假数据库，只有本机可明确返回离线副本', async ({ page }) => {
   await page.route('**/api/cloud?**', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: '测试：云端尚未配置' }) }))
-  await cloudEntry(page)
+  await page.goto('/')
+  await page.getByRole('button', { name: '使用云端共享存档', exact: true }).click()
   await expect(page.getByRole('alert')).toContainText('云端尚未配置')
-  await expect(page.getByRole('button', { name: '详细模式' })).toBeDisabled()
+  await expect(page.getByRole('button', { name: '详细模式' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '管理员模式' })).toHaveCount(0)
   await expect(page.locator('tbody tr')).toHaveCount(0)
   await page.getByRole('button', { name: '返回离线本地存档', exact: true }).click()
   await enterAdmin(page)

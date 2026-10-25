@@ -1,0 +1,344 @@
+import { describe, expect, it } from 'vitest'
+import { ACCOUNTS_KEY, ACCOUNT_COOKIE, SHARE_COOKIE, createAccountHandler } from './accounts'
+import { createHandler, PLANNER_KEY, SITE_ORIGIN, COOKIE_NAME, VIEWER_COOKIE_NAME } from './handler'
+import { MemoryRepository } from './testing'
+import { createInitialData } from '../src/lib/domain'
+import { createCredential } from '../src/lib/auth'
+
+const ownerToken = 'isolated-account-owner-token-not-production-0001'
+const adminPassword = 'isolated-original-mode-password'
+const loginPassword = 'isolated-login-password'
+const operatorPassword = 'isolated-platform-password'
+const context = { production: true, ip: 'accounts-test' }
+type Handler = ReturnType<typeof createAccountHandler>
+function call(handler: Handler, action: string, method = 'GET', body?: unknown, cookie = '', ctx = context, origin = SITE_ORIGIN) {
+  return handler(new Request(`${SITE_ORIGIN}/api/cloud?action=${action}`, { method, headers: { origin, 'content-type': 'application/json', cookie }, body: body === undefined ? undefined : JSON.stringify(body) }), ctx)
+}
+const cookieOf = (r: Response) => r.headers.getSetCookie()[0].split(';')[0]
+async function prepared() {
+  const repo = new MemoryRepository()
+  let now = Date.parse('2026-10-25T12:00:00Z')
+  const options = { enabled: true, accountSetupToken: ownerToken, setupToken: ownerToken, now: () => now }
+  const legacy = createHandler(repo, options)
+  const data = createInitialData()
+  data.programs[0].stages.ps.note = 'Kiana-private-original'
+  data.programs[0].stages.admission.status = 'Offer'
+  data.updatedAt = '2026-10-20T00:00:00.000Z'
+  const credential = await createCredential(adminPassword)
+  expect((await call(legacy, 'bootstrap', 'POST', { setupToken: ownerToken, credential, data, sharingConfirmed: true })).status).toBe(201)
+  const original = structuredClone(repo.entries.get(PLANNER_KEY)!)
+  const handler = createAccountHandler(repo, options)
+  const setupBody = { setupToken: ownerToken, sourceAdminPassword: adminPassword, kianaPassword: loginPassword, testPassword: loginPassword, operatorPassword, copyConfirmed: true }
+  async function initialize() { const result = await call(handler, 'account-setup', 'POST', setupBody); expect(result.status).toBe(201) }
+  async function login(username = 'Kiana', password = username === 'admin' ? operatorPassword : loginPassword) {
+    const r = await call(handler, 'account-login', 'POST', { username, password }); expect(r.status).toBe(200); return cookieOf(r)
+  }
+  async function mode(account: string, password = adminPassword) { const r = await call(handler, 'login', 'POST', { password }, account); expect(r.status).toBe(200); return `${account}; ${cookieOf(r)}` }
+  return { repo, handler, original, setupBody, initialize, login, mode, setNow: (value: number) => { now = value }, clock: () => now }
+}
+async function active() { const base = await prepared(); await base.initialize(); return base }
+async function invite(base: Awaited<ReturnType<typeof active>>, operator: string, maxUses = 1) {
+  const list = await (await call(base.handler, 'operator-invites', 'GET', undefined, operator)).json()
+  const result = await call(base.handler, 'operator-invite', 'POST', { revision: list.revision, maxUses, hours: 24 }, operator)
+  expect(result.status).toBe(201)
+  return result.json()
+}
+
+describe('account initialization and isolation', () => {
+  it('requires explicit owner setup and preserves Kiana raw document, credentials and independent test copy', async () => {
+    const b = await prepared()
+    expect((await call(b.handler, 'data')).status).toBe(409)
+    expect((await call(b.handler, 'account-setup', 'POST', { ...b.setupBody, setupToken: 'wrong' })).status).toBe(403)
+    expect((await call(b.handler, 'account-setup', 'POST', { ...b.setupBody, sourceAdminPassword: 'wrong-password' })).status).toBe(401)
+    expect((await call(b.handler, 'account-setup', 'POST', { ...b.setupBody, copyConfirmed: false })).status).toBe(400)
+    await b.initialize()
+    expect(b.repo.entries.get(PLANNER_KEY)).toEqual(b.original)
+    expect((await call(b.handler, 'account-setup', 'POST', b.setupBody)).status).toBe(409)
+    const kiana = await b.mode(await b.login()), test = await b.mode(await b.login('test'))
+    const read = await (await call(b.handler, 'data', 'GET', undefined, kiana)).json()
+    const copied = await (await call(b.handler, 'data', 'GET', undefined, test)).json()
+    expect(copied.data).toEqual(read.data)
+    copied.data.programs[0].stages.ps.note = 'test-only-edit'
+    expect((await call(b.handler, 'save', 'PUT', copied, test)).status).toBe(200)
+    expect((await (await call(b.handler, 'data', 'GET', undefined, kiana)).json()).data).toEqual(read.data)
+    expect(JSON.stringify([...b.repo.entries.values()])).not.toContain(loginPassword)
+  })
+  it('separates account and mode credentials, binds namespaces and ignores forged target IDs', async () => {
+    const b = await active(), kianaAccount = await b.login(), kiana = await b.mode(kianaAccount), testAccount = await b.login('test')
+    const kianaMode = kiana.split('; ')[1]
+    expect((await call(b.handler, 'data', 'GET', undefined, kianaMode)).status).toBe(401)
+    expect((await call(b.handler, 'data', 'GET', undefined, `${testAccount}; ${kianaMode}`)).status).toBe(401)
+    expect((await call(b.handler, 'data', 'GET', undefined, kianaAccount)).status).toBe(401)
+    expect((await call(b.handler, 'login', 'POST', { password: loginPassword }, kianaAccount)).status).toBe(401)
+    expect((await call(b.handler, 'operator-users', 'GET', undefined, kiana)).status).toBe(403)
+    const test = await b.mode(testAccount), read = await (await call(b.handler, 'data&accountId=kiana', 'GET', undefined, test)).json()
+    read.data.programs[0].stages.ps.note = 'cannot-write-Kiana'
+    expect((await call(b.handler, 'save&accountId=kiana', 'PUT', read, test)).status).toBe(200)
+    expect((await (await call(b.handler, 'data', 'GET', undefined, kiana)).json()).data.programs[0].stages.ps.note).toBe('Kiana-private-original')
+  })
+  it('leaves legacy behavior untouched when disabled, but enabled offers only explicit safe sharing', async () => {
+    const b = await active()
+    expect((await call(b.handler, 'offers')).status).toBe(401)
+    const safe = await call(b.handler, 'offers&publicUser=Kiana')
+    expect(safe.status).toBe(200)
+    expect(await safe.text()).not.toContain('Kiana-private-original')
+    expect((await call(b.handler, 'data&publicUser=Kiana')).status).toBe(401)
+    const disabled = createAccountHandler(b.repo)
+    expect(await (await call(disabled, 'account-status')).json()).toEqual({ enabled: false })
+    expect((await call(disabled, 'offers')).status).toBe(200)
+  })
+})
+
+describe('atomic activation and independent login password', () => {
+  it('registers only with activation, starts empty and permits the login and mode password to repeat', async () => {
+    const b = await active(), operator = await b.login('admin'), activation = await invite(b, operator)
+    for (const username of ['admin', 'kIaNa', 'TEST', 'ab', 'Ｋiana', '../user']) expect((await call(b.handler, 'account-register', 'POST', { username, password: adminPassword, activationCode: activation.code })).status).toBe(400)
+    expect((await call(b.handler, 'account-register', 'POST', { username: 'NewUser', password: adminPassword, activationCode: 'wrong' })).status).toBe(400)
+    const registered = await call(b.handler, 'account-register', 'POST', { username: ' NewUser ', password: adminPassword, activationCode: activation.code })
+    expect(registered.status).toBe(201)
+    const account = cookieOf(registered), admin = await b.mode(account)
+    const snapshot = await (await call(b.handler, 'data', 'GET', undefined, admin)).json()
+    expect(snapshot.data.programs).toEqual([])
+    expect(snapshot.data.schemaVersion).toBe(2)
+    expect(Object.values(snapshot.data.globals).every(v => v === false)).toBe(true)
+    expect((await call(b.handler, 'account-login', 'POST', { username: 'newuser', password: adminPassword })).status).toBe(200)
+    const changed = await call(b.handler, 'account-password', 'POST', { oldPassword: adminPassword, newPassword: adminPassword }, account)
+    expect(changed.status).toBe(200)
+    expect((await call(b.handler, 'account-status', 'GET', undefined, account)).status).toBe(200)
+    expect((await (await call(b.handler, 'account-status', 'GET', undefined, account)).json()).account).toBeNull()
+    const invitations = await (await call(b.handler, 'operator-invites', 'GET', undefined, operator)).text()
+    expect(invitations).not.toContain(activation.code)
+    expect(invitations).not.toContain('"hash"')
+  })
+  it('atomically consumes the last activation and case-insensitive username under concurrency', async () => {
+    const b = await active(), operator = await b.login('admin'), activation = await invite(b, operator)
+    const results = await Promise.all(['Alice', 'Bob'].map(username => call(b.handler, 'account-register', 'POST', { username, password: loginPassword, activationCode: activation.code })))
+    expect(results.map(r => r.status).sort()).toEqual([201, 409])
+    const many = await invite(b, operator, 5)
+    const duplicate = await Promise.all(['Carol', 'cAROl'].map(username => call(b.handler, 'account-register', 'POST', { username, password: loginPassword, activationCode: many.code })))
+    expect(duplicate.map(r => r.status).sort()).toEqual([201, 409])
+    const list = await (await call(b.handler, 'operator-invites', 'GET', undefined, operator)).json()
+    expect(list.invitations.find((i: { id: string }) => i.id === many.id).used).toBe(1)
+  })
+  it('preserves a committed registration when its storage acknowledgement is lost', async () => {
+    const b = await active(), operator = await b.login('admin'), activation = await invite(b, operator)
+    const write = b.repo.write.bind(b.repo)
+    b.repo.write = async (key, data, expected) => {
+      const result = await write(key, data, expected)
+      if (key === ACCOUNTS_KEY && result.modified) throw new Error('isolated lost acknowledgement after commit')
+      return result
+    }
+    const result = await call(b.handler, 'account-register', 'POST', { username: 'CommittedUser', password: loginPassword, activationCode: activation.code })
+    expect(result.status).toBe(503)
+    b.repo.write = write
+    const account = await b.login('CommittedUser'), admin = await b.mode(account, loginPassword)
+    const archive = await call(b.handler, 'data', 'GET', undefined, admin)
+    expect(archive.status).toBe(200)
+    expect((await archive.json()).data.programs).toEqual([])
+    const list = await (await call(b.handler, 'operator-invites', 'GET', undefined, operator)).json()
+    expect(list.invitations.find((i: { id: string }) => i.id === activation.id).used).toBe(1)
+  })
+  it('rejects an activation that expires during archive preparation without consuming a use', async () => {
+    const b = await active(), operator = await b.login('admin'), activation = await invite(b, operator)
+    const initial = b.clock(), write = b.repo.write.bind(b.repo)
+    b.repo.write = async (key, data, expected) => {
+      const result = await write(key, data, expected)
+      if (key.startsWith('accounts/') && key.endsWith('/planner-v1')) b.setNow(initial + 24 * 3600_000)
+      return result
+    }
+    const result = await call(b.handler, 'account-register', 'POST', { username: 'ExpiredDuringRegistration', password: loginPassword, activationCode: activation.code })
+    expect(result.status).toBe(400)
+    b.repo.write = write; b.setNow(initial)
+    const list = await (await call(b.handler, 'operator-invites', 'GET', undefined, operator)).json()
+    expect(list.invitations.find((i: { id: string }) => i.id === activation.id).used).toBe(0)
+    const users = await (await call(b.handler, 'operator-users', 'GET', undefined, operator)).json()
+    expect(users.users).toHaveLength(2)
+  })
+  it('revokes activation, protects control mutations from viewers, wrong origin and preview environments', async () => {
+    const b = await active(), operator = await b.login('admin'), activation = await invite(b, operator), account = await b.login()
+    const body = { id: activation.id, revision: activation.revision }
+    expect((await call(b.handler, 'operator-revoke', 'POST', body, account)).status).toBe(403)
+    expect((await call(b.handler, 'operator-revoke', 'POST', body, operator, context, 'https://wrong.invalid')).status).toBe(403)
+    expect((await call(b.handler, 'operator-revoke', 'POST', body, operator, { ...context, production: false })).status).toBe(403)
+    expect((await call(b.handler, 'operator-revoke', 'POST', body, operator)).status).toBe(200)
+    expect((await call(b.handler, 'account-register', 'POST', { username: 'RevokedUser', password: loginPassword, activationCode: activation.code })).status).toBe(400)
+    expect((await call(b.handler, 'save', 'PUT', {}, `${ACCOUNT_COOKIE}=${'a'.repeat(64)}`)).status).toBe(401)
+  })
+  it('login password changes revoke old account and mode epochs even after signing in again', async () => {
+    const b = await active(), account = await b.login(), admin = await b.mode(account)
+    const oldMode = admin.split('; ')[1]
+    const changed = await call(b.handler, 'account-password', 'POST', { oldPassword: loginPassword, newPassword: adminPassword }, account)
+    expect(changed.status).toBe(200)
+    const updatedAccount = cookieOf(changed)
+    expect((await call(b.handler, 'data', 'GET', undefined, `${updatedAccount}; ${oldMode}`)).status).toBe(401)
+    expect((await call(b.handler, 'data', 'GET', undefined, admin)).status).toBe(401)
+    expect((await call(b.handler, 'account-login', 'POST', { username: 'Kiana', password: loginPassword })).status).toBe(401)
+    expect((await call(b.handler, 'account-login', 'POST', { username: 'Kiana', password: adminPassword })).status).toBe(200)
+    const current = await b.mode(updatedAccount)
+    expect((await call(b.handler, 'data', 'GET', undefined, current)).status).toBe(200)
+  })
+  it('disabling the mode password never makes full account data anonymously readable', async () => {
+    const b = await active(), account = await b.login(), admin = await b.mode(account)
+    const status = await (await call(b.handler, 'status', 'GET', undefined, admin)).json()
+    expect((await call(b.handler, 'detail-access', 'POST', { revision: status.revision, adminPassword, passwordRequired: false, sharingConfirmed: true }, admin)).status).toBe(200)
+    expect((await call(b.handler, 'data')).status).toBe(401)
+    expect((await call(b.handler, 'data', 'GET', undefined, account)).status).toBe(200)
+    const other = await b.login('test')
+    expect((await call(b.handler, 'data&accountId=Kiana', 'GET', undefined, other)).status).toBe(401)
+  })
+})
+
+describe('platform read-only access, deletion and dynamic consent', () => {
+  it('cannot edit without user consent, deletes only explicitly confirmed targets and invalidates their sessions', async () => {
+    const b = await active(), operator = await b.login('admin'), user = await b.mode(await b.login())
+    const list = await (await call(b.handler, 'operator-users', 'GET', undefined, operator)).json(), kiana = list.users.find((u: { username: string }) => u.username === 'Kiana')
+    const snapshot = await (await call(b.handler, `operator-data&accountId=${kiana.id}`, 'GET', undefined, operator)).json()
+    expect(snapshot.editable).toBe(false)
+    expect((await call(b.handler, 'operator-save', 'PUT', { ...snapshot, accountId: kiana.id }, operator)).status).toBe(403)
+    expect((await call(b.handler, 'password', 'POST', { oldPassword: adminPassword, newPassword: loginPassword }, operator)).status).toBe(403)
+    expect((await call(b.handler, 'operator-delete', 'POST', { accountId: kiana.id, username: 'test', revision: list.revision }, operator)).status).toBe(409)
+    expect((await call(b.handler, 'operator-delete', 'POST', { accountId: 'admin', username: 'admin', revision: list.revision }, operator)).status).toBe(404)
+    expect((await call(b.handler, 'operator-delete', 'POST', { accountId: kiana.id, username: 'Kiana', revision: list.revision }, operator)).status).toBe(200)
+    expect((await call(b.handler, 'data', 'GET', undefined, user)).status).toBe(401)
+    expect((await call(b.handler, 'account-login', 'POST', { username: 'Kiana', password: loginPassword })).status).toBe(401)
+    expect((await call(b.handler, 'account-login', 'POST', { username: 'test', password: loginPassword })).status).toBe(200)
+  })
+  it('requires mode-admin generation; consent is single-use, target/session bound and expires at exactly 60s', async () => {
+    const b = await active(), operator = await b.login('admin'), otherOperator = await b.login('admin'), account = await b.login(), admin = await b.mode(account)
+    expect((await call(b.handler, 'user-code', 'POST', {}, account)).status).toBe(403)
+    const generated = await (await call(b.handler, 'user-code', 'POST', {}, admin)).json()
+    expect(generated.code).toMatch(/^\d{6}$/)
+    const list = await (await call(b.handler, 'operator-users', 'GET', undefined, operator)).json(), kiana = list.users.find((u: { username: string }) => u.username === 'Kiana'), test = list.users.find((u: { username: string }) => u.username === 'test')
+    expect((await call(b.handler, 'operator-authorize', 'POST', { accountId: test.id, code: generated.code }, operator)).status).toBe(403)
+    const redeemed = await call(b.handler, 'operator-authorize', 'POST', { accountId: kiana.id, code: generated.code }, operator)
+    expect(redeemed.status).toBe(200)
+    expect((await call(b.handler, 'operator-authorize', 'POST', { accountId: kiana.id, code: generated.code }, otherOperator)).status).toBe(403)
+    const read = await (await call(b.handler, `operator-data&accountId=${kiana.id}`, 'GET', undefined, operator)).json()
+    expect(read.editable).toBe(true)
+    read.data.programs[0].stages.ps.note = 'consented-edit'
+    expect((await call(b.handler, 'operator-save', 'PUT', { ...read, accountId: kiana.id }, otherOperator)).status).toBe(403)
+    expect((await call(b.handler, 'operator-save', 'PUT', { ...read, accountId: kiana.id }, operator)).status).toBe(200)
+    b.setNow(generated.expires)
+    expect((await call(b.handler, 'operator-save', 'PUT', { ...read, accountId: kiana.id }, operator)).status).toBe(403)
+    expect((await (await call(b.handler, `operator-data&accountId=${kiana.id}`, 'GET', undefined, operator)).json()).editable).toBe(false)
+  })
+  it('new generation revokes old grants; five wrong codes lock redemption; state remains private', async () => {
+    const b = await active(), operator = await b.login('admin'), admin = await b.mode(await b.login())
+    const list = await (await call(b.handler, 'operator-users', 'GET', undefined, operator)).json(), id = list.users[0].id
+    const first = await (await call(b.handler, 'user-code', 'POST', {}, admin)).json()
+    expect((await call(b.handler, 'operator-authorize', 'POST', { accountId: id, code: first.code }, operator)).status).toBe(200)
+    const second = await (await call(b.handler, 'user-code', 'POST', {}, admin)).json()
+    expect((await (await call(b.handler, `operator-data&accountId=${id}`, 'GET', undefined, operator)).json()).editable).toBe(false)
+    const wrong = second.code === '000000' ? '111111' : '000000'
+    for (let n = 0; n < 5; n++) expect((await call(b.handler, 'operator-authorize', 'POST', { accountId: id, code: wrong }, operator)).status).toBe(403)
+    expect((await call(b.handler, 'operator-authorize', 'POST', { accountId: id, code: second.code }, operator)).status).toBe(403)
+    const data = await (await call(b.handler, 'data', 'GET', undefined, admin)).text()
+    expect(data).not.toContain(second.code)
+    expect(data).not.toContain('consent')
+    const raw = b.repo.entries.get(ACCOUNTS_KEY)!.data as { users: { consent: { hash: string } }[] }
+    expect(data).not.toContain(raw.users[0].consent.hash)
+  })
+  it('account logout revokes both account and current mode sessions; expiration does not permit cookie role forgery', async () => {
+    const b = await active(), account = await b.login(), admin = await b.mode(account)
+    expect((await call(b.handler, 'account-logout', 'POST', {}, admin)).headers.getSetCookie()).toHaveLength(3)
+    expect((await call(b.handler, 'data', 'GET', undefined, admin)).status).toBe(401)
+    const operator = await b.login('admin')
+    expect((await call(b.handler, 'data', 'GET', undefined, operator.replace(ACCOUNT_COOKIE, COOKIE_NAME))).status).toBe(401)
+    b.setNow(b.clock() + 8 * 3600_000)
+    expect((await (await call(b.handler, 'account-status', 'GET', undefined, operator)).json()).account).toBeNull()
+  })
+  it('competing code redemptions have a single winner and expired unredeemed codes fail', async () => {
+    const b = await active(), first = await b.login('admin'), second = await b.login('admin'), user = await b.mode(await b.login())
+    const list = await (await call(b.handler, 'operator-users', 'GET', undefined, first)).json(), id = list.users[0].id
+    const generated = await (await call(b.handler, 'user-code', 'POST', {}, user)).json()
+    const results = await Promise.all([first, second].map(operator => call(b.handler, 'operator-authorize', 'POST', { accountId: id, code: generated.code }, operator)))
+    expect(results.map(r => r.status).sort()).toEqual([200, 409])
+    const renewed = await (await call(b.handler, 'user-code', 'POST', {}, user)).json()
+    b.setNow(renewed.expires)
+    expect((await call(b.handler, 'operator-authorize', 'POST', { accountId: id, code: renewed.code }, first)).status).toBe(403)
+  })
+})
+
+const viewingPassword = 'isolated-sharing-viewing-password'
+async function sharedReady() {
+  const b = await active(), account = await b.login(), admin = await b.mode(account)
+  expect((await call(b.handler, 'detail-password', 'POST', { adminPassword, newPassword: viewingPassword }, admin)).status).toBe(200)
+  async function shareLogin() {
+    const result = await call(b.handler, 'share-login&publicUser=Kiana', 'POST', { password: viewingPassword })
+    expect(result.status).toBe(200)
+    expect(result.headers.getSetCookie()).toHaveLength(1)
+    expect(result.headers.getSetCookie()[0]).toMatch(new RegExp(`^${SHARE_COOKIE}=[a-f0-9]{64};.*HttpOnly; Secure; SameSite=Strict`))
+    return cookieOf(result)
+  }
+  return { ...b, account, admin, shareLogin }
+}
+
+describe('account-free, viewer-only sharing', () => {
+  it('requires the target viewing password, ignores administrator cookies and only exposes safe anonymous offers', async () => {
+    const b = await sharedReady()
+    const status = await (await call(b.handler, 'share-status&publicUser=Kiana')).json()
+    expect(status).toEqual({ initialized: true, detailPasswordSet: true, detailPasswordRequired: true, username: 'Kiana' })
+    expect((await call(b.handler, 'share-data&publicUser=Kiana')).status).toBe(401)
+    expect((await call(b.handler, 'share-data&publicUser=Kiana', 'GET', undefined, b.admin)).status).toBe(401)
+    expect((await call(b.handler, 'share-login&publicUser=Kiana', 'POST', { password: adminPassword })).status).toBe(401)
+    expect((await call(b.handler, 'share-login&publicUser=Kiana', 'POST', { password: loginPassword })).status).toBe(401)
+    const publicOffers = await call(b.handler, 'share-offers&publicUser=Kiana')
+    expect(publicOffers.status).toBe(200)
+    expect(await publicOffers.text()).not.toContain('Kiana-private-original')
+    const cookie = await b.shareLogin()
+    const details = await (await call(b.handler, 'share-data&publicUser=Kiana', 'GET', undefined, cookie)).json()
+    expect(details.authenticated).toBe(false)
+    expect(details.data.programs[0].stages.ps.note).toBe('Kiana-private-original')
+    expect(JSON.stringify(details)).not.toMatch(/credential|authEpoch|viewerEpoch/)
+    expect((await call(b.handler, 'data', 'GET', undefined, cookie)).status).toBe(401)
+    expect((await call(b.handler, 'data', 'GET', undefined, `${b.account}; ${cookie.replace(SHARE_COOKIE, VIEWER_COOKIE_NAME)}`)).status).toBe(401)
+    const normal = cookieOf(await call(b.handler, 'detail-login', 'POST', { password: viewingPassword }, b.account))
+    expect((await call(b.handler, 'share-data&publicUser=Kiana', 'GET', undefined, normal.replace(VIEWER_COOKIE_NAME, SHARE_COOKIE))).status).toBe(401)
+    expect((await call(b.handler, 'share-data&publicUser=test', 'GET', undefined, cookie)).status).toBe(401)
+  })
+  it('never permits share write/security routes, wrong methods, cross-origin login or preview login', async () => {
+    const b = await sharedReady(), cookie = await b.shareLogin()
+    for (const action of ['share-save', 'share-password', 'share-detail-access', 'share-user-code', 'share-operator-save']) {
+      expect((await call(b.handler, `${action}&publicUser=Kiana`, 'POST', {}, cookie)).status).toBe(404)
+    }
+    expect((await call(b.handler, 'share-data&publicUser=Kiana', 'PUT', {}, cookie)).status).toBe(405)
+    expect((await call(b.handler, 'share-login&publicUser=Kiana', 'GET')).status).toBe(405)
+    expect((await call(b.handler, 'share-login&publicUser=Kiana', 'POST', { password: viewingPassword }, '', context, 'https://wrong.invalid')).status).toBe(403)
+    expect((await call(b.handler, 'share-login&publicUser=Kiana', 'POST', { password: viewingPassword }, '', { ...context, production: false })).status).toBe(403)
+    expect((await call(b.handler, 'save', 'PUT', {}, cookie)).status).toBe(401)
+    expect((await call(b.handler, 'user-code', 'POST', {}, cookie)).status).toBe(401)
+    expect((await call(b.handler, 'share-status&publicUser=admin')).status).toBe(404)
+    expect((await call(b.handler, 'share-status&publicUser=NoSuchUser')).status).toBe(404)
+  })
+  it('allows account-free details only with protection off and invalidates old share grants when protection or passwords change', async () => {
+    const b = await sharedReady(), cookie = await b.shareLogin()
+    let status = await (await call(b.handler, 'status', 'GET', undefined, b.admin)).json()
+    expect((await call(b.handler, 'detail-access', 'POST', { revision: status.revision, adminPassword, passwordRequired: false, sharingConfirmed: true }, b.admin)).status).toBe(200)
+    expect((await call(b.handler, 'share-data&publicUser=Kiana')).status).toBe(200)
+    expect((await call(b.handler, 'data')).status).toBe(401)
+    status = await (await call(b.handler, 'status', 'GET', undefined, b.admin)).json()
+    expect((await call(b.handler, 'detail-access', 'POST', { revision: status.revision, adminPassword, passwordRequired: true }, b.admin)).status).toBe(200)
+    expect((await call(b.handler, 'share-data&publicUser=Kiana', 'GET', undefined, cookie)).status).toBe(401)
+    const renewed = await b.shareLogin()
+    expect((await call(b.handler, 'detail-password', 'POST', { adminPassword, newPassword: 'isolated-new-sharing-password' }, b.admin)).status).toBe(200)
+    expect((await call(b.handler, 'share-data&publicUser=Kiana', 'GET', undefined, renewed)).status).toBe(401)
+  })
+  it('share logout and expiry revoke only sharing; deleted accounts cannot be shared', async () => {
+    const b = await sharedReady(), cookie = await b.shareLogin()
+    const logout = await call(b.handler, 'share-logout&publicUser=Kiana', 'POST', {}, `${cookie}; ${b.admin}`)
+    expect(logout.status).toBe(200)
+    expect(logout.headers.getSetCookie()).toHaveLength(1)
+    expect(logout.headers.getSetCookie()[0]).toContain(`${SHARE_COOKIE}=;`)
+    expect((await call(b.handler, 'share-data&publicUser=Kiana', 'GET', undefined, cookie)).status).toBe(401)
+    expect((await call(b.handler, 'data', 'GET', undefined, b.admin)).status).toBe(200)
+    const renewed = await b.shareLogin(), originalTime = b.clock()
+    b.setNow(originalTime + 8 * 3600_000)
+    expect((await call(b.handler, 'share-data&publicUser=Kiana', 'GET', undefined, renewed)).status).toBe(401)
+    b.setNow(originalTime)
+    const operator = await b.login('admin'), list = await (await call(b.handler, 'operator-users', 'GET', undefined, operator)).json()
+    const user = list.users.find((u: { username: string }) => u.username === 'Kiana')
+    expect((await call(b.handler, 'operator-delete', 'POST', { accountId: user.id, username: 'Kiana', revision: list.revision }, operator)).status).toBe(200)
+    expect((await call(b.handler, 'share-data&publicUser=Kiana', 'GET', undefined, renewed)).status).toBe(404)
+    expect((await call(b.handler, 'share-offers&publicUser=Kiana')).status).toBe(404)
+  })
+})

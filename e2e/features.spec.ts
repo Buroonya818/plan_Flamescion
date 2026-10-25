@@ -343,7 +343,7 @@ test('详细模式独立密码、拒绝管理密码，管理员重置使旧查�
   await dialog.getByLabel('管理员密码', { exact: true }).fill(TEST_PASSWORD)
   await dialog.getByLabel('新查看密码', { exact: true }).fill(TEST_PASSWORD)
   await dialog.getByLabel('确认查看密码', { exact: true }).fill(TEST_PASSWORD)
-  await dialog.getByRole('button', { name: '保存查看密码', exact: true }).click()
+  await dialog.getByRole('button', { name: '保存设置', exact: true }).click()
   await expect(dialog.getByRole('alert')).toContainText('不能与管理员密码相同')
   await dialog.getByRole('button', { name: '取消', exact: true }).click()
   await setViewerPassword(page)

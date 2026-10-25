@@ -283,6 +283,18 @@ input[type="checkbox"] { accent-color: var(--blue); width: 15px; height: 15px; }
 .password-toggle { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 42px; height: 38px; border: 0; border-radius: 7px; background: transparent; color: #62748e; }
 .password-toggle:hover { background: #edf3ff; color: var(--blue); }
 .password-control input::-ms-reveal { display: none; }
+.account-toolbar { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 20px; }
+.account-toolbar > span, .account-user-row > strong, .account-console h1 { max-width: 100%; overflow-wrap: anywhere; }
+.account-console { display: grid; gap: 20px; padding-top: 20px; padding-bottom: 30px; }
+.account-user-list { display: grid; gap: 10px; }
+.account-user-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.account-user-row .login-actions { margin-top: 0; }
+.account-invite-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 16px 0; }
+.account-invite-form label { display: grid; gap: 6px; max-width: 100%; min-width: 0; }
+.account-invite-form input { max-width: 100%; }
+.activation-code { display: block; overflow-wrap: anywhere; margin: 12px 0; }
+.dynamic-code { text-align: center; padding: 20px; }
+.dynamic-code strong { font-size: 36px; letter-spacing: .2em; color: var(--blue); }
 .login-form fieldset label { display: flex; flex-direction: column; gap: 9px; font-size: 13px; color: #677791; margin-bottom: 18px; }
 .channel-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; font-size: 12px; color: #62748e; border-top: 1px solid var(--border); padding-top: 18px; }
 .channel-controls p { width: 100%; font-size: 11px; line-height: 1.8; }
@@ -290,6 +302,14 @@ input[type="checkbox"] { accent-color: var(--blue); width: 15px; height: 15px; }
 .cloud-tool-form { display: flex; flex-direction: column; gap: 16px; }.cloud-tool-form > p { font-size: 12px; color: #6c7f98; line-height: 1.9; overflow-wrap: anywhere; }
 .cloud-tool-form label { display: flex; flex-direction: column; gap: 8px; margin-top: 15px; font-size: 13px; color: #63718a; }
 .consent-label, .login-form fieldset .consent-label { display: flex; flex-direction: row; align-items: flex-start; font-size: 12px; line-height: 1.9; gap: 8px; }.consent-label input { flex-shrink: 0; margin-top: 4px; }
+.cloud-tool-form .detail-access-option { flex-direction: row; align-items: center; }
+.cloud-tool-form .detail-access-option input { flex: 0 0 15px; margin: 0; }
+.detail-access-option span { min-width: 0; overflow-wrap: anywhere; }
+.shared-user { overflow-wrap: anywhere; color: #62748e; margin-bottom: 12px; }
+.viewer-password-section { margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--border); }
+.viewer-password-section h3 { font-size: 14px; color: #4f5f78; margin: 0 0 6px; }
+.viewer-password-section > p { font-size: 12px; line-height: 1.9; color: #6c7f98; margin: 0 0 4px; overflow-wrap: anywhere; }
+.viewer-password-section .login-actions { margin-top: 6px; }
 .loading-panel { max-width: 680px; width: 100%; }.loading-panel h1 { font-size: 24px; }
 .offer-page { width: min(1200px, 100%); padding: 50px 30px; margin: auto; gap: 30px; }
 .offer-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }.offer-header h1 { font-size: 42px; }.offer-header .latest-update { margin-top: 15px; font-size: 18px; }

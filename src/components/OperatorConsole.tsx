@@ -1,0 +1,106 @@
+import { useEffect, useState } from 'react'
+import { CloudError, cloudRequest } from '../lib/cloud'
+import { parseBackup, updateProgress } from '../lib/domain'
+import type { AppData, Progress, SortMode, StageKey } from '../types'
+import { Localized, tr } from '../lib/i18n'
+import { CustomizationContext } from './CustomizationContext'
+import { ProgramTable } from './ProgramTable'
+import { AdvancedAdmin } from './AdvancedAdmin'
+import { ProgressEditor } from './ProgressEditor'
+import { GlobalTasks, Overview } from './Dashboard'
+import { tasksFor } from '../lib/domain'
+
+interface User { id: string; username: string }
+interface Invitation { id: string; expires: number; maxUses: number; used: number; revoked: boolean }
+interface Snapshot { data: AppData; revision: string; editable: boolean; expires: number | null; serverNow: number }
+
+// Maintenance UI only. No descriptions from this component are included in RELEASE_NOTES.
+export function OperatorConsole() {
+  const [users, setUsers] = useState<User[]>([])
+  const [invitations, setInvitations] = useState<Invitation[]>([])
+  const [revision, setRevision] = useState('')
+  const [selected, setSelected] = useState<User | null>(null)
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [newCode, setNewCode] = useState('')
+  const [maxUses, setMaxUses] = useState(1)
+  const [hours, setHours] = useState(24)
+  async function reload() {
+    const result = await cloudRequest<{ users: User[]; revision: string }>('operator-users')
+    const codes = await cloudRequest<{ invitations: Invitation[]; revision: string }>('operator-invites')
+    setUsers(result.users); setInvitations(codes.invitations); setRevision(codes.revision)
+  }
+  useEffect(() => { void reload().catch(e => setError(e.message)) }, [])
+  async function operation(work: () => Promise<void>) {
+    setBusy(true); setError('')
+    try { await work(); await reload() } catch (failure) { setError(failure instanceof Error ? failure.message : '操作失败，请重试。') }
+    finally { setBusy(false) }
+  }
+  if (selected) return <SupportArchive user={selected} onBack={() => { setSelected(null); void reload().catch(e => setError(e.message)) }} />
+  return <Localized><main className="app-shell account-console"><h1>平台管理</h1><p className="information-intro">默认只读查看；只有用户主动提供的临时验证码才能授予档案编辑。账号身份与安全凭据不可代改。</p>
+    {error && <p className="form-error" role="alert">{error}</p>}
+    <section className="panel"><div className="section-heading"><h2>用户档案</h2><button className="button" disabled={busy} onClick={() => void operation(reload)}>刷新列表</button></div>
+      <div className="account-user-list">{users.map(user => <div className="account-user-row" key={user.id}><strong data-verbatim>{user.username}</strong><div className="login-actions"><button className="button" disabled={busy} onClick={() => setSelected(user)}>查看档案</button><button className="button danger-quiet" disabled={busy} onClick={() => {
+        if (window.prompt(tr('删除该账号将永久移除档案。请先保留备份，并输入完整用户名确认：') + user.username) !== user.username || !window.confirm(tr('确定永久删除这个用户吗？此操作无法撤销。'))) return
+        void operation(async () => { await cloudRequest('operator-delete', 'POST', { accountId: user.id, username: user.username, revision }) })
+      }}>删除用户</button></div></div>)}</div>
+    </section>
+    <section className="panel"><h2>注册激活码</h2><div className="account-invite-form"><label>可用次数<input type="number" min={1} max={1000} value={maxUses} onChange={e => setMaxUses(Number(e.target.value))} /></label><label>有效小时<input type="number" min={1} max={8760} value={hours} onChange={e => setHours(Number(e.target.value))} /></label><button className="button primary" disabled={busy} onClick={() => void operation(async () => { const result = await cloudRequest<{ code: string }>('operator-invite', 'POST', { revision, maxUses, hours }); setNewCode(result.code) })}>生成激活码</button></div>
+      {newCode && <div className="cloud-warning"><p>激活码明文仅显示本次，请妥善记录，不要发到公开渠道。</p><code data-verbatim className="activation-code">{newCode}</code><button className="button small" onClick={() => setNewCode('')}>隐藏</button></div>}
+      {invitations.map(invite => <div className="account-user-row" key={invite.id}><span data-verbatim>{invite.id.slice(0, 8)} · {invite.used}/{invite.maxUses}</span><span>{invite.revoked ? '已撤销' : '已创建'}</span><button className="button small" disabled={busy || invite.revoked} onClick={() => void operation(async () => { await cloudRequest('operator-revoke', 'POST', { id: invite.id, revision }) })}>撤销激活码</button></div>)}
+    </section>
+  </main></Localized>
+}
+
+function SupportArchive({ user, onBack }: { user: User; onBack: () => void }) {
+  const [snapshot, setSnapshot] = useState<Snapshot | null>(null)
+  const [code, setCode] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [remaining, setRemaining] = useState(0)
+  const [deadline, setDeadline] = useState(0)
+  const [sort, setSort] = useState<SortMode>('serial')
+  const [advanced, setAdvanced] = useState(false)
+  const [editor, setEditor] = useState<{ id: string; stage: StageKey } | null>(null)
+  async function reload() {
+    const result = await cloudRequest<Snapshot>('operator-data', 'GET', undefined, { accountId: user.id })
+    result.data = parseBackup(result.data)
+    setSnapshot(result); setDeadline(result.editable && result.expires ? Date.now() + Math.max(0, result.expires - result.serverNow) : 0)
+  }
+  useEffect(() => { void reload().catch(e => setError(e.message)) }, [user.id])
+  useEffect(() => {
+    const tick = () => setRemaining(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)))
+    tick(); const timer = window.setInterval(tick, 250)
+    return () => window.clearInterval(timer)
+  }, [deadline])
+  const editable = remaining > 0 && snapshot?.editable === true
+  async function save(data: AppData): Promise<boolean> {
+    if (!snapshot || !editable || busy) return false
+    setBusy(true); setError('')
+    try {
+      const result = await cloudRequest<{ data: AppData; revision: string }>('operator-save', 'PUT', { accountId: user.id, data, revision: snapshot.revision })
+      setSnapshot({ ...snapshot, data: parseBackup(result.data), revision: result.revision }); return true
+    } catch (failure) { if (failure instanceof CloudError && failure.status === 403) setDeadline(0); setError(failure instanceof Error ? failure.message : '保存失败，请保留草稿。'); return false }
+    finally { setBusy(false) }
+  }
+  async function authorize() {
+    setBusy(true); setError('')
+    try { await cloudRequest('operator-authorize', 'POST', { accountId: user.id, code }); setCode(''); await reload() }
+    catch (failure) { setError(failure instanceof Error ? failure.message : '验证码无效。') }
+    finally { setBusy(false) }
+  }
+  const data = snapshot?.data, target = data?.programs.find(p => p.id === editor?.id)
+  return <Localized><main className="app-shell account-console"><div className="section-heading"><h1 data-verbatim>{user.username}</h1><button className="button" disabled={busy} onClick={onBack}>返回用户列表</button></div>
+    {error && <p className="form-error" role="alert">{error}</p>}
+    <form className="panel account-invite-form" onSubmit={e => { e.preventDefault(); void authorize() }}><label>用户动态验证码<input inputMode="numeric" pattern="[0-9]{6}" minLength={6} maxLength={6} required value={code} disabled={busy} onChange={e => setCode(e.target.value)} autoComplete="one-time-code" /></label><button className="button primary" disabled={busy}>验证临时授权</button><span role="status">{editable ? tr('临时编辑剩余秒数：') + remaining : '当前为只读档案'}</span></form>
+    <button className="button" disabled={busy} onClick={() => { setEditor(null); setAdvanced(false); void reload().catch(e => setError(e.message)) }}>重新读取档案</button>
+    {data && <CustomizationContext.Provider value={data.customization}>
+      <Overview programs={data.programs} tasks={tasksFor(data.programs, data.customization)} />
+      {editable && <button className="button" disabled={busy} onClick={() => setAdvanced(true)}>编辑院校与配置</button>}
+      <ProgramTable programs={data.programs} pinnedIds={data.pinnedIds} sortMode={sort} readOnly={!editable} filter={null} highlighted={null} onSort={async value => { setSort(value) }} onPins={async pinnedIds => { await save({ ...data, pinnedIds }) }} onClearFilter={() => {}} onEdit={(id, stage) => setEditor({ id, stage })} />
+      <GlobalTasks data={data} readOnly={!editable} onToggle={async (key, value) => { await save({ ...data, globals: { ...data.globals, [key]: value } }) }} />
+      {advanced && <AdvancedAdmin data={data} disabled={!editable} onSave={save} onClose={() => setAdvanced(false)} />}
+      {editor && target && <ProgressEditor key={`${editor.id}-${editor.stage}`} program={target} stage={editor.stage} readOnly={!editable} onClose={() => setEditor(null)} onSave={async (progress: Progress) => save(updateProgress(data, editor.id, editor.stage, progress))} />}
+    </CustomizationContext.Provider>}
+  </main></Localized>
+}

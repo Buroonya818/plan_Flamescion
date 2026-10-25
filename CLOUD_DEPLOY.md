@@ -4,6 +4,10 @@
 
 ## 当前发布与 `test` 试用边界
 
+- **当前发布为1.2.0，账号层默认关闭；用户已授权提交test／main并部署。** 现有1.1.0云库和单存档入口保持；真实旧库绑定／复制和密码选择仍由用户后续手动操作，详见仅仓库维护文档[`ACCOUNT_MAINTENANCE.md`](ACCOUNT_MAINTENANCE.md)。
+- 本机账号试用使用`npm run dev:accounts`与5175独立持久化库，不是5173默认生产代理。仅服务器`FLAMESCION_ACCOUNTS=1`才启用账号层，所有者初始化需要`ACCOUNT_SETUP_TOKEN`、原管理密码及手动设置的新登录密码；当前不改生产环境变量。
+- 账号层正常入口仍需账号登录；beta.2新增`?view=用户名`只读分享，无需账号登录，只提供详细／录取。详细保护开启时须该用户查看密码，关闭后持链接者可读完整备注、金额及备份；录取始终仅安全投影，分享没有管理入口或写权限。旧`?share=用户名`Offer链接保留兼容。下文单存档操作描述仅适用于正式1.1.0或账号开关未启用的部署。
+
 - 1.1.0已于2026-10-25发布，应用`f7b6471`／发布提交`5244010`，Netlify Production部署`6addf6949fbea6b21adba0b6`为ready。入口`index-BlavOMMr.js`的SHA256为`209fe2bcc6e0993e6db2bc6a467cc39d0263b52a4b9b5d76036c6facff672be7`，与验收构建一致；initialized／detailPasswordSet／detailPasswordRequired均true，匿名data401，线上入口眼睛实测通过。
 - 已只读核验关联仓库与`repo_branch=main`、`allowed_branches=[main]`；test先推送后旧生产ID／资产哈希／401都不变。仓库无GitHub Actions部署工作流。若今后改构建分支配置，须重新核对；应用数据库仍不因分支自动隔离。
 - 访问密码新增可选开关，**部署默认保留开启**：旧库缺字段也按开启。只有管理员用管理密码保存并确认公开风险后才关闭；关闭将允许匿名读取完整进度、备注、金额和备份，写入始终管理认证。重新开启需先设查看密码，并轮换查看epoch。不把生产网站作为关闭开关的测试环境。
@@ -11,13 +15,13 @@
 - Phase12已于2026-10-25按用户授权合并／推送main（应用提交`c3852ca`）并部署，Netlify deploy ID为`6addc885a0de37f9dabe494a`。生产入口`index-Cq7N_wPL.js`的SHA-256与验收构建一致；status仍initialized=true、detailPasswordSet=true，匿名data返回401。
 
 - 分支不等于独立数据库。不要把测试分支的本机云端模式或 Deploy Preview 当作隔离库；默认仍指向既有 site。预览禁止写生产库的检查保持不变。
-- Phase14按最新授权先test隔离验证，再main发布。分支不能隔离数据库；语言偏好不写库，高级配置使用schemaVersion2，Phase11及更早代码不支持。
+- Phase14的1.1.0已完成发布；其自动发布授权不延伸至本次账号更新。分支不能隔离数据库；语言偏好不写库，高级配置使用schemaVersion2，Phase11及更早代码不支持。
 - 未来决定上线时先导出 v1 备份并保留 v2 备份；必须同时更新前端和 Functions，不重新初始化云库／密码。回退旧代码需要受控恢复旧 v1 数据，不能只回滚前端后继续写 v2。
-- 注册／多账号／激活码仅在 PLAN 中规划，本轮无相关 API 或新环境变量。
+- 本次注册／多账号已在test实现，默认关闭，不代表真实Kiana／test已迁移。不要按下文单存档首次迁移步骤重建既有库，也不要在账号迁移后直接关闭账号层或回退旧版来排障。
 
 完整前后端已部署到上述既有站点，**未执行原浏览器迁移、应用管理员登录或业务数据写入**。统一需求见PLAN。下方保留以后重新部署步骤；初始化／迁移章节仅用于尚未上云的情况，不要重复首次设置。
 
-## 快速重新部署：已有云库（本次更新优先看这里）
+## 正式单存档版本重新部署：已有云库（本次账号test不要执行）
 
 1. 先用当前管理员登录，导出一份申请 JSON 备份。不要清空浏览器或 Netlify Blobs；不要新建网站。
 2. 使用 Node.js 24（最低 22.12），在 PowerShell 执行：
@@ -187,6 +191,8 @@ npm run build
 npm test
 npm run test:e2e
 npm run test:cloud
+npm run test:accounts
+npm run test:accounts-preview
 npm run test:cloud-build
 npm run test:cloud-proxy
 npm run test:launcher

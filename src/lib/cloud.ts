@@ -10,10 +10,10 @@ export function initialCloudMode(): boolean {
 }
 export class CloudError extends Error { constructor(message: string, public status = 0) { super(message) } }
 
-export async function cloudRequest<T>(action: string, method = 'GET', body?: unknown): Promise<T> {
+export async function cloudRequest<T>(action: string, method = 'GET', body?: unknown, query: Record<string, string> = {}): Promise<T> {
   let result: Response
   try {
-    result = await fetch(`/api/cloud?action=${encodeURIComponent(action)}`, { method, credentials: 'same-origin', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(15000), headers: body === undefined ? {} : { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) })
+    result = await fetch(`/api/cloud?${new URLSearchParams({ ...query, action })}`, { method, credentials: 'same-origin', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(15000), headers: body === undefined ? {} : { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) })
   } catch { throw new CloudError('无法连接云端，无法确认保存结果。请保留草稿并检查网络；不会改为离线保存。') }
   let value: Record<string, unknown>
   try { value = await result.json() as Record<string, unknown> }

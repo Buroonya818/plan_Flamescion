@@ -18,30 +18,30 @@ const equal = (a: string, b: string) => timingSafeEqual(Buffer.from(digest(a), '
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 
 type Role = 'admin' | 'detail'
-interface Document { version: 1; data: AppData; credential: Credential; authEpoch: string; viewerCredential: Credential | null; viewerEpoch: string | null; detailPasswordRequired: boolean }
+export interface Document { version: 1; data: AppData; credential: Credential; authEpoch: string; viewerCredential: Credential | null; viewerEpoch: string | null; detailPasswordRequired: boolean }
 interface Session { epoch: string; expires: number; role: Role }
 export interface CloudContext { ip: string; production: boolean }
-interface Options { setupToken?: string; origin?: string; now?: () => number }
-class HttpError extends Error { constructor(public status: number, message: string) { super(message) } }
+export interface Options { setupToken?: string; origin?: string; now?: () => number }
+export class HttpError extends Error { constructor(public status: number, message: string) { super(message) } }
 
-function credentialFrom(value: unknown): Credential {
+export function credentialFrom(value: unknown): Credential {
   if (!object(value) || value.version !== 1 || ![210_000, 600_000].includes(Number(value.iterations)) || typeof value.iterations !== 'number' || typeof value.salt !== 'string' || !/^[a-f0-9]{32}$/.test(value.salt) || typeof value.hash !== 'string' || !/^[a-f0-9]{64}$/.test(value.hash)) throw new HttpError(400, '密码派生记录格式无效。')
   return { version: 1, salt: value.salt, hash: value.hash, iterations: value.iterations }
 }
-function passwordFrom(value: unknown): string {
+export function passwordFrom(value: unknown): string {
   if (typeof value !== 'string' || value.length < 6 || value.length > 256 || !value.trim()) throw new HttpError(400, '密码需为 6–256 位，建议使用至少 12 位的独立强密码。')
   return value
 }
-async function makeCredential(password: string): Promise<Credential> {
+export async function makeCredential(password: string): Promise<Credential> {
   const salt = randomBytes(16).toString('hex')
   const hash = (await derive(password, Buffer.from(salt, 'hex'), 600_000, 32, 'sha256')).toString('hex')
   return { version: 1, salt, hash, iterations: 600_000 }
 }
-async function matches(password: string, credential: Credential) {
+export async function matches(password: string, credential: Credential) {
   const hash = await derive(password, Buffer.from(credential.salt, 'hex'), credential.iterations, 32, 'sha256')
   return timingSafeEqual(hash, Buffer.from(credential.hash, 'hex'))
 }
-function response(body: unknown, status = 200, cookies: string | string[] = []): Response {
+export function response(body: unknown, status = 200, cookies: string | string[] = []): Response {
   const headers = new Headers({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Netlify-CDN-Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' })
   for (const cookie of typeof cookies === 'string' ? [cookies] : cookies) headers.append('Set-Cookie', cookie)
   return new Response(JSON.stringify(body), { status, headers })
@@ -53,7 +53,7 @@ function sessionToken(request: Request, role: Role = 'admin'): string | null {
 }
 const cookieFor = (token: string, age = SESSION_MS / 1000, role: Role = 'admin') => `${role === 'admin' ? COOKIE_NAME : VIEWER_COOKIE_NAME}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${age}`
 
-async function readBody(request: Request): Promise<Record<string, unknown>> {
+export async function readBody(request: Request): Promise<Record<string, unknown>> {
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('content-type') ?? '')) throw new HttpError(415, '请使用 JSON 请求。')
   if (Number(request.headers.get('content-length')) > MAX_BODY) throw new HttpError(413, '请求不能超过 5 MB。')
   const reader = request.body?.getReader()

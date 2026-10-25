@@ -17,6 +17,7 @@ try {
   const assets = await readdir('dist/assets')
   const client = (await Promise.all(assets.filter(file => file.endsWith('.js')).map(file => readFile(join('dist/assets', file), 'utf8')))).join('\n')
   assert.doesNotMatch(client, /isolated-test-setup-token|test-only-password|pbkdf2Sync|node:crypto|flamescion-cloud-v1/)
+  assert.doesNotMatch(client, /isolated-account-owner-token|isolated-platform-test-password|Kiana-private-original/)
   assert.equal((await readdir('dist')).some(file => file.endsWith('.json') || file.startsWith('.env')), false)
   console.log('PASS: Netlify function compiles independently, retains atomic write guards, and excludes the test repository.')
   console.log('PASS: static bundle contains no test passwords, cloud database adapter, server crypto or private backup JSON.')

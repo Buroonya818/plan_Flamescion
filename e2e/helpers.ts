@@ -10,7 +10,7 @@ export async function setViewerPassword(page: Page, password = VIEW_PASSWORD) {
   await dialog.getByLabel('管理员密码', { exact: true }).fill(TEST_PASSWORD)
   await dialog.getByLabel('新查看密码', { exact: true }).fill(password)
   await dialog.getByLabel('确认查看密码', { exact: true }).fill(password)
-  await dialog.getByRole('button', { name: '保存查看密码', exact: true }).click()
+  await dialog.getByRole('button', { name: '保存设置', exact: true }).click()
   await expect(dialog).toHaveCount(0)
 }
 export async function enterDetail(page: Page, password = VIEW_PASSWORD) {

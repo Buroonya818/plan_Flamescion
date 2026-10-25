@@ -13,7 +13,10 @@ describe('administrator guide and release metadata', () => {
     expect(APP_VERSION).toBe(lock.version)
     expect(APP_VERSION).toBe(lock.packages[''].version)
     expect(APP_VERSION).toBe(RELEASE_NOTES[0].version)
-    expect(RELEASE_NOTES[0].status).toBe('accepted')
+    expect(RELEASE_NOTES[0].status).toBe(APP_VERSION.includes('-') ? 'testing' : 'accepted')
+  })
+  it('keeps platform administration and consent internals out of public release notes', () => {
+    expect(JSON.stringify(RELEASE_NOTES)).not.toMatch(/大管理员|平台管理|operator-|动态验证码|六位|60秒/)
   })
   it('records unique versions, real dates, review states and feature changes', () => {
     expect(new Set(RELEASE_NOTES.map(r => r.version)).size).toBe(RELEASE_NOTES.length)

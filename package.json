@@ -1,6 +1,6 @@
 {
   "name": "flamescion-application-planner",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "dev:accounts": "node scripts/accounts-dev.mjs",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
@@ -17,6 +18,8 @@
     "test:preview": "node scripts/smoke-preview.mjs",
     "test:launcher": "node --test scripts/start-site.test.mjs",
     "test:cloud": "playwright test --config playwright.cloud.config.ts",
+    "test:accounts": "playwright test --config playwright.accounts.config.ts",
+    "test:accounts-preview": "node scripts/smoke-accounts.mjs",
     "cloud:setup-token": "node scripts/cloud-setup-token.mjs",
     "test:cloud-build": "node scripts/check-cloud-build.mjs",
     "test:cloud-proxy": "node scripts/smoke-cloud-proxy.mjs"

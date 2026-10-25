@@ -4,7 +4,7 @@ import type { CloudSnapshot } from '../lib/cloud'
 import { createInitialData } from '../lib/domain'
 import type { AppData, ViewMode } from '../types'
 
-export function useCloudData(mode: ViewMode) {
+export function useCloudData(mode: ViewMode, sharedUser?: string) {
   const [data, setData] = useState(createInitialData)
   const [error, setError] = useState('')
   const [ready, setReady] = useState(false)
@@ -20,7 +20,8 @@ export function useCloudData(mode: ViewMode) {
     if (writing.current) return
     const read = ++generation.current
     try {
-      const result = parseSnapshot(await cloudRequest<CloudSnapshot>(mode === 'large' ? 'offers' : 'data'))
+      const action = mode === 'large' ? 'offers' : 'data'
+      const result = parseSnapshot(await cloudRequest<CloudSnapshot>(sharedUser === undefined ? action : `share-${action}`, 'GET', undefined, sharedUser === undefined ? {} : { publicUser: sharedUser }))
       if (!active.current || read !== generation.current) return
       if (mode === 'admin' && result.authenticated !== true) { expired.current = true; throw new CloudError('管理员会话已失效，请登出并重新登录。', 401) }
       if (mode === 'admin' && snapshot.current && !replace && result.revision !== snapshot.current.revision && JSON.stringify(result.data) !== JSON.stringify(snapshot.current.data)) {
@@ -33,7 +34,7 @@ export function useCloudData(mode: ViewMode) {
       if (active.current && read === generation.current && mode === 'detail' && failure instanceof CloudError && [401, 403].includes(failure.status)) { snapshot.current = null; setData(createInitialData()); setReady(false) }
       if (active.current && read === generation.current) setError(failure instanceof Error ? failure.message : '云端读取失败。')
     }
-  }, [mode])
+  }, [mode, sharedUser])
 
   useEffect(() => {
     active.current = true
@@ -46,7 +47,7 @@ export function useCloudData(mode: ViewMode) {
   }, [reload])
 
   async function commit(next: AppData, _replace = false, _businessChange = true): Promise<boolean> {
-    if (mode !== 'admin' || !active.current || writing.current || !snapshot.current || expired.current) return false
+    if (sharedUser !== undefined || mode !== 'admin' || !active.current || writing.current || !snapshot.current || expired.current) return false
     writing.current = true; generation.current++; setBusy(true)
     try {
       const result = parseSnapshot(await cloudRequest<CloudSnapshot>('save', 'PUT', { data: next, revision: snapshot.current.revision }))

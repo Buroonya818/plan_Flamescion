@@ -21,8 +21,8 @@ export default defineConfig(({ mode }) => {
     },
   } }
   return {
-  plugins: [react(), traditionalUiPlugin(), ...(mode === 'test' && env.FLAMESCION_TEST_CLOUD === '1' ? [cloudTestPlugin()] : [])],
-  server: { host: '127.0.0.1', proxy, watch: { ignored: ['**/test-results/**', '**/cloud-test-results/**', '**/playwright-report/**'] } },
+  plugins: [react(), traditionalUiPlugin(), ...(mode === 'test' && env.FLAMESCION_TEST_CLOUD === '1' ? [cloudTestPlugin(false, { enabled: env.FLAMESCION_TEST_ACCOUNTS === '1' })] : [])],
+  server: { host: '127.0.0.1', proxy, watch: { ignored: ['**/test-results/**', '**/cloud-test-results/**', '**/account-test-results/**', '**/playwright-report/**'] } },
   preview: { host: '127.0.0.1', proxy },
   test: {
     include: ['src/**/*.test.{ts,tsx}', 'server/**/*.test.ts'],

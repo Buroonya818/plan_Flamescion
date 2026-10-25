@@ -6,7 +6,7 @@ import type { AppData, GlobalKey, ProgramInfo, StageKey, StatusOption } from '..
 import { Modal } from './Modal'
 import { tr } from '../lib/i18n'
 
-export function AdvancedAdmin({ data, onSave, onClose }: { data: AppData; onSave: (data: AppData) => Promise<boolean>; onClose: () => void }) {
+export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { data: AppData; onSave: (data: AppData) => Promise<boolean>; onClose: () => void; disabled?: boolean }) {
   const [draft, setDraft] = useState(() => extended(data))
   const [tab, setTab] = useState<'programs' | 'tags' | 'levels'>('programs')
   const [editing, setEditing] = useState<ProgramInfo | null>(null)
@@ -38,6 +38,7 @@ export function AdvancedAdmin({ data, onSave, onClose }: { data: AppData; onSave
     try { parseBackup(next); setDraft(next); setEditing(null); setError('') } catch (e) { setError(e instanceof Error ? e.message : '专业基础信息无效。') }
   }
   async function save() {
+    if (disabled) return
     if (editing) { setError('请先保留或取消当前专业编辑。'); return }
     if (JSON.stringify(draft) === JSON.stringify(extended(data))) { onClose(); return }
     setSaving(true); setError('')
@@ -47,7 +48,8 @@ export function AdvancedAdmin({ data, onSave, onClose }: { data: AppData; onSave
   }
   return <Modal title="高级管理员配置" wide onClose={() => { if (!saving) onClose() }}>
     <p className="readonly-caption">当前为配置草稿，点击保存配置后统一生效；取消不会改变存档。建议先导出备份。</p>
-    <fieldset className="editor-fieldset" disabled={saving}>
+    {disabled && <p className="cloud-warning">授权已到期，草稿保留为只读，请复制需要的内容后重新获取授权。</p>}
+    <fieldset className="editor-fieldset" disabled={saving || disabled}>
       <div className="advanced-tabs">{([['programs', '院校 / 专业'], ['tags', '难度 / 优先度标签'], ['levels', '进度档位与颜色']] as const).map(([key, label]) => <button type="button" className={`button ${tab === key ? 'primary' : ''}`} key={key} onClick={() => setTab(key)}>{label}</button>)}</div>
       <div className="advanced-body">
         {tab === 'programs' && <>
@@ -84,6 +86,6 @@ export function AdvancedAdmin({ data, onSave, onClose }: { data: AppData; onSave
       </div>
     </fieldset>
     {error && <p className="form-error" role="alert">{error}</p>}
-    <div className="modal-footer"><span /><div><button className="button" disabled={saving} onClick={onClose}>取消</button><button className="button primary" disabled={saving} onClick={() => void save()}>{saving ? '正在保存…' : '保存配置'}</button></div></div>
+    <div className="modal-footer"><span /><div><button className="button" disabled={saving} onClick={onClose}>取消</button><button className="button primary" disabled={saving || disabled} onClick={() => void save()}>{saving ? '正在保存…' : '保存配置'}</button></div></div>
   </Modal>
 }
