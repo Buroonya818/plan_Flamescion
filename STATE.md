@@ -8,9 +8,9 @@
 |---|---|
 | 最近更新 | 2026-10-25 |
 | 当前阶段 | Phase 11：详细查看密码与 Offer 录取日期 |
-| 阶段状态 | Phase 11 代码与隔离验收已完成；真实 Netlify 更新待用户重新部署 |
-| 当前断点 | Step 11.5 后续 Git 交付：私有 Buroonya818/plan_Flamescion 已创建并链接 origin；构建、99 单测、Functions 打包及 Excel 通过，准备审计暂存／首次提交与推送 |
-| 下一步骤 | 复核暂存文件不含私人备份／凭据／产物，提交并推送 main，验证远程哈希与私有状态；随后由既有 Netlify 项目连接仓库 |
+| 阶段状态 | Phase 11 代码与隔离验收、GitHub 私有仓库上传已完成；真实 Netlify Git 连接／部署待用户操作 |
+| 当前断点 | 私有 Buroonya818/plan_Flamescion 的 main 已上传并核验 73 文件及远程哈希；本轮构建、99 单测、Functions 打包及 Excel 通过，交付记录已补齐 |
+| 下一步骤 | 用户在既有 Netlify 项目连接 GitHub 私有仓库及 main 分支，按 netlify.toml 自动构建；已有云库不初始化，首次上云才执行原浏览器迁移 |
 | 是否已开始开发 | 是 |
 | 是否已有可运行项目 | 有；完整应用、生产构建、单元测试、浏览器测试与文档齐备 |
 | 当前阻塞 | 代码无阻塞；真实部署／迁移需用户的 Netlify 账户、环境配置及原浏览器确认，尚未执行 |
@@ -197,6 +197,9 @@
 - 当前下一步：重跑本地构建／单测与打包、Excel，创建已获批准的私有远程库；尚无提交、推送或 Netlify 部署。
 - 后续实际验证：`npm run build`（含类型检查）、`npm test` 99/99、`npm run test:cloud-build`、`uv ... scripts/verify-excel.py` 22 条全部通过。已有 npm home／Vite 未来 native loader 警告仍在，不影响本轮结果；未重跑 46 浏览器／13 启动器，不冒称已重复验证。
 - 已通过 GitHub 官方 API 创建 `https://github.com/Buroonya818/plan_Flamescion`，返回 owner／name 匹配且 private=true；未自动初始化文件。已添加 HTTPS origin，凭据仅在内存使用，不写 remote URL 或项目文件。准备审计暂存并首次提交／推送 main，尚未操作 Netlify。
+- 已审计暂存区全部 73 文件和实际 staged blob，必要源码／配置／资产完整，私人路径与高置信凭据模式检查通过；首次提交 `2dcd1b9`（Initial Flamescion planner with Netlify cloud support）已推送 main，建立 origin/main 跟踪，没有 force push 或覆盖旧历史。
+- 已通过 `git ls-remote` 对比完整提交哈希，并用 GitHub API 再确认 owner=Buroonya818、private=true、default_branch=main；远程树未截断，73 文件不含私人备份、环境秘密、.netlify、依赖／产物、本机脚本或旧 pnpm 锁。首次上传后工作区干净；本段及交付文档作为后续文档提交同步，未改应用实现。
+- 用户接手：在现有 `kiana-planflamescion-applymaster` 的 Build & deploy / Continuous deployment 连接该私有仓库并授权 GitHub 应用，生产分支 main；Build `npm run build`、Publish `dist`、Functions `netlify/functions`、Node 24。不要新建 Netlify site 或重新初始化既有云库。GitHub 上传不代表 Netlify 已连接／部署，真实状态仍待用户确认。
 
 ### 2026-10-25 — Phase 11 交付后 / 规划合并与重新部署指引
 

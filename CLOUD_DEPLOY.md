@@ -96,7 +96,7 @@ npm run build
 
 本项目使用 **npm + package-lock.json**。旧 `pnpm-lock.yaml` 缺少当前云端依赖，只保留本机并已忽略，不提交，避免 Netlify 根据旧锁误选 pnpm。`.gitignore` 同时排除根目录私人 JSON（仅允许 package／package-lock／tsconfig）、备份目录、测试报告／会话、密钥和本机 `opencode2.ps1`；安全的 `.env.example` 可以提交。忽略规则不代替提交前检查，已被 Git 跟踪的文件也不会仅因新增规则自动移除。
 
-本轮目标为 GitHub 私有仓库 **Buroonya818/plan_Flamescion**；创建／推送的实际状态见 `STATE.md`。上传代码不会自动把已有浏览器存档或云库上传 GitHub。
+源码已上传到 GitHub 私有仓库 **[Buroonya818/plan_Flamescion](https://github.com/Buroonya818/plan_Flamescion)**，生产源码分支为 **main**；已核对私有状态及远程文件清单，实际记录见 `STATE.md`。上传代码不会自动把已有浏览器存档或云库上传 GitHub，也不代表 Netlify 已连接／部署。
 
 在**现有 Netlify 项目**中连接仓库／配置构建：
 

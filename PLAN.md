@@ -1344,7 +1344,7 @@
 
 ## 十五、重新部署与用户接手
 
-- 用户已选择方式 A：将代码上传到 GitHub 私有仓库 `Buroonya818/plan_Flamescion`，再由**现有 Netlify 项目**连接仓库自动构建。上传仅包含源码、当前 npm 依赖锁、必要资源、测试和文档；私人备份、凭据、构建产物、浏览器会话、机器专用脚本及过期 pnpm 锁保留本机并忽略。仓库创建／推送和 Netlify 连接／部署分别核实记录，不把上传代码等同于部署完成。
+- 用户已选择方式 A：代码已上传到 GitHub 私有仓库 `Buroonya818/plan_Flamescion` 的 `main`，仓库私有状态及 73 个远程文件已核对；下一步由**现有 Netlify 项目**连接仓库自动构建。上传仅包含源码、当前 npm 依赖锁、必要资源、测试和文档；私人备份、凭据、构建产物、浏览器会话、机器专用脚本及过期 pnpm 锁保留本机并忽略。GitHub 上传与 Netlify 连接／部署分别核实记录，不把上传代码等同于部署完成。
 - 在项目根目录执行 `npm install`，通过 `npx netlify-cli@latest login`、`npx netlify-cli@latest link --name kiana-planflamescion-applymaster` 链接**现有**站点，运行 `npx netlify-cli@latest status` 核对目标，再 `npx netlify-cli@latest deploy --prod --context production`。最新 CLI 默认按 `netlify.toml` 构建 `dist` 并打包 `netlify/functions`，不能只拖静态目录；不使用旧 `--build` 参数。详细步骤及 Git 方式见 `CLOUD_DEPLOY.md`。
 - 已有云库：先导出申请备份；更新同一个 site 后沿用原管理密码，设置独立查看密码及实际录取日期，不删除 Blobs、不重新初始化、不重复迁移。
 - 尚未初始化：部署前配置仅供 Functions 使用的 `CLOUD_SETUP_TOKEN`，再从原地址／原浏览器迁移完整数据和原密码；不要先创建空库。具体操作见部署文档的首次迁移章节。
