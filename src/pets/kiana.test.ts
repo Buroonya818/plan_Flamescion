@@ -10,9 +10,8 @@ import type { PetAction } from './types'
 
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
 describe('Kiana independent choreography and idle behavior', () => {
-  it('registers five distinct Kiana actions, own copy and a local-only lazy scene', () => {
+  it('registers five distinct Kiana actions, own copy and a lazy scene', () => {
     const kiana = petById('qkiana')
-    expect(kiana.localOnly).toBe(true)
     expect(kiana.actions.map(a => a.id)).toEqual(['hi', 'happy', 'ecstatic', 'dance', 'sit'])
     expect(kiana.tapAction).toBe('hi'); expect(kiana.lines.idle[0]).toContain('琪亚娜')
     expect(kiana.credits.join('')).toContain('神帝宇')

@@ -112,7 +112,6 @@ export function PetCompanion() {
         event.preventDefault(); const rect = panel.current!.getBoundingClientRect(); setPosition(bound({ x: rect.x + step.x, y: rect.y + step.y }))
       }}><span aria-hidden="true">⠿</span><span>小小舞台</span><small>测试功能</small></button><button className="pet-close" aria-label="收起宠物" onClick={close}>×</button></header>
       <label className="pet-selector">选择宠物<select aria-label="选择宠物" value={id} onChange={event => { const next = petById(event.target.value); setStatus('loading'); setId(next.id); setAction('idle'); setLine(next.lines.idle[0]); cycle.current = 0; previousRandom.current = null; quietUntil.current = Date.now() + MANUAL_QUIET_MS }}>{PETS.map(p => <option key={p.id} value={p.id}>{tr(p.name)}</option>)}</select></label>
-      {pet.localOnly && <p className="pet-local-note">琪亚娜仅加载本机素材，不随测试代码上传。</p>}
       <p className="pet-dialogue" role="status" aria-live="polite">{line}</p>
       <button className="pet-stage" aria-label={pet.id === 'focalors' ? '拖动或轻点抚摸宠物' : '拖动或轻点打招呼'} {...pointer} onClick={event => { if (suppressClick.current && event.detail > 0) { suppressClick.current = false; return } suppressClick.current = false; interact(pet.tapAction) }}>
         <span className="pet-halo" aria-hidden="true" />

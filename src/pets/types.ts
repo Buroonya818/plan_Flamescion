@@ -17,6 +17,5 @@ export interface PetDefinition {
   randomActions: readonly PetAction[]
   lines: Partial<Record<PetAction, readonly string[]>> & { idle: readonly [string, string] }
   credits: readonly string[]
-  localOnly?: boolean
   loadScene: () => Promise<PetSceneFactory>
 }

@@ -17,7 +17,7 @@ export const PETS: readonly PetDefinition[] = [
     loadScene: () => import('./focalorsScene').then(module => module.createFocalorsScene),
   },
   {
-    id: 'qkiana', name: '琪亚娜（薪炎Q版）', tapAction: 'hi', localOnly: true,
+    id: 'qkiana', name: '琪亚娜（薪炎Q版）', tapAction: 'hi',
     actions: [{ id: 'hi', label: 'HI', symbol: '✋' }, { id: 'happy', label: '开心', symbol: '☺' }, { id: 'ecstatic', label: '超开心', symbol: '✦' }, { id: 'dance', label: '跳舞', symbol: '♪' }, { id: 'sit', label: '坐下', symbol: '☾' }],
     randomActions: ['hi', 'happy', 'ecstatic', 'dance'],
     lines: {

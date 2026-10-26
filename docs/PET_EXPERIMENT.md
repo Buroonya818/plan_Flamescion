@@ -1,6 +1,6 @@
 # 网页宠物（测试功能）
 
-版本：1.4.0，代码已上传main；公网仍1.3.2，待Netlify账号额度恢复后重试生产构建。用户已授权全部宠物代码及本轮微调进入main，覆盖此前beta阶段“仅test”边界；**小小舞台仍明确标注“测试功能”**。`experimental-deploy-guard.mjs`现在仅允许main的production构建，test／Deploy Preview／未知上下文仍拒绝；本地`npm run build`及预览不受影响。琪亚娜受限素材仍不上传仓库或dist，main授权不等于素材再分发许可。
+版本：1.4.0，已上线。公网正式站为1.4.0，**小小舞台仍明确标注“测试功能”**。`experimental-deploy-guard.mjs`现在仅允许main的production构建，test／Deploy Preview／未知上下文仍拒绝；本地`npm run build`及预览不受影响。琪亚娜模型与5张贴图按用户明确要求随站点加载，并打包到`public/pet-assets/qkiana/`；原素材规则写明“请勿二配”，该再分发决定由项目所有者作出。
 
 ## 体验
 
@@ -11,7 +11,7 @@
 - 戏剧感中保留温柔与允许休息的台词，不模拟角色官方原声，不使用背景音乐。
 - beta.2适度提亮芙卡洛斯并按中性模型取景；不回到早期过曝亮度。
 - beta.3两只角色进一步提亮环境光／主光／正面补光；琪亚娜开心／超开心采用满权重闭眼笑，禁叠加眨眼／半闭眼微笑，两档跳跃幅度保持，动作切换与减少动态同样完全闭眼。
-- 1.4.0再提亮琪亚娜，芙卡洛斯亮度不变；按用户要求从页面删除三段素材／动作解释，保留作者署名和测试标识。本文的许可、来源及原创编排说明继续保留，原素材文件不改。
+- 1.4.0再提亮琪亚娜，芙卡洛斯亮度不变；按用户要求从页面删除三段素材／动作解释及全部“仅本机素材”提示，保留作者署名和测试标识。本文的许可、来源及原创编排说明继续保留，原素材文件不改。
 - **偶尔自动互动**：默认开启，可取消勾选并在本机记忆。只在宠物打开、加载成功且待机时每24–48秒随机尝试，尽量不连续重复；手动操作优先45秒，“休息一下”后60秒安静。拖动／打开弹窗／页面隐藏／减少动态时不自动启动；重新显示页面后重新等待，不补播。
 - **琪亚娜独立动作**：HI抬手挥动、开心小跳、超开心更高的跳跃／举手、10秒原地蹦蹦舞、坐下并轻晃头。坐姿保持到点击“站起来”或其它动作，不被自动动作打断；两宠物动作与台词独立，不把芙卡洛斯圆舞曲套给琪亚娜。
 - 支持五语言、320px、触屏、鼠标和键盘；减少动态偏好下展示静态姿态。加载失败／无WebGL2／GPU上下文丢失只影响宠物，可重试；申请工作台继续使用。
@@ -24,19 +24,19 @@
 - 参考[官方《罪人的终幕》视频入口](https://www.youtube.com/watch?v=2zA4vmvLS_w)、[剧情对轻步、旋转和最后鞠躬的文字说明](https://genshin-impact.fandom.com/wiki/The_Opera_of_Noirceur_and_Blancheur)。**是自行编排的参考动作，不是提取的原版VMD、逐帧复刻或官方产品**。
 - 性格参考[官方角色演示“世界皆舞台”](https://genshin.hoyoverse.com/en/news/detail/113559)及[角色资料中的舞台感、甜点和关怀](https://genshin-impact.fandom.com/wiki/Furina/Lore)。互动台词为本项目原创，不冒充官方台词。
 
-### 琪亚娜：禁止二配，仅本机素材
+### 琪亚娜：随站点加载（用户明确要求）
 
-已实际读取用户`Pets/QKiana/使用规则.txt`和PMX同样的许可提示：允许改造但“请勿二配”“请勿用于商业用途”。角色／部分素材miHoYo，Q版脸模INTERNET Co., Ltd.／拉米（Poka Poka P），改模神帝宇。页面保留署名；原文件不改写，目录由Git忽略，不从网络补下载，也不随仓库／dist再分发。
+`Pets/QKiana/使用规则.txt`与PMX许可提示写明：允许改造但“请勿二配”“请勿用于商业用途”。角色／部分素材miHoYo，Q版脸模INTERNET Co., Ltd.／拉米（Poka Poka P），改模神帝宇。页面保留署名，原文件不改写。**2026-10-27用户明确要求取消仅本机限制，并忽略该再分发限制；模型与5张贴图已复制到`public/pet-assets/qkiana/`随站点发布**。该决定及潜在授权风险由项目所有者承担。
 
-本机原件应保留：`琪亚娜.pmx`、`data/q版薪炎律者.png`、`data/薪炎律者眼睛.jpg`、`data/皮肤.jpg`、`data/blue.tga`、`data/blush1.tga`。不需要武器环／大剑／剑刃。运行`npm run dev`，或`npm run build`后`npm run preview`；从选择器切到琪亚娜即可体验。**仅有dist静态文件或新克隆仓库没有这些受限素材时，琪亚娜无法显示**，页面会提示本机素材要求；芙卡洛斯及申请工作台不受影响。
+随站点文件：`model.pmx`（原`琪亚娜.pmx`）、`body.png`、`eyes.jpg`、`skin.jpg`、`blue.tga`、`blush.tga`。不需要武器环／大剑／剑刃。`npm run dev`、`npm run build`后`npm run preview`或公网均可直接切换琪亚娜；缺文件时仍显示错误与重试。
 
-`scripts/local-pet-assets.ts`只在本机开发／预览提供6个精确资源别名，拒绝非loopback／跨源／非GET-HEAD／任意路径，返回no-store与CORP同源限制；不提供目录浏览或原件下载包。需用户另行取得可公开分发许可后才能讨论公网素材托管，不能因标注“测试”就忽略许可。
+原loopback素材中间件已移除，改为Vite `public/`静态资源随dist发布；`Pets/QKiana`原目录仍由Git忽略，仓库只提交上述6个发布副本。未新增武器／Xiao等素材。
 
 动作是独立原创编排，参考[崩豆人Q版活动玩法及跳跃机制](https://www.miyoushe.com/bh3/article/29598129)、[官方账号“希望不熄，薪火永燃”角色介绍](https://news.qq.com/rain/a/20210628A0B34S00)及[BWIKI收录的官方《薪炎永燃》文案](https://wiki.biligame.com/bh3/官方薪炎永燃)。参考Q版轻快感与守护／希望氛围，未提取原版动画／音频，台词为项目原创，不声称逐帧复刻。
 
 ## 扩展接口与边界
 
-`src/pets/registry.ts`注册`PetDefinition`（稳定ID、名称、独立动作集合、tap／随机集合、台词、署名、本机素材标记及懒加载场景工厂）；`types.ts`约定`setAction`／`dispose`和加载中止信号。目前提供芙卡洛斯与本机素材琪亚娜，不假装其它模型已经可用。
+`src/pets/registry.ts`注册`PetDefinition`（稳定ID、名称、独立动作集合、tap／随机集合、台词、署名及懒加载场景工厂）；`types.ts`约定`setAction`／`dispose`和加载中止信号。目前提供芙卡洛斯与随站点加载的琪亚娜，不假装其它模型已经可用。
 
 `pmxModel.ts`共用解析／PNG-JPG-TGA加载与SkinnedMesh构建，只保留所需表情；Focalors启用“腰を隠す”腰部修正。`motion.ts`与`kianaMotion.ts`独立编排，`pmxScene.ts`共用动作过渡、渲染／低帧率待机／隐藏暂停和幂等资源释放。关闭后销毁WebGL上下文、纹理和骨骼资源，重复互动不重新下载；切换模型会释放旧场景。
 

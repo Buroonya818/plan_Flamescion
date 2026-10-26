@@ -1,10 +1,8 @@
 import { expect, test } from '@playwright/test'
 import type { Page } from '@playwright/test'
-import { existsSync } from 'node:fs'
 import { PET_KEY } from '../src/pets/preferences'
 import { STORAGE_KEY } from '../src/lib/domain'
 
-const localKiana = existsSync('Pets/QKiana/琪亚娜.pmx')
 async function open(page: Page) {
   await page.goto('/'); await page.getByRole('button', { name: '打开宠物', exact: true }).click()
   await expect(page.locator('.pet-canvas')).toHaveAttribute('data-pet', 'focalors', { timeout: 20000 })
@@ -21,8 +19,7 @@ async function closedSmile(page: Page) {
   await expect(page.locator('.pet-canvas')).toHaveAttribute('data-soft-smile', '0.000')
 }
 
-test('Kiana lazily loads six local files and renders five independent actions without reloading assets', async ({ page }) => {
-  test.skip(!localKiana, 'Kiana model prohibits redistribution; provide your licensed local Pets/QKiana files.')
+test('Kiana lazily loads six bundled files and renders five independent actions without reloading assets', async ({ page }) => {
   test.setTimeout(45000)
   const assets: string[] = [], errors: string[] = []
   page.on('request', request => { if (request.url().includes('/pet-assets/qkiana/')) assets.push(request.url()) })
@@ -73,7 +70,6 @@ test('Kiana lazily loads six local files and renders five independent actions wi
 })
 
 test('Kiana selection and auto-off persist, five languages fit 320px, and reduced motion holds still poses', async ({ page }) => {
-  test.skip(!localKiana, 'Requires licensed local Kiana assets.')
   await page.emulateMedia({ reducedMotion: 'reduce' }); await page.setViewportSize({ width: 320, height: 950 })
   await open(page); await kiana(page); await page.getByLabel('偶尔自动互动', { exact: true }).uncheck()
   for (const [locale, happy, sit] of [['zh-CN', '超开心', '坐下'], ['zh-TW', '超開心', '坐下'], ['en', 'Super happy', 'Sit down'], ['ja', 'すごくうれしい', '座る'], ['de', 'Superfröhlich', 'Hinsetzen']]) {
@@ -94,7 +90,7 @@ test('Kiana selection and auto-off persist, five languages fit 320px, and reduce
   await expect(page.locator('.pet-auto input')).not.toBeChecked()
 })
 
-test('missing local Kiana files show an explicit notice and allow switching back safely', async ({ page }) => {
+test('Kiana load failure shows retry and allows switching back safely', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message))
   await page.route('**/pet-assets/qkiana/**', route => route.fulfill({ status: 404, body: '' }))
   await open(page); await page.getByLabel('选择宠物', { exact: true }).selectOption('qkiana')
