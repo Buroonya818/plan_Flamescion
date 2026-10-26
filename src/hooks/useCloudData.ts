@@ -21,7 +21,7 @@ export function useCloudData(mode: ViewMode, sharedUser?: string) {
     const read = ++generation.current
     try {
       const action = mode === 'large' ? 'offers' : 'data'
-      const result = parseSnapshot(await cloudRequest<CloudSnapshot>(sharedUser === undefined ? action : `share-${action}`, 'GET', undefined, sharedUser === undefined ? {} : { publicUser: sharedUser }))
+      const result = parseSnapshot(await cloudRequest<CloudSnapshot>(sharedUser === undefined ? action : `share-${action}`, 'GET', undefined, sharedUser === undefined ? {} : { publicUser: sharedUser }), mode === 'large')
       if (!active.current || read !== generation.current) return
       if (mode === 'admin' && result.authenticated !== true) { expired.current = true; throw new CloudError('管理员会话已失效，请登出并重新登录。', 401) }
       if (mode === 'admin' && snapshot.current && !replace && result.revision !== snapshot.current.revision && JSON.stringify(result.data) !== JSON.stringify(snapshot.current.data)) {

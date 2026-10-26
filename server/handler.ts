@@ -5,6 +5,7 @@ import { defaultCustomization } from '../src/lib/customization'
 import type { AppData } from '../src/types'
 import type { Credential } from '../src/lib/auth'
 import type { Entry, Repository } from './repository'
+import { settleWaiting, waitingResult } from '../src/lib/waiting'
 
 export const SITE_ORIGIN = 'https://kiana-planflamescion-applymaster.netlify.app'
 export const COOKIE_NAME = 'flamescion_session'
@@ -82,8 +83,9 @@ export function serverStamped(previous: AppData, input: AppData, now: number): A
   const at = new Date(now).toISOString()
   const byId = new Map(previous.programs.map(program => [program.id, program]))
   let changed = JSON.stringify(previous.globals) !== JSON.stringify(input.globals) || JSON.stringify(previous.pinnedIds) !== JSON.stringify(input.pinnedIds) || JSON.stringify(previous.customization) !== JSON.stringify(input.customization) || previous.programs.length !== input.programs.length
-  const programs = input.programs.map(program => {
-    const before = byId.get(program.id)
+  const programs = input.programs.map(raw => {
+    const before = byId.get(raw.id)
+    const program = settleWaiting(raw, before, at.slice(0, 10))
     const stageChanged = !before || JSON.stringify({ ...before, updatedAt: null }) !== JSON.stringify({ ...program, updatedAt: null })
     changed ||= stageChanged
     return { ...program, updatedAt: stageChanged ? at : before!.updatedAt }
@@ -100,7 +102,8 @@ function publicData(data: AppData, large: boolean): AppData {
       programs: data.programs.filter(p => p.stages.admission.status === 'Offer').map(p => {
         const blank = createProgram({ ...p, priority: 'E', difficulty: 'D稳妥', difficultyCode: 'D', url: '' })
         blank.stages.admission.status = 'Offer'; blank.stages.admission.offerDate = p.stages.admission.offerDate ?? ''
-        return { ...blank, updatedAt: p.updatedAt }
+        const days = waitingResult(p)?.days
+        return { ...blank, updatedAt: p.updatedAt, ...(typeof days === 'number' ? { offerWaitDays: days } : {}) }
       }),
     }
   }
@@ -112,6 +115,8 @@ function publicData(data: AppData, large: boolean): AppData {
     program.stages.admission.status = 'Offer'
     program.stages.admission.offerDate = data.programs.find(item => item.id === program.id)!.stages.admission.offerDate ?? ''
     program.updatedAt = data.programs.find(item => item.id === program.id)!.updatedAt
+    const days = waitingResult(data.programs.find(item => item.id === program.id)!)?.days
+    if (typeof days === 'number') program.offerWaitDays = days
   }
   return safe
 }

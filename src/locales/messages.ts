@@ -1,6 +1,7 @@
 import { informationMessages } from './information'
 import { accessMessages } from './access'
 import { accountMessages } from './accounts'
+import { phase15Messages } from './phase15'
 
 // UI-only catalog. Stable data values and user text are never translated on save.
 // Columns: Simplified Chinese (aliases separated by ~), English, Japanese, German.
@@ -359,6 +360,7 @@ export const messages: Record<string, readonly [string, string, string]> = Objec
 Object.assign(messages, informationMessages)
 Object.assign(messages, accessMessages)
 Object.assign(messages, accountMessages)
+Object.assign(messages, phase15Messages)
 
 // Equivalent failure cases share concise, actionable messages. No original data is changed.
 const errors: [string[], string, string, string][] = [

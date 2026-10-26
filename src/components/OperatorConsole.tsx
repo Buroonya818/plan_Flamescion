@@ -9,8 +9,11 @@ import { AdvancedAdmin } from './AdvancedAdmin'
 import { ProgressEditor } from './ProgressEditor'
 import { GlobalTasks, Overview } from './Dashboard'
 import { tasksFor } from '../lib/domain'
+import { FeedbackInbox } from './AccountFeedback'
+import { WaitingPanel } from './WaitingPanel'
+import { RecommendationOptions } from './RecommendationOptions'
 
-interface User { id: string; username: string }
+interface User { id: string; username: string; cleanupPending?: boolean }
 interface Invitation { id: string; expires: number; maxUses: number; used: number; revoked: boolean }
 interface Snapshot { data: AppData; revision: string; editable: boolean; expires: number | null; serverNow: number }
 
@@ -40,15 +43,16 @@ export function OperatorConsole() {
   return <Localized><main className="app-shell account-console"><h1>平台管理</h1><p className="information-intro">默认只读查看；只有用户主动提供的临时验证码才能授予档案编辑。账号身份与安全凭据不可代改。</p>
     {error && <p className="form-error" role="alert">{error}</p>}
     <section className="panel"><div className="section-heading"><h2>用户档案</h2><button className="button" disabled={busy} onClick={() => void operation(reload)}>刷新列表</button></div>
-      <div className="account-user-list">{users.map(user => <div className="account-user-row" key={user.id}><strong data-verbatim>{user.username}</strong><div className="login-actions"><button className="button" disabled={busy} onClick={() => setSelected(user)}>查看档案</button><button className="button danger-quiet" disabled={busy} onClick={() => {
+      <div className="account-user-list">{users.map(user => <div className="account-user-row" key={user.id}><strong data-verbatim>{user.username}</strong><div className="login-actions">{user.cleanupPending ? <span>已禁用，待清理</span> : <button className="button" disabled={busy} onClick={() => setSelected(user)}>查看档案</button>}<button className="button danger-quiet" disabled={busy} onClick={() => {
         if (window.prompt(tr('删除该账号将永久移除档案。请先保留备份，并输入完整用户名确认：') + user.username) !== user.username || !window.confirm(tr('确定永久删除这个用户吗？此操作无法撤销。'))) return
         void operation(async () => { await cloudRequest('operator-delete', 'POST', { accountId: user.id, username: user.username, revision }) })
-      }}>删除用户</button></div></div>)}</div>
+      }}>{user.cleanupPending ? '重试清理' : '删除用户'}</button></div></div>)}</div>
     </section>
     <section className="panel"><h2>注册激活码</h2><div className="account-invite-form"><label>可用次数<input type="number" min={1} max={1000} value={maxUses} onChange={e => setMaxUses(Number(e.target.value))} /></label><label>有效小时<input type="number" min={1} max={8760} value={hours} onChange={e => setHours(Number(e.target.value))} /></label><button className="button primary" disabled={busy} onClick={() => void operation(async () => { const result = await cloudRequest<{ code: string }>('operator-invite', 'POST', { revision, maxUses, hours }); setNewCode(result.code) })}>生成激活码</button></div>
       {newCode && <div className="cloud-warning"><p>激活码明文仅显示本次，请妥善记录，不要发到公开渠道。</p><code data-verbatim className="activation-code">{newCode}</code><button className="button small" onClick={() => setNewCode('')}>隐藏</button></div>}
       {invitations.map(invite => <div className="account-user-row" key={invite.id}><span data-verbatim>{invite.id.slice(0, 8)} · {invite.used}/{invite.maxUses}</span><span>{invite.revoked ? '已撤销' : '已创建'}</span><button className="button small" disabled={busy || invite.revoked} onClick={() => void operation(async () => { await cloudRequest('operator-revoke', 'POST', { id: invite.id, revision }) })}>撤销激活码</button></div>)}
     </section>
+    <FeedbackInbox />
   </main></Localized>
 }
 
@@ -61,6 +65,7 @@ function SupportArchive({ user, onBack }: { user: User; onBack: () => void }) {
   const [deadline, setDeadline] = useState(0)
   const [sort, setSort] = useState<SortMode>('serial')
   const [advanced, setAdvanced] = useState(false)
+  const [recommendation, setRecommendation] = useState(false)
   const [editor, setEditor] = useState<{ id: string; stage: StageKey } | null>(null)
   async function reload() {
     const result = await cloudRequest<Snapshot>('operator-data', 'GET', undefined, { accountId: user.id })
@@ -96,10 +101,13 @@ function SupportArchive({ user, onBack }: { user: User; onBack: () => void }) {
     <button className="button" disabled={busy} onClick={() => { setEditor(null); setAdvanced(false); void reload().catch(e => setError(e.message)) }}>重新读取档案</button>
     {data && <CustomizationContext.Provider value={data.customization}>
       <Overview programs={data.programs} tasks={tasksFor(data.programs, data.customization)} />
+      <WaitingPanel data={data} readOnly={!editable} disabled={busy} onSave={save} />
       {editable && <button className="button" disabled={busy} onClick={() => setAdvanced(true)}>编辑院校与配置</button>}
+      {editable && <button className="button" disabled={busy} onClick={() => setRecommendation(true)}>编辑网推选项</button>}
       <ProgramTable programs={data.programs} pinnedIds={data.pinnedIds} sortMode={sort} readOnly={!editable} filter={null} highlighted={null} onSort={async value => { setSort(value) }} onPins={async pinnedIds => { await save({ ...data, pinnedIds }) }} onClearFilter={() => {}} onEdit={(id, stage) => setEditor({ id, stage })} />
       <GlobalTasks data={data} readOnly={!editable} onToggle={async (key, value) => { await save({ ...data, globals: { ...data.globals, [key]: value } }) }} />
       {advanced && <AdvancedAdmin data={data} disabled={!editable} onSave={save} onClose={() => setAdvanced(false)} />}
+      {recommendation && <RecommendationOptions data={data} disabled={!editable} onSave={save} onClose={() => setRecommendation(false)} />}
       {editor && target && <ProgressEditor key={`${editor.id}-${editor.stage}`} program={target} stage={editor.stage} readOnly={!editable} onClose={() => setEditor(null)} onSave={async (progress: Progress) => save(updateProgress(data, editor.id, editor.stage, progress))} />}
     </CustomizationContext.Provider>}
   </main></Localized>

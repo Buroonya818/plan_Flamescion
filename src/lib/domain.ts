@@ -2,7 +2,10 @@ import { PROGRAMS } from '../data/programs'
 import { CURRENCIES, GLOBAL_TASKS, SORT_OPTIONS, STAGES } from '../data/stages'
 import { STAGE_KEYS } from '../types'
 import type { AppData, Customization, Money, Program, ProgramInfo, Progress, SortMode, StageKey, StatusFilter, Task } from '../types'
-import { parseCustomization, programInfo } from './customization'
+import { parseCustomization, programInfo, recommendationItems } from './customization'
+import { isDate, localDate } from './dates'
+import { parseWaiting, settleWaiting } from './waiting'
+export { isDate, localDate } from './dates'
 
 export const STORAGE_KEY = 'flamescion.applications.v1'
 export const LEGACY_PROGRAM_COUNT = 20
@@ -13,7 +16,8 @@ export const emptyProgress = (stage: StageKey): Progress => ({
 })
 
 export function createProgram(info: ProgramInfo): Program {
-  return { ...info, updatedAt: null, stages: Object.fromEntries(STAGE_KEYS.map(key => [key, emptyProgress(key)])) as Program['stages'] }
+  const { id, serial, school, schoolCode, nameZh, nameEn, url, priority, difficulty, difficultyCode } = info
+  return { id, serial, school, schoolCode, nameZh, nameEn, url, priority, difficulty, difficultyCode, updatedAt: null, stages: Object.fromEntries(STAGE_KEYS.map(key => [key, emptyProgress(key)])) as Program['stages'] }
 }
 
 export function createInitialData(sortMode: SortMode = 'serial'): AppData {
@@ -115,7 +119,7 @@ export function updateProgress(data: AppData, id: string, stage: StageKey, progr
   const target = data.programs.find(program => program.id === id)!
   if (JSON.stringify(target.stages[stage]) === JSON.stringify(progress)) return data
   const updatedAt = new Date().toISOString()
-  return { ...data, updatedAt, programs: data.programs.map(program => program.id === id ? { ...program, updatedAt, stages: { ...program.stages, [stage]: structuredClone(progress) } } : program) }
+  return { ...data, updatedAt, programs: data.programs.map(program => program.id === id ? settleWaiting({ ...program, updatedAt, stages: { ...program.stages, [stage]: structuredClone(progress) } }, program) : program) }
 }
 
 export function movePin(ids: readonly string[], id: string, delta: -1 | 1): string[] {
@@ -130,7 +134,7 @@ export function clearApplicationProgress(data: AppData): AppData {
   const updatedAt = new Date().toISOString()
   return { ...data, globals: createInitialData().globals, updatedAt, programs: data.programs.map(previous => {
     const program = createProgram(previous)
-    return { ...program, updatedAt: JSON.stringify(program.stages) !== JSON.stringify(previous.stages) ? updatedAt : previous.updatedAt }
+    return { ...program, updatedAt: previous.waiting || JSON.stringify(program.stages) !== JSON.stringify(previous.stages) ? updatedAt : previous.updatedAt }
   }) }
 }
 
@@ -142,18 +146,6 @@ function parseUpdatedAt(value: unknown): string | null {
   if (value === undefined || value === null) return null
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value) || !Number.isFinite(Date.parse(value)) || new Date(value).toISOString() !== value) throw new Error('最新修改时间格式无效。')
   return value
-}
-
-export function isDate(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
-  const [year, month, day] = value.split('-').map(Number)
-  if (year < 1000 || year > 9999) return false
-  const date = new Date(year, month - 1, day)
-  return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day
-}
-
-export function localDate(date = new Date()): string {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 }
 
 export function monthDays(year: number, month: number): { date: string; inMonth: boolean; day: number }[] {
@@ -182,7 +174,7 @@ export function progressError(stage: StageKey, progress: Progress, customization
     if (progress.offerDate !== undefined && (typeof progress.offerDate !== 'string' || progress.offerDate !== '' && !isDate(progress.offerDate))) return '请选择有效的录取日期。'
   } else if (progress.offerDate !== undefined) return '只有录取环节支持录取日期。'
   if (typeof progress.note !== 'string' || progress.note.length > 10000) return '备注最多 10000 字。'
-  if (!Array.isArray(progress.missing) || progress.missing.some(item => !['WM', '实习', '校内'].includes(item)) || new Set(progress.missing).size !== progress.missing.length) return '网推缺少项目无效。'
+  if (!Array.isArray(progress.missing) || progress.missing.some(item => !recommendationItems(customization).includes(item)) || new Set(progress.missing).size !== progress.missing.length) return '网推缺少项目无效。'
   if (stage !== 'recommendation' && progress.missing.length > 0) return '该环节不支持网推缺少项目。'
   const moneyStage = stage === 'fee' || stage === 'deposit'
   if (!moneyStage) return progress.money === null ? null : '该环节不支持金额数据。'
@@ -196,7 +188,7 @@ export function progressError(stage: StageKey, progress: Progress, customization
 }
 
 /** 校验完成前不修改当前存档；只重建白名单字段，不信任导入对象。 */
-export function parseBackup(input: unknown): AppData {
+export function parseBackup(input: unknown, publicProjection = false): AppData {
   if (!isObject(input) || ![1, 2].includes(input.schemaVersion as number)) throw new Error('不支持的备份版本，请选择本应用导出的 JSON 文件。')
   const v2 = input.schemaVersion === 2
   const customization = v2 ? parseCustomization(input.customization) : undefined
@@ -235,7 +227,9 @@ export function parseBackup(input: unknown): AppData {
       if (error) throw new Error(`专业 ${seed.serial}：${error}`)
       stages[key] = progress
     }
-    return { ...seed, stages, updatedAt: parseUpdatedAt(raw.updatedAt) }
+    const waiting = parseWaiting(raw.waiting, stages.admission.status)
+    if (raw.offerWaitDays !== undefined && (!publicProjection || stages.admission.status !== 'Offer' || !Number.isSafeInteger(raw.offerWaitDays) || Number(raw.offerWaitDays) < 0 || Number(raw.offerWaitDays) > 3_300_000)) throw new Error('公开Offer用时字段无效，不能导入私人存档。')
+    return settleWaiting({ ...seed, stages, updatedAt: parseUpdatedAt(raw.updatedAt), ...(waiting ? { waiting } : {}), ...(raw.offerWaitDays !== undefined ? { offerWaitDays: Number(raw.offerWaitDays) } : {}) })
   })
   if (!isObject(input.globals)) throw new Error('缺少申请后全局任务。')
   const globals = {} as AppData['globals']

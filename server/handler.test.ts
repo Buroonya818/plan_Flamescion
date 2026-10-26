@@ -5,6 +5,8 @@ import { createInitialData } from '../src/lib/domain'
 import { createCredential } from '../src/lib/auth'
 import { extended } from '../src/lib/customization'
 import { parseBackup } from '../src/lib/domain'
+import { selectWaiting } from '../src/lib/waiting'
+import { configureRecommendations } from '../src/lib/recommendations'
 
 const token = 'test-initialization-token-not-production-00001'
 const password = 'test-shared-password'
@@ -31,6 +33,45 @@ async function initialized() {
 }
 
 describe('云端初始化与公开读取', () => {
+  it.each([1, 2])('schema %s exposes only Offer duration and never the waiting source or dates', async version => {
+    const b = await initialized()
+    let data = version === 2 ? extended(b.snapshot.data) : b.snapshot.data
+    data.programs[0].stages.application.date = '2026-09-01'
+    data.programs[0].stages.application.note = 'private-waiting-source-note'
+    data = selectWaiting(data, 'program-001', 'application')
+    data.programs[0].stages.admission.status = 'Offer'
+    data.programs[0].stages.admission.offerDate = '2026-09-30'
+    const response = await call(b.handler, 'save', 'PUT', { data, revision: b.snapshot.revision }, b.cookie)
+    expect(response.status).toBe(200)
+    const saved = await response.json()
+    expect(saved.data.programs[0].waiting.frozen).toEqual({ start: '2026-09-01', end: '2026-09-30', recorded: false })
+    const safe = await (await call(b.handler, 'offers')).json()
+    const offer = safe.data.programs.find((p: { id: string }) => p.id === 'program-001')
+    expect(offer.offerWaitDays).toBe(29)
+    for (const secret of ['2026-09-01', 'private-waiting-source-note', '"waiting"', '"frozen"']) expect(JSON.stringify(safe)).not.toContain(secret)
+    expect(parseBackup(safe.data, true).programs.find(p => p.id === 'program-001')!.offerWaitDays).toBe(29)
+    expect(() => parseBackup(safe.data)).toThrow()
+    const forged = structuredClone(saved.data); forged.programs[0].offerWaitDays = 123
+    expect((await call(b.handler, 'save', 'PUT', { data: forged, revision: saved.revision }, b.cookie)).status).toBe(400)
+    // Unrelated edits preserve frozen start even if the original source date changes.
+    saved.data.programs[0].stages.application.date = '2026-09-20'
+    expect((await call(b.handler, 'save', 'PUT', saved, b.cookie)).status).toBe(200)
+    const after = await (await call(b.handler, 'offers')).json()
+    expect(after.data.programs.find((p: { id: string }) => p.id === 'program-001').offerWaitDays).toBe(29)
+  })
+  it('persists missing-option configuration and rejects orphaned references without changing credentials or public catalogs', async () => {
+    const b = await initialized()
+    b.snapshot.data.programs[0].stages.recommendation.missing = ['WM']
+    const next = configureRecommendations(b.snapshot.data, [{ previous: 'WM', value: 'private-recommender-option' }])
+    const result = await call(b.handler, 'save', 'PUT', { data: next, revision: b.snapshot.revision }, b.cookie)
+    expect(result.status).toBe(200)
+    const saved = await result.json()
+    expect(saved.data.programs[0].stages.recommendation.missing).toEqual(['private-recommender-option'])
+    const bad = structuredClone(saved.data); bad.customization.recommendationItems = []
+    expect((await call(b.handler, 'save', 'PUT', { data: bad, revision: saved.revision }, b.cookie)).status).toBe(400)
+    expect(await (await call(b.handler, 'offers')).text()).not.toContain('private-recommender-option')
+    expect((b.repo.entries.get(PLANNER_KEY)!.data as { credential: unknown }).credential).toEqual(b.credential)
+  })
   it('v2 supports dynamic collections with ETag, rejects invalid references and protects public projections', async () => {
     const { handler, cookie, snapshot, setNow } = await initialized()
     const data = extended(snapshot.data)

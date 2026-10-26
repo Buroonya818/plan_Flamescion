@@ -23,6 +23,8 @@ import { AccountGateway, useAccount } from './components/AccountGateway'
 import { UserCode } from './components/AccountTools'
 import { PublicOffers } from './components/PublicOffers'
 import { ShareModeSelector } from './components/ShareModeSelector'
+import { WaitingPanel } from './components/WaitingPanel'
+import { RecommendationOptions } from './components/RecommendationOptions'
 
 function download(text: string, filename: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }))
@@ -80,7 +82,7 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
   const editable = !shared && mode === 'admin'
   const account = useAccount()
   const { data, commit, error, raw, savedAt, busy = false, ready = true, reload } = store
-  const [tool, setTool] = useState<'migration' | 'password' | 'viewer' | 'advanced' | 'guide' | 'login' | 'logout' | 'code' | null>(null)
+  const [tool, setTool] = useState<'migration' | 'password' | 'viewer' | 'advanced' | 'guide' | 'login' | 'logout' | 'code' | 'recommendation' | null>(null)
   const [switching, setSwitching] = useState(false)
   const [switchError, setSwitchError] = useState('')
   const [advanced, setAdvanced] = useState(false)
@@ -154,10 +156,12 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
     </header>
     {editable && <div className="advanced-toolbar"><button className="button small" disabled={busy} onClick={() => setTool('guide')}>管理员使用说明</button><button className="button small" disabled={busy} onClick={() => { if (advanced) { setAdvanced(false); setTool(null) } else if (window.confirm(tr('进入高级管理员模式？可增删院校／专业、修改标签和进度档位。请先备份；删除数据无法撤销。'))) { setAdvanced(true); setTool('advanced') } }}>{advanced ? '退出高级管理员模式' : '高级管理员模式'}</button>{advanced && <button className="button small primary" disabled={busy} onClick={() => setTool('advanced')}>管理院校、标签与档位</button>}{cloud && account?.role === 'user' && <><button className="button small" disabled={busy} onClick={() => setTool('code')}>动态验证码</button>{!data.programs.length && <button className="button small primary" disabled={busy} onClick={() => { setAdvanced(true); setTool('advanced') }}>添加第一个院校 / 专业</button>}</>}</div>}
     <main>
+      {editable && <div className="configuration-toolbar"><button className="button small" disabled={busy} onClick={() => setTool('recommendation')}>编辑网推选项</button></div>}
       <div className="page-intro"><p>把复杂的申请，变成清晰的下一步。</p><span><i className="live-dot" />{data.programs.length} 个目标专业 · {cloud ? '云端共享管理' : '全程本地管理'}</span></div>
       <p className="latest-update">信息最新修改时间：<time dateTime={data.updatedAt ?? undefined}>{formatUpdatedAt(data.updatedAt, currentLocale())}</time></p>
       {error && <div role="alert" className="storage-error"><div><strong>请先处理{cloud ? '云端同步' : '本地存储'}问题</strong><p>{error}</p></div>{raw !== null && <button className="button" onClick={() => download(raw, `Flamescion-原始存档-${localDate()}.json`)}>导出原始存档</button>}{reload && <button className="button" disabled={busy} onClick={async () => { if (window.confirm(tr('载入云端最新数据会关闭当前编辑并丢弃未保存草稿，确定继续？请先复制需要保留的内容。'))) { setEditor(null); setFilter(null); await reload() } }}>载入云端最新数据</button>}</div>}
       <div className="top-grid"><Overview programs={data.programs} tasks={tasks} /><TaskCalendar tasks={tasks} programs={data.programs} onOpen={openTask} readOnly={!editable} /></div>
+      <WaitingPanel data={data} readOnly={!editable} disabled={busy} onSave={next => commit(next)} />
       <StageSummary data={data} filter={filter} onFilter={value => { setFilter(value); document.getElementById('programs')?.scrollIntoView({ block: 'start', behavior: 'smooth' }) }} />
       <ProgramTable programs={data.programs} sortMode={sortMode} pinnedIds={data.pinnedIds} readOnly={!editable} onPins={async pinnedIds => { if (await commit({ ...data, pinnedIds })) notify('自定义置顶顺序已保存。') }} filter={filter} highlighted={highlighted} onSort={async sortMode => { if (editable) await commit({ ...data, sortMode }, false, false); else setViewSort(sortMode) }} onClearFilter={() => setFilter(null)} onEdit={(id, stage) => setEditor({ id, stage })} />
       <GlobalTasks data={data} readOnly={!editable} onToggle={async (key, value) => { if (await commit({ ...data, globals: { ...data.globals, [key]: value } })) notify('入学准备清单已更新。') }} />
@@ -167,10 +171,11 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
     {editor && target && <ProgressEditor key={`${editor.id}-${editor.stage}-${editable ? '' : JSON.stringify(target.stages[editor.stage])}`} program={target} stage={editor.stage} readOnly={!editable} onClose={() => setEditor(null)} onSave={saveProgress} />}
     {tool === 'migration' && !cloud && <CloudMigration onClose={() => setTool(null)} onComplete={onCloud} />}
     {tool === 'password' && cloud && <CloudPassword onClose={() => setTool(null)} onChanged={() => { setTool(null); void reload?.(); notify('云端管理员密码已修改，其他设备的旧会话已失效。') }} />}
-    {tool === 'viewer' && editable && <ViewerPassword cloud={cloud} onClose={() => setTool(null)} onChanged={async () => { await reload?.(); setTool(null); notify('查看密码或访问设置已保存，管理员密码与申请数据不变。') }} />}
+    {tool === 'viewer' && editable && <ViewerPassword cloud={cloud} onClose={() => setTool(null)} onChanged={async () => { await reload?.(); window.dispatchEvent(new Event('flamescion-security-changed')); setTool(null); notify('查看密码或访问设置已保存，管理员密码与申请数据不变。') }} />}
     {tool === 'advanced' && editable && advanced && <AdvancedAdmin data={data} onClose={() => setTool(null)} onSave={async next => { const ok = await commit(next); if (ok) { setFilter(null); setEditor(null); setHighlighted(null); notify('高级配置已保存。') } return ok }} />}
     {tool === 'guide' && editable && <AdminGuide onClose={() => setTool(null)} />}
     {tool === 'code' && editable && cloud && account?.role === 'user' && <UserCode onClose={() => setTool(null)} />}
+    {tool === 'recommendation' && editable && <RecommendationOptions data={data} onClose={() => setTool(null)} onSave={next => commit(next)} />}
     {tool === 'login' && !editable && !shared && <AdminLogin cloud={cloud} onClose={() => setTool(null)} onSuccess={() => onMode('admin')} />}
     {tool === 'logout' && editable && <Modal title="管理员登出" onClose={() => { if (!switching) setTool(null) }}><p className="information-intro">退出管理权限后，可返回主页或免密进入详细模式。</p>{switchError && <p className="form-error" role="alert">{switchError}</p>}<div className="login-actions"><button className="button" disabled={switching} onClick={() => setTool(null)}>取消</button><button className="button" disabled={switching} onClick={() => void exit()}>返回主页</button><button className="button primary" disabled={switching} onClick={() => void exit(true)}>进入详细模式</button></div></Modal>}
   </div></Localized>

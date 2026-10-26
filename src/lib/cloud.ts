@@ -25,7 +25,7 @@ export async function cloudRequest<T>(action: string, method = 'GET', body?: unk
 
 export interface CloudStatus { initialized: boolean; authenticated: boolean; setupAvailable: boolean; detailPasswordSet: boolean; detailPasswordRequired: boolean; revision?: string }
 export interface CloudSnapshot { data: AppData; revision: string; authenticated?: boolean }
-export function parseSnapshot(value: CloudSnapshot): CloudSnapshot {
+export function parseSnapshot(value: CloudSnapshot, publicProjection = false): CloudSnapshot {
   if (typeof value.revision !== 'string' || !value.revision) throw new CloudError('云端版本标识无效，已停止写入。')
-  return { ...value, data: parseBackup(value.data) }
+  return { ...value, data: parseBackup(value.data, publicProjection) }
 }

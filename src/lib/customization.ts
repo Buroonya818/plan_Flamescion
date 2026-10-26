@@ -3,6 +3,8 @@ import { GLOBAL_TASKS, STAGES } from '../data/stages'
 import type { AppData, Customization, GlobalKey, StatusOption, Tag } from '../types'
 
 export const TONE_COLORS = { gray: '#E8ECF1', darkgray: '#4B5563', orange: '#FFEDD5', purple: '#EDE9FE', green: '#DCFCE7', yellow: '#FEF9C3', blue: '#DBEAFE', red: '#FEE2E2' }
+export const DEFAULT_RECOMMENDATION_ITEMS = ['WM', '实习', '校内']
+export const recommendationItems = (config?: Customization) => config?.recommendationItems ?? DEFAULT_RECOMMENDATION_ITEMS
 export function defaultCustomization(): Customization {
   return {
     priority: Object.entries(PRIORITY_COLORS).map(([id, color]) => ({ id, label: id, color })),
@@ -57,10 +59,12 @@ export function parseCustomization(raw: unknown): Customization {
     if (base.some(o => !seen.has(o.value))) throw new Error('不能移除内置进度档位。')
     return result
   }
+  if (raw.recommendationItems !== undefined && (!Array.isArray(raw.recommendationItems) || raw.recommendationItems.length > 50 || raw.recommendationItems.some(v => !text(v, 60) || String(v).trim() !== v) || new Set(raw.recommendationItems).size !== raw.recommendationItems.length)) throw new Error('网推选项需唯一且为1–60字，最多50项。')
   return {
     priority: tags(raw.priority, defaults.priority), difficulty: tags(raw.difficulty, defaults.difficulty),
     stages: Object.fromEntries(STAGES.map(s => [s.key, options((raw.stages as Record<string, unknown>)[s.key], s.options)])) as Customization['stages'],
     globals: Object.fromEntries(GLOBAL_TASKS.map(g => [g.key, options((raw.globals as Record<string, unknown>)[g.key], defaults.globals[g.key])])) as Customization['globals'],
+    ...(raw.recommendationItems !== undefined ? { recommendationItems: [...raw.recommendationItems as string[]] } : {}),
   }
 }
 

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { GLOBAL_TASKS, STAGES } from '../data/stages'
-import { isComplete, localDate, monthDays, optionFor, statusCounts } from '../lib/domain'
+import { isComplete, monthDays, optionFor, statusCounts } from '../lib/domain'
 import type { AppData, GlobalKey, Program, StageKey, StatusFilter, Task } from '../types'
 import { StatusBadge } from './Badges'
 import { Icon } from './Icon'
@@ -8,6 +8,8 @@ import { Modal } from './Modal'
 import { useCustomization } from './CustomizationContext'
 import { configFor, globalComplete, globalOption, optionStyle } from '../lib/customization'
 import { currentLocale, Localized, tr } from '../lib/i18n'
+import { taskUrgency } from '../lib/dates'
+import { useToday } from './WaitingPanel'
 
 export function Overview({ programs, tasks }: { programs: Program[]; tasks: Task[] }) {
   const customization = useCustomization()
@@ -29,7 +31,7 @@ export function Overview({ programs, tasks }: { programs: Program[]; tasks: Task
 export function TaskCalendar({ tasks, programs, onOpen, readOnly = false }: { tasks: Task[]; programs: Program[]; onOpen: (id: string, stage: StageKey) => void; readOnly?: boolean }) {
   const [month, setMonth] = useState(() => { const now = new Date(); return { year: now.getFullYear(), month: now.getMonth() } })
   const [selectedDate, setSelectedDate] = useState<string | null>(null)
-  const today = localDate()
+  const today = useToday()
   const counts = new Map<string, number>()
   for (const task of tasks) counts.set(task.date, (counts.get(task.date) ?? 0) + 1)
   const dayTasks = tasks.filter(task => task.date === selectedDate)
@@ -40,9 +42,11 @@ export function TaskCalendar({ tasks, programs, onOpen, readOnly = false }: { ta
       <div className="weekdays">{['一','二','三','四','五','六','日'].map(day => <span key={day}>{day}</span>)}</div>
       <div className="calendar-grid">{monthDays(month.year, month.month).map(day => {
         const count = counts.get(day.date) ?? 0
-        return <button key={day.date} data-testid={`day-${day.date}`} aria-label={`${day.date}，${count} 个待办任务`} aria-current={day.date === today ? 'date' : undefined} className={`calendar-day ${day.inMonth ? '' : 'outside-month'} ${day.date === today ? 'is-today' : ''} ${count ? 'has-tasks' : ''}`} onClick={() => setSelectedDate(day.date)}><span>{day.day}</span>{count > 0 && <strong className="task-count">{count}</strong>}</button>
+        const urgency = taskUrgency(day.date, today)
+        return <button key={day.date} data-testid={`day-${day.date}`} aria-label={`${day.date}，${count} 个待办任务`} title={count ? tr(urgency.label) : undefined} style={count ? { backgroundColor: urgency.background, borderColor: urgency.color } : undefined} aria-current={day.date === today ? 'date' : undefined} className={`calendar-day ${day.inMonth ? '' : 'outside-month'} ${day.date === today ? 'is-today' : ''} ${count ? 'has-tasks' : ''}`} onClick={() => setSelectedDate(day.date)}><span>{day.day}</span>{count > 0 && <strong className="task-count" style={{ backgroundColor: urgency.color, borderColor: urgency.color, color: '#FFFFFF' }}>{count}</strong>}</button>
       })}</div>
       <div className="calendar-legend"><span><i className="legend-dot" />数字 = 当天未完成任务数</span><span>{tasks.length ? `已安排 ${tasks.length} 项待办` : '设置计划日期，待办会出现在这里'}</span></div>
+      <p className="calendar-urgency-key"><i aria-hidden="true" />红：逾期／今天 → 黄：临近 → 绿：14天及以后</p>
     </div>
     {selectedDate && <Modal title={`${selectedDate} · 待办任务`} onClose={() => setSelectedDate(null)}>
       <p className="day-intro">{dayTasks.length ? `共 ${dayTasks.length} 项未完成任务，点击可${tr(readOnly ? '查看' : '编辑')}对应进度。` : '这一天没有已安排的未完成任务。'}</p>

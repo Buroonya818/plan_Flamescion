@@ -3,6 +3,7 @@ import type { BrowserContext, Page } from '@playwright/test'
 import { createInitialData, STORAGE_KEY } from '../src/lib/domain'
 import { AUTH_KEY } from '../src/lib/auth'
 import { enterAdmin, enterDetail, setViewerPassword, TEST_PASSWORD, VIEW_PASSWORD, visitAdmin } from '../e2e/helpers'
+import { selectWaiting } from '../src/lib/waiting'
 
 const TOKEN = 'isolated-test-setup-token-not-production-0001'
 test.beforeEach(async ({ context }, info) => { await context.setExtraHTTPHeaders({ 'x-flamescion-test-id': info.testId }) })
@@ -36,6 +37,42 @@ async function device(context: BrowserContext, id: string) {
   await cloudEntry(page)
   return page
 }
+
+test('waiting settings survive cloud reload and conflict drafts, and only aggregate duration enters the public Offer view', async ({ page, browser }, info) => {
+  await bootstrap(page)
+  const snapshot = await (await page.request.get('/api/cloud?action=data')).json()
+  snapshot.data.programs[0].stages.application.date = '2026-09-01'
+  snapshot.data.programs[0].stages.fee.date = '2026-09-10'
+  snapshot.data.programs[0].stages.application.note = 'private-start-note'
+  snapshot.data = selectWaiting(snapshot.data, 'program-001', 'application')
+  expect((await page.request.put('/api/cloud?action=save', { data: snapshot, headers: { origin: 'http://127.0.0.1:5174' } })).status()).toBe(200)
+  await page.reload(); await cloudLogin(page)
+  await page.getByRole('button', { name: '调整等待起点 1', exact: true }).click()
+  let dialog = page.getByRole('dialog')
+  await dialog.getByLabel('计时起点', { exact: true }).selectOption('fee')
+  await page.route('**/api/cloud?action=save', route => route.fulfill({ status: 409, contentType: 'application/json', body: JSON.stringify({ error: '另一设备已修改云端存档。' }) }))
+  await dialog.getByRole('button', { name: '保存等待设置', exact: true }).click()
+  await expect(dialog.getByRole('alert')).toContainText('草稿已保留')
+  await expect(dialog.getByLabel('计时起点', { exact: true })).toHaveValue('fee')
+  expect((await (await page.request.get('/api/cloud?action=data')).json()).data.programs[0].waiting.source).toBe('application')
+  await page.unroute('**/api/cloud?action=save')
+  await dialog.getByRole('button', { name: '保存等待设置', exact: true }).click()
+  await row(page).getByRole('button', { name: /^录取状态：/ }).click()
+  dialog = page.getByRole('dialog')
+  await dialog.getByRole('button', { name: 'Offer', exact: true }).click()
+  await dialog.getByLabel('录取日期', { exact: false }).fill('2026-09-30')
+  await dialog.getByRole('button', { name: '保存', exact: true }).click()
+  await expect(page.getByTestId('waiting-program-001')).toContainText('Offer 用时 20 天')
+  const context = await browser.newContext()
+  try {
+    const visitor = await device(context, info.testId)
+    await visitor.getByRole('button', { name: '录取模式', exact: false }).click()
+    await expect(visitor.locator('.offer-card')).toContainText('Offer 用时 20 天')
+    const safe = await (await visitor.request.get('/api/cloud?action=offers')).text()
+    expect(safe).toContain('"offerWaitDays":20')
+    for (const secret of ['2026-09-10', 'private-start-note', '"waiting"']) expect(safe).not.toContain(secret)
+  } finally { await context.close() }
+})
 
 test('管理降级撤销服务端权限，详细转管理需密码，主页不显示已删除的说明', async ({ page }) => {
   await bootstrap(page)

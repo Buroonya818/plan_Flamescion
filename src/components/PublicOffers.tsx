@@ -10,7 +10,7 @@ export function PublicOffers({ username }: { username: string }) {
   useEffect(() => {
     let active = true
     const load = async () => {
-      try { const result = parseSnapshot(await cloudRequest<CloudSnapshot>('offers', 'GET', undefined, { publicUser: username })); if (active) { setData(result.data); setError('') } }
+      try { const result = parseSnapshot(await cloudRequest<CloudSnapshot>('offers', 'GET', undefined, { publicUser: username }), true); if (active) { setData(result.data); setError('') } }
       catch (failure) { if (active) { setData(null); setError(failure instanceof Error ? failure.message : '公开录取页面不可用。') } }
     }
     void load(); const timer = window.setInterval(() => void load(), 30000)

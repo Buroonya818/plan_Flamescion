@@ -5,6 +5,7 @@ import type { Credential } from '../src/lib/auth'
 import type { Entry, Repository } from './repository'
 import { COOKIE_NAME, VIEWER_COOKIE_NAME, PLANNER_KEY, SITE_ORIGIN, createHandler, credentialFrom, HttpError, makeCredential, matches, passwordFrom, readBody, response, serverStamped } from './handler'
 import type { CloudContext, Document, Options } from './handler'
+import type { FeedbackMessage } from '../src/types'
 
 export const ACCOUNTS_KEY = 'accounts-control-v1'
 export const ACCOUNT_COOKIE = 'flamescion_account'
@@ -16,7 +17,7 @@ const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v ===
 const hex = (v: unknown, size: number): v is string => typeof v === 'string' && new RegExp(`^[a-f0-9]{${size}}$`).test(v)
 const uuid = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9-]{36}$/.test(v)
 interface Consent { nonce: string; hash: string; expires: number; attempts: number; redeemedBy?: string }
-interface User { id: string; username: string; normalized: string; credential: Credential; epoch: string; archiveKey: string; deleted: boolean; consent?: Consent }
+interface User { id: string; username: string; normalized: string; credential: Credential; epoch: string; archiveKey: string; deleted: boolean; consent?: Consent; newRegistration?: boolean; cleanupPending?: boolean }
 interface Invitation { id: string; hash: string; expires: number; maxUses: number; used: number; revoked: boolean }
 interface Control { version: 1; operator: { credential: Credential; epoch: string }; users: User[]; invitations: Invitation[] }
 interface AccountSession { role: 'user' | 'operator'; accountId?: string; epoch: string; expires: number }
@@ -49,7 +50,8 @@ function parseControl(raw: unknown): Control {
       if (!object(c) || !hex(c.nonce, 32) || !hex(c.hash, 64) || typeof c.expires !== 'number' || !Number.isFinite(c.expires) || !Number.isInteger(c.attempts) || Number(c.attempts) < 0 || Number(c.attempts) > 5 || c.redeemedBy !== undefined && !hex(c.redeemedBy, 64)) throw new Error('consent')
       consent = { nonce: c.nonce, hash: c.hash, expires: c.expires, attempts: Number(c.attempts), ...(c.redeemedBy ? { redeemedBy: c.redeemedBy } : {}) }
     }
-    return { id: value.id, ...name, epoch: value.epoch, archiveKey: String(value.archiveKey), deleted: value.deleted, credential: credentialFrom(value.credential), ...(consent ? { consent } : {}) }
+    if (value.newRegistration !== undefined && typeof value.newRegistration !== 'boolean' || value.cleanupPending !== undefined && typeof value.cleanupPending !== 'boolean') throw new Error('user flags')
+    return { id: value.id, ...name, epoch: value.epoch, archiveKey: String(value.archiveKey), deleted: value.deleted, credential: credentialFrom(value.credential), ...(consent ? { consent } : {}), ...(value.newRegistration === true ? { newRegistration: true } : {}), ...(value.cleanupPending === true ? { cleanupPending: true } : {}) }
   })
   const invitationIds = new Set<string>()
   const invitations = raw.invitations.map(v => {
@@ -121,12 +123,26 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
     return user
   }
 
+  async function purge(user: User): Promise<boolean> {
+    try {
+      await repo.delete(user.archiveKey)
+      // Deletion has already revoked every epoch. Cleanup bookkeeping must never re-enable the user.
+      for (let n = 0; n < 5; n++) {
+        const latest = await control()
+        if (!latest) return false
+        const result = await repo.write(ACCOUNTS_KEY, { ...latest.doc, users: latest.doc.users.map(u => u.id === user.id && u.deleted ? { ...u, cleanupPending: false } : u) }, latest.entry.etag)
+        if (result.modified) return true
+      }
+    } catch { /* Disabled account remains inaccessible; admin can retry physical cleanup. */ }
+    return false
+  }
+
   return async (request: Request, context: CloudContext): Promise<Response> => {
     const url = new URL(request.url), action = url.searchParams.get('action') ?? 'status'
     if (!options.enabled) return action === 'account-status' ? response({ enabled: false }) : legacy(request, context)
     try {
       const shareActions: Record<string, string> = { 'share-status': 'status', 'share-login': 'detail-login', 'share-logout': 'detail-logout', 'share-data': 'data', 'share-offers': 'offers' }
-      const methods: Record<string, string> = { 'share-status': 'GET', 'share-login': 'POST', 'share-logout': 'POST', 'share-data': 'GET', 'share-offers': 'GET', 'account-status': 'GET', 'account-setup': 'POST', 'account-login': 'POST', 'account-register': 'POST', 'account-logout': 'POST', 'account-password': 'POST', 'user-code': 'POST', 'operator-users': 'GET', 'operator-invites': 'GET', 'operator-invite': 'POST', 'operator-revoke': 'POST', 'operator-delete': 'POST', 'operator-data': 'GET', 'operator-authorize': 'POST', 'operator-save': 'PUT' }
+      const methods: Record<string, string> = { 'share-status': 'GET', 'share-login': 'POST', 'share-logout': 'POST', 'share-data': 'GET', 'share-offers': 'GET', 'account-status': 'GET', 'account-setup': 'POST', 'account-login': 'POST', 'account-register': 'POST', 'account-logout': 'POST', 'account-password': 'POST', 'account-delete-intent': 'POST', 'account-delete': 'POST', 'user-feedback': 'POST', 'operator-feedback': 'GET', 'user-code': 'POST', 'operator-users': 'GET', 'operator-invites': 'GET', 'operator-invite': 'POST', 'operator-revoke': 'POST', 'operator-delete': 'POST', 'operator-data': 'GET', 'operator-authorize': 'POST', 'operator-save': 'PUT' }
       const method = methods[action]
       if (method && request.method !== method) throw new HttpError(405, '请求方法不受支持。')
       if (request.method !== 'GET') {
@@ -134,7 +150,16 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         if (request.headers.get('origin') !== origin) throw new HttpError(403, '请求来源无效。')
       }
       const current = await control(), auth = current ? await actor(request, current.doc) : null
-      if (action === 'account-status') return response({ enabled: true, initialized: !!current, setupAvailable: (options.accountSetupToken?.length ?? 0) >= 32, account: auth?.user ? { ...profile(auth.user), role: 'user' } : auth?.session.role === 'operator' ? { username: 'admin', role: 'operator' } : null })
+      if (action === 'account-status') {
+        let needsSetup = false
+        if (auth?.user?.newRegistration) {
+          const raw = await repo.read(auth.user.archiveKey)
+          if (!raw) throw new HttpError(503, '用户档案不可用。')
+          const archive = parseArchive(raw.data)
+          needsSetup = !archive.viewerCredential && archive.detailPasswordRequired
+        }
+        return response({ enabled: true, initialized: !!current, setupAvailable: (options.accountSetupToken?.length ?? 0) >= 32, account: auth?.user ? { ...profile(auth.user), role: 'user', needsSetup } : auth?.session.role === 'operator' ? { username: 'admin', role: 'operator' } : null })
+      }
       if (action === 'account-setup') {
         if (current) throw new HttpError(409, '账号系统已初始化，禁止重复覆盖。')
         await rateLimit(`setup:${context.ip}`)
@@ -212,7 +237,7 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         const data = extended(createInitialData()); data.programs = []
         const archive: Document = { version: 1, data, credential, authEpoch: randomUUID(), viewerCredential: null, viewerEpoch: null, detailPasswordRequired: true }
         if (!(await repo.write(archiveKey(id), archive, null)).modified) throw new HttpError(409, '账号创建冲突，请重试。')
-        const user: User = { id, ...name, credential, epoch: randomUUID(), archiveKey: archiveKey(id), deleted: false }
+        const user: User = { id, ...name, credential, epoch: randomUUID(), archiveKey: archiveKey(id), deleted: false, newRegistration: true }
         const doc: Control = { ...current.doc, users: [...current.doc.users, user], invitations: current.doc.invitations.map(i => i.id === invitation.id ? { ...i, used: i.used + 1 } : i) }
         // A rejected/lost storage response does not prove that the CAS failed to commit.
         // Keep the archive: unreferenced drafts are private, whereas deleting here could destroy a committed account.
@@ -238,6 +263,59 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         return createHandler(accountRepository(repo, user), options)(request, context)
       }
       if (!auth) throw new HttpError(401, '账号会话已失效，请重新登录。')
+      if (action === 'account-delete-intent' || action === 'account-delete') {
+        if (!auth.user) throw new HttpError(403, 'admin账号不可注销。')
+        const body = await readBody(request)
+        await rateLimit(`delete:${auth.user.id}:${context.ip}`)
+        if (body.username !== auth.user.username || body.confirmed !== true) throw new HttpError(400, '请完整输入本人用户名并确认永久注销。')
+        const path = `account-deletions/${auth.tokenHash}`
+        const entry = await repo.read(path)
+        if (action === 'account-delete-intent') {
+          if (!await matches(passwordFrom(body.password), auth.user.credential)) throw new HttpError(401, '登录密码不正确，账号未注销。')
+          const confirmation = randomBytes(32).toString('hex')
+          const result = await repo.write(path, { hash: hash(confirmation), accountId: auth.user.id, epoch: auth.user.epoch, expires: now() + 300_000, used: false }, entry?.etag ?? null)
+          if (!result.modified) throw new HttpError(409, '注销确认已变化，请重新验证。')
+          return response({ confirmation })
+        }
+        const proof = entry?.data
+        if (!entry || !object(proof) || proof.used !== false || proof.accountId !== auth.user.id || proof.epoch !== auth.user.epoch || typeof proof.expires !== 'number' || proof.expires <= now() || !hex(proof.hash, 64) || !hex(body.confirmation, 64) || !same(proof.hash, hash(body.confirmation))) throw new HttpError(403, '注销确认已失效，请重新验证登录密码。')
+        if (!(await repo.write(path, { ...proof, used: true }, entry.etag)).modified) throw new HttpError(409, '注销确认已使用，请重新验证。')
+        const latest = await control(), still = latest ? await actor(request, latest.doc) : null
+        if (!latest || !still?.user || still.user.id !== auth.user.id) throw new HttpError(401, '账号会话已失效，请重新登录。')
+        await storeControl({ ...latest.doc, users: latest.doc.users.map(u => u.id === auth.user!.id ? { ...u, deleted: true, cleanupPending: true, epoch: randomUUID(), consent: undefined } : u) }, latest.entry.etag)
+        const cleaned = await purge(auth.user)
+        return response({ ok: true, cleanupPending: !cleaned }, 200, [accountCookie('', 0), ...clearModes()])
+      }
+      if (action === 'user-feedback' || action === 'operator-feedback') {
+        if (action === 'operator-feedback') requireOperator(auth)
+        else if (!auth.user) throw new HttpError(403, '仅普通用户可以提交反馈。')
+        const key = 'feedback-inbox-v1'
+        const readInbox = async () => {
+          const entry = await repo.read(key), raw = entry?.data
+          if (entry && (!object(raw) || raw.version !== 1 || !Array.isArray(raw.messages) || raw.messages.length > 5000)) throw new HttpError(503, '反馈存储暂不可用。')
+          const messages = (object(raw) ? raw.messages : []) as FeedbackMessage[]
+          if (messages.some(m => !object(m) || !uuid(m.id) || !uuid(m.accountId) || typeof m.username !== 'string' || typeof m.content !== 'string' || m.content.length > 4000 || typeof m.createdAt !== 'string' || !Number.isFinite(Date.parse(m.createdAt)))) throw new HttpError(503, '反馈存储暂不可用。')
+          return { entry, messages }
+        }
+        if (action === 'operator-feedback') {
+          const offset = Number(url.searchParams.get('offset') ?? 0)
+          if (!Number.isSafeInteger(offset) || offset < 0 || offset > 5000) throw new HttpError(400, '反馈分页参数无效。')
+          const { messages } = await readInbox(), newest = [...messages].reverse()
+          return response({ messages: newest.slice(offset, offset + 50), next: offset + 50 < newest.length ? offset + 50 : null })
+        }
+        const body = await readBody(request)
+        if (typeof body.content !== 'string' || !body.content.trim() || body.content.length > 4000) throw new HttpError(400, '反馈请输入1–4000字。')
+        await rateLimit(`feedback:${auth.user!.id}`)
+        const message: FeedbackMessage = { id: randomUUID(), accountId: auth.user!.id, username: auth.user!.username, createdAt: new Date(now()).toISOString(), content: body.content.trim() }
+        for (let n = 0; n < 5; n++) {
+          const { entry, messages } = await readInbox()
+          if (messages.length >= 5000) throw new HttpError(409, '反馈箱已满，请联系管理员。')
+          const latest = await control()
+          if (!latest || !(await actor(request, latest.doc))?.user) throw new HttpError(401, '账号会话已失效，请重新登录。')
+          if ((await repo.write(key, { version: 1, messages: [...messages, message] }, entry?.etag ?? null)).modified) return response({ ok: true }, 201)
+        }
+        throw new HttpError(409, '反馈提交冲突，请保留内容后重试。')
+      }
       if (action === 'account-password') {
         if (!auth.user) throw new HttpError(403, '平台密码请由所有者在服务端维护。')
         const body = await readBody(request)
@@ -261,7 +339,7 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
       }
       if (action.startsWith('operator-')) {
         requireOperator(auth)
-        if (action === 'operator-users') return response({ users: current.doc.users.filter(u => !u.deleted).map(profile), revision: current.entry.etag })
+        if (action === 'operator-users') return response({ users: current.doc.users.filter(u => !u.deleted || u.cleanupPending).map(u => ({ ...profile(u), ...(u.deleted ? { cleanupPending: true } : {}) })), revision: current.entry.etag })
         if (action === 'operator-invites') return response({ invitations: current.doc.invitations.map(({ hash: _hash, ...safe }) => safe), revision: current.entry.etag })
         const body = request.method === 'GET' ? {} : await readBody(request)
         if (action === 'operator-invite') {
@@ -281,8 +359,8 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         if (!user) throw new HttpError(404, '用户不存在或已删除。')
         if (action === 'operator-delete') {
           if (body.username !== user.username || body.revision !== current.entry.etag) throw new HttpError(409, '删除确认或账号版本不匹配，请重新读取。')
-          if (!user.deleted) await storeControl({ ...current.doc, users: current.doc.users.map(u => u.id === user.id ? { ...u, deleted: true, epoch: randomUUID(), consent: undefined } : u) }, current.entry.etag)
-          await repo.delete(user.archiveKey)
+          if (!user.deleted) await storeControl({ ...current.doc, users: current.doc.users.map(u => u.id === user.id ? { ...u, deleted: true, cleanupPending: true, epoch: randomUUID(), consent: undefined } : u) }, current.entry.etag)
+          if (!await purge(user)) throw new HttpError(503, '账号已禁用，档案清理未完成；请重试清理。')
           return response({ ok: true })
         }
         if (action === 'operator-authorize') {

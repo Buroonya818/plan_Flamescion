@@ -5,7 +5,9 @@ export type Currency = 'CNY' | 'HKD' | 'SGD' | 'GBP' | 'USD'
 export type SortMode = 'serial' | 'priority' | 'difficulty' | 'progress' | 'custom'
 export type ViewMode = 'detail' | 'large' | 'admin'
 export type Priority = string
-export type MissingItem = 'WM' | '实习' | '校内'
+export type MissingItem = string
+export type WaitingSource = 'application' | 'fee' | 'recommendation'
+export interface Waiting { source: WaitingSource; frozen?: { start: string; end: string; recorded: boolean } }
 export type GlobalKey = 'housing' | 'flight' | 'savings' | 'medical' | 'uncon' | 'visa'
 
 export interface ProgramInfo {
@@ -41,6 +43,9 @@ export interface Progress {
 export interface Program extends ProgramInfo {
   stages: Record<StageKey, Progress>
   updatedAt: string | null
+  waiting?: Waiting
+  /** Public Offer projection only; never accepted as a private archive field. */
+  offerWaitDays?: number
 }
 
 export interface AppData {
@@ -68,6 +73,7 @@ export interface Customization {
   difficulty: Tag[]
   stages: Record<StageKey, StatusOption[]>
   globals: Record<GlobalKey, StatusOption[]>
+  recommendationItems?: string[]
 }
 
 export interface StageConfig {
@@ -86,3 +92,5 @@ export interface StatusFilter {
   stage: StageKey
   status: string | null
 }
+
+export interface FeedbackMessage { id: string; accountId: string; username: string; createdAt: string; content: string }

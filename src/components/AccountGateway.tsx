@@ -4,9 +4,10 @@ import { cloudRequest } from '../lib/cloud'
 import { Localized } from '../lib/i18n'
 import { PasswordInput } from './PasswordInput'
 import { OperatorConsole } from './OperatorConsole'
-import { AccountPassword } from './AccountTools'
+import { AccountDelete, AccountPassword } from './AccountTools'
+import { UserFeedback } from './AccountFeedback'
 
-interface Account { id?: string; username: string; role: 'user' | 'operator' }
+interface Account { id?: string; username: string; role: 'user' | 'operator'; needsSetup?: boolean }
 interface Status { enabled: boolean; initialized?: boolean; setupAvailable?: boolean; account?: Account | null }
 export const AccountContext = createContext<Account | null>(null)
 export const useAccount = () => useContext(AccountContext)
@@ -23,6 +24,8 @@ export function AccountGateway({ children, onReset, onLocal }: { children: React
   const [fields, setFields] = useState({ setupToken: '', sourceAdminPassword: '', kianaPassword: '', testPassword: '', operatorPassword: '' })
   const [copyConfirmed, setCopyConfirmed] = useState(false)
   const [changePassword, setChangePassword] = useState(false)
+  const [tool, setTool] = useState<'feedback' | 'delete' | null>(null)
+  const [notice, setNotice] = useState('')
   const generation = useRef(0)
   async function refresh() {
     const read = ++generation.current
@@ -37,11 +40,12 @@ export function AccountGateway({ children, onReset, onLocal }: { children: React
     read()
     const timer = window.setInterval(read, 30000)
     window.addEventListener('focus', read)
-    return () => { active = false; generation.current++; window.clearInterval(timer); window.removeEventListener('focus', read) }
+    window.addEventListener('flamescion-security-changed', read)
+    return () => { active = false; generation.current++; window.clearInterval(timer); window.removeEventListener('focus', read); window.removeEventListener('flamescion-security-changed', read) }
     // The gateway is mounted only for the cloud channel. Refresh must not depend on App's render callback identity.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  useEffect(() => { onReset() }, [status?.account?.id, status?.account?.role, onReset])
+  useEffect(() => { onReset(); setTool(null); setChangePassword(false) }, [status?.account?.id, status?.account?.role, onReset])
   async function submit() {
     setBusy(true); setError('')
     try {
@@ -62,8 +66,11 @@ export function AccountGateway({ children, onReset, onLocal }: { children: React
   }
   if (status?.enabled === false) return <>{children}</>
   return <Localized>{status?.account ? <AccountContext.Provider value={status.account}>
-    <div className="account-toolbar"><span data-verbatim>{status.account.username}</span>{status.account.role === 'user' && <><a className="button small" href={`?view=${encodeURIComponent(status.account.username)}`} target="_blank" rel="noopener noreferrer">只读分享</a><button className="button small" disabled={busy} onClick={() => setChangePassword(true)}>修改登录密码</button></>}<button className="button small" disabled={busy} onClick={() => void logout()}>退出账号</button>{error && <p className="form-error" role="alert">{error}</p>}</div>
+    <div className="account-toolbar"><span data-verbatim>{status.account.username}</span>{status.account.role === 'user' && <><a className="button small" href={`?view=${encodeURIComponent(status.account.username)}`} target="_blank" rel="noopener noreferrer">只读分享</a><button className="button small" disabled={busy} onClick={() => setTool('feedback')}>意见反馈</button><button className="button small" disabled={busy} onClick={() => setChangePassword(true)}>修改登录密码</button><button className="button small danger-quiet" disabled={busy} onClick={() => setTool('delete')}>注销账号</button></>}<button className="button small" disabled={busy} onClick={() => void logout()}>退出账号</button>{error && <p className="form-error" role="alert">{error}</p>}</div>
+    {status.account.needsSetup && <aside className="account-onboarding cloud-warning" role="status"><strong>首次使用：请先进入管理员模式设置密码</strong><p>初始管理员模式密码与注册时的登录密码相同。进入后打开“设置查看密码”，设置独立查看密码，或明确确认关闭查看保护，才能使用完整查看与分享功能。登录密码和模式密码分别管理。</p></aside>}
     {changePassword && status.account.role === 'user' && <AccountPassword onClose={() => setChangePassword(false)} onChanged={() => { setChangePassword(false); onReset(); void refresh().catch(e => setError(e.message)) }} />}
+    {tool === 'feedback' && status.account.role === 'user' && <UserFeedback onClose={() => setTool(null)} />}
+    {tool === 'delete' && status.account.role === 'user' && <AccountDelete username={status.account.username} onClose={() => setTool(null)} onDeleted={pending => { setTool(null); onReset(); setStatus({ ...status, account: null }); setNotice(pending ? '账号已禁用，所有访问已撤销；档案清理由管理员继续处理。' : '账号已永久注销。'); void refresh().catch(e => setError(e.message)) }} />}
     {status.account.role === 'operator' ? <OperatorConsole /> : <div key={status.account.id}>{children}</div>}
   </AccountContext.Provider> : <main className="mode-page"><section className="mode-panel panel">
     <div className="mode-brand">FLAMESCION</div><h1>{!status && error ? '云端数据尚不可用' : setup ? '账号系统初始化' : register ? '注册账号' : '账号登录'}</h1>
@@ -83,6 +90,7 @@ export function AccountGateway({ children, onReset, onLocal }: { children: React
       <div className="login-actions">{status.initialized && !setup && <button type="button" className="button" disabled={busy} onClick={() => { setRegister(!register); setError(''); setPassword(''); setActivationCode('') }}>{register ? '已有账号，去登录' : '使用激活码注册'}</button>}{!status.initialized && status.setupAvailable && <button type="button" className="button" disabled={busy} onClick={() => setSetup(!setup)}>{setup ? '返回' : '所有者初始化'}</button>}</div>
     </form>}
     {error && <p className="form-error" role="alert">{error}</p>}
+    {notice && <p role="status">{notice}</p>}
     {onLocal && <div className="channel-controls"><button type="button" className="button" disabled={busy} onClick={onLocal}>返回离线本地存档</button></div>}
   </section></main>}</Localized>
 }

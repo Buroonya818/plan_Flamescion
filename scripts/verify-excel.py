@@ -9,7 +9,7 @@ root = Path(__file__).resolve().parents[1]
 ns = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 source = (root / "src/data/programs.ts").read_text(encoding="utf-8")
 rows = literal_eval("[" + source.split("= [", 1)[1].split("\n]", 1)[0] + "]")
-plan = (root / "PLAN.md").read_text(encoding="utf-8")
+plan = (root / "docs/archive/PLAN-through-1.2.md").read_text(encoding="utf-8")
 program_section = plan.split("## 二、", 1)[1].split("### Excel 基础指标清单", 1)[0]
 links = re.findall(r"https?://[^\s*]+", program_section)
 priority_text, difficulty_text = source.split("export const PRIORITY_COLORS:", 1)[1].split("export const DIFFICULTY_COLORS:", 1)
