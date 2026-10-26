@@ -1,6 +1,6 @@
 # 本轮验收与发布
 
-## Phase16.2 / 1.4.0-beta.1（隔离验证完成，待仅test推送）
+## Phase16.2 / 1.4.0-beta.1（已验证并仅推送test）
 
 宠物已实现：真实PMX＋3PNG、懒加载、右侧开关、鼠标／触屏／方向键拖动、位置／开关本机记忆、抚摸／参考18秒圆舞曲／下午茶／鼓励／停止；五语言、减少动态、失败／无WebGL及上下文丢失安全降级。预留宠物注册接口，素材与动作边界见[宠物说明](docs/PET_EXPERIMENT.md)。**不得合入main或部署生产**，Netlify实验构建已硬阻断。
 
@@ -8,7 +8,10 @@
 - 最终dist的pets-preview／preview及cloud-build通过；accounts-preview／cloud-proxy通过。宠物按生产同样CSP验证懒加载PMX＋3PNG、互动和开关／位置跨服务与浏览器重启；无生产请求。启动器13/13、uv Excel22条核对、npm audit --omit=dev零漏洞。
 - 已查看改进光照、展臂旋转、手机、德语减少动态截图。首轮过曝、入口／关闭按钮遮挡和触控捕获后的tap均已修；并行PBKDF超时用原参数独立重跑通过，无降低密码强度或安全断言。
 - 实验产物：主JS `index-BRUS7Mwy.js`623.13kB/gzip201.42kB，懒加载`focalorsScene-CvAJKX3F.js`673.00kB/gzip187.02kB；CSS `index-BsxTt8O1.css`。只使用用户原PMX与3PNG，不上传其他Pets／TGA；其余原文件保持不动。
-- 待敏感检查、仅test推送后核验main与生产仍1.3.2。已有npm／Vite警告保留；无WebGL测试中预期会输出一次上下文创建失败诊断，降级断言通过。
+- diff --cached --check通过；151候选文件／137文本、精确4个宠物资产扫描无禁止私人路径、高置信凭据或冲突标记匹配（不作绝对无秘密保证）。应用`1e2e4b6`已仅push test，未合main／未部署实验产物。
+- 推送后远端main仍`dce8853`，`git ls-tree origin/main`指定宠物源码／素材／阻断脚本无文件；生产最新published deploy `6adf55e2ae156c446265ff50` ready，经getDeploy证实为**main / dce8853**在13:30Z自动构建的正式1.3.2（发布记录提交触发，早于宠物开发），不是实验test。
+- 推送后`verify-live.mjs`再次通过，正式JS／CSS及SHA256仍与下方1.3.2一致，账号true／true、匿名data／反馈401、Edge简中／德语320px正常、写入尝试0。一次Git TLS及一次只读fetch ECONNRESET均原命令重试成功，没有关闭TLS验证。
+- 已有npm／Vite警告保留；无WebGL测试中预期会输出一次上下文创建失败诊断，降级断言通过。
 
 ## Phase16.1 / 1.3.2（正式发布完成）
 

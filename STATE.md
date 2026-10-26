@@ -4,7 +4,7 @@
 
 ## 当前状态与授权
 
-- **Phase16.1 / 1.3.2已正式发布；Phase16.2 / 1.4.0-beta.1宠物实现及隔离验证完成，待仅test提交／推送**。main/origin/main仍`dce8853`；绝不合入main或部署生产。无子agent授权。
+- **本轮两批已完成**：Phase16.1 / 1.3.2正式发布；Phase16.2 / 1.4.0-beta.1实现／隔离验证并仅推test `1e2e4b6`，未合main、未部署实验。main/origin/main仍`dce8853`；当前test收尾保存核验记录，也只推test。无子agent授权。
 - 生产库／账号／密码／保护／开关保持；不重复初始化或迁移，不用生产库测试、不读取真实私人明细。生产业务及凭据写入0。
 
 ## 16.1实际完成与验证
@@ -29,11 +29,18 @@
 - 最终单测204/204，build/typecheck通过；本地68/68（宠物7项）、云端14/14、账号13/13；accounts-preview、cloud-proxy、最终cloud-build、preview与pets-preview均通过；启动器13/13、uv Excel22条、npm audit --omit=dev零漏洞。
 - 最终dist：index-BRUS7Mwy.js623.13kB/gzip201.42kB，懒加载focalorsScene-CvAJKX3F.js673.00kB/gzip187.02kB，CSS index-BsxTt8O1.css；独立4191＋生产同样CSP及服务／浏览器重启验证通过，无生产请求。已查看最终光照／舞蹈／德语减少动态截图。
 - 已修过曝、入口与关闭遮挡、触控捕获后未合成click；3项旧PBKDF并行CPU超时以原强度／原参数独立复跑通过；smoke首轮ANSI就绪解析已修；无降低安全断言。
+- diff暂存检查及151候选文件／137文本敏感扫描无匹配，精确4个Fukaluosi资产；应用`1e2e4b6`已仅push test。Git一次TLS握手失败原命令重试成功，未降低TLS校验。
+
+## 宠物推送后隔离核验
+
+- 远端main=`dce8853927f74670bf4cd34ca6b74f57b9223f3d`，test=`1e2e4b6da352946e341a9e24853020c8f7c09404`；origin/main中指定宠物源码／资产／实验阻断脚本均不存在。
+- 当前published Production=`6adf55e2ae156c446265ff50` ready；getDeploy已实际确认main、production、commit=`dce8853`，13:30Z自动构建／发布（早于宠物开发，为正式发布记录提交触发的同版构建）。不是宠物test部署。
+- `node scripts/verify-live.mjs`在test推宠物后重跑通过：仍1.3.2的index-CafOSreC.js／index--fbumSg6.css及上述正式SHA256；账号true／true，匿名data／反馈401，Edge简中／德语320px正常，无页面错误／写入尝试。首次fetch ECONNRESET原命令重试成功。
+- 当前dist是1.4.0-beta.1实验产物，不与生产比较／上传；正式生产哈希用上文保存证据，线上脚本不带--match-dist。Netlify实验构建保持硬阻断。
 
 ## 未完成／下一步
 
-1. 只暂存本批代码／文档和指定4个Fukaluosi资产，敏感内容／diff检查；其他Pets素材及私人文件保持不动。提交并只push test。
-2. 推送后实际核验origin/main仍`dce8853`、不含宠物文件，生产仍为1.3.2资产／保护状态；回填验收记录并仅test同步。**不得再merge test到main或部署实验dist。**
-3. 后续若用户要求正式发布宠物，需要新的授权与素材许可核实，不能把本轮test实现当成授权。
+1. 本轮无待开发／验证／部署项；此隔离核验记录仅push test并最终核查Git状态，停在test。其他用户Pets／TGA／说明截图保持未跟踪原样，不删除或整目录提交。
+2. **不得merge test到main或部署实验dist。** 后续正式发布宠物需新用户授权与素材许可核实，不能把本轮test实现当成授权。
 
 无阻塞或待确认；活跃子agent／后台任务：无。未启停用户自管服务。恢复先依次读取PLAN、STATE、AGENT、AGENT_LIMITS；再读本步骤文件，不凭旧摘要猜测进度。
