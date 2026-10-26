@@ -4,7 +4,7 @@
 
 ## 当前状态与授权
 
-- **Phase16.3 / 1.4.0-beta.2实现及隔离验证完成，待直接仅推送test**。起点test=`ee2ee08`，main／origin/main仍`dce8853`，正式站1.3.2不变。用户要求保持测试功能标识；**不合main、不部署生产、不绕过实验部署阻断**。无子agent授权。
+- **Phase16.3 / 1.4.0-beta.2已实现、隔离验证并仅推送test，应用提交`6c2d669`**。起点test=`ee2ee08`，main／origin/main仍`dce8853`，推送后正式站1.3.2及保护状态不变。页面保留测试功能标识；**未合main、未部署生产、未绕过实验部署阻断**。无子agent授权。
 - 生产业务／账号／密码／保护／开关不动，不重复初始化／迁移，不用生产库测试，不读取真实私人明细。当前所有验证均隔离，线上只读核验写入尝试0。
 
 ## 实际已完成
@@ -30,9 +30,15 @@
 - `verify-live.mjs`通过：线上JS index-CafOSreC.js SHA256 `a63e5705584924090845f318e388356a40c1641ab79104d45681c2443d798afd`，CSS index--fbumSg6.css SHA256 `7c15799c6cb72531468050b80a32c7a18a563f09aa2d82cf3807192e9a845917`；账号true／true，匿名data／反馈401，Edge简中／德语320px正常、写入尝试0。
 - 当前dist是beta.2，**禁止部署或拿来--match-dist比较生产**。上轮beta.1／正式1.3.2证据见ACCEPTANCE及归档；不能把“测试功能”标识当作main发布授权。
 
+## 上传与推送后核验
+
+- README／CHANGELOG／PET_EXPERIMENT／ACCEPTANCE与归档索引已更新，36个本轮代码／测试／文档文件经`git diff --cached --check`通过；索引164文件／150文本敏感扫描无新私人路径、高置信凭据或冲突标记；唯一既有归档项目路径示例已确认与HEAD完全相同，未修改。不作绝对无秘密保证。索引QKiana资产0，Pets仅原Focalors4文件且本轮未改；用户其它Pets素材／TGA／截图保留原样。
+- 应用`6c2d6692909efa87562fd65dc35734f32f7dd851`已通过`git push origin HEAD:refs/heads/test`上传，无force；远端test实查匹配，远端main仍完整`dce8853927f74670bf4cd34ca6b74f57b9223f3d`。`git ls-tree origin/main`核查指定宠物源码／素材／实验阻断脚本为空。
+- 推送后Netlify只读getSite仍为main／allowedBranches=[main]，published deploy=`6adf55e2ae156c446265ff50` ready。`verify-live.mjs`第一次TLS连接重置、原命令重试通过：上方正式JS／CSS及SHA256未变、账号true／true、匿名data／反馈401、简中／德语320px浏览器正常、写入尝试0。
+- 本次收尾仅保存上述核验记录到test，准确记录提交见git log；不再更改应用，不进入main或部署生产。
+
 ## 未完成／下一步
 
-1. README／CHANGELOG／PET_EXPERIMENT／ACCEPTANCE与归档索引已更新，36个本轮代码／测试／文档文件已明确暂存。`git diff --cached --check`通过；索引164文件／150文本敏感扫描无新私人路径、高置信凭据或冲突标记；唯一既有归档项目路径示例已确认与HEAD完全相同，未修改。不作绝对无秘密保证。索引QKiana资产0，Pets仅原Focalors4文件且本轮未改；用户其它Pets素材／TGA／截图保留原样。
-2. 直接提交并仅push test；复核远端main仍dce8853、生产资产／保护／deploy保持，回填记录也只push test。最终停test。
+本轮功能与上传均已完成，无功能遗留或阻塞。保持test与生产隔离，等待用户下一项需求；如需公开托管琪亚娜素材须先获得可再分发许可及新的发布授权，不从本轮“上传”推断main／生产授权。
 
 无阻塞／待确认；活跃子agent／后台任务：无。未启停用户自管服务。恢复优先依次读取PLAN、STATE、AGENT、AGENT_LIMITS，再读本步骤源码与验收，不凭旧摘要猜测进度。

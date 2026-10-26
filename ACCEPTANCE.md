@@ -1,6 +1,6 @@
 # 本轮验收与发布
 
-## Phase16.3 / 1.4.0-beta.2（隔离验证通过，待仅test推送）
+## Phase16.3 / 1.4.0-beta.2（已验证并仅推送test）
 
 - 芙卡洛斯适度提亮／中性取景；偶发随机动作可关闭，24–48秒尝试、手动45秒安静／休息60秒，弹窗／拖动／隐藏／减少动态时不自动打扰。旧偏好兼容。
 - 琪亚娜真实本机PMX＋5贴图（含2TGA）：独立HI、开心、超开心、10秒跳舞、持续坐下晃头／站起来；切换宠物同步动作／台词／署名，不复用Focalors圆舞曲。已查看五动作、德语手机和最终dist坐姿截图。页面及版本明确“测试功能”。
@@ -9,7 +9,8 @@
 - 最终pets-preview／preview／cloud-build／cloud-proxy／accounts-preview均通过；生产相同CSP下真实模型／TGA和选择／自动设置跨服务及浏览器重启保留，无生产请求。启动器13/13、uv Excel22条、npm audit --omit=dev零漏洞。
 - 产物：index-DYDPumuG.js637.53kB/gzip208.23kB，lazy lighting-Bdb2Dsj0.js678.55kB/gzip189.30kB与独立两场景／TGA小块，CSS index-XEq6DRzt.css；仅原Focalors4个资产，不含QKiana资产。保留既有loader／大包警告，无WebGL降级测试的预期诊断通过。
 - 推送前main仍`dce8853`、test起点`ee2ee08`；生产deploy仍`6adf55e2ae156c446265ff50` ready，1.3.2 JS／CSS及下方正式SHA256不变，账号true／true、匿名data／反馈401、Edge只读320px通过。生产业务／凭据写入0。
-- 暂存36个本轮文件，diff --cached --check通过；索引164文件／150文本扫描无新私人路径、高置信凭据或冲突标记（既有归档项目路径示例与HEAD完全相同，未改；不作绝对无秘密保证）。索引QKiana资产0、Pets仅原Focalors4资产且未改。待直接仅推test及推送后隔离复核；**不合main、不部署生产**，Netlify实验硬阻断保留。素材／参考见[宠物说明](docs/PET_EXPERIMENT.md)。
+- 暂存36个本轮文件，diff --cached --check通过；索引164文件／150文本扫描无新私人路径、高置信凭据或冲突标记（既有归档项目路径示例与HEAD完全相同，未改；不作绝对无秘密保证）。索引QKiana资产0、Pets仅原Focalors4资产且未改。应用`6c2d669`已直接仅push test，无force；**未合main、未部署生产**，Netlify实验硬阻断保留。素材／参考见[宠物说明](docs/PET_EXPERIMENT.md)。
+- 推送后远端main仍`dce8853`、指定宠物源码／素材／阻断脚本仍不在main；生产published deploy仍`6adf55e2ae156c446265ff50` ready，main／allowedBranches=[main]。`verify-live.mjs`首次TLS重置、原命令重试通过，正式JS／CSS及SHA256完全不变，账号true／true、匿名data／反馈401，Edge简中／德语320px正常，写入尝试0。核验记录也只保存到test。
 
 ## Phase16.2 / 1.4.0-beta.1（已验证并仅推送test）
 
