@@ -6,7 +6,7 @@
 
 - **Phase16.5 / 1.4.0代码实现、隔离验证及test→main上传已完成，应用`546d078`。** 用户明确本部分所有改动可上传main，覆盖旧仅test限制；main／test远端均已指向该提交。**公网自动发布被Netlify账号额度拦截，正式站仍为1.3.2**；未改计费／站点设置／数据库／账号／密码／开关，也未绕过额度限制。无子agent授权。
 - 小小舞台继续明确“测试功能”。QKiana素材仍仅本机，原件／许可文件不改、不提交／打包；页面只删指定三段说明，保留原作者署名及缺本机素材提示。
-- 起点test=`1ea50d0fb4ef661bd5d0607446564bc668e1157e`、main=`dce8853927f74670bf4cd34ca6b74f57b9223f3d`；现远端test／main均`546d078f94436d0ea3b8fe20d3f190a07dee8980`。工作区只有收尾记录和既有未跟踪Pets/TGA/截图，无用户应用代码改动。既有素材未上传或删除。
+- 起点test=`1ea50d0fb4ef661bd5d0607446564bc668e1157e`、main=`dce8853927f74670bf4cd34ca6b74f57b9223f3d`；代码提交`546d078`已上传两分支，随后收尾记录也同步test及main；远端当前哈希以`git ls-remote`最终实查为准。工作区只有既有未跟踪Pets/TGA/截图，无用户应用代码改动。既有素材未上传或删除。
 
 ## 已实现及文件
 
@@ -37,7 +37,7 @@
 
 ## 发布阻塞／待用户处理
 
-- Netlify在main提交`546d078`触发的Production deploy `6adf79c816db95e2f7829f3a`状态**error**，平台信息为`Skipped due to account credit usage exceeded`。没有代码构建错误记录；published deploy仍`6adf55e2ae156c446265ff50`（1.3.2）ready，公网资产哈希未变。
+- Netlify在main提交`546d078`及收尾`a6a6dbe`触发的两个Production deploy `6adf79c816db95e2f7829f3a`、`6adf7a583b61fd781409d179`均为**error**，平台信息同为`Skipped due to account credit usage exceeded`。没有代码构建错误记录；published deploy仍`6adf55e2ae156c446265ff50`（1.3.2）ready，公网资产哈希未变。
 - 这是账号额度限制，不是应用或测试失败。不得修改计费／账号设置，也不以本地CLI部署等方式绕过额度限制。待用户恢复Netlify额度后，可重新触发该main提交（或使用平台Retry），再作新资产与功能只读核验。main代码已上传不等于公网已发布。
 
 ## 下一步

@@ -6,7 +6,7 @@
 - 已执行单测216/216、build/typecheck通过，5种部署门禁上下文验证仅main＋production可过；test／预览／未知上下文继续拒绝。产物index-BBowTVZM.js／lighting-Bd2RpuEA.js，CSS index-XEq6DRzt.css不变。
 - 本地浏览器74/74、云端14/14、账号13/13、cloud-build、最终pets-preview／preview／accounts-preview／cloud-proxy、启动器13/13、uv Excel22条、npm audit --omit=dev零漏洞全部通过。已查看琪亚娜新亮度／闭眼笑与德语320px录取空状态截图；三段指定文案及旧空状态在src无残留，原署名／测试标识保持。
 - 暂存25个本轮文件，cached diff检查通过；索引165文件／151文本扫描无新私人路径、高置信凭据或冲突标记（既有归档项目路径示例与HEAD完全相同，不作绝对无秘密保证），QKiana资产0、精确原Focalors4文件未改。上传前生产只读核验1.3.2资产／账号true／true／匿名data及反馈401不变，简中／德语320px正常、写入尝试0。
-- 应用`546d078`已正常推test，再快进上传main（`dce8853..546d078`，无force），远端两分支实查一致。**生产自动部署未完成**：Netlify deploy `6adf79c816db95e2f7829f3a`报`Skipped due to account credit usage exceeded`，published deploy仍1.3.2，线上资产哈希不变。没有代码构建失败证据，未改平台计费／设置，也未使用本地部署绕过额度。需用户恢复额度后重试该main提交的Production deploy，再完成新资产／测试标识／账号保护及写入0核验。
+- 应用`546d078`已正常推test，再快进上传main（`dce8853..546d078`，无force）；收尾记录`a6a6dbe`也已同步两分支，远端实查一致。**生产自动部署未完成**：Netlify对`546d078`及`a6a6dbe`的Production deploy `6adf79c816db95e2f7829f3a`、`6adf7a583b61fd781409d179`均报`Skipped due to account credit usage exceeded`，published deploy仍1.3.2，线上资产哈希不变。没有代码构建失败证据，未改平台计费／设置，也未使用本地部署绕过额度。需用户恢复额度后重试该main提交的Production deploy，再完成新资产／测试标识／账号保护及写入0核验。
 
 ## Phase16.4 / 1.4.0-beta.3（已验证并仅推送test）
 
