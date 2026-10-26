@@ -11,6 +11,13 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '1.4.0-beta.1', date: '2026-10-26', status: 'testing', title: '网页宠物实验室',
+    changes: [
+      '新增可开关、自由拖动的芙卡洛斯3D宠物，支持抚摸、参考圆舞曲、下午茶与鼓励互动。',
+      '宠物默认关闭，按需加载；偏好仅存本机，预留其他宠物接口，本版仅供test实验。',
+    ],
+  },
+  {
     version: '1.3.2', date: '2026-10-26', status: 'accepted', title: '更轻盈的等待与专业列表',
     changes: [
       '模式选择卡片略微上移，日历保留待办提示并精简配色说明。',

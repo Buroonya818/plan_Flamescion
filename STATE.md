@@ -4,7 +4,7 @@
 
 ## 当前状态与授权
 
-- **Phase16.1 / 1.3.2已完成**：界面修改、全部隔离验证、test→main推送、完整生产部署及只读核验通过。现在test收尾同步发布记录；下一批Phase16.2已获授权，但**只在test开发／验证／推送，绝不合入main或部署生产**。无子agent授权。
+- **Phase16.1 / 1.3.2已正式发布；Phase16.2 / 1.4.0-beta.1宠物实现及隔离验证完成，待仅test提交／推送**。main/origin/main仍`dce8853`；绝不合入main或部署生产。无子agent授权。
 - 生产库／账号／密码／保护／开关保持；不重复初始化或迁移，不用生产库测试、不读取真实私人明细。生产业务及凭据写入0。
 
 ## 16.1实际完成与验证
@@ -21,10 +21,19 @@
 - 线上JS `index-CafOSreC.js` SHA256 `a63e5705584924090845f318e388356a40c1641ab79104d45681c2443d798afd`；CSS `index--fbumSg6.css` SHA256 `7c15799c6cb72531468050b80a32c7a18a563f09aa2d82cf3807192e9a845917`均与dist逐字节相同。
 - `node scripts/verify-live.mjs --match-dist`通过：首页200、账号true／true、匿名data／反馈401；Edge简中／德语320px账号登录及1.3.2版本弹窗正常，无横溢／页面错误／非GET-HEAD尝试，截图`test-results/live-1.3.2.png`。详细验收见ACCEPTANCE，上版已归档。
 
+## 16.2实际完成与验证
+
+- `src/pets`注册表／类型／本机偏好／原创18秒参考舞蹈／PMX场景、PetCompanion组件／CSS、五语言词典、main入口、package/lock1.4.0-beta.1、Netlify误部署阻断、单测／浏览器／dist-smoke及PET_EXPERIMENT等说明。
+- 真实用户模型16,471顶点／586骨骼／65表情，只引用原PMX和3PNG；原文件未改写，启用“腰を隠す”腰部修正。作者署名和参考来源已在页面及文档保留；不是官方原版动作／音乐，无完整MMD物理。
+- 默认关闭，右侧开启，打开后入口让位避免遮挡面板X；支持鼠标／触屏拖动、方向键微调、轻点／Enter抚摸、圆舞曲／下午茶／鼓励／停止。关闭释放GPU，隐藏暂停、减少动态静态姿态；加载失败／无WebGL2／context-loss只影响宠物，可重试。仅本机`flamescion.pet.v1`，不读写申请／账号／后端。
+- 最终单测204/204，build/typecheck通过；本地68/68（宠物7项）、云端14/14、账号13/13；accounts-preview、cloud-proxy、最终cloud-build、preview与pets-preview均通过；启动器13/13、uv Excel22条、npm audit --omit=dev零漏洞。
+- 最终dist：index-BRUS7Mwy.js623.13kB/gzip201.42kB，懒加载focalorsScene-CvAJKX3F.js673.00kB/gzip187.02kB，CSS index-BsxTt8O1.css；独立4191＋生产同样CSP及服务／浏览器重启验证通过，无生产请求。已查看最终光照／舞蹈／德语减少动态截图。
+- 已修过曝、入口与关闭遮挡、触控捕获后未合成click；3项旧PBKDF并行CPU超时以原强度／原参数独立复跑通过；smoke首轮ANSI就绪解析已修；无降低安全断言。
+
 ## 未完成／下一步
 
-1. 将本次发布记录按test→main同步，然后返回test；必须在宠物应用／素材／依赖修改之前完成此同步。
-2. Phase16.2仅test：研究`Pets/Fukaluosi/芙卡洛斯.pmx`与贴图，查参考舞蹈；设计懒加载真实3D宠物、右侧开关、自由拖动、抚摸、舞蹈及芙宁娜性格互动；注册表预留其他宠物。测试失败／无WebGL有清晰反馈。原始素材不覆盖、不整目录上传其他宠物。
-3. 仅test验证／推送后核验main／生产仍为1.3.2，严禁merge test到main或部署实验产物。
+1. 只暂存本批代码／文档和指定4个Fukaluosi资产，敏感内容／diff检查；其他Pets素材及私人文件保持不动。提交并只push test。
+2. 推送后实际核验origin/main仍`dce8853`、不含宠物文件，生产仍为1.3.2资产／保护状态；回填验收记录并仅test同步。**不得再merge test到main或部署实验dist。**
+3. 后续若用户要求正式发布宠物，需要新的授权与素材许可核实，不能把本轮test实现当成授权。
 
 无阻塞或待确认；活跃子agent／后台任务：无。未启停用户自管服务。恢复先依次读取PLAN、STATE、AGENT、AGENT_LIMITS；再读本步骤文件，不凭旧摘要猜测进度。
