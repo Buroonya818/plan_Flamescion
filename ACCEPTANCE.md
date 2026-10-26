@@ -1,6 +1,6 @@
 # 本轮验收与发布
 
-Phase15.6 / 1.3.1，2026-10-26。**全部隔离验证通过，已push test并核验生产未变；待main及完整生产部署**。1.3.0验证见[归档](docs/archive/ACCEPTANCE-1.3.0.md)。
+Phase15.6 / 1.3.1，2026-10-26。**全部隔离验证、test→main推送、完整生产部署及线上只读核验通过**。1.3.0验证见[归档](docs/archive/ACCEPTANCE-1.3.0.md)。
 
 | 验证 | 本轮结果 |
 |---|---|
@@ -13,7 +13,15 @@ Phase15.6 / 1.3.1，2026-10-26。**全部隔离验证通过，已push test并核
 | Function／代理／dist预览／启动器／Excel | 全部通过；独立Function打包及静态安全、真实双Cookie回环代理、最终dist重开持久化、启动器13/13、Excel22条 |
 | diff及敏感内容检查 | diff --check通过；128候选文件／118文本无禁止私人路径、高置信凭据或冲突标记匹配，不作绝对无秘密保证 |
 | test推送与生产未变 | 应用2ef88f9已push test；再次核验生产deploy／旧入口和哈希、账号状态及匿名401均保持 |
-| main及完整发布 | 待执行；main仍f968e3e，生产1.3.0 |
+| main及完整发布 | 发布前核验8c8a524先推test，main快进并推送；完整Production部署6adeec485712ecff7c0c8151 live／ready |
+| 线上只读核验 | 首页200，JS／CSS与dist逐字节一致，账号true／true、匿名data401／反馈箱401，新resolve/delete GET405；独立Edge320px简中／德语登录页和正式版本说明正常，无横溢／页面错误 |
+
+## 发布证据
+
+- 应用`2ef88f9`、发布前核验`8c8a524`先push test，再main快进并push，无force；完整dist及planner Function同次发布。
+- 生产入口`/assets/index-DOgyR-4m.js`，SHA256 **45167a4286f7416114b7426b9f106af24349fc0b8be44229da54f8397ae26d7b**与本地一致，CSS `index-CjkBbwbj.css`同样匹配。
+- 新反馈管理接口只用GET验证405，不提交真实反馈、执行解决或删除；匿名私有data／反馈箱均401。
+- 线上浏览器只允许GET/HEAD，未尝试写入；v1.3.1已验证条目、两项公开说明与320px布局正常，已查看`test-results/phase156-live-version.png`。没有真实账号登录，真实新用户引导及反馈操作由隔离测试覆盖，不冒称已操作生产数据验收。
 
 ## 生产只读基线与边界
 

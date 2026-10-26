@@ -4,8 +4,8 @@
 
 ## 当前状态与授权
 
-- **Phase15.6 / 1.3.1：实现／隔离验证／test推送及生产未变核验完成，待main／公网发布**。
-- 从干净test `f968e3e`开始；应用提交`2ef88f9`已push test，生产尚未部署本轮修正。用户授权沿用test实现／验证／推送，再main及既有Netlify完整发布；无子agent授权。
+- **Phase15.6 / 1.3.1全部完成：实现、隔离验证、test→main推送、完整Production部署及线上只读核验通过**。
+- 从干净test `f968e3e`开始；应用`2ef88f9`、发布前核验`8c8a524`已先push test再main快进推送。当前返回test，收尾同步发布记录，不再修改应用。用户授权的本轮流程已完成，无子agent授权。
 - 生产库不做测试，保留现有账号／密码／查看保护／账号开关，**不重复初始化或关闭账号层**。生产业务及凭据写入0，没有读取私人备份或实际用户明细，不冒称已逐用户核验真实迁移。
 
 ## 实际完成与变更
@@ -24,16 +24,17 @@
 - `test:cloud-build`、`test:cloud-proxy`、`test:preview`全部通过；启动器**13/13**，uv离线Excel原22条核对通过。
 - diff --check通过；Git候选**128文件／118文本**扫描无禁止私人路径／高置信凭据／冲突标记匹配（不是绝对无秘密保证）。未降低密码或安全断言；仅既有npm/Vite未来loader／主包>500kB警告。
 
-## 生产只读基线
+## 发布与生产只读证据
 
-- 仍1.3.0，最新published deploy `6adedc7d6a324cc60964031a`（会话外同版部署），入口`/assets/index-WfuWAOIV.js`；SHA256 **889081d1bc478a94ef99f08afd50ceaf39645accb80a216b86044e0a8938c59e**。
+- 发布前1.3.0：published deploy `6adedc7d6a324cc60964031a`（会话外同版部署），入口`/assets/index-WfuWAOIV.js`；SHA256 **889081d1bc478a94ef99f08afd50ceaf39645accb80a216b86044e0a8938c59e**。
 - 目标siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`，生产main／allowedBranches=[main]；账号enabled／initialized均true、匿名完整data401。所有者已会话外启用，旧归档未启用描述不可当当前事实。
-- test `2ef88f9` push后再次实际核验：published deploy仍`6adedc7d6a324cc60964031a` ready、入口及SHA256保持旧值、账号true／true与匿名data401不变。main仍`f968e3e`；无force或生产测试写入。
+- test `2ef88f9` push后再次实际核验：published deploy仍`6adedc7d6a324cc60964031a` ready、入口及SHA256保持旧值、账号true／true与匿名data401不变，当时main仍`f968e3e`；无force或生产测试写入。
+- 发布前核验记录`8c8a524`已先push test，再将main从`f968e3e`快进并push至同一提交；之后执行完整Production部署。
+- Production部署`6adeec485712ecff7c0c8151`已live／ready，完整dist＋planner Function；线上JS `index-DOgyR-4m.js` SHA256 **45167a4286f7416114b7426b9f106af24349fc0b8be44229da54f8397ae26d7b**与本地逐字节相同，CSS同样匹配。首页200、账号true／true、匿名data401／反馈箱401、新resolve/delete GET405；没有生产业务写入。
+- 独立Edge320px线上只读浏览器：账号登录、v1.3.1已验证条目及公开说明、简中／德语无横溢／页面错误通过，已查看`test-results/phase156-live-version.png`；拦截非GET/HEAD、实际写入0。不登录真实账号或读真实明细，首次引导和反馈管理仅在隔离环境操作验证。
 
 ## 未完成与下一步
 
-1. 将本次发布前核验记录提交并push test；main快进并推送，`npx netlify-cli@latest deploy --prod --context production`完整前后端发布。
-2. 只读核对生产资产等同dist、账号状态与401、新反馈管理GET405及正式1.3.1界面。
-3. 回填README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY／PLAN／STATE并同步main/test，返回test确认工作区干净。
+本轮无待开发、验证或部署项。发布记录回填README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY／PLAN／STATE，按test→main同步并最后停在test；后续开发需新的用户指令，不自动开始其他Phase。
 
-无阻塞或待确认；活跃子agent／后台任务：无。未启停用户自管服务。恢复先依次读取PLAN、STATE、AGENT、AGENT_LIMITS，再继续本节第一项；清单不构成额外授权。
+无阻塞或待确认；活跃子agent／后台任务：无。未启停用户自管服务。恢复先依次读取PLAN、STATE、AGENT、AGENT_LIMITS；保留生产原库／账号／密码／开关，不重复初始化。

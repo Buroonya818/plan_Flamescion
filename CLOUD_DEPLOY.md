@@ -2,7 +2,7 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-当前发布1.3.0（2026-10-26），完整前端／planner Function已部署，Production `6adedbc712fbf8125a4b0835` ready；静态哈希与本地一致，账号启用／初始化状态保留，匿名data401。详细结果见`ACCEPTANCE.md`。
+当前发布1.3.1（2026-10-26），完整前端／planner Function已部署，Production `6adeec485712ecff7c0c8151` ready；入口`index-DOgyR-4m.js` SHA256 `45167a4286f7416114b7426b9f106af24349fc0b8be44229da54f8397ae26d7b`与本地一致，CSS同样匹配。账号启用／初始化状态保留，匿名data401／反馈箱401、新反馈管理接口GET405；320px线上只读浏览器核验通过，生产业务写入0。详细结果见`ACCEPTANCE.md`。
 
 ## 日常发布（已有云库）
 
