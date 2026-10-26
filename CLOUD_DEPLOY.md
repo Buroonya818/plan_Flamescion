@@ -4,7 +4,7 @@
 
 1.4.0代码已上传main（`546d078`，记录`a6a6dbe`），但Netlify对这两个main提交的Production构建 `6adf79c816db95e2f7829f3a`、`6adf7a583b61fd781409d179`均因`Skipped due to account credit usage exceeded`未执行；公网仍1.3.2。**不要修改计费设置、绕过额度或用本地CLI部署规避该限制。**待账号额度恢复后，在Netlify重试最新main提交的生产构建，再按下方步骤核验。小小舞台仍标“测试功能”，QKiana模型／贴图仍不进入Git或dist。账号、数据和原密码全部保持。实际发布结果见`ACCEPTANCE.md`。
 
-发布前基线为main `dce8853`／1.3.2，published deploy `6adf55e2ae156c446265ff50` ready，JS index-CafOSreC.js SHA256 `a63e5705584924090845f318e388356a40c1641ab79104d45681c2443d798afd`。该旧生产在main上传及额度失败后仍ready，只读哈希未变。此前beta仅test的限制已被本轮main授权覆盖；现构建门禁仅允许BRANCH=main且CONTEXT=production，继续拒绝test及预览发布。额度恢复且新Production ready后，用`node scripts/verify-live.mjs --match-dist --pets`匹配新资产及测试标识／缺本机素材降级；此前不要带--match-dist。
+当前正式站为1.4.0，published deploy `6adf84badcb4c6d30dbb732b`（commit `f58f74e`）ready。琪亚娜模型与5张贴图已随站点发布到`/pet-assets/qkiana/`，由`public/`复制进dist。构建门禁仅允许BRANCH=main且CONTEXT=production，继续拒绝test及预览发布。部署后用`node scripts/verify-live.mjs --match-dist --pets`匹配新资产、两宠物真实渲染与测试标识；正式JS `index-DMBujzdO.js` SHA256 `8edeede3e879bed9ae8914f29faff6ee3698d664f3403255a641597f88042d7a`，CSS `index-C3ss8dsB.css` SHA256 `eca1f6648128ff4e638d5438cd298a2c480049f4c69d6a11d449fe26228ce53a`。旧1.3.2基线已被取代。
 
 ## 日常发布（已有云库）
 
