@@ -1,4 +1,4 @@
-# Plan_Flamescion · 留学申请规划
+# Plan_Flamescion · 留学申请规划（云端共享／离线本地）
 
 <p align="center">
   <a href="https://app.netlify.com/projects/kiana-planflamescion-applymaster/deploys"><img alt="Netlify deploy status" src="https://api.netlify.com/api/v1/badges/b4ce07ff-8563-4765-8e88-077edea2cff1/deploy-status"></a>

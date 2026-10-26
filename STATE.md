@@ -33,5 +33,6 @@
 - Git候选127路径／115文本无禁止私人路径及高置信凭据匹配；diff --check通过。不把该扫描称绝对无秘密保证。未降低密码强度／安全断言。
 - 发布前Netlify身份与siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`正确；productionBranch=main、allowedBranches=[main]，published deploy=`6ade30b7efdfaffe3d1c165b`。首页200、旧JS`index-D-oI2pho.js`，SHA256 `3a13f79993b9847ab187f977cae4b7465f1bf6ad20f5115052d2836434184478`；账号enabled／initialized均true，旧status401、匿名data401，生产写入0。
 - `git fetch origin`发现用户origin/main三个README提交，最新`9e65ab6`，只有标题／引语／简介修改。新README已保留其意图；**下一步先提交本轮，然后正常merge origin/main到test（可能README冲突，手工保留精简文档＋用户标题／引语），不能force／覆盖用户提交。**
-- 后续：审计暂存→commit→merge上述main→push test→核验公网资产／部署／401未变→main快进并push→`npx netlify-cli@latest deploy --prod --context production`完整部署→只读核验线上JS与dist哈希／账号已启用仍保持／匿名401及版本UI。回填文档，最终同步两分支。恢复先读PLAN、STATE、AGENT、AGENT_LIMITS。
-- 活跃子agent／后台任务：无。未启停用户自管服务，未提交／推送／部署。
+- 应用提交`76838ed`已创建；正常merge origin/main产生的README两处冲突已手工处理，保留用户完整标题／引语与新精简正文，其他代码无冲突。正在提交merge，尚未推送／部署。
+- 后续：提交merge→push test→核验公网资产／部署／401未变→main快进并push→`npx netlify-cli@latest deploy --prod --context production`完整部署→只读核验线上JS与dist哈希／账号已启用仍保持／匿名401及版本UI。回填文档，最终同步两分支。恢复先读PLAN、STATE、AGENT、AGENT_LIMITS。
+- 活跃子agent／后台任务：无。未启停用户自管服务。
