@@ -268,7 +268,7 @@ test('大字仅当前 Offer 名称与时间，实时同步其他管理员页面�
   const last = await openProgress(admin, 22, '录取状态')
   await last.getByRole('button', { name: '拒信', exact: true }).click()
   await last.getByRole('button', { name: '保存', exact: true }).click()
-  await expect(page.locator('.offer-empty')).toHaveText('目前还没有 Offer')
+  await expect(page.locator('.offer-empty')).toHaveText('静待佳音...')
   await admin.close()
 })
 

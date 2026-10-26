@@ -219,7 +219,7 @@ PS 已完成|PS completed|PS完了|PS abgeschlossen
 为远行准备最后一张通行证|Prepare your final travel document|渡航の最後の書類を準備|Das letzte Reisedokument vorbereiten
 FLAMESCION · 录取模式|FLAMESCION · Admission view|FLAMESCION · 合格モード|FLAMESCION · Zulassungsansicht
 我的 Offer|My Offers|獲得した合格|Meine Zusagen
-目前还没有 Offer|No Offers yet|まだ合格通知はありません|Noch keine Zusagen
+静待佳音...|Awaiting good news...|うれしい知らせを待っています...|Wir warten auf gute Nachrichten...
 每一步，都离目标更近|Every step brings you closer|一歩ずつ目標へ|Mit jedem Schritt näher am Ziel
 阶段任务规划|Program task planner|専攻別タスク計画|Aufgabenplanung je Studiengang
 查看顺序|Display order|表示順|Anzeigereihenfolge

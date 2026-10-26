@@ -13,7 +13,7 @@ export const PETS: readonly PetDefinition[] = [
       cake: ['蛋糕？咳，我只是替你认真品鉴一下！', '下午茶时间到！努力之后，也要有一点甜。'],
       applause: ['听见掌声了吗？今天的你，也完成了很棒的一幕。', '不必一步到位。下一幕，我们一起慢慢来。'],
     },
-    credits: ['角色／原模型：HoYoverse；模型编辑：给你柠檬椰果养乐多你会跟我玩吗。', '舞步参考《罪人的终幕》，为实验编排，并非原版动作或官方产品；无音乐。仅保存本机宠物偏好，不读取申请数据。'],
+    credits: ['角色／原模型：HoYoverse；模型编辑：给你柠檬椰果养乐多你会跟我玩吗。'],
     loadScene: () => import('./focalorsScene').then(module => module.createFocalorsScene),
   },
   {
@@ -28,7 +28,7 @@ export const PETS: readonly PetDefinition[] = [
       dance: ['现在是琪亚娜的蹦蹦舞时间！跟上节拍！'],
       sit: ['先坐一会儿，晃晃脑袋。下一段路，我们再一起出发。'],
     },
-    credits: ['角色与部分素材：miHoYo；Q版脸模：INTERNET Co., Ltd.／拉米（Poka Poka P）；改模：神帝宇。', '素材规则禁止二次配布与商用：琪亚娜仅使用你本机的 Pets/QKiana 原件，不随代码或dist上传。', '动作参考崩坏3Q版互动与薪炎之律者氛围，独立原创编排，非官方原版动作；无音乐。'],
+    credits: ['角色与部分素材：miHoYo；Q版脸模：INTERNET Co., Ltd.／拉米（Poka Poka P）；改模：神帝宇。'],
     loadScene: () => import('./kianaScene').then(module => module.createKianaScene),
   },
 ]

@@ -51,6 +51,21 @@ try {
     }
     await page.keyboard.press('Escape')
   }
+  if (process.argv.includes('--pets')) {
+    await page.getByLabel('Language / 语言').selectOption('zh-CN')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.getByRole('button', { name: '打开宠物', exact: true }).click()
+    await page.locator('.pet-canvas[data-pet="focalors"]').waitFor({ timeout: 20000 })
+    assert((await page.locator('.pet-grip').innerText()).includes('测试功能'))
+    assert.equal(await page.locator('.pet-credits p').count(), 1)
+    assert((await page.locator('.pet-credits').textContent()).includes('HoYoverse'))
+    await page.getByLabel('选择宠物', { exact: true }).selectOption('qkiana')
+    await page.locator('.pet-error').waitFor({ timeout: 20000 })
+    assert((await page.locator('.pet-companion').innerText()).includes('5张贴图'))
+    assert.equal(await page.locator('.pet-credits p').count(), 1)
+    await page.getByRole('button', { name: '收起宠物', exact: true }).click()
+    console.log('Read-only pets: Focalors renders, stage remains experimental, credits retained, Kiana missing-local-assets notice works.')
+  }
   assert.deepEqual(errors, []); assert.deepEqual(writes, [])
   console.log('Read-only Edge: login, release notes, Chinese/German 320px, no page errors; write attempts 0.')
 } finally { await browser.close() }

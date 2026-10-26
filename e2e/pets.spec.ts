@@ -18,6 +18,11 @@ test('real PMX is lazy, textured and interactive; repeated pats do not reload as
   expect(assets).toEqual([])
   const raw = await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)
   await openPet(page)
+  await expect(page.locator('.pet-grip')).toContainText('测试功能')
+  await page.locator('.pet-credits summary').click()
+  await expect(page.locator('.pet-credits p')).toHaveCount(1)
+  await expect(page.locator('.pet-credits')).toContainText('HoYoverse')
+  await page.locator('.pet-credits summary').click()
   const fetched = assets.length
   expect(fetched).toBeGreaterThanOrEqual(4)
   await page.locator('.pet-companion').screenshot({ path: 'test-results/pet-idle.png' })

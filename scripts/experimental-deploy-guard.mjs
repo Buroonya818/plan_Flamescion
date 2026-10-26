@@ -1,3 +1,5 @@
-// This test-only branch contains user-provided pet assets, not a production release.
-console.error('Deployment blocked: the pet experiment is authorized for the test branch only. Keep production on main / 1.3.2; do not deploy this experimental build.')
-process.exitCode = 1
+// Main publication is now approved; test and Deploy Preview remain blocked.
+if (process.env.BRANCH !== 'main' || process.env.CONTEXT !== 'production') {
+  console.error('Deployment blocked: only the approved main branch in the production context may publish. Local npm run build is unaffected.')
+  process.exitCode = 1
+}

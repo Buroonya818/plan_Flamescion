@@ -6,7 +6,7 @@ import { ACTION_SECONDS, DANCE_SECONDS, petPose, WALTZ } from './motion'
 import { PETS, petById } from './registry'
 import type { PetAction } from './types'
 
-describe('test-only pet companion', () => {
+describe('experimental pet companion', () => {
   it('defaults off and rejects corrupt, obsolete or blocked local preferences', () => {
     for (const raw of [null, '{', '{}', '{"version":99,"open":true}']) expect(readPetPreference({ getItem: () => raw }).open).toBe(false)
     expect(readPetPreference({ getItem: () => { throw new Error('blocked') } }).position).toBe(null)
@@ -23,6 +23,11 @@ describe('test-only pet companion', () => {
     expect(new Set(PETS.map(p => p.id)).size).toBe(PETS.length)
     expect(petById('missing')).toBe(PETS[0]); expect(petById(null).id).toBe('focalors')
     expect(PETS[0].loadScene).toBeTypeOf('function')
+  })
+  it('keeps author attribution while showing no extra credit paragraphs for either companion', () => {
+    for (const pet of PETS) expect(pet.credits).toHaveLength(1)
+    expect(petById('focalors').credits[0]).toContain('HoYoverse')
+    expect(petById('qkiana').credits[0]).toContain('神帝宇')
   })
   it('uses an ordered finite waltz with open arms, light steps, two turns and a final bow', () => {
     expect(WALTZ[0].t).toBe(0); expect(WALTZ.at(-1)!.t).toBe(DANCE_SECONDS)
@@ -49,9 +54,12 @@ describe('test-only pet companion', () => {
     expect(petPose('pet', 1).smile).toBeGreaterThan(petPose('idle', 1).smile)
     expect(petPose('cake', 1).mouth).toBeGreaterThan(0)
   })
-  it('hard-blocks Netlify builds on the experimental branch without restricting local builds', () => {
+  it('permits only the approved main production build and blocks test, previews and unknown contexts', () => {
     expect(readFileSync('netlify.toml', 'utf8')).toContain('node scripts/experimental-deploy-guard.mjs && npm run build')
-    const run = spawnSync(process.execPath, ['scripts/experimental-deploy-guard.mjs'], { encoding: 'utf8' })
-    expect(run.status).toBe(1); expect(run.stderr).toContain('Deployment blocked')
+    for (const [branch, context, status] of [['main', 'production', 0], ['test', 'production', 1], ['test', 'branch-deploy', 1], ['main', 'deploy-preview', 1], ['', '', 1]] as const) {
+      const run = spawnSync(process.execPath, ['scripts/experimental-deploy-guard.mjs'], { encoding: 'utf8', env: { ...process.env, BRANCH: branch, CONTEXT: context } })
+      expect(run.status).toBe(status)
+      if (status) expect(run.stderr).toContain('Deployment blocked')
+    }
   })
 })

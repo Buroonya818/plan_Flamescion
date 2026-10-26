@@ -85,6 +85,24 @@ test('admission rename preserves public read-only Offer behavior and stored user
   await expect(page.getByTestId('row-program-001').locator('.cell-note')).toContainText('大字模式')
 })
 
+test('empty admission view awaits good news in five languages without creating Offers or changing user data', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto('/')
+  const before = await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)
+  await page.getByRole('button', { name: '录取模式', exact: false }).click()
+  for (const [locale, text] of [
+    ['zh-CN', '静待佳音...'], ['zh-TW', '靜待佳音...'], ['en', 'Awaiting good news...'],
+    ['ja', 'うれしい知らせを待っています...'], ['de', 'Wir warten auf gute Nachrichten...'],
+  ]) {
+    await page.getByLabel('Language / 语言').selectOption(locale)
+    await expect(page.locator('.offer-empty')).toHaveText(text)
+    await expect(page.locator('.offer-card')).toHaveCount(0)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  }
+  await page.screenshot({ path: 'test-results/admission-empty-de-mobile.png' })
+  expect(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)).toBe(before)
+})
+
 test('guide and release dialogs fit a narrow phone and allow keyboard closing', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 })
   await visitAdmin(page)
