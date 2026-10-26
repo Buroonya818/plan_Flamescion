@@ -1,6 +1,6 @@
 # 网页宠物（测试功能）
 
-版本：1.4.0。用户已授权全部宠物代码及本轮微调进入main，覆盖此前beta阶段“仅test”边界；**小小舞台仍明确标注“测试功能”**。`experimental-deploy-guard.mjs`现在仅允许main的production构建，test／Deploy Preview／未知上下文仍拒绝；本地`npm run build`及预览不受影响。琪亚娜受限素材仍不上传仓库或dist，main授权不等于素材再分发许可。
+版本：1.4.0，代码已上传main；公网仍1.3.2，待Netlify账号额度恢复后重试生产构建。用户已授权全部宠物代码及本轮微调进入main，覆盖此前beta阶段“仅test”边界；**小小舞台仍明确标注“测试功能”**。`experimental-deploy-guard.mjs`现在仅允许main的production构建，test／Deploy Preview／未知上下文仍拒绝；本地`npm run build`及预览不受影响。琪亚娜受限素材仍不上传仓库或dist，main授权不等于素材再分发许可。
 
 ## 体验
 

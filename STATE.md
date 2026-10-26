@@ -4,9 +4,9 @@
 
 ## 当前 Phase16.5 / 1.4.0与授权
 
-- **实现与隔离验证已完成，待test→main上传；尚未提交本轮。** 用户明确本部分所有改动可上传main，覆盖旧仅test限制。先test验证／推送，再main快进上传；main沿用现有Netlify自动生产发布，不额外手工部署、不改站点设置或数据库／账号／密码／开关。无子agent授权。
+- **Phase16.5 / 1.4.0代码实现、隔离验证及test→main上传已完成，应用`546d078`。** 用户明确本部分所有改动可上传main，覆盖旧仅test限制；main／test远端均已指向该提交。**公网自动发布被Netlify账号额度拦截，正式站仍为1.3.2**；未改计费／站点设置／数据库／账号／密码／开关，也未绕过额度限制。无子agent授权。
 - 小小舞台继续明确“测试功能”。QKiana素材仍仅本机，原件／许可文件不改、不提交／打包；页面只删指定三段说明，保留原作者署名及缺本机素材提示。
-- 起点test=`1ea50d0fb4ef661bd5d0607446564bc668e1157e`、main=`dce8853927f74670bf4cd34ca6b74f57b9223f3d`；工作区只有本轮变更和既有未跟踪Pets/TGA/截图，无用户应用代码改动。既有素材不可顺带上传或删除。
+- 起点test=`1ea50d0fb4ef661bd5d0607446564bc668e1157e`、main=`dce8853927f74670bf4cd34ca6b74f57b9223f3d`；现远端test／main均`546d078f94436d0ea3b8fe20d3f190a07dee8980`。工作区只有收尾记录和既有未跟踪Pets/TGA/截图，无用户应用代码改动。既有素材未上传或删除。
 
 ## 已实现及文件
 
@@ -30,12 +30,19 @@
 
 - siteId=`b4ce07ff-8563-4765-8e88-077edea2cff1`，现生产main／allowedBranches=[main]，published deploy=`6adf55e2ae156c446265ff50` ready（正式1.3.2）。
 - 正式JS index-CafOSreC.js SHA256 `a63e5705584924090845f318e388356a40c1641ab79104d45681c2443d798afd`；CSS index--fbumSg6.css SHA256 `7c15799c6cb72531468050b80a32c7a18a563f09aa2d82cf3807192e9a845917`。账号true／true，匿名data／反馈401，写生产0。
-- main之前尚无宠物，此轮获准合入。test推送后先验证旧生产未变（verify-live不带--match-dist）；main自动发布完成后才用`node scripts/verify-live.mjs --match-dist --pets`验证新产物及功能标识。不可绕过平台权限或更换生产库。
+- main之前尚无宠物，此轮获准合入。test推送后已验证旧生产未变（verify-live不带--match-dist）；仅当额度恢复且新Production ready后，才可用`node scripts/verify-live.mjs --match-dist --pets`验证新产物及功能标识。不可绕过平台权限或更换生产库。
 - 本轮上传前verify-live已通过：上述1.3.2资产哈希、账号true／true、匿名data／反馈401，简中／德语320px正常，写入尝试0。
+- 应用`546d078f94436d0ea3b8fe20d3f190a07dee8980`已正常push test，推送后远端main仍dce8853，getSite原deploy／分支设置保持；verify-live再次通过且正式旧资产SHA256未变。已确认origin/main是HEAD祖先，只有当前test一个worktree。
+- 已正常快进`dce8853..546d078`上传main，无force；远端main／test实查同一提交，本机main引用同步。
+
+## 发布阻塞／待用户处理
+
+- Netlify在main提交`546d078`触发的Production deploy `6adf79c816db95e2f7829f3a`状态**error**，平台信息为`Skipped due to account credit usage exceeded`。没有代码构建错误记录；published deploy仍`6adf55e2ae156c446265ff50`（1.3.2）ready，公网资产哈希未变。
+- 这是账号额度限制，不是应用或测试失败。不得修改计费／账号设置，也不以本地CLI部署等方式绕过额度限制。待用户恢复Netlify额度后，可重新触发该main提交（或使用平台Retry），再作新资产与功能只读核验。main代码已上传不等于公网已发布。
 
 ## 下一步
 
-1. 最终暂存验收／STATE记录，cached diff检查后提交并推test，复核旧生产保持，再main快进上传。为避免切换分支时触碰原始Pets文件，可从test以HEAD:refs/heads/main作已核验祖先关系的正常快进推送，再fetch同步本机main引用；不force、不丢改动。
-2. 只依赖现有Git自动发布；若失败则如实记录，不擅自额外手工deploy或修改平台设置。核验远端／新资产／保护及测试标识，回填验收与状态，收尾记录同步test及main。无其它阻塞或待用户确认事项。
+1. 本轮代码上传已完成。下一步仅在用户恢复Netlify额度／授权后再处理公网部署；在此之前不重试绕过、不改平台设置，也不宣称1.4.0已上线。
+2. 收尾记录同步test及main；若main推送再次触发自动构建，仍可能因同一额度限制失败，不视为代码回归。公网发布后需核验新资产哈希、小小舞台测试标识、Focalors真实模型及QKiana缺本机素材提示、账号／保护状态与写入0。
 
-活跃子agent／后台任务：无。恢复优先依次读PLAN、STATE、AGENT、AGENT_LIMITS，再读本步骤源码与验收。
+活跃子agent／后台任务：无。阻塞：Netlify账号额度超限，待用户处理。恢复优先依次读PLAN、STATE、AGENT、AGENT_LIMITS，再读本步骤源码与验收。

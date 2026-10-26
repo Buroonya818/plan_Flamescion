@@ -2,9 +2,9 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-当前准备发布1.4.0：用户最新Phase16.5授权宠物代码及本轮微调进入main，沿用现有Git自动生产发布，不另行手工部署或修改站点设置。小小舞台仍标“测试功能”，QKiana模型／贴图仍不进入Git或dist，公网仅显示本机素材缺失提示。账号启用／初始化、数据和原密码全部保持。实际发布结果见`ACCEPTANCE.md`。
+1.4.0代码已上传main（`546d078`），但Netlify Production构建 `6adf79c816db95e2f7829f3a`因`Skipped due to account credit usage exceeded`未执行；公网仍1.3.2。**不要修改计费设置、绕过额度或用本地CLI部署规避该限制。**待账号额度恢复后，在Netlify重试该main提交的生产构建，再按下方步骤核验。小小舞台仍标“测试功能”，QKiana模型／贴图仍不进入Git或dist。账号、数据和原密码全部保持。实际发布结果见`ACCEPTANCE.md`。
 
-发布前基线为main `dce8853`／1.3.2，published deploy `6adf55e2ae156c446265ff50` ready，JS index-CafOSreC.js SHA256 `a63e5705584924090845f318e388356a40c1641ab79104d45681c2443d798afd`。此前beta仅test的限制已被本轮main授权覆盖；现构建门禁仅允许BRANCH=main且CONTEXT=production，继续拒绝test及预览发布。test推送后先用`verify-live.mjs`（不带--match-dist）核对旧生产未变；main自动发布成功后用`node scripts/verify-live.mjs --match-dist --pets`匹配新资产及测试标识／缺本机素材降级。
+发布前基线为main `dce8853`／1.3.2，published deploy `6adf55e2ae156c446265ff50` ready，JS index-CafOSreC.js SHA256 `a63e5705584924090845f318e388356a40c1641ab79104d45681c2443d798afd`。该旧生产在main上传及额度失败后仍ready，只读哈希未变。此前beta仅test的限制已被本轮main授权覆盖；现构建门禁仅允许BRANCH=main且CONTEXT=production，继续拒绝test及预览发布。额度恢复且新Production ready后，用`node scripts/verify-live.mjs --match-dist --pets`匹配新资产及测试标识／缺本机素材降级；此前不要带--match-dist。
 
 ## 日常发布（已有云库）
 
