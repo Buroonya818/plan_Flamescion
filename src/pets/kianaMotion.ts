@@ -32,7 +32,9 @@ export function kianaPose(action: PetAction, elapsed: number, reduced = false): 
     b['左足'] = [-jump * .12 * envelope, 0, .03]; b['右足'] = [-jump * .12 * envelope, 0, -.03]
     b['左ひざ'] = [jump * .23 * envelope, 0, 0]; b['右ひざ'] = [jump * .23 * envelope, 0, 0]
     pose.smile = excited ? 1 : .7; pose.mouth = excited ? .35 : .2
-    pose.morphs = { '笑い': excited ? .7 : .35 }
+    // Full closed smile; the other two eye morphs share vertices and must not stack.
+    pose.blink = 0
+    pose.morphs = { '笑い': 1, 'まばたき': 0, '微笑': 0 }
   } else if (action === 'dance') {
     const envelope = reduced ? 1 : smooth(t / .5) * smooth((10 - t) / .6), beat = t * Math.PI * 2 / .85
     const step = Math.sin(beat) * envelope

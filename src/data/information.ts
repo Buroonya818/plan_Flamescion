@@ -11,6 +11,10 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '1.4.0-beta.3', date: '2026-10-26', status: 'testing', title: '更明亮的伙伴与闭眼笑',
+    changes: ['两只宠物进一步提亮；琪亚娜的开心与超开心全程完全闭眼笑，保留各自跳跃幅度。本版仍为测试功能，琪亚娜素材仅本机加载。'],
+  },
+  {
     version: '1.4.0-beta.2', date: '2026-10-26', status: 'testing', title: '宠物伙伴与随机小动作',
     changes: [
       '芙卡洛斯适度提亮，新增可关闭的偶发待机互动；手动操作、弹窗、隐藏页面和减少动态优先。',

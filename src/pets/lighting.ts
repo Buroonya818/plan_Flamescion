@@ -1,3 +1,3 @@
-// Brighter than beta.1 (.85/.9), still far below the overexposed first prototype.
-export const FOCALORS_LIGHTS = { ambient: 1.05, key: 1.05, rim: .4, fill: .22 }
-export const KIANA_LIGHTS = { ambient: 1.1, key: 1.05, rim: .35, fill: .2 }
+// Lift shaded faces with ambient/front fill instead of washing out texture colors.
+export const FOCALORS_LIGHTS = { ambient: 1.35, key: 1.2, rim: .4, fill: .45 }
+export const KIANA_LIGHTS = { ambient: 1.4, key: 1.2, rim: .35, fill: .45 }

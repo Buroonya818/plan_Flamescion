@@ -55,6 +55,8 @@ export const createPmxScene = (options: SceneOptions): PetSceneFactory => async 
     canvas.dataset.motion = media.matches ? 'reduced' : 'animated'; canvas.dataset.action = action; canvas.dataset.yaw = pose.yaw.toFixed(3)
     canvas.dataset.pet = options.id; canvas.dataset.lift = pose.y.toFixed(3); canvas.dataset.head = (pose.bones['頭']?.[1] ?? 0).toFixed(3)
     canvas.dataset.arm = (pose.bones['右腕']?.[2] ?? 0).toFixed(3)
+    const weight = (name: string) => mesh.morphTargetInfluences?.[mesh.morphTargetDictionary?.[name] ?? -1] ?? 0
+    canvas.dataset.eyeSmile = weight('笑い').toFixed(3); canvas.dataset.blink = weight('まばたき').toFixed(3); canvas.dataset.softSmile = weight('微笑').toFixed(3)
   }
   function tick(now: number) {
     if (disposed || document.hidden || media.matches) return

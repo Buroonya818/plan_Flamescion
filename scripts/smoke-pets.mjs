@@ -83,6 +83,12 @@ try {
     page = await openBrowser()
     await expect(page.locator('.pet-canvas')).toHaveAttribute('data-pet', 'qkiana', { timeout: 20000 })
     await expect(page.getByLabel('偶尔自动互动', { exact: true })).not.toBeChecked()
+    for (const action of ['开心', '超开心']) {
+      await page.getByRole('button', { name: action, exact: true }).click()
+      await expect(page.locator('.pet-canvas')).toHaveAttribute('data-eye-smile', '1.000')
+      await expect(page.locator('.pet-canvas')).toHaveAttribute('data-blink', '0.000')
+      await expect(page.locator('.pet-canvas')).toHaveAttribute('data-soft-smile', '0.000')
+    }
     await page.getByRole('button', { name: '坐下', exact: true }).click()
     await expect.poll(() => page.locator('.pet-canvas').getAttribute('data-lift').then(Number)).toBeLessThan(-.25)
     await page.locator('.pet-companion').screenshot({ path: 'test-results/kiana-dist-sit.png' })

@@ -1,4 +1,6 @@
 const rows = `
+更明亮的伙伴与闭眼笑|Brighter companions and closed-eye smiles|明るい仲間と目を閉じた笑顔|Hellere Begleiter und Lächeln mit geschlossenen Augen
+两只宠物进一步提亮；琪亚娜的开心与超开心全程完全闭眼笑，保留各自跳跃幅度。本版仍为测试功能，琪亚娜素材仅本机加载。|Both companions are brighter. Kiana keeps her eyes fully closed throughout Happy and Super happy, with distinct hop heights. Still experimental; Kiana assets load locally only.|両方のペットをさらに明るくしました。キアナの「うれしい」「すごくうれしい」は動作中ずっと目を完全に閉じた笑顔で、それぞれの跳躍の高さは維持します。引き続きテスト機能で、キアナの素材は端末内のみ読み込みます。|Beide Begleiter sind heller. Kiana hält bei Fröhlich und Superfröhlich die Augen durchgehend ganz geschlossen; die unterschiedlichen Sprunghöhen bleiben erhalten. Weiterhin Testfunktion; Kianas Dateien werden nur lokal geladen.
 芙卡洛斯|Focalors|フォカロルス|Focalors
 琪亚娜（薪炎Q版）|Kiana (Flamescion chibi)|キアナ（薪炎ちび版）|Kiana (Flamescion-Chibi)
 测试功能|Experimental|テスト機能|Testfunktion

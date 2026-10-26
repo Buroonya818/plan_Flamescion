@@ -15,6 +15,11 @@ async function kiana(page: Page) {
   await expect(page.getByRole('button', { name: 'HI', exact: true })).toBeEnabled()
 }
 const poseNumber = (page: Page, name: string) => page.locator('.pet-canvas').getAttribute(`data-${name}`).then(Number)
+async function closedSmile(page: Page) {
+  await expect(page.locator('.pet-canvas')).toHaveAttribute('data-eye-smile', '1.000')
+  await expect(page.locator('.pet-canvas')).toHaveAttribute('data-blink', '0.000')
+  await expect(page.locator('.pet-canvas')).toHaveAttribute('data-soft-smile', '0.000')
+}
 
 test('Kiana lazily loads six local files and renders five independent actions without reloading assets', async ({ page }) => {
   test.skip(!localKiana, 'Kiana model prohibits redistribution; provide your licensed local Pets/QKiana files.')
@@ -33,9 +38,11 @@ test('Kiana lazily loads six local files and renders five independent actions wi
   await expect.poll(() => poseNumber(page, 'arm')).toBeLessThan(-1.5)
   await page.locator('.pet-companion').screenshot({ path: 'test-results/kiana-hi.png' })
   await page.getByRole('button', { name: '开心', exact: true }).click()
+  await closedSmile(page)
   await expect.poll(() => poseNumber(page, 'lift')).toBeGreaterThan(.06)
   await page.locator('.pet-companion').screenshot({ path: 'test-results/kiana-happy.png' })
   await page.getByRole('button', { name: '超开心', exact: true }).click()
+  await closedSmile(page)
   await expect.poll(() => poseNumber(page, 'lift')).toBeGreaterThan(.22)
   await page.locator('.pet-companion').screenshot({ path: 'test-results/kiana-ecstatic.png' })
   await page.getByRole('button', { name: '跳舞', exact: true }).click()
@@ -51,6 +58,7 @@ test('Kiana lazily loads six local files and renders five independent actions wi
   await page.locator('.pet-companion').screenshot({ path: 'test-results/kiana-sit.png' })
   await page.getByRole('button', { name: '站起来', exact: true }).click()
   await expect.poll(() => poseNumber(page, 'lift')).toBeCloseTo(0, 2)
+  await expect(page.locator('.pet-canvas')).toHaveAttribute('data-eye-smile', '0.000')
   expect(assets).toHaveLength(6)
   expect(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)).toBe(raw)
   await page.getByLabel('选择宠物', { exact: true }).selectOption('focalors')
@@ -67,6 +75,7 @@ test('Kiana selection and auto-off persist, five languages fit 320px, and reduce
   for (const [locale, happy, sit] of [['zh-CN', '超开心', '坐下'], ['zh-TW', '超開心', '坐下'], ['en', 'Super happy', 'Sit down'], ['ja', 'すごくうれしい', '座る'], ['de', 'Superfröhlich', 'Hinsetzen']]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
     await page.getByRole('button', { name: happy, exact: true }).click()
+    await closedSmile(page)
     await expect(page.locator('.pet-canvas')).toHaveAttribute('data-motion', 'reduced')
     expect(await poseNumber(page, 'lift')).toBe(0)
     await page.getByRole('button', { name: sit, exact: true }).click()

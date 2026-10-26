@@ -5,7 +5,7 @@ import { blendPose } from './pose'
 import { petPose } from './motion'
 import { petById } from './registry'
 import { readPetPreference } from './preferences'
-import { FOCALORS_LIGHTS } from './lighting'
+import { FOCALORS_LIGHTS, KIANA_LIGHTS } from './lighting'
 import type { PetAction } from './types'
 
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
@@ -28,6 +28,18 @@ describe('Kiana independent choreography and idle behavior', () => {
     expect(peak('ecstatic')).toBeGreaterThan(peak('happy') * 1.8)
     for (let t = 0; t < 10; t += .03) { const pose = kianaPose('dance', t); expect(pose.x).toBe(0); expect(pose.y).toBeLessThanOrEqual(.06) }
   })
+  it('fully closes both happy smiles throughout the action without stacking eye morphs, including transitions and reduced motion', () => {
+    for (const action of ['happy', 'ecstatic'] as const) for (const reduced of [false, true]) {
+      for (let t = 0; t < KIANA_SECONDS[action]!; t += .07) {
+        const pose = kianaPose(action, t, reduced)
+        expect(pose.blink).toBe(0)
+        expect(pose.morphs).toEqual({ '笑い': 1, 'まばたき': 0, '微笑': 0 })
+        const from = { ...kianaPose('idle', 4.5), blink: 1 }
+        expect(blendPose(from, pose, t / KIANA_SECONDS[action]!).morphs).toEqual(pose.morphs)
+      }
+    }
+    expect(kianaPose('idle', 0).morphs?.['笑い'] ?? 0).toBe(0)
+  })
   it('holds a true seated leg pose with a swaying head until stood up, and never auto-selects sitting', () => {
     expect(KIANA_SECONDS.sit).toBe(Infinity)
     const pose = kianaPose('sit', 3)
@@ -46,9 +58,13 @@ describe('Kiana independent choreography and idle behavior', () => {
     expect(blendPose(sitting, standing, .5).y).toBeCloseTo(sitting.y / 2)
     expect(blendPose(petPose('dance', 18), petPose('idle', 0), .5).yaw).toBeCloseTo(0)
   })
-  it('moderately brightens the model without returning to the overexposed prototype', () => {
-    expect(FOCALORS_LIGHTS.ambient).toBeGreaterThan(.85); expect(FOCALORS_LIGHTS.key).toBeGreaterThan(.9)
-    expect(FOCALORS_LIGHTS.ambient + FOCALORS_LIGHTS.key + FOCALORS_LIGHTS.fill).toBeLessThan(3)
+  it('brightens both companions beyond beta.2 with bounded ambient, key and frontal fill', () => {
+    for (const lights of [FOCALORS_LIGHTS, KIANA_LIGHTS]) {
+      expect(lights.ambient).toBeGreaterThan(1.1); expect(lights.ambient).toBeLessThanOrEqual(1.5)
+      expect(lights.key).toBeGreaterThan(1.05); expect(lights.key).toBeLessThanOrEqual(1.3)
+      expect(lights.fill).toBeGreaterThan(.22); expect(lights.fill).toBeLessThanOrEqual(.6)
+      expect(lights.ambient + lights.key + lights.fill).toBeLessThanOrEqual(3.2)
+    }
   })
   it('keeps legacy local settings compatible and remembers an explicit auto-off choice', () => {
     expect(readPetPreference({ getItem: () => '{"version":1,"open":true,"id":"qkiana","auto":false}' })).toMatchObject({ auto: false, id: 'qkiana' })
