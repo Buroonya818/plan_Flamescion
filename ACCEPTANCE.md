@@ -1,11 +1,11 @@
 # 本轮验收与发布
 
-## Phase16.4 / 1.4.0-beta.3（微调已验证，待仅test上传）
+## Phase16.4 / 1.4.0-beta.3（已验证并仅推送test）
 
 - 两角色环境光／主光／正面补光进一步提亮，原模型／贴图未改。琪亚娜开心／超开心全程完全闭眼笑；核对原PMX眼部顶点后使用笑眼权重1，眨眼／微笑0，避免重复形变，保留两档跳跃幅度。动画切换、五语言减少动态与恢复待机的实际mesh权重断言通过；已查看亮度及两种开心截图。
 - 本轮单测**215/215**、build/typecheck、本地浏览器**73/73**、云端**14/14**、账号**13/13**、最终`test:pets-preview`／`test:preview`／`test:cloud-build`均通过，真实本机素材测试未跳过。生产同CSP／TGA／服务与浏览器重启／6文件素材路由隔离验证通过，dist仍不含QKiana模型或贴图。当前JS index-DWbsO4Cc.js、共享懒加载lighting-Bd5rlwWC.js，CSS index-XEq6DRzt.css不变。
 - 16个本轮代码／测试／文档文件经diff --cached --check；索引164文件／150文本扫描无新私人路径、高置信凭据或冲突标记（既有归档项目路径示例与HEAD完全相同，不作绝对无秘密保证），QKiana资产0、原4个Focalors资产未改。推送前main仍dce8853／test仍1afd10c，生产main／allowedBranches=[main]、published deploy 6adf55e2ae156c446265ff50 ready不变。
-- 仍为测试功能，仅test；main／生产／现有数据和账号设置不动，后续上传与隔离核验结果待回填。无活跃后台任务。
+- 应用`d56d186`已无force仅push test，远端实查匹配；main仍完整dce8853927f74670bf4cd34ca6b74f57b9223f3d，生产published deploy／main／allowedBranches与前述基线相同。推送后verify-live通过，正式1.3.2 JS／CSS及SHA256未变，账号true／true、匿名data／反馈401、Edge简中／德语320px正常、写入尝试0。仍为测试功能，未合main／未部署生产／未改生产数据或账号设置；收尾记录也仅test。无活跃后台任务。
 
 ## Phase16.3 / 1.4.0-beta.2（已验证并仅推送test）
 
