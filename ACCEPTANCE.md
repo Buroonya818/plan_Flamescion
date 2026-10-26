@@ -1,6 +1,6 @@
 # 本轮验收与发布
 
-Phase16.1 / 1.3.2，2026-10-26。**隔离验证已通过；待test推送、生产未变核查、main及完整部署**。上版见[1.3.1验收](docs/archive/ACCEPTANCE-1.3.1.md)。宠物实验是后续仅test批次，不在本次正式发布中。
+Phase16.1 / 1.3.2，2026-10-26。**隔离验证、test→main推送、完整生产部署及线上只读核验全部通过**。上版见[1.3.1验收](docs/archive/ACCEPTANCE-1.3.1.md)。宠物实验是后续仅test批次，不在本次正式发布中。
 
 | 验证 | 结果 |
 |---|---|
@@ -20,8 +20,10 @@ Phase16.1 / 1.3.2，2026-10-26。**隔离验证已通过；待test推送、生�
 - `node scripts/verify-live.mjs`通过：首页200、账号enabled／initialized=true，匿名data／反馈401，独立Edge简中／德语320px账号登录及版本弹窗正常，页面错误／写入尝试0。
 - 不使用生产库测试，不登录真实账号或读取真实明细，不初始化／迁移、不改原密码／保护／账号开关。Pets用户原文件及其他未跟踪私人文件不提交本批。
 
-## 待完成
+## 发布结果
 
 - diff --cached --check通过；132候选文件／122文本无禁止私人路径、高置信凭据或冲突标记匹配（不是绝对无秘密保证）。
 - 应用`ba4f490`已push test；再次实测published deploy仍`6adeed2c551c6dc498214aed` ready，旧JS／CSS哈希、账号true／true、匿名data／反馈401及只读浏览器均保持。当时远端main仍`d05f9bb`，test为`ba4f490`。
-- 待main快进推送、完整dist＋planner Function生产部署及只读哈希／浏览器核验。既有npm配置、Vite未来loader与主包>500kB警告不作新增故障。
+- 发布前核验`55de33e`先push test，main从`d05f9bb`快进并push同提交；随后完整dist＋planner Function部署Production `6adf54ec8392a15203720e23` live／ready。
+- `node scripts/verify-live.mjs --match-dist`通过：JS `index-CafOSreC.js` SHA256 `a63e5705584924090845f318e388356a40c1641ab79104d45681c2443d798afd`，CSS `index--fbumSg6.css` SHA256 `7c15799c6cb72531468050b80a32c7a18a563f09aa2d82cf3807192e9a845917`均与dist逐字节一致；账号true／true，匿名data／反馈401。Edge简中／德语320px版本弹窗正常，页面错误／写入尝试0；截图`test-results/live-1.3.2.png`。
+- 无生产业务或凭据写入；既有npm配置、Vite未来loader与主包>500kB警告不作新增故障。
