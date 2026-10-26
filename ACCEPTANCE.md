@@ -22,4 +22,6 @@ Phase16.1 / 1.3.2，2026-10-26。**隔离验证已通过；待test推送、生�
 
 ## 待完成
 
-暂存及敏感内容核查、test推送后核验旧生产未变、main快进推送、完整dist＋planner Function生产部署及只读哈希／浏览器核验。既有npm配置、Vite未来loader与主包>500kB警告不作新增故障。
+- diff --cached --check通过；132候选文件／122文本无禁止私人路径、高置信凭据或冲突标记匹配（不是绝对无秘密保证）。
+- 应用`ba4f490`已push test；再次实测published deploy仍`6adeed2c551c6dc498214aed` ready，旧JS／CSS哈希、账号true／true、匿名data／反馈401及只读浏览器均保持。当时远端main仍`d05f9bb`，test为`ba4f490`。
+- 待main快进推送、完整dist＋planner Function生产部署及只读哈希／浏览器核验。既有npm配置、Vite未来loader与主包>500kB警告不作新增故障。

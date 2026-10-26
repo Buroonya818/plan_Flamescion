@@ -10,7 +10,8 @@
 - 已验证：单测197/197、build/typecheck通过（JS index-CafOSreC.js，CSS index--fbumSg6.css）；本地61/61（新增4项）、云端14/14、账号13/13全通过；cloud首轮14项通过但收尾命令超时，已完整复跑成功退出。夹具v1误用已修为v2，没有放宽存档校验。
 - 已核对CLI身份及站点：main／allowedBranches=[main]，实际publishedId=`6adeed2c551c6dc498214aed` ready（会话外同版部署，不能沿用旧STATE的deployId）；匿名account-status仍true／true。待记录线上资产哈希并复核test推送不触发生产。
 - `test:accounts-preview`、`test:preview`、`test:cloud-build`、`test:cloud-proxy`均通过，启动器13/13及uv Excel22条核对通过；已查看3张新增截图。新增`scripts/verify-live.mjs`仅GET/HEAD线上核验，基线通过：旧JS哈希45167a42…，账号true／true、匿名data／反馈401，简中／德语320px正常，写入尝试0。详见当前ACCEPTANCE；1.3.1验收已归档。
-- 下一步：敏感扫描／暂存后test推送并核查生产未变，再main快进／推送和完整部署，最后只读核验并同步发布记录；完成正式发布后才开发16.2。无后台任务或子agent；未发布，未写生产业务。
+- 应用`ba4f490`已push test；暂存diff检查及132文件／122文本敏感扫描无匹配。推test后再次实际核验生产publishedId仍`6adeed2c551c6dc498214aed` ready、旧JS／CSS及哈希不变、账号true／true、匿名data／反馈401和只读浏览器通过。远端main仍`d05f9bb`。
+- 下一步：此核验记录先push test，再main快进／推送和完整部署，最后只读核验并同步发布记录；完成正式发布后才开发16.2。无后台任务或子agent；尚未main／生产发布，未写生产业务。
 - **Phase15.6 / 1.3.1全部完成：实现、隔离验证、test→main推送、完整Production部署及线上只读核验通过**。
 - 从干净test `f968e3e`开始；应用`2ef88f9`、发布前核验`8c8a524`已先push test再main快进推送。当前返回test，收尾同步发布记录，不再修改应用。用户授权的本轮流程已完成，无子agent授权。
 - 生产库不做测试，保留现有账号／密码／查看保护／账号开关，**不重复初始化或关闭账号层**。生产业务及凭据写入0，没有读取私人备份或实际用户明细，不冒称已逐用户核验真实迁移。
