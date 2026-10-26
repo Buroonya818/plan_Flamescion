@@ -1,5 +1,6 @@
 import { spawn } from 'node:child_process'
-import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium, expect } from '@playwright/test'
 
@@ -8,6 +9,7 @@ if (!root) throw new Error('Set TMPDIR to an approved temporary directory.')
 await mkdir(root, { recursive: true })
 const profile = await mkdtemp(join(root, 'flamescion-pet-preview-'))
 const origin = 'http://127.0.0.1:4191', key = 'flamescion.pet.v1'
+const hasKiana = existsSync('Pets/QKiana/琪亚娜.pmx')
 let server, context
 async function start() {
   const child = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4191', '--strictPort'], { stdio: ['ignore', 'pipe', 'pipe'] })
@@ -45,6 +47,9 @@ async function openBrowser() {
   return page
 }
 try {
+  const builtAssets = await readdir('dist/assets')
+  expect(builtAssets.filter(file => file.endsWith('.pmx'))).toHaveLength(1)
+  expect(builtAssets.filter(file => /琪亚娜|薪炎|皮肤|q版|blue\.tga|blush/i.test(file))).toEqual([])
   await start()
   let page = await openBrowser()
   await expect(page.getByRole('heading', { name: '选择查看模式', exact: true })).toBeVisible()
@@ -53,6 +58,7 @@ try {
   await expect(page.locator('.pet-canvas')).toHaveAttribute('data-motion', 'animated', { timeout: 20000 })
   expect(assets.filter(url => url.endsWith('.pmx'))).toHaveLength(1)
   expect(assets.filter(url => url.endsWith('.png'))).toHaveLength(3)
+  await page.getByLabel('偶尔自动互动', { exact: true }).uncheck()
   await page.getByRole('button', { name: '跳支舞', exact: true }).click()
   await expect(page.locator('.pet-canvas')).toHaveAttribute('data-action', 'dance')
   await page.getByRole('button', { name: '休息一下', exact: true }).click()
@@ -67,11 +73,29 @@ try {
   await page.getByRole('button', { name: '下午茶', exact: true }).click()
   await expect(page.locator('.pet-canvas')).toHaveAttribute('data-action', 'cake')
   await page.locator('.pet-companion').screenshot({ path: 'test-results/pet-dist.png' })
+  if (hasKiana) {
+    await page.getByLabel('选择宠物', { exact: true }).selectOption('qkiana')
+    await expect(page.locator('.pet-canvas')).toHaveAttribute('data-pet', 'qkiana', { timeout: 20000 })
+    await page.getByRole('button', { name: 'HI', exact: true }).click()
+    await expect(page.locator('.pet-canvas')).toHaveAttribute('data-action', 'hi')
+    await expect.poll(async () => JSON.parse(await page.evaluate(key => localStorage.getItem(key), key)).id).toBe('qkiana')
+    await context.close(); context = null; await stop(); await start()
+    page = await openBrowser()
+    await expect(page.locator('.pet-canvas')).toHaveAttribute('data-pet', 'qkiana', { timeout: 20000 })
+    await expect(page.getByLabel('偶尔自动互动', { exact: true })).not.toBeChecked()
+    await page.getByRole('button', { name: '坐下', exact: true }).click()
+    await expect.poll(() => page.locator('.pet-canvas').getAttribute('data-lift').then(Number)).toBeLessThan(-.25)
+    await page.locator('.pet-companion').screenshot({ path: 'test-results/kiana-dist-sit.png' })
+    await page.getByRole('button', { name: '站起来', exact: true }).click()
+    await expect(page.locator('.pet-canvas')).toHaveAttribute('data-action', 'idle')
+    expect((await page.request.get(`${origin}/pet-assets/qkiana/model.pmx`, { headers: { Origin: 'https://untrusted.example' } })).status()).toBe(403)
+    expect((await page.request.post(`${origin}/pet-assets/qkiana/model.pmx`, { data: '{}' })).status()).toBe(405)
+  }
   await page.getByRole('button', { name: '收起宠物', exact: true }).click()
   await expect.poll(async () => JSON.parse(await page.evaluate(key => localStorage.getItem(key), key)).open).toBe(false)
   await page.reload(); await expect(page.locator('.pet-companion')).toHaveCount(0)
   expect(errors).toEqual([]); expect(network).toEqual([])
-  console.log('PASS: final dist, production CSP, lazy PMX + three PNGs, interactions, and pet open/position/close preferences survive isolated server and browser restarts. No production requests.')
+  console.log(`PASS: final dist/CSP, lazy Focalors, local-only Kiana (${hasKiana ? 'actual model tested' : 'not present; skipped actual model'}), no redistributed Kiana assets, safe local routes, and open/position/selection/auto preferences across server/browser restarts. No production requests.`)
 } finally {
   await context?.close(); await stop(); await rm(profile, { recursive: true, force: true })
 }

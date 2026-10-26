@@ -1,5 +1,32 @@
 const rows = `
 芙卡洛斯|Focalors|フォカロルス|Focalors
+琪亚娜（薪炎Q版）|Kiana (Flamescion chibi)|キアナ（薪炎ちび版）|Kiana (Flamescion-Chibi)
+测试功能|Experimental|テスト機能|Testfunktion
+开心|Happy|うれしい|Fröhlich
+超开心|Super happy|すごくうれしい|Superfröhlich
+跳舞|Dance|ダンス|Tanzen
+坐下|Sit down|座る|Hinsetzen
+站起来|Stand up|立ち上がる|Aufstehen
+偶尔自动互动|Occasional idle actions|ときどき自動でふれあい|Gelegentliche automatische Aktionen
+拖动或轻点打招呼|Drag or tap to say hi|ドラッグで移動・タップで挨拶|Ziehen oder zum Grüßen antippen
+琪亚娜仅加载本机素材，不随测试代码上传。|Kiana loads local assets only; they are not uploaded with the test code.|キアナは端末内の素材のみ使用し、テストコードには同梱しません。|Kiana lädt nur lokale Dateien; diese werden nicht mit dem Testcode hochgeladen.
+请在本机保留 Pets/QKiana 的模型与5张贴图，并通过本地开发或预览服务打开；请勿二次配布。|Keep the model and five textures in Pets/QKiana on this device and use the local dev or preview server. Do not redistribute the assets.|Pets/QKianaのモデルと5枚のテクスチャを端末内に置き、ローカル開発・プレビューで開いてください。素材の再配布は禁止です。|Modell und fünf Texturen lokal in Pets/QKiana belassen und den lokalen Entwicklungs- oder Vorschauserver verwenden. Dateien nicht weiterverteilen.
+角色与部分素材：miHoYo；Q版脸模：INTERNET Co., Ltd.／拉米（Poka Poka P）；改模：神帝宇。|Character and some assets: miHoYo. Chibi face: INTERNET Co., Ltd. / Rami (Poka Poka P). Model edit: 神帝宇.|キャラクター・一部素材：miHoYo。ちび顔モデル：INTERNET Co., Ltd.／ラミ（Poka Poka P）。改変：神帝宇。|Figur und Teile der Materialien: miHoYo. Chibi-Gesicht: INTERNET Co., Ltd. / Rami (Poka Poka P). Modellbearbeitung: 神帝宇.
+素材规则禁止二次配布与商用：琪亚娜仅使用你本机的 Pets/QKiana 原件，不随代码或dist上传。|The asset rules prohibit redistribution and commercial use. Kiana uses your local Pets/QKiana originals only; no assets are uploaded with code or dist.|素材の再配布・商用利用は禁止です。キアナは端末内のPets/QKiana原本のみ使用し、コードやdistに同梱しません。|Die Materialregeln verbieten Weiterverteilung und kommerzielle Nutzung. Nur lokale Originale aus Pets/QKiana; keine Dateien in Code- oder dist-Uploads.
+动作参考崩坏3Q版互动与薪炎之律者氛围，独立原创编排，非官方原版动作；无音乐。|Original choreography inspired by Honkai Impact 3rd chibi interactions and Herrscher of Flamescion. Not official game motion; no music.|崩壊3rdのちびキャラ交流と薪炎の律者の雰囲気を参考にした独自振付です。公式モーション・音楽は使用しません。|Eigene Choreografie nach Chibi-Interaktionen aus Honkai Impact 3rd und der Herrscher of Flamescion. Keine offiziellen Bewegungen, ohne Musik.
+琪亚娜到位！今天也一起把小小的美好守护好吧。|Kiana reporting in! Let's look after the little joys together today.|キアナ、到着！今日も一緒に小さな幸せを守ろうね。|Kiana ist da! Beschützen wir heute gemeinsam die kleinen schönen Dinge.
+火光不会催你赶路。累了的话，我就陪你歇一会儿。|This little flame won't rush you. If you're tired, I'll rest here with you.|この火は急かさないよ。疲れたら、一緒にひと休みしよう。|Dieses kleine Feuer hetzt dich nicht. Wenn du müde bist, ruhe ich mit dir aus.
+HI，舰长！你的元气补给已经送达！|HI, Captain! Your energy refill is here!|HI、艦長！元気の補給が届いたよ！|HI, Captain! Deine Portion Energie ist da!
+看到你啦！来，一起挥挥手！|There you are! Come on, let's wave!|見つけた！ほら、一緒に手を振ろう！|Da bist du ja! Komm, winken wir zusammen!
+好耶！这份小小的开心，分你一半！|Yay! Half of this little joy is yours!|やった！このうれしさ、半分あげる！|Juhu! Die Hälfte dieser kleinen Freude gehört dir!
+蹦一下，烦恼先放到一边！|One little hop, and let your worries wait!|ぴょんっと跳ねて、悩みは少しお休み！|Ein kleiner Hüpfer, die Sorgen können warten!
+超级——开心！今天的快乐要亮得像小太阳！|Super-duper happy! Today's joy shines like a little sun!|すっごくうれしい！今日の喜びは小さな太陽みたい！|Superglücklich! Heute strahlt die Freude wie eine kleine Sonne!
+元气满格！再蹦高一点点！|Energy full! Let's hop a little higher!|元気満タン！もう少し高く跳ぼう！|Energie voll! Noch ein kleines Stück höher hüpfen!
+现在是琪亚娜的蹦蹦舞时间！跟上节拍！|It's Kiana's bouncy dance time! Follow the beat!|キアナのぴょんぴょんダンスタイム！リズムに乗って！|Zeit für Kianas Hüpftanz! Immer im Takt!
+先坐一会儿，晃晃脑袋。下一段路，我们再一起出发。|Let's sit and sway a little. We'll take the next stretch together.|座って、頭をゆらゆら。次の道はまた一緒に歩こうね。|Setzen wir uns und wiegen den Kopf. Das nächste Stück gehen wir wieder gemeinsam.
+宠物伙伴与随机小动作|Companions and spontaneous little actions|仲間と気まぐれアクション|Begleiter und spontane kleine Aktionen
+芙卡洛斯适度提亮，新增可关闭的偶发待机互动；手动操作、弹窗、隐藏页面和减少动态优先。|Brightened Focalors and added optional occasional idle actions, respecting manual input, dialogs, hidden pages and reduced motion.|フォカロルスを明るくし、停止できる自動アクションを追加。手動操作・ダイアログ・非表示・動きを減らす設定を優先。|Focalors aufgehellt und optionale automatische Aktionen ergänzt; manuelle Eingaben, Dialoge, unsichtbare Seiten und reduzierte Bewegung haben Vorrang.
+新增琪亚娜Q版独立动作：挥手HI、开心、超开心、跳舞、坐下晃头；仅本机加载禁止二配的素材，本版仍为测试功能。|Added independent chibi Kiana actions: waving HI, happy, super happy, dance, and sitting with a head sway. Restricted assets load locally only; this remains experimental.|ちびキアナ専用のHI・うれしい・すごくうれしい・ダンス・座ってゆらゆらを追加。再配布禁止の素材は端末内のみ読み込み。テスト機能です。|Eigene Chibi-Kiana-Aktionen: HI, fröhlich, superfröhlich, Tanz und Sitzen mit Kopfschwingen. Geschützte Materialien nur lokal; weiterhin Testfunktion.
 网页宠物|Pet companion|ウェブペット|Web-Begleiter
 打开宠物|Open pet|ペットを表示|Begleiter öffnen
 关闭宠物|Close pet|ペットを閉じる|Begleiter schließen

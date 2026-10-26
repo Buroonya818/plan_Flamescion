@@ -33,6 +33,8 @@ private/
 secrets/
 
 # Browser sessions, traces and test output may contain private data
+# User-provided Kiana model explicitly prohibits redistribution; load locally only.
+/Pets/QKiana/
 test-results/
 cloud-test-results/
 account-test-results/

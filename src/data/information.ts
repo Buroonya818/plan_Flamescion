@@ -11,6 +11,13 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '1.4.0-beta.2', date: '2026-10-26', status: 'testing', title: '宠物伙伴与随机小动作',
+    changes: [
+      '芙卡洛斯适度提亮，新增可关闭的偶发待机互动；手动操作、弹窗、隐藏页面和减少动态优先。',
+      '新增琪亚娜Q版独立动作：挥手HI、开心、超开心、跳舞、坐下晃头；仅本机加载禁止二配的素材，本版仍为测试功能。',
+    ],
+  },
+  {
     version: '1.4.0-beta.1', date: '2026-10-26', status: 'testing', title: '网页宠物实验室',
     changes: [
       '新增可开关、自由拖动的芙卡洛斯3D宠物，支持抚摸、参考圆舞曲、下午茶与鼓励互动。',

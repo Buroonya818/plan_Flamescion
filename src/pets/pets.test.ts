@@ -11,7 +11,7 @@ describe('test-only pet companion', () => {
     for (const raw of [null, '{', '{}', '{"version":99,"open":true}']) expect(readPetPreference({ getItem: () => raw }).open).toBe(false)
     expect(readPetPreference({ getItem: () => { throw new Error('blocked') } }).position).toBe(null)
     const saved = readPetPreference({ getItem: key => { expect(key).toBe(PET_KEY); return '{"version":1,"open":true,"id":"other","position":{"x":32,"y":64}}' } })
-    expect(saved).toEqual({ open: true, id: 'other', position: { x: 32, y: 64 } })
+    expect(saved).toEqual({ open: true, id: 'other', position: { x: 32, y: 64 }, auto: true })
     expect(readPetPreference({ getItem: () => '{"version":1,"position":{"x":"32","y":4}}' }).position).toBe(null)
   })
   it('clamps dragged, restored and resized positions inside the viewport', () => {

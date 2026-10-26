@@ -4,43 +4,35 @@
 
 ## 当前状态与授权
 
-- **本轮两批已完成**：Phase16.1 / 1.3.2正式发布；Phase16.2 / 1.4.0-beta.1实现／隔离验证并仅推test `1e2e4b6`，未合main、未部署实验。main/origin/main仍`dce8853`；当前test收尾保存核验记录，也只推test。无子agent授权。
-- 生产库／账号／密码／保护／开关保持；不重复初始化或迁移，不用生产库测试、不读取真实私人明细。生产业务及凭据写入0。
+- **Phase16.3 / 1.4.0-beta.2实现及隔离验证完成，待直接仅推送test**。起点test=`ee2ee08`，main／origin/main仍`dce8853`，正式站1.3.2不变。用户要求保持测试功能标识；**不合main、不部署生产、不绕过实验部署阻断**。无子agent授权。
+- 生产业务／账号／密码／保护／开关不动，不重复初始化／迁移，不用生产库测试，不读取真实私人明细。当前所有验证均隔离，线上只读核验写入尝试0。
 
-## 16.1实际完成与验证
+## 实际已完成
 
-- 模式卡片桌面上移24px／手机8px；移除日历配色长句，保留任务文字／计数；等待标题为“美好即将抵达......”；等待与紧凑专业列使用按需中速单行往返走马灯，悬停／焦点暂停，减少动态可手动滚动。五语言及完整用户原文保留。
-- 变更：MarqueeText、WaitingPanel／ProgramTable／Dashboard／三类ModeSelector、styles、词典／information、版本1.3.2、presentation浏览器测试、verify-live只读脚本及文档。原始Pets用户文件未改动、未暂存。
-- 单测197/197；build/typecheck通过；本地61/61（新增4项）、云端14/14、账号13/13全部通过。cloud首轮通过但命令收尾超时，已完整复跑正常退出；夹具误用v1已改合法v2，未放宽校验。
-- accounts-preview／preview／cloud-build／cloud-proxy全通过，启动器13/13、uv Excel22条核对通过。已查看等待／德语手机专业表／模式卡片截图；diff检查及132候选文件／122文本敏感扫描无匹配。
+- 芙卡洛斯适度增加环境光／主光及正面补光，保留白衣蓝色细节；模型改按中性位置框取景，避免未启用表情扩大框造成角色过小。已查看亮度截图。
+- 新琪亚娜：独立HI挥手、开心小跳、超开心大跳、10秒原地蹦蹦舞、持续坐姿晃头／站起来；不是前一只的圆舞曲。独立台词／署名／动作集合／tap行为与暖色舞台，五语言和明确“测试功能”。动作过渡、有限动作结束恢复待机，坐下不被自动打断。
+- 偶发自动互动：打开且待机时24–48秒随机尝试，避免连续同动作；可关闭且本机保存。手动操作45秒安静，“休息一下”60秒；拖动／打开dialog／页面隐藏／减少动态时不启动。显示页面后重新等待，不补播。旧偏好兼容。
+- QKiana模型规则明确“请勿二配／禁止商用”，已向用户说明。模型5459顶点／175骨骼／51表情，使用本机原PMX及5贴图（含2TGA），不加载武器、不改原件。`.gitignore`排除`Pets/QKiana`；**代码及dist不含QKiana模型／贴图**。只在Vite开发／预览提供loopback、同源、GET/HEAD、6个精确allowlist素材路由，no-store／CORP，缺原件清晰提示。
+- 主要变更：`src/pets/{types,registry,preferences,idle,lighting,pose,pmxModel,pmxScene,focalorsModel,focalorsScene,kianaModel,kianaMotion,kianaScene}`、PetCompanion及CSS、五语言／information、package／lock、Vite本机素材插件、单测／伙伴浏览器／dist-smoke及文档。未改后端业务逻辑。
 
-## 发布证据
+## 已执行验证
 
-- 起点`d05f9bb`；应用`ba4f490`、发布前核验`55de33e`先push test，再main快进push至`55de33e`，无force。test推送后实际核验旧生产deploy `6adeed2c551c6dc498214aed`及旧资产哈希未变。
-- 完整Production部署`6adf54ec8392a15203720e23`已live／ready；siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`，main／allowedBranches=[main]。
-- 线上JS `index-CafOSreC.js` SHA256 `a63e5705584924090845f318e388356a40c1641ab79104d45681c2443d798afd`；CSS `index--fbumSg6.css` SHA256 `7c15799c6cb72531468050b80a32c7a18a563f09aa2d82cf3807192e9a845917`均与dist逐字节相同。
-- `node scripts/verify-live.mjs --match-dist`通过：首页200、账号true／true、匿名data／反馈401；Edge简中／德语320px账号登录及1.3.2版本弹窗正常，无横溢／页面错误／非GET-HEAD尝试，截图`test-results/live-1.3.2.png`。详细验收见ACCEPTANCE，上版已归档。
+- 最终build/typecheck通过；单测**214/214**。本地**73/73**（新伙伴5项＋原宠物7项均真实执行，未跳过），云端**14/14**，账号**13/13**。
+- 首轮三套浏览器并行时，旧本地存储事件断言超过5秒、旧云端整例超过30秒；已检查快照显示保护提示正确，并以**原参数／原强度分别完整复跑本地73及云端14全部通过**。不提高超时、不降低安全断言。Host防护夹具改用raw HTTP（Node fetch会重写Host）；假时钟改在页面加载前安装。真实问题仅修复渲染取景、无贴图map警告及挥手遮脸；最后截图已查看。
+- 最终`test:pets-preview`通过：4191独立浏览器＋生产相同CSP，真实本机琪亚娜／TGA／坐姿及选择／自动开关跨服务与浏览器重启保留；断言dist没有QKiana资产，素材路由跨源403／POST405；无生产请求。
+- `test:preview`、`test:cloud-build`、`test:cloud-proxy`、`test:accounts-preview`全部通过；启动器13/13，uv Excel原22条核对通过；npm audit --omit=dev零漏洞。
+- 当前实验产物：index-DYDPumuG.js637.53kB/gzip208.23kB；共享懒加载lighting-Bdb2Dsj0.js678.55kB/gzip189.30kB；独立focalorsScene／kianaScene及TGALoader小块，CSS index-XEq6DRzt.css。只有原Focalors PMX＋3PNG资产。保留既有npm／Vite大包警告；无WebGL测试中的预期诊断不视为实际运行错误。
 
-## 16.2实际完成与验证
+## 生产只读基线／发布边界
 
-- `src/pets`注册表／类型／本机偏好／原创18秒参考舞蹈／PMX场景、PetCompanion组件／CSS、五语言词典、main入口、package/lock1.4.0-beta.1、Netlify误部署阻断、单测／浏览器／dist-smoke及PET_EXPERIMENT等说明。
-- 真实用户模型16,471顶点／586骨骼／65表情，只引用原PMX和3PNG；原文件未改写，启用“腰を隠す”腰部修正。作者署名和参考来源已在页面及文档保留；不是官方原版动作／音乐，无完整MMD物理。
-- 默认关闭，右侧开启，打开后入口让位避免遮挡面板X；支持鼠标／触屏拖动、方向键微调、轻点／Enter抚摸、圆舞曲／下午茶／鼓励／停止。关闭释放GPU，隐藏暂停、减少动态静态姿态；加载失败／无WebGL2／context-loss只影响宠物，可重试。仅本机`flamescion.pet.v1`，不读写申请／账号／后端。
-- 最终单测204/204，build/typecheck通过；本地68/68（宠物7项）、云端14/14、账号13/13；accounts-preview、cloud-proxy、最终cloud-build、preview与pets-preview均通过；启动器13/13、uv Excel22条、npm audit --omit=dev零漏洞。
-- 最终dist：index-BRUS7Mwy.js623.13kB/gzip201.42kB，懒加载focalorsScene-CvAJKX3F.js673.00kB/gzip187.02kB，CSS index-BsxTt8O1.css；独立4191＋生产同样CSP及服务／浏览器重启验证通过，无生产请求。已查看最终光照／舞蹈／德语减少动态截图。
-- 已修过曝、入口与关闭遮挡、触控捕获后未合成click；3项旧PBKDF并行CPU超时以原强度／原参数独立复跑通过；smoke首轮ANSI就绪解析已修；无降低安全断言。
-- diff暂存检查及151候选文件／137文本敏感扫描无匹配，精确4个Fukaluosi资产；应用`1e2e4b6`已仅push test。Git一次TLS握手失败原命令重试成功，未降低TLS校验。
-
-## 宠物推送后隔离核验
-
-- 远端main=`dce8853927f74670bf4cd34ca6b74f57b9223f3d`，test=`1e2e4b6da352946e341a9e24853020c8f7c09404`；origin/main中指定宠物源码／资产／实验阻断脚本均不存在。
-- 当前published Production=`6adf55e2ae156c446265ff50` ready；getDeploy已实际确认main、production、commit=`dce8853`，13:30Z自动构建／发布（早于宠物开发，为正式发布记录提交触发的同版构建）。不是宠物test部署。
-- `node scripts/verify-live.mjs`在test推宠物后重跑通过：仍1.3.2的index-CafOSreC.js／index--fbumSg6.css及上述正式SHA256；账号true／true，匿名data／反馈401，Edge简中／德语320px正常，无页面错误／写入尝试。首次fetch ECONNRESET原命令重试成功。
-- 当前dist是1.4.0-beta.1实验产物，不与生产比较／上传；正式生产哈希用上文保存证据，线上脚本不带--match-dist。Netlify实验构建保持硬阻断。
+- 推送前`git ls-remote`：main=`dce8853927f74670bf4cd34ca6b74f57b9223f3d`，test=`ee2ee0833ffad1cd54ee5bd33c7cb983a912f959`。
+- siteId=`b4ce07ff-8563-4765-8e88-077edea2cff1`，生产main／allowedBranches=[main]，published deploy=`6adf55e2ae156c446265ff50` ready（此前main发布记录触发的1.3.2）。
+- `verify-live.mjs`通过：线上JS index-CafOSreC.js SHA256 `a63e5705584924090845f318e388356a40c1641ab79104d45681c2443d798afd`，CSS index--fbumSg6.css SHA256 `7c15799c6cb72531468050b80a32c7a18a563f09aa2d82cf3807192e9a845917`；账号true／true，匿名data／反馈401，Edge简中／德语320px正常、写入尝试0。
+- 当前dist是beta.2，**禁止部署或拿来--match-dist比较生产**。上轮beta.1／正式1.3.2证据见ACCEPTANCE及归档；不能把“测试功能”标识当作main发布授权。
 
 ## 未完成／下一步
 
-1. 本轮无待开发／验证／部署项；此隔离核验记录仅push test并最终核查Git状态，停在test。其他用户Pets／TGA／说明截图保持未跟踪原样，不删除或整目录提交。
-2. **不得merge test到main或部署实验dist。** 后续正式发布宠物需新用户授权与素材许可核实，不能把本轮test实现当成授权。
+1. README／CHANGELOG／PET_EXPERIMENT／ACCEPTANCE与归档索引已更新，36个本轮代码／测试／文档文件已明确暂存。`git diff --cached --check`通过；索引164文件／150文本敏感扫描无新私人路径、高置信凭据或冲突标记；唯一既有归档项目路径示例已确认与HEAD完全相同，未修改。不作绝对无秘密保证。索引QKiana资产0，Pets仅原Focalors4文件且本轮未改；用户其它Pets素材／TGA／截图保留原样。
+2. 直接提交并仅push test；复核远端main仍dce8853、生产资产／保护／deploy保持，回填记录也只push test。最终停test。
 
-无阻塞或待确认；活跃子agent／后台任务：无。未启停用户自管服务。恢复先依次读取PLAN、STATE、AGENT、AGENT_LIMITS；再读本步骤文件，不凭旧摘要猜测进度。
+无阻塞／待确认；活跃子agent／后台任务：无。未启停用户自管服务。恢复优先依次读取PLAN、STATE、AGENT、AGENT_LIMITS，再读本步骤源码与验收，不凭旧摘要猜测进度。

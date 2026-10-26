@@ -23,6 +23,15 @@
 .pet-actions button { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 1px solid #d5e3f3; border-radius: 10px; padding: 8px 3px; background: #ffffffc9; color: #45688d; font-size: 10px; overflow-wrap: anywhere; }
 .pet-actions button span { font-size: 18px; line-height: 1; }
 .pet-actions button:hover, .pet-actions button[aria-pressed="true"] { border-color: #91b6dd; background: #eaf2ff; }
+.pet-qkiana { background: linear-gradient(155deg, #fffaf5f5, #fff1e3eb); color: #7b5146; }
+.pet-qkiana .pet-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pet-qkiana .pet-actions button { color: #975849; border-color: #eddbcb; }
+.pet-qkiana .pet-actions button:hover, .pet-qkiana .pet-actions button[aria-pressed="true"] { background: #fff0de; border-color: #daaa7c; }
+.pet-qkiana .pet-halo { border-color: #e7c09d; background: radial-gradient(ellipse, #f6ce9e66, #fff4e100); box-shadow: 0 0 25px #eebb6d30; }
+.pet-qkiana .pet-reaction { color: #d1843c; }
+.pet-auto { display: flex; align-items: center; gap: 6px; margin: 5px 4px; color: #687e99; font-size: 10px; }
+.pet-auto input { flex: 0 0 14px; width: 14px; height: 14px; margin: 0; }
+.pet-local-note { margin: 4px; font-size: 9px; line-height: 1.6; color: #90664b; overflow-wrap: anywhere; }
 .pet-bottom { display: flex; justify-content: space-between; align-items: center; gap: 5px; margin-top: 7px; color: #6e819a; font-size: 9px; }
 .pet-bottom .text-button { font-size: 10px; }
 .pet-error { margin-bottom: 10px; padding: 10px; border: 1px solid #e6c8ad; background: #fff8f1; border-radius: 8px; line-height: 1.7; color: #956e52; }

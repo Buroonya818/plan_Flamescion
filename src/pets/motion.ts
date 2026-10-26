@@ -1,9 +1,7 @@
-import type { PetAction } from './types'
+import type { PetAction, PetPose } from './types'
 
 export const DANCE_SECONDS = 18
-export const ACTION_SECONDS: Record<PetAction, number> = { idle: Infinity, dance: DANCE_SECONDS, pet: 3.6, cake: 4.8, applause: 3.8 }
-type Rotation = [number, number, number]
-export interface PetPose { yaw: number; x: number; y: number; bones: Record<string, Rotation>; smile: number; blink: number; mouth: number }
+export const ACTION_SECONDS: Partial<Record<PetAction, number>> = { idle: Infinity, dance: DANCE_SECONDS, pet: 3.6, cake: 4.8, applause: 3.8 }
 const smooth = (t: number) => t * t * (3 - 2 * t)
 // Original choreography inspired by the farewell waltz: invitation, light steps,
 // open arms, two unwrapped turns, and a curtain-call bow. Not extracted game motion.

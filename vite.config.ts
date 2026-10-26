@@ -4,6 +4,7 @@ import type { ProxyOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import { cloudTestPlugin } from './server/test-plugin'
 import { traditionalUiPlugin } from './scripts/i18n-plugin.ts'
+import { localPetAssetsPlugin } from './scripts/local-pet-assets.ts'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
@@ -21,7 +22,7 @@ export default defineConfig(({ mode }) => {
     },
   } }
   return {
-  plugins: [react(), traditionalUiPlugin(), ...(mode === 'test' && env.FLAMESCION_TEST_CLOUD === '1' ? [cloudTestPlugin(false, { enabled: env.FLAMESCION_TEST_ACCOUNTS === '1' })] : [])],
+  plugins: [react(), traditionalUiPlugin(), localPetAssetsPlugin(), ...(mode === 'test' && env.FLAMESCION_TEST_CLOUD === '1' ? [cloudTestPlugin(false, { enabled: env.FLAMESCION_TEST_ACCOUNTS === '1' })] : [])],
   server: { host: '127.0.0.1', proxy, watch: { ignored: ['**/test-results/**', '**/cloud-test-results/**', '**/account-test-results/**', '**/playwright-report/**'] } },
   preview: { host: '127.0.0.1', proxy },
   test: {
