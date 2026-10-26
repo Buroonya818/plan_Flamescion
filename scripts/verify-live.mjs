@@ -61,10 +61,10 @@ try {
     assert((await page.locator('.pet-credits').textContent()).includes('HoYoverse'))
     await page.getByLabel('选择宠物', { exact: true }).selectOption('qkiana')
     await page.locator('.pet-error').waitFor({ timeout: 20000 })
-    assert((await page.locator('.pet-companion').innerText()).includes('5张贴图'))
+    assert(!(await page.locator('.pet-companion').innerText()).includes('5张贴图'))
     assert.equal(await page.locator('.pet-credits p').count(), 1)
     await page.getByRole('button', { name: '收起宠物', exact: true }).click()
-    console.log('Read-only pets: Focalors renders, stage remains experimental, credits retained, Kiana missing-local-assets notice works.')
+    console.log('Read-only pets: Focalors renders, stage remains experimental, credits retained, Kiana local-only error shown without the removed note.')
   }
   assert.deepEqual(errors, []); assert.deepEqual(writes, [])
   console.log('Read-only Edge: login, release notes, Chinese/German 320px, no page errors; write attempts 0.')

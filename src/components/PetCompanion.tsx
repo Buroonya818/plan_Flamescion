@@ -122,7 +122,6 @@ export function PetCompanion() {
         {status === 'ready' && (action === 'happy' || action === 'ecstatic') && <span className="pet-reaction" aria-hidden="true">{action === 'ecstatic' ? '✦' : '☺'}</span>}
       </button>
       {status === 'error' && <div className="pet-error" role="alert"><p>宠物加载失败或浏览器不支持 WebGL2；申请功能不受影响。</p><button className="button small" onClick={() => setAttempt(value => value + 1)}>重新邀请</button></div>}
-      {status === 'error' && pet.localOnly && <p className="pet-local-note">请在本机保留 Pets/QKiana 的模型与5张贴图，并通过本地开发或预览服务打开；请勿二次配布。</p>}
       <div className="pet-actions" role="group" aria-label="宠物互动">
         {pet.actions.map(({ id: value, label, symbol }) => <button key={value} disabled={status !== 'ready'} aria-pressed={action === value} onClick={() => interact(value)}><span aria-hidden="true">{symbol}</span>{label}</button>)}
       </div>

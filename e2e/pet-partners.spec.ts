@@ -99,7 +99,7 @@ test('missing local Kiana files show an explicit notice and allow switching back
   await page.route('**/pet-assets/qkiana/**', route => route.fulfill({ status: 404, body: '' }))
   await open(page); await page.getByLabel('选择宠物', { exact: true }).selectOption('qkiana')
   await expect(page.locator('.pet-error')).toBeVisible()
-  await expect(page.locator('.pet-companion')).toContainText('5张贴图')
+  await expect(page.locator('.pet-companion')).not.toContainText('5张贴图')
   await expect(page.getByRole('button', { name: 'HI', exact: true })).toBeDisabled()
   await page.getByLabel('选择宠物', { exact: true }).selectOption('focalors')
   await expect(page.locator('.pet-canvas')).toHaveAttribute('data-pet', 'focalors', { timeout: 20000 })

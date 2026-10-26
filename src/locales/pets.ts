@@ -15,7 +15,6 @@ const rows = `
 偶尔自动互动|Occasional idle actions|ときどき自動でふれあい|Gelegentliche automatische Aktionen
 拖动或轻点打招呼|Drag or tap to say hi|ドラッグで移動・タップで挨拶|Ziehen oder zum Grüßen antippen
 琪亚娜仅加载本机素材，不随测试代码上传。|Kiana loads local assets only; they are not uploaded with the test code.|キアナは端末内の素材のみ使用し、テストコードには同梱しません。|Kiana lädt nur lokale Dateien; diese werden nicht mit dem Testcode hochgeladen.
-请在本机保留 Pets/QKiana 的模型与5张贴图，并通过本地开发或预览服务打开；请勿二次配布。|Keep the model and five textures in Pets/QKiana on this device and use the local dev or preview server. Do not redistribute the assets.|Pets/QKianaのモデルと5枚のテクスチャを端末内に置き、ローカル開発・プレビューで開いてください。素材の再配布は禁止です。|Modell und fünf Texturen lokal in Pets/QKiana belassen und den lokalen Entwicklungs- oder Vorschauserver verwenden. Dateien nicht weiterverteilen.
 角色与部分素材：miHoYo；Q版脸模：INTERNET Co., Ltd.／拉米（Poka Poka P）；改模：神帝宇。|Character and some assets: miHoYo. Chibi face: INTERNET Co., Ltd. / Rami (Poka Poka P). Model edit: 神帝宇.|キャラクター・一部素材：miHoYo。ちび顔モデル：INTERNET Co., Ltd.／ラミ（Poka Poka P）。改変：神帝宇。|Figur und Teile der Materialien: miHoYo. Chibi-Gesicht: INTERNET Co., Ltd. / Rami (Poka Poka P). Modellbearbeitung: 神帝宇.
 琪亚娜到位！今天也一起把小小的美好守护好吧。|Kiana reporting in! Let's look after the little joys together today.|キアナ、到着！今日も一緒に小さな幸せを守ろうね。|Kiana ist da! Beschützen wir heute gemeinsam die kleinen schönen Dinge.
 火光不会催你赶路。累了的话，我就陪你歇一会儿。|This little flame won't rush you. If you're tired, I'll rest here with you.|この火は急かさないよ。疲れたら、一緒にひと休みしよう。|Dieses kleine Feuer hetzt dich nicht. Wenn du müde bist, ruhe ich mit dir aus.
