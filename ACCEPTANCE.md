@@ -1,6 +1,6 @@
 # 本轮验收与发布
 
-Phase15 / 1.3.0，2026-10-26。**隔离功能验证通过，最终发布检查中，尚未上线**；1.2.0的历史验证见[归档](docs/archive/ACCEPTANCE-through-1.2.md)。
+Phase15 / 1.3.0，2026-10-26。**已完成test验证、推送main及公网部署／只读核验**；1.2.0的历史验证见[归档](docs/archive/ACCEPTANCE-through-1.2.md)。
 
 | 验证 | 本轮结果 |
 |---|---|
@@ -13,7 +13,14 @@ Phase15 / 1.3.0，2026-10-26。**隔离功能验证通过，最终发布检查�
 | Function打包／静态秘密边界／回环代理 | 全部通过；127候选路径／115文本无禁止私人路径与高置信凭据匹配 |
 | 服务与浏览器重启持久化／启动器／Excel | 全部通过；账号重启含Offer29天快照、自定义选项、反馈与注销；最终dist重开恢复；启动器13/13、Excel22条 |
 | test推送／生产未变核验 | 76838ed应用／d27bce6合并已推test；原生产deploy／JS／SHA256及账号状态、匿名401保持，main仍9e65ab6 |
-| main推送／Production部署／资产与保护只读核验 | 未执行 |
+| main推送／Production部署／资产与保护只读核验 | main快进至1d8c4b0并推送；Production部署6adedbc712fbf8125a4b0835 ready；首页200，JS与dist哈希一致，账号启用／初始化均true、匿名data401 |
+
+## 发布证据
+
+- 应用`76838ed`，合并用户README提交的`d27bce6`与发布前核验`1d8c4b0`先推test再推main，无force；保留所有者远端的标题／琪亚娜引语和提交历史。
+- 生产入口`/assets/index-WfuWAOIV.js`，SHA256 **889081d1bc478a94ef99f08afd50ceaf39645accb80a216b86044e0a8938c59e**，与本地逐字节一致。前端和planner Function同次完整发布。
+- 匿名完整data401、反馈箱401；新反馈／注销接口用GET返回405，证明新白名单后端已生效，没有实际提交反馈或注销真实用户。
+- 独立Edge320px只读核验账号登录页、v1.3.0已验证版本条目、新功能说明和无横溢／pageerror通过；阻止全部非GET/HEAD请求，实际生产业务／凭据写入0，未真实登录管理员、读取用户明细或修改开关。已查看`test-results/phase15-live-home.png`。
 
 生产发布前只读核验：旧1.2.0资产哈希保持，匿名data401，账号enabled／initialized均true（所有者已在会话外启用）；保留现有账号与设置，不重复初始化。生产业务写入0、未读取私人备份／用户明细、未代设密码。
 
