@@ -4,8 +4,8 @@
 
 ## 当前状态与授权
 
-- **Phase15.6 / 1.3.1：实现及隔离验证完成，待先test推送后main／公网发布**。
-- 从干净test `f968e3e`开始；本轮三项修正尚未提交／推送／部署。用户授权沿用test实现／验证／推送，再main及既有Netlify完整发布；无子agent授权。
+- **Phase15.6 / 1.3.1：实现／隔离验证／test推送及生产未变核验完成，待main／公网发布**。
+- 从干净test `f968e3e`开始；应用提交`2ef88f9`已push test，生产尚未部署本轮修正。用户授权沿用test实现／验证／推送，再main及既有Netlify完整发布；无子agent授权。
 - 生产库不做测试，保留现有账号／密码／查看保护／账号开关，**不重复初始化或关闭账号层**。生产业务及凭据写入0，没有读取私人备份或实际用户明细，不冒称已逐用户核验真实迁移。
 
 ## 实际完成与变更
@@ -28,11 +28,12 @@
 
 - 仍1.3.0，最新published deploy `6adedc7d6a324cc60964031a`（会话外同版部署），入口`/assets/index-WfuWAOIV.js`；SHA256 **889081d1bc478a94ef99f08afd50ceaf39645accb80a216b86044e0a8938c59e**。
 - 目标siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`，生产main／allowedBranches=[main]；账号enabled／initialized均true、匿名完整data401。所有者已会话外启用，旧归档未启用描述不可当当前事实。
+- test `2ef88f9` push后再次实际核验：published deploy仍`6adedc7d6a324cc60964031a` ready、入口及SHA256保持旧值、账号true／true与匿名data401不变。main仍`f968e3e`；无force或生产测试写入。
 
 ## 未完成与下一步
 
-1. 提交并push test，重新只读核对生产deploy／入口／哈希／账号状态及匿名401未变。
-2. main快进并推送，`npx netlify-cli@latest deploy --prod --context production`完整前后端发布；只读核对生产资产等同dist、账号状态与401、新反馈管理GET405及正式1.3.1界面。
+1. 将本次发布前核验记录提交并push test；main快进并推送，`npx netlify-cli@latest deploy --prod --context production`完整前后端发布。
+2. 只读核对生产资产等同dist、账号状态与401、新反馈管理GET405及正式1.3.1界面。
 3. 回填README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY／PLAN／STATE并同步main/test，返回test确认工作区干净。
 
 无阻塞或待确认；活跃子agent／后台任务：无。未启停用户自管服务。恢复先依次读取PLAN、STATE、AGENT、AGENT_LIMITS，再继续本节第一项；清单不构成额外授权。
