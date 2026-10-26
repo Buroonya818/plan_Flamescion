@@ -14,6 +14,18 @@ async function progress(page: Page, stage: string, serial = 1) {
   await page.getByTestId(`row-program-${String(serial).padStart(3, '0')}`).getByRole('button', { name: new RegExp(`^${stage}：`) }).click()
   return page.getByRole('dialog')
 }
+async function recommendations(page: Page) {
+  await expect(page.getByRole('button', { name: '编辑网推选项', exact: true })).toHaveCount(0)
+  if (await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).count()) await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
+  else {
+    page.once('dialog', confirmation => confirmation.accept())
+    await page.getByRole('button', { name: '高级管理员模式', exact: true }).click()
+  }
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('button', { name: '网推多选项', exact: true }).click()
+  await expect(dialog.getByRole('button', { name: '保存选项', exact: true })).toHaveCount(0)
+  return dialog
+}
 
 test('waiting choices persist, Offer freezes a snapshot, admission view shows duration, rejection removes tracking', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-10-26T12:00:00') })
@@ -74,14 +86,17 @@ test('recommendation options can be renamed, added, removed and canceled without
   const data = createInitialData()
   for (const p of data.programs.slice(0, 2)) { p.stages.recommendation.status = '部分提交'; p.stages.recommendation.missing = ['WM', '校内'] }
   await seed(page, data)
-  await page.getByRole('button', { name: '编辑网推选项', exact: true }).click()
-  let dialog = page.getByRole('dialog')
+  let dialog = await recommendations(page)
   await dialog.getByLabel('选项名称 1', { exact: true }).fill('导师推荐')
   await dialog.getByRole('button', { name: '添加网推选项', exact: true }).click()
   await dialog.getByLabel('选项名称 4', { exact: true }).fill('第二封推荐')
   page.once('dialog', async confirmation => { expect(confirmation.message()).toContain('2 个专业'); await confirmation.accept() })
   await dialog.getByRole('button', { name: '删除选项 3', exact: true }).click()
-  await dialog.getByRole('button', { name: '保存选项', exact: true }).click()
+  await dialog.getByRole('button', { name: '难度 / 优先度标签', exact: true }).click()
+  await dialog.getByLabel('priority标签名称 1', { exact: true }).fill('联合草稿标签')
+  await dialog.getByRole('button', { name: '网推多选项', exact: true }).click()
+  await expect(dialog.getByLabel('选项名称 1', { exact: true })).toHaveValue('导师推荐')
+  await dialog.getByRole('button', { name: '保存配置', exact: true }).click()
   await expect(dialog).toHaveCount(0)
   for (const serial of ['001', '002']) await expect(page.getByTestId(`row-program-${serial}`)).toContainText('缺：导师推荐')
   dialog = await progress(page, '网推进度')
@@ -89,8 +104,9 @@ test('recommendation options can be renamed, added, removed and canceled without
   await expect(dialog.getByLabel('校内', { exact: true })).toHaveCount(0)
   await dialog.getByLabel('第二封推荐', { exact: true }).check()
   await dialog.getByRole('button', { name: '保存', exact: true }).click()
-  await page.getByRole('button', { name: '编辑网推选项', exact: true }).click()
-  dialog = page.getByRole('dialog'); await dialog.getByLabel('选项名称 1', { exact: true }).fill('取消草稿')
+  const saved = JSON.parse((await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY))!) as AppData
+  expect(saved.customization!.priority[0].label).toBe('联合草稿标签')
+  dialog = await recommendations(page); await dialog.getByLabel('选项名称 1', { exact: true }).fill('取消草稿')
   await dialog.getByRole('button', { name: '取消', exact: true }).click()
   await reloadAdmin(page)
   await expect(page.getByTestId('row-program-001')).toContainText('导师推荐、第二封推荐')
@@ -103,8 +119,10 @@ test('recommendation options can be renamed, added, removed and canceled without
 
 test('new waiting and recommendation dialogs localize in five languages and fit a 320px phone', async ({ page }) => {
   await seed(page)
+  await recommendations(page)
+  await page.keyboard.press('Escape')
   await page.setViewportSize({ width: 320, height: 950 })
-  for (const [locale, waiting, recommendations] of [['zh-CN', '设置等待起点', '编辑网推选项'], ['zh-TW', '設置等待起點', '編輯網推選項'], ['en', 'Set waiting start', 'Edit recommendation options'], ['ja', '待機の起点を設定', '推薦の選択肢を編集'], ['de', 'Wartebeginn festlegen', 'Empfehlungsoptionen bearbeiten']]) {
+  for (const [locale, waiting, recommendationTab] of [['zh-CN', '设置等待起点', '网推多选项'], ['zh-TW', '設置等待起點', '網推多選項'], ['en', 'Set waiting start', 'Recommendation items'], ['ja', '待機の起点を設定', '推薦の複数選択項目'], ['de', 'Wartebeginn festlegen', 'Empfehlungselemente']]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
     await page.getByRole('button', { name: waiting, exact: true }).click()
     if (locale === 'en' || locale === 'de') {
@@ -116,9 +134,11 @@ test('new waiting and recommendation dialogs localize in five languages and fit 
     if (locale === 'de') await page.getByRole('dialog').screenshot({ path: 'test-results/phase15-waiting-dialog-de-mobile.png' })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     await page.keyboard.press('Escape')
-    await page.getByRole('button', { name: recommendations, exact: true }).click()
+    await page.locator('.advanced-toolbar .button.primary').click()
+    await page.getByRole('dialog').getByRole('button', { name: recommendationTab, exact: true }).click()
     if (locale === 'en' || locale === 'de') expect(await page.getByRole('dialog').innerText()).not.toMatch(/[\u3400-\u9fff]/)
     expect(await page.getByRole('dialog').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+    if (locale === 'de') await page.getByRole('dialog').screenshot({ path: 'test-results/phase156-advanced-recommendations-de.png' })
     await page.keyboard.press('Escape')
   }
   await page.screenshot({ path: 'test-results/phase15-waiting-de-mobile.png' })

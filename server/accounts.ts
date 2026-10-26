@@ -142,7 +142,7 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
     if (!options.enabled) return action === 'account-status' ? response({ enabled: false }) : legacy(request, context)
     try {
       const shareActions: Record<string, string> = { 'share-status': 'status', 'share-login': 'detail-login', 'share-logout': 'detail-logout', 'share-data': 'data', 'share-offers': 'offers' }
-      const methods: Record<string, string> = { 'share-status': 'GET', 'share-login': 'POST', 'share-logout': 'POST', 'share-data': 'GET', 'share-offers': 'GET', 'account-status': 'GET', 'account-setup': 'POST', 'account-login': 'POST', 'account-register': 'POST', 'account-logout': 'POST', 'account-password': 'POST', 'account-delete-intent': 'POST', 'account-delete': 'POST', 'user-feedback': 'POST', 'operator-feedback': 'GET', 'user-code': 'POST', 'operator-users': 'GET', 'operator-invites': 'GET', 'operator-invite': 'POST', 'operator-revoke': 'POST', 'operator-delete': 'POST', 'operator-data': 'GET', 'operator-authorize': 'POST', 'operator-save': 'PUT' }
+      const methods: Record<string, string> = { 'share-status': 'GET', 'share-login': 'POST', 'share-logout': 'POST', 'share-data': 'GET', 'share-offers': 'GET', 'account-status': 'GET', 'account-setup': 'POST', 'account-login': 'POST', 'account-register': 'POST', 'account-logout': 'POST', 'account-password': 'POST', 'account-delete-intent': 'POST', 'account-delete': 'POST', 'user-feedback': 'POST', 'operator-feedback': 'GET', 'operator-feedback-resolve': 'POST', 'operator-feedback-delete': 'POST', 'user-code': 'POST', 'operator-users': 'GET', 'operator-invites': 'GET', 'operator-invite': 'POST', 'operator-revoke': 'POST', 'operator-delete': 'POST', 'operator-data': 'GET', 'operator-authorize': 'POST', 'operator-save': 'PUT' }
       const method = methods[action]
       if (method && request.method !== method) throw new HttpError(405, '请求方法不受支持。')
       if (request.method !== 'GET') {
@@ -152,7 +152,8 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
       const current = await control(), auth = current ? await actor(request, current.doc) : null
       if (action === 'account-status') {
         let needsSetup = false
-        if (auth?.user?.newRegistration) {
+        // v1.2 registrations predate newRegistration. Migrated reserved accounts are not new-user targets.
+        if (auth?.user && (auth.user.newRegistration || !['kiana', 'test'].includes(auth.user.normalized))) {
           const raw = await repo.read(auth.user.archiveKey)
           if (!raw) throw new HttpError(503, '用户档案不可用。')
           const archive = parseArchive(raw.data)
@@ -286,24 +287,34 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         const cleaned = await purge(auth.user)
         return response({ ok: true, cleanupPending: !cleaned }, 200, [accountCookie('', 0), ...clearModes()])
       }
-      if (action === 'user-feedback' || action === 'operator-feedback') {
-        if (action === 'operator-feedback') requireOperator(auth)
+      if (['user-feedback', 'operator-feedback', 'operator-feedback-resolve', 'operator-feedback-delete'].includes(action)) {
+        if (action !== 'user-feedback') requireOperator(auth)
         else if (!auth.user) throw new HttpError(403, '仅普通用户可以提交反馈。')
         const key = 'feedback-inbox-v1'
         const readInbox = async () => {
           const entry = await repo.read(key), raw = entry?.data
           if (entry && (!object(raw) || raw.version !== 1 || !Array.isArray(raw.messages) || raw.messages.length > 5000)) throw new HttpError(503, '反馈存储暂不可用。')
           const messages = (object(raw) ? raw.messages : []) as FeedbackMessage[]
-          if (messages.some(m => !object(m) || !uuid(m.id) || !uuid(m.accountId) || typeof m.username !== 'string' || typeof m.content !== 'string' || m.content.length > 4000 || typeof m.createdAt !== 'string' || !Number.isFinite(Date.parse(m.createdAt)))) throw new HttpError(503, '反馈存储暂不可用。')
+          if (messages.some(m => !object(m) || !uuid(m.id) || !uuid(m.accountId) || typeof m.username !== 'string' || typeof m.content !== 'string' || m.content.length > 4000 || typeof m.createdAt !== 'string' || !Number.isFinite(Date.parse(m.createdAt)) || m.resolved !== undefined && typeof m.resolved !== 'boolean')) throw new HttpError(503, '反馈存储暂不可用。')
           return { entry, messages }
         }
         if (action === 'operator-feedback') {
           const offset = Number(url.searchParams.get('offset') ?? 0)
           if (!Number.isSafeInteger(offset) || offset < 0 || offset > 5000) throw new HttpError(400, '反馈分页参数无效。')
-          const { messages } = await readInbox(), newest = [...messages].reverse()
-          return response({ messages: newest.slice(offset, offset + 50), next: offset + 50 < newest.length ? offset + 50 : null })
+          const { entry, messages } = await readInbox(), newest = [...messages].reverse()
+          return response({ messages: newest.slice(offset, offset + 50).map(m => ({ ...m, resolved: m.resolved === true })), next: offset + 50 < newest.length ? offset + 50 : null, revision: entry?.etag ?? null })
         }
         const body = await readBody(request)
+        if (action !== 'user-feedback') {
+          const { entry, messages } = await readInbox()
+          if (!uuid(body.id)) throw new HttpError(400, '反馈标识无效。')
+          if (!entry || body.revision !== entry.etag) throw new HttpError(409, '反馈列表已变化，请刷新后重试。')
+          if (!messages.some(m => m.id === body.id)) throw new HttpError(404, '反馈不存在或已删除。')
+          if (action === 'operator-feedback-delete' && body.confirmed !== true) throw new HttpError(400, '请确认永久删除这条反馈。')
+          const updated = action === 'operator-feedback-delete' ? messages.filter(m => m.id !== body.id) : messages.map(m => m.id === body.id ? { ...m, resolved: true } : m)
+          if (!(await repo.write(key, { version: 1, messages: updated }, entry.etag)).modified) throw new HttpError(409, '反馈列表已变化，请刷新后重试。')
+          return response({ ok: true })
+        }
         if (typeof body.content !== 'string' || !body.content.trim() || body.content.length > 4000) throw new HttpError(400, '反馈请输入1–4000字。')
         await rateLimit(`feedback:${auth.user!.id}`)
         const message: FeedbackMessage = { id: randomUUID(), accountId: auth.user!.id, username: auth.user!.username, createdAt: new Date(now()).toISOString(), content: body.content.trim() }

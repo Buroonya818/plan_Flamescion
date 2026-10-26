@@ -2,37 +2,37 @@
 
 更新时间：2026-10-26。
 
-## 当前状态
+## 当前状态与授权
 
-- **Phase15完成：1.3.0已推test／main并部署公网、只读核验通过**。
-- 用户授权：在test实现本轮七项、push test，验证通过后main及公网部署；不操作真实迁移、密码、业务数据，不启用账号层；无子agent授权。
-- 本轮从干净test `77b82ce`开始，保留origin/main所有者README提交；应用`76838ed`、合并`d27bce6`、发布前核验`1d8c4b0`已按顺序推test后main，未force。发布文档继续同步两分支，不再修改应用。
-- 生产1.3.0：部署`6adedbc712fbf8125a4b0835` ready，入口`index-WfuWAOIV.js`；账号enabled／initialized均true。所有者已在本会话外初始化；旧归档的“账号未启用／未迁移”不可当成当前事实。
-- 现有重要边界：生产库不做测试；保留已经启用／初始化的账号系统、现有账号与密码／查看保护，**不得关闭开关或重复初始化**。没有读取实际用户明细，不能据account-status宣称已逐用户核验真实迁移。
+- **Phase15.6 / 1.3.1：实现及隔离验证完成，待先test推送后main／公网发布**。
+- 从干净test `f968e3e`开始；本轮三项修正尚未提交／推送／部署。用户授权沿用test实现／验证／推送，再main及既有Netlify完整发布；无子agent授权。
+- 生产库不做测试，保留现有账号／密码／查看保护／账号开关，**不重复初始化或关闭账号层**。生产业务及凭据写入0，没有读取私人备份或实际用户明细，不冒称已逐用户核验真实迁移。
 
-## 本轮实际完成
+## 实际完成与变更
 
-- 已实际读取完整旧PLAN、STATE、AGENT与AGENT_LIMITS，核查主要前后端、配置、测试及文档。
-- 确定等待独立卡片、每专业选来源、Offer快照冻结／拒信删除；日期缺失不推测。反馈仅登录用户提交、服务端确定发送者；注销本人密码＋用户名＋双重确认。
-- 将截至1.2的长篇PLAN／STATE／README／验收／部署／维护／CHANGELOG归档至`docs/archive/`，根目录精简为现行指南。保留用户远端新增的Plan_Flamescion标题及琪亚娜引语，不触碰素材／私人备份。
-- 实现文件：`server/accounts*`反馈私箱与两阶段注销／清理重试；`AccountFeedback`／`AccountTools`／Gateway／OperatorConsole提供UI及首次引导。`dates`／`waiting`／domain／handler提供等待快照、严格备份和仅数字Offer投影；`WaitingPanel`独立卡片。`recommendations`／`RecommendationOptions`与customization配置网推选项并同步引用。Dashboard渐变、App接入、五语言phase15词典／指南／版本及对应单测／e2e／重启脚本齐备。
+- `RecommendationOptions`重构为受控`RecommendationFields`，接入`AdvancedAdmin`“网推多选项”页签；与其他页签共用草稿、保存／取消，移除App及平台档案的独立入口。改名／删除仍同步引用，无改动不写。
+- `AccountOnboarding`注册登录即刻弹出第一步，醒目常驻卡片；CTA走真实`AdminLogin`，成功后直接打开`ViewerPassword`。未完成时稍后／刷新／重登仍提醒；服务端兼容缺`newRegistration`的旧普通注册，保留迁移Kiana／test不重设。
+- `AccountFeedback`及`server/accounts.ts`增加解决／删除、状态及确认；仅operator可操作，校验method／同源JSON／预览禁写／ID／revision与CAS，旧状态按未解决，冲突失败不假更新。
+- 首轮发现的重复React key、无修改保存误写、首次密码设置后首个业务写入409均已修复并回归通过。`refreshCloudSecurity()`等待`useCloudData`非覆盖刷新安全版本再结束引导，保留业务冲突和草稿；**保留账号测试中先等待`.waiting-panel`再设置密码的竞态断言**。
+- 五语言、package／lock／网页版本已同步正式1.3.1。README、维护指南、CHANGELOG及当前ACCEPTANCE已更新，旧1.3.0验收归档。公开网页版本条目不加入平台维护细节。
 
-## 步骤清单
+## 本轮实际验证
 
-- [x] 15.1 文档精简／归档／索引与Excel脚本适配，22条核对通过。
-- [x] 15.2 反馈／强确认注销／首次引导及安全与浏览器回归。
-- [x] 15.3 等待／冻结／拒信移除／备份／Offer投影、渐变、网推配置及回归。
-- [x] 15.4 五语言、1.3.0版本、全套隔离回归、截图复核与安全审计。
-- [x] 15.5 提交推test→核验生产未变→main及完整部署→只读核验；结果回填当前文档。
+- 正式`npm test` **197/197**；`npm run build`含typecheck通过；JS `index-DOgyR-4m.js`600.80kB/gzip190.96kB，CSS `index-CjkBbwbj.css`。
+- 正式版本完整复跑：本地**57/57**、云端**14/14**、账号**13/13**，全部通过。已查看第一步桌面／德语320px、高级配置网推页签与反馈解决状态截图。
+- `test:accounts-preview`通过：高级网推配置及反馈解决／删除跨服务和浏览器重启保留；原凭据／进度／Offer29天快照／账号隔离及注销回归通过。
+- `test:cloud-build`、`test:cloud-proxy`、`test:preview`全部通过；启动器**13/13**，uv离线Excel原22条核对通过。
+- diff --check通过；Git候选**128文件／118文本**扫描无禁止私人路径／高置信凭据／冲突标记匹配（不是绝对无秘密保证）。未降低密码或安全断言；仅既有npm/Vite未来loader／主包>500kB警告。
 
-## 验证、暂停点与下一步
+## 生产只读基线
 
-- 最终`npm test` **193/193**通过（含正式版本一致性）；build/typecheck通过，`index-WfuWAOIV.js`587.96kB/gzip187.37kB，CSS`index-CSdIeiUA.css`。既有npm/Vite未来loader／>500kB警告仍在。
-- 完整浏览器本地**57/57**、云端**14/14**、账号**12/12**；正式版及最后颜色可读性修复后phase15专项**4/4**再次通过。已查看真实日历红绿白字计数、Offer29天卡片、德语320px等待弹窗及账号界面截图。
-- Function独立打包／静态安全、真实回环双Cookie代理、最终dist预览持久化、账号服务／浏览器两次重启（进度、Offer冻结、配置、反馈、注销）、启动器13/13与Excel22条均通过。
-- Git候选127路径／115文本无禁止私人路径及高置信凭据匹配；diff --check通过。不把该扫描称绝对无秘密保证。未降低密码强度／安全断言。
-- 发布前核对siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`、productionBranch=main／allowedBranches=[main]；test推送后旧生产部署`6ade30b7efdfaffe3d1c165b`与旧JS哈希、账号状态、匿名401保持。随后main快进并push成功，CLI完整生产部署`6adedbc712fbf8125a4b0835`成功live／ready。
-- 线上首页200、`index-WfuWAOIV.js`，SHA256 **889081d1bc478a94ef99f08afd50ceaf39645accb80a216b86044e0a8938c59e**与本地dist逐字节一致；账号enabled／initialized均true，匿名data401／反馈箱401、新写接口GET405，未对真实账号执行反馈、注销、迁移、改密或关闭保护。
-- 独立Edge320px只读验证登录页、v1.3.0已验证版本说明与无横溢／页面错误通过，已查看截图；拦截非GET/HEAD，实际生产写入0。没有真实登录或读取用户明细，隔离测试不冒称生产业务数据逐项验收。
-- 收尾只同步发布文档到main／test并返回test；无待开发／部署步骤。后续需新用户指令，恢复仍先读PLAN、STATE、AGENT、AGENT_LIMITS。生产原库／密码／账号开关保留，不重复初始化。
-- 活跃子agent／后台任务：无。未启停用户自管服务。
+- 仍1.3.0，最新published deploy `6adedc7d6a324cc60964031a`（会话外同版部署），入口`/assets/index-WfuWAOIV.js`；SHA256 **889081d1bc478a94ef99f08afd50ceaf39645accb80a216b86044e0a8938c59e**。
+- 目标siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`，生产main／allowedBranches=[main]；账号enabled／initialized均true、匿名完整data401。所有者已会话外启用，旧归档未启用描述不可当当前事实。
+
+## 未完成与下一步
+
+1. 提交并push test，重新只读核对生产deploy／入口／哈希／账号状态及匿名401未变。
+2. main快进并推送，`npx netlify-cli@latest deploy --prod --context production`完整前后端发布；只读核对生产资产等同dist、账号状态与401、新反馈管理GET405及正式1.3.1界面。
+3. 回填README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY／PLAN／STATE并同步main/test，返回test确认工作区干净。
+
+无阻塞或待确认；活跃子agent／后台任务：无。未启停用户自管服务。恢复先依次读取PLAN、STATE、AGENT、AGENT_LIMITS，再继续本节第一项；清单不构成额外授权。

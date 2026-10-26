@@ -344,6 +344,54 @@ describe('account-free, viewer-only sharing', () => {
 })
 
 describe('private user feedback', () => {
+  it('marks legacy feedback resolved and deletes only the confirmed record without changing sender, contents or another message', async () => {
+    const b = await active(), user = await b.login(), operator = await b.login('admin')
+    for (const content of ['keep-feedback', 'solve-feedback']) expect((await call(b.handler, 'user-feedback', 'POST', { content, resolved: true }, user)).status).toBe(201)
+    const inbox = await (await call(b.handler, 'operator-feedback', 'GET', undefined, operator)).json()
+    const message = inbox.messages[0]
+    expect(message.resolved).toBe(false)
+    const controlBefore = structuredClone(b.repo.entries.get(ACCOUNTS_KEY))
+    expect((await call(b.handler, 'operator-feedback-resolve', 'POST', { id: message.id, revision: inbox.revision }, operator)).status).toBe(200)
+    const resolved = await (await call(b.handler, 'operator-feedback', 'GET', undefined, operator)).json()
+    expect(resolved.messages[0]).toEqual({ ...message, resolved: true })
+    expect(resolved.messages[1].resolved).toBe(false)
+    expect((await call(b.handler, 'operator-feedback-delete', 'POST', { id: message.id, revision: resolved.revision }, operator)).status).toBe(400)
+    expect((await call(b.handler, 'operator-feedback-delete', 'POST', { id: message.id, revision: resolved.revision, confirmed: true }, operator)).status).toBe(200)
+    const after = await (await call(b.handler, 'operator-feedback', 'GET', undefined, operator)).json()
+    expect(after.messages).toEqual([inbox.messages[1]])
+    expect(b.repo.entries.get(ACCOUNTS_KEY)).toEqual(controlBefore)
+  })
+  it('rejects feedback management by ordinary users, anonymous or sharing cookies, bad sources, preview, methods and malformed IDs', async () => {
+    const b = await active(), user = await b.mode(await b.login()), operator = await b.login('admin')
+    await call(b.handler, 'user-feedback', 'POST', { content: 'protected-feedback' }, user)
+    const inbox = await (await call(b.handler, 'operator-feedback', 'GET', undefined, operator)).json()
+    for (const action of ['operator-feedback-resolve', 'operator-feedback-delete']) {
+      const body = { id: inbox.messages[0].id, revision: inbox.revision, confirmed: true }
+      expect((await call(b.handler, action, 'POST', body, user)).status).toBe(403)
+      expect((await call(b.handler, action, 'POST', body)).status).toBe(401)
+      expect((await call(b.handler, action, 'POST', body, `${SHARE_COOKIE}=${'a'.repeat(64)}`)).status).toBe(401)
+      expect((await call(b.handler, action, 'POST', body, operator, context, 'https://wrong.invalid')).status).toBe(403)
+      expect((await call(b.handler, action, 'POST', body, operator, { ...context, production: false })).status).toBe(403)
+      expect((await call(b.handler, action, 'GET', undefined, operator)).status).toBe(405)
+      expect((await call(b.handler, action, 'POST', { ...body, id: '../invalid' }, operator)).status).toBe(400)
+      expect((await call(b.handler, action, 'POST', { ...body, id: '00000000-0000-0000-0000-000000000000' }, operator)).status).toBe(404)
+      expect((await b.handler(new Request(`${SITE_ORIGIN}/api/cloud?action=${action}`, { method: 'POST', headers: { origin: SITE_ORIGIN, cookie: operator, 'content-type': 'text/plain' }, body: '{}' }), context)).status).toBe(415)
+    }
+    expect((await (await call(b.handler, 'operator-feedback', 'GET', undefined, operator)).json()).messages).toEqual(inbox.messages)
+  })
+  it('uses CAS for competing resolve/delete and preserves new feedback instead of overwriting it with a stale list', async () => {
+    const b = await active(), user = await b.login(), operator = await b.login('admin')
+    await call(b.handler, 'user-feedback', 'POST', { content: 'first-feedback' }, user)
+    let inbox = await (await call(b.handler, 'operator-feedback', 'GET', undefined, operator)).json()
+    await call(b.handler, 'user-feedback', 'POST', { content: 'concurrent-new-feedback' }, user)
+    expect((await call(b.handler, 'operator-feedback-resolve', 'POST', { id: inbox.messages[0].id, revision: inbox.revision }, operator)).status).toBe(409)
+    inbox = await (await call(b.handler, 'operator-feedback', 'GET', undefined, operator)).json()
+    expect(inbox.messages).toHaveLength(2)
+    const results = await Promise.all(['operator-feedback-resolve', 'operator-feedback-delete'].map(action => call(b.handler, action, 'POST', { id: inbox.messages[0].id, revision: inbox.revision, confirmed: true }, operator)))
+    expect(results.map(r => r.status).sort()).toEqual([200, 409])
+    const after = await (await call(b.handler, 'operator-feedback', 'GET', undefined, operator)).json()
+    expect(after.messages.some((m: { content: string }) => m.content === 'first-feedback')).toBe(true)
+  })
   it('derives sender from the account session, preserves concurrent messages and exposes only an admin inbox', async () => {
     const b = await active(), user = await b.login(), other = await b.login('test'), operator = await b.login('admin')
     const results = await Promise.all([user, other].map((cookie, n) => call(b.handler, 'user-feedback', 'POST', { content: `private-feedback-${n}`, username: 'admin', accountId: 'forged' }, cookie)))
@@ -446,6 +494,10 @@ describe('strong self-service account deletion', () => {
     const result = await call(b.handler, 'account-register', 'POST', { username: 'NeedsSetup', password: loginPassword, activationCode: activation.code })
     const account = cookieOf(result)
     expect((await (await call(b.handler, 'account-status', 'GET', undefined, account)).json()).account.needsSetup).toBe(true)
+    // Existing v1.2 registrations have no newRegistration flag. They must not silently miss first-use setup.
+    const entry = b.repo.entries.get(ACCOUNTS_KEY)!, raw = structuredClone(entry.data) as { users: { username: string; newRegistration?: boolean }[] }
+    delete raw.users.find(u => u.username === 'NeedsSetup')!.newRegistration
+    await b.repo.write(ACCOUNTS_KEY, raw, entry.etag)
     const fresh = await b.login('NeedsSetup'), admin = await b.mode(fresh, loginPassword)
     expect((await (await call(b.handler, 'account-status', 'GET', undefined, fresh)).json()).account.needsSetup).toBe(true)
     expect((await call(b.handler, 'detail-password', 'POST', { adminPassword: loginPassword, newPassword: viewingPassword }, admin)).status).toBe(200)

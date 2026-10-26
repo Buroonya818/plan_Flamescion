@@ -60,6 +60,11 @@ async function login(page, username) {
   await page.getByRole('button', { name: '登录', exact: true }).click()
   await expect(page.locator('tbody tr')).toHaveCount(22)
 }
+async function recommendationSettings(page) {
+  if (await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).count()) await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
+  else { page.once('dialog', dialog => dialog.accept()); await page.getByRole('button', { name: '高级管理员模式', exact: true }).click() }
+  await page.getByRole('dialog').getByRole('button', { name: '网推多选项', exact: true }).click()
+}
 try {
   await start()
   let page = await open()
@@ -83,9 +88,9 @@ try {
   await page.getByRole('dialog').getByRole('button', { name: 'Offer', exact: true }).click()
   await page.getByRole('dialog').getByLabel('录取日期', { exact: false }).fill('2026-09-30')
   await page.getByRole('dialog').getByRole('button', { name: '保存', exact: true }).click()
-  await page.getByRole('button', { name: '编辑网推选项', exact: true }).click()
+  await recommendationSettings(page)
   await page.getByRole('dialog').getByLabel('选项名称 1', { exact: true }).fill('isolated persistent option')
-  await page.getByRole('dialog').getByRole('button', { name: '保存选项', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '保存配置', exact: true }).click()
   await page.getByRole('button', { name: '意见反馈', exact: true }).click()
   await page.getByRole('dialog').getByLabel('反馈内容', { exact: true }).fill('isolated persistent feedback')
   await page.getByRole('dialog').getByRole('button', { name: '发送反馈', exact: true }).click()
@@ -94,7 +99,7 @@ try {
   await start(); page = await open(); await login(page, 'Kiana')
   await expect(page.getByTestId('row-program-001')).toContainText('isolated account persistence marker')
   await expect(page.getByTestId('waiting-program-001')).toContainText('Offer 用时 29 天')
-  await page.getByRole('button', { name: '编辑网推选项', exact: true }).click()
+  await recommendationSettings(page)
   await expect(page.getByRole('dialog').getByLabel('选项名称 1', { exact: true })).toHaveValue('isolated persistent option')
   await page.getByRole('dialog').getByRole('button', { name: '取消', exact: true }).click()
   await page.getByRole('button', { name: '退出账号', exact: true }).click()
@@ -114,7 +119,20 @@ try {
   await expect(page.locator('.feedback-message')).toContainText('isolated persistent feedback')
   await expect(page.locator('.account-user-row').filter({ hasText: /^test/ })).toHaveCount(0)
   await expect(page.locator('.account-user-row').filter({ hasText: /^Kiana/ })).toHaveCount(1)
-  console.log('PASS: isolated service/browser restarts preserve credentials, progress, frozen Offer waiting, custom options, private feedback and deletion. test was independent before self-deletion; admin and Kiana remain. No production API or daily profile used.')
+  await page.locator('.feedback-message').getByRole('button', { name: '已解决', exact: true }).click()
+  await expect(page.locator('.feedback-message .status-badge')).toHaveText('已解决')
+  await browser.close(); browser = null; await stop()
+  await start(); page = await open(); await loginAccount(page, 'admin')
+  await expect(page.locator('.feedback-message .status-badge')).toHaveText('已解决')
+  await expect(page.locator('.feedback-message').getByRole('button', { name: '已解决', exact: true })).toBeDisabled()
+  page.once('dialog', dialog => dialog.accept())
+  await page.locator('.feedback-message').getByRole('button', { name: '删除', exact: true }).click()
+  await expect(page.locator('.feedback-message')).toHaveCount(0)
+  await browser.close(); browser = null; await stop()
+  await start(); page = await open(); await loginAccount(page, 'admin')
+  await expect(page.locator('.feedback-inbox')).toContainText('暂无用户反馈')
+  await expect(page.locator('.feedback-message')).toHaveCount(0)
+  console.log('PASS: isolated service/browser restarts preserve credentials, progress, frozen Offer waiting, shared advanced recommendation settings, feedback resolution/deletion and account deletion. No production API or daily profile used.')
 } finally {
   await browser?.close(); await stop(); await rm(directory, { recursive: true, force: true })
 }

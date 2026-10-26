@@ -1,18 +1,19 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { cloudRequest } from '../lib/cloud'
+import { cloudRequest, refreshCloudSecurity } from '../lib/cloud'
 import { Localized } from '../lib/i18n'
 import { PasswordInput } from './PasswordInput'
 import { OperatorConsole } from './OperatorConsole'
 import { AccountDelete, AccountPassword } from './AccountTools'
 import { UserFeedback } from './AccountFeedback'
+import { AccountOnboarding } from './AccountOnboarding'
 
 interface Account { id?: string; username: string; role: 'user' | 'operator'; needsSetup?: boolean }
 interface Status { enabled: boolean; initialized?: boolean; setupAvailable?: boolean; account?: Account | null }
 export const AccountContext = createContext<Account | null>(null)
 export const useAccount = () => useContext(AccountContext)
 
-export function AccountGateway({ children, onReset, onLocal }: { children: ReactNode; onReset: () => void; onLocal?: () => void }) {
+export function AccountGateway({ children, onReset, onAdmin, onLocal }: { children: ReactNode; onReset: () => void; onAdmin: () => void; onLocal?: () => void }) {
   const [status, setStatus] = useState<Status | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -37,11 +38,12 @@ export function AccountGateway({ children, onReset, onLocal }: { children: React
   useEffect(() => {
     let active = true
     const read = () => { if (active) void refresh().catch(e => { if (active) setError(e.message) }) }
+    const securityRead = (event: Event) => { if (!(event instanceof CustomEvent && Array.isArray(event.detail?.pending))) read() }
     read()
     const timer = window.setInterval(read, 30000)
     window.addEventListener('focus', read)
-    window.addEventListener('flamescion-security-changed', read)
-    return () => { active = false; generation.current++; window.clearInterval(timer); window.removeEventListener('focus', read); window.removeEventListener('flamescion-security-changed', read) }
+    window.addEventListener('flamescion-security-changed', securityRead)
+    return () => { active = false; generation.current++; window.clearInterval(timer); window.removeEventListener('focus', read); window.removeEventListener('flamescion-security-changed', securityRead) }
     // The gateway is mounted only for the cloud channel. Refresh must not depend on App's render callback identity.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -67,7 +69,7 @@ export function AccountGateway({ children, onReset, onLocal }: { children: React
   if (status?.enabled === false) return <>{children}</>
   return <Localized>{status?.account ? <AccountContext.Provider value={status.account}>
     <div className="account-toolbar"><span data-verbatim>{status.account.username}</span>{status.account.role === 'user' && <><a className="button small" href={`?view=${encodeURIComponent(status.account.username)}`} target="_blank" rel="noopener noreferrer">只读分享</a><button className="button small" disabled={busy} onClick={() => setTool('feedback')}>意见反馈</button><button className="button small" disabled={busy} onClick={() => setChangePassword(true)}>修改登录密码</button><button className="button small danger-quiet" disabled={busy} onClick={() => setTool('delete')}>注销账号</button></>}<button className="button small" disabled={busy} onClick={() => void logout()}>退出账号</button>{error && <p className="form-error" role="alert">{error}</p>}</div>
-    {status.account.needsSetup && <aside className="account-onboarding cloud-warning" role="status"><strong>首次使用：请先进入管理员模式设置密码</strong><p>初始管理员模式密码与注册时的登录密码相同。进入后打开“设置查看密码”，设置独立查看密码，或明确确认关闭查看保护，才能使用完整查看与分享功能。登录密码和模式密码分别管理。</p></aside>}
+    {status.account.role === 'user' && status.account.needsSetup && <AccountOnboarding key={`onboarding-${status.account.id}`} onAdmin={onAdmin} onConfigured={async () => { await refreshCloudSecurity(); await refresh() }} />}
     {changePassword && status.account.role === 'user' && <AccountPassword onClose={() => setChangePassword(false)} onChanged={() => { setChangePassword(false); onReset(); void refresh().catch(e => setError(e.message)) }} />}
     {tool === 'feedback' && status.account.role === 'user' && <UserFeedback onClose={() => setTool(null)} />}
     {tool === 'delete' && status.account.role === 'user' && <AccountDelete username={status.account.username} onClose={() => setTool(null)} onDeleted={pending => { setTool(null); onReset(); setStatus({ ...status, account: null }); setNotice(pending ? '账号已禁用，所有访问已撤销；档案清理由管理员继续处理。' : '账号已永久注销。'); void refresh().catch(e => setError(e.message)) }} />}

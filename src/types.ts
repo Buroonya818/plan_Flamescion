@@ -93,4 +93,4 @@ export interface StatusFilter {
   status: string | null
 }
 
-export interface FeedbackMessage { id: string; accountId: string; username: string; createdAt: string; content: string }
+export interface FeedbackMessage { id: string; accountId: string; username: string; createdAt: string; content: string; resolved?: boolean }

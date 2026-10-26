@@ -40,10 +40,15 @@ export function useCloudData(mode: ViewMode, sharedUser?: string) {
     active.current = true
     void reload()
     const refresh = () => { if (document.visibilityState === 'visible') void reload(false) }
+    const security = (event: Event) => {
+      const pending = reload(false)
+      if (event instanceof CustomEvent && Array.isArray(event.detail?.pending)) event.detail.pending.push(pending)
+    }
     const timer = window.setInterval(refresh, 30000)
     window.addEventListener('focus', refresh)
     document.addEventListener('visibilitychange', refresh)
-    return () => { active.current = false; generation.current++; window.clearInterval(timer); window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh) }
+    window.addEventListener('flamescion-security-changed', security)
+    return () => { active.current = false; generation.current++; window.clearInterval(timer); window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); window.removeEventListener('flamescion-security-changed', security) }
   }, [reload])
 
   async function commit(next: AppData, _replace = false, _businessChange = true): Promise<boolean> {

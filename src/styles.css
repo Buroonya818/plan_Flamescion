@@ -404,7 +404,17 @@ html:not([lang^="zh"]) .status-badge, html:not([lang^="zh"]) .status-option { wh
 .feedback-message header { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; }
 .feedback-message time { font-size: 12px; color: #526277; }
 .feedback-message p { white-space: pre-wrap; }
-.configuration-toolbar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+.setup-callout { display: flex; align-items: center; gap: 20px; max-width: 1100px; padding: 24px; background: #eef4ff; border: 2px solid #486bfa; border-radius: 16px; color: #253968; }
+.setup-callout h2 { font-size: clamp(20px, 3vw, 28px); margin-bottom: 10px; overflow-wrap: anywhere; }
+.setup-callout p { margin-bottom: 16px; line-height: 1.7; }
+.setup-step-number { display: inline-grid; place-items: center; flex: 0 0 64px; width: 64px; height: 64px; border-radius: 18px; background: #486bfa; color: white; font-size: 28px; font-weight: 800; }
+.setup-welcome { display: grid; gap: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+.setup-welcome .setup-step-number { margin: 0 auto; }
+.setup-lead { font-size: 18px; font-weight: 700; text-align: center; color: #253968; }
+.setup-welcome ol { margin: 0; padding-left: 22px; }
+.setup-callout .button { white-space: normal; max-width: 100%; }
+.feedback-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback-actions .status-badge { margin-right: auto; }
 .waiting-panel { margin-top: 20px; padding: 24px; }
 .waiting-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
 .waiting-card { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #dbe5ef; border-radius: 12px; overflow-wrap: anywhere; }
@@ -425,6 +435,8 @@ html:not([lang^="zh"]) .status-badge, html:not([lang^="zh"]) .status-option { wh
   .waiting-panel { padding: 16px; }
   .waiting-panel .section-heading { flex-wrap: wrap; gap: 10px; }
   .account-onboarding { margin: 10px; }
+  .setup-callout { align-items: flex-start; padding: 18px; gap: 12px; }
+  .setup-callout .setup-step-number { flex-basis: 42px; width: 42px; height: 42px; font-size: 21px; border-radius: 12px; }
   .recommendation-option-row { flex-direction: column; align-items: stretch; }
   .recommendation-option-row > button { align-self: flex-end; }
   .modal-footer { flex-wrap: wrap; }

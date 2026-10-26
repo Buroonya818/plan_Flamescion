@@ -1,4 +1,29 @@
 const rows = `
+网推多选项|Recommendation items|推薦の複数選択項目|Empfehlungselemente
+第一步：进入管理员模式设置密码|Step 1: open Administrator mode to set up passwords|ステップ1：管理者モードでパスワードを設定|Schritt 1: Passwörter im Administratormodus einrichten
+请先完成密码设置，再使用完整的查看与分享功能。|Set up passwords first to use full viewing and sharing.|閲覧・共有をすべて使う前にパスワードを設定してください。|Zuerst Passwörter einrichten, um alle Lese- und Freigabefunktionen zu nutzen.
+立即进入管理员模式|Open Administrator mode now|今すぐ管理者モードへ|Jetzt Administratormodus öffnen
+欢迎使用！开始之前，请先完成密码设置。|Welcome! Set up your passwords before getting started.|ようこそ！利用前にパスワードを設定してください。|Willkommen! Richte zuerst deine Passwörter ein.
+新注册账号的初始管理员模式密码与注册时的登录密码相同；若已修改，请使用当前管理员密码。|For new accounts, the initial mode password is the login password chosen at registration. If changed, use the current administrator password.|新規アカウントの管理者モード初期パスワードは登録時のログインパスワードです。変更済みなら現在の管理者パスワードを使ってください。|Bei neuen Konten ist das anfängliche Moduspasswort das bei der Registrierung gewählte Loginpasswort. Nach einer Änderung das aktuelle Adminpasswort verwenden.
+进入管理员模式，验证管理员密码。|Open Administrator mode and verify its password.|管理者モードで管理者パスワードを確認します。|Administratormodus öffnen und dessen Passwort prüfen.
+设置独立查看密码，或明确确认关闭查看保护。|Set a separate viewer password, or explicitly confirm disabling viewing protection.|専用閲覧パスワードを設定するか、保護解除を明示的に確認します。|Eigenes Lesepasswort setzen oder das Abschalten des Leseschutzes ausdrücklich bestätigen.
+完成后开始添加专业、查看与分享申请。|Then add programs, view and share your applications.|設定後、専攻の追加・出願の閲覧・共有を始められます。|Danach Studiengänge hinzufügen und Bewerbungen ansehen oder teilen.
+稍后设置|Set up later|後で設定|Später einrichten
+可在“高级管理员配置 → 网推多选项”中新增、改名或删除选项。|Add, rename or delete items under Advanced settings → Recommendation items.|高度な管理者設定 → 推薦の複数選択項目で追加・改名・削除できます。|Elemente unter Erweiterte Einstellungen → Empfehlungselemente hinzufügen, umbenennen oder löschen.
+已解决|Resolved|解決済み|Erledigt
+待处理|Pending|未対応|Offen
+删除|Delete|削除|Löschen
+永久删除这条用户反馈？此操作无法撤销。|Permanently delete this feedback? This cannot be undone.|このご意見を完全に削除しますか？元に戻せません。|Dieses Feedback endgültig löschen? Dies kann nicht rückgängig gemacht werden.
+反馈处理失败，请刷新后重试。|Could not update feedback. Refresh and retry.|ご意見を更新できません。再読込して再試行してください。|Feedback konnte nicht aktualisiert werden. Aktualisieren und erneut versuchen.
+反馈列表已变化，请刷新后重试。|Feedback has changed. Refresh and retry.|ご意見一覧が変更されました。再読込して再試行してください。|Feedbackliste geändert. Aktualisieren und erneut versuchen.
+反馈标识无效。|Invalid feedback ID.|ご意見IDが無効です。|Ungültige Feedback-ID.
+反馈不存在或已删除。|Feedback not found or already deleted.|ご意見が存在しないか削除済みです。|Feedback nicht gefunden oder bereits gelöscht.
+请确认永久删除这条反馈。|Confirm permanent deletion of this feedback.|ご意見の完全削除を確認してください。|Endgültiges Löschen dieses Feedbacks bestätigen.
+首次使用引导与高级配置整合|First-use guidance and unified advanced settings|初回ガイドと高度な設定の統合|Erststart-Anleitung und gebündelte Einstellungen
+网推多选项整合到高级管理员配置，与院校、标签和档位共用草稿、保存与取消。|Recommendation items now share one advanced-settings draft, save and cancel flow with programs, tags and levels.|推薦の選択肢を高度な管理者設定に統合し、専攻・タグ・段階と下書き、保存、キャンセルを共用します。|Empfehlungselemente sind in die erweiterten Einstellungen integriert und teilen Entwurf, Speichern und Abbrechen mit Studiengängen, Tags und Stufen.
+首次注册并登录后立即显示第一步密码设置引导，可直接验证管理员密码并进入设置。|A first-step password setup dialog opens immediately after registration and sign-in, with a direct path through administrator password verification.|登録・ログイン直後にパスワード設定の初回ガイドを表示し、管理者パスワード確認から直接設定へ進めます。|Direkt nach Registrierung und Anmeldung erscheint die Passwortanleitung mit direktem Weg über die Adminpasswortprüfung zu den Einstellungen.
+高级管理员配置的“网推多选项”可新增、改名或删除缺少项；与其他页签共用草稿，点击“保存配置”统一生效，取消不保存。|Add, rename or delete recommendation items in the advanced-settings tab. All tabs share one draft; Save settings applies everything and Cancel changes nothing.|高度な管理者設定の推薦項目で追加・改名・削除できます。全タブで下書きを共用し、設定保存で一括反映、キャンセルで破棄します。|Empfehlungselemente im entsprechenden Tab der erweiterten Einstellungen hinzufügen, umbenennen oder löschen. Alle Tabs teilen einen Entwurf; Einstellungen speichern übernimmt alles, Abbrechen verwirft alles.
+首次注册并登录时会立即弹出“第一步：进入管理员模式设置密码”。点击立即进入并验证管理密码后设置查看密码；稍后设置或刷新不会清除尚未完成的引导。|After registration and sign-in, the first-step password dialog opens immediately. Open Administrator mode, verify its password and set a viewer password. Deferring or refreshing does not complete the setup.|登録・ログイン直後に初回パスワード設定を表示します。管理者モードでパスワードを確認して閲覧パスワードを設定します。後回しや再読込では完了になりません。|Nach Registrierung und Anmeldung öffnet sich sofort die Passwortanleitung. Administratormodus öffnen, Passwort prüfen und Lesepasswort setzen. Aufschieben oder Neuladen schließt die Einrichtung nicht ab.
 意见反馈|Feedback|ご意見|Feedback
 反馈内容|Feedback message|ご意見の内容|Feedbacktext
 发送反馈|Send feedback|送信|Feedback senden

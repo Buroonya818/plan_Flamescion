@@ -4,6 +4,12 @@ import type { AppData } from '../types'
 export const CLOUD_SITE = 'https://kiana-planflamescion-applymaster.netlify.app'
 export const CHANNEL_KEY = 'flamescion.storage-channel.v1'
 export const isLoopback = () => ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname)
+/** Wait for mounted cloud stores to refresh credential-only revisions before closing setup. */
+export async function refreshCloudSecurity() {
+  const pending: Promise<void>[] = []
+  window.dispatchEvent(new CustomEvent('flamescion-security-changed', { detail: { pending } }))
+  await Promise.all(pending)
+}
 export function initialCloudMode(): boolean {
   if (!isLoopback()) return true
   try { return localStorage.getItem(CHANNEL_KEY) === 'cloud' } catch { return false }

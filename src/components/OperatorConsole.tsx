@@ -11,7 +11,6 @@ import { GlobalTasks, Overview } from './Dashboard'
 import { tasksFor } from '../lib/domain'
 import { FeedbackInbox } from './AccountFeedback'
 import { WaitingPanel } from './WaitingPanel'
-import { RecommendationOptions } from './RecommendationOptions'
 
 interface User { id: string; username: string; cleanupPending?: boolean }
 interface Invitation { id: string; expires: number; maxUses: number; used: number; revoked: boolean }
@@ -65,7 +64,6 @@ function SupportArchive({ user, onBack }: { user: User; onBack: () => void }) {
   const [deadline, setDeadline] = useState(0)
   const [sort, setSort] = useState<SortMode>('serial')
   const [advanced, setAdvanced] = useState(false)
-  const [recommendation, setRecommendation] = useState(false)
   const [editor, setEditor] = useState<{ id: string; stage: StageKey } | null>(null)
   async function reload() {
     const result = await cloudRequest<Snapshot>('operator-data', 'GET', undefined, { accountId: user.id })
@@ -103,11 +101,9 @@ function SupportArchive({ user, onBack }: { user: User; onBack: () => void }) {
       <Overview programs={data.programs} tasks={tasksFor(data.programs, data.customization)} />
       <WaitingPanel data={data} readOnly={!editable} disabled={busy} onSave={save} />
       {editable && <button className="button" disabled={busy} onClick={() => setAdvanced(true)}>编辑院校与配置</button>}
-      {editable && <button className="button" disabled={busy} onClick={() => setRecommendation(true)}>编辑网推选项</button>}
       <ProgramTable programs={data.programs} pinnedIds={data.pinnedIds} sortMode={sort} readOnly={!editable} filter={null} highlighted={null} onSort={async value => { setSort(value) }} onPins={async pinnedIds => { await save({ ...data, pinnedIds }) }} onClearFilter={() => {}} onEdit={(id, stage) => setEditor({ id, stage })} />
       <GlobalTasks data={data} readOnly={!editable} onToggle={async (key, value) => { await save({ ...data, globals: { ...data.globals, [key]: value } }) }} />
       {advanced && <AdvancedAdmin data={data} disabled={!editable} onSave={save} onClose={() => setAdvanced(false)} />}
-      {recommendation && <RecommendationOptions data={data} disabled={!editable} onSave={save} onClose={() => setRecommendation(false)} />}
       {editor && target && <ProgressEditor key={`${editor.id}-${editor.stage}`} program={target} stage={editor.stage} readOnly={!editable} onClose={() => setEditor(null)} onSave={async (progress: Progress) => save(updateProgress(data, editor.id, editor.stage, progress))} />}
     </CustomizationContext.Provider>}
   </main></Localized>

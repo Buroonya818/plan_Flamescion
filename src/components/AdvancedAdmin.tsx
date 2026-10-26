@@ -1,14 +1,17 @@
 import { useState } from 'react'
 import { GLOBAL_TASKS, STAGES } from '../data/stages'
-import { configFor, contrast, customId, extended, TONE_COLORS } from '../lib/customization'
+import { configFor, contrast, customId, extended, recommendationItems, TONE_COLORS } from '../lib/customization'
 import { createProgram, parseBackup } from '../lib/domain'
 import type { AppData, GlobalKey, ProgramInfo, StageKey, StatusOption } from '../types'
 import { Modal } from './Modal'
 import { tr } from '../lib/i18n'
+import { RecommendationFields } from './RecommendationFields'
+import { configureRecommendations } from '../lib/recommendations'
 
 export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { data: AppData; onSave: (data: AppData) => Promise<boolean>; onClose: () => void; disabled?: boolean }) {
   const [draft, setDraft] = useState(() => extended(data))
-  const [tab, setTab] = useState<'programs' | 'tags' | 'levels'>('programs')
+  const [tab, setTab] = useState<'programs' | 'tags' | 'levels' | 'recommendation'>('programs')
+  const [recommendations, setRecommendations] = useState(() => recommendationItems(data.customization).map(value => ({ id: value, previous: value as string | null, value })))
   const [editing, setEditing] = useState<ProgramInfo | null>(null)
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
@@ -40,9 +43,13 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
   async function save() {
     if (disabled) return
     if (editing) { setError('请先保留或取消当前专业编辑。'); return }
-    if (JSON.stringify(draft) === JSON.stringify(extended(data))) { onClose(); return }
     setSaving(true); setError('')
-    try { const next = parseBackup(draft); if (await onSave(next)) onClose(); else setError('配置未保存，草稿已保留。请检查页面存储提示。') }
+    try {
+      const configured = configureRecommendations(draft, recommendations)
+      if (JSON.stringify(configured) === JSON.stringify(extended(data))) { onClose(); return }
+      const next = parseBackup(configured)
+      if (await onSave(next)) onClose(); else setError('配置未保存，草稿已保留。请检查页面存储提示。')
+    }
     catch (e) { setError(e instanceof Error ? e.message : '标签配置格式无效。') }
     finally { setSaving(false) }
   }
@@ -50,8 +57,9 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
     <p className="readonly-caption">当前为配置草稿，点击保存配置后统一生效；取消不会改变存档。建议先导出备份。</p>
     {disabled && <p className="cloud-warning">授权已到期，草稿保留为只读，请复制需要的内容后重新获取授权。</p>}
     <fieldset className="editor-fieldset" disabled={saving || disabled}>
-      <div className="advanced-tabs">{([['programs', '院校 / 专业'], ['tags', '难度 / 优先度标签'], ['levels', '进度档位与颜色']] as const).map(([key, label]) => <button type="button" className={`button ${tab === key ? 'primary' : ''}`} key={key} onClick={() => setTab(key)}>{label}</button>)}</div>
+      <div className="advanced-tabs">{([['programs', '院校 / 专业'], ['tags', '难度 / 优先度标签'], ['levels', '进度档位与颜色'], ['recommendation', '网推多选项']] as const).map(([key, label]) => <button type="button" className={`button ${tab === key ? 'primary' : ''}`} key={key} onClick={() => setTab(key)}>{label}</button>)}</div>
       <div className="advanced-body">
+        {tab === 'recommendation' && <RecommendationFields data={draft} items={recommendations} onChange={setRecommendations} />}
         {tab === 'programs' && <>
           <button className="button primary" onClick={newProgram} disabled={!!editing}>新增院校 / 专业</button>
           {editing && <div className="advanced-program-form">
