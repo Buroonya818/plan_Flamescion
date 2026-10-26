@@ -46,7 +46,6 @@ export function TaskCalendar({ tasks, programs, onOpen, readOnly = false }: { ta
         return <button key={day.date} data-testid={`day-${day.date}`} aria-label={`${day.date}，${count} 个待办任务`} title={count ? tr(urgency.label) : undefined} style={count ? { backgroundColor: urgency.background, borderColor: urgency.color } : undefined} aria-current={day.date === today ? 'date' : undefined} className={`calendar-day ${day.inMonth ? '' : 'outside-month'} ${day.date === today ? 'is-today' : ''} ${count ? 'has-tasks' : ''}`} onClick={() => setSelectedDate(day.date)}><span>{day.day}</span>{count > 0 && <strong className="task-count" style={{ backgroundColor: urgency.color, borderColor: urgency.color, color: '#FFFFFF' }}>{count}</strong>}</button>
       })}</div>
       <div className="calendar-legend"><span><i className="legend-dot" />数字 = 当天未完成任务数</span><span>{tasks.length ? `已安排 ${tasks.length} 项待办` : '设置计划日期，待办会出现在这里'}</span></div>
-      <p className="calendar-urgency-key"><i aria-hidden="true" />红：逾期／今天 → 黄：临近 → 绿：14天及以后</p>
     </div>
     {selectedDate && <Modal title={`${selectedDate} · 待办任务`} onClose={() => setSelectedDate(null)}>
       <p className="day-intro">{dayTasks.length ? `共 ${dayTasks.length} 项未完成任务，点击可${tr(readOnly ? '查看' : '编辑')}对应进度。` : '这一天没有已安排的未完成任务。'}</p>

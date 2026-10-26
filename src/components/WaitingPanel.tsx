@@ -4,6 +4,7 @@ import { localDate } from '../lib/dates'
 import { selectWaiting, WAITING_SOURCES, waitingResult } from '../lib/waiting'
 import { currentLocale, Localized, tf, tr } from '../lib/i18n'
 import { Modal } from './Modal'
+import { MarqueeText } from './MarqueeText'
 
 /** Refresh civil-day counts even when a workspace stays open past midnight. */
 export function useToday() {
@@ -40,11 +41,11 @@ export function WaitingPanel({ data, onSave, readOnly = false, disabled = false 
     catch (failure) { setError(failure instanceof Error ? failure.message : '等待设置保存失败。') }
     finally { setSaving(false) }
   }
-  return <Localized><section className="panel waiting-panel" aria-labelledby="waiting-heading"><div className="section-heading"><h2 id="waiting-heading">等待与 Offer 用时</h2>{!readOnly && <button className="button small" disabled={disabled || !candidates.length} onClick={() => { choose(candidates[0]); setConfigure(true) }}>设置等待起点</button>}</div>
+  return <Localized><section className="panel waiting-panel" aria-labelledby="waiting-heading"><div className="section-heading"><h2 id="waiting-heading">美好即将抵达......</h2>{!readOnly && <button className="button small" disabled={disabled || !candidates.length} onClick={() => { choose(candidates[0]); setConfigure(true) }}>设置等待起点</button>}</div>
     <p className="field-hint">按每个专业选定环节的日期计时；Offer 后冻结，拒信不显示。</p>
     {tracked.length ? <div className="waiting-grid">{tracked.map(program => {
       const result = waitingResult(program, today)!
-      return <article className="waiting-card" key={program.id} data-testid={`waiting-${program.id}`}><strong data-verbatim>{program.school} · {program.nameZh}</strong><WaitingLabel program={program} today={today} /><small>{WAITING_SOURCES.find(s => s.value === program.waiting!.source)!.label} · <time>{result.start || tr('起点日期未设置')}</time>{result.offer && result.end && <> → <time>{result.end}</time></>}</small>{result.recorded && <small>结束日期为标记 Offer 当天，不代表实际录取日期。</small>}{!readOnly && <button className="text-button" disabled={disabled} aria-label={`${tr('调整等待起点')} ${program.serial}`} onClick={() => { choose(program); setConfigure(true) }}>调整等待起点</button>}</article>
+      return <article className="waiting-card" key={program.id} data-testid={`waiting-${program.id}`}><strong className="waiting-name"><MarqueeText focusable text={`${program.school} · ${currentLocale().startsWith('zh') || !program.nameEn ? program.nameZh : program.nameEn}`} /></strong><WaitingLabel program={program} today={today} /><small>{WAITING_SOURCES.find(s => s.value === program.waiting!.source)!.label} · <time>{result.start || tr('起点日期未设置')}</time>{result.offer && result.end && <> → <time>{result.end}</time></>}</small>{result.recorded && <small>结束日期为标记 Offer 当天，不代表实际录取日期。</small>}{!readOnly && <button className="text-button" disabled={disabled} aria-label={`${tr('调整等待起点')} ${program.serial}`} onClick={() => { choose(program); setConfigure(true) }}>调整等待起点</button>}</article>
     })}</div> : <p className="waiting-empty">尚未设置等待起点。</p>}
     {configure && !readOnly && <Modal title="设置等待起点" onClose={() => { if (!saving) setConfigure(false) }}><form className="cloud-tool-form" onSubmit={event => { event.preventDefault(); void save() }}>
       <fieldset className="editor-fieldset" disabled={saving || disabled}>

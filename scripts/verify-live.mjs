@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFile, mkdir } from 'node:fs/promises'
+import { chromium } from '@playwright/test'
+
+// Deliberately read-only: no real account, cookies, credentials or business record is used.
+const origin = 'https://kiana-planflamescion-applymaster.netlify.app'
+const matchDist = process.argv.includes('--match-dist')
+const sha = value => createHash('sha256').update(value).digest('hex')
+async function get(path) { return fetch(`${origin}${path}`, { signal: AbortSignal.timeout(30000), cache: 'no-store' }) }
+const home = await get('/'); assert.equal(home.status, 200)
+const html = await home.text()
+const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"\s]+\.(?:js|css))"/g)].map(m => m[1])
+assert(assets.some(a => a.endsWith('.js')) && assets.some(a => a.endsWith('.css')))
+for (const path of assets) {
+  const response = await get(path); assert.equal(response.status, 200)
+  const bytes = Buffer.from(await response.arrayBuffer())
+  if (matchDist) assert.equal(sha(bytes), sha(await readFile(`dist${path}`)))
+  console.log(`${path} SHA256 ${sha(bytes)}${matchDist ? ' MATCHES DIST' : ''}`)
+}
+const statusResponse = await get('/api/cloud?action=account-status')
+assert.equal(statusResponse.status, 200)
+const status = await statusResponse.json()
+assert.equal(status.enabled, true); assert.equal(status.initialized, true); assert.equal(status.account, null)
+assert.equal((await get('/api/cloud?action=data')).status, 401)
+assert.equal((await get('/api/cloud?action=operator-feedback')).status, 401)
+console.log('Account enabled/initialized true; anonymous data and feedback 401.')
+
+const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge' })
+try {
+  const page = await browser.newPage({ viewport: { width: 320, height: 900 } })
+  const errors = [], writes = []
+  page.on('pageerror', error => errors.push(error.message))
+  await page.route('**/*', route => {
+    if (!['GET', 'HEAD'].includes(route.request().method())) { writes.push(route.request().method()); return route.abort() }
+    return route.continue()
+  })
+  await page.goto(origin)
+  await page.getByRole('heading', { name: '账号登录', exact: true }).waitFor()
+  const { version } = JSON.parse(await readFile('package.json', 'utf8'))
+  if (matchDist) await page.getByRole('button', { name: '版本更新说明', exact: true }).filter({ hasText: `v${version}` }).waitFor()
+  for (const [locale, notes] of [['zh-CN', '版本更新说明'], ['de', 'Versionshinweise']]) {
+    await page.getByLabel('Language / 语言').selectOption(locale)
+    await page.getByRole('button', { name: notes, exact: true }).click()
+    if (matchDist) await page.getByRole('dialog').getByRole('heading', { name: `v${version}`, exact: true }).waitFor()
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+    assert(await page.getByRole('dialog').evaluate(el => el.scrollWidth <= el.clientWidth))
+    if (locale === 'de') {
+      await mkdir('test-results', { recursive: true })
+      await page.screenshot({ path: `test-results/live-${matchDist ? version : 'baseline'}.png` })
+    }
+    await page.keyboard.press('Escape')
+  }
+  assert.deepEqual(errors, []); assert.deepEqual(writes, [])
+  console.log('Read-only Edge: login, release notes, Chinese/German 320px, no page errors; write attempts 0.')
+} finally { await browser.close() }

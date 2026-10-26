@@ -61,7 +61,7 @@ function LocalModeSelector({ onSelect, onCloud }: { onSelect: (mode: ViewMode) =
     finally { setBusy(false) }
   }
 
-  return <main className="mode-page"><section className="mode-panel panel" aria-labelledby="mode-title">
+  return <main className="mode-page mode-selection-page"><section className="mode-panel panel" aria-labelledby="mode-title">
     <div className="mode-brand"><Icon name="plane" size={32} /><span>FLAMESCION</span></div>
     <span className="eyebrow">{tr('一段新的旅程，从这里开始')}</span><h1 id="mode-title">{tr('选择查看模式')}</h1><p className="mode-intro">{tr('按你需要的方式，查看每一份申请的进展。')}</p>
     {loginMode === null ? <div className="mode-options">

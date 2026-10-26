@@ -33,7 +33,7 @@ export function ShareModeSelector({ username, onSelect }: { username: string; on
     catch (failure) { setError(failure instanceof Error ? failure.message : '云端登录失败。') }
     finally { setBusy(false) }
   }
-  return <Localized><main className="mode-page"><section className="mode-panel panel">
+  return <Localized><main className="mode-page mode-selection-page"><section className="mode-panel panel">
     <div className="mode-brand"><Icon name="plane" size={32} /><span>FLAMESCION</span></div><p className="shared-user" data-verbatim>{status?.username ?? username}</p><h1>选择查看模式</h1><p className="information-intro">只读分享 · 无需账号登录</p>
     {login ? <form className="login-form" onSubmit={event => { event.preventDefault(); void verify() }}>
       <h2>详细模式登录</h2><p>使用独立查看密码，只能读取详细信息，不授予编辑权限。</p>

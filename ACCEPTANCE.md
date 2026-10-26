@@ -1,32 +1,25 @@
 # 本轮验收与发布
 
-Phase15.6 / 1.3.1，2026-10-26。**全部隔离验证、test→main推送、完整生产部署及线上只读核验通过**。1.3.0验证见[归档](docs/archive/ACCEPTANCE-1.3.0.md)。
+Phase16.1 / 1.3.2，2026-10-26。**隔离验证已通过；待test推送、生产未变核查、main及完整部署**。上版见[1.3.1验收](docs/archive/ACCEPTANCE-1.3.1.md)。宠物实验是后续仅test批次，不在本次正式发布中。
 
-| 验证 | 本轮结果 |
+| 验证 | 结果 |
 |---|---|
-| 高级配置整合网推选项 | 统一草稿跨页签保留、保存／取消、增删改引用迁移、无改动不写均通过；独立入口已移除 |
-| 首次密码强引导 | 注册登录即刻弹窗，真实管理密码校验后直接进入设置；稍后／刷新／重登及旧注册账号兼容通过；旧revision先加载后配置并立即新增专业通过 |
-| 反馈解决／删除 | 状态持久化、确认／取消删除、失败不假更新、CAS冲突保护及身份／来源／预览／方法／ID校验通过 |
-| 本地／云端／账号浏览器 | 57/57、14/14、13/13全部通过；五语言320px无横溢，已查看第一步弹窗、高级配置页签及解决状态截图 |
-| 服务及浏览器重启持久化 | 通过；高级配置网推、反馈解决／删除跨重启保留，原凭据／进度／Offer快照／账号隔离／注销回归通过 |
-| 正式单测／构建 | 1.3.1单测197/197、build/typecheck通过；index-DOgyR-4m.js 600.80kB/gzip190.96kB，index-CjkBbwbj.css |
-| Function／代理／dist预览／启动器／Excel | 全部通过；独立Function打包及静态安全、真实双Cookie回环代理、最终dist重开持久化、启动器13/13、Excel22条 |
-| diff及敏感内容检查 | diff --check通过；128候选文件／118文本无禁止私人路径、高置信凭据或冲突标记匹配，不作绝对无秘密保证 |
-| test推送与生产未变 | 应用2ef88f9已push test；再次核验生产deploy／旧入口和哈希、账号状态及匿名401均保持 |
-| main及完整发布 | 发布前核验8c8a524先推test，main快进并推送；完整Production部署6adeec485712ecff7c0c8151 live／ready |
-| 线上只读核验 | 首页200，JS／CSS与dist逐字节一致，账号true／true、匿名data401／反馈箱401，新resolve/delete GET405；独立Edge320px简中／德语登录页和正式版本说明正常，无横溢／页面错误 |
+| 模式位置 | 离线／云端／分享卡片桌面上移24px，手机8px；三类入口及德语320px测试通过 |
+| 等待／专业名称 | 标题改为“美好即将抵达......”；长名称单行按溢出中速往返滚动，悬停／键盘焦点暂停；专业列230px／手机160px，保留完整原文／详情；减少动态时禁用动画、可手动滚动 |
+| 日历 | 删除红黄绿说明长句，保留任务计数、日期紧张度标题与任务详情，原计数及完成回归通过 |
+| 单测／构建 | 197/197；build/typecheck通过，JS index-CafOSreC.js 603.70kB/gzip192.33kB，CSS index--fbumSg6.css |
+| 浏览器 | 本地61/61（新增4项）、云端14/14、账号13/13；云端首轮虽断言14项全通过但命令收尾超时，已以更长超时完整复跑正常退出 |
+| 重启／预览 | test:accounts-preview、test:preview均通过，原凭据／进度／等待冻结／配置／反馈与账号注销跨服务及浏览器重启保留 |
+| 后端及启动 | test:cloud-build、test:cloud-proxy通过；启动器13/13；uv Excel核对22条通过 |
+| 可视核查 | 已查看phase161-waiting、phase161-table-de-mobile、phase161-mode-de-mobile截图；无页面横溢 |
 
-## 发布证据
+## 发布前只读基线
 
-- 应用`2ef88f9`、发布前核验`8c8a524`先push test，再main快进并push，无force；完整dist及planner Function同次发布。
-- 生产入口`/assets/index-DOgyR-4m.js`，SHA256 **45167a4286f7416114b7426b9f106af24349fc0b8be44229da54f8397ae26d7b**与本地一致，CSS `index-CjkBbwbj.css`同样匹配。
-- 新反馈管理接口只用GET验证405，不提交真实反馈、执行解决或删除；匿名私有data／反馈箱均401。
-- 线上浏览器只允许GET/HEAD，未尝试写入；v1.3.1已验证条目、两项公开说明与320px布局正常，已查看`test-results/phase156-live-version.png`。没有真实账号登录，真实新用户引导及反馈操作由隔离测试覆盖，不冒称已操作生产数据验收。
+- 现有siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`，生产分支main，allowedBranches=[main]。
+- 实际published deploy `6adeed2c551c6dc498214aed` ready（会话外同版部署）。旧JS `/assets/index-DOgyR-4m.js` SHA256 `45167a4286f7416114b7426b9f106af24349fc0b8be44229da54f8397ae26d7b`；旧CSS `/assets/index-CjkBbwbj.css` SHA256 `761353e3b63530a0ca96c9a14a64c40fb7a8692d69f24aa41cb5acbb28f09943`。
+- `node scripts/verify-live.mjs`通过：首页200、账号enabled／initialized=true，匿名data／反馈401，独立Edge简中／德语320px账号登录及版本弹窗正常，页面错误／写入尝试0。
+- 不使用生产库测试，不登录真实账号或读取真实明细，不初始化／迁移、不改原密码／保护／账号开关。Pets用户原文件及其他未跟踪私人文件不提交本批。
 
-## 生产只读基线与边界
+## 待完成
 
-- 发布前生产1.3.0：入口`/assets/index-WfuWAOIV.js`，SHA256 `889081d1bc478a94ef99f08afd50ceaf39645accb80a216b86044e0a8938c59e`；最新published deploy `6adedc7d6a324cc60964031a`（会话外同版部署）。
-- siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`；生产分支main、allowedBranches=[main]。账号enabled／initialized均true，匿名完整data401。
-- 保留现有云库、账号、密码与查看保护，不重复初始化。生产业务／凭据写入0，不在生产注册、反馈或删除测试数据，不读取私人备份／真实用户明细。
-
-首轮发现并修复重复React key、无修改误写及首次密码设置后的revision竞态；最终三套浏览器均通过。既有npm配置／Vite未来loader／主包>500kB警告不作新问题，也未降低密码或安全断言。实际命令与后续证据见`STATE.md`。
+暂存及敏感内容核查、test推送后核验旧生产未变、main快进推送、完整dist＋planner Function生产部署及只读哈希／浏览器核验。既有npm配置、Vite未来loader与主包>500kB警告不作新增故障。

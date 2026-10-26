@@ -42,7 +42,7 @@ export function CloudModeSelector({ onSelect, onLocal }: { onSelect: (mode: View
     finally { setBusy(false) }
   }
 
-  return <Localized><main className="mode-page"><section className="mode-panel panel" aria-labelledby="mode-title">
+  return <Localized><main className="mode-page mode-selection-page"><section className="mode-panel panel" aria-labelledby="mode-title">
     <div className="mode-brand"><Icon name="plane" size={32} /><span>FLAMESCION · CLOUD</span></div>
     <span className="eyebrow">所有设备，共享同一份进展</span><h1 id="mode-title">选择查看模式</h1>
     {loginMode === null ? <><div className="mode-options">

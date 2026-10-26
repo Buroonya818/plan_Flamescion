@@ -4,6 +4,13 @@
 
 ## 当前状态与授权
 
+- **Phase16.1进行中（新用户授权）**：先界面微调并test→main→生产发布；完成后Phase16.2宠物实验只在test实现／验证／推送，绝不进入main或生产。无子agent授权。
+- 起点test/main/origin均`d05f9bb`，工作区仅用户新增未跟踪`Pets/`。已改16.1应用：三类模式页面上移24px（手机8px），移除日历配色长句，等待标题／五语言同步，等待名称与收窄专业列使用ResizeObserver按需中速往返走马灯，悬停／焦点暂停及减少动态手动滚动。package/lock/网页1.3.2。
+- 变更：`MarqueeText.tsx`、WaitingPanel／ProgramTable／Dashboard／三类ModeSelector、styles、phase15词典、information、版本文件、`e2e/presentation.spec.ts`、PLAN／STATE。原始Pets未修改／暂存。
+- 已验证：单测197/197、build/typecheck通过（JS index-CafOSreC.js，CSS index--fbumSg6.css）；本地61/61（新增4项）、云端14/14、账号13/13全通过；cloud首轮14项通过但收尾命令超时，已完整复跑成功退出。夹具v1误用已修为v2，没有放宽存档校验。
+- 已核对CLI身份及站点：main／allowedBranches=[main]，实际publishedId=`6adeed2c551c6dc498214aed` ready（会话外同版部署，不能沿用旧STATE的deployId）；匿名account-status仍true／true。待记录线上资产哈希并复核test推送不触发生产。
+- `test:accounts-preview`、`test:preview`、`test:cloud-build`、`test:cloud-proxy`均通过，启动器13/13及uv Excel22条核对通过；已查看3张新增截图。新增`scripts/verify-live.mjs`仅GET/HEAD线上核验，基线通过：旧JS哈希45167a42…，账号true／true、匿名data／反馈401，简中／德语320px正常，写入尝试0。详见当前ACCEPTANCE；1.3.1验收已归档。
+- 下一步：敏感扫描／暂存后test推送并核查生产未变，再main快进／推送和完整部署，最后只读核验并同步发布记录；完成正式发布后才开发16.2。无后台任务或子agent；未发布，未写生产业务。
 - **Phase15.6 / 1.3.1全部完成：实现、隔离验证、test→main推送、完整Production部署及线上只读核验通过**。
 - 从干净test `f968e3e`开始；应用`2ef88f9`、发布前核验`8c8a524`已先push test再main快进推送。当前返回test，收尾同步发布记录，不再修改应用。用户授权的本轮流程已完成，无子agent授权。
 - 生产库不做测试，保留现有账号／密码／查看保护／账号开关，**不重复初始化或关闭账号层**。生产业务及凭据写入0，没有读取私人备份或实际用户明细，不冒称已逐用户核验真实迁移。
@@ -35,6 +42,6 @@
 
 ## 未完成与下一步
 
-本轮无待开发、验证或部署项。发布记录回填README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY／PLAN／STATE，按test→main同步并最后停在test；后续开发需新的用户指令，不自动开始其他Phase。
+上轮Phase15.6已完成；当前待执行Phase16.1界面修改／验证／正式发布，然后Phase16.2仅test宠物实验。以顶部最新授权为准。
 
 无阻塞或待确认；活跃子agent／后台任务：无。未启停用户自管服务。恢复先依次读取PLAN、STATE、AGENT、AGENT_LIMITS；保留生产原库／账号／密码／开关，不重复初始化。
