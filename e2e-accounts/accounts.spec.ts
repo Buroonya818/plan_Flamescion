@@ -51,6 +51,34 @@ test('owner setup binds Kiana, test changes remain independent and switching cle
   await page.screenshot({ path: 'account-test-results/kiana-workspace.png' })
 })
 
+test('public manual sits immediately right of sharing when signed in and survives account, mode and share entry changes without writes', async ({ page }) => {
+  await entry(page)
+  await expect(page.getByRole('button', { name: '说明书', exact: true })).toHaveCount(1)
+  await setup(page); await login(page)
+  const share = page.getByRole('link', { name: '只读分享', exact: true })
+  expect(await share.evaluate(el => el.nextElementSibling?.classList.contains('user-manual-button'))).toBe(true)
+  const a = (await share.boundingBox())!, b = (await page.getByRole('button', { name: '说明书', exact: true }).boundingBox())!
+  expect(b.x).toBeGreaterThan(a.x); expect(b.y).toBeCloseTo(a.y, 0)
+  await admin(page)
+  const before = await (await page.request.get('/api/cloud?action=data')).json()
+  const writes: string[] = []
+  const capture = (request: import('@playwright/test').Request) => { if (!['GET', 'HEAD'].includes(request.method())) writes.push(request.url()) }
+  page.on('request', capture)
+  await page.getByRole('button', { name: '说明书', exact: true }).click()
+  await expect(page.getByRole('dialog')).not.toContainText('动态验证码')
+  await page.keyboard.press('Escape')
+  expect(writes).toEqual([]); page.off('request', capture)
+  expect((await (await page.request.get('/api/cloud?action=data')).json()).data).toEqual(before.data)
+  await page.getByRole('button', { name: '退出账号', exact: true }).click()
+  await expect(page.getByRole('button', { name: '说明书', exact: true })).toHaveCount(1)
+  await page.goto('/?view=Kiana')
+  await page.getByRole('button', { name: '说明书', exact: true }).click()
+  await expect(page.getByRole('dialog', { name: '说明书', exact: true })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: '录取模式', exact: false }).click()
+  await expect(page.getByRole('button', { name: '说明书', exact: true })).toHaveCount(1)
+})
+
 test('activation registration starts empty and can immediately add a program using the login password as initial mode password', async ({ page }) => {
   const duplicateKeys: string[] = []
   page.on('console', message => { if (message.type() === 'error' && message.text().includes('same key')) duplicateKeys.push(message.text()) })

@@ -29,7 +29,7 @@ describe('administrator guide and release metadata', () => {
   })
   it('covers ordinary and advanced operations with unique navigation IDs and translations', () => {
     expect(new Set(ADMIN_GUIDE.map(s => s.id)).size).toBe(ADMIN_GUIDE.length)
-    expect(ADMIN_GUIDE.map(s => s.id)).toEqual(['modes', 'progress', 'calendar', 'sorting', 'globals', 'backups', 'security', 'advanced', 'labels'])
+    expect(ADMIN_GUIDE.map(s => s.id)).toEqual(['manual', 'modes', 'progress', 'calendar', 'sorting', 'globals', 'backups', 'security', 'advanced', 'labels'])
     const texts = [...ADMIN_GUIDE.flatMap(s => [s.title, ...s.paragraphs]), ...RELEASE_NOTES.flatMap(r => [r.title, ...r.changes])]
     for (const text of texts) {
       expect(messages[text], text).toBeDefined()

@@ -5,7 +5,7 @@ import { PET_KEY } from '../src/pets/preferences'
 import { visitAdmin } from './helpers'
 
 async function openPet(page: Page) {
-  await page.getByRole('button', { name: '打开宠物', exact: true }).click()
+  await page.getByRole('button', { name: '打开小小舞台', exact: true }).click()
   await expect(page.locator('.pet-canvas')).toHaveAttribute('data-motion', /animated|reduced/, { timeout: 20000 })
   await expect(page.getByRole('button', { name: '跳支舞', exact: true })).toBeEnabled()
 }
@@ -42,9 +42,9 @@ test('real PMX is lazy, textured and interactive; repeated pats do not reload as
   await expect(page.locator('.pet-canvas')).toHaveAttribute('data-action', 'applause')
   expect(assets.length).toBe(fetched)
   expect(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)).toBe(raw)
-  await page.getByRole('button', { name: '收起宠物', exact: true }).click()
+  await page.getByRole('button', { name: '收起小小舞台', exact: true }).click()
   await expect(page.locator('.pet-canvas')).toHaveCount(0)
-  await expect(page.getByRole('button', { name: '打开宠物', exact: true })).toBeFocused()
+  await expect(page.getByRole('button', { name: '打开小小舞台', exact: true })).toBeFocused()
   expect(errors).toEqual([]); expect(remote).toEqual([])
 })
 
@@ -69,7 +69,7 @@ test('pointer and keyboard dragging clamp to viewport, avoid accidental pats and
   await page.screenshot({ path: 'test-results/pet-mobile.png' })
   await page.keyboard.press('Escape')
   // The dock yields to the draggable panel while open, so it cannot cover the panel's close control.
-  if (await panel.count()) await page.getByRole('button', { name: '收起宠物', exact: true }).click()
+  if (await panel.count()) await page.getByRole('button', { name: '收起小小舞台', exact: true }).click()
   await expect.poll(async () => JSON.parse((await page.evaluate(key => localStorage.getItem(key), PET_KEY))!).open).toBe(false)
   await page.reload(); await expect(panel).toHaveCount(0)
 })
@@ -92,15 +92,15 @@ test('five languages and reduced motion remain usable at 320px without rewriting
 test('failed asset load is isolated, retries successfully, and an interrupted open can be closed safely', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message))
   await page.route('**/*.pmx', route => route.fulfill({ status: 503, body: 'unavailable' }))
-  await page.goto('/'); await page.getByRole('button', { name: '打开宠物', exact: true }).click()
+  await page.goto('/'); await page.getByRole('button', { name: '打开小小舞台', exact: true }).click()
   await expect(page.locator('.pet-error')).toBeVisible()
   await expect(page.getByRole('heading', { name: '选择查看模式', exact: true })).toBeVisible()
   await page.unroute('**/*.pmx')
   await page.getByRole('button', { name: '重新邀请', exact: true }).click()
   await expect(page.locator('.pet-canvas')).toHaveAttribute('data-motion', 'animated', { timeout: 20000 })
-  await page.getByRole('button', { name: '收起宠物', exact: true }).click()
-  await page.getByRole('button', { name: '打开宠物', exact: true }).click()
-  await page.getByRole('button', { name: '收起宠物', exact: true }).click()
+  await page.getByRole('button', { name: '收起小小舞台', exact: true }).click()
+  await page.getByRole('button', { name: '打开小小舞台', exact: true }).click()
+  await page.getByRole('button', { name: '收起小小舞台', exact: true }).click()
   await expect(page.locator('.pet-companion')).toHaveCount(0)
   expect(errors).toEqual([])
 })
@@ -153,9 +153,9 @@ test('missing WebGL and blocked pet storage leave mode selection fully usable', 
     const setItem = Storage.prototype.setItem
     Storage.prototype.setItem = function(k, v) { if (k === key) throw new Error('blocked pet preference'); return setItem.call(this, k, v) }
   }, PET_KEY)
-  await page.goto('/'); await page.getByRole('button', { name: '打开宠物', exact: true }).click()
+  await page.goto('/'); await page.getByRole('button', { name: '打开小小舞台', exact: true }).click()
   await expect(page.locator('.pet-error')).toBeVisible()
-  await page.getByRole('button', { name: '收起宠物', exact: true }).click()
+  await page.getByRole('button', { name: '收起小小舞台', exact: true }).click()
   await expect(page.getByRole('button', { name: '管理员模式', exact: false })).toBeEnabled()
   expect(errors).toEqual([])
 })

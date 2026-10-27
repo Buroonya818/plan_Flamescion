@@ -11,6 +11,13 @@ export interface ReleaseNote {
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '1.5.0', date: '2026-10-27', status: 'accepted', title: '说明书与更轻盈的小小舞台',
+    changes: [
+      '长名称改为中速持续向左无缝滚动，保留暂停及减少动态支持。',
+      '小小舞台收起入口可沿右侧上下拖动；新增全模式说明书、隐私与版权条款及技术致谢。',
+    ],
+  },
+  {
     version: '1.4.1', date: '2026-10-27', status: 'accepted', title: '材料已备全与缺少项管理',
     changes: [
       'PS进度改为材料进度，提供材料未准备、材料欠缺、材料已备全三档，并兼容旧存档。',
@@ -120,6 +127,10 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
 ]
 
 export const ADMIN_GUIDE = [
+  { id: 'manual', title: '说明书与舞台入口', paragraphs: [
+    '所有模式均可打开“说明书”；登录账号后入口紧邻“只读分享”，其余页面在顶部。说明书不包含本管理员说明的配置与编辑操作；阅读不修改数据或权限。',
+    '等待卡片和专业长名称持续向左循环；小小舞台收起入口可沿右侧上下拖动并记在本机，拖动不误打开。隐私与模型版权边界见说明书末尾，分享前请检查备注、金额与备份。',
+  ] },
   { id: 'modes', title: '模式与权限', paragraphs: [
     '管理员可编辑；详细模式默认需独立查看密码且只读，管理员可关闭密码保护；录取模式仅公开当前Offer的名称、录取日期和修改时间。',
     '每次刷新重新选择模式。专业名称可展开详情并访问已填写的官网；切换语言不会改写学校、专业、备注或自定义标签。',

@@ -1,7 +1,38 @@
-import { useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import { ADMIN_GUIDE, APP_VERSION, RELEASE_NOTES } from '../data/information'
 import { LanguageSelector, Localized } from '../lib/i18n'
 import { Modal } from './Modal'
+import { USER_MANUAL } from '../data/userManual'
+
+const ManualContext = createContext<{ open: () => void; inline: number; register: () => () => void } | null>(null)
+
+export function UserManualProvider({ children }: { children: ReactNode }) {
+  const [open, setOpen] = useState(false), [inline, setInline] = useState(0)
+  const register = useCallback(() => { setInline(n => n + 1); return () => setInline(n => n - 1) }, [])
+  return <ManualContext.Provider value={{ open: () => setOpen(true), inline, register }}>{children}{open && <UserManual onClose={() => setOpen(false)} />}</ManualContext.Provider>
+}
+
+export function UserManualButton({ inline = false }: { inline?: boolean }) {
+  const manual = useContext(ManualContext)
+  const register = manual?.register
+  useEffect(() => inline ? register?.() : undefined, [inline, register])
+  if (!manual || !inline && manual.inline > 0) return null
+  return <Localized><button type="button" className={`button small user-manual-button ${inline ? 'manual-inline' : ''}`} onClick={manual.open}>说明书</button></Localized>
+}
+
+export function UserManual({ onClose }: { onClose: () => void }) {
+  return <Modal title="说明书" wide onClose={onClose}>
+    <div className="information-body user-manual-body">
+      <p className="information-intro">这份说明书介绍查看、分享与日常功能；编辑管理操作请由存档所有者参阅独立说明。阅读不会修改存档或授予访问权限。</p>
+      <nav className="guide-navigation" aria-label="说明书目录">{USER_MANUAL.map(section => <button type="button" className="button small" key={section.id} onClick={() => document.getElementById(`manual-${section.id}`)?.scrollIntoView({ block: 'start' })}>{section.title}</button>)}</nav>
+      {USER_MANUAL.map(section => <section className="guide-section" id={`manual-${section.id}`} key={section.id} aria-labelledby={`manual-heading-${section.id}`}>
+        <h3 id={`manual-heading-${section.id}`}>{section.title}</h3><ul>{section.paragraphs.map(text => <li key={text}>{text}</li>)}</ul>
+      </section>)}
+    </div>
+    <div className="modal-footer"><span /><button type="button" className="button" onClick={onClose}>关闭</button></div>
+  </Modal>
+}
 
 export function AdminGuide({ onClose }: { onClose: () => void }) {
   return <Modal title="管理员使用说明" wide onClose={onClose}>
@@ -34,6 +65,7 @@ export function ProductInfoBar() {
   const [notes, setNotes] = useState(false)
   return <Localized><div className="product-info-bar">
     <button className="text-button version-button" aria-label="版本更新说明" onClick={() => setNotes(true)}><span data-verbatim>v{APP_VERSION}</span><span>版本更新说明</span></button>
+    <UserManualButton />
     <LanguageSelector />
     {notes && <ReleaseNotes onClose={() => setNotes(false)} />}
   </div></Localized>

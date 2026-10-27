@@ -10,6 +10,10 @@
   <a href="https://vitest.dev"><img alt="Vitest 5" src="https://img.shields.io/badge/Vitest-5-6E9F18?logo=vitest&logoColor=white"></a>
   <a href="https://playwright.dev"><img alt="Playwright end-to-end tests" src="https://img.shields.io/badge/Playwright-E2E-2EAD33?logo=playwright&logoColor=white"></a>
   <a href="https://www.npmjs.com"><img alt="npm with package-lock" src="https://img.shields.io/badge/npm-package--lock-CB3837?logo=npm&logoColor=white"></a>
+  <a href="https://threejs.org"><img alt="Three.js WebGL2 stage" src="https://img.shields.io/badge/Three.js-WebGL2-000000?logo=threedotjs&logoColor=white"></a>
+  <a href="#使用与数据保护"><img alt="Five interface languages" src="https://img.shields.io/badge/i18n-5_languages-7C3AED"></a>
+  <a href="#启动"><img alt="Windows launcher" src="https://img.shields.io/badge/Windows-launcher-0078D4"></a>
+  <a href="ACCEPTANCE.md"><img alt="Read-only sharing with access control" src="https://img.shields.io/badge/Sharing-read--only_%2B_access_control-0891B2"></a>
 </p>
 
 <div align="center">
@@ -30,9 +34,11 @@
 
 ## 本轮新增
 
+- **1.5.0开发中：说明书**：全模式可读；登录后位于“只读分享”右侧，其他页面在顶部。介绍查看／分享／金额／日历／等待／账号／备份／舞台，不混入管理员编辑说明；末尾为隐私、授权共享与模型版权条款，另设技术致谢。
+- **单向走马灯与舞台入口**：长名称以约36px/s持续向左无缝循环，悬停／键盘聚焦暂停，减少动态时手动横滚。右侧“小小舞台”收起入口可上下拖动、触控或键盘移动并记在本机，拖动不误展开。
 - **材料进度**：原“PS进度”改为“材料进度”，分为材料未准备、材料欠缺、材料已备全。材料欠缺可多选CV、PS、实习证明、资产证明、白底照片、身份证/护照扫描件；表格显示缺少项，材料备全后结束该环节的日历待办。
 - **材料多选项**：在“高级管理员配置 → 材料多选项”中增删改，与网推等页签共用草稿、保存和取消。改名同步已有选择，删除前确认并移除引用；各账号独立保存，备份包含配置。旧PS三档按顺序兼容迁移，日期、备注、配色与修改时间保留，不推测缺少材料。
-- **网页宠物（测试功能）**：琪亚娜再提亮，芙卡洛斯维持上一版亮度。芙卡洛斯支持抚摸、参考圆舞曲、下午茶与鼓励；琪亚娜Q版独立HI、开心／超开心全程完全闭眼笑、跳舞、坐下晃头与站起来。可拖动、方向键微调、X关闭；默认关闭、按需加载，本机记忆宠物／位置／自动开关。24–48秒偶发随机互动可关闭，手动操作／弹窗／隐藏／减少动态优先。不读申请数据；[说明与素材来源](docs/PET_EXPERIMENT.md)。
+- **小小舞台（测试功能）**：琪亚娜再提亮，芙卡洛斯维持上一版亮度。芙卡洛斯支持抚摸、参考圆舞曲、下午茶与鼓励；琪亚娜Q版独立HI、开心／超开心全程完全闭眼笑、跳舞、坐下晃头与站起来。可拖动、方向键微调、X关闭；默认关闭、按需加载，本机记忆宠物／位置／自动开关。24–48秒偶发随机互动可关闭，手动操作／弹窗／隐藏／减少动态优先。不读申请数据；[说明与素材来源](docs/PET_EXPERIMENT.md)。
 - **更简洁的提示**：精简两位伙伴的说明并保留作者署名；录取模式没有Offer时显示“静待佳音...”，五语言同步，不生成演示录取。
 - **琪亚娜素材随站点加载**：模型与5张贴图已打包到`public/pet-assets/qkiana/`，公网与本地均可直接切换体验；保留原作者署名。原素材使用规则写明“请勿二配”，本次分发按用户明确要求执行。
 - **意见反馈**：登录后账号栏发送，管理员可见发送者用户名和时间，并可标记“已解决”或确认后永久删除。反馈不出现在分享或申请备份中，请勿发送密码。
@@ -77,6 +83,12 @@ npm run dev
 | 工具 | npm＋package-lock、Windows启动器；依赖确切版本见锁文件 |
 
 无需额外SQL库、在线翻译或在线汇率API。私人JSON、环境秘密、浏览器资料与构建产物不得提交仓库。
+
+### 隐私、版权与技术致谢
+
+说明书仅引用《喬喀羅法則》中与本站隐私和授权共享相关的原则；原DOCX及私人附录不上传。它属于私人约定参考，不替代适用法律。舞台素材权利归原权利人，署名不等于再利用授权；本站展示不授予二配、商用、转售或任意改作许可。
+
+感谢 **OpenAI、DeepSeek、OpenCode、Netlify** 以及前述开源技术生态。以上为技术致谢，不代表赞助、合作认证或官方背书；本站无向AI平台自动提交申请存档的运行时功能，云端数据托管与开发辅助工具不可混为一谈。
 
 ## 开发与文档
 

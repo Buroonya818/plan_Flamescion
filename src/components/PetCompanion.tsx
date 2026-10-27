@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
 import { Localized, tr, useLocale } from '../lib/i18n'
 import { PETS, petById } from '../pets/registry'
-import { clampPet, defaultPreference, PET_KEY, readPetPreference } from '../pets/preferences'
+import { clampPet, clampPetDock, defaultPreference, PET_KEY, readPetPreference } from '../pets/preferences'
 import type { Position } from '../pets/preferences'
 import type { PetAction, PetDefinition, PetScene } from '../pets/types'
 import { chooseIdleAction, MANUAL_QUIET_MS, startIdleTimer } from '../pets/idle'
@@ -35,11 +35,13 @@ export function PetCompanion() {
   const [auto, setAuto] = useState(initial.auto)
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
   const [position, setPosition] = useState<Position | null>(initial.position)
+  const [dockY, setDockY] = useState(initial.dockY)
   const [action, setAction] = useState<PetAction>('idle'), [line, setLine] = useState(pet.lines.idle[0])
   const [sequence, setSequence] = useState(0)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading'), [attempt, setAttempt] = useState(0)
   const panel = useRef<HTMLElement>(null), opener = useRef<HTMLButtonElement>(null), cycle = useRef(0)
   const drag = useRef<{ x: number; y: number; position: Position; moved: boolean } | null>(null), suppressClick = useRef(false)
+  const dockDrag = useRef<{ x: number; y: number; top: number; moved: boolean } | null>(null), suppressDockClick = useRef(false)
   const quietUntil = useRef(0), previousRandom = useRef<PetAction | null>(null)
   function close() { setOpen(false); setAction('idle'); setLine(pet.lines.idle[0]); requestAnimationFrame(() => opener.current?.focus()) }
   function interact(next: PetAction, automatic = false) {
@@ -66,9 +68,24 @@ export function PetCompanion() {
     return clampPet(next, { width: innerWidth, height: innerHeight }, bounds)
   }
   useEffect(() => {
-    const timer = setTimeout(() => { try { localStorage.setItem(PET_KEY, JSON.stringify({ version: 1, open, id, position, auto })) } catch { /* Optional local preference; never blocks the application. */ } }, 180)
+    const timer = setTimeout(() => { try { localStorage.setItem(PET_KEY, JSON.stringify({ version: 1, open, id, position, auto, dockY })) } catch { /* Optional local preference; never blocks the application. */ } }, 180)
     return () => clearTimeout(timer)
-  }, [open, id, position, auto])
+  }, [open, id, position, auto, dockY])
+  useEffect(() => {
+    const element = opener.current!
+    const fit = () => setDockY(current => clampPetDock(current ?? innerHeight * .45, innerHeight, element.getBoundingClientRect().height))
+    const observer = new ResizeObserver(fit); observer.observe(element); window.addEventListener('resize', fit); fit()
+    return () => { observer.disconnect(); window.removeEventListener('resize', fit) }
+  }, [])
+  function moveDock(y: number) { setDockY(clampPetDock(y, innerHeight, opener.current!.getBoundingClientRect().height)) }
+  function endDock(event: ReactPointerEvent<HTMLButtonElement>) {
+    const current = dockDrag.current
+    const touchTap = !!current && !current.moved && event.type === 'pointerup' && event.pointerType === 'touch'
+    suppressDockClick.current = !!current?.moved || touchTap || event.type === 'pointercancel'
+    dockDrag.current = null
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId)
+    if (touchTap) setOpen(true)
+  }
   useEffect(() => {
     if (!open || !panel.current) return
     const fit = () => {
@@ -104,13 +121,29 @@ export function PetCompanion() {
   }
   const pointer = { onPointerDown: pointerDown, onPointerMove: pointerMove, onPointerUp: pointerEnd, onPointerCancel: pointerEnd, onLostPointerCapture: () => { drag.current = null } }
   return <Localized>
-    <button ref={opener} className={`pet-opener ${open ? 'is-open' : ''}`} aria-expanded={open} aria-controls="pet-companion" aria-label="打开宠物" onClick={() => setOpen(true)}><span aria-hidden="true">✧</span><span>网页宠物</span><small>TEST</small></button>
-    {open && <section ref={panel} id="pet-companion" className={`pet-companion pet-${pet.id} pet-action-${action}`} aria-label="网页宠物实验室" style={position ? { left: position.x, top: position.y } : { right: 18, bottom: 24 }} onKeyDown={event => { quietUntil.current = Date.now() + MANUAL_QUIET_MS; if (event.key === 'Escape') { event.stopPropagation(); close() } }}>
+    <button ref={opener} className={`pet-opener ${open ? 'is-open' : ''}`} style={dockY === null ? undefined : { top: dockY }} aria-expanded={open} aria-controls="pet-companion" aria-label="打开小小舞台" title="沿右侧上下拖动，或使用上下方向键移动" onPointerDown={event => {
+      if (event.button !== 0 || !event.isPrimary) return
+      dockDrag.current = { x: event.clientX, y: event.clientY, top: event.currentTarget.getBoundingClientRect().top, moved: false }
+      suppressDockClick.current = false; event.currentTarget.setPointerCapture(event.pointerId)
+    }} onPointerMove={event => {
+      const current = dockDrag.current; if (!current) return
+      const dy = event.clientY - current.y
+      if (Math.hypot(event.clientX - current.x, dy) > 5) current.moved = true
+      if (current.moved) moveDock(current.top + dy)
+    }} onPointerUp={endDock} onPointerCancel={endDock} onLostPointerCapture={() => { dockDrag.current = null }} onKeyDown={event => {
+      if (!['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return
+      event.preventDefault()
+      moveDock(event.key === 'Home' ? 8 : event.key === 'End' ? innerHeight : event.currentTarget.getBoundingClientRect().top + (event.key === 'ArrowUp' ? -20 : 20))
+    }} onClick={event => {
+      if (suppressDockClick.current && event.detail > 0) { suppressDockClick.current = false; return }
+      suppressDockClick.current = false; setOpen(true)
+    }}><span aria-hidden="true">✧</span><span>小小舞台</span><small>TEST</small></button>
+    {open && <section ref={panel} id="pet-companion" className={`pet-companion pet-${pet.id} pet-action-${action}`} aria-label="小小舞台" style={position ? { left: position.x, top: position.y } : { right: 18, bottom: 24 }} onKeyDown={event => { quietUntil.current = Date.now() + MANUAL_QUIET_MS; if (event.key === 'Escape') { event.stopPropagation(); close() } }}>
       <header className="pet-heading"><button className="pet-grip" aria-label="拖动宠物（方向键移动）" {...pointer} onKeyDown={event => {
         const delta: Record<string, Position> = { ArrowLeft: { x: -20, y: 0 }, ArrowRight: { x: 20, y: 0 }, ArrowUp: { x: 0, y: -20 }, ArrowDown: { x: 0, y: 20 } }
         const step = delta[event.key]; if (!step) return
         event.preventDefault(); const rect = panel.current!.getBoundingClientRect(); setPosition(bound({ x: rect.x + step.x, y: rect.y + step.y }))
-      }}><span aria-hidden="true">⠿</span><span>小小舞台</span><small>测试功能</small></button><button className="pet-close" aria-label="收起宠物" onClick={close}>×</button></header>
+      }}><span aria-hidden="true">⠿</span><span>小小舞台</span><small>测试功能</small></button><button className="pet-close" aria-label="收起小小舞台" onClick={close}>×</button></header>
       <label className="pet-selector">选择宠物<select aria-label="选择宠物" value={id} onChange={event => { const next = petById(event.target.value); setStatus('loading'); setId(next.id); setAction('idle'); setLine(next.lines.idle[0]); cycle.current = 0; previousRandom.current = null; quietUntil.current = Date.now() + MANUAL_QUIET_MS }}>{PETS.map(p => <option key={p.id} value={p.id}>{tr(p.name)}</option>)}</select></label>
       <p className="pet-dialogue" role="status" aria-live="polite">{line}</p>
       <button className="pet-stage" aria-label={pet.id === 'focalors' ? '拖动或轻点抚摸宠物' : '拖动或轻点打招呼'} {...pointer} onClick={event => { if (suppressClick.current && event.detail > 0) { suppressClick.current = false; return } suppressClick.current = false; interact(pet.tapAction) }}>

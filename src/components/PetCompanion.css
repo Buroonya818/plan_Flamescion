@@ -2,6 +2,8 @@
 .pet-opener > span:first-child { font-size: 25px; color: #6d9bc8; }
 .pet-opener small, .pet-grip small { font-size: 8px; letter-spacing: 1px; color: #647f9f; }
 .pet-opener:hover { background: #eaf5ff; }
+.pet-opener { touch-action: none; user-select: none; cursor: grab; }
+.pet-opener:active { cursor: grabbing; }
 .pet-opener.is-open { visibility: hidden; pointer-events: none; }
 .pet-companion { position: fixed; width: 264px; max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); overflow-y: auto; scrollbar-width: thin; z-index: 80; color: #344d73; border-radius: 20px; background: linear-gradient(160deg, #f6fbfff0, #eaf2fcdf); border: 1px solid #ffffffed; box-shadow: 0 12px 40px #26466b26; padding: 10px; backdrop-filter: blur(10px); font-size: 11px; }
 .pet-heading { display: flex; justify-content: space-between; align-items: center; }

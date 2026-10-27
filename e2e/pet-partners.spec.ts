@@ -4,7 +4,7 @@ import { PET_KEY } from '../src/pets/preferences'
 import { STORAGE_KEY } from '../src/lib/domain'
 
 async function open(page: Page) {
-  await page.goto('/'); await page.getByRole('button', { name: '打开宠物', exact: true }).click()
+  await page.goto('/'); await page.getByRole('button', { name: '打开小小舞台', exact: true }).click()
   await expect(page.locator('.pet-canvas')).toHaveAttribute('data-pet', 'focalors', { timeout: 20000 })
 }
 async function kiana(page: Page) {

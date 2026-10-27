@@ -2,7 +2,26 @@
 
 更新时间：2026-10-27。
 
-## 当前 Phase17 / 1.4.1：已上线并核验
+## 当前 Phase18 / 1.5.0：验证完成，待发布
+
+- 用户授权实现并测试后推main和现有公网：单向向左走马灯、右侧收起“小小舞台”上下拖动、全模式非管理员说明书／使用条款／技术致谢、管理员说明及README徽章。无子agent授权；不动生产业务／账号／密码。
+- 起点test/main=`937dfb5`，生产1.4.1应用`cf0ab70`／deploy `6ae02a79bf8111a5d8b42a39` ready。已有未跟踪Pets素材，新增用户`Pets/喬喀羅法則.docx`，均不纳入本轮。
+- 已读取项目规则及相关源码，已本机读取DOCX。它是私人规则，包含敏感附录；只采用隐私保护第1／3／7–11条、私人财产数字资料授权及电子工具处理原则等相关节录，不公开原件／名单，不冒称国家法律。
+- 已实现未验证：MarqueeText／styles改为双副本向左无缝循环（副本aria-hidden，减少动态不复制显示）；preferences新增兼容dockY，PetCompanion收起入口上下拖动／触控／键盘限位及改名；Information新增单一全局说明书与账号栏紧邻只读分享入口；main接入Provider；userManual.ts含10模块与末尾版权／隐私节录。.gitignore新增Pets DOCX排除。
+- 已完成五语言说明书词典manual.ts、新舞台标签、旧测试选择器／动画方向断言、管理员指南补充、版本1.5.0／发布说明／README徽章和技术致谢。新增manual单测与manual-stage浏览器、账号栏说明书用例；smoke-pets增加dockY跨服务重启，verify-live增加新说明书／舞台只读验证且兼容旧站基线标签。
+- build/typecheck通过，dist主JS index-DznO_8gc.js707.42kB/gzip234.48kB、CSS index-BkhcrVKT.css44.59kB。首轮单测229/230，唯一失败为旧管理员目录固定列表未加manual，已更新；手册翻译／新偏好单测均过。新功能浏览器7/8，五语言／320px内容和布局断言全部过，唯一失败为测试把/src/pets代码误认/Pets原件，已收窄根路径匹配。
+- 新增舞台鼠标／触控／取消手势／键盘／限位／重载偏好、单向动画／减少动态均已通过；剩余完整复跑待执行。未commit/push；原DOCX及私人附录没有复制到公开文件。
+- 修正预期后完整单测230/230（15文件）通过；独立账号说明书入口用例1/1通过（已登录位置紧邻只读分享、退出／分享／录取入口均单一可见，阅读不写数据）。Function打包／静态隔离、启动器13/13、uv Excel22条、npm audit --omit=dev零漏洞通过。
+- 全量本地浏览器首轮单worker80/82，后台`sh_17beb34a50013Wj4qUWB6BBm8C`已结束；五语言说明书、单向动画／减少动态、模型及既有业务覆盖均通过。
+- 云端浏览器14/14、账号浏览器14/14、最终pets-preview（含dockY跨服务／浏览器重启）／preview／cloud-proxy／accounts-preview全部通过。Netlify只读配置仍原main／allowed=[main]、1.4.1 published ready。
+- 首轮2失败：1个既有跨页密码事件超时待无并行浏览器的完整复跑；新dock持久化测试在180ms防抖写入前JSON尚为null，已给poll回调加可选链使其真正等待目标值，不放宽最终断言或超时。下一步前台独立完整82项，不并行启动其他浏览器。尚未发布。
+- 最终前台独立完整本地82/82通过（5.4分钟），上述两项通过，未改原安全断言／密码强度／超时。全部230单测、本地82／云端14／账号14、build、Function、preview／pets-preview／accounts-preview／cloud-proxy、启动器13、Excel22条及audit均通过。已查看德语320px说明书条款截图，无横溢。
+- 最终dist JS index-DznO_8gc.js SHA256 `36b338134cbcf675b290e5f9f41256d91a16669f3d7f41adf8c281718c9a9700`；CSS index-BkhcrVKT.css SHA256 `4568fb36292f4fa33bc617a8bd9720be78c5a67f185cac8f0d3bc315167fb785`。verify-live语法通过，远端main/test仍937dfb5。
+- 已明确暂存32个本轮文件，cached diff检查通过；候选文件高置信凭据／冲突／机器路径无命中，索引和dist共164文本扫描17个私人附录完整姓名模式无命中（扫描未打印身份）。Git索引及dist无DOCX，本轮无Pets／模型素材变更；不作绝对无秘密保证。
+- 下一步：commit/push test后核验生产基线未变，再main→Production并verify-live --match-dist --pets，只读核验后记录。
+- 活跃后台任务／子agent：无。阻塞：无；未发布。
+
+## Phase17 / 1.4.1：已上线并核验（历史）
 
 - 用户授权：将PS进度改为材料进度，新增材料缺少多选及高级管理员选项管理，完成后直接部署现有公网。无子agent授权；不写生产测试数据／凭据。
 - 已完成：读取项目规则、核对test分支及现有实现。起点`da87bb0`；仅既有未跟踪Pets文件，不纳入本轮。

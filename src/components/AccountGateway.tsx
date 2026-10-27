@@ -7,6 +7,7 @@ import { OperatorConsole } from './OperatorConsole'
 import { AccountDelete, AccountPassword } from './AccountTools'
 import { UserFeedback } from './AccountFeedback'
 import { AccountOnboarding } from './AccountOnboarding'
+import { UserManualButton } from './Information'
 
 interface Account { id?: string; username: string; role: 'user' | 'operator'; needsSetup?: boolean }
 interface Status { enabled: boolean; initialized?: boolean; setupAvailable?: boolean; account?: Account | null }
@@ -68,7 +69,7 @@ export function AccountGateway({ children, onReset, onAdmin, onLocal }: { childr
   }
   if (status?.enabled === false) return <>{children}</>
   return <Localized>{status?.account ? <AccountContext.Provider value={status.account}>
-    <div className="account-toolbar"><span data-verbatim>{status.account.username}</span>{status.account.role === 'user' && <><a className="button small" href={`?view=${encodeURIComponent(status.account.username)}`} target="_blank" rel="noopener noreferrer">只读分享</a><button className="button small" disabled={busy} onClick={() => setTool('feedback')}>意见反馈</button><button className="button small" disabled={busy} onClick={() => setChangePassword(true)}>修改登录密码</button><button className="button small danger-quiet" disabled={busy} onClick={() => setTool('delete')}>注销账号</button></>}<button className="button small" disabled={busy} onClick={() => void logout()}>退出账号</button>{error && <p className="form-error" role="alert">{error}</p>}</div>
+    <div className="account-toolbar"><span data-verbatim>{status.account.username}</span>{status.account.role === 'user' && <><a className="button small" href={`?view=${encodeURIComponent(status.account.username)}`} target="_blank" rel="noopener noreferrer">只读分享</a><UserManualButton inline /><button className="button small" disabled={busy} onClick={() => setTool('feedback')}>意见反馈</button><button className="button small" disabled={busy} onClick={() => setChangePassword(true)}>修改登录密码</button><button className="button small danger-quiet" disabled={busy} onClick={() => setTool('delete')}>注销账号</button></>}<button className="button small" disabled={busy} onClick={() => void logout()}>退出账号</button>{error && <p className="form-error" role="alert">{error}</p>}</div>
     {status.account.role === 'user' && status.account.needsSetup && <AccountOnboarding key={`onboarding-${status.account.id}`} onAdmin={onAdmin} onConfigured={async () => { await refreshCloudSecurity(); await refresh() }} />}
     {changePassword && status.account.role === 'user' && <AccountPassword onClose={() => setChangePassword(false)} onChanged={() => { setChangePassword(false); onReset(); void refresh().catch(e => setError(e.message)) }} />}
     {tool === 'feedback' && status.account.role === 'user' && <UserFeedback onClose={() => setTool(null)} />}

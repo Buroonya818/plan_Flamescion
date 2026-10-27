@@ -35,6 +35,8 @@ secrets/
 # Browser sessions, traces and test output may contain private data
 # User-provided Kiana model explicitly prohibits redistribution; load locally only.
 /Pets/QKiana/
+# Private source rules: excerpt only the authorized privacy/sharing provisions.
+/Pets/*.docx
 test-results/
 cloud-test-results/
 account-test-results/

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
-import { clampPet, PET_KEY, readPetPreference } from './preferences'
+import { clampPet, clampPetDock, PET_KEY, readPetPreference } from './preferences'
 import { ACTION_SECONDS, DANCE_SECONDS, petPose, WALTZ } from './motion'
 import { PETS, petById } from './registry'
 import type { PetAction } from './types'
@@ -11,8 +11,16 @@ describe('experimental pet companion', () => {
     for (const raw of [null, '{', '{}', '{"version":99,"open":true}']) expect(readPetPreference({ getItem: () => raw }).open).toBe(false)
     expect(readPetPreference({ getItem: () => { throw new Error('blocked') } }).position).toBe(null)
     const saved = readPetPreference({ getItem: key => { expect(key).toBe(PET_KEY); return '{"version":1,"open":true,"id":"other","position":{"x":32,"y":64}}' } })
-    expect(saved).toEqual({ open: true, id: 'other', position: { x: 32, y: 64 }, auto: true })
+    expect(saved).toEqual({ open: true, id: 'other', position: { x: 32, y: 64 }, auto: true, dockY: null })
     expect(readPetPreference({ getItem: () => '{"version":1,"position":{"x":"32","y":4}}' }).position).toBe(null)
+  })
+  it('reads optional closed-stage dock position without changing old preferences and clamps only vertically', () => {
+    for (const dockY of [null, '8', {}, true]) expect(readPetPreference({ getItem: () => JSON.stringify({ version: 1, dockY }) }).dockY).toBeNull()
+    expect(readPetPreference({ getItem: () => '{"version":1,"dockY":123,"auto":false}' })).toMatchObject({ dockY: 123, auto: false })
+    expect(clampPetDock(-999, 740, 100)).toBe(8)
+    expect(clampPetDock(9999, 740, 100)).toBe(632)
+    expect(clampPetDock(120, 740, 100)).toBe(120)
+    expect(clampPetDock(120, 90, 100)).toBe(8)
   })
   it('clamps dragged, restored and resized positions inside the viewport', () => {
     expect(clampPet({ x: -200, y: 2000 }, { width: 320, height: 740 }, { width: 248, height: 500 })).toEqual({ x: 8, y: 232 })

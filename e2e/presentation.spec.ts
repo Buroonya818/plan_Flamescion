@@ -49,17 +49,19 @@ test('waiting names and compact program names move on one line, pause on focus a
   await english.scrollIntoViewIfNeeded()
   await expect(english).toHaveClass(/is-overflowing/)
   expect((await english.boundingBox())!.width).toBeLessThan(230)
-  await expect(english).toHaveText(data.programs[0].nameEn)
-  const movement = await english.locator('.marquee-text').evaluate(el => {
+  await expect(english.locator('.marquee-text')).toHaveText(data.programs[0].nameEn)
+  await expect(english.locator('.marquee-copy')).toHaveAttribute('aria-hidden', 'true')
+  const movement = await english.locator('.marquee-track').evaluate(el => {
     const animation = el.getAnimations()[0]
     const duration = Number(animation.effect!.getTiming().duration)
-    animation.currentTime = duration / 2
-    return { duration, transform: getComputedStyle(el).transform }
+    const positions = [.2, .5, .8, .99].map(fraction => { animation.currentTime = duration * fraction; return new DOMMatrix(getComputedStyle(el).transform).m41 })
+    return { duration, positions, direction: getComputedStyle(el).animationDirection, easing: animation.effect!.getTiming().easing }
   })
   expect(movement.duration).toBeGreaterThan(5000)
-  expect(movement.transform).not.toBe('matrix(1, 0, 0, 1, 0, 0)')
+  expect(movement.direction).toBe('normal'); expect(movement.easing).toBe('linear')
+  expect(movement.positions.every((x, index) => x < (index ? movement.positions[index - 1] : 0))).toBe(true)
   await name.focus()
-  expect(await name.locator('.marquee-text').evaluate(el => getComputedStyle(el).animationPlayState)).toBe('paused')
+  expect(await name.locator('.marquee-track').evaluate(el => getComputedStyle(el).animationPlayState)).toBe('paused')
   expect(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)).toBe(raw)
   await page.locator('.waiting-panel').screenshot({ path: 'test-results/phase161-waiting.png' })
 })
@@ -71,7 +73,7 @@ test('five languages and 320px keep original names and single-line scrolling wit
     await page.getByLabel('Language / 语言').selectOption(locale)
     await expect(page.locator('#waiting-heading')).toHaveText(title)
     const name = page.getByTestId('waiting-program-001').locator('.marquee')
-    await expect(name).toHaveText(`${data.programs[0].school} · ${locale.startsWith('zh') ? data.programs[0].nameZh : data.programs[0].nameEn}`)
+    await expect(name.locator('.marquee-text')).toHaveText(`${data.programs[0].school} · ${locale.startsWith('zh') ? data.programs[0].nameZh : data.programs[0].nameEn}`)
     await expect(name).toHaveClass(/is-overflowing/)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   }
@@ -84,7 +86,8 @@ test('reduced motion disables the marquee and keeps full names manually scrollab
   await seedLongNames(page)
   const name = page.getByTestId('waiting-program-001').locator('.marquee')
   await expect(name).toHaveClass(/is-overflowing/)
-  expect(await name.locator('.marquee-text').evaluate(el => getComputedStyle(el).animationName)).toBe('none')
+  expect(await name.locator('.marquee-track').evaluate(el => getComputedStyle(el).animationName)).toBe('none')
+  await expect(name.locator('.marquee-copy')).not.toBeVisible()
   await name.focus(); await page.keyboard.press('ArrowRight')
   await expect.poll(() => name.evaluate(el => el.scrollLeft)).toBeGreaterThan(0)
   await page.setViewportSize({ width: 2000, height: 1080 })

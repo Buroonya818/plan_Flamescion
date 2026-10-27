@@ -55,11 +55,27 @@ try {
       await page.screenshot({ path: `test-results/live-${matchDist ? version : 'baseline'}.png` })
     }
     await page.keyboard.press('Escape')
+    if (matchDist && version === '1.5.0') {
+      await page.getByRole('button', { name: locale === 'de' ? 'Handbuch' : '说明书', exact: true }).click()
+      const manual = page.getByRole('dialog')
+      assert.equal(await manual.locator('.guide-section').count(), 10)
+      assert((await manual.innerText()).includes('OpenAI'))
+      assert((await manual.innerText()).includes('DeepSeek'))
+      if (locale === 'zh-CN') assert((await manual.locator('.guide-section').last().innerText()).includes('版权'))
+      assert(await manual.evaluate(el => el.scrollWidth <= el.clientWidth))
+      await page.keyboard.press('Escape')
+    }
   }
   if (process.argv.includes('--pets')) {
     await page.getByLabel('Language / 语言').selectOption('zh-CN')
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.getByRole('button', { name: '打开宠物', exact: true }).click()
+    const opener = page.getByRole('button', { name: /^(打开宠物|打开小小舞台)$/, exact: true })
+    if (matchDist && version === '1.5.0') {
+      assert((await opener.innerText()).includes('小小舞台'))
+      await opener.focus(); await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown')
+      assert.equal(Math.round((await opener.boundingBox()).y), 28)
+    }
+    await opener.click()
     await page.locator('.pet-canvas[data-pet="focalors"]').waitFor({ timeout: 20000 })
     assert((await page.locator('.pet-grip').innerText()).includes('测试功能'))
     assert.equal(await page.locator('.pet-credits p').count(), 1)
@@ -71,7 +87,7 @@ try {
     assert(!(await page.locator('.pet-companion').innerText()).includes('5张贴图'))
     assert.equal(await page.locator('.pet-credits p').count(), 1)
     assert((await page.locator('.pet-credits').textContent()).includes('神帝宇'))
-    await page.getByRole('button', { name: '收起宠物', exact: true }).click()
+    await page.getByRole('button', { name: /^(收起宠物|收起小小舞台)$/, exact: true }).click()
     console.log('Read-only pets: Focalors and bundled Kiana render, stage remains experimental, credits retained, removed note absent.')
   }
   assert.deepEqual(errors, []); assert.deepEqual(writes, [])
