@@ -74,6 +74,7 @@ export interface Customization {
   stages: Record<StageKey, StatusOption[]>
   globals: Record<GlobalKey, StatusOption[]>
   recommendationItems?: string[]
+  materialItems?: string[]
 }
 
 export interface StageConfig {

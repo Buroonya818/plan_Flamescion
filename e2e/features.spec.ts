@@ -13,7 +13,7 @@ async function seed(page: Page, data: AppData) {
   }, { key: STORAGE_KEY, value: JSON.stringify(data) })
   await page.goto('/')
 }
-async function openProgress(page: Page, serial: number, label = 'PS进度') {
+async function openProgress(page: Page, serial: number, label = '材料进度') {
   await row(page, serial).getByRole('button', { name: new RegExp(`^${label}：`) }).click()
   return page.getByRole('dialog')
 }
@@ -143,9 +143,9 @@ test('自定义置顶、上下移动、筛选、刷新、备份恢复与清空�
   const topRows = await page.locator('tbody tr').evaluateAll(elements => elements.slice(0, 6).map(e => e.getAttribute('data-testid')))
   expect(topRows).toEqual(['row-program-006', 'row-program-022', 'row-program-001', 'row-program-005', 'row-program-015', 'row-program-019'])
   const dialog = await openProgress(page, 22)
-  await dialog.getByRole('button', { name: 'PS完成', exact: true }).click()
+  await dialog.getByRole('button', { name: '材料已备全', exact: true }).click()
   await dialog.getByRole('button', { name: '保存', exact: true }).click()
-  await page.getByRole('button', { name: '筛选PS进度：PS完成，1 个专业', exact: true }).click()
+  await page.getByRole('button', { name: '筛选材料进度：材料已备全，1 个专业', exact: true }).click()
   await expect(page.locator('tbody tr')).toHaveCount(1)
   await expect(page.locator('.pin-list li')).toHaveCount(2)
   await page.getByRole('button', { name: '上移置顶 22', exact: true }).click()
@@ -204,7 +204,7 @@ test('真实修改时间持久化；排序、取消、重复保存和失败写�
   await visitAdmin(page)
   await expect(page.locator('.latest-update')).toContainText('尚无修改记录')
   let dialog = await openProgress(page, 1)
-  await dialog.getByRole('button', { name: 'PS完成', exact: true }).click()
+  await dialog.getByRole('button', { name: '材料已备全', exact: true }).click()
   await dialog.getByRole('button', { name: '保存', exact: true }).click()
   const first = JSON.parse((await stored(page))!) as AppData
   expect(first.updatedAt).toMatch(/T.*Z$/)

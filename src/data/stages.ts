@@ -1,10 +1,21 @@
-import type { Currency, GlobalKey, SortMode, StageConfig } from '../types'
+import type { Currency, GlobalKey, SortMode, StageConfig, StatusOption } from '../types'
+
+// Keep the stable `ps` archive key; normalize historical values only when reading.
+export const LEGACY_PS_OPTIONS: readonly StatusOption[] = [
+  { value: 'PS未完成', tone: 'orange', advances: true, complete: false },
+  { value: 'PS待修改', tone: 'purple', advances: true, complete: false },
+  { value: 'PS完成', tone: 'green', advances: true, complete: true },
+]
+export const MATERIAL_STATUS_MIGRATION: Readonly<Record<string, string>> = {
+  PS未完成: '材料未准备', PS待修改: '材料欠缺', PS完成: '材料已备全',
+}
+export const materialStatus = (status: string | null) => status !== null && Object.hasOwn(MATERIAL_STATUS_MIGRATION, status) ? MATERIAL_STATUS_MIGRATION[status] : status
 
 export const STAGES: readonly StageConfig[] = [
-  { key: 'ps', label: 'PS进度', options: [
-    { value: 'PS未完成', tone: 'orange', advances: true, complete: false },
-    { value: 'PS待修改', tone: 'purple', advances: true, complete: false },
-    { value: 'PS完成', tone: 'green', advances: true, complete: true },
+  { key: 'ps', label: '材料进度', options: [
+    { value: '材料未准备', tone: 'orange', advances: false, complete: false },
+    { value: '材料欠缺', tone: 'purple', advances: true, complete: false },
+    { value: '材料已备全', tone: 'green', advances: true, complete: true },
   ] },
   { key: 'application', label: '网申进度', options: [
     { value: '未开始', tone: 'darkgray', advances: false, complete: false },

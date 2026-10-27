@@ -5,7 +5,7 @@ import { AUTH_KEY, createCredential, readCredential, verifyPassword } from './au
 
 describe('各环节状态优先级', () => {
   const cases: [StageKey, (string | null)[]][] = [
-    ['ps', ['PS完成', 'PS待修改', 'PS未完成', null]],
+    ['ps', ['材料已备全', '材料欠缺', '材料未准备', null]],
     ['application', ['已递交', '计划递交', '未开始', null]],
     ['fee', ['已缴费', '待缴费', null]],
     ['recommendation', ['全部提交', '不需要·需二次确认', '部分提交', '未开始', null]],
@@ -24,12 +24,12 @@ describe('各环节状态优先级', () => {
     programs[1].stages.admission.status = '笔试'
     programs[2].stages.admission.status = '面试'
     expect(sortPrograms(programs, 'progress').map(p => p.serial)).toEqual([1, 2, 3])
-    programs[1].stages.ps.status = 'PS完成'
+    programs[1].stages.ps.status = '材料已备全'
     expect(sortPrograms(programs, 'progress').map(p => p.serial)).toEqual([2, 1, 3])
   })
   it('最远阶段优先，同阶段更靠后的状态优先而非完成环节数量', () => {
     const programs = createInitialData().programs.slice(0, 3)
-    programs[0].stages.ps.status = 'PS完成'
+    programs[0].stages.ps.status = '材料已备全'
     programs[0].stages.application.status = '已递交'
     programs[1].stages.deposit.status = '计划缴纳'
     programs[2].stages.application.status = '计划递交'
@@ -70,10 +70,10 @@ describe('自定义置顶与安全兼容', () => {
   })
   it('筛选后保留全局置顶相对顺序，移动边界安全且不改输入', () => {
     const data = createInitialData()
-    data.programs[5].stages.ps.status = 'PS完成'
-    data.programs[21].stages.ps.status = 'PS完成'
+    data.programs[5].stages.ps.status = '材料已备全'
+    data.programs[21].stages.ps.status = '材料已备全'
     const pins = ['program-022', 'program-001', 'program-006']
-    const filtered = filterPrograms(data.programs, { stage: 'ps', status: 'PS完成' })
+    const filtered = filterPrograms(data.programs, { stage: 'ps', status: '材料已备全' })
     expect(sortPrograms(filtered, 'custom', pins).map(p => p.serial)).toEqual([22, 6])
     expect(movePin(pins, 'program-006', -1)).toEqual(['program-022', 'program-006', 'program-001'])
     expect(movePin(pins, 'program-022', -1)).toEqual(pins)
@@ -105,7 +105,7 @@ describe('自定义置顶与安全兼容', () => {
   it('清空保留置顶及指标，实际清除的专业记录时间，不伪造未变专业时间', () => {
     const data = createInitialData('custom')
     data.pinnedIds = ['program-022']
-    data.programs[21].stages.ps.status = 'PS完成'
+    data.programs[21].stages.ps.status = '材料已备全'
     const cleared = clearApplicationProgress(data)
     expect(cleared.pinnedIds).toEqual(data.pinnedIds)
     expect(cleared.sortMode).toBe('custom')
@@ -113,7 +113,7 @@ describe('自定义置顶与安全兼容', () => {
     expect(cleared.programs[21].updatedAt).toBe(cleared.updatedAt)
     expect(cleared.programs[0].updatedAt).toBeNull()
     expect(cleared.programs[21].priority).toBe(data.programs[21].priority)
-    expect(data.programs[21].stages.ps.status).toBe('PS完成')
+    expect(data.programs[21].stages.ps.status).toBe('材料已备全')
   })
   it.each([null, 'program-001', ['program-999'], ['program-001', 'program-001'], [3]])('拒绝非法置顶列表 %j', pins => {
     expect(() => parseBackup({ ...createInitialData(), pinnedIds: pins })).toThrow('置顶列表')

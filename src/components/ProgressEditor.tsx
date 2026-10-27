@@ -6,13 +6,15 @@ import { Modal } from './Modal'
 import { MoneyFields } from './MoneyFields'
 import { Icon } from './Icon'
 import { useCustomization } from './CustomizationContext'
-import { DEFAULT_RECOMMENDATION_ITEMS, optionStyle, recommendationItems } from '../lib/customization'
+import { DEFAULT_MATERIAL_ITEMS, DEFAULT_RECOMMENDATION_ITEMS, materialItems, optionStyle, recommendationItems } from '../lib/customization'
 import { tr } from '../lib/i18n'
 
 export function ProgressEditor({ program, stage, onClose, onSave, readOnly = false }: { program: Program; stage: StageKey; onClose: () => void; onSave: (progress: Progress) => boolean | Promise<boolean>; readOnly?: boolean }) {
   const customization = useCustomization()
   const base = STAGES.find(item => item.key === stage)!
   const config = { ...base, options: customization?.stages[stage] ?? base.options }
+  const items = stage === 'ps' ? materialItems(customization) : recommendationItems(customization)
+  const defaults = stage === 'ps' ? DEFAULT_MATERIAL_ITEMS : DEFAULT_RECOMMENDATION_ITEMS
   const [draft, setDraft] = useState(() => structuredClone(program.stages[stage]))
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
@@ -39,9 +41,9 @@ export function ProgressEditor({ program, stage, onClose, onSave, readOnly = fal
             {draft.status === option.value && <Icon name="check" size={16} />}{option.label ?? option.value}
           </button>)}
           <button className="text-button unset-button" type="button" aria-pressed={draft.status === null} onClick={() => setDraft({ ...draft, status: null })}>{draft.status === null ? '当前：未设置' : '暂不设置状态'}</button>
-          {stage === 'recommendation' && draft.status === '部分提交' && <fieldset className="missing-fields"><legend>部分提交缺少</legend>
-            {recommendationItems(customization).map(item => <label key={item} data-verbatim={!DEFAULT_RECOMMENDATION_ITEMS.includes(item)}><input type="checkbox" checked={draft.missing.includes(item)} onChange={event => setDraft({ ...draft, missing: event.target.checked ? [...draft.missing, item] : draft.missing.filter(value => value !== item) })} />{item}</label>)}
-            {!readOnly && <p className="field-hint">可在“高级管理员配置 → 网推多选项”中新增、改名或删除选项。</p>}
+          {(stage === 'recommendation' && draft.status === '部分提交' || stage === 'ps' && draft.status === '材料欠缺') && <fieldset className="missing-fields"><legend>{stage === 'ps' ? '材料缺少' : '部分提交缺少'}</legend>
+            {items.map(item => <label key={item} data-verbatim={!defaults.includes(item)}><input type="checkbox" checked={draft.missing.includes(item)} onChange={event => setDraft({ ...draft, missing: event.target.checked ? [...draft.missing, item] : draft.missing.filter(value => value !== item) })} />{item}</label>)}
+            {!readOnly && <p className="field-hint">{stage === 'ps' ? '可在“高级管理员配置 → 材料多选项”中新增、改名或删除选项。' : '可在“高级管理员配置 → 网推多选项”中新增、改名或删除选项。'}</p>}
           </fieldset>}
           <p className="field-hint picker-hint">只修改当前专业的此环节，不会自动填写其他进度。</p>
         </div>

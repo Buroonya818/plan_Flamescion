@@ -90,10 +90,10 @@ describe('待办、全量汇总、筛选和稳定 ID', () => {
     data.programs[1].stages.recommendation.date = '2026-11-01'
     data.programs[1].stages.recommendation.status = '不需要·需二次确认'
     expect(tasksFor(data.programs)).toHaveLength(3)
-    data.programs[0].stages.ps.status = 'PS完成'
+    data.programs[0].stages.ps.status = '材料已备全'
     expect(tasksFor(data.programs)).toHaveLength(2)
     expect(statusCounts(data.programs, 'ps').get(null)).toBe(PROGRAMS.length - 1)
-    const filtered = filterPrograms(data.programs, { stage: 'ps', status: 'PS完成' })
+    const filtered = filterPrograms(data.programs, { stage: 'ps', status: '材料已备全' })
     expect(filtered).toHaveLength(1)
     expect(statusCounts(data.programs, 'ps').get(null)).toBe(PROGRAMS.length - 1)
   })
@@ -108,7 +108,7 @@ describe('待办、全量汇总、筛选和稳定 ID', () => {
   it('排序后按 ID 只修改目标专业，清空时只影响对应环节', () => {
     const data = createInitialData()
     const target = sortPrograms(data.programs, 'difficulty')[0]
-    const progress = { ...emptyProgress('ps'), status: 'PS完成', note: '目标17' }
+    const progress = { ...emptyProgress('ps'), status: '材料已备全', note: '目标17' }
     const updated = updateProgress(data, target.id, 'ps', progress)
     expect(updated.programs[16].stages.ps.note).toBe('目标17')
     expect(updated.programs[0].stages.ps.status).toBeNull()
@@ -252,12 +252,12 @@ describe('新增专业及 20 → 22 无损兼容', () => {
   })
   it('22 条已有数据重复读取和往返不重置新专业，不重复追加', () => {
     const data = createInitialData('priority')
-    data.programs[20].stages.ps = {...emptyProgress('ps'),status:'PS完成',note:'新增21的进度'}
+    data.programs[20].stages.ps = {...emptyProgress('ps'),status:'材料已备全',note:'新增21的进度'}
     data.programs[21].stages.deposit = {...emptyProgress('deposit'),status:'已缴纳',money:{planned:500,plannedCurrency:'SGD',actual:100,actualCurrency:'GBP',exchangeRate:9.2}}
     const once = parseBackup(JSON.parse(JSON.stringify(data)))
     expect(parseBackup(once)).toEqual(data)
     expect(once.programs).toHaveLength(22)
-    expect(once.programs[20].stages.ps.status).toBe('PS完成')
+    expect(once.programs[20].stages.ps.status).toBe('材料已备全')
     expect(once.programs[21].stages.deposit.money!.actual).toBe(100)
   })
   it.each(['21条','缺旧混新','重复旧ID','未知旧ID','错误旧指标','非法旧日期','非法旧金额'])('兼容升级拒绝 %s，不部分迁移或改写原文', kind => {
@@ -285,7 +285,7 @@ describe('新增专业及 20 → 22 无损兼容', () => {
   })
   it('新专业按 ID 独立编辑、计入待办与汇总，原专业不受影响', () => {
     const data = createInitialData()
-    const changed = updateProgress(data,'program-021','ps',{...emptyProgress('ps'),status:'PS待修改',date:'2026-12-01',note:'21待办'})
+    const changed = updateProgress(data,'program-021','ps',{...emptyProgress('ps'),status:'材料欠缺',date:'2026-12-01',note:'21待办'})
     expect(tasksFor(changed.programs)).toEqual([{programId:'program-021',stage:'ps',date:'2026-12-01'}])
     expect(statusCounts(changed.programs,'ps').get(null)).toBe(21)
     expect(changed.programs[21].stages.ps).toEqual(emptyProgress('ps'))

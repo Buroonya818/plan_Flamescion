@@ -32,7 +32,7 @@ describe('v2 configurable archives', () => {
   it('clear retains the actual collection, tags and pins, resetting all stages and globals', () => {
     const data = extended(createInitialData())
     data.programs = data.programs.slice(1)
-    data.programs[0].stages.ps.status = 'PS完成'
+    data.programs[0].stages.ps.status = '材料已备全'
     data.pinnedIds = [data.programs[0].id]
     data.customization!.globals.visa.push(custom)
     data.globals.visa = custom.value

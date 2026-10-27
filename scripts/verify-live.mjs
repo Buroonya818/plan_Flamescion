@@ -43,6 +43,11 @@ try {
     await page.getByLabel('Language / 语言').selectOption(locale)
     await page.getByRole('button', { name: notes, exact: true }).click()
     if (matchDist) await page.getByRole('dialog').getByRole('heading', { name: `v${version}`, exact: true }).waitFor()
+    if (matchDist && version === '1.4.1' && locale === 'zh-CN') {
+      const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: 'v1.4.1', exact: true }) })
+      assert((await release.innerText()).includes('材料未准备、材料欠缺、材料已备全'))
+      assert((await release.innerText()).includes('高级管理员可增删改材料选项'))
+    }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     assert(await page.getByRole('dialog').evaluate(el => el.scrollWidth <= el.clientWidth))
     if (locale === 'de') {

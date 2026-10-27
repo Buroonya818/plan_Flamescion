@@ -76,7 +76,7 @@ test('calendar urgency grades red to green only for pending dates and completed 
   await expect(page.getByTestId('day-2026-10-17')).not.toHaveAttribute('style', /background-color/)
   await page.getByTestId('day-2026-10-16').click()
   await page.getByRole('dialog').locator('.day-task').click()
-  await page.getByRole('dialog').getByRole('button', { name: 'PS完成', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '材料已备全', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: '保存', exact: true }).click()
   await expect(page.getByTestId('day-2026-10-16').locator('.task-count')).toHaveCount(0)
   await page.locator('.calendar-panel').screenshot({ path: 'test-results/phase15-calendar-desktop.png' })

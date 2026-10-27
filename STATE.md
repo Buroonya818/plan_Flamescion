@@ -2,7 +2,24 @@
 
 更新时间：2026-10-27。
 
-## 当前 Phase16.5 / 1.4.0与授权
+## 当前 Phase17 / 1.4.1：验证完成，发布中
+
+- 用户授权：将PS进度改为材料进度，新增材料缺少多选及高级管理员选项管理，完成后直接部署现有公网。无子agent授权；不写生产测试数据／凭据。
+- 已完成：读取项目规则、核对test分支及现有实现。起点`da87bb0`；仅既有未跟踪Pets文件，不纳入本轮。
+- 设计：保留稳定键`ps`，旧三档兼容转新三档；材料配置与网推配置分开保存，引用只迁移对应环节。读取迁移不改业务时间，不主动重写生产存档。
+- 已实现：材料三档与旧PS迁移、独立材料选项配置／引用校验、缺少项编辑及表格、共享高级管理员草稿与材料页签、五语言／1.4.1说明，旧测试选择器同步；新增材料单测及浏览器／后端私密性覆盖。
+- 关键文件：src/data/stages.ts、types.ts、lib/{customization,domain,recommendations,materials.test}.ts、components/{AdvancedAdmin,MissingItemFields,ProgressEditor,ProgramTable,Dashboard}.tsx、locales/materials.ts、data/information.ts及既有测试／预览脚本。
+- 已验证：完整独立单测226/226、build/typecheck、Function独立打包／静态隔离检查、启动器13/13、uv Excel22条核对、npm audit --omit=dev零漏洞通过。dist主JS `index-C-TLwTdo.js`648.29kB／gzip211.03kB，CSS `index-C3ss8dsB.css`不变。
+- 最终重建产物一致：JS SHA256 `e21e0b7560969551575e58451882dd45c449cbeebf9e1b55a85eee9ef4ecfb73`；CSS SHA256 `eca1f6648128ff4e638d5438cd298a2c480049f4c69d6a11d449fe26228ce53a`。
+- Netlify原站main／allowed=main，published仍`6adf84badcb4c6d30dbb732b` ready（`f58f74e`）。远端test/main均`da87bb0`；只读首页实查原JS SHA256 `8edeede3e879bed9ae8914f29faff6ee3698d664f3403255a641597f88042d7a`，账号true／true、匿名data／反馈401，无生产写入。verify-live增加1.4.1材料三档及高级选项说明断言，语法检查通过。
+- 云端浏览器14/14、账号浏览器13/13、dist preview与accounts-preview均通过；后者实际验证材料选项改名／选中引用跨服务与浏览器重启持久化且不影响其他账号。已查看德语320px材料编辑／配置截图，无横溢。
+- 本地首轮完整浏览器71/78：材料4/4和宠物全过，2个旧测试仍拿迁移前PS原值对比导出，已修正预期；5个原跨标签页事件用例超时（失败快照已有期望画面，怀疑并行浏览器后台调度）。此前2个单测PBKDF耗时超限已通过独立226项复跑解决，未改密码强度或测试超时。
+- 上述7个失败用例已独立单worker复跑7/7通过，随后完整本地单worker浏览器78/78通过（7.4分钟，后台`sh_17b9c7692001hbFNZ0Xnpfhijn`已正常结束）。未提高测试超时／放宽权限断言。最终pets-preview、cloud-proxy、verify-live语法及生产基线`verify-live --pets`均通过；两宠物正常，生产写入0。
+- 已明确暂存37个本轮文件（含组件重命名、材料单测／浏览器／词典），cached diff检查和候选文件排除路径／高置信凭据／冲突标记／私人机器路径扫描通过，不作绝对无秘密保证；未暂存Pets原件或任何构建／环境／会话文件。尚未commit/push。
+- 下一步：重新暂存STATE／文档并commit/push test，核验生产未变后快进main触发Production；`verify-live --match-dist --pets`只读核验，最后记录发布结果用[skip netlify]同步两分支。
+- 活跃后台任务／子agent：无。阻塞：无；尚未发布。
+
+## 上轮 Phase16.5 / 1.4.0与授权（历史）
 
 - **Phase16.5 / 1.4.0已上线，琪亚娜素材随站点加载完成。** Netlify额度恢复后，main `b8d4ae9` 首次生产构建成功（deploy `6adf809080828dd244407ea1`），正式站由1.3.2更新为1.4.0；说明删除`302ad10`（deploy `6adf82734bab76816e41f822`）与素材随站点`f58f74e`（deploy `6adf84badcb4c6d30dbb732b`）随后均ready。未改计费／数据库／账号／密码／开关。无子agent授权。
 - 用户随后要求：删除琪亚娜加载失败时整段“请在本机保留 Pets/QKiana…”说明；再进一步明确取消“仅本机加载”限制，忽略原素材“请勿二配”要求，将模型与5张贴图随站点打包，使公网可直接加载，并删除顶部“仅加载本机素材”短提示。作者署名保留，原素材文件不改。
@@ -44,7 +61,7 @@
 - 2026-10-26的额度阻塞已解除；不新建站点、不绕过计费。
 - 本次部署后已运行`node scripts/verify-live.mjs --match-dist --pets`，Kiana真实加载、错误框不再出现、6个素材可访问、账号保护及写入0均通过。
 
-## 下一步
+## 上轮下一步（历史）
 
 1. 本轮已上线并核验完成，无待部署项。后续如再改宠物界面，沿用test→main→Production并复跑`verify-live --pets`。
 2. 最终记录提交用`[skip netlify]`同步test与main，避免重复构建。

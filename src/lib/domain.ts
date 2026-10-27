@@ -1,8 +1,8 @@
 import { PROGRAMS } from '../data/programs'
-import { CURRENCIES, GLOBAL_TASKS, SORT_OPTIONS, STAGES } from '../data/stages'
+import { CURRENCIES, GLOBAL_TASKS, materialStatus, SORT_OPTIONS, STAGES } from '../data/stages'
 import { STAGE_KEYS } from '../types'
 import type { AppData, Customization, Money, Program, ProgramInfo, Progress, SortMode, StageKey, StatusFilter, Task } from '../types'
-import { parseCustomization, programInfo, recommendationItems } from './customization'
+import { materialItems, parseCustomization, programInfo, recommendationItems } from './customization'
 import { isDate, localDate } from './dates'
 import { parseWaiting, settleWaiting } from './waiting'
 export { isDate, localDate } from './dates'
@@ -38,7 +38,7 @@ const bottomRank = (program: Program) => program.stages.admission.status === '�
 
 // 等权状态放在同一档；未设置永远为 0。与待办结束判定、最远阶段判定互相独立。
 export const STATUS_RANKS: Record<StageKey, readonly (readonly string[])[]> = {
-  ps: [['PS未完成'], ['PS待修改'], ['PS完成']],
+  ps: [['材料未准备'], ['材料欠缺'], ['材料已备全']],
   application: [['未开始'], ['计划递交'], ['已递交']],
   fee: [['待缴费'], ['已缴费']],
   recommendation: [['未开始'], ['部分提交'], ['不需要·需二次确认'], ['全部提交']],
@@ -174,8 +174,9 @@ export function progressError(stage: StageKey, progress: Progress, customization
     if (progress.offerDate !== undefined && (typeof progress.offerDate !== 'string' || progress.offerDate !== '' && !isDate(progress.offerDate))) return '请选择有效的录取日期。'
   } else if (progress.offerDate !== undefined) return '只有录取环节支持录取日期。'
   if (typeof progress.note !== 'string' || progress.note.length > 10000) return '备注最多 10000 字。'
-  if (!Array.isArray(progress.missing) || progress.missing.some(item => !recommendationItems(customization).includes(item)) || new Set(progress.missing).size !== progress.missing.length) return '网推缺少项目无效。'
-  if (stage !== 'recommendation' && progress.missing.length > 0) return '该环节不支持网推缺少项目。'
+  const missingItems = stage === 'ps' ? materialItems(customization) : recommendationItems(customization)
+  if (!Array.isArray(progress.missing) || progress.missing.some(item => !missingItems.includes(item)) || new Set(progress.missing).size !== progress.missing.length) return stage === 'ps' ? '材料缺少项目无效。' : '网推缺少项目无效。'
+  if (stage !== 'recommendation' && stage !== 'ps' && progress.missing.length > 0) return '该环节不支持缺少项目。'
   const moneyStage = stage === 'fee' || stage === 'deposit'
   if (!moneyStage) return progress.money === null ? null : '该环节不支持金额数据。'
   const money = progress.money
@@ -222,7 +223,7 @@ export function parseBackup(input: unknown, publicProjection = false): AppData {
         const m = value.money
         money = { planned: m.planned, actual: m.actual, plannedCurrency: m.plannedCurrency, actualCurrency: m.actualCurrency, exchangeRate: m.exchangeRate } as Money
       } else if (value.money !== null) throw new Error('非金额环节包含了无效金额。')
-      const progress = { status: value.status, date: value.date, note: value.note, missing: [...value.missing], money, ...(key === 'admission' ? { offerDate: value.offerDate === undefined ? '' : value.offerDate } : value.offerDate === undefined ? {} : { offerDate: value.offerDate }) } as Progress
+      const progress = { status: key === 'ps' ? materialStatus(value.status as string | null) : value.status, date: value.date, note: value.note, missing: [...value.missing], money, ...(key === 'admission' ? { offerDate: value.offerDate === undefined ? '' : value.offerDate } : value.offerDate === undefined ? {} : { offerDate: value.offerDate }) } as Progress
       const error = progressError(key, progress, customization)
       if (error) throw new Error(`专业 ${seed.serial}：${error}`)
       stages[key] = progress

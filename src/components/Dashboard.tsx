@@ -14,7 +14,7 @@ import { useToday } from './WaitingPanel'
 export function Overview({ programs, tasks }: { programs: Program[]; tasks: Task[] }) {
   const customization = useCustomization()
   const stats = [
-    { label: 'PS 已完成', value: programs.filter(p => isComplete('ps', p.stages.ps.status, customization)).length, tone: 'purple', unit: '份文书', icon: 'edit' },
+    { label: '材料 已备全', value: programs.filter(p => isComplete('ps', p.stages.ps.status, customization)).length, tone: 'purple', unit: '份材料清单', icon: 'edit' },
     { label: '网申已递交', value: programs.filter(p => isComplete('application', p.stages.application.status, customization)).length, tone: 'blue', unit: '个申请', icon: 'plane' },
     { label: '已获得 Offer', value: programs.filter(p => p.stages.admission.status === 'Offer').length, tone: 'green', unit: '个好消息', icon: 'spark' },
     { label: '待办任务', value: tasks.length, tone: 'orange', unit: '项已安排', icon: 'calendar' },

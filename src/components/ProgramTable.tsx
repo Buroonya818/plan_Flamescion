@@ -8,7 +8,7 @@ import { Modal } from './Modal'
 import { formatAmount } from './MoneyFields'
 import { useCustomization } from './CustomizationContext'
 import { currentLocale, Localized, tr } from '../lib/i18n'
-import { DEFAULT_RECOMMENDATION_ITEMS } from '../lib/customization'
+import { DEFAULT_MATERIAL_ITEMS, DEFAULT_RECOMMENDATION_ITEMS } from '../lib/customization'
 import { MarqueeText } from './MarqueeText'
 
 export function ProgramTable({ programs, sortMode, filter, onSort, onClearFilter, onEdit, highlighted, pinnedIds, onPins, readOnly = false }: {
@@ -44,7 +44,7 @@ export function ProgramTable({ programs, sortMode, filter, onSort, onClearFilter
               <StatusBadge stage={stage.key} status={progress.status} />
               <span className={`cell-date ${progress.date ? '' : 'no-date'}`}>{progress.date || (readOnly ? '未设置日期' : '点击设置')}</span>
               {stage.key === 'admission' && progress.status === 'Offer' && progress.offerDate && <span className="cell-extra">录取 {progress.offerDate}</span>}
-              {progress.status === '部分提交' && progress.missing.length > 0 && <span className="cell-extra">缺：<span data-verbatim>{progress.missing.map(item => DEFAULT_RECOMMENDATION_ITEMS.includes(item) ? tr(item) : item).join(currentLocale().startsWith('zh') ? '、' : ', ')}</span></span>}
+              {(stage.key === 'recommendation' && progress.status === '部分提交' || stage.key === 'ps' && progress.status === '材料欠缺') && progress.missing.length > 0 && <span className="cell-extra">缺：<span data-verbatim>{progress.missing.map(item => (stage.key === 'ps' ? DEFAULT_MATERIAL_ITEMS : DEFAULT_RECOMMENDATION_ITEMS).includes(item) ? tr(item) : item).join(currentLocale().startsWith('zh') ? '、' : ', ')}</span></span>}
               {progress.money && <>
                 {progress.money.planned !== null && <span className="cell-extra">计划 {formatAmount(progress.money.planned)} {progress.money.plannedCurrency}</span>}
                 {progress.money.actual !== null && <span className="cell-extra">实际 {formatAmount(progress.money.actual)} {progress.money.actualCurrency}</span>}

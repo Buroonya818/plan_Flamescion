@@ -1,10 +1,12 @@
 import { DIFFICULTY_COLORS, PRIORITY_COLORS, PROGRAMS } from '../data/programs'
-import { GLOBAL_TASKS, STAGES } from '../data/stages'
+import { GLOBAL_TASKS, LEGACY_PS_OPTIONS, materialStatus, STAGES } from '../data/stages'
 import type { AppData, Customization, GlobalKey, StatusOption, Tag } from '../types'
 
 export const TONE_COLORS = { gray: '#E8ECF1', darkgray: '#4B5563', orange: '#FFEDD5', purple: '#EDE9FE', green: '#DCFCE7', yellow: '#FEF9C3', blue: '#DBEAFE', red: '#FEE2E2' }
 export const DEFAULT_RECOMMENDATION_ITEMS = ['WM', '实习', '校内']
 export const recommendationItems = (config?: Customization) => config?.recommendationItems ?? DEFAULT_RECOMMENDATION_ITEMS
+export const DEFAULT_MATERIAL_ITEMS = ['CV', 'PS', '实习证明', '资产证明', '白底照片', '身份证/护照扫描件']
+export const materialItems = (config?: Customization) => config?.materialItems ?? DEFAULT_MATERIAL_ITEMS
 export function defaultCustomization(): Customization {
   return {
     priority: Object.entries(PRIORITY_COLORS).map(([id, color]) => ({ id, label: id, color })),
@@ -60,11 +62,25 @@ export function parseCustomization(raw: unknown): Customization {
     return result
   }
   if (raw.recommendationItems !== undefined && (!Array.isArray(raw.recommendationItems) || raw.recommendationItems.length > 50 || raw.recommendationItems.some(v => !text(v, 60) || String(v).trim() !== v) || new Set(raw.recommendationItems).size !== raw.recommendationItems.length)) throw new Error('网推选项需唯一且为1–60字，最多50项。')
+  if (raw.materialItems !== undefined && (!Array.isArray(raw.materialItems) || raw.materialItems.length > 50 || raw.materialItems.some(v => !text(v, 60) || String(v).trim() !== v) || new Set(raw.materialItems).size !== raw.materialItems.length)) throw new Error('材料选项需唯一且为1–60字，最多50项。')
+  function stageOptions(key: keyof Customization['stages'], base: readonly StatusOption[]) {
+    const value = (raw as { stages: Record<string, unknown> }).stages[key]
+    if (key === 'ps' && Array.isArray(value) && value.some(v => object(v) && LEGACY_PS_OPTIONS.some(o => o.value === v.value))) {
+      // Validate the complete legacy catalog first: migration must not bypass semantic checks.
+      return options(options(value, LEGACY_PS_OPTIONS).map(option => {
+        const status = materialStatus(option.value)!
+        const builtIn = base.find(o => o.value === status)
+        return builtIn ? { ...option, value: status, advances: builtIn.advances } : option
+      }), base)
+    }
+    return options(value, base)
+  }
   return {
     priority: tags(raw.priority, defaults.priority), difficulty: tags(raw.difficulty, defaults.difficulty),
-    stages: Object.fromEntries(STAGES.map(s => [s.key, options((raw.stages as Record<string, unknown>)[s.key], s.options)])) as Customization['stages'],
+    stages: Object.fromEntries(STAGES.map(s => [s.key, stageOptions(s.key, s.options)])) as Customization['stages'],
     globals: Object.fromEntries(GLOBAL_TASKS.map(g => [g.key, options((raw.globals as Record<string, unknown>)[g.key], defaults.globals[g.key])])) as Customization['globals'],
     ...(raw.recommendationItems !== undefined ? { recommendationItems: [...raw.recommendationItems as string[]] } : {}),
+    ...(raw.materialItems !== undefined ? { materialItems: [...raw.materialItems as string[]] } : {}),
   }
 }
 

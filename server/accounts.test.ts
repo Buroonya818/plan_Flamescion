@@ -4,6 +4,7 @@ import { createHandler, PLANNER_KEY, SITE_ORIGIN, COOKIE_NAME, VIEWER_COOKIE_NAM
 import { MemoryRepository } from './testing'
 import { createInitialData } from '../src/lib/domain'
 import { createCredential } from '../src/lib/auth'
+import { configureMaterials } from '../src/lib/recommendations'
 
 const ownerToken = 'isolated-account-owner-token-not-production-0001'
 const adminPassword = 'isolated-original-mode-password'
@@ -45,6 +46,18 @@ async function invite(base: Awaited<ReturnType<typeof active>>, operator: string
 }
 
 describe('account initialization and isolation', () => {
+  it('keeps material configuration and selections private to their own account and out of Offer sharing', async () => {
+    const b = await active(), kiana = await b.mode(await b.login()), other = await b.mode(await b.login('test'))
+    const original = await (await call(b.handler, 'data', 'GET', undefined, other)).json()
+    const snapshot = await (await call(b.handler, 'data', 'GET', undefined, kiana)).json()
+    snapshot.data.programs[0].stages.ps.status = '材料欠缺'
+    snapshot.data.programs[0].stages.ps.missing = ['CV']
+    const data = configureMaterials(snapshot.data, [{ previous: 'CV', value: 'account-private-material' }])
+    expect((await call(b.handler, 'save', 'PUT', { data, revision: snapshot.revision }, kiana)).status).toBe(200)
+    expect((await (await call(b.handler, 'data', 'GET', undefined, kiana)).json()).data.customization.materialItems).toEqual(['account-private-material'])
+    expect((await (await call(b.handler, 'data', 'GET', undefined, other)).json()).data).toEqual(original.data)
+    expect(await (await call(b.handler, 'offers&publicUser=Kiana')).text()).not.toContain('account-private-material')
+  })
   it('requires explicit owner setup and preserves Kiana raw document, credentials and independent test copy', async () => {
     const b = await prepared()
     expect((await call(b.handler, 'data')).status).toBe(409)

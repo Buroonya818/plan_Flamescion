@@ -6,7 +6,8 @@ import { createCredential } from '../src/lib/auth'
 import { extended } from '../src/lib/customization'
 import { parseBackup } from '../src/lib/domain'
 import { selectWaiting } from '../src/lib/waiting'
-import { configureRecommendations } from '../src/lib/recommendations'
+import { configureMaterials, configureRecommendations } from '../src/lib/recommendations'
+import { LEGACY_PS_OPTIONS } from '../src/data/stages'
 
 const token = 'test-initialization-token-not-production-00001'
 const password = 'test-shared-password'
@@ -33,6 +34,39 @@ async function initialized() {
 }
 
 describe('云端初始化与公开读取', () => {
+  it('reads old PS values and customized colors without rewriting stored business data or credentials', async () => {
+    const b = await initialized()
+    const entry = b.repo.entries.get(PLANNER_KEY)!
+    const document = entry.data as { data: ReturnType<typeof createInitialData> }
+    document.data = extended(document.data)
+    document.data.customization!.stages.ps = LEGACY_PS_OPTIONS.map(o => ({ ...o, color: '#123456' }))
+    document.data.programs[0].stages.ps.status = 'PS待修改'
+    const original = structuredClone(entry)
+    const read = await (await call(b.handler, 'data', 'GET', undefined, b.cookie)).json()
+    expect(read.data.programs[0].stages.ps.status).toBe('材料欠缺')
+    expect(read.data.customization.stages.ps[0]).toMatchObject({ value: '材料未准备', color: '#123456', advances: false })
+    expect(read.data.updatedAt).toBe(document.data.updatedAt)
+    expect(b.repo.entries.get(PLANNER_KEY)).toEqual(original)
+  })
+  it('persists material options privately, rejects invalid references and denies unauthenticated or preview writes', async () => {
+    const b = await initialized()
+    b.snapshot.data.programs[21].stages.ps.status = '材料欠缺'
+    b.snapshot.data.programs[21].stages.ps.missing = ['CV']
+    const next = configureMaterials(b.snapshot.data, [{ previous: 'CV', value: 'private-material-item' }])
+    const body = { data: next, revision: b.snapshot.revision }
+    expect((await call(b.handler, 'save', 'PUT', body)).status).toBe(401)
+    expect((await call(b.handler, 'save', 'PUT', body, b.cookie, {}, { ...context, production: false })).status).toBe(403)
+    const result = await call(b.handler, 'save', 'PUT', body, b.cookie)
+    expect(result.status).toBe(200)
+    const saved = await result.json()
+    expect(saved.data.programs[21].stages.ps.missing).toEqual(['private-material-item'])
+    const bad = structuredClone(saved.data); bad.customization.materialItems = []
+    expect((await call(b.handler, 'save', 'PUT', { data: bad, revision: saved.revision }, b.cookie)).status).toBe(400)
+    const safe = await (await call(b.handler, 'offers')).text()
+    expect(safe).not.toContain('private-material-item')
+    expect(JSON.parse(safe).data.programs[0].stages.ps).toMatchObject({ status: null, missing: [], note: '' })
+    expect((b.repo.entries.get(PLANNER_KEY)!.data as { credential: unknown }).credential).toEqual(b.credential)
+  })
   it.each([1, 2])('schema %s exposes only Offer duration and never the waiting source or dates', async version => {
     const b = await initialized()
     let data = version === 2 ? extended(b.snapshot.data) : b.snapshot.data
@@ -390,7 +424,7 @@ describe('条件写入与数据保护', () => {
   it('服务端记录真实业务时间，排序／重复保存不更新时间，非法数据不覆盖', async () => {
     const { handler, cookie, snapshot } = await initialized()
     const next = structuredClone(snapshot.data)
-    next.programs[0].stages.ps.status = 'PS完成'
+    next.programs[0].stages.ps.status = '材料已备全'
     next.programs[0].updatedAt = '2099-01-01T00:00:00.000Z'
     next.updatedAt = '2099-01-01T00:00:00.000Z'
     const saved = await (await call(handler, 'save', 'PUT', { data: next, revision: snapshot.revision }, cookie)).json()

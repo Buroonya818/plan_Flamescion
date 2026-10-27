@@ -2,7 +2,7 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-1.4.0代码已上传main（`546d078`，记录`a6a6dbe`），但Netlify对这两个main提交的Production构建 `6adf79c816db95e2f7829f3a`、`6adf7a583b61fd781409d179`均因`Skipped due to account credit usage exceeded`未执行；公网仍1.3.2。**不要修改计费设置、绕过额度或用本地CLI部署规避该限制。**待账号额度恢复后，在Netlify重试最新main提交的生产构建，再按下方步骤核验。小小舞台仍标“测试功能”，QKiana模型／贴图仍不进入Git或dist。账号、数据和原密码全部保持。实际发布结果见`ACCEPTANCE.md`。
+本轮1.4.1材料进度已获准完成验证后直接发布，沿用test→main→Production。内部`ps`稳定键保留，前后端共享旧档位兼容读取，无需数据库初始化或批量写入迁移；不得修改账号、生产数据、密码或开关。此前1.4.0的Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制。实际发布结果见`ACCEPTANCE.md`。
 
 当前正式站为1.4.0，published deploy `6adf84badcb4c6d30dbb732b`（commit `f58f74e`）ready。琪亚娜模型与5张贴图已随站点发布到`/pet-assets/qkiana/`，由`public/`复制进dist。构建门禁仅允许BRANCH=main且CONTEXT=production，继续拒绝test及预览发布。部署后用`node scripts/verify-live.mjs --match-dist --pets`匹配新资产、两宠物真实渲染与测试标识；正式JS `index-DMBujzdO.js` SHA256 `8edeede3e879bed9ae8914f29faff6ee3698d664f3403255a641597f88042d7a`，CSS `index-C3ss8dsB.css` SHA256 `eca1f6648128ff4e638d5438cd298a2c480049f4c69d6a11d449fe26228ce53a`。旧1.3.2基线已被取代。
 
