@@ -1,6 +1,6 @@
 # 小小舞台（测试功能）
 
-版本：1.4.0，已上线。公网正式站为1.4.0，**小小舞台仍明确标注“测试功能”**。`experimental-deploy-guard.mjs`现在仅允许main的production构建，test／Deploy Preview／未知上下文仍拒绝；本地`npm run build`及预览不受影响。琪亚娜模型与5张贴图按用户明确要求随站点加载，并打包到`public/pet-assets/qkiana/`；原素材规则写明“请勿二配”，该再分发决定由项目所有者作出。
+版本：1.5.0，已上线。**小小舞台仍明确标注“测试功能”**，新增收起入口纵向移动与说明书版权条款。`experimental-deploy-guard.mjs`仅允许main的production构建，test／Deploy Preview／未知上下文仍拒绝；本地`npm run build`及预览不受影响。琪亚娜模型与5张贴图此前按用户明确要求随站点加载，并打包到`public/pet-assets/qkiana/`；原素材规则写明“请勿二配”，该再分发决定由项目所有者作出，本轮未改素材或扩大许可。
 
 ## 体验
 

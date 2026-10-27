@@ -2,7 +2,7 @@
 
 更新时间：2026-10-27。
 
-## 当前 Phase18 / 1.5.0：验证完成，待发布
+## 当前 Phase18 / 1.5.0：已上线并核验
 
 - 用户授权实现并测试后推main和现有公网：单向向左走马灯、右侧收起“小小舞台”上下拖动、全模式非管理员说明书／使用条款／技术致谢、管理员说明及README徽章。无子agent授权；不动生产业务／账号／密码。
 - 起点test/main=`937dfb5`，生产1.4.1应用`cf0ab70`／deploy `6ae02a79bf8111a5d8b42a39` ready。已有未跟踪Pets素材，新增用户`Pets/喬喀羅法則.docx`，均不纳入本轮。
@@ -18,8 +18,11 @@
 - 最终前台独立完整本地82/82通过（5.4分钟），上述两项通过，未改原安全断言／密码强度／超时。全部230单测、本地82／云端14／账号14、build、Function、preview／pets-preview／accounts-preview／cloud-proxy、启动器13、Excel22条及audit均通过。已查看德语320px说明书条款截图，无横溢。
 - 最终dist JS index-DznO_8gc.js SHA256 `36b338134cbcf675b290e5f9f41256d91a16669f3d7f41adf8c281718c9a9700`；CSS index-BkhcrVKT.css SHA256 `4568fb36292f4fa33bc617a8bd9720be78c5a67f185cac8f0d3bc315167fb785`。verify-live语法通过，远端main/test仍937dfb5。
 - 已明确暂存32个本轮文件，cached diff检查通过；候选文件高置信凭据／冲突／机器路径无命中，索引和dist共164文本扫描17个私人附录完整姓名模式无命中（扫描未打印身份）。Git索引及dist无DOCX，本轮无Pets／模型素材变更；不作绝对无秘密保证。
-- 下一步：commit/push test后核验生产基线未变，再main→Production并verify-live --match-dist --pets，只读核验后记录。
-- 活跃后台任务／子agent：无。阻塞：无；未发布。
+- 应用32文件已提交`776def9`并先push test；随后核验生产仍1.4.1原deploy／JS-CSS／保护状态，宠物首轮加载超时、原命令重试通过。main已快进并正常push`937dfb5..776def9`，无force，当前main。
+- Production `6ae04076b986201c6d81e1b2`已ready且为published deploy，commit=`776def9f72f6b8318f277690b67a39351fc4005d`。原站点、main／allowed=[main]保持。
+- verify-live --match-dist --pets已通过：JS／CSS匹配上述dist，1.5.0说明书10模块／版权条款／致谢、简中／德语320px、新舞台入口及键盘移动正常，两模型真实渲染／测试标识／署名保留，账号true／true、匿名data／反馈401、页面错误0、写入0。无真实账号操作、库迁移或凭据变更。
+- 下一步：功能、验证、部署均完成，无待开发／发布项；本次收尾记录用[skip netlify]同步两分支并回test，不自动启动新需求。
+- 活跃后台任务／子agent：无。阻塞：无。
 
 ## Phase17 / 1.4.1：已上线并核验（历史）
 

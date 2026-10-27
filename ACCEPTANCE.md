@@ -1,6 +1,6 @@
 # 本轮验收与发布
 
-## Phase18 / 1.5.0 说明书与小小舞台（2026-10-27，已验证，待发布）
+## Phase18 / 1.5.0 说明书与小小舞台（2026-10-27，已上线）
 
 - 已实现单向无缝走马灯、收起舞台入口纵向拖动／触控／键盘／限位／偏好保存、全模式说明书及账号栏紧邻分享入口。说明书10模块，末尾隐私节录／版权条款，不含管理员编辑说明或私人附录；原规则DOCX新增Git排除，未改原件。
 - 单测230/230（15文件）、最终完整本地浏览器82/82（单worker独立5.4分钟）、云端14/14、账号14/14、build/typecheck、Function打包／静态隔离、最终preview／pets-preview／accounts-preview／cloud-proxy、启动器13/13、uv Excel22条核对及npm audit --omit=dev零漏洞均通过。
@@ -8,7 +8,8 @@
 - 首轮单测1项为旧管理员目录预期、新功能浏览器1项为误将/src/pets代码认作/Pets原件，均已修正；完整首轮80/82中新测试的防抖存储null读取已改为等待目标值，原跨页密码事件超时独立完整复跑通过。未降密码强度、放宽权限断言或测试超时。保留既有npm／Vite loader／大包警告及无WebGL测试预期诊断。
 - 最终dist主JS index-DznO_8gc.js707.42kB/gzip234.48kB，SHA256 `36b338134cbcf675b290e5f9f41256d91a16669f3d7f41adf8c281718c9a9700`；CSS index-BkhcrVKT.css44.59kB，SHA256 `4568fb36292f4fa33bc617a8bd9720be78c5a67f185cac8f0d3bc315167fb785`。
 - 已暂存32文件并通过cached diff检查；候选凭据／冲突／私人机器路径无命中，索引和dist的164文本对原件私人附录17个完整姓名模式无命中（不打印身份），索引／dist无DOCX，本轮无Pets或模型资产变更。不作绝对无秘密保证。
-- 生产仍1.4.1（应用`cf0ab70`，deploy `6ae02a79bf8111a5d8b42a39`），尚未提交或发布本轮。
+- 应用`776def9`先推test，核验1.4.1生产基线未变（宠物首轮加载超时，原命令重试通过），再main快进并正常push，无force。Production `6ae04076b986201c6d81e1b2`（commit `776def9f72f6b8318f277690b67a39351fc4005d`）ready且为published deploy，原siteId及main／allowedBranches=[main]保持。
+- `verify-live --match-dist --pets`通过：JS／CSS与上述dist哈希一致，版本1.5.0、简中／德语320px说明书10模块／条款／致谢、新“小小舞台”入口及键盘纵向移动正常，两宠物真实渲染／测试标识／署名保留，账号enabled／initialized为true，匿名data／反馈401、页面错误0、生产写入尝试0。未用真实账号登录或修改业务／密码／开关。
 
 ## Phase17 / 1.4.1 材料进度（2026-10-27，已上线）
 

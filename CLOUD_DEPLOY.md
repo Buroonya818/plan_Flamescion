@@ -2,13 +2,13 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-本轮1.4.1材料进度已完成test→main→Production发布。内部`ps`稳定键保留，前后端共享旧档位兼容读取，无需数据库初始化或批量写入迁移；不得修改账号、生产数据、密码或开关。此前1.4.0的Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制。实际发布结果见`ACCEPTANCE.md`。
+本轮1.5.0说明书／舞台与走马灯已完成test→main→Production发布。没有生产库迁移／初始化／账号开关变更；不得修改账号、生产数据、密码或开关。此前1.4.0的Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制。实际发布结果见`ACCEPTANCE.md`。
 
-当前正式站为1.4.1，published deploy `6ae02a79bf8111a5d8b42a39`（commit `cf0ab70`）ready。琪亚娜模型与5张贴图仍随站点发布到`/pet-assets/qkiana/`，本轮未改素材。构建门禁仅允许BRANCH=main且CONTEXT=production，继续拒绝test及预览发布。`node scripts/verify-live.mjs --match-dist --pets`已通过：材料三档及高级配置发布说明、两宠物真实渲染与测试标识、账号保护和生产写入0。正式JS `index-C-TLwTdo.js` SHA256 `e21e0b7560969551575e58451882dd45c449cbeebf9e1b55a85eee9ef4ecfb73`，CSS `index-C3ss8dsB.css` SHA256 `eca1f6648128ff4e638d5438cd298a2c480049f4c69d6a11d449fe26228ce53a`，均匹配dist。
+当前正式站为1.5.0，published deploy `6ae04076b986201c6d81e1b2`（commit `776def9`）ready。琪亚娜模型与5张贴图仍随站点发布到`/pet-assets/qkiana/`，本轮未改素材。构建门禁仅允许BRANCH=main且CONTEXT=production，继续拒绝test及预览发布。`node scripts/verify-live.mjs --match-dist --pets`已通过：简中／德语320px说明书10模块及版权条款、舞台新入口及键盘纵向移动、两宠物真实渲染与测试标识、账号保护和生产写入0。正式JS `index-DznO_8gc.js` SHA256 `36b338134cbcf675b290e5f9f41256d91a16669f3d7f41adf8c281718c9a9700`，CSS `index-BkhcrVKT.css` SHA256 `4568fb36292f4fa33bc617a8bd9720be78c5a67f185cac8f0d3bc315167fb785`，均匹配dist。
 
 ## 日常发布（已有云库）
 
-1.5.0说明书／舞台与走马灯更新已授权验证后沿用以下流程。仅本机舞台偏好增加兼容的`dockY`，没有生产库迁移／初始化／账号开关变更；原Pets DOCX和私人附录不得进入Git、dist或部署包。
+仅本机舞台偏好增加兼容的`dockY`；后续更新仍沿用以下流程。原Pets DOCX和私人附录不得进入Git、dist或部署包。
 
 1. 在 `test` 开发、隔离验证、推送test；核验生产部署／资产未变，再按授权合并／推送main。
 2. 保留备份与当前库；**不初始化、不清空、不改密码、不改账号开关**。
