@@ -2,9 +2,9 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-本轮1.6.0公开详细模式与四字段敏感保护正在开发验证，获准验证通过后test→main→Production发布。无需生产库迁移／初始化／账号开关变更；不得修改账号、生产数据、密码或开关。旧存档读取默认保护四项，不主动重写存档。此前Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制。实际发布结果见`ACCEPTANCE.md`。
+本轮1.6.0公开详细模式与四字段敏感保护已通过test→main→Production发布及公网只读核验。没有生产库迁移／初始化／账号开关变更；不得修改账号、生产数据、密码或开关。旧存档读取默认保护四项，不主动重写存档。此前Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制。实际发布结果见`ACCEPTANCE.md`。
 
-当前正式站为1.5.0，published deploy `6ae04076b986201c6d81e1b2`（commit `776def9`）ready。琪亚娜模型与5张贴图仍随站点发布到`/pet-assets/qkiana/`，本轮未改素材。构建门禁仅允许BRANCH=main且CONTEXT=production，继续拒绝test及预览发布。`node scripts/verify-live.mjs --match-dist --pets`已通过：简中／德语320px说明书10模块及版权条款、舞台新入口及键盘纵向移动、两宠物真实渲染与测试标识、账号保护和生产写入0。正式JS `index-DznO_8gc.js` SHA256 `36b338134cbcf675b290e5f9f41256d91a16669f3d7f41adf8c281718c9a9700`，CSS `index-BkhcrVKT.css` SHA256 `4568fb36292f4fa33bc617a8bd9720be78c5a67f185cac8f0d3bc315167fb785`，均匹配dist。
+当前正式站为1.6.0，published deploy `6ae07452fd9e56f09aa5b9e0`（commit `c9f86e9`）ready。琪亚娜模型与5张贴图仍随站点发布，本轮未改素材。构建门禁仍仅允许main生产上下文。`node scripts/verify-live.mjs --match-dist --pets`已通过：1.6.0发布说明与四字段／解锁／备份边界、简中／德语320px说明书10模块、舞台入口及两模型、账号保护、错误0和生产写入0。正式JS `index-BAoAR2od.js` SHA256 `565c6f6c87c04d0c6c2336cba21347d5f324d6630356b58d5abc52698032210f`，CSS `index-B4tjSWCD.css` SHA256 `eed5b0b15bb5873a47a738db3455c2c9d83f173e4ac9e5b485a4527902f80c67`，均匹配dist。
 
 ## 日常发布（已有云库）
 

@@ -2,7 +2,7 @@
 
 更新时间：2026-10-27。
 
-## 当前 Phase19 / 1.6.0：验证完成，待发布
+## 当前 Phase19 / 1.6.0：已上线并核验
 
 - 用户授权四项完善、同步两份说明书，测试后直接推main及现有公网；无子agent授权，不操作生产业务／账号／密码。已依序读取项目规则，test起点1892f46；原未跟踪Pets素材不纳入。
 - 已完成：高级配置编辑／新增同时滚动内部advanced-body及dialog至顶并聚焦；顶层视口浮动提示（错误保持、同文成功重新计时、存储恢复可重开）；仅等待标题右侧按钮改为“新建等待记录表”，弹窗及其余起点表述保持。
@@ -15,8 +15,11 @@
 - 最终dist JS index-BAoAR2od.js736.04kB/gzip244.11kB，SHA256 `565c6f6c87c04d0c6c2336cba21347d5f324d6630356b58d5abc52698032210f`；CSS index-B4tjSWCD.css45.45kB，SHA256 `eed5b0b15bb5873a47a738db3455c2c9d83f173e4ac9e5b485a4527902f80c67`。
 - 生产基线：siteId b4ce07ff-8563-4765-8e88-077edea2cff1，main／allowed=[main]，1.5.0 deploy6ae04076b986201c6d81e1b2 ready，commit776def9。verify-live --pets只读通过：原JS/CSS哈希、两模型、简中／德语320px、账号true／true、匿名data／反馈401、错误0、写入0。远端main/test仍1892f46。
 - 已明确暂存54文件，cached diff --check通过；54候选＋dist共61文本高置信凭据／冲突／机器路径扫描无命中，排除路径及资产变更0（无Pets／DOCX／环境／会话／构建产物）。不作绝对无秘密保证。
-- 下一步第一个动作：提交并push test；核验生产基线不变后main快进push，等Production ready再verify-live --match-dist --pets；记录实际deploy，收尾[skip netlify]同步两分支并回test。
-- 活跃后台任务／子agent：无。阻塞：无。尚未commit/push或部署。
+- 54文件应用提交c9f86e9已先push test；其后再次CLI及verify-live --pets确认生产仍1.5.0原deploy／哈希／保护、写入0。main已从1892f46快进至c9f86e9并正常push，无force；当前分支main。
+- Netlify watch成功，Production `6ae07452fd9e56f09aa5b9e0`为published ready，commit=`c9f86e98c234d5190e8f9ff0e0d1e1f561e702e6`，原siteId／main／allowed=[main]保持。
+- verify-live --match-dist --pets通过：JS/CSS与上述dist一致，1.6.0发布说明、公开详细／四字段／解锁／受限备份及自由文本边界手册、简中／德语320px、10模块／条款／致谢、舞台入口及两模型／署名／测试标识均正常；账号true／true、匿名data／反馈401、错误0、写入0。未用真实账号登录或操作生产业务／密码／开关。
+- 下一步：功能、验证与上线均完成，无待开发／发布项；本次收尾记录用[skip netlify]同步test/main并回test，不自动启动新需求。
+- 活跃后台任务／子agent：无。阻塞：无。
 
 ## Phase18 / 1.5.0：已上线并核验（历史）
 
