@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { DETAIL_ACCESS_KEY, detailPasswordRequired } from './auth'
+import { describe, expect, it, vi } from 'vitest'
+import { AUTH_KEY, DETAIL_ACCESS_KEY, VIEWER_KEY, detailPasswordRequired, grantLocalDetail, localDetailGranted, localHiddenFields, revokeLocalDetail } from './auth'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
 import { PasswordInput } from '../components/PasswordInput'
@@ -10,6 +10,27 @@ describe('local detail protection and password controls', () => {
     expect(detailPasswordRequired({ getItem: () => null })).toBe(true)
     expect(detailPasswordRequired({ getItem: key => key === DETAIL_ACCESS_KEY ? '{"version":1,"passwordRequired":false}' : null })).toBe(false)
     for (const raw of ['false', '{}', '{"version":1,"passwordRequired":"false"}', '{bad']) expect(() => detailPasswordRequired({ getItem: () => raw })).toThrow()
+  })
+  it('validates all four local visibility options and retains safe defaults for older settings', () => {
+    expect(localHiddenFields({ getItem: () => null })).toEqual(['school', 'program', 'difficulty', 'priority'])
+    expect(localHiddenFields({ getItem: () => '{"version":1,"passwordRequired":true,"hiddenFields":["program"]}' })).toEqual(['program'])
+    for (const hiddenFields of [null, ['notes'], ['school', 'school']]) {
+      const storage = { getItem: () => JSON.stringify({ version: 1, passwordRequired: false, hiddenFields }) }
+      expect(() => localHiddenFields(storage)).toThrow()
+      expect(() => detailPasswordRequired(storage)).toThrow()
+    }
+  })
+  it('keeps unlock grants in memory and invalidates them on changes to any security record', () => {
+    const values = new Map<string, string>()
+    vi.stubGlobal('localStorage', { getItem: (key: string) => values.get(key) ?? null })
+    try {
+      revokeLocalDetail(); expect(localDetailGranted()).toBe(false)
+      for (const key of [AUTH_KEY, VIEWER_KEY, DETAIL_ACCESS_KEY]) {
+        grantLocalDetail(); expect(localDetailGranted()).toBe(true)
+        values.set(key, `changed-${key}`); expect(localDetailGranted()).toBe(false)
+      }
+      grantLocalDetail(); revokeLocalDetail(); expect(localDetailGranted()).toBe(false)
+    } finally { revokeLocalDetail(); vi.unstubAllGlobals() }
   })
   it.each([['zh-CN', '显示密码'], ['zh-TW', '顯示密碼'], ['en', 'Show password'], ['ja', 'パスワードを表示'], ['de', 'Passwort anzeigen']] as const)('starts masked with a non-submit accessible toggle in %s', (locale, label) => {
     try {

@@ -1,0 +1,36 @@
+import type { AppData } from '../types'
+import { configFor, defaultCustomization, extended } from './customization'
+
+export const SENSITIVE_FIELDS = ['school', 'program', 'difficulty', 'priority'] as const
+export type SensitiveField = typeof SENSITIVE_FIELDS[number]
+export interface DetailVisibility { restricted: boolean; hiddenFields: SensitiveField[] }
+export const FULL_DETAIL: DetailVisibility = { restricted: false, hiddenFields: [] }
+
+/** Missing settings in older archives retain protection for all four fields. */
+export function parseHiddenFields(value: unknown): SensitiveField[] {
+  if (value === undefined) return [...SENSITIVE_FIELDS]
+  if (!Array.isArray(value) || value.some(field => !SENSITIVE_FIELDS.includes(field)) || new Set(value).size !== value.length) throw new Error('敏感信息选项无效。')
+  return SENSITIVE_FIELDS.filter(field => value.includes(field))
+}
+
+/** Shared read-only projection; never mutate or save it over the private archive. */
+export function restrictedDetail(data: AppData, fields: SensitiveField[]): AppData {
+  const next = extended(data)
+  const hidden = new Set(fields)
+  const defaults = defaultCustomization()
+  const config = configFor(next)
+  if (hidden.has('difficulty')) config.difficulty = defaults.difficulty
+  if (hidden.has('priority')) config.priority = defaults.priority
+  // IDs may embed school/program names. Remap every reference in the response.
+  const ids = new Map(next.programs.map(p => [p.id, `visible-${p.serial}`]))
+  next.programs = next.programs.map(p => ({ ...p, id: ids.get(p.id)!,
+    ...(hidden.has('school') ? { school: '—', schoolCode: '—' } : {}),
+    ...(hidden.has('program') ? { nameZh: '—', nameEn: '' } : {}),
+    ...(hidden.has('school') || hidden.has('program') ? { url: '' } : {}),
+    ...(hidden.has('difficulty') ? { difficultyCode: 'D', difficulty: defaults.difficulty.find(t => t.id === 'D')!.label } : {}),
+    ...(hidden.has('priority') ? { priority: 'E' } : {}),
+  }))
+  next.pinnedIds = next.pinnedIds.map(id => ids.get(id)!)
+  if (hidden.has('priority') && ['priority', 'custom'].includes(next.sortMode) || hidden.has('difficulty') && next.sortMode === 'difficulty') next.sortMode = 'serial'
+  return next
+}

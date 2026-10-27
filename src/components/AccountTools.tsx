@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { cloudRequest } from '../lib/cloud'
 import { Modal } from './Modal'
+import { PopupNotice } from './PopupNotice'
 import { PasswordInput } from './PasswordInput'
 
 export function UserCode({ onClose }: { onClose: () => void }) {
@@ -25,7 +26,7 @@ export function UserCode({ onClose }: { onClose: () => void }) {
   }, [deadline])
   return <Modal title="动态验证码" onClose={() => { if (!busy) onClose() }}>
     <p className="information-intro">仅在你同意临时协助编辑时提供此码。验证码为六位数字，60秒有效且只能使用一次；重新生成会作废旧码和旧授权。</p>
-    {error && <p className="form-error" role="alert">{error}</p>}
+    {error && <PopupNotice text={error} onClose={() => setError('')} />}
     {code && seconds > 0 ? <div className="dynamic-code"><strong data-verbatim>{code}</strong><p>有效剩余秒数：<span>{seconds}</span></p></div> : <p>当前没有有效验证码。</p>}
     <div className="modal-footer"><button className="button" disabled={busy} onClick={onClose}>关闭</button><button className="button primary" disabled={busy} onClick={() => void generate()}>{busy ? '正在生成…' : '生成动态验证码'}</button></div>
   </Modal>
@@ -44,7 +45,7 @@ export function AccountPassword({ onClose, onChanged }: { onClose: () => void; o
     <p>登录密码可与模式密码重复。此处只修改账号登录密码，不改变模式密码或申请存档；其他旧账号会话将失效。</p>
     <PasswordInput label="原登录密码" autoComplete="current-password" required minLength={6} maxLength={256} disabled={busy} value={oldPassword} onChange={e => setOldPassword(e.target.value)} />
     <PasswordInput label="新登录密码" autoComplete="new-password" required minLength={6} maxLength={256} disabled={busy} value={newPassword} onChange={e => setNewPassword(e.target.value)} />
-    {error && <p role="alert" className="form-error">{error}</p>}
+    {error && <PopupNotice text={error} onClose={() => setError('')} />}
     <div className="modal-footer"><button type="button" className="button" disabled={busy} onClick={onClose}>取消</button><button className="button primary" disabled={busy}>保存登录密码</button></div>
   </form></Modal>
 }
@@ -71,7 +72,7 @@ export function AccountDelete({ username, onClose, onDeleted }: { username: stri
       <PasswordInput label="登录密码" required minLength={6} maxLength={256} autoComplete="current-password" value={password} disabled={busy} onChange={event => setPassword(event.target.value)} />
       <label className="consent-label"><input type="checkbox" required checked={confirmed} disabled={busy} onChange={event => setConfirmed(event.target.checked)} />我理解永久注销不可恢复，已保留所需备份。</label>
     </form>}
-    {error && <p role="alert" className="form-error">{error}</p>}
+    {error && <PopupNotice text={error} onClose={() => setError('')} />}
     <div className="modal-footer"><button className="button" disabled={busy} onClick={onClose}>取消，不注销</button>{proof ? <div><button className="button" disabled={busy} onClick={() => { setProof(''); setError('') }}>重新验证</button><button className="button danger-quiet" disabled={busy} onClick={() => void remove()}>{busy ? '正在注销…' : '最终确认，永久注销'}</button></div> : <button type="submit" form="delete-account-form" className="button danger-quiet" disabled={busy || typed !== username || !confirmed}>{busy ? '正在验证…' : '验证并继续注销'}</button>}</div>
   </Modal>
 }

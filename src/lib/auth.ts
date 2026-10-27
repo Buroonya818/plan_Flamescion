@@ -1,3 +1,4 @@
+import { parseHiddenFields } from './detailAccess'
 // 本地防误操作锁，不是服务端身份认证。凭据独立于申请数据及 JSON 备份。
 export const AUTH_KEY = 'flamescion.admin.v1'
 export const VIEWER_KEY = 'flamescion.viewer.v1'
@@ -7,8 +8,21 @@ export function detailPasswordRequired(storage: Pick<Storage, 'getItem'>): boole
   if (raw === null) return true
   const value: unknown = JSON.parse(raw)
   if (!value || typeof value !== 'object' || !('version' in value) || value.version !== 1 || !('passwordRequired' in value) || typeof value.passwordRequired !== 'boolean') throw new Error('查看密码设置无效。')
+  parseHiddenFields('hiddenFields' in value ? value.hiddenFields : undefined)
   return value.passwordRequired
 }
+export function localHiddenFields(storage: Pick<Storage, 'getItem'>) {
+  const raw = storage.getItem(DETAIL_ACCESS_KEY)
+  detailPasswordRequired(storage)
+  return parseHiddenFields(raw === null ? undefined : JSON.parse(raw).hiddenFields)
+}
+// In-memory only: a new mode selection/refresh must unlock again. Compare snapshots
+// as well as storage events so concurrent password/access changes invalidate it.
+let localGrant: string | null = null
+const securitySnapshot = () => JSON.stringify([localStorage.getItem(VIEWER_KEY), localStorage.getItem(DETAIL_ACCESS_KEY), localStorage.getItem(AUTH_KEY)])
+export const grantLocalDetail = () => { localGrant = securitySnapshot() }
+export const revokeLocalDetail = () => { localGrant = null }
+export const localDetailGranted = () => localGrant !== null && localGrant === securitySnapshot()
 const ITERATIONS = 210_000
 export interface Credential { version: 1; salt: string; hash: string; iterations: number }
 const hex = (bytes: Uint8Array) => [...bytes].map(byte => byte.toString(16).padStart(2, '0')).join('')

@@ -2,7 +2,23 @@
 
 更新时间：2026-10-27。
 
-## 当前 Phase18 / 1.5.0：已上线并核验
+## 当前 Phase19 / 1.6.0：验证完成，待发布
+
+- 用户授权四项完善、同步两份说明书，测试后直接推main及现有公网；无子agent授权，不操作生产业务／账号／密码。已依序读取项目规则，test起点1892f46；原未跟踪Pets素材不纳入。
+- 已完成：高级配置编辑／新增同时滚动内部advanced-body及dialog至顶并聚焦；顶层视口浮动提示（错误保持、同文成功重新计时、存储恢复可重开）；仅等待标题右侧按钮改为“新建等待记录表”，弹窗及其余起点表述保持。
+- 详细免模式密码进入；ViewerPassword保留开关／改密，新增院校、专业、难度、优先度四个独立隐藏项，默认全选。lib/detailAccess执行服务端／本地投影，脱敏简称／英文／URL／相关指标，重映射ID，覆盖等待／阶段表／日历／详情。受限者无完整备份，指标隐藏后排序回退；密码解锁仅只读。
+- 设置按账号隔离，严格校验／CAS／旧查看epoch失效；旧文档读默认而不主动写库。账号登录及Offer白名单保持。备注、金额和自定义文字可公开且不自动脱敏，已在设置／用户说明／管理员说明明确。1.6.0五语言与根目录文档均已更新。
+- 关键变更：server/{handler,accounts}.ts、lib/{detailAccess,auth,cloud}、useCloudData、App、DetailUnlock／DetailVisibilityContext／PopupNotice、ViewerPassword／AdvancedAdmin／WaitingPanel／ProgramTable／Dashboard及其它表单提示；新增projection单测和sensitive-detail浏览器，更新三套旧用例、持久化与上线核验脚本。
+- 最终验证全过：252单测（16文件）、本地89/89（最终独立单worker5.4分钟）、云端14/14、账号15/15、build/typecheck、Function打包／静态隔离、preview／pets-preview／accounts-preview／cloud-proxy、启动器13/13、uv Excel22条、audit生产依赖零漏洞。两个完整本地后台sh_17cae06b0001pqH7unq0sSdZG1和sh_17cbc84ba001h4GIpi20qy60Ik均已完成。
+- 新覆盖含16种字段组合、旧v1不恢复隐藏名称、非法／损坏配置、会话／CAS／不改业务时间、本地grant失效、真实视口浮窗／编辑定位、两份说明实际五语言320px和pageerror0、账号隐藏项隔离及跨服务浏览器重启持久化。已查看德语320px截图，无横溢。
+- 初期问题均已修：占位schoolCode为空不合原校验、内部滚动区遗漏、旧认证／文案预期、保存未等待完成的测试竞态；一次120秒工具超时已以无限时限完整重跑。未放松权限／密码强度／测试超时；既有npm／Vite loader／大包警告及无WebGL预期诊断保留。
+- 最终dist JS index-BAoAR2od.js736.04kB/gzip244.11kB，SHA256 `565c6f6c87c04d0c6c2336cba21347d5f324d6630356b58d5abc52698032210f`；CSS index-B4tjSWCD.css45.45kB，SHA256 `eed5b0b15bb5873a47a738db3455c2c9d83f173e4ac9e5b485a4527902f80c67`。
+- 生产基线：siteId b4ce07ff-8563-4765-8e88-077edea2cff1，main／allowed=[main]，1.5.0 deploy6ae04076b986201c6d81e1b2 ready，commit776def9。verify-live --pets只读通过：原JS/CSS哈希、两模型、简中／德语320px、账号true／true、匿名data／反馈401、错误0、写入0。远端main/test仍1892f46。
+- 已明确暂存54文件，cached diff --check通过；54候选＋dist共61文本高置信凭据／冲突／机器路径扫描无命中，排除路径及资产变更0（无Pets／DOCX／环境／会话／构建产物）。不作绝对无秘密保证。
+- 下一步第一个动作：提交并push test；核验生产基线不变后main快进push，等Production ready再verify-live --match-dist --pets；记录实际deploy，收尾[skip netlify]同步两分支并回test。
+- 活跃后台任务／子agent：无。阻塞：无。尚未commit/push或部署。
+
+## Phase18 / 1.5.0：已上线并核验（历史）
 
 - 用户授权实现并测试后推main和现有公网：单向向左走马灯、右侧收起“小小舞台”上下拖动、全模式非管理员说明书／使用条款／技术致谢、管理员说明及README徽章。无子agent授权；不动生产业务／账号／密码。
 - 起点test/main=`937dfb5`，生产1.4.1应用`cf0ab70`／deploy `6ae02a79bf8111a5d8b42a39` ready。已有未跟踪Pets素材，新增用户`Pets/喬喀羅法則.docx`，均不纳入本轮。

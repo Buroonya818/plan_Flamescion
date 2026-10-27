@@ -3,6 +3,7 @@ import { CloudError, cloudRequest, parseSnapshot } from '../lib/cloud'
 import type { CloudSnapshot } from '../lib/cloud'
 import { createInitialData } from '../lib/domain'
 import type { AppData, ViewMode } from '../types'
+import { FULL_DETAIL } from '../lib/detailAccess'
 
 export function useCloudData(mode: ViewMode, sharedUser?: string) {
   const [data, setData] = useState(createInitialData)
@@ -10,6 +11,7 @@ export function useCloudData(mode: ViewMode, sharedUser?: string) {
   const [ready, setReady] = useState(false)
   const [busy, setBusy] = useState(false)
   const [savedAt, setSavedAt] = useState<Date | null>(null)
+  const [detailVisibility, setDetailVisibility] = useState(FULL_DETAIL)
   const snapshot = useRef<CloudSnapshot | null>(null)
   const active = useRef(false)
   const writing = useRef(false)
@@ -29,7 +31,7 @@ export function useCloudData(mode: ViewMode, sharedUser?: string) {
         return
       }
       snapshot.current = result
-      setData(result.data); setReady(true); setError(''); expired.current = false
+      setData(result.data); setDetailVisibility(result.detailVisibility ?? FULL_DETAIL); setReady(true); setError(''); expired.current = false
     } catch (failure) {
       if (active.current && read === generation.current && mode === 'detail' && failure instanceof CloudError && [401, 403].includes(failure.status)) { snapshot.current = null; setData(createInitialData()); setReady(false) }
       if (active.current && read === generation.current) setError(failure instanceof Error ? failure.message : '云端读取失败。')
@@ -68,5 +70,5 @@ export function useCloudData(mode: ViewMode, sharedUser?: string) {
   }
 
   // A network-backed store never falls back to or overwrites the legacy offline key.
-  return { data, commit, error, raw: null, savedAt, ready, busy, reload: () => reload(true) }
+  return { data, detailVisibility, commit, error, raw: null, savedAt, ready, busy, reload: () => reload(true) }
 }

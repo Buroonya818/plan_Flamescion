@@ -10,9 +10,11 @@ import { configFor, globalComplete, globalOption, optionStyle } from '../lib/cus
 import { currentLocale, Localized, tr } from '../lib/i18n'
 import { taskUrgency } from '../lib/dates'
 import { useToday } from './WaitingPanel'
+import { useDetailVisibility } from './DetailVisibilityContext'
 
 export function Overview({ programs, tasks }: { programs: Program[]; tasks: Task[] }) {
   const customization = useCustomization()
+  const { hiddenFields } = useDetailVisibility()
   const stats = [
     { label: '材料 已备全', value: programs.filter(p => isComplete('ps', p.stages.ps.status, customization)).length, tone: 'purple', unit: '份材料清单', icon: 'edit' },
     { label: '网申已递交', value: programs.filter(p => isComplete('application', p.stages.application.status, customization)).length, tone: 'blue', unit: '个申请', icon: 'plane' },
@@ -22,7 +24,7 @@ export function Overview({ programs, tasks }: { programs: Program[]; tasks: Task
   const submitted = stats[1].value
   return <Localized><section className="panel overview-panel" aria-labelledby="overview-heading">
     <div className="section-heading"><h2 id="overview-heading"><Icon name="chart" />申请总览</h2><span className="subtle-label">你的目标，一目了然</span></div>
-    <div className="overview-hero"><div><span className="hero-label">目标申请专业</span><div className="hero-number">{programs.length}<span>个</span></div><span className="hero-caption">跨越 {new Set(programs.map(p => p.school)).size} 所院校，奔赴下一段旅程</span></div><div className="hero-symbol"><Icon name="plane" size={42} /></div></div>
+    <div className="overview-hero"><div><span className="hero-label">目标申请专业</span><div className="hero-number">{programs.length}<span>个</span></div><span className="hero-caption">{hiddenFields.includes('school') ? '院校信息已隐藏' : tr(`跨越 ${new Set(programs.map(p => p.school)).size} 所院校，奔赴下一段旅程`)}</span></div><div className="hero-symbol"><Icon name="plane" size={42} /></div></div>
     <div className="overview-stats">{stats.map(stat => <div className={`stat-card stat-${stat.tone}`} key={stat.label}><span className="stat-icon"><Icon name={stat.icon} size={17} /></span><span className="stat-label">{stat.label}</span><div className="stat-number">{stat.value}<small>{stat.unit}</small></div></div>)}</div>
     <div className="overview-progress"><div><span>网申递交情况</span><strong>{submitted} / {programs.length}</strong></div><div className="track"><span style={{ width: `${submitted / (programs.length || 1) * 100}%` }} /></div><p>不必一步到位，每一次推进都值得记录。</p></div>
   </section></Localized>

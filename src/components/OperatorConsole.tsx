@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { PopupNotice } from './PopupNotice'
 import { CloudError, cloudRequest } from '../lib/cloud'
 import { parseBackup, updateProgress } from '../lib/domain'
 import type { AppData, Progress, SortMode, StageKey } from '../types'
@@ -40,7 +41,7 @@ export function OperatorConsole() {
   }
   if (selected) return <SupportArchive user={selected} onBack={() => { setSelected(null); void reload().catch(e => setError(e.message)) }} />
   return <Localized><main className="app-shell account-console"><h1>平台管理</h1><p className="information-intro">默认只读查看；只有用户主动提供的临时验证码才能授予档案编辑。账号身份与安全凭据不可代改。</p>
-    {error && <p className="form-error" role="alert">{error}</p>}
+    {error && <PopupNotice text={error} onClose={() => setError('')} />}
     <section className="panel"><div className="section-heading"><h2>用户档案</h2><button className="button" disabled={busy} onClick={() => void operation(reload)}>刷新列表</button></div>
       <div className="account-user-list">{users.map(user => <div className="account-user-row" key={user.id}><strong data-verbatim>{user.username}</strong><div className="login-actions">{user.cleanupPending ? <span>已禁用，待清理</span> : <button className="button" disabled={busy} onClick={() => setSelected(user)}>查看档案</button>}<button className="button danger-quiet" disabled={busy} onClick={() => {
         if (window.prompt(tr('删除该账号将永久移除档案。请先保留备份，并输入完整用户名确认：') + user.username) !== user.username || !window.confirm(tr('确定永久删除这个用户吗？此操作无法撤销。'))) return
@@ -94,7 +95,7 @@ function SupportArchive({ user, onBack }: { user: User; onBack: () => void }) {
   }
   const data = snapshot?.data, target = data?.programs.find(p => p.id === editor?.id)
   return <Localized><main className="app-shell account-console"><div className="section-heading"><h1 data-verbatim>{user.username}</h1><button className="button" disabled={busy} onClick={onBack}>返回用户列表</button></div>
-    {error && <p className="form-error" role="alert">{error}</p>}
+    {error && <PopupNotice text={error} onClose={() => setError('')} />}
     <form className="panel account-invite-form" onSubmit={e => { e.preventDefault(); void authorize() }}><label>用户动态验证码<input inputMode="numeric" pattern="[0-9]{6}" minLength={6} maxLength={6} required value={code} disabled={busy} onChange={e => setCode(e.target.value)} autoComplete="one-time-code" /></label><button className="button primary" disabled={busy}>验证临时授权</button><span role="status">{editable ? tr('临时编辑剩余秒数：') + remaining : '当前为只读档案'}</span></form>
     <button className="button" disabled={busy} onClick={() => { setEditor(null); setAdvanced(false); void reload().catch(e => setError(e.message)) }}>重新读取档案</button>
     {data && <CustomizationContext.Provider value={data.customization}>

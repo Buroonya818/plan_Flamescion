@@ -3,6 +3,7 @@ import { AUTH_KEY, VIEWER_KEY, readCredential } from '../lib/auth'
 import { CLOUD_SITE, cloudRequest } from '../lib/cloud'
 import { loadData } from '../lib/domain'
 import { Modal } from './Modal'
+import { PopupNotice } from './PopupNotice'
 import { PasswordInput } from './PasswordInput'
 
 export function CloudMigration({ onClose, onComplete }: { onClose: () => void; onComplete: () => void }) {
@@ -33,7 +34,7 @@ export function CloudMigration({ onClose, onComplete }: { onClose: () => void; o
         <PasswordInput label="站点初始化令牌" autoComplete="off" minLength={32} maxLength={256} required value={token} onChange={event => setToken(event.target.value)} />
         <label className="consent-label"><input type="checkbox" required checked={confirmed} onChange={event => setConfirmed(event.target.checked)} />我同意上传数据；录取模式会公开 Offer 名称及录取日期，详细信息由独立查看密码保护。已设置的本地查看密码会一同迁移。</label>
       </fieldset>
-      {error && <p className="form-error" role="alert">{error}</p>}
+      {error && <PopupNotice text={error} onClose={() => setError('')} />}
       <div className="modal-footer"><button type="button" className="button" disabled={busy} onClick={onClose}>取消</button><button className="button primary" disabled={busy}>{busy ? '正在迁移…' : '上传现有数据和密码'}</button></div>
     </form>
   </Modal>
@@ -61,7 +62,7 @@ export function CloudPassword({ onClose, onChanged }: { onClose: () => void; onC
         <PasswordInput label="原密码" autoComplete="current-password" required minLength={6} maxLength={256} value={oldPassword} onChange={event => setOldPassword(event.target.value)} />
         <PasswordInput label="新密码" autoComplete="new-password" required minLength={6} maxLength={256} value={password} onChange={event => setPassword(event.target.value)} />
         <PasswordInput label="确认新密码" autoComplete="new-password" required minLength={6} maxLength={256} value={confirmation} onChange={event => setConfirmation(event.target.value)} />
-      </fieldset>{error && <p className="form-error" role="alert">{error}</p>}
+      </fieldset>{error && <PopupNotice text={error} onClose={() => setError('')} />}
       <div className="modal-footer"><button type="button" className="button" disabled={busy} onClick={onClose}>取消</button><button className="button primary" disabled={busy}>{busy ? '正在修改…' : '确认修改密码'}</button></div>
     </form>
   </Modal>

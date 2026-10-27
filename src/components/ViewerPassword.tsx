@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
-import { AUTH_KEY, DETAIL_ACCESS_KEY, VIEWER_KEY, createCredential, detailPasswordRequired, readCredential, verifyPassword } from '../lib/auth'
+import { AUTH_KEY, DETAIL_ACCESS_KEY, VIEWER_KEY, createCredential, detailPasswordRequired, localHiddenFields, readCredential, verifyPassword } from '../lib/auth'
+import { parseHiddenFields, SENSITIVE_FIELDS } from '../lib/detailAccess'
+import type { SensitiveField } from '../lib/detailAccess'
 import { cloudRequest } from '../lib/cloud'
 import type { CloudStatus } from '../lib/cloud'
 import { tr } from '../lib/i18n'
 import { Modal } from './Modal'
+import { PopupNotice } from './PopupNotice'
 import { PasswordInput } from './PasswordInput'
 import { useAccount } from './AccountGateway'
 
@@ -19,6 +22,9 @@ export function ViewerPassword({ cloud, onClose, onChanged }: { cloud: boolean; 
   const [passwordSet, setPasswordSet] = useState(false)
   const [loading, setLoading] = useState(true)
   const [revision, setRevision] = useState('')
+  const [originalAccess, setOriginalAccess] = useState<string | null>(null)
+  const [hiddenFields, setHiddenFields] = useState<SensitiveField[]>([...SENSITIVE_FIELDS])
+  const [originalHidden, setOriginalHidden] = useState<SensitiveField[]>([...SENSITIVE_FIELDS])
   useEffect(() => {
     let active = true
     void (async () => {
@@ -26,9 +32,11 @@ export function ViewerPassword({ cloud, onClose, onChanged }: { cloud: boolean; 
         if (cloud) {
           const status = await cloudRequest<CloudStatus>('status')
           if (!status.authenticated || !status.revision) throw new Error('管理员会话已失效，请返回模式选择重新登录。')
-          if (active) { const next = status.detailPasswordRequired !== false; setRequired(next); setOriginalRequired(next); setPasswordSet(Boolean(status.detailPasswordSet)); setRevision(status.revision) }
+           if (active) { const next = status.detailPasswordRequired !== false; const fields = parseHiddenFields(status.hiddenFields); setHiddenFields(fields); setOriginalHidden(fields); setRequired(next); setOriginalRequired(next); setPasswordSet(Boolean(status.detailPasswordSet)); setRevision(status.revision) }
         } else if (active) {
-          const next = detailPasswordRequired(localStorage)
+           const next = detailPasswordRequired(localStorage)
+           setOriginalAccess(localStorage.getItem(DETAIL_ACCESS_KEY))
+           const fields = localHiddenFields(localStorage); setHiddenFields(fields); setOriginalHidden(fields)
           setRequired(next); setOriginalRequired(next); setPasswordSet(Boolean(readCredential(localStorage, VIEWER_KEY)))
         }
       } catch (failure) { if (active) setError(failure instanceof Error ? failure.message : '查看密码设置无效。') }
@@ -61,18 +69,20 @@ export function ViewerPassword({ cloud, onClose, onChanged }: { cloud: boolean; 
     if (!cloud) return revision
     const status = await cloudRequest<CloudStatus>('status')
     if (!status.authenticated || !status.revision) throw new Error('管理员会话已失效，请返回模式选择重新登录。')
+    if (status.detailPasswordRequired !== originalRequired || JSON.stringify(parseHiddenFields(status.hiddenFields)) !== JSON.stringify(originalHidden)) throw new Error('访问设置已变化，请重新打开设置后重试。')
     setRevision(status.revision); setPasswordSet(Boolean(status.detailPasswordSet))
     return status.revision
   }
   async function writeAccess(accessRevision = revision) {
-    if (cloud) await cloudRequest('detail-access', 'POST', { adminPassword, passwordRequired: required, revision: accessRevision, sharingConfirmed: !required })
+    if (cloud) await cloudRequest('detail-access', 'POST', { adminPassword, passwordRequired: required, hiddenFields, revision: accessRevision, sharingConfirmed: !required })
     else {
       const before = localStorage.getItem(AUTH_KEY), accessBefore = localStorage.getItem(DETAIL_ACCESS_KEY)
+      if (accessBefore !== originalAccess) throw new Error('访问设置已变化，请重新打开设置后重试。')
       const admin = readCredential(localStorage)
       if (!admin || !await verifyPassword(adminPassword, admin)) throw new Error('管理员密码不正确。')
       if (required && !readCredential(localStorage, VIEWER_KEY)) throw new Error('请先设置查看密码，再开启密码保护。')
       if (localStorage.getItem(AUTH_KEY) !== before || localStorage.getItem(DETAIL_ACCESS_KEY) !== accessBefore) throw new Error('访问设置已变化，请重新打开设置后重试。')
-      localStorage.setItem(DETAIL_ACCESS_KEY, JSON.stringify({ version: 1, passwordRequired: required }))
+      localStorage.setItem(DETAIL_ACCESS_KEY, JSON.stringify({ version: 1, passwordRequired: required, hiddenFields }))
     }
   }
 
@@ -81,6 +91,7 @@ export function ViewerPassword({ cloud, onClose, onChanged }: { cloud: boolean; 
     let passwordSaved = false
     try {
       checkAdmin(adminPassword)
+      if (!cloud && localStorage.getItem(DETAIL_ACCESS_KEY) !== originalAccess) throw new Error('访问设置已变化，请重新打开设置后重试。')
       const passwordProvided = Boolean(password || confirmation)
       // Password inputs are hidden while protection is off, so they must never be applied then.
       if (required && passwordProvided) checkPassword(password, confirmation)
@@ -89,8 +100,8 @@ export function ViewerPassword({ cloud, onClose, onChanged }: { cloud: boolean; 
       setBusy(true)
       if (required && passwordProvided) { await writePassword(password); passwordSaved = true }
       // The one save action also applies the checkbox; enabling never relies on a second click.
-      if (required !== originalRequired) {
-        const accessRevision = cloud ? await currentRevision() : revision
+      if (required !== originalRequired || JSON.stringify(hiddenFields) !== JSON.stringify(originalHidden)) {
+        const accessRevision = cloud && passwordSaved ? await currentRevision() : revision
         await writeAccess(accessRevision)
       }
       await onChanged()
@@ -106,7 +117,11 @@ export function ViewerPassword({ cloud, onClose, onChanged }: { cloud: boolean; 
       <p>查看密码独立于管理员密码，只授权只读查看。设置或修改后，旧查看密码及其会话失效；申请数据和管理员密码不变。</p>
       <fieldset className="editor-fieldset" disabled={disabled}>
         <PasswordInput label="管理员密码" autoComplete="current-password" required minLength={6} maxLength={256} value={adminPassword} onChange={event => setAdminPassword(event.target.value)} />
-        <label className="consent-label detail-access-option"><input type="checkbox" checked={required} onChange={event => { setRequired(event.target.checked); if (!event.target.checked) { setPassword(''); setConfirmation('') } }} /><span>详细模式需要密码</span></label>
+        <label className="consent-label detail-access-option"><input type="checkbox" checked={required} onChange={event => { setRequired(event.target.checked); if (!event.target.checked) { setPassword(''); setConfirmation('') } }} /><span>详细模式查看敏感信息需要密码</span></label>
+        <fieldset className="sensitive-options" disabled={!required}><legend>未验证查看密码时隐藏的信息</legend>
+          {([['school', '院校'], ['program', '专业'], ['difficulty', '难度'], ['priority', '优先度']] as const).map(([key, label]) => <label className="check-label" key={key}><input type="checkbox" checked={hiddenFields.includes(key)} onChange={event => setHiddenFields(SENSITIVE_FIELDS.filter(field => field === key ? event.target.checked : hiddenFields.includes(field)))} />{label}</label>)}
+        </fieldset>
+        <p className="field-hint">任何人都可进入只读详细模式；勾选项在验证查看密码后显示。等待卡片、阶段表、日历和详情同步隐藏；备注、金额及自定义文字不会自动脱敏，请勿写入不愿公开的信息。录取模式仍公开Offer名称。</p>
         {!required && <p className="cloud-warning">{account ? '关闭后，任何持有分享链接的人均可读取该账号的详细数据（含备注、金额和备份）；编辑仍需管理员密码。' : '关闭后，任何人均可读取详细数据（含备注、金额和备份）；编辑仍需管理员密码。'}</p>}
         {required && <section className="viewer-password-section" aria-labelledby="viewer-password-title">
           <h3 id="viewer-password-title">查看密码</h3>
@@ -115,7 +130,7 @@ export function ViewerPassword({ cloud, onClose, onChanged }: { cloud: boolean; 
           <PasswordInput label="确认查看密码" autoComplete="new-password" minLength={6} maxLength={256} value={confirmation} onChange={event => setConfirmation(event.target.value)} />
         </section>}
       </fieldset>
-      {error && <p role="alert" className="form-error">{error}</p>}
+      {error && <PopupNotice text={error} onClose={() => setError('')} />}
       <div className="modal-footer"><button type="button" className="button" disabled={busy} onClick={onClose}>取消</button><button type="button" className="button primary" disabled={disabled} onClick={() => void save()}>{busy ? '正在保存…' : '保存设置'}</button></div>
     </div>
   </Modal>

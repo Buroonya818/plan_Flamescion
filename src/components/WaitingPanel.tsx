@@ -4,6 +4,7 @@ import { localDate } from '../lib/dates'
 import { selectWaiting, WAITING_SOURCES, waitingResult } from '../lib/waiting'
 import { currentLocale, Localized, tf, tr } from '../lib/i18n'
 import { Modal } from './Modal'
+import { PopupNotice } from './PopupNotice'
 import { MarqueeText } from './MarqueeText'
 
 /** Refresh civil-day counts even when a workspace stays open past midnight. */
@@ -41,7 +42,7 @@ export function WaitingPanel({ data, onSave, readOnly = false, disabled = false 
     catch (failure) { setError(failure instanceof Error ? failure.message : '等待设置保存失败。') }
     finally { setSaving(false) }
   }
-  return <Localized><section className="panel waiting-panel" aria-labelledby="waiting-heading"><div className="section-heading"><h2 id="waiting-heading">美好即将抵达......</h2>{!readOnly && <button className="button small" disabled={disabled || !candidates.length} onClick={() => { choose(candidates[0]); setConfigure(true) }}>设置等待起点</button>}</div>
+    return <Localized><section className="panel waiting-panel" aria-labelledby="waiting-heading"><div className="section-heading"><h2 id="waiting-heading">美好即将抵达......</h2>{!readOnly && <button className="button small" disabled={disabled || !candidates.length} onClick={() => { choose(candidates[0]); setConfigure(true) }}>新建等待记录表</button>}</div>
     <p className="field-hint">按每个专业选定环节的日期计时；Offer 后冻结，拒信不显示。</p>
     {tracked.length ? <div className="waiting-grid">{tracked.map(program => {
       const result = waitingResult(program, today)!
@@ -55,7 +56,7 @@ export function WaitingPanel({ data, onSave, readOnly = false, disabled = false 
         {source && target && <p>所选日期：<time>{target.stages[source].date || tr('起点日期未设置')}</time></p>}
         {target?.stages.admission.status === 'Offer' && !target.stages.admission.offerDate && !target.waiting?.frozen && <p className="cloud-warning">旧 Offer 没有录取日期，请先在录取状态补填；不会用今天推测。</p>}
       </fieldset>
-      {error && <p role="alert" className="form-error">{error}</p>}
+      {error && <PopupNotice text={error} onClose={() => setError('')} />}
       <div className="modal-footer"><button className="button" type="button" disabled={saving} onClick={() => setConfigure(false)}>取消</button><button className="button primary" disabled={saving || disabled || !target}>{saving ? '正在保存…' : '保存等待设置'}</button></div>
     </form></Modal>}
   </section></Localized>

@@ -8,6 +8,7 @@ import { Icon } from './Icon'
 import { useCustomization } from './CustomizationContext'
 import { DEFAULT_MATERIAL_ITEMS, DEFAULT_RECOMMENDATION_ITEMS, materialItems, optionStyle, recommendationItems } from '../lib/customization'
 import { tr } from '../lib/i18n'
+import { PopupNotice } from './PopupNotice'
 
 export function ProgressEditor({ program, stage, onClose, onSave, readOnly = false }: { program: Program; stage: StageKey; onClose: () => void; onSave: (progress: Progress) => boolean | Promise<boolean>; readOnly?: boolean }) {
   const customization = useCustomization()
@@ -25,7 +26,7 @@ export function ProgressEditor({ program, stage, onClose, onSave, readOnly = fal
     setSaving(true)
     try {
       if (await onSave(value)) onClose()
-      else setError('未能保存，请查看页面顶部的存储提示。编辑内容已保留。')
+      else setError('未能保存，请查看存储提示弹窗。编辑内容已保留。')
     } finally { setSaving(false) }
   }
   return <Modal title={`${tr(readOnly ? '查看' : '事件')} · ${tr(config.label)}`} onClose={() => { if (!saving) onClose() }} wide>
@@ -55,7 +56,7 @@ export function ProgressEditor({ program, stage, onClose, onSave, readOnly = fal
           {draft.money && <MoneyFields money={draft.money} onChange={money => setDraft({ ...draft, money })} />}
         </div>
       </div></fieldset>
-      {error && <p role="alert" className="form-error">{error}</p>}
+      {error && <PopupNotice text={error} onClose={() => setError('')} />}
       {readOnly ? <div className="modal-footer"><span /><button type="button" className="button" onClick={onClose}>关闭</button></div> : <div className="modal-footer"><button type="button" className="button danger-quiet" disabled={saving} onClick={() => { if (window.confirm(tr(`清除「${program.nameZh}」的${tr(config.label)}？将一并清除该环节日期、备注、缺少项目和金额，其他环节不受影响。`))) void save(emptyProgress(stage)) }}><Icon name="trash" size={16} />清除</button>
         <div><button type="button" className="button" disabled={saving} onClick={onClose}>取消</button><button type="submit" className="button primary" disabled={saving}><Icon name="check" size={16} />{saving ? '正在保存…' : '保存'}</button></div>
       </div>}

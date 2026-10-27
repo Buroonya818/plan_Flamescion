@@ -55,8 +55,14 @@ try {
   assert.equal((await request('data', undefined, viewerCookie)).status, 200)
   assert.equal((await (await request('status', undefined, cookie)).json()).authenticated, false)
   assert.equal((await request('detail-logout', {}, viewerCookie)).status, 200)
-  assert.equal((await request('data', undefined, viewerCookie)).status, 401)
-  console.log('PASS: real loopback proxy rewrites Origin, carries two separate downgrade cookies, revokes administrator access and logs out the read-only session against an isolated backend.')
+  const restricted = await request('data', undefined, viewerCookie)
+  assert.equal(restricted.status, 200)
+  const publicView = await restricted.json()
+  assert.equal(publicView.detailVisibility.restricted, true)
+  assert.deepEqual(publicView.detailVisibility.hiddenFields, ['school', 'program', 'difficulty', 'priority'])
+  assert.equal(publicView.data.programs[0].school, '—')
+  assert.equal(publicView.data.programs[0].nameZh, '—')
+  console.log('PASS: real loopback proxy rewrites Origin, carries separate downgrade cookies, revokes administrator access and returns only redacted details after viewer logout against an isolated backend.')
 } finally {
   if (previous === undefined) delete process.env.FLAMESCION_CLOUD_URL
   else process.env.FLAMESCION_CLOUD_URL = previous

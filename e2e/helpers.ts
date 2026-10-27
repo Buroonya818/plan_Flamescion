@@ -15,6 +15,7 @@ export async function setViewerPassword(page: Page, password = VIEW_PASSWORD) {
 }
 export async function enterDetail(page: Page, password = VIEW_PASSWORD) {
   await page.getByRole('button', { name: '详细模式' }).click()
+  await page.getByRole('button', { name: '查看敏感信息', exact: true }).click()
   await page.getByLabel('查看密码', { exact: true }).fill(password)
   await page.getByRole('button', { name: '登录', exact: true }).click()
   await expect(page.locator('tbody tr')).toHaveCount(22)

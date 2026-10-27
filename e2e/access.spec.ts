@@ -36,8 +36,10 @@ test('password eyes work independently on setup, viewer settings and both logins
   await page.getByRole('button', { name: '管理员登出', exact: true }).click()
   await dialog.getByRole('button', { name: '返回主页', exact: true }).click()
   await page.getByRole('button', { name: '详细模式' }).click()
+  await page.getByRole('button', { name: '查看敏感信息', exact: true }).click()
   await reveal(page.getByLabel('查看密码', { exact: true }), 'test-view-password')
   await page.getByLabel('查看密码', { exact: true }).locator('..').getByRole('button').click()
+  await page.getByRole('dialog').getByRole('button', { name: '取消', exact: true }).click()
   await page.getByRole('button', { name: '返回模式选择', exact: true }).click()
   await page.getByRole('button', { name: '管理员模式' }).click()
   await expect(page.getByLabel('管理员密码', { exact: true })).toHaveValue('')
@@ -76,9 +78,9 @@ test('local password protection defaults on, can be cancelled or disabled, persi
   const before = await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), [AUTH_KEY, VIEWER_KEY, STORAGE_KEY])
   await page.getByRole('button', { name: '设置查看密码', exact: true }).click()
   const dialog = page.getByRole('dialog')
-  await expect(dialog.getByLabel('详细模式需要密码')).toBeChecked()
+  await expect(dialog.getByLabel('详细模式查看敏感信息需要密码')).toBeChecked()
   await dialog.getByLabel('管理员密码', { exact: true }).fill(TEST_PASSWORD)
-  await dialog.getByLabel('详细模式需要密码').uncheck()
+  await dialog.getByLabel('详细模式查看敏感信息需要密码').uncheck()
   page.once('dialog', d => d.dismiss())
   await dialog.getByRole('button', { name: '保存设置', exact: true }).click()
   expect(await page.evaluate(key => localStorage.getItem(key), DETAIL_ACCESS_KEY)).toBeNull()
@@ -91,13 +93,14 @@ test('local password protection defaults on, can be cancelled or disabled, persi
   await page.getByRole('button', { name: '返回模式选择', exact: true }).click()
   await enterAdmin(page)
   await page.getByRole('button', { name: '设置查看密码', exact: true }).click()
-  await expect(dialog.getByLabel('详细模式需要密码')).not.toBeChecked()
+  await expect(dialog.getByLabel('详细模式查看敏感信息需要密码')).not.toBeChecked()
   await dialog.getByLabel('管理员密码', { exact: true }).fill(TEST_PASSWORD)
-  await dialog.getByLabel('详细模式需要密码').check()
+  await dialog.getByLabel('详细模式查看敏感信息需要密码').check()
   await dialog.getByRole('button', { name: '保存设置', exact: true }).click()
   await expect(dialog).toHaveCount(0)
   await page.reload()
   await page.getByRole('button', { name: '详细模式' }).click()
+  await page.getByRole('button', { name: '查看敏感信息', exact: true }).click()
   await expect(page.getByLabel('查看密码', { exact: true })).toBeVisible()
   expect(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), [AUTH_KEY, VIEWER_KEY, STORAGE_KEY])).toEqual(before)
 })
@@ -106,11 +109,11 @@ test('all five languages translate eyes, mode switching and access settings on a
   await page.setViewportSize({ width: 320, height: 740 })
   await visitAdmin(page)
   for (const [locale, settings, checkbox, show, hide, logout, detail, upgrade] of [
-    ['zh-CN', '设置查看密码', '详细模式需要密码', '显示密码', '隐藏密码', '管理员登出', '进入详细模式', '进入管理员模式'],
-    ['zh-TW', '設置查看密碼', '詳細模式需要密碼', '顯示密碼', '隱藏密碼', '管理員登出', '進入詳細模式', '進入管理員模式'],
-    ['en', 'Set viewer password', 'Require a password for detailed view', 'Show password', 'Hide password', 'Sign out administrator', 'Enter detailed view', 'Enter administrator mode'],
-    ['ja', '閲覧パスワード設定', '詳細モードにパスワードを要求', 'パスワードを表示', 'パスワードを隠す', '管理者ログアウト', '詳細モードへ', '管理者モードへ'],
-    ['de', 'Lesepasswort festlegen', 'Passwort für Detailansicht erforderlich', 'Passwort anzeigen', 'Passwort verbergen', 'Administrator abmelden', 'Detailansicht öffnen', 'Administratormodus öffnen'],
+    ['zh-CN', '设置查看密码', '详细模式查看敏感信息需要密码', '显示密码', '隐藏密码', '管理员登出', '进入详细模式', '进入管理员模式'],
+    ['zh-TW', '設置查看密碼', '詳細模式查看敏感信息需要密碼', '顯示密碼', '隱藏密碼', '管理員登出', '進入詳細模式', '進入管理員模式'],
+    ['en', 'Set viewer password', 'Require a password for sensitive details', 'Show password', 'Hide password', 'Sign out administrator', 'Enter detailed view', 'Enter administrator mode'],
+    ['ja', '閲覧パスワード設定', '詳細の機密情報にパスワードを要求', 'パスワードを表示', 'パスワードを隠す', '管理者ログアウト', '詳細モードへ', '管理者モードへ'],
+    ['de', 'Lesepasswort festlegen', 'Passwort für sensible Detailinformationen erforderlich', 'Passwort anzeigen', 'Passwort verbergen', 'Administrator abmelden', 'Detailansicht öffnen', 'Administratormodus öffnen'],
   ]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
     await page.getByRole('button', { name: settings, exact: true }).click()

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { GLOBAL_TASKS, STAGES } from '../data/stages'
 import { configFor, contrast, customId, extended, materialItems, recommendationItems, TONE_COLORS } from '../lib/customization'
 import { createProgram, parseBackup } from '../lib/domain'
@@ -7,6 +7,7 @@ import { Modal } from './Modal'
 import { tr } from '../lib/i18n'
 import { MissingItemFields } from './MissingItemFields'
 import { configureMaterials, configureRecommendations } from '../lib/recommendations'
+import { PopupNotice } from './PopupNotice'
 
 export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { data: AppData; onSave: (data: AppData) => Promise<boolean>; onClose: () => void; disabled?: boolean }) {
   const [draft, setDraft] = useState(() => extended(data))
@@ -14,6 +15,13 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
   const [recommendations, setRecommendations] = useState(() => recommendationItems(data.customization).map(value => ({ id: value, previous: value as string | null, value })))
   const [materials, setMaterials] = useState(() => materialItems(data.customization).map(value => ({ id: value, previous: value as string | null, value })))
   const [editing, setEditing] = useState<ProgramInfo | null>(null)
+  const form = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (!editing || !form.current) return
+    form.current.closest('.advanced-body')?.scrollTo({ top: 0, behavior: 'instant' })
+    form.current.closest('dialog')?.scrollTo({ top: 0, behavior: 'instant' })
+    form.current.querySelector('input')?.focus({ preventScroll: true })
+  }, [editing?.id])
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const [group, setGroup] = useState('ps')
@@ -49,7 +57,7 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
       const configured = configureMaterials(configureRecommendations(draft, recommendations), materials)
       if (JSON.stringify(configured) === JSON.stringify(extended(data))) { onClose(); return }
       const next = parseBackup(configured)
-      if (await onSave(next)) onClose(); else setError('配置未保存，草稿已保留。请检查页面存储提示。')
+      if (await onSave(next)) onClose(); else setError('配置未保存，草稿已保留。请检查存储提示弹窗。')
     }
     catch (e) { setError(e instanceof Error ? e.message : '标签配置格式无效。') }
     finally { setSaving(false) }
@@ -64,7 +72,7 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
         {tab === 'materials' && <MissingItemFields data={draft} items={materials} onChange={setMaterials} stage="ps" />}
         {tab === 'programs' && <>
           <button className="button primary" onClick={newProgram} disabled={!!editing}>新增院校 / 专业</button>
-          {editing && <div className="advanced-program-form">
+          {editing && <div ref={form} className="advanced-program-form">
             {([['school', '院校名称'], ['schoolCode', '院校简称'], ['nameZh', '专业名称'], ['nameEn', '英文专业名称'], ['url', '官网链接（选填）']] as const).map(([key, label]) => <label key={key}>{label}<input value={editing[key]} maxLength={key === 'url' ? 2000 : key === 'nameZh' || key === 'nameEn' ? 500 : key === 'school' ? 200 : 100} onChange={e => setEditing({ ...editing, [key]: e.target.value })} /></label>)}
             <label>原始序号<input type="number" min="1" max="1000000" value={editing.serial} onChange={e => setEditing({ ...editing, serial: Number(e.target.value) })} /></label>
             <label>优先度<select aria-label="优先度" value={editing.priority} onChange={e => setEditing({ ...editing, priority: e.target.value })}>{config.priority.map(t => <option data-verbatim key={t.id} value={t.id}>{t.label}</option>)}</select></label>
@@ -95,7 +103,7 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
         </>}
       </div>
     </fieldset>
-    {error && <p className="form-error" role="alert">{error}</p>}
+    {error && <PopupNotice text={error} onClose={() => setError('')} />}
     <div className="modal-footer"><span /><div><button className="button" disabled={saving} onClick={onClose}>取消</button><button className="button primary" disabled={saving || disabled} onClick={() => void save()}>{saving ? '正在保存…' : '保存配置'}</button></div></div>
   </Modal>
 }

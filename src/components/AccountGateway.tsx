@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
+import { PopupNotice } from './PopupNotice'
 import type { ReactNode } from 'react'
 import { cloudRequest, refreshCloudSecurity } from '../lib/cloud'
 import { Localized } from '../lib/i18n'
@@ -69,7 +70,7 @@ export function AccountGateway({ children, onReset, onAdmin, onLocal }: { childr
   }
   if (status?.enabled === false) return <>{children}</>
   return <Localized>{status?.account ? <AccountContext.Provider value={status.account}>
-    <div className="account-toolbar"><span data-verbatim>{status.account.username}</span>{status.account.role === 'user' && <><a className="button small" href={`?view=${encodeURIComponent(status.account.username)}`} target="_blank" rel="noopener noreferrer">只读分享</a><UserManualButton inline /><button className="button small" disabled={busy} onClick={() => setTool('feedback')}>意见反馈</button><button className="button small" disabled={busy} onClick={() => setChangePassword(true)}>修改登录密码</button><button className="button small danger-quiet" disabled={busy} onClick={() => setTool('delete')}>注销账号</button></>}<button className="button small" disabled={busy} onClick={() => void logout()}>退出账号</button>{error && <p className="form-error" role="alert">{error}</p>}</div>
+    <div className="account-toolbar"><span data-verbatim>{status.account.username}</span>{status.account.role === 'user' && <><a className="button small" href={`?view=${encodeURIComponent(status.account.username)}`} target="_blank" rel="noopener noreferrer">只读分享</a><UserManualButton inline /><button className="button small" disabled={busy} onClick={() => setTool('feedback')}>意见反馈</button><button className="button small" disabled={busy} onClick={() => setChangePassword(true)}>修改登录密码</button><button className="button small danger-quiet" disabled={busy} onClick={() => setTool('delete')}>注销账号</button></>}<button className="button small" disabled={busy} onClick={() => void logout()}>退出账号</button>{error && <PopupNotice text={error} />}</div>
     {status.account.role === 'user' && status.account.needsSetup && <AccountOnboarding key={`onboarding-${status.account.id}`} onAdmin={onAdmin} onConfigured={async () => { await refreshCloudSecurity(); await refresh() }} />}
     {changePassword && status.account.role === 'user' && <AccountPassword onClose={() => setChangePassword(false)} onChanged={() => { setChangePassword(false); onReset(); void refresh().catch(e => setError(e.message)) }} />}
     {tool === 'feedback' && status.account.role === 'user' && <UserFeedback onClose={() => setTool(null)} />}
@@ -92,8 +93,8 @@ export function AccountGateway({ children, onReset, onAdmin, onLocal }: { childr
       </fieldset>
       <div className="login-actions">{status.initialized && !setup && <button type="button" className="button" disabled={busy} onClick={() => { setRegister(!register); setError(''); setPassword(''); setActivationCode('') }}>{register ? '已有账号，去登录' : '使用激活码注册'}</button>}{!status.initialized && status.setupAvailable && <button type="button" className="button" disabled={busy} onClick={() => setSetup(!setup)}>{setup ? '返回' : '所有者初始化'}</button>}</div>
     </form>}
-    {error && <p className="form-error" role="alert">{error}</p>}
-    {notice && <p role="status">{notice}</p>}
+    {error && <PopupNotice text={error} />}
+    {notice && <PopupNotice text={notice} error={false} onClose={() => setNotice('')} />}
     {onLocal && <div className="channel-controls"><button type="button" className="button" disabled={busy} onClick={onLocal}>返回离线本地存档</button></div>}
   </section></main>}</Localized>
 }

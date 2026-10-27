@@ -1,5 +1,7 @@
 import { parseBackup } from './domain'
 import type { AppData } from '../types'
+import { FULL_DETAIL, parseHiddenFields } from './detailAccess'
+import type { DetailVisibility, SensitiveField } from './detailAccess'
 
 export const CLOUD_SITE = 'https://kiana-planflamescion-applymaster.netlify.app'
 export const CHANNEL_KEY = 'flamescion.storage-channel.v1'
@@ -29,9 +31,11 @@ export async function cloudRequest<T>(action: string, method = 'GET', body?: unk
   return value as T
 }
 
-export interface CloudStatus { initialized: boolean; authenticated: boolean; setupAvailable: boolean; detailPasswordSet: boolean; detailPasswordRequired: boolean; revision?: string }
-export interface CloudSnapshot { data: AppData; revision: string; authenticated?: boolean }
+export interface CloudStatus { initialized: boolean; authenticated: boolean; setupAvailable: boolean; detailPasswordSet: boolean; detailPasswordRequired: boolean; hiddenFields?: SensitiveField[]; revision?: string }
+export interface CloudSnapshot { data: AppData; revision: string; authenticated?: boolean; detailVisibility?: DetailVisibility }
 export function parseSnapshot(value: CloudSnapshot, publicProjection = false): CloudSnapshot {
   if (typeof value.revision !== 'string' || !value.revision) throw new CloudError('云端版本标识无效，已停止写入。')
-  return { ...value, data: parseBackup(value.data, publicProjection) }
+  const visibility = value.detailVisibility
+  if (visibility !== undefined && (!visibility || typeof visibility.restricted !== 'boolean')) throw new CloudError('敏感信息选项无效。')
+  return { ...value, data: parseBackup(value.data, publicProjection), detailVisibility: visibility ? { restricted: visibility.restricted, hiddenFields: visibility.restricted ? parseHiddenFields(visibility.hiddenFields) : [] } : FULL_DETAIL }
 }

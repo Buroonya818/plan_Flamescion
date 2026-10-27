@@ -3,6 +3,7 @@ import { cloudRequest } from '../lib/cloud'
 import { currentLocale, Localized, tr } from '../lib/i18n'
 import type { FeedbackMessage } from '../types'
 import { Modal } from './Modal'
+import { PopupNotice } from './PopupNotice'
 
 export function UserFeedback({ onClose }: { onClose: () => void }) {
   const [content, setContent] = useState(''), [busy, setBusy] = useState(false), [error, setError] = useState(''), [sent, setSent] = useState(false)
@@ -17,7 +18,7 @@ export function UserFeedback({ onClose }: { onClose: () => void }) {
       <p>向管理员提交修改建议。反馈附带当前用户名，仅管理员可见；请勿填写密码或令牌。</p>
       <label>反馈内容<textarea aria-label="反馈内容" required maxLength={4000} rows={7} value={content} disabled={busy} onChange={event => setContent(event.target.value)} /></label>
       <p className="field-hint">{content.length} / 4000</p>
-      {error && <p className="form-error" role="alert">{error}</p>}
+      {error && <PopupNotice text={error} onClose={() => setError('')} />}
       <div className="modal-footer"><button className="button" type="button" disabled={busy} onClick={onClose}>取消</button><button className="button primary" disabled={busy || !content.trim()}>{busy ? '正在发送…' : '发送反馈'}</button></div>
     </form>}
   </Modal>
@@ -46,7 +47,7 @@ export function FeedbackInbox() {
     finally { setBusy(false) }
   }
   return <Localized><section className="panel feedback-inbox" aria-labelledby="feedback-heading"><div className="section-heading"><h2 id="feedback-heading">用户反馈</h2><button className="button" disabled={busy} onClick={() => void load()}>刷新反馈</button></div>
-    {error && <p role="alert" className="form-error">{error}</p>}
+    {error && <PopupNotice text={error} onClose={() => setError('')} />}
     {!messages.length && <p>{busy ? '正在读取反馈…' : '暂无用户反馈。'}</p>}
     {messages.map(message => <article className="feedback-message" key={message.id}><header><strong data-verbatim>{message.username}</strong><time dateTime={message.createdAt}>{new Date(message.createdAt).toLocaleString(currentLocale(), { hour12: false })}</time></header><p data-verbatim>{message.content}</p><div className="feedback-actions"><span className={`status-badge tone-${message.resolved ? 'green' : 'orange'}`}>{message.resolved ? '已解决' : '待处理'}</span><button className="button small" disabled={busy || message.resolved} onClick={() => void update(message.id, false)}>已解决</button><button className="button small danger-quiet" disabled={busy} onClick={() => void update(message.id, true)}>删除</button></div></article>)}
     {next !== null && <button className="button" disabled={busy} onClick={() => void load(next)}>加载更多反馈</button>}

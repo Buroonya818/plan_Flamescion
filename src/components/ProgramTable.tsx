@@ -10,6 +10,7 @@ import { useCustomization } from './CustomizationContext'
 import { currentLocale, Localized, tr } from '../lib/i18n'
 import { DEFAULT_MATERIAL_ITEMS, DEFAULT_RECOMMENDATION_ITEMS } from '../lib/customization'
 import { MarqueeText } from './MarqueeText'
+import { useDetailVisibility } from './DetailVisibilityContext'
 
 export function ProgramTable({ programs, sortMode, filter, onSort, onClearFilter, onEdit, highlighted, pinnedIds, onPins, readOnly = false }: {
   programs: Program[]; sortMode: SortMode; filter: StatusFilter | null; onSort: (value: SortMode) => void; onClearFilter: () => void; onEdit: (id: string, stage: StageKey) => void; highlighted: string | null; pinnedIds: string[]; onPins: (ids: string[]) => void; readOnly?: boolean
@@ -17,10 +18,12 @@ export function ProgramTable({ programs, sortMode, filter, onSort, onClearFilter
    const [detailId, setDetailId] = useState<string | null>(null)
    const detail = programs.find(program => program.id === detailId)
    const customization = useCustomization()
+   const { hiddenFields } = useDetailVisibility()
+   const hiddenDifficulty = hiddenFields.includes('difficulty'), hiddenPriority = hiddenFields.includes('priority')
    const visible = sortPrograms(filterPrograms(programs, filter), sortMode, pinnedIds, customization)
   return <Localized><section className="panel table-panel" id="programs" aria-labelledby="programs-heading">
     <div className="section-heading table-heading"><div><span className="eyebrow">每一步，都离目标更近</span><h2 id="programs-heading"><Icon name="list" />阶段任务规划 <span className="count-pill">{visible.length} / {programs.length}</span></h2></div>
-      <label className="sort-label">查看顺序<select aria-label="查看顺序" value={sortMode} onChange={event => onSort(event.target.value as SortMode)}>{SORT_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
+      <label className="sort-label">查看顺序<select aria-label="查看顺序" value={sortMode} onChange={event => onSort(event.target.value as SortMode)}>{SORT_OPTIONS.filter(option => !(hiddenDifficulty && option.value === 'difficulty' || hiddenPriority && ['priority', 'custom'].includes(option.value))).map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
     </div>
     <div className="table-description"><span><Icon name="edit" size={14} />{readOnly ? '只读模式 · 点击进度查看完整信息' : '点击任意进度，安排你的下一步'}</span><span>序号和专业固定 · 表格可横向滚动</span></div>
     {sortMode === 'custom' && <div className="pin-manager"><strong>自定义置顶</strong><p>{readOnly ? '管理员设置的置顶顺序；当前为只读。' : '在专业名称下点击「置顶」，用上移／下移排列。筛选不会隐藏此完整置顶列表。'}其余专业按优先度 A–E 排列。</p>
@@ -35,7 +38,7 @@ export function ProgramTable({ programs, sortMode, filter, onSort, onClearFilter
         <tbody>{visible.map(program => <tr key={program.id} id={`row-${program.id}`} data-testid={`row-${program.id}`} className={highlighted === program.id ? 'highlighted-row' : ''}>
           <td className="sticky-serial"><span className="row-serial">{String(program.serial).padStart(2, '0')}</span></td>
           <td className="sticky-program"><button className="program-button" aria-label={`查看专业详情：${program.serial} ${program.nameZh}`} onClick={() => setDetailId(program.id)}><span data-verbatim className="school-name">{program.school}<span className="school-code">{program.schoolCode}</span></span><MarqueeText className="program-name" text={program.nameZh} /><MarqueeText className="program-english" text={program.nameEn} /></button>{sortMode === 'custom' && (readOnly ? pinnedIds.includes(program.id) && <span className="pin-marker">置顶 #{pinnedIds.indexOf(program.id) + 1}</span> : <button className="text-button row-pin" aria-label={`${pinnedIds.includes(program.id) ? '取消置顶' : '置顶'}专业 ${program.serial}`} onClick={() => onPins(pinnedIds.includes(program.id) ? pinnedIds.filter(id => id !== program.id) : [...pinnedIds, program.id])}>{pinnedIds.includes(program.id) ? `已置顶 #${pinnedIds.indexOf(program.id) + 1} · 取消` : '↑ 置顶'}</button>)}</td>
-          <td className="difficulty-col"><Indicator program={program} type="difficulty" /></td><td className="priority-col"><Indicator program={program} type="priority" /></td>
+          <td className="difficulty-col">{hiddenDifficulty ? <span className="muted">已隐藏</span> : <Indicator program={program} type="difficulty" />}</td><td className="priority-col">{hiddenPriority ? <span className="muted">已隐藏</span> : <Indicator program={program} type="priority" />}</td>
           {STAGES.map(stage => {
             const progress = program.stages[stage.key]
             const tone = optionFor(stage.key, progress.status, customization)?.tone
@@ -59,7 +62,7 @@ export function ProgramTable({ programs, sortMode, filter, onSort, onClearFilter
     </div>
     <div className="table-footnote">难度与优先度沿用 Excel 配色；两者是选校指标，不代表申请进度。{sortMode === 'progress' && ' 当前按最远阶段排序；先比较该阶段档位，再向前比较，同值按序号。已放弃置底，拒信在其后。'}</div>
     {detail && <Modal title="专业详情" onClose={() => setDetailId(null)}>
-      <div className="detail-body"><div className="detail-school"><span className="mini-serial">{String(detail.serial).padStart(2, '0')}</span><div data-verbatim><h3>{detail.school}</h3><span className="muted">{detail.schoolCode}</span></div></div><h3 data-verbatim>{detail.nameZh}</h3><p data-verbatim className="english-detail">{detail.nameEn}</p><p className="latest-update">专业最新修改：{formatUpdatedAt(detail.updatedAt, currentLocale())}</p><div className="detail-indicators"><span>难度 <Indicator program={detail} type="difficulty" /></span><span>优先度 <Indicator program={detail} type="priority" /></span></div><p className="field-hint">默认专业来自 Excel；自定义信息由管理员维护，官网链接未在线核验。</p>{detail.url && <a href={detail.url} target="_blank" rel="noopener noreferrer" className="button primary">访问项目官网 <Icon name="link" size={16} /></a>}</div>
+      <div className="detail-body"><div className="detail-school"><span className="mini-serial">{String(detail.serial).padStart(2, '0')}</span><div data-verbatim><h3>{detail.school}</h3><span className="muted">{detail.schoolCode}</span></div></div><h3 data-verbatim>{detail.nameZh}</h3><p data-verbatim className="english-detail">{detail.nameEn}</p><p className="latest-update">专业最新修改：{formatUpdatedAt(detail.updatedAt, currentLocale())}</p><div className="detail-indicators"><span>难度 {hiddenDifficulty ? tr('已隐藏') : <Indicator program={detail} type="difficulty" />}</span><span>优先度 {hiddenPriority ? tr('已隐藏') : <Indicator program={detail} type="priority" />}</span></div><p className="field-hint">默认专业来自 Excel；自定义信息由管理员维护，官网链接未在线核验。</p>{detail.url && <a href={detail.url} target="_blank" rel="noopener noreferrer" className="button primary">访问项目官网 <Icon name="link" size={16} /></a>}</div>
     </Modal>}
   </section></Localized>
 }

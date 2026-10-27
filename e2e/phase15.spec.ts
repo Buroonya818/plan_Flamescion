@@ -31,7 +31,7 @@ test('waiting choices persist, Offer freezes a snapshot, admission view shows du
   await page.clock.install({ time: new Date('2026-10-26T12:00:00') })
   const data = createInitialData(); data.programs[0].stages.application.date = '2026-09-01'; data.programs[0].stages.fee.date = '2026-09-05'
   await seed(page, data)
-  await page.getByRole('button', { name: '设置等待起点', exact: true }).click()
+  await page.getByRole('button', { name: '新建等待记录表', exact: true }).click()
   let dialog = page.getByRole('dialog')
   await dialog.getByLabel('计时起点', { exact: true }).selectOption('application')
   await dialog.getByRole('button', { name: '保存等待设置', exact: true }).click()
@@ -114,7 +114,7 @@ test('recommendation options can be renamed, added, removed and canceled without
   await page.getByRole('button', { name: '管理员登出', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: '进入详细模式', exact: true }).click()
   await expect(page.getByRole('button', { name: '编辑网推选项', exact: true })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: '设置等待起点', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '新建等待记录表', exact: true })).toHaveCount(0)
 })
 
 test('new waiting and recommendation dialogs localize in five languages and fit a 320px phone', async ({ page }) => {
@@ -122,7 +122,7 @@ test('new waiting and recommendation dialogs localize in five languages and fit 
   await recommendations(page)
   await page.keyboard.press('Escape')
   await page.setViewportSize({ width: 320, height: 950 })
-  for (const [locale, waiting, recommendationTab] of [['zh-CN', '设置等待起点', '网推多选项'], ['zh-TW', '設置等待起點', '網推多選項'], ['en', 'Set waiting start', 'Recommendation items'], ['ja', '待機の起点を設定', '推薦の複数選択項目'], ['de', 'Wartebeginn festlegen', 'Empfehlungselemente']]) {
+  for (const [locale, waiting, recommendationTab] of [['zh-CN', '新建等待记录表', '网推多选项'], ['zh-TW', '新建等待記錄表', '網推多選項'], ['en', 'New waiting record', 'Recommendation items'], ['ja', '待機記録を新規作成', '推薦の複数選択項目'], ['de', 'Neuen Warteeintrag anlegen', 'Empfehlungselemente']]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
     await page.getByRole('button', { name: waiting, exact: true }).click()
     if (locale === 'en' || locale === 'de') {

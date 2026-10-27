@@ -6,6 +6,8 @@ import type { AppData } from '../src/types'
 import type { Credential } from '../src/lib/auth'
 import type { Entry, Repository } from './repository'
 import { settleWaiting, waitingResult } from '../src/lib/waiting'
+import { FULL_DETAIL, parseHiddenFields, restrictedDetail } from '../src/lib/detailAccess'
+import type { SensitiveField } from '../src/lib/detailAccess'
 
 export const SITE_ORIGIN = 'https://kiana-planflamescion-applymaster.netlify.app'
 export const COOKIE_NAME = 'flamescion_session'
@@ -19,7 +21,7 @@ const equal = (a: string, b: string) => timingSafeEqual(Buffer.from(digest(a), '
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 
 type Role = 'admin' | 'detail'
-export interface Document { version: 1; data: AppData; credential: Credential; authEpoch: string; viewerCredential: Credential | null; viewerEpoch: string | null; detailPasswordRequired: boolean }
+export interface Document { version: 1; data: AppData; credential: Credential; authEpoch: string; viewerCredential: Credential | null; viewerEpoch: string | null; detailPasswordRequired: boolean; hiddenFields?: SensitiveField[] }
 interface Session { epoch: string; expires: number; role: Role }
 export interface CloudContext { ip: string; production: boolean }
 export interface Options { setupToken?: string; origin?: string; now?: () => number }
@@ -135,7 +137,7 @@ export function createHandler(repo: Repository, options: Options = {}) {
       if (viewerCredential && (typeof raw.viewerEpoch !== 'string' || raw.viewerEpoch.length < 16)) throw new Error('viewer epoch')
       if (raw.detailPasswordRequired !== undefined && typeof raw.detailPasswordRequired !== 'boolean') throw new Error('access setting')
       if (raw.viewerEpoch != null && (typeof raw.viewerEpoch !== 'string' || raw.viewerEpoch.length < 16)) throw new Error('viewer epoch')
-      return { entry, doc: { version: 1, authEpoch: raw.authEpoch, credential: credentialFrom(raw.credential), data: parseBackup(raw.data), viewerCredential, viewerEpoch: typeof raw.viewerEpoch === 'string' ? raw.viewerEpoch : null, detailPasswordRequired: raw.detailPasswordRequired !== false } }
+      return { entry, doc: { version: 1, authEpoch: raw.authEpoch, credential: credentialFrom(raw.credential), data: parseBackup(raw.data), viewerCredential, viewerEpoch: typeof raw.viewerEpoch === 'string' ? raw.viewerEpoch : null, detailPasswordRequired: raw.detailPasswordRequired !== false, hiddenFields: parseHiddenFields(raw.hiddenFields) } }
     } catch { throw new HttpError(503, '云端存档无法校验，已停止写入。请在 Netlify 备份数据库后检查，不要重新初始化。') }
   }
   async function authenticated(request: Request, doc: Document, role: Role = 'admin'): Promise<boolean> {
@@ -180,13 +182,14 @@ export function createHandler(repo: Repository, options: Options = {}) {
       const current = await planner()
       if (action === 'status') {
         const admin = current ? await authenticated(request, current.doc) : false
-        return response({ initialized: current !== null, authenticated: admin, detailPasswordSet: Boolean(current?.doc.viewerCredential), detailPasswordRequired: current?.doc.detailPasswordRequired ?? true, setupAvailable: (options.setupToken?.length ?? 0) >= 32, ...(admin ? { revision: current!.entry.etag } : {}) })
+        return response({ initialized: current !== null, authenticated: admin, detailPasswordSet: Boolean(current?.doc.viewerCredential), detailPasswordRequired: current?.doc.detailPasswordRequired ?? true, hiddenFields: parseHiddenFields(current?.doc.hiddenFields), setupAvailable: (options.setupToken?.length ?? 0) >= 32, ...(admin ? { revision: current!.entry.etag } : {}) })
       }
       if (action === 'data' || action === 'offers') {
         if (!current) throw new HttpError(409, '云端尚未初始化，请先从原本机迁移存档。')
         const admin = await authenticated(request, current.doc)
-        if (action === 'data' && current.doc.detailPasswordRequired && !admin && !await authenticated(request, current.doc, 'detail')) throw new HttpError(401, '请使用独立查看密码登录详细模式，或登录管理员。')
-        return response({ data: publicData(current.doc.data, action === 'offers'), revision: current.entry.etag, authenticated: admin })
+        const restricted = action === 'data' && current.doc.detailPasswordRequired && !admin && !await authenticated(request, current.doc, 'detail')
+        const hiddenFields = parseHiddenFields(current.doc.hiddenFields)
+        return response({ data: restricted ? restrictedDetail(current.doc.data, hiddenFields) : publicData(current.doc.data, action === 'offers'), detailVisibility: restricted ? { restricted: true, hiddenFields } : FULL_DETAIL, revision: current.entry.etag, authenticated: admin })
       }
       if (action === 'logout' || action === 'detail-logout') {
         await readBody(request)
@@ -243,11 +246,13 @@ export function createHandler(repo: Repository, options: Options = {}) {
         await rateLimit(context.ip, action)
         if (!await matches(passwordFrom(body.adminPassword), current.doc.credential)) throw new HttpError(401, '管理员密码不正确。')
         if (typeof body.passwordRequired !== 'boolean') throw new HttpError(400, '查看密码设置无效。')
+        let hiddenFields: SensitiveField[]
+        try { hiddenFields = parseHiddenFields(body.hiddenFields === undefined ? current.doc.hiddenFields : body.hiddenFields) } catch { throw new HttpError(400, '敏感信息选项无效。') }
         if (body.revision !== current.entry.etag) throw new HttpError(409, '访问设置已变化，请重新打开设置后重试。')
         if (!body.passwordRequired && body.sharingConfirmed !== true) throw new HttpError(400, '关闭密码将公开全部详细数据，请先确认。')
         if (body.passwordRequired && !current.doc.viewerCredential) throw new HttpError(400, '请先设置查看密码，再开启密码保护。')
-        if (body.passwordRequired === current.doc.detailPasswordRequired) return response({ ok: true, revision: current.entry.etag })
-        const next: Document = { ...current.doc, detailPasswordRequired: body.passwordRequired, viewerEpoch: randomUUID() }
+        if (body.passwordRequired === current.doc.detailPasswordRequired && JSON.stringify(hiddenFields) === JSON.stringify(current.doc.hiddenFields)) return response({ ok: true, revision: current.entry.etag })
+        const next: Document = { ...current.doc, detailPasswordRequired: body.passwordRequired, hiddenFields, viewerEpoch: randomUUID() }
         const result = await repo.write(PLANNER_KEY, next, current.entry.etag)
         if (!result.modified) throw new HttpError(409, '访问设置已变化，请重新打开设置后重试。')
         return response({ ok: true, revision: result.etag })

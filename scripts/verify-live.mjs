@@ -48,6 +48,11 @@ try {
       assert((await release.innerText()).includes('材料未准备、材料欠缺、材料已备全'))
       assert((await release.innerText()).includes('高级管理员可增删改材料选项'))
     }
+    if (matchDist && version === '1.6.0' && locale === 'zh-CN') {
+      const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: 'v1.6.0', exact: true }) })
+      const text = await release.innerText()
+      for (const content of ['院校、专业、难度、优先度', '浮动弹窗', '新建等待记录表']) assert(text.includes(content))
+    }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     assert(await page.getByRole('dialog').evaluate(el => el.scrollWidth <= el.clientWidth))
     if (locale === 'de') {
@@ -55,13 +60,17 @@ try {
       await page.screenshot({ path: `test-results/live-${matchDist ? version : 'baseline'}.png` })
     }
     await page.keyboard.press('Escape')
-    if (matchDist && version === '1.5.0') {
+    if (matchDist && ['1.5.0', '1.6.0'].includes(version)) {
       await page.getByRole('button', { name: locale === 'de' ? 'Handbuch' : '说明书', exact: true }).click()
       const manual = page.getByRole('dialog')
       assert.equal(await manual.locator('.guide-section').count(), 10)
       assert((await manual.innerText()).includes('OpenAI'))
       assert((await manual.innerText()).includes('DeepSeek'))
       if (locale === 'zh-CN') assert((await manual.locator('.guide-section').last().innerText()).includes('版权'))
+      if (version === '1.6.0' && locale === 'zh-CN') {
+        const text = await manual.innerText()
+        for (const content of ['任何人都可进入只读详细模式', '院校、专业、难度、优先度', '查看敏感信息', '受限详细模式不提供完整备份', '自由文本不会自动去除敏感内容']) assert(text.includes(content))
+      }
       assert(await manual.evaluate(el => el.scrollWidth <= el.clientWidth))
       await page.keyboard.press('Escape')
     }
@@ -70,7 +79,7 @@ try {
     await page.getByLabel('Language / 语言').selectOption('zh-CN')
     await page.emulateMedia({ reducedMotion: 'reduce' })
     const opener = page.getByRole('button', { name: /^(打开宠物|打开小小舞台)$/, exact: true })
-    if (matchDist && version === '1.5.0') {
+    if (matchDist && ['1.5.0', '1.6.0'].includes(version)) {
       assert((await opener.innerText()).includes('小小舞台'))
       await opener.focus(); await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown')
       assert.equal(Math.round((await opener.boundingBox()).y), 28)
