@@ -2,9 +2,9 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-本轮1.4.1材料进度已获准完成验证后直接发布，沿用test→main→Production。内部`ps`稳定键保留，前后端共享旧档位兼容读取，无需数据库初始化或批量写入迁移；不得修改账号、生产数据、密码或开关。此前1.4.0的Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制。实际发布结果见`ACCEPTANCE.md`。
+本轮1.4.1材料进度已完成test→main→Production发布。内部`ps`稳定键保留，前后端共享旧档位兼容读取，无需数据库初始化或批量写入迁移；不得修改账号、生产数据、密码或开关。此前1.4.0的Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制。实际发布结果见`ACCEPTANCE.md`。
 
-当前正式站为1.4.0，published deploy `6adf84badcb4c6d30dbb732b`（commit `f58f74e`）ready。琪亚娜模型与5张贴图已随站点发布到`/pet-assets/qkiana/`，由`public/`复制进dist。构建门禁仅允许BRANCH=main且CONTEXT=production，继续拒绝test及预览发布。部署后用`node scripts/verify-live.mjs --match-dist --pets`匹配新资产、两宠物真实渲染与测试标识；正式JS `index-DMBujzdO.js` SHA256 `8edeede3e879bed9ae8914f29faff6ee3698d664f3403255a641597f88042d7a`，CSS `index-C3ss8dsB.css` SHA256 `eca1f6648128ff4e638d5438cd298a2c480049f4c69d6a11d449fe26228ce53a`。旧1.3.2基线已被取代。
+当前正式站为1.4.1，published deploy `6ae02a79bf8111a5d8b42a39`（commit `cf0ab70`）ready。琪亚娜模型与5张贴图仍随站点发布到`/pet-assets/qkiana/`，本轮未改素材。构建门禁仅允许BRANCH=main且CONTEXT=production，继续拒绝test及预览发布。`node scripts/verify-live.mjs --match-dist --pets`已通过：材料三档及高级配置发布说明、两宠物真实渲染与测试标识、账号保护和生产写入0。正式JS `index-C-TLwTdo.js` SHA256 `e21e0b7560969551575e58451882dd45c449cbeebf9e1b55a85eee9ef4ecfb73`，CSS `index-C3ss8dsB.css` SHA256 `eca1f6648128ff4e638d5438cd298a2c480049f4c69d6a11d449fe26228ce53a`，均匹配dist。
 
 ## 日常发布（已有云库）
 

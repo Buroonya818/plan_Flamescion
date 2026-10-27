@@ -1,14 +1,15 @@
 # 本轮验收与发布
 
-## Phase17 / 1.4.1 材料进度（2026-10-27，已验证，待发布）
+## Phase17 / 1.4.1 材料进度（2026-10-27，已上线）
 
 - 已实现材料三档、旧PS数据／自定义配色兼容、六项默认材料多选、表格缺少项、高级管理员材料选项页签与统一草稿、选项引用迁移及五语言。
 - `npm test`独立完整复跑226/226通过（14文件），build/typecheck通过。新增单测覆盖v1/v2迁移、不伪造时间／缺少项、损坏旧配置拒绝、排序／待办、材料和网推引用隔离、增删改／空目录／非法引用、云端旧档读取不改库、账号私密与预览禁写。
 - 新增材料浏览器4/4通过（持久化／只读、共同草稿／引用迁移／取消、备份原子拒绝、320px五语言键盘访问），最终完整本地浏览器78/78通过（单worker，7.4分钟）。首轮71/78中的2个旧档位预期已修正，5个原跨页事件超时在独立及完整单worker复跑均通过。此前并行单测的2个原账号PBKDF超时也已独立复跑通过；未降密码强度或放宽测试超时。
 - 云端浏览器14/14、账号13/13、Function独立打包／静态隔离检查、最终preview／accounts-preview／pets-preview／cloud-proxy、启动器13/13、uv Excel22条核对、npm audit --omit=dev零漏洞通过。账号重启脚本验证材料配置和已选引用跨服务／浏览器重启持久化，不串账号；已查看德语320px材料编辑／配置截图。
 - 最终重建dist主JS `index-C-TLwTdo.js`648.29kB／gzip211.03kB，SHA256 `e21e0b7560969551575e58451882dd45c449cbeebf9e1b55a85eee9ef4ecfb73`；CSS `index-C3ss8dsB.css`未变，SHA256 `eca1f6648128ff4e638d5438cd298a2c480049f4c69d6a11d449fe26228ce53a`。既有npm／Vite loader／大包警告保留；WebGL无支持测试预期诊断正常。
-- 暂存37个本轮文件，cached diff检查及排除路径／高置信凭据／冲突标记／私人机器路径扫描通过，无新增素材／原Pets／环境秘密／会话文件，不作绝对无秘密保证。正式发布仍待完成。
-- Netlify原站身份已核对，main／allowedBranches=[main]；当前published仍1.4.0的`6adf84badcb4c6d30dbb732b` ready（`f58f74e`）。生产业务／凭据写入0。
+- 37个本轮文件已提交`cf0ab70`，cached diff检查及排除路径／高置信凭据／冲突标记／私人机器路径扫描通过，无新增素材／原Pets／环境秘密／会话文件，不作绝对无秘密保证。
+- 先push test并确认生产仍1.4.0基线未变；宠物加载一次超时，原命令重试通过。再main快进并push，无force；原站main／allowedBranches=[main]保持。Production `6ae02a79bf8111a5d8b42a39`（`cf0ab708b0ff710e5f89d2875766be7efd2ece00`）ready且为published deploy，正式站更新1.4.1。
+- 发布后`node scripts/verify-live.mjs --match-dist --pets`通过：JS／CSS SHA256均匹配dist，1.4.1材料三档及高级选项说明可见，简中／德语320px正常，两宠物真实渲染／测试标识／署名保持，账号enabled／initialized均true，匿名data与反馈401、页面错误0、写入尝试0。未使用真实账号登录或修改生产业务、密码／账号开关。
 
 ## 1.4.0 后续修正：琪亚娜素材随站点加载（2026-10-27，已完成）
 
