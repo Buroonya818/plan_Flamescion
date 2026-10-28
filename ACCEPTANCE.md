@@ -1,8 +1,8 @@
 # 本轮验收与发布
 
-## Phase20 / 1.7.0 配置、只读隐私与等待排序（2026-10-28，验证通过待发布）
+## Phase20 / 1.7.0 配置、只读隐私与等待排序（2026-10-28，已上线）
 
-- 六项功能与两份说明书、README已完成完整验证，尚未发布。本轮不添加依赖，原生Pointer Events复用现有技术栈。
+- 六项功能与两份说明书、README已完成完整验证并上线。本轮不添加依赖，原生Pointer Events复用现有技术栈。
 - 新增院校集中编辑／空目录／分组编号、等待顺序校验／脱敏／不改时间／删除计时、服务端conceal投影与分享隔离测试；旧流程测试按新交互更新。
 - 最终本地94/94（独立单worker6分钟）、云端15/15、账号15/15、preview／pets-preview／accounts-preview／cloud-proxy全部通过；跨服务／浏览器重启验证院校改名统一同步、等待排序、敏感字段设置及账号隔离持久化。
 - 已通过263/263单测（17文件）、账号15/15、build/typecheck、Function打包／静态隔离、launcher13/13、Excel22条与生产依赖audit零漏洞。原样保留院校不会生成目录／更新时间；新配置／触控与取消／四字段关闭后再解锁、全部手册段落翻译已覆盖。
@@ -10,6 +10,8 @@
 - 最终候选JS index-CZllMFjG.js769.29kB/gzip254.26kB，SHA256 `f643981aca4133d09bf7487ecd1dd7c4f67d3035e2c49c56aacfe4563aaef83f`；CSS index-k3IPq1Ac.css45.93kB，SHA256 `1c2823e61f325387d5e906483e06a2af6a968cba27b0f6a79bbddc2404416e9b`。保留既有npm／Vite loader／大包警告；无修改模型或素材。
 - 上述早期失败均已修复／完整复跑通过，没有改宠物逻辑、降低密码强度、放宽权限断言或增加测试超时。已查看德语320px院校行下表单截图，无横溢。
 - 发布前verify-live --pets通过：生产仍1.6.0原JS/CSS hash，两模型正常，账号enabled/initialized=true、匿名data/反馈401、页面错误0、写入尝试0。第一次模型网络加载超时原命令重试通过；未操作真实账号、生产业务／密码／开关，无子agent。
+- 已明确暂存38文件，cached diff检查及索引38／dist6文本高置信凭据、冲突、私人机器路径扫描通过，无Pets／DOCX／环境／会话／构建产物或素材变更；不作绝对无秘密保证。应用`1cbf09f`先正常push test，CLI与只读核验生产基线未变，再main快进正常push，无force。
+- Production `6ae1f1b8a7e8d5830ea7fd7e`已published ready，commit=`1cbf09fcb078c58d0aebf2b4e6a55777f1769cb3`；原siteId、main／allowed=main保持。`verify-live --match-dist --pets`通过：JS/CSS匹配上方hash，1.7.0新发布说明、关闭敏感／当前标签页边界／等待项目顺序／精简注销及受限备份说明、简中／德语320px、10模块／条款／致谢、舞台入口和两模型／署名／测试标识正常，账号true/true、匿名data/反馈401、页面错误0、写入尝试0。无真实账号登录、业务写入或凭据／开关修改。
 
 ## Phase19 / 1.6.0 公开详细模式与敏感信息（2026-10-27，已上线）
 

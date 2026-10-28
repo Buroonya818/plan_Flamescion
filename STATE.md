@@ -2,7 +2,16 @@
 
 更新时间：2026-10-28。
 
-## 当前 Phase20 / 1.7.0：验证完成，待发布
+## 当前 Phase20 / 1.7.0：已上线并核验
+
+- 本轮六项功能、五语言、两本说明书和README已完成，无新增依赖。应用`1cbf09f`先test再main正常推送，Production `6ae1f1b8a7e8d5830ea7fd7e`已published ready，commit=`1cbf09fcb078c58d0aebf2b4e6a55777f1769cb3`，原siteId／main／allowed=main保持。
+- 最终263单测／本地94／云端15／账号15、全部预览／服务浏览器重启、build／Function、launcher13／Excel22／audit生产依赖零漏洞均通过。verify-live --match-dist --pets已通过：最终JS/CSS匹配上述CZllMFjG／k3IPq1Ac hash，1.7.0发布说明／手册／320px／两模型／署名和账号保护正常，页面错误0、生产写入0；未用真实账号操作业务、密码或开关。
+- 下一步：功能、验证与上线均完成，无待开发／发布项。本次6份发布记录文档（README、CHANGELOG、PLAN、CLOUD_DEPLOY、ACCEPTANCE、STATE）用[skip netlify]收尾，同步main和test并回test，不自动启动新开发或重复部署；恢复时可实查Git确认收尾已同步。既有未跟踪Pets素材保持不动，当前无活跃后台／子agent、无阻塞。
+
+### 本轮发布前过程证据（下方旧候选和待办已由上方实际结果覆盖）
+
+- 最新发布进度：38个明确暂存文件通过cached diff检查及索引38／dist6文本秘密／冲突／私人路径扫描，排除路径与素材变更0（不作绝对无秘密保证）。应用提交`1cbf09f`已先正常push test；随后CLI和verify-live --pets确认生产仍1.6.0原deploy／hash／账号保护，写入0。main已从6834de9快进至1cbf09f并正常push，无force，当前分支main。
+- 下一步第一个动作：原缓存CLI watch等待本次main生产构建，再getSite核验published deploy commit必须为1cbf09f；运行verify-live --match-dist --pets，成功后更新README／CHANGELOG／PLAN／CLOUD_DEPLOY／ACCEPTANCE／STATE实际上线状态，最后[skip netlify]文档提交同步两分支并回test。不操作生产业务或账号；当前仅STATE未提交修改及既有未跟踪Pets。
 
 - 最新状态：六项完善与两份说明书／README全部完成，263单测、本地94/94（最终独立6分钟）／云端15/15／账号15/15、build/typecheck、Function／静态隔离、preview／pets-preview／accounts-preview／cloud-proxy、launcher13／Excel22／audit零漏洞均通过。账号重启实测院校改名同步与等待自定顺序跨服务／浏览器持久化且不串账号。
 - 当前最终产物仍index-CZllMFjG.js，hash `f643981aca4133d09bf7487ecd1dd7c4f67d3035e2c49c56aacfe4563aaef83f`；CSS index-k3IPq1Ac.css，hash `1c2823e61f325387d5e906483e06a2af6a968cba27b0f6a79bbddc2404416e9b`。后续不改源码；文档收尾不影响dist。
