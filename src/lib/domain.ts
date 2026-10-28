@@ -132,7 +132,7 @@ export function movePin(ids: readonly string[], id: string, delta: -1 | 1): stri
 
 export function clearApplicationProgress(data: AppData): AppData {
   const updatedAt = new Date().toISOString()
-  return { ...data, globals: createInitialData().globals, updatedAt, programs: data.programs.map(previous => {
+  return { ...data, ...(data.waitingOrder !== undefined ? { waitingOrder: [] } : {}), globals: createInitialData().globals, updatedAt, programs: data.programs.map(previous => {
     const program = createProgram(previous)
     return { ...program, updatedAt: previous.waiting || JSON.stringify(program.stages) !== JSON.stringify(previous.stages) ? updatedAt : previous.updatedAt }
   }) }
@@ -244,7 +244,20 @@ export function parseBackup(input: unknown, publicProjection = false): AppData {
   const pinnedIds = input.pinnedIds === undefined ? [] : input.pinnedIds
   if (!Array.isArray(pinnedIds) || pinnedIds.some(id => typeof id !== 'string' || !ids.has(id)) || new Set(pinnedIds).size !== pinnedIds.length) throw new Error('自定义置顶列表包含未知或重复的专业 ID。')
   const byId = new Map(programs.map(program => [program.id, program]))
-  return { schemaVersion: v2 ? 2 : 1, programs: v2 ? programs : PROGRAMS.map(seed => byId.get(seed.id) ?? createProgram(seed)), globals, sortMode, pinnedIds: [...pinnedIds], updatedAt: parseUpdatedAt(input.updatedAt), ...(customization ? { customization } : {}) }
+  let schools: AppData['schools']
+  if (input.schools !== undefined) {
+    if (!v2 || !Array.isArray(input.schools) || input.schools.length > 1000) throw new Error('院校配置无效。')
+    const names = new Set<string>()
+    schools = input.schools.map(s => {
+      if (!isObject(s) || typeof s.name !== 'string' || !s.name.trim() || s.name.length > 200 || typeof s.code !== 'string' || !s.code.trim() || s.code.length > 100 || names.has(s.name)) throw new Error('院校配置无效。')
+      names.add(s.name)
+      return { name: s.name, code: s.code }
+    })
+    if (programs.some(p => !schools!.some(s => s.name === p.school && s.code === p.schoolCode))) throw new Error('专业引用了未知或不一致的院校。')
+  }
+  const waitingOrder = input.waitingOrder
+  if (waitingOrder !== undefined && (!Array.isArray(waitingOrder) || waitingOrder.some(id => typeof id !== 'string' || !ids.has(id)) || new Set(waitingOrder).size !== waitingOrder.length)) throw new Error('等待排序包含未知或重复的专业 ID。')
+  return { schemaVersion: v2 ? 2 : 1, programs: v2 ? programs : PROGRAMS.map(seed => byId.get(seed.id) ?? createProgram(seed)), globals, sortMode, pinnedIds: [...pinnedIds], updatedAt: parseUpdatedAt(input.updatedAt), ...(customization ? { customization } : {}), ...(schools ? { schools } : {}), ...(waitingOrder !== undefined ? { waitingOrder: [...waitingOrder as string[]] } : {}) }
 }
 
 export interface LoadResult { data: AppData; error: string; raw: string | null }

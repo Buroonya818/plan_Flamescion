@@ -5,6 +5,18 @@ export const WAITING_SOURCES: { value: WaitingSource; label: string }[] = [
   { value: 'application', label: '网申进度' }, { value: 'fee', label: '报名进度' }, { value: 'recommendation', label: '网推进度' },
 ]
 
+export function waitingPrograms(data: AppData, order = data.waitingOrder ?? []): Program[] {
+  const positions = new Map(order.map((id, index) => [id, index]))
+  return data.programs.filter(p => p.waiting && p.stages.admission.status !== '拒信').sort((a, b) => (positions.get(a.id) ?? Infinity) - (positions.get(b.id) ?? Infinity) || 0)
+}
+
+export function moveWaiting(ids: readonly string[], id: string, target: string): string[] {
+  const from = ids.indexOf(id), to = ids.indexOf(target)
+  if (from < 0 || to < 0 || from === to) return [...ids]
+  const next = [...ids]; next.splice(from, 1); next.splice(to, 0, id)
+  return next
+}
+
 export function parseWaiting(raw: unknown, status: string | null): Waiting | undefined {
   if (raw === undefined) return undefined
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('等待设置无效。')
@@ -46,7 +58,7 @@ export function selectWaiting(data: AppData, id: string, source: WaitingSource |
   }
   if (JSON.stringify(program) === JSON.stringify(before)) return data
   const updatedAt = new Date().toISOString()
-  return { ...data, updatedAt, programs: data.programs.map(p => p.id === id ? { ...program, updatedAt } : p) }
+  return { ...data, updatedAt, ...(source === null && data.waitingOrder ? { waitingOrder: data.waitingOrder.filter(value => value !== id) } : {}), programs: data.programs.map(p => p.id === id ? { ...program, updatedAt } : p) }
 }
 
 export function waitingResult(program: Program, today = localDate()) {

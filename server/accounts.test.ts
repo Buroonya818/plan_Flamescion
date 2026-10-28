@@ -287,6 +287,16 @@ async function sharedReady() {
 }
 
 describe('account-free, viewer-only sharing', () => {
+  it('forwards conceal requests for sharing without changing the owner policy or granting account access', async () => {
+    const b = await sharedReady(), cookie = await b.shareLogin()
+    const before = await (await call(b.handler, 'data', 'GET', undefined, b.admin)).json()
+    const hidden = await (await call(b.handler, 'share-data&publicUser=Kiana&conceal=true', 'GET', undefined, cookie)).json()
+    expect(hidden.detailVisibility.restricted).toBe(true)
+    expect(hidden.data.programs.every((p: any) => p.school === '—' && p.nameZh === '—')).toBe(true)
+    expect((await (await call(b.handler, 'share-data&publicUser=Kiana', 'GET', undefined, cookie)).json()).detailVisibility.restricted).toBe(false)
+    expect(await (await call(b.handler, 'data', 'GET', undefined, b.admin)).json()).toEqual(before)
+    expect((await call(b.handler, 'data&conceal=true', 'GET', undefined, cookie)).status).toBe(401)
+  })
   it('requires the target viewing password, ignores administrator cookies and only exposes safe anonymous offers', async () => {
     const b = await sharedReady()
     const status = await (await call(b.handler, 'share-status&publicUser=Kiana')).json()

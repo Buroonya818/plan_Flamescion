@@ -1,8 +1,45 @@
 # 当前进度与续接断点
 
-更新时间：2026-10-27。
+更新时间：2026-10-28。
 
-## 当前 Phase19 / 1.6.0：已上线并核验
+## 当前 Phase20 / 1.7.0：验证完成，待发布
+
+- 最新状态：六项完善与两份说明书／README全部完成，263单测、本地94/94（最终独立6分钟）／云端15/15／账号15/15、build/typecheck、Function／静态隔离、preview／pets-preview／accounts-preview／cloud-proxy、launcher13／Excel22／audit零漏洞均通过。账号重启实测院校改名同步与等待自定顺序跨服务／浏览器持久化且不串账号。
+- 当前最终产物仍index-CZllMFjG.js，hash `f643981aca4133d09bf7487ecd1dd7c4f67d3035e2c49c56aacfe4563aaef83f`；CSS index-k3IPq1Ac.css，hash `1c2823e61f325387d5e906483e06a2af6a968cba27b0f6a79bbddc2404416e9b`。后续不改源码；文档收尾不影响dist。
+- 最终verify-live --pets只读基线通过：1.6.0两旧hash、两模型／署名／测试标识、账号true/true、匿名data/反馈401、页面错误0、写入0。首次模型网络加载超时，原命令重试通过，未放宽超时或安全断言。原siteId／main／allowed=main不变，published仍6ae07452fd9e56f09aa5b9e0／c9f86e9 ready。
+- 尚未提交／push／部署。下一步：明确暂存38个本轮文件（32原修改＋CLOUD_DEPLOY＋5新增；按实际git清单核实），cached diff检查与秘密／排除路径扫描→commit／push test→再次基线与CLI确认生产未变→main快进正常push→原缓存CLI watch/getSite→verify-live --match-dist --pets→收尾记录[skip netlify]同步test/main并回test。保持原未跟踪Pets素材，不纳入提交。
+- 所有后台任务已结束（最终本地sh_1828cc5890014QbIOBuf55Slf7已94/94完成），子agent无，阻塞无。下方为本轮过程证据，旧候选／已解决问题不再是待办。
+
+- 已按顺序读取PLAN、STATE、AGENT、AGENT_LIMITS。用户授权六项完善、两份说明书与README、测试后直接推main并发布既有公网；无子agent授权，不操作真实业务／账号／密码。
+- 起点分支test，工作区仅既有未跟踪Pets素材（不纳入）；Phase19已上线，不再有暂停条件。
+- 已核查AdvancedAdmin、WaitingPanel、App、本地／云端权限、服务端投影和账号注销。大学字段按专业重复，确有单条改名问题；自我排除对应现有自主注销。
+- 设计：院校集中编辑同步名称／简称，专业表单同行下方；配置列表按组最小编号／组内编号排列。等待独立顺序字段并严格校验／投影，编辑开关、保存取消、指针与键盘移动、仅删除计时。只读关闭撤销查看会话＋边界投影，保持指定隐藏项及全局配置；包含保护关闭情境。注销精简为密码验证＋最终确认，不降低服务端身份与一次性令牌校验。
+- 已实现未完整验证：AdvancedAdmin院校独立新增／编辑与专业所属选择、行下方表单／就近聚焦、分组编号排序；新增可选schools目录以持久化空院校、严格备份与引用一致性。programConfiguration纯函数统一改校名／简称，保留稳定ID和进度。
+- 已实现未完整验证：App只读“关闭敏感信息”二级确认；本地撤销grant并投影、云端撤销查看会话并discard完整快照，conceal查询在server/handler投影、accounts分享转发保留该参数。本标签页sessionStorage偏好按本地／账号ID／分享用户名隔离；保护关闭可直接恢复查看，保护开启需密码，未改变全局设置。
+- 已实现未完整验证：waitingOrder严格ID校验／脱敏ID重映射／备份、WaitingPanel编辑开关、指针拖动／触控／键盘Home-End、保存取消与删除计时二级确认；排序保存不更新业务时间。注销去掉手输用户名与勾选，前端明确本人身份，保留原服务端本人绑定／confirmed和时效令牌机制。
+- 变更文件：types、domain、detailAccess、waiting、programConfiguration（新）、detailPreference（新）、AdvancedAdmin、WaitingPanel、AccountTools、DetailUnlock、App、useCloudData、styles及server/{handler,accounts}。npm run typecheck已通过一次（等待UI等后续编辑之后需再跑）；未做本轮测试／构建，未提交或推送。
+- 已补充phase20五语言词典、两份说明书、README／CHANGELOG／ACCEPTANCE与package/lock 1.7.0；无新依赖，现有徽章保持。详细说明关闭偏好记当前标签页，但云端同浏览器共用查看会话也会被撤销；不误称只影响单标签页。DetailUnlock保护检查有卸载失效保护；拖动回调捕获ID避免结束手势后空引用。
+- 新增programConfiguration.test.ts（7项）、handler/账号conceal投影与分享隔离测试；e2e/configuration-waiting.spec.ts覆盖校名同步／空校／分组编号、排序指针与键盘／取消、不改业务时间、删除冻结计时、关闭保护下收起；后续又加真实触控／取消／五语言320px。旧advanced、sensitive-detail、账号新增／注销交互测试已更新。账号／云端浏览器加入关闭敏感流程；smoke-accounts加入院校同步与等待顺序跨服务浏览器重启，移除旧注销手输／勾选；verify-live增加1.7版本与手册只读断言。
+- 实际验证：npm test 262/262（17文件）通过；npm run build/typecheck通过，首轮dist index-K2dNElRm.js768.11kB/gzip253.88kB、CSS index-k3IPq1Ac.css45.93kB（后续文案／aria-label已修改，需最终重建，不是最终hash）。既有npm home／Vite native loader／大包警告保持。
+- 局部浏览器首轮18项16通过：新增指针／键盘等待排序、删除冻结计时、保护关闭收起、四字段分别关闭并重解锁、两手册五语言320px、旧高级流程均过。失败2个已定位并修：新所属院校select缺显式aria-label致exact label不匹配，新增学校测试has选择器错误地带dialog祖先；已补aria-label并改page级has。未放宽权限、密码或超时。
+- 尚待验证：上述2失败及新增真实触控项复跑，manual.test扩大检查所有ADMIN_GUIDE段落后的完整单测，全部本地／云端（新增1=15）／账号浏览器，preview／pets-preview／accounts-preview／cloud-proxy、Function打包、launcher、Excel／audit。脚本与文档完成后需最终build。
+- 下一步第一个动作：复跑e2e/configuration-waiting.spec.ts和e2e/sensitive-detail.spec.ts（单worker，timeout0或后台），并跑npm test；修真实问题后完整验证。发布前核验线上1.6.0基线／Netlify原siteId-main-allowed，明确暂存本轮文件秘密扫描，再test推送→确认生产未变→main快进正常push→watch→verify-live --match-dist --pets。未提交、未push、未部署。
+- 第二轮完整单测262/262通过（含所有管理员手册段落翻译检查）。局部12项11通过：前述2失败已过，真实触控／取消／五语言320px通过；唯一失败发生在测试启动enterAdmin尚未进入，期间修改server/accounts触发Vite热重载，首轮该删除冻结计时项已通过。现执行不再改源码的完整本地94项单worker复跑；不要在浏览器运行中改源码触发热重载。
+- 已通过：Function独立打包／静态隔离、launcher13/13、uv Excel22条核对、npm audit --omit=dev零漏洞。后续最终build后再跑Function／静态检查。
+- 当前最终候选build/typecheck已通过（尚无后续源码修改）；JS index-DpErJhEf.js769.15kB/gzip254.23kB，SHA256 `45f680ee853d1a571657c69f9b18db9a29da3833776e5511eb95701e4b788740`；CSS index-k3IPq1Ac.css45.93kB，SHA256 `1c2823e61f325387d5e906483e06a2af6a968cba27b0f6a79bbddc2404416e9b`。最终Function／静态隔离检查及smoke-accounts、verify-live语法检查再次通过。
+- Git实查起点test/main/origin均6834de966cc5b1f6e5944ca5a0010b2910244c34（上轮文档收尾提交）。Netlify只读getSite确认原siteId／main／allowed=main、published6ae07452fd9e56f09aa5b9e0 ready／c9f86e9不变。
+- CLI注意：npx netlify-cli@latest在线安装120秒超时，npx --offline netlify-cli@27.14.3因未缓存依赖失败；未改环境或删缓存。已成功直接运行既有缓存CLI：node "$env:LOCALAPPDATA/npm-cache/_npx/b3ca12a867cd0704/node_modules/netlify-cli/bin/run.js" api getSite --data '{"site_id":"b4ce07ff-8563-4765-8e88-077edea2cff1"}'。后续可用此CLI watch/getSite，不需要重新下载。
+- 完整本地首轮94项93通过（6.2分钟，后台sh_1828310ff00111ep09B9LG5DD7已结束）：本轮全部新功能、旧安全及交互通过，唯一失败为未修改的Kiana开心动作lift瞬时值轮询未捕获（期望>.06，读0）。不改宠物源码或放宽断言，待独立完整复跑。
+- 已修原样保留院校边界：configureSchool在校名／简称及全部所属专业无变化时返回原data，不因生成目录更新时间；新增纯函数测试和旧advanced“无变化不写存档”实际浏览器步骤。修后npm test263/263通过（17文件）。已查看phase20-school-de-320截图，无横溢，行下方表单可见。当前dist仍是修复前候选，必须重建。
+- 云端首轮15项14过：新增敏感关闭／会话撤销／不改数据通过，唯一失败为漏更新的旧“新增院校 / 专业”选择器。已按院校保留→其下新增专业更新e2e-cloud，待全15项复跑。账号完整15/15通过，包含分享关闭、取消、刷新、重新验证、保护关闭后主动隐藏与无密码恢复、精简注销、五语言320px。
+- 下一步：不再改源码，完整本地94项独立单worker复跑→完整云端15项复跑→4套预览（preview／pets-preview／accounts-preview／cloud-proxy）与重启、只读verify-live基线→更新README正式状态／验收／部署文档／PLAN与STATE，明确暂存后再秘密扫描→commit／push test→确认生产仍1.6→main快进正常push→CLI watch／getSite→verify-live --match-dist --pets→收尾记录[skip netlify]同步两分支并回test。未提交／推送／部署。
+- 修复原样保存后的最终build/typecheck和Function／静态隔离再次通过。最终候选dist JS index-CZllMFjG.js769.29kB/gzip254.26kB，SHA256 `f643981aca4133d09bf7487ecd1dd7c4f67d3035e2c49c56aacfe4563aaef83f`；CSS index-k3IPq1Ac.css45.93kB，SHA256 `1c2823e61f325387d5e906483e06a2af6a968cba27b0f6a79bbddc2404416e9b`。上方DpErJhEf为过期候选，不作最终产物。
+- 初步秘密／冲突／私人机器路径扫描：37候选文件＋6个dist JS/CSS无高置信命中，排除路径／资产变更0，无Pets／DOCX／环境／会话或构建产物候选；非绝对无秘密保证。尚未暂存，最终文档修改后还要再扫。
+- CLI现有缓存watch可直接运行，.netlify/state.json链接为原siteId。npx下载问题不阻塞既有缓存CLI；不要删缓存或改环境。Git fetch已完成，远端尚未修改。
+- 活跃子agent：无。活跃后台：完整本地最终复跑sh_1828cc5890014QbIOBuf55Slf7（94项，等待通知，不轮询，运行中不要改源码／并行启动其他浏览器）。阻塞：无。
+- 公网纯GET基线再次通过：原1.6.0 JS/CSS两hash均未变，账号enabled/initialized=true、匿名data/反馈401，写入0。CLOUD_DEPLOY已补schools/waitingOrder仅明确保存写入、投影／会话边界；ACCEPTANCE已写当前263单测／15账号及待复跑项。原站链接、分支main和allowed=main保持。
+
+## Phase19 / 1.6.0：已上线并核验（历史）
 
 - 用户授权四项完善、同步两份说明书，测试后直接推main及现有公网；无子agent授权，不操作生产业务／账号／密码。已依序读取项目规则，test起点1892f46；原未跟踪Pets素材不纳入。
 - 已完成：高级配置编辑／新增同时滚动内部advanced-body及dialog至顶并聚焦；顶层视口浮动提示（错误保持、同文成功重新计时、存储恢复可重开）；仅等待标题右侧按钮改为“新建等待记录表”，弹窗及其余起点表述保持。

@@ -38,6 +38,26 @@ async function device(context: BrowserContext, id: string) {
   return page
 }
 
+test('full read-only details can hide sensitive fields, revoke the viewer session and unlock again without changing data', async ({ page }) => {
+  await bootstrap(page); await setViewerPassword(page)
+  const before = (await (await page.request.get('/api/cloud?action=data')).json()).data
+  await page.getByRole('button', { name: '管理员登出', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '进入详细模式', exact: true }).click()
+  await expect(row(page)).toBeVisible()
+  await page.getByRole('button', { name: '关闭敏感信息', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '确认关闭', exact: true }).click()
+  await expect(page.getByTestId('row-visible-1')).toBeVisible()
+  await expect(page.getByRole('button', { name: '导出备份', exact: true })).toHaveCount(0)
+  expect((await (await page.request.get('/api/cloud?action=data')).json()).detailVisibility.restricted).toBe(true)
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await expect(page.getByTestId('row-visible-1')).toBeVisible()
+  await page.getByRole('button', { name: '查看敏感信息', exact: true }).click()
+  await page.getByLabel('查看密码', { exact: true }).fill(VIEW_PASSWORD)
+  await page.getByRole('dialog').getByRole('button', { name: '登录', exact: true }).click()
+  await expect(row(page)).toBeVisible()
+  expect((await (await page.request.get('/api/cloud?action=data')).json()).data).toEqual(before)
+})
+
 test('waiting settings survive cloud reload and conflict drafts, and only aggregate duration enters the public Offer view', async ({ page, browser }, info) => {
   await bootstrap(page)
   const snapshot = await (await page.request.get('/api/cloud?action=data')).json()
@@ -207,9 +227,11 @@ test('高级配置云端跨设备共享，冲突保留配置草稿，动态 Offe
     page.once('dialog', d => d.accept())
     await page.getByRole('button', { name: '高级管理员模式', exact: true }).click()
     const editor = page.getByRole('dialog')
-    await editor.getByRole('button', { name: '新增院校 / 专业', exact: true }).click()
+    await editor.getByRole('button', { name: '新增院校', exact: true }).click()
     await editor.getByLabel('院校名称', { exact: true }).fill('云端新大学')
     await editor.getByLabel('院校简称', { exact: true }).fill('CLOUD')
+    await editor.getByRole('button', { name: '保留院校到草稿', exact: true }).click()
+    await editor.locator('.advanced-schools section').filter({ has: page.getByRole('heading', { name: '云端新大学', exact: true }) }).getByRole('button', { name: '新增专业', exact: true }).click()
     await editor.getByLabel('专业名称', { exact: true }).fill('云端新专业')
     await editor.getByRole('button', { name: '保留到配置草稿', exact: true }).click()
     await editor.getByRole('button', { name: '保存配置', exact: true }).click()

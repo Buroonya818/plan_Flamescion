@@ -18,7 +18,7 @@ describe('public manual content and translations', () => {
     for (const text of ['《喬喀羅法則》', '第7条', '第1、3、8条', '第9至11条', '第8条', '私人规则不替代', '不公开原文件', '不构成下载', '权利人授权']) expect(terms).toContain(text)
   })
   it('provides complete English, Japanese and German for every public and added administrator paragraph', () => {
-    const texts = [...USER_MANUAL.flatMap(section => [section.title, ...section.paragraphs]), ...ADMIN_GUIDE.filter(section => section.id === 'manual').flatMap(section => [section.title, ...section.paragraphs])]
+    const texts = [...USER_MANUAL.flatMap(section => [section.title, ...section.paragraphs]), ...ADMIN_GUIDE.flatMap(section => [section.title, ...section.paragraphs])]
     for (const text of texts) {
       const row = messages[text]
       expect(row, text).toHaveLength(3)

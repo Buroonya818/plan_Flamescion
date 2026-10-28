@@ -4,8 +4,9 @@ import type { CloudSnapshot } from '../lib/cloud'
 import { createInitialData } from '../lib/domain'
 import type { AppData, ViewMode } from '../types'
 import { FULL_DETAIL } from '../lib/detailAccess'
+import { detailConcealed, rememberConcealed } from '../lib/detailPreference'
 
-export function useCloudData(mode: ViewMode, sharedUser?: string) {
+export function useCloudData(mode: ViewMode, sharedUser?: string, scope = 'cloud') {
   const [data, setData] = useState(createInitialData)
   const [error, setError] = useState('')
   const [ready, setReady] = useState(false)
@@ -17,13 +18,14 @@ export function useCloudData(mode: ViewMode, sharedUser?: string) {
   const writing = useRef(false)
   const generation = useRef(0)
   const expired = useRef(false)
+  const concealed = useRef(mode === 'detail' && detailConcealed(scope))
 
   const reload = useCallback(async (replace = true) => {
     if (writing.current) return
     const read = ++generation.current
     try {
       const action = mode === 'large' ? 'offers' : 'data'
-      const result = parseSnapshot(await cloudRequest<CloudSnapshot>(sharedUser === undefined ? action : `share-${action}`, 'GET', undefined, sharedUser === undefined ? {} : { publicUser: sharedUser }), mode === 'large')
+      const result = parseSnapshot(await cloudRequest<CloudSnapshot>(sharedUser === undefined ? action : `share-${action}`, 'GET', undefined, { ...(sharedUser === undefined ? {} : { publicUser: sharedUser }), ...(mode === 'detail' && concealed.current ? { conceal: 'true' } : {}) }), mode === 'large')
       if (!active.current || read !== generation.current) return
       if (mode === 'admin' && result.authenticated !== true) { expired.current = true; throw new CloudError('管理员会话已失效，请登出并重新登录。', 401) }
       if (mode === 'admin' && snapshot.current && !replace && result.revision !== snapshot.current.revision && JSON.stringify(result.data) !== JSON.stringify(snapshot.current.data)) {
@@ -70,5 +72,14 @@ export function useCloudData(mode: ViewMode, sharedUser?: string) {
   }
 
   // A network-backed store never falls back to or overwrites the legacy offline key.
-  return { data, detailVisibility, commit, error, raw: null, savedAt, ready, busy, reload: () => reload(true) }
+  async function hideSensitive() {
+    if (mode !== 'detail') return
+    // Invalidate in-flight full reads and discard the full snapshot immediately.
+    concealed.current = true; rememberConcealed(scope, true); generation.current++
+    snapshot.current = null; setData(createInitialData()); setReady(false)
+    try { await cloudRequest(sharedUser === undefined ? 'detail-logout' : 'share-logout', 'POST', {}, sharedUser === undefined ? {} : { publicUser: sharedUser }) }
+    finally { await reload(true) }
+  }
+  async function revealSensitive() { concealed.current = false; rememberConcealed(scope, false); await reload(true) }
+  return { data, detailVisibility, commit, error, raw: null, savedAt, ready, busy, reload: () => reload(true), hideSensitive, revealSensitive }
 }

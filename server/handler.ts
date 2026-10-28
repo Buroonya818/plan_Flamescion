@@ -84,7 +84,7 @@ function inputData(value: unknown): AppData {
 export function serverStamped(previous: AppData, input: AppData, now: number): AppData {
   const at = new Date(now).toISOString()
   const byId = new Map(previous.programs.map(program => [program.id, program]))
-  let changed = JSON.stringify(previous.globals) !== JSON.stringify(input.globals) || JSON.stringify(previous.pinnedIds) !== JSON.stringify(input.pinnedIds) || JSON.stringify(previous.customization) !== JSON.stringify(input.customization) || previous.programs.length !== input.programs.length
+  let changed = JSON.stringify(previous.globals) !== JSON.stringify(input.globals) || JSON.stringify(previous.pinnedIds) !== JSON.stringify(input.pinnedIds) || JSON.stringify(previous.customization) !== JSON.stringify(input.customization) || JSON.stringify(previous.schools) !== JSON.stringify(input.schools) || previous.programs.length !== input.programs.length
   const programs = input.programs.map(raw => {
     const before = byId.get(raw.id)
     const program = settleWaiting(raw, before, at.slice(0, 10))
@@ -187,7 +187,7 @@ export function createHandler(repo: Repository, options: Options = {}) {
       if (action === 'data' || action === 'offers') {
         if (!current) throw new HttpError(409, '云端尚未初始化，请先从原本机迁移存档。')
         const admin = await authenticated(request, current.doc)
-        const restricted = action === 'data' && current.doc.detailPasswordRequired && !admin && !await authenticated(request, current.doc, 'detail')
+        const restricted = action === 'data' && (url.searchParams.get('conceal') === 'true' || current.doc.detailPasswordRequired && !admin && !await authenticated(request, current.doc, 'detail'))
         const hiddenFields = parseHiddenFields(current.doc.hiddenFields)
         return response({ data: restricted ? restrictedDetail(current.doc.data, hiddenFields) : publicData(current.doc.data, action === 'offers'), detailVisibility: restricted ? { restricted: true, hiddenFields } : FULL_DETAIL, revision: current.entry.etag, authenticated: admin })
       }

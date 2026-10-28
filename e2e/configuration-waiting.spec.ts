@@ -1,0 +1,177 @@
+import { expect, test } from '@playwright/test'
+import type { Page } from '@playwright/test'
+import { extended } from '../src/lib/customization'
+import { createInitialData, STORAGE_KEY } from '../src/lib/domain'
+import { DETAIL_ACCESS_KEY } from '../src/lib/auth'
+import { enterAdmin, visitAdmin } from './helpers'
+
+async function seed(page: Page) {
+  const data = extended(createInitialData())
+  data.programs = data.programs.slice(0, 5)
+  ;[20, 12, 14, 11, 13].forEach((serial, i) => {
+    const p = data.programs[i]; p.serial = serial; p.school = i === 2 ? 'B大学' : 'A大学'; p.schoolCode = i === 2 ? 'B' : 'A'
+    p.waiting = { source: 'application' }; p.stages.application.date = '2026-09-01'; p.stages.application.note = `progress-${p.id}`
+  })
+  await page.addInitScript(({ data, key }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(data)) }, { data, key: STORAGE_KEY })
+  await visitAdmin(page)
+  return data
+}
+async function advanced(page: Page) {
+  page.once('dialog', dialog => dialog.accept())
+  await page.getByRole('button', { name: '高级管理员模式', exact: true }).click()
+  return page.getByRole('dialog')
+}
+
+test('schools edit all related programs, duplicate schools fail, empty schools and grouped serial order persist', async ({ page }) => {
+  const data = await seed(page), before = await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)
+  let dialog = await advanced(page)
+  let school = dialog.locator('.advanced-schools section').filter({ has: page.getByRole('heading', { name: 'A大学', exact: true }) })
+  await school.getByRole('button', { name: '编辑院校', exact: true }).click()
+  await dialog.getByLabel('院校名称', { exact: true }).fill('B大学')
+  await dialog.getByRole('button', { name: '保留院校到草稿', exact: true }).click()
+  await expect(dialog.getByRole('alert')).toContainText('院校名称已存在')
+  await dialog.getByRole('button', { name: '关闭提示', exact: true }).click()
+  await dialog.getByLabel('院校名称', { exact: true }).fill('统一改名大学')
+  await dialog.getByLabel('院校简称', { exact: true }).fill('RENAMED')
+  await dialog.getByRole('button', { name: '保留院校到草稿', exact: true }).click()
+  expect(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)).toBe(before)
+  await dialog.getByRole('button', { name: '新增院校', exact: true }).click()
+  await dialog.getByLabel('院校名称', { exact: true }).fill('空大学')
+  await dialog.getByLabel('院校简称', { exact: true }).fill('EMPTY')
+  await dialog.getByRole('button', { name: '保留院校到草稿', exact: true }).click()
+  await dialog.getByRole('button', { name: '编辑专业 20', exact: true }).click()
+  await expect(dialog.getByLabel('院校名称', { exact: true })).toHaveCount(0)
+  await dialog.getByLabel('原始序号', { exact: true }).fill('21')
+  await dialog.getByRole('button', { name: '保留到配置草稿', exact: true }).click()
+  await dialog.getByRole('button', { name: '保存配置', exact: true }).click()
+  await expect(dialog).toHaveCount(0)
+  const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY)
+  expect(saved.programs.map((p: any) => p.serial)).toEqual([11, 12, 13, 21, 14])
+  expect(saved.programs.filter((p: any) => p.school === '统一改名大学')).toHaveLength(4)
+  expect(saved.programs.filter((p: any) => p.school === '统一改名大学').every((p: any) => p.schoolCode === 'RENAMED')).toBe(true)
+  for (const p of saved.programs) expect(p.stages).toEqual(data.programs.find(before => before.id === p.id)!.stages)
+  await page.reload(); await enterAdmin(page); dialog = await advanced(page)
+  await expect(dialog.getByRole('heading', { name: '空大学', exact: true })).toBeVisible()
+  school = dialog.locator('.advanced-schools section').filter({ has: page.getByRole('heading', { name: '统一改名大学', exact: true }) })
+  expect(await school.locator('.advanced-program-row > span').allTextContents()).toEqual(saved.programs.slice(0, 4).map((p: any) => `${p.serial}. ${p.nameZh}`))
+})
+
+test('waiting reordering is opt-in, supports pointer and keyboard, persists independently without business changes and can cancel', async ({ page }) => {
+  await seed(page)
+  const before = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY)
+  const cards = page.locator('.waiting-card'), original = await cards.evaluateAll(els => els.map(el => (el as HTMLElement).dataset.waitingId!))
+  await expect(page.locator('.waiting-drag')).toHaveCount(0)
+  await page.getByRole('button', { name: '编辑项目顺序', exact: true }).click()
+  const handle = page.getByTestId(`waiting-${original[0]}`).locator('.waiting-drag')
+  await handle.scrollIntoViewIfNeeded()
+  const start = (await handle.boundingBox())!, target = (await page.getByTestId(`waiting-${original[1]}`).boundingBox())!
+  await page.mouse.move(start.x + 10, start.y + 10); await page.mouse.down()
+  await page.mouse.move(target.x + target.width / 2, target.y + target.height / 2, { steps: 5 }); await page.mouse.up()
+  await expect(cards.first()).toHaveAttribute('data-waiting-id', original[1])
+  await handle.focus(); await handle.press('End')
+  await expect(cards.last()).toHaveAttribute('data-waiting-id', original[0])
+  await page.getByRole('button', { name: '取消排序', exact: true }).click()
+  expect(await cards.evaluateAll(els => els.map(el => (el as HTMLElement).dataset.waitingId))).toEqual(original)
+  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY)).toEqual(before)
+  await page.getByRole('button', { name: '编辑项目顺序', exact: true }).click()
+  await page.getByTestId(`waiting-${original[0]}`).locator('.waiting-drag').press('End')
+  await page.getByRole('button', { name: '保存项目顺序', exact: true }).click()
+  await expect(page.locator('.waiting-drag')).toHaveCount(0)
+  const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY)
+  expect(saved.waitingOrder).toEqual([...original.slice(1), original[0]])
+  expect({ ...saved, waitingOrder: undefined }).toEqual(before)
+  await page.reload(); await enterAdmin(page)
+  await expect(cards.last()).toHaveAttribute('data-waiting-id', original[0])
+})
+
+test('deleting a frozen timer requires confirmation and preserves all application progress', async ({ page }) => {
+  await seed(page)
+  const row = page.getByTestId('row-program-001')
+  await row.getByRole('button', { name: /^录取状态/ }).click()
+  let dialog = page.getByRole('dialog')
+  await dialog.getByRole('button', { name: 'Offer', exact: true }).click()
+  await dialog.getByLabel('录取日期', { exact: false }).fill('2026-10-20')
+  await dialog.getByRole('button', { name: '保存', exact: true }).click()
+  const before = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY)
+  const card = page.getByTestId('waiting-program-001')
+  await card.getByRole('button', { name: '删除项目计时 20', exact: true }).click()
+  dialog = page.getByRole('dialog')
+  await dialog.getByRole('button', { name: '取消', exact: true }).click()
+  await expect(card).toBeVisible()
+  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY)).toEqual(before)
+  await card.getByRole('button', { name: '删除项目计时 20', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '确认删除计时', exact: true }).click()
+  await expect(card).toHaveCount(0)
+  const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY)
+  expect(saved.programs[0].waiting).toBeUndefined()
+  expect(saved.programs[0].stages).toEqual(before.programs[0].stages)
+  expect(saved.programs.slice(1)).toEqual(before.programs.slice(1))
+})
+
+test('320px waiting handles support real touch, cancellation and five-language controls', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 })
+  await seed(page)
+  await page.getByRole('button', { name: '编辑项目顺序', exact: true }).click()
+  const first = page.getByTestId('waiting-program-001').locator('.waiting-drag')
+  await first.scrollIntoViewIfNeeded()
+  const start = (await first.boundingBox())!, second = (await page.getByTestId('waiting-program-002').boundingBox())!
+  const client = await page.context().newCDPSession(page)
+  try {
+    const x = Math.round(start.x + 15), y = Math.round(start.y + 10)
+    await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+    await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: Math.round(second.y + 25) }] })
+    await client.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] })
+    await expect(page.locator('.waiting-card').first()).toHaveAttribute('data-waiting-id', 'program-001')
+    await first.scrollIntoViewIfNeeded()
+    const b = (await first.boundingBox())!, target = (await page.getByTestId('waiting-program-002').boundingBox())!
+    await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: Math.round(b.x + 15), y: Math.round(b.y + 10) }] })
+    await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: Math.round(target.x + 30), y: Math.round(target.y + 25) }] })
+    await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    await expect(page.locator('.waiting-card').first()).toHaveAttribute('data-waiting-id', 'program-002')
+  } finally { await client.detach() }
+  for (const locale of ['zh-CN', 'zh-TW', 'en', 'ja', 'de']) {
+    await page.getByLabel('Language / 语言').selectOption(locale)
+    const controls = await page.locator('.waiting-actions, .waiting-drag').allTextContents()
+    if (locale === 'en' || locale === 'de') expect(controls.join('')).not.toMatch(/[\u3400-\u9fff]/)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  }
+  await page.getByLabel('Language / 语言').selectOption('zh-CN')
+  await page.getByRole('button', { name: '取消排序', exact: true }).click()
+  for (const locale of ['zh-CN', 'zh-TW', 'en', 'ja', 'de']) {
+    await page.getByLabel('Language / 语言').selectOption(locale)
+    if (locale === 'zh-CN') await advanced(page)
+    else await page.locator('.advanced-toolbar button.primary').click()
+    const dialog = page.getByRole('dialog')
+    await dialog.locator('.advanced-school-heading').first().locator('button').first().click()
+    const text = await dialog.locator('.advanced-school-form').innerText()
+    if (locale === 'en' || locale === 'de') expect(text).not.toMatch(/[\u3400-\u9fff]/)
+    expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+    if (locale === 'de') await page.screenshot({ path: 'test-results/phase20-school-de-320.png' })
+    await dialog.locator('.advanced-school-form .login-actions button').first().click()
+    await dialog.locator('.modal-footer button').first().click()
+  }
+})
+
+test('hiding sensitive details also works with global protection off, persists per tab and does not change settings', async ({ page }) => {
+  await page.addInitScript(key => localStorage.setItem(key, JSON.stringify({ version: 1, passwordRequired: false, hiddenFields: ['school'] })), DETAIL_ACCESS_KEY)
+  await seed(page)
+  const before = await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)
+  await page.getByRole('button', { name: '管理员登出', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '进入详细模式', exact: true }).click()
+  await expect(page.getByTestId('row-program-001')).toContainText('A大学')
+  await page.getByRole('button', { name: '关闭敏感信息', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '取消', exact: true }).click()
+  await expect(page.getByTestId('row-program-001')).toContainText('A大学')
+  await page.getByRole('button', { name: '关闭敏感信息', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '确认关闭', exact: true }).click()
+  await expect(page.locator('.app-shell')).not.toContainText('A大学')
+  await expect(page.getByRole('button', { name: '导出备份', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '编辑项目顺序', exact: true })).toHaveCount(0)
+  await page.reload(); await page.getByRole('button', { name: '详细模式', exact: false }).click()
+  await expect(page.getByTestId('row-visible-20')).toBeVisible()
+  await page.getByRole('button', { name: '查看敏感信息', exact: true }).click()
+  await expect(page.getByTestId('row-program-001')).toContainText('A大学')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  expect(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)).toBe(before)
+  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).passwordRequired, DETAIL_ACCESS_KEY)).toBe(false)
+})

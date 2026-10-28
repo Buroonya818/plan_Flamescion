@@ -56,7 +56,11 @@ export interface AppData {
   pinnedIds: string[]
   updatedAt: string | null
   customization?: Customization
+  schools?: SchoolInfo[]
+  waitingOrder?: string[]
 }
+
+export interface SchoolInfo { name: string; code: string }
 
 export interface StatusOption {
   value: string

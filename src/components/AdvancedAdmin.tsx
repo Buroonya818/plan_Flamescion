@@ -2,7 +2,8 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { GLOBAL_TASKS, STAGES } from '../data/stages'
 import { configFor, contrast, customId, extended, materialItems, recommendationItems, TONE_COLORS } from '../lib/customization'
 import { createProgram, parseBackup } from '../lib/domain'
-import type { AppData, GlobalKey, ProgramInfo, StageKey, StatusOption } from '../types'
+import type { AppData, GlobalKey, ProgramInfo, SchoolInfo, StageKey, StatusOption } from '../types'
+import { configureSchool, programGroups, schoolsFor } from '../lib/programConfiguration'
 import { Modal } from './Modal'
 import { tr } from '../lib/i18n'
 import { MissingItemFields } from './MissingItemFields'
@@ -15,13 +16,14 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
   const [recommendations, setRecommendations] = useState(() => recommendationItems(data.customization).map(value => ({ id: value, previous: value as string | null, value })))
   const [materials, setMaterials] = useState(() => materialItems(data.customization).map(value => ({ id: value, previous: value as string | null, value })))
   const [editing, setEditing] = useState<ProgramInfo | null>(null)
+  const [schoolEdit, setSchoolEdit] = useState<{ previous: string | null; value: SchoolInfo } | null>(null)
   const form = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
-    if (!editing || !form.current) return
-    form.current.closest('.advanced-body')?.scrollTo({ top: 0, behavior: 'instant' })
-    form.current.closest('dialog')?.scrollTo({ top: 0, behavior: 'instant' })
-    form.current.querySelector('input')?.focus({ preventScroll: true })
-  }, [editing?.id])
+    if (!form.current) return
+    const first = form.current.querySelector<HTMLElement>('input, select')
+    first?.focus({ preventScroll: true })
+    first?.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+  }, [editing?.id, schoolEdit?.previous, !!schoolEdit])
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const [group, setGroup] = useState('ps')
@@ -33,13 +35,18 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
     const next = levels.map((o, i) => i === index ? { ...o, ...patch } : o)
     patchConfig(isStage ? { ...config, stages: { ...config.stages, [group]: next } } : { ...config, globals: { ...config.globals, [group]: next } })
   }
-  function remove(ids: string[], name: string) {
+  function remove(ids: string[], name: string, schoolName?: string) {
     if (!window.confirm(tr(`确定删除「${name}」及其 ${ids.length} 个专业的所有进度吗？保存配置后生效，无法撤销，请先导出备份。`))) return
-    setDraft({ ...draft, programs: draft.programs.filter(p => !ids.includes(p.id)), pinnedIds: draft.pinnedIds.filter(id => !ids.includes(id)) })
+    setDraft({ ...draft, programs: draft.programs.filter(p => !ids.includes(p.id)), pinnedIds: draft.pinnedIds.filter(id => !ids.includes(id)), ...(draft.waitingOrder ? { waitingOrder: draft.waitingOrder.filter(id => !ids.includes(id)) } : {}), ...(draft.schools ? { schools: draft.schools.filter(s => s.name !== schoolName) } : {}) })
     if (editing && ids.includes(editing.id)) setEditing(null)
   }
-  function newProgram() {
-    setEditing({ id: customId(), serial: Math.max(0, ...draft.programs.map(p => p.serial)) + 1, school: '', schoolCode: '', nameZh: '', nameEn: '', url: '', priority: 'E', difficulty: config.difficulty.find(t => t.id === 'D')!.label, difficultyCode: 'D' })
+  function newProgram(school: SchoolInfo) {
+    setEditing({ id: customId(), serial: Math.max(0, ...draft.programs.map(p => p.serial)) + 1, school: school.name, schoolCode: school.code, nameZh: '', nameEn: '', url: '', priority: 'E', difficulty: config.difficulty.find(t => t.id === 'D')!.label, difficultyCode: 'D' })
+  }
+  function keepSchool() {
+    if (!schoolEdit) return
+    try { const next = configureSchool(draft, schoolEdit.previous, schoolEdit.value); parseBackup(next); setDraft(next); setSchoolEdit(null); setError('') }
+    catch (failure) { setError(failure instanceof Error ? failure.message : '院校配置无效。') }
   }
   function keepProgram() {
     if (!editing) return
@@ -51,17 +58,33 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
   }
   async function save() {
     if (disabled) return
-    if (editing) { setError('请先保留或取消当前专业编辑。'); return }
+    if (editing || schoolEdit) { setError('请先保留或取消当前编辑。'); return }
     setSaving(true); setError('')
     try {
       const configured = configureMaterials(configureRecommendations(draft, recommendations), materials)
       if (JSON.stringify(configured) === JSON.stringify(extended(data))) { onClose(); return }
-      const next = parseBackup(configured)
+      const next = parseBackup({ ...configured, programs: programGroups(configured).flatMap(group => group.programs) })
       if (await onSave(next)) onClose(); else setError('配置未保存，草稿已保留。请检查存储提示弹窗。')
     }
     catch (e) { setError(e instanceof Error ? e.message : '标签配置格式无效。') }
     finally { setSaving(false) }
   }
+  const editingExisting = editing && draft.programs.some(p => p.id === editing.id)
+  const editingAny = !!editing || !!schoolEdit
+  const schoolForm = schoolEdit && <div ref={form} className="advanced-program-form advanced-school-form">
+    <label>院校名称<input value={schoolEdit.value.name} maxLength={200} onChange={e => setSchoolEdit({ ...schoolEdit, value: { ...schoolEdit.value, name: e.target.value } })} /></label>
+    <label>院校简称<input value={schoolEdit.value.code} maxLength={100} onChange={e => setSchoolEdit({ ...schoolEdit, value: { ...schoolEdit.value, code: e.target.value } })} /></label>
+    <p className="field-hint">院校修改会同步所有所属专业，保留专业进度。</p>
+    <div className="login-actions"><button className="button" onClick={() => setSchoolEdit(null)}>取消院校编辑</button><button className="button primary" onClick={keepSchool}>保留院校到草稿</button></div>
+  </div>
+  const programForm = editing && <div ref={form} className="advanced-program-form">
+    <label>所属院校<select aria-label="所属院校" value={editing.school} onChange={e => { const school = schoolsFor(draft).find(s => s.name === e.target.value)!; setEditing({ ...editing, school: school.name, schoolCode: school.code }) }}>{schoolsFor(draft).map(s => <option data-verbatim key={s.name} value={s.name}>{s.name}</option>)}</select></label>
+    {([['nameZh', '专业名称'], ['nameEn', '英文专业名称'], ['url', '官网链接（选填）']] as const).map(([key, label]) => <label key={key}>{label}<input value={editing[key]} maxLength={key === 'url' ? 2000 : 500} onChange={e => setEditing({ ...editing, [key]: e.target.value })} /></label>)}
+    <label>原始序号<input type="number" min="1" max="1000000" value={editing.serial} onChange={e => setEditing({ ...editing, serial: Number(e.target.value) })} /></label>
+    <label>优先度<select aria-label="优先度" value={editing.priority} onChange={e => setEditing({ ...editing, priority: e.target.value })}>{config.priority.map(t => <option data-verbatim key={t.id} value={t.id}>{t.label}</option>)}</select></label>
+    <label>难度<select aria-label="难度" value={editing.difficultyCode} onChange={e => setEditing({ ...editing, difficultyCode: e.target.value, difficulty: config.difficulty.find(t => t.id === e.target.value)!.label })}>{config.difficulty.map(t => <option data-verbatim key={t.id} value={t.id}>{t.label}</option>)}</select></label>
+    <div className="login-actions"><button className="button" onClick={() => setEditing(null)}>取消专业编辑</button><button className="button primary" onClick={keepProgram}>保留到配置草稿</button></div>
+  </div>
   return <Modal title="高级管理员配置" wide onClose={() => { if (!saving) onClose() }}>
     <p className="readonly-caption">当前为配置草稿，点击保存配置后统一生效；取消不会改变存档。建议先导出备份。</p>
     {disabled && <p className="cloud-warning">授权已到期，草稿保留为只读，请复制需要的内容后重新获取授权。</p>}
@@ -71,15 +94,14 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
         {tab === 'recommendation' && <MissingItemFields data={draft} items={recommendations} onChange={setRecommendations} stage="recommendation" />}
         {tab === 'materials' && <MissingItemFields data={draft} items={materials} onChange={setMaterials} stage="ps" />}
         {tab === 'programs' && <>
-          <button className="button primary" onClick={newProgram} disabled={!!editing}>新增院校 / 专业</button>
-          {editing && <div ref={form} className="advanced-program-form">
-            {([['school', '院校名称'], ['schoolCode', '院校简称'], ['nameZh', '专业名称'], ['nameEn', '英文专业名称'], ['url', '官网链接（选填）']] as const).map(([key, label]) => <label key={key}>{label}<input value={editing[key]} maxLength={key === 'url' ? 2000 : key === 'nameZh' || key === 'nameEn' ? 500 : key === 'school' ? 200 : 100} onChange={e => setEditing({ ...editing, [key]: e.target.value })} /></label>)}
-            <label>原始序号<input type="number" min="1" max="1000000" value={editing.serial} onChange={e => setEditing({ ...editing, serial: Number(e.target.value) })} /></label>
-            <label>优先度<select aria-label="优先度" value={editing.priority} onChange={e => setEditing({ ...editing, priority: e.target.value })}>{config.priority.map(t => <option data-verbatim key={t.id} value={t.id}>{t.label}</option>)}</select></label>
-            <label>难度<select aria-label="难度" value={editing.difficultyCode} onChange={e => setEditing({ ...editing, difficultyCode: e.target.value, difficulty: config.difficulty.find(t => t.id === e.target.value)!.label })}>{config.difficulty.map(t => <option data-verbatim key={t.id} value={t.id}>{t.label}</option>)}</select></label>
-            <div className="login-actions"><button className="button" onClick={() => setEditing(null)}>取消专业编辑</button><button className="button primary" onClick={keepProgram}>保留到配置草稿</button></div>
-          </div>}
-          <div className="advanced-schools">{[...new Set(draft.programs.map(p => p.school))].map(school => <section key={school}><div className="advanced-school-heading"><h3 data-verbatim>{school}</h3><button className="button small danger-quiet" onClick={() => remove(draft.programs.filter(p => p.school === school).map(p => p.id), school)}>删除院校</button></div>{draft.programs.filter(p => p.school === school).map(p => <div className="advanced-program-row" key={p.id}><span data-verbatim>{p.serial}. {p.nameZh}</span><button className="button small" disabled={!!editing} aria-label={`编辑专业 ${p.serial}`} onClick={() => setEditing(p)}>编辑</button><button className="button small danger-quiet" aria-label={`删除专业 ${p.serial}`} onClick={() => remove([p.id], p.nameZh)}>删除专业</button></div>)}</section>)}</div>
+          <button className="button primary" onClick={() => setSchoolEdit({ previous: null, value: { name: '', code: '' } })} disabled={editingAny}>新增院校</button>
+          {schoolEdit?.previous === null && schoolForm}
+          <div className="advanced-schools">{programGroups(draft).map(({ school, programs }) => <section key={school.name}>
+            <div className="advanced-school-heading"><h3 data-verbatim>{school.name}</h3><div className="login-actions"><button className="button small" disabled={editingAny} onClick={() => setSchoolEdit({ previous: school.name, value: school })}>编辑院校</button><button className="button small" disabled={editingAny} onClick={() => newProgram(school)}>新增专业</button><button className="button small danger-quiet" disabled={editingAny} onClick={() => remove(programs.map(p => p.id), school.name, school.name)}>删除院校</button></div></div>
+            {schoolEdit?.previous === school.name && schoolForm}
+            {programs.map(p => <div key={p.id} className="advanced-program-item"><div className="advanced-program-row"><span data-verbatim>{p.serial}. {p.nameZh}</span><button className="button small" disabled={editingAny} aria-label={`编辑专业 ${p.serial}`} onClick={() => setEditing(p)}>编辑</button><button className="button small danger-quiet" disabled={editingAny} aria-label={`删除专业 ${p.serial}`} onClick={() => remove([p.id], p.nameZh)}>删除专业</button></div>{editing?.id === p.id && programForm}</div>)}
+            {editing && !editingExisting && editing.school === school.name && programForm}
+          </section>)}</div>
           {!draft.programs.length && <p>暂无专业，请添加院校与专业后使用。</p>}
         </>}
         {tab === 'tags' && <>{(['priority', 'difficulty'] as const).map(kind => <section key={kind}>

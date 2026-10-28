@@ -224,6 +224,22 @@ describe('详细模式独立密码与角色隔离', () => {
     const after = b.repo.entries.get(PLANNER_KEY)!.data as Record<string, unknown>
     for (const key of ['data', 'credential', 'viewerCredential', 'authEpoch']) expect(after[key]).toEqual(before[key])
   })
+  it.each([true, false])('conceal projects at the response boundary even with valid credentials and protection=%s, without rewriting settings', async required => {
+    const b = await withViewer()
+    const entry = b.repo.entries.get(PLANNER_KEY)!
+    const doc = entry.data as any; doc.detailPasswordRequired = required; doc.hiddenFields = ['school', 'priority']
+    const before = structuredClone(entry)
+    const full = await (await call(b.handler, 'data', 'GET', undefined, b.viewer)).json()
+    expect(full.detailVisibility.restricted).toBe(false)
+    for (const cookie of [b.viewer, b.cookie]) {
+      const hidden = await (await call(b.handler, 'data&conceal=true', 'GET', undefined, cookie)).json()
+      expect(hidden.detailVisibility).toEqual({ restricted: true, hiddenFields: ['school', 'priority'] })
+      expect(hidden.data.programs[0].school).toBe('—')
+      expect(hidden.data.programs[0].nameZh).toBe(full.data.programs[0].nameZh)
+      expect(parseBackup(hidden.data)).toEqual(hidden.data)
+    }
+    expect(b.repo.entries.get(PLANNER_KEY)).toEqual(before)
+  })
   it('旧库无查看密码时仅匿名脱敏读取，管理员可设置且数据原文不因读取改写', async () => {
     const { handler, repo, cookie, snapshot } = await initialized()
     const entry = repo.entries.get(PLANNER_KEY)!

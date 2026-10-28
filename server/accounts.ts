@@ -203,7 +203,7 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         const token = headers.get('cookie')?.split(';').map(v => v.trim()).find(v => v.startsWith(`${SHARE_COOKIE}=`))?.slice(SHARE_COOKIE.length + 1)
         headers.delete('cookie')
         if (hex(token, 64)) headers.set('cookie', `${VIEWER_COOKIE_NAME}=${token}`)
-        const sharedUrl = new URL(request.url); sharedUrl.search = new URLSearchParams({ action: mapped }).toString()
+        const sharedUrl = new URL(request.url); sharedUrl.search = new URLSearchParams({ action: mapped, ...(url.searchParams.get('conceal') === 'true' ? { conceal: 'true' } : {}) }).toString()
         const init: RequestInit & { duplex: 'half' } = { method: request.method, headers, body: request.method === 'GET' ? undefined : request.body, duplex: 'half' }
         const scoped = accountRepository(repo, { ...user, id: `${user.id}/sharing` })
         const result = await createHandler(scoped, { ...options, setupToken: undefined })(new Request(sharedUrl, init), context)
@@ -269,7 +269,7 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         if (!auth.user) throw new HttpError(403, 'admin账号不可注销。')
         const body = await readBody(request)
         await rateLimit(`delete:${auth.user.id}:${context.ip}`)
-        if (body.username !== auth.user.username || body.confirmed !== true) throw new HttpError(400, '请完整输入本人用户名并确认永久注销。')
+        if (body.username !== auth.user.username || body.confirmed !== true) throw new HttpError(400, '账号身份或注销确认不匹配，请重新打开注销窗口。')
         const path = `account-deletions/${auth.tokenHash}`
         const entry = await repo.read(path)
         if (action === 'account-delete-intent') {

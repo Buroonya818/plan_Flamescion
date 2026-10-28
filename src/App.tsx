@@ -29,6 +29,7 @@ import { WaitingPanel } from './components/WaitingPanel'
 import { DetailUnlock } from './components/DetailUnlock'
 import { DetailVisibilityContext } from './components/DetailVisibilityContext'
 import { PopupNotice } from './components/PopupNotice'
+import { detailConcealed, rememberConcealed } from './lib/detailPreference'
 
 function download(text: string, filename: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }))
@@ -72,28 +73,31 @@ interface DataStore {
   data: AppData; error: string; raw: string | null; savedAt: Date | null
   commit: (next: AppData, replace?: boolean, businessChange?: boolean) => boolean | Promise<boolean>
   ready?: boolean; busy?: boolean; reload?: () => Promise<void>; detailVisibility?: DetailVisibility
+  hideSensitive?: () => Promise<void>; revealSensitive?: () => Promise<void>
 }
 function LocalWorkspace(props: WorkspaceProps) {
   const store = useApplicationData(props.mode === 'admin')
   const [, refresh] = useState(0)
+  const [concealed, setConcealed] = useState(() => detailConcealed('local'))
   let detailVisibility = FULL_DETAIL, securityError = ''
   if (props.mode === 'detail') {
-    try { if (detailPasswordRequired(localStorage) && !localDetailGranted()) detailVisibility = { restricted: true, hiddenFields: localHiddenFields(localStorage) } }
+    try { if (concealed || detailPasswordRequired(localStorage) && !localDetailGranted()) detailVisibility = { restricted: true, hiddenFields: localHiddenFields(localStorage) } }
     catch { detailVisibility = { restricted: true, hiddenFields: [...SENSITIVE_FIELDS] }; securityError = '查看密码设置无效。' }
   }
   const data = detailVisibility.restricted ? restrictedDetail(store.data, detailVisibility.hiddenFields) : store.data
-  return <CustomizationContext.Provider value={data.customization}><Workspace {...props} cloud={false} store={{ ...store, data, detailVisibility, error: store.error || securityError, reload: async () => { refresh(value => value + 1) } }} /></CustomizationContext.Provider>
+  return <CustomizationContext.Provider value={data.customization}><Workspace {...props} cloud={false} store={{ ...store, data, detailVisibility, error: store.error || securityError, reload: async () => { refresh(value => value + 1) }, hideSensitive: async () => { revokeLocalDetail(); rememberConcealed('local', true); setConcealed(true) }, revealSensitive: async () => { rememberConcealed('local', false); setConcealed(false); refresh(value => value + 1) } }} /></CustomizationContext.Provider>
 }
 function CloudWorkspace(props: WorkspaceProps) {
-  const store = useCloudData(props.mode, props.sharedUser)
+  const account = useAccount()
+  const store = useCloudData(props.mode, props.sharedUser, props.sharedUser === undefined ? `account:${account?.id ?? 'legacy'}` : `share:${props.sharedUser.toLowerCase()}`)
   return <CustomizationContext.Provider value={store.data.customization}><Workspace {...props} cloud store={store} /></CustomizationContext.Provider>
 }
 function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: WorkspaceProps & { cloud: boolean; store: DataStore }) {
   const shared = sharedUser !== undefined
   const editable = !shared && mode === 'admin'
   const account = useAccount()
-  const { data, commit, error, raw, savedAt, busy = false, ready = true, reload, detailVisibility = FULL_DETAIL } = store
-  const [tool, setTool] = useState<'migration' | 'password' | 'viewer' | 'advanced' | 'guide' | 'login' | 'logout' | 'code' | 'unlock' | null>(null)
+  const { data, commit, error, raw, savedAt, busy = false, ready = true, reload, detailVisibility = FULL_DETAIL, hideSensitive, revealSensitive } = store
+  const [tool, setTool] = useState<'migration' | 'password' | 'viewer' | 'advanced' | 'guide' | 'login' | 'logout' | 'code' | 'unlock' | 'conceal' | null>(null)
   const [switching, setSwitching] = useState(false)
   const [switchError, setSwitchError] = useState('')
   const [advanced, setAdvanced] = useState(false)
@@ -159,6 +163,7 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
         {error && <button className="button small danger-quiet" onClick={() => setStorageNoticeId(value => value + 1)}>保存需要处理</button>}
         {!detailVisibility.restricted && <button className="button small" onClick={() => { download(JSON.stringify(data, null, 2), `Flamescion-申请备份-${localDate()}.json`); notify('备份已导出，请妥善保存 JSON 文件。') }}><Icon name="download" size={15} />导出备份</button>}
         {!editable && detailVisibility.restricted && <button className="button small primary" onClick={() => setTool('unlock')}>查看敏感信息</button>}
+        {!editable && !detailVisibility.restricted && <button className="button small" disabled={switching} onClick={() => { setSwitchError(''); setTool('conceal') }}>关闭敏感信息</button>}
         {editable ? <><button className="button small" disabled={importing || busy} onClick={() => fileInput.current?.click()}><Icon name="upload" size={15} />{importing ? '正在校验…' : '导入备份'}</button><button className="button small danger-quiet" disabled={busy} onClick={async () => { if (window.confirm(tr(`确定清空${cloud ? '云端共享' : '全部'}申请进度和 6 个全局任务吗？此操作无法撤销，建议先导出备份。${data.programs.length} 个专业、原始指标和自定义置顶将保留。`)) && await commit(clearApplicationProgress(data), true)) { setFilter(null); setHighlighted(null); setEditor(null); notify(`全部进度已清空，${data.programs.length} 个专业及其基础指标已保留。`) } }}><Icon name="trash" size={15} />清空进度</button><button className="button small" disabled={busy} onClick={() => setTool(cloud ? 'password' : 'migration')}>{cloud ? '修改云端密码' : '迁移到云端'}</button><button className="button small" disabled={busy} onClick={() => setTool('viewer')}>设置查看密码</button></> : !shared && <button className="button small" disabled={switching} onClick={() => setTool('login')}>进入管理员模式</button>}
         <button className="button small" disabled={busy || switching} onClick={() => { if (editable) { setSwitchError(''); setTool('logout') } else void exit() }}>{editable ? '管理员登出' : '返回模式选择'}</button>
       </div></div>
@@ -171,7 +176,7 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
       <p className="latest-update">信息最新修改时间：<time dateTime={data.updatedAt ?? undefined}>{formatUpdatedAt(data.updatedAt, currentLocale())}</time></p>
       {error && <PopupNotice key={`${error}-${storageNoticeId}`} className="storage-error" text={error}>{raw !== null && editable && <button className="button" onClick={() => download(raw, `Flamescion-原始存档-${localDate()}.json`)}>导出原始存档</button>}{cloud && reload && <button className="button" disabled={busy} onClick={async () => { if (window.confirm(tr('载入云端最新数据会关闭当前编辑并丢弃未保存草稿，确定继续？请先复制需要保留的内容。'))) { setEditor(null); setFilter(null); await reload() } }}>载入云端最新数据</button>}</PopupNotice>}
       <div className="top-grid"><Overview programs={data.programs} tasks={tasks} /><TaskCalendar tasks={tasks} programs={data.programs} onOpen={openTask} readOnly={!editable} /></div>
-      <WaitingPanel data={data} readOnly={!editable} disabled={busy} onSave={next => commit(next)} />
+      <WaitingPanel data={data} readOnly={!editable} disabled={busy} onSave={(next, businessChange = true) => commit(next, false, businessChange)} />
       <StageSummary data={data} filter={filter} onFilter={value => { setFilter(value); document.getElementById('programs')?.scrollIntoView({ block: 'start', behavior: 'smooth' }) }} />
       <ProgramTable programs={data.programs} sortMode={sortMode} pinnedIds={data.pinnedIds} readOnly={!editable} onPins={async pinnedIds => { if (await commit({ ...data, pinnedIds })) notify('自定义置顶顺序已保存。') }} filter={filter} highlighted={highlighted} onSort={async sortMode => { if (editable) await commit({ ...data, sortMode }, false, false); else setViewSort(sortMode) }} onClearFilter={() => setFilter(null)} onEdit={(id, stage) => setEditor({ id, stage })} />
       <GlobalTasks data={data} readOnly={!editable} onToggle={async (key, value) => { if (await commit({ ...data, globals: { ...data.globals, [key]: value } })) notify('入学准备清单已更新。') }} />
@@ -186,7 +191,8 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
     {tool === 'guide' && editable && <AdminGuide onClose={() => setTool(null)} />}
     {tool === 'code' && editable && cloud && account?.role === 'user' && <UserCode onClose={() => setTool(null)} />}
     {tool === 'login' && !editable && !shared && <AdminLogin cloud={cloud} onClose={() => setTool(null)} onSuccess={() => onMode('admin')} />}
-    {tool === 'unlock' && !editable && <DetailUnlock cloud={cloud} sharedUser={sharedUser} onClose={() => setTool(null)} onUnlocked={async () => { setEditor(null); await reload?.(); setTool(null); setViewSort(null) }} />}
+    {tool === 'unlock' && !editable && <DetailUnlock cloud={cloud} sharedUser={sharedUser} onClose={() => setTool(null)} onUnlocked={async () => { setEditor(null); await revealSensitive?.(); setTool(null); setViewSort(null) }} />}
+    {tool === 'conceal' && !editable && <Modal title="关闭敏感信息" onClose={() => { if (!switching) setTool(null) }}><p>确认关闭敏感信息？将隐藏管理员指定的院校、专业、难度和优先度，保留其他只读内容；不会修改存档或全局保护设置。已下载的副本无法收回。</p>{switchError && <p className="form-error" role="alert">{switchError}</p>}<div className="login-actions"><button className="button" disabled={switching} onClick={() => setTool(null)}>取消</button><button className="button primary" disabled={switching} onClick={async () => { setSwitching(true); setEditor(null); setViewSort(null); setFilter(null); setHighlighted(null); setNotice(null); try { await hideSensitive?.(); setTool(null) } catch (failure) { setSwitchError(failure instanceof Error ? failure.message : '云端读取失败。') } finally { setSwitching(false) } }}>确认关闭</button></div></Modal>}
     {tool === 'logout' && editable && <Modal title="管理员登出" onClose={() => { if (!switching) setTool(null) }}><p className="information-intro">退出管理权限后，可返回主页或免密进入详细模式。</p>{switchError && <p className="form-error" role="alert">{switchError}</p>}<div className="login-actions"><button className="button" disabled={switching} onClick={() => setTool(null)}>取消</button><button className="button" disabled={switching} onClick={() => void exit()}>返回主页</button><button className="button primary" disabled={switching} onClick={() => void exit(true)}>进入详细模式</button></div></Modal>}
   </div></Localized></DetailVisibilityContext.Provider>
 }
