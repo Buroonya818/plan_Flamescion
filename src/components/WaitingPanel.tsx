@@ -34,10 +34,13 @@ export function WaitingPanel({ data, onSave, readOnly = false, disabled = false 
   const candidates = data.programs.filter(p => p.stages.admission.status !== '拒信')
   const [editingOrder, setEditingOrder] = useState(false), [order, setOrder] = useState<string[]>([])
   const [deleting, setDeleting] = useState<Program | null>(null)
-  const drag = useRef<{ id: string; initial: string[] } | null>(null)
+  const drag = useRef<{ id: string; initial: string[]; pointerId: number } | null>(null)
+  const [grabbed, setGrabbed] = useState<string | null>(null)
   const tracked = waitingPrograms(data, editingOrder ? order : data.waitingOrder)
   const ids = tracked.map(p => p.id)
   const target = candidates.find(p => p.id === id)
+  function endDrag(cancel = false) { if (cancel && drag.current) setOrder(drag.current.initial); drag.current = null; setGrabbed(null) }
+  useEffect(() => { if (readOnly || disabled || !editingOrder) { drag.current = null; setGrabbed(null) } }, [readOnly, disabled, editingOrder])
   function choose(program?: Program) { setId(program?.id ?? ''); setSource(program?.waiting?.source ?? ''); setError('') }
   async function save() {
     if (!target || readOnly || disabled) return
@@ -60,18 +63,19 @@ export function WaitingPanel({ data, onSave, readOnly = false, disabled = false 
     catch (failure) { setError(failure instanceof Error ? failure.message : '等待设置保存失败。') }
     finally { setSaving(false) }
   }
-    return <Localized><section className="panel waiting-panel" aria-labelledby="waiting-heading"><div className="section-heading"><h2 id="waiting-heading">美好即将抵达......</h2>{!readOnly && <div className="waiting-actions">{editingOrder ? <><button className="button small" disabled={disabled || saving} onClick={() => setEditingOrder(false)}>取消排序</button><button className="button small primary" disabled={disabled || saving} onClick={() => void saveOrder()}>保存项目顺序</button></> : <><button className="button small" disabled={disabled || saving || tracked.length < 2} onClick={() => { setOrder(ids); setEditingOrder(true); setError('') }}>编辑项目顺序</button><button className="button small" disabled={disabled || saving || !candidates.length} onClick={() => { choose(candidates[0]); setConfigure(true) }}>新建等待记录表</button></>}</div>}</div>
+     return <Localized><section className="panel waiting-panel" aria-labelledby="waiting-heading"><div className="section-heading"><h2 id="waiting-heading">美好即将抵达......</h2>{!readOnly && <div className="waiting-actions">{editingOrder ? <><button className="button small" disabled={disabled || saving} onClick={() => { endDrag(); setEditingOrder(false) }}>取消排序</button><button className="button small primary" disabled={disabled || saving || grabbed !== null} onClick={() => void saveOrder()}>保存项目顺序</button></> : <><button className="button small" disabled={disabled || saving || tracked.length < 2} onClick={() => { setOrder(ids); setEditingOrder(true); setError('') }}>编辑项目顺序</button><button className="button small" disabled={disabled || saving || !candidates.length} onClick={() => { choose(candidates[0]); setConfigure(true) }}>新建等待记录表</button></>}</div>}</div>
     <p className="field-hint">按每个专业选定环节的日期计时；Offer 后冻结，拒信不显示。</p>
     {editingOrder && <p className="field-hint" role="status">拖动排序手柄，或聚焦手柄使用方向键、Home／End；保存后生效，取消不修改。</p>}
     {error && !configure && <PopupNotice text={error} onClose={() => setError('')} />}
-    {tracked.length ? <div className="waiting-grid">{tracked.map(program => {
+    {tracked.length ? <div className={`waiting-grid${editingOrder && !readOnly ? ' is-editing' : ''}`}
+      onPointerMove={event => { if (!drag.current || drag.current.pointerId !== event.pointerId || readOnly || disabled || saving) return; const dragged = drag.current.id; const target = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-waiting-id]')?.dataset.waitingId; if (target) setOrder(current => moveWaiting(current, dragged, target)); if (event.clientY < 70) window.scrollBy(0, -18); else if (event.clientY > innerHeight - 70) window.scrollBy(0, 18) }}
+      onPointerUp={event => { if (drag.current?.pointerId !== event.pointerId) return; endDrag(); if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId) }}
+      onPointerCancel={() => endDrag(true)} onLostPointerCapture={() => endDrag(true)}>{tracked.map(program => {
       const result = waitingResult(program, today)!
-      return <article className="waiting-card" key={program.id} data-waiting-id={program.id} data-testid={`waiting-${program.id}`}>
+      return <article className={`waiting-card${grabbed === program.id ? ' is-dragging' : ''}`} key={program.id} data-waiting-id={program.id} data-testid={`waiting-${program.id}`}>
         {editingOrder && !readOnly && <button type="button" className="button small waiting-drag" disabled={disabled || saving} aria-label={tf('拖动项目 {0}', [program.serial])}
-          onPointerDown={event => { if (event.button !== 0) return; drag.current = { id: program.id, initial: ids }; event.currentTarget.setPointerCapture(event.pointerId) }}
-          onPointerMove={event => { if (!drag.current || disabled || saving) return; const dragged = drag.current.id; const target = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-waiting-id]')?.dataset.waitingId; if (target) setOrder(current => moveWaiting(current, dragged, target)); if (event.clientY < 70) window.scrollBy(0, -18); else if (event.clientY > innerHeight - 70) window.scrollBy(0, 18) }}
-          onPointerUp={event => { drag.current = null; if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId) }}
-          onPointerCancel={() => { if (drag.current) setOrder(drag.current.initial); drag.current = null }}
+          onPointerDown={event => { if (event.button !== 0 || !event.isPrimary || drag.current) return; drag.current = { id: program.id, initial: ids, pointerId: event.pointerId }; setGrabbed(program.id); event.currentTarget.closest<HTMLElement>('.waiting-grid')!.setPointerCapture(event.pointerId) }}
+          onContextMenu={event => event.preventDefault()}
           onKeyDown={event => { const index = ids.indexOf(program.id); const target = event.key === 'Home' ? ids[0] : event.key === 'End' ? ids.at(-1) : ['ArrowUp', 'ArrowLeft'].includes(event.key) ? ids[index - 1] : ['ArrowDown', 'ArrowRight'].includes(event.key) ? ids[index + 1] : undefined; if (target) { event.preventDefault(); setOrder(moveWaiting(ids, program.id, target)) } }}
         >↕ <span>拖动排序</span></button>}
         <strong className="waiting-name"><MarqueeText focusable text={`${program.school} · ${currentLocale().startsWith('zh') || !program.nameEn ? program.nameZh : program.nameEn}`} /></strong><WaitingLabel program={program} today={today} /><small>{WAITING_SOURCES.find(s => s.value === program.waiting!.source)!.label} · <time>{result.start || tr('起点日期未设置')}</time>{result.offer && result.end && <> → <time>{result.end}</time></>}</small>{result.recorded && <small>结束日期为标记 Offer 当天，不代表实际录取日期。</small>}{!readOnly && <div className="waiting-actions"><button className="text-button" disabled={disabled || saving || editingOrder} aria-label={`${tr('调整等待起点')} ${program.serial}`} onClick={() => { choose(program); setConfigure(true) }}>调整等待起点</button><button className="text-button danger-quiet" disabled={disabled || saving || editingOrder} aria-label={tf('删除项目计时 {0}', [program.serial])} onClick={() => { setDeleting(program); setError('') }}>删除项目计时</button></div>}</article>

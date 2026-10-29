@@ -7,6 +7,7 @@ import { COOKIE_NAME, VIEWER_COOKIE_NAME, PLANNER_KEY, SITE_ORIGIN, createHandle
 import type { CloudContext, Document, Options } from './handler'
 import { parseHiddenFields } from '../src/lib/detailAccess'
 import type { FeedbackMessage } from '../src/types'
+import { changeAnnouncement, readAnnouncements } from './announcements'
 
 export const ACCOUNTS_KEY = 'accounts-control-v1'
 export const ACCOUNT_COOKIE = 'flamescion_account'
@@ -140,10 +141,16 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
 
   return async (request: Request, context: CloudContext): Promise<Response> => {
     const url = new URL(request.url), action = url.searchParams.get('action') ?? 'status'
+    if (action === 'announcements') {
+      if (request.method !== 'GET') return response({ error: '请求方法不受支持。' }, 405)
+      try { return response({ messages: options.enabled ? (await readAnnouncements(repo)).messages : [] }) }
+      catch (failure) { return response({ error: failure instanceof HttpError ? failure.message : '公告读取失败，请稍后重试。' }, 503) }
+    }
     if (!options.enabled) return action === 'account-status' ? response({ enabled: false }) : legacy(request, context)
     try {
       const shareActions: Record<string, string> = { 'share-status': 'status', 'share-login': 'detail-login', 'share-logout': 'detail-logout', 'share-data': 'data', 'share-offers': 'offers' }
       const methods: Record<string, string> = { 'share-status': 'GET', 'share-login': 'POST', 'share-logout': 'POST', 'share-data': 'GET', 'share-offers': 'GET', 'account-status': 'GET', 'account-setup': 'POST', 'account-login': 'POST', 'account-register': 'POST', 'account-logout': 'POST', 'account-password': 'POST', 'account-delete-intent': 'POST', 'account-delete': 'POST', 'user-feedback': 'POST', 'operator-feedback': 'GET', 'operator-feedback-resolve': 'POST', 'operator-feedback-delete': 'POST', 'user-code': 'POST', 'operator-users': 'GET', 'operator-invites': 'GET', 'operator-invite': 'POST', 'operator-revoke': 'POST', 'operator-delete': 'POST', 'operator-data': 'GET', 'operator-authorize': 'POST', 'operator-save': 'PUT' }
+      Object.assign(methods, { 'operator-announcements': 'GET', 'operator-announcement-send': 'POST', 'operator-announcement-remind': 'POST', 'operator-announcement-delete': 'POST' })
       const method = methods[action]
       if (method && request.method !== method) throw new HttpError(405, '请求方法不受支持。')
       if (request.method !== 'GET') {
@@ -265,6 +272,16 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         return createHandler(accountRepository(repo, user), options)(request, context)
       }
       if (!auth) throw new HttpError(401, '账号会话已失效，请重新登录。')
+      if (['operator-announcements', 'operator-announcement-send', 'operator-announcement-remind', 'operator-announcement-delete'].includes(action)) {
+        requireOperator(auth)
+        if (action === 'operator-announcements') return response(await readAnnouncements(repo))
+        const body = await readBody(request)
+        await rateLimit(`announcements:${auth.tokenHash}`)
+        // Revalidate the operator session immediately before the CAS mutation.
+        const latest = await control()
+        requireOperator(latest ? await actor(request, latest.doc) : null)
+        return await changeAnnouncement(repo, action, body, now())
+      }
       if (action === 'account-delete-intent' || action === 'account-delete') {
         if (!auth.user) throw new HttpError(403, 'admin账号不可注销。')
         const body = await readBody(request)

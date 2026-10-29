@@ -5,6 +5,7 @@ import { MemoryRepository } from './testing'
 import { createInitialData } from '../src/lib/domain'
 import { createCredential } from '../src/lib/auth'
 import { configureMaterials } from '../src/lib/recommendations'
+import { ANNOUNCEMENTS_KEY } from './announcements'
 
 const ownerToken = 'isolated-account-owner-token-not-production-0001'
 const adminPassword = 'isolated-original-mode-password'
@@ -269,6 +270,93 @@ describe('platform read-only access, deletion and dynamic consent', () => {
     const renewed = await (await call(b.handler, 'user-code', 'POST', {}, user)).json()
     b.setNow(renewed.expires)
     expect((await call(b.handler, 'operator-authorize', 'POST', { accountId: id, code: renewed.code }, first)).status).toBe(403)
+  })
+})
+
+describe('public announcements with operator-only CAS mutations', () => {
+  const list = async (b: Awaited<ReturnType<typeof active>>, cookie: string) => (await call(b.handler, 'operator-announcements', 'GET', undefined, cookie)).json()
+  it('reads an empty public feed without initialization, cookies, database creation or legacy writes', async () => {
+    const b = await prepared(), before = structuredClone([...b.repo.entries])
+    expect(await (await call(b.handler, 'announcements')).json()).toEqual({ messages: [] })
+    expect([...b.repo.entries]).toEqual(before)
+    expect((await call(b.handler, 'announcements', 'POST', {})).status).toBe(405)
+    expect(await (await call(createAccountHandler(b.repo), 'announcements')).json()).toEqual({ messages: [] })
+  })
+  it('publishes only explicit public fields, preserves credentials and business documents and never includes announcements in backups', async () => {
+    const b = await active(), user = await b.mode(await b.login()), operator = await b.login('admin')
+    const controlBefore = structuredClone(b.repo.entries.get(ACCOUNTS_KEY)), original = structuredClone(b.repo.entries.get(PLANNER_KEY))
+    const body = { revision: null, confirmed: true, content: '  Public <script>literal</script>\n正文  ', username: 'forged', reminder: 99, createdAt: 'forged' }
+    expect((await call(b.handler, 'operator-announcement-send', 'POST', body, operator)).status).toBe(201)
+    const feed = await (await call(b.handler, 'announcements')).json()
+    expect(feed.messages).toHaveLength(1)
+    expect(feed.messages[0]).toEqual({ id: expect.any(String), content: body.content.trim(), reminder: 1, createdAt: new Date(b.clock()).toISOString(), remindedAt: new Date(b.clock()).toISOString() })
+    expect(feed.revision).toBeUndefined()
+    expect(b.repo.entries.get(ACCOUNTS_KEY)).toEqual(controlBefore); expect(b.repo.entries.get(PLANNER_KEY)).toEqual(original)
+    expect(await (await call(b.handler, 'data', 'GET', undefined, user)).text()).not.toContain('Public <script>')
+    expect(await (await call(b.handler, 'share-data&publicUser=Kiana')).text()).not.toContain('Public <script>')
+    const entry = b.repo.entries.get(ANNOUNCEMENTS_KEY)!, raw = entry.data as { messages: object[] }
+    await b.repo.write(ANNOUNCEMENTS_KEY, { ...raw, version: 1, messages: raw.messages.map(m => ({ ...m, credential: 'never-public' })) }, entry.etag)
+    expect(await (await call(b.handler, 'announcements')).text()).not.toContain('never-public')
+  })
+  it('blocks ordinary mode administrators, anonymous/share sessions, source/preview bypasses, wrong methods and non-JSON', async () => {
+    const b = await active(), user = await b.mode(await b.login()), operator = await b.login('admin')
+    for (const action of ['operator-announcement-send', 'operator-announcement-remind', 'operator-announcement-delete']) {
+      const body = { revision: null, confirmed: true, content: 'no', id: '00000000-0000-4000-8000-000000000001' }
+      expect((await call(b.handler, action, 'POST', body, user)).status).toBe(403)
+      expect((await call(b.handler, action, 'POST', body)).status).toBe(401)
+      expect((await call(b.handler, action, 'POST', body, `${SHARE_COOKIE}=${'a'.repeat(64)}`)).status).toBe(401)
+      expect((await call(b.handler, action, 'POST', body, operator, context, 'https://wrong.invalid')).status).toBe(403)
+      expect((await call(b.handler, action, 'POST', body, operator, { ...context, production: false })).status).toBe(403)
+      expect((await call(b.handler, action, 'GET', undefined, operator)).status).toBe(405)
+      expect((await b.handler(new Request(`${SITE_ORIGIN}/api/cloud?action=${action}`, { method: 'POST', headers: { origin: SITE_ORIGIN, cookie: operator, 'content-type': 'text/plain' }, body: '{}' }), context)).status).toBe(415)
+    }
+    expect((await call(b.handler, 'operator-announcements', 'GET', undefined, user)).status).toBe(403)
+    expect((await call(b.handler, 'operator-announcements')).status).toBe(401)
+    expect(b.repo.entries.has(ANNOUNCEMENTS_KEY)).toBe(false)
+  })
+  it('requires confirmation and validates content, IDs, reminder limits and malformed storage without overwriting it', async () => {
+    const b = await active(), operator = await b.login('admin')
+    for (const content of ['', '  ', null, 'x'.repeat(4001)]) expect((await call(b.handler, 'operator-announcement-send', 'POST', { revision: null, confirmed: true, content }, operator)).status).toBe(400)
+    expect((await call(b.handler, 'operator-announcement-send', 'POST', { revision: null, content: 'no' }, operator)).status).toBe(400)
+    expect((await call(b.handler, 'operator-announcement-send', 'POST', { revision: null, confirmed: true, content: 'valid' }, operator)).status).toBe(201)
+    let state = await list(b, operator)
+    for (const [id, status] of [['../bad', 400], ['00000000-0000-4000-8000-000000000000', 404]]) expect((await call(b.handler, 'operator-announcement-delete', 'POST', { revision: state.revision, confirmed: true, id }, operator)).status).toBe(status)
+    expect((await call(b.handler, 'operator-announcement-delete', 'POST', { revision: state.revision, id: state.messages[0].id }, operator)).status).toBe(400)
+    await b.repo.write(ANNOUNCEMENTS_KEY, { version: 1, messages: [{ ...state.messages[0], reminder: Number.MAX_SAFE_INTEGER }] }, state.revision)
+    state = await list(b, operator)
+    expect((await call(b.handler, 'operator-announcement-remind', 'POST', { revision: state.revision, id: state.messages[0].id, confirmed: true }, operator)).status).toBe(400)
+    await b.repo.write(ANNOUNCEMENTS_KEY, { version: 2, messages: [] }, state.revision)
+    const broken = structuredClone(b.repo.entries.get(ANNOUNCEMENTS_KEY))
+    expect((await call(b.handler, 'announcements')).status).toBe(503)
+    expect((await call(b.handler, 'operator-announcement-send', 'POST', { revision: null, confirmed: true, content: 'no-repair' }, operator)).status).toBe(503)
+    expect(b.repo.entries.get(ANNOUNCEMENTS_KEY)).toEqual(broken)
+  })
+  it('keeps reminder identity/content stable, rejects stale mutations and deletes only a confirmed target', async () => {
+    const b = await active(), operator = await b.login('admin')
+    expect((await call(b.handler, 'operator-announcement-send', 'POST', { revision: null, confirmed: true, content: 'repeat-me' }, operator)).status).toBe(201)
+    const state = await list(b, operator), body = { revision: state.revision, confirmed: true, id: state.messages[0].id }
+    b.setNow(b.clock() + 1000)
+    expect((await call(b.handler, 'operator-announcement-remind', 'POST', body, operator)).status).toBe(200)
+    const reminded = await list(b, operator)
+    expect(reminded.messages).toEqual([{ ...state.messages[0], reminder: 2, remindedAt: new Date(b.clock()).toISOString() }])
+    expect((await call(b.handler, 'operator-announcement-delete', 'POST', body, operator)).status).toBe(409)
+    const results = await Promise.all(['operator-announcement-delete', 'operator-announcement-remind'].map(action => call(b.handler, action, 'POST', { ...body, revision: reminded.revision }, operator)))
+    expect(results.map(result => result.status).sort()).toEqual([200, 409])
+    expect(await (await call(b.handler, 'announcements')).json()).toEqual({ messages: [] })
+  })
+  it('has one CAS winner for competing publishes, limits total records and rate-limits mutations', async () => {
+    const b = await active(), operator = await b.login('admin')
+    const results = await Promise.all(['first', 'second'].map(content => call(b.handler, 'operator-announcement-send', 'POST', { content, revision: null, confirmed: true }, operator)))
+    expect(results.map(result => result.status).sort()).toEqual([201, 409])
+    const state = await list(b, operator)
+    const messages = Array.from({ length: 50 }, (_, i) => ({ ...state.messages[0], id: `00000000-0000-4000-8000-${String(i).padStart(12, '0')}` }))
+    await b.repo.write(ANNOUNCEMENTS_KEY, { version: 1, messages }, state.revision)
+    const full = await list(b, operator)
+    expect((await call(b.handler, 'operator-announcement-send', 'POST', { content: 'full', revision: full.revision, confirmed: true }, operator)).status).toBe(409)
+    let limited = false
+    for (let n = 0; n < 21; n++) { const response = await call(b.handler, 'operator-announcement-send', 'POST', { revision: 'stale', content: 'limited', confirmed: true }, operator); if (response.status === 429) { limited = true; break } }
+    expect(limited).toBe(true)
+    expect((await list(b, operator)).messages).toEqual(messages)
   })
 })
 

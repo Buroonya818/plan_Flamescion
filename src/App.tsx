@@ -30,6 +30,7 @@ import { DetailUnlock } from './components/DetailUnlock'
 import { DetailVisibilityContext } from './components/DetailVisibilityContext'
 import { PopupNotice } from './components/PopupNotice'
 import { detailConcealed, rememberConcealed } from './lib/detailPreference'
+import { AnnouncementNotifications } from './components/Announcements'
 
 function download(text: string, filename: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }))
@@ -57,8 +58,8 @@ export default function App() {
   const props = { mode: mode!, onExit: () => setMode(null), onCloud: () => channel(true), onMode: setMode }
   const share = new URLSearchParams(window.location.search).get('share')
   const sharedUser = new URLSearchParams(window.location.search).get('view')
-  if (sharedUser !== null) return <SharedAccount key={sharedUser} username={sharedUser} />
-  if (cloud && share) return <PublicOffers username={share} />
+  if (sharedUser !== null) return <><AnnouncementNotifications scope="public" /><SharedAccount key={sharedUser} username={sharedUser} /></>
+  if (cloud && share) return <><AnnouncementNotifications scope="public" /><PublicOffers username={share} /></>
   const content = mode ? cloud ? <CloudWorkspace key={`cloud-${mode}`} {...props} /> : <LocalWorkspace key={`local-${mode}`} {...props} /> : <ModeSelector key={String(cloud)} cloud={cloud} onChannel={channel} onSelect={setMode} />
   return cloud ? <AccountGateway onReset={resetMode} onAdmin={() => setMode('admin')} onLocal={isLoopback() ? () => channel(false) : undefined}>{content}</AccountGateway> : content
 }

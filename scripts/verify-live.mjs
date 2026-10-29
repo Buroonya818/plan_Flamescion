@@ -25,6 +25,17 @@ assert.equal(status.enabled, true); assert.equal(status.initialized, true); asse
 assert.equal((await get('/api/cloud?action=data')).status, 401)
 assert.equal((await get('/api/cloud?action=operator-feedback')).status, 401)
 console.log('Account enabled/initialized true; anonymous data and feedback 401.')
+if (matchDist) {
+  assert.equal((await get('/api/cloud?action=operator-announcements')).status, 401)
+  const publicResponse = await get('/api/cloud?action=announcements'); assert.equal(publicResponse.status, 200)
+  const feed = await publicResponse.json(); assert(Array.isArray(feed.messages)); assert(feed.messages.length <= 50)
+  for (const message of feed.messages) {
+    assert.deepEqual(Object.keys(message).sort(), ['content', 'createdAt', 'id', 'remindedAt', 'reminder'])
+    assert.equal(typeof message.content, 'string'); assert(message.content.length <= 4000)
+    assert(Number.isSafeInteger(message.reminder) && message.reminder >= 1)
+  }
+  console.log('Announcement public-field whitelist valid; anonymous management 401. GET-only, no test announcement sent.')
+}
 
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge' })
 try {
@@ -37,6 +48,9 @@ try {
   })
   await page.goto(origin)
   await page.getByRole('heading', { name: '账号登录', exact: true }).waitFor()
+  // Reading a real public notice is allowed; only acknowledge locally, never through a write API.
+  const announcement = page.getByRole('dialog', { name: '网站公告', exact: true })
+  if (await announcement.count()) await announcement.getByRole('button', { name: '我知道了', exact: true }).click()
   const { version } = JSON.parse(await readFile('package.json', 'utf8'))
   if (matchDist) await page.getByRole('button', { name: '版本更新说明', exact: true }).filter({ hasText: `v${version}` }).waitFor()
   for (const [locale, notes] of [['zh-CN', '版本更新说明'], ['de', 'Versionshinweise']]) {
@@ -58,6 +72,11 @@ try {
       const text = await release.innerText()
       for (const content of ['院校与专业分开编辑', '编号升序', '关闭敏感信息', '排序', '删除计时', '最终确认']) assert(text.includes(content))
     }
+    if (matchDist && version === '1.8.0' && locale === 'zh-CN') {
+      const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: 'v1.8.0', exact: true }) })
+      const text = await release.innerText()
+      for (const content of ['摇摆', '减少动态', '红色', '公告', '再次提醒', '说明书']) assert(text.includes(content))
+    }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     assert(await page.getByRole('dialog').evaluate(el => el.scrollWidth <= el.clientWidth))
     if (locale === 'de') {
@@ -65,7 +84,7 @@ try {
       await page.screenshot({ path: `test-results/live-${matchDist ? version : 'baseline'}.png` })
     }
     await page.keyboard.press('Escape')
-    if (matchDist && ['1.5.0', '1.6.0', '1.7.0'].includes(version)) {
+    if (matchDist && ['1.5.0', '1.6.0', '1.7.0', '1.8.0'].includes(version)) {
       await page.getByRole('button', { name: locale === 'de' ? 'Handbuch' : '说明书', exact: true }).click()
       const manual = page.getByRole('dialog')
       assert.equal(await manual.locator('.guide-section').count(), 10)
@@ -80,6 +99,10 @@ try {
         const text = await manual.innerText()
         for (const content of ['关闭敏感信息', '当前标签页', '项目顺序', '无需重复输入用户名或勾选', '受限详细模式不提供完整备份']) assert(text.includes(content))
       }
+      if (version === '1.8.0' && locale === 'zh-CN') {
+        const text = await manual.innerText()
+        for (const content of ['网站公告', '每30秒', '公共访问身份', '纯离线副本', '减少动态', '红色']) assert(text.includes(content))
+      }
       assert(await manual.evaluate(el => el.scrollWidth <= el.clientWidth))
       await page.keyboard.press('Escape')
     }
@@ -88,7 +111,7 @@ try {
     await page.getByLabel('Language / 语言').selectOption('zh-CN')
     await page.emulateMedia({ reducedMotion: 'reduce' })
     const opener = page.getByRole('button', { name: /^(打开宠物|打开小小舞台)$/, exact: true })
-    if (matchDist && ['1.5.0', '1.6.0', '1.7.0'].includes(version)) {
+    if (matchDist && ['1.5.0', '1.6.0', '1.7.0', '1.8.0'].includes(version)) {
       assert((await opener.innerText()).includes('小小舞台'))
       await opener.focus(); await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown')
       assert.equal(Math.round((await opener.boundingBox()).y), 28)

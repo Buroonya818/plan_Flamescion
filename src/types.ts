@@ -99,3 +99,4 @@ export interface StatusFilter {
 }
 
 export interface FeedbackMessage { id: string; accountId: string; username: string; createdAt: string; content: string; resolved?: boolean }
+export interface Announcement { id: string; content: string; createdAt: string; remindedAt: string; reminder: number }

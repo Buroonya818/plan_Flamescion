@@ -136,7 +136,7 @@ test('new controls and both manuals are translated in all five languages at 320p
     await page.keyboard.press('Escape')
     for (const selector of ['.user-manual-button', '.advanced-toolbar button:first-child']) {
       await page.locator(selector).click()
-      await expect(dialog.locator('.guide-section')).toHaveCount(10)
+      await expect(dialog.locator('.guide-section')).toHaveCount(selector === '.user-manual-button' ? 10 : 11)
       if (locale === 'en' || locale === 'de') expect(await dialog.innerText()).not.toMatch(/[\u3400-\u9fff]/)
       expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
       if (locale === 'zh-CN') await expect(dialog).toContainText(selector === '.user-manual-button' ? '受限详细模式不提供完整备份' : '详细模式查看敏感信息需要密码')

@@ -26,6 +26,7 @@ async function freePort() {
 }
 const port = await freePort()
 let processHandle, browser
+let receiptBrowser
 async function start() {
   processHandle = spawn(process.execPath, ['scripts/accounts-dev.mjs'], { env: { ...process.env, FLAMESCION_ACCOUNTS_DEV_DIR: directory, FLAMESCION_ACCOUNTS_DEV_PORT: String(port) }, stdio: ['ignore', 'pipe', 'pipe'] })
   await new Promise((resolve, reject) => {
@@ -167,7 +168,41 @@ try {
   await start(); page = await open(); await loginAccount(page, 'admin')
   await expect(page.locator('.feedback-inbox')).toContainText('暂无用户反馈')
   await expect(page.locator('.feedback-message')).toHaveCount(0)
-  console.log('PASS: isolated service/browser restarts preserve credentials, independent sensitive-field settings and safe sharing, material selections and advanced material/recommendation settings, progress, frozen Offer waiting, feedback resolution/deletion and account deletion. No production API or daily profile used.')
+  await page.getByRole('button', { name: '发送公告', exact: true }).click()
+  await page.getByRole('dialog').getByLabel('公告内容', { exact: true }).fill('isolated persistent announcement')
+  await page.getByRole('dialog').getByRole('button', { name: '预览并发送', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '确认发送', exact: true }).click()
+  await expect(page.locator('.announcement-record')).toContainText('isolated persistent announcement')
+  const openReceipts = async () => {
+    receiptBrowser = await chromium.launchPersistentContext(join(directory, 'announcement-browser'), { channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge', headless: true })
+    const visitor = receiptBrowser.pages()[0] ?? await receiptBrowser.newPage()
+    await visitor.goto(`http://127.0.0.1:${port}/?view=Kiana`)
+    return visitor
+  }
+  let visitor = await openReceipts()
+  await visitor.getByRole('dialog', { name: '网站公告', exact: true }).getByRole('button', { name: '我知道了', exact: true }).click()
+  await receiptBrowser.close(); receiptBrowser = null
+  await browser.close(); browser = null; await stop()
+  await start(); page = await open()
+  await page.getByRole('dialog', { name: '网站公告', exact: true }).getByRole('button', { name: '我知道了', exact: true }).click()
+  await loginAccount(page, 'admin')
+  await expect(page.locator('.announcement-record')).toContainText('isolated persistent announcement')
+  visitor = await openReceipts()
+  await expect(visitor.locator('.mode-card')).toHaveCount(2)
+  await expect(visitor.getByRole('dialog', { name: '网站公告', exact: true })).toHaveCount(0)
+  await page.locator('.announcement-record').getByRole('button', { name: '再次提醒', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '确认再次提醒', exact: true }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await visitor.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await expect(visitor.getByRole('dialog', { name: '网站公告', exact: true })).toContainText('isolated persistent announcement')
+  await page.locator('.announcement-record').getByRole('button', { name: '删除公告', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '确认删除公告', exact: true }).click()
+  await expect(page.locator('.announcement-record')).toHaveCount(0)
+  await receiptBrowser.close(); receiptBrowser = null
+  await browser.close(); browser = null; await stop()
+  await start(); page = await open(); await loginAccount(page, 'admin')
+  await expect(page.locator('.announcement-manager')).toContainText('暂无公告')
+  console.log('PASS: isolated service/browser restarts preserve credentials, sensitive settings, material configuration, progress, frozen waiting, feedback/account deletion and announcement publication/deletion. Persistent browser receipts survive restart and a renewed reminder reopens them. No production API or daily profile used.')
 } finally {
-  await browser?.close(); await stop(); await rm(directory, { recursive: true, force: true })
+  await receiptBrowser?.close(); await browser?.close(); await stop(); await rm(directory, { recursive: true, force: true })
 }

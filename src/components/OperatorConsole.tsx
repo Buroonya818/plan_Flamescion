@@ -12,6 +12,8 @@ import { GlobalTasks, Overview } from './Dashboard'
 import { tasksFor } from '../lib/domain'
 import { FeedbackInbox } from './AccountFeedback'
 import { WaitingPanel } from './WaitingPanel'
+import { AnnouncementManager } from './Announcements'
+import { AdminGuide } from './Information'
 
 interface User { id: string; username: string; cleanupPending?: boolean }
 interface Invitation { id: string; expires: number; maxUses: number; used: number; revoked: boolean }
@@ -28,6 +30,7 @@ export function OperatorConsole() {
   const [newCode, setNewCode] = useState('')
   const [maxUses, setMaxUses] = useState(1)
   const [hours, setHours] = useState(24)
+  const [guide, setGuide] = useState(false)
   async function reload() {
     const result = await cloudRequest<{ users: User[]; revision: string }>('operator-users')
     const codes = await cloudRequest<{ invitations: Invitation[]; revision: string }>('operator-invites')
@@ -40,7 +43,9 @@ export function OperatorConsole() {
     finally { setBusy(false) }
   }
   if (selected) return <SupportArchive user={selected} onBack={() => { setSelected(null); void reload().catch(e => setError(e.message)) }} />
-  return <Localized><main className="app-shell account-console"><h1>平台管理</h1><p className="information-intro">默认只读查看；只有用户主动提供的临时验证码才能授予档案编辑。账号身份与安全凭据不可代改。</p>
+  return <Localized><main className="app-shell account-console"><div className="section-heading"><h1>平台管理</h1><button className="button small" onClick={() => setGuide(true)}>管理员使用说明</button></div><p className="information-intro">默认只读查看；只有用户主动提供的临时验证码才能授予档案编辑。账号身份与安全凭据不可代改。</p>
+    <AnnouncementManager />
+    {guide && <AdminGuide onClose={() => setGuide(false)} />}
     {error && <PopupNotice text={error} onClose={() => setError('')} />}
     <section className="panel"><div className="section-heading"><h2>用户档案</h2><button className="button" disabled={busy} onClick={() => void operation(reload)}>刷新列表</button></div>
       <div className="account-user-list">{users.map(user => <div className="account-user-row" key={user.id}><strong data-verbatim>{user.username}</strong><div className="login-actions">{user.cleanupPending ? <span>已禁用，待清理</span> : <button className="button" disabled={busy} onClick={() => setSelected(user)}>查看档案</button>}<button className="button danger-quiet" disabled={busy} onClick={() => {

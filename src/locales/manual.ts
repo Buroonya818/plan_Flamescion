@@ -53,7 +53,7 @@ const sections: Record<typeof USER_MANUAL[number]['id'], { title: Row; paragraph
 
 export const manualMessages: Record<string, Row> = Object.fromEntries(USER_MANUAL.flatMap(section => [
   [section.title, sections[section.id].title],
-  ...section.paragraphs.map((text, index) => [text, sections[section.id].paragraphs[index]]),
+  ...section.paragraphs.flatMap((text, index) => sections[section.id].paragraphs[index] ? [[text, sections[section.id].paragraphs[index]]] : []),
 ]))
 
 const ui = `

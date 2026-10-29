@@ -2,7 +2,7 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-本轮1.7.0配置／只读隐私／等待排序已通过test→main→Production发布及公网只读核验。没有生产库迁移／初始化／账号开关变更；不得修改账号、生产数据、密码或开关。旧存档读取兼容，不主动重写存档。此前Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制。实际发布结果见`ACCEPTANCE.md`。
+本轮1.8.0等待动效／公告已通过274单测、本地95／云端15／账号18浏览器及全部预览／重启验证，待test→main→Production发布；当前生产仍为下方1.7.0。没有生产库迁移／初始化／账号开关变更；不得修改账号、生产数据、密码或开关，不在生产发测试公告。旧存档读取兼容，不主动重写存档。此前Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制。实际发布结果见`ACCEPTANCE.md`。
 
 当前正式站为1.7.0，published deploy `6ae1f1b8a7e8d5830ea7fd7e`（commit `1cbf09fcb078c58d0aebf2b4e6a55777f1769cb3`）ready。琪亚娜模型与5张贴图仍随站点发布，本轮未改素材。构建门禁仍仅允许main生产上下文。`node scripts/verify-live.mjs --match-dist --pets`已通过：1.7.0发布说明与配置／关闭敏感信息／等待排序／精简注销手册、简中／德语320px说明书10模块、舞台入口及两模型、账号保护、错误0和生产写入0。正式JS `index-CZllMFjG.js` SHA256 `f643981aca4133d09bf7487ecd1dd7c4f67d3035e2c49c56aacfe4563aaef83f`，CSS `index-k3IPq1Ac.css` SHA256 `1c2823e61f325387d5e906483e06a2af6a968cba27b0f6a79bbddc2404416e9b`，均匹配dist。
 
@@ -32,6 +32,7 @@ npx netlify-cli@latest deploy --prod --context production
 
 ## 存储与安全
 
+- 全站公告使用独立`announcements-v1`文档，缺省只返回空列表，不自动初始化或重写；平台admin明确发送才创建。公共GET仅返回id／content／createdAt／remindedAt／reminder，管理写入保持同源JSON、会话、限速、CAS及预览禁写；公告不进入申请备份，也不触碰账号控制／业务文档／修改时间。确认版本仅本浏览器按账号与公共身份保存，纯离线副本不请求公告。生产核验只GET公共feed和未授权管理401，所有写入用隔离库验证。
 - 使用站点级 `flamescion-cloud-v1` Blobs，原私有键 `planner-v1`；同一site重部署不清库。分支本身不隔离数据库，Deploy Preview禁止写生产。
 - 公网强制云端，本机5173的云端模式也连接生产；试用账号用独立5175服务。只有服务器确认才显示已保存，冲突需保留草稿再重新载入。
 - 详细模式免密只读，敏感保护默认开启且四项默认全选；密码及隐藏设置私存、不进入业务JSON。关闭保护前确认完整信息和备份可读。备注／金额／自定义文字不会自动脱敏；账号入口仍需账号登录，分享按指定用户的策略执行服务端投影，旧查看会话失效后退回受限数据。

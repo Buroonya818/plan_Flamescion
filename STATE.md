@@ -1,8 +1,37 @@
 # 当前进度与续接断点
 
-更新时间：2026-10-28。
+更新时间：2026-10-30。
 
-## 当前 Phase20 / 1.7.0：已上线并核验
+## 当前 Phase21 / 1.8.0：验证完成，待推送发布
+
+- 最新实际结果：274单测、最终本地95/95（独立单worker8.6分钟）、云端15/15、账号18/18、build/typecheck、Function／静态隔离、launcher13、Excel22与audit生产依赖零漏洞全部通过。preview／pets-preview／accounts-preview（含公告跨服务与持久浏览器已读重启／再提醒／删除）／cloud-proxy均通过，无新增依赖。
+- 最终产物：JS index-lQyQ8ZWS.js，SHA256 `3a19b7bc4bdbb74051974c5c7d2d770174f16b7dcb1f4613162e254fbbc7bb70`；CSS index-Byc5qegb.css，SHA256 `15259f67476c25032bca9ab369b5ebdbf31129652e64e3791effd01765d7a591`。下方6Kh0cNAJ是过期候选；不再改源码，无需无故重跑完整套件。
+- verify-live --pets基线已通过：1.7.0原两hash、两模型／署名／测试标识、中德320px及账号保护正常，页面错误0，写入0。首次TLS ECONNRESET原命令重试通过，未改TLS／安全断言。当前Git仍test与main／origin均64b75ac，Netlify原siteId／main／allowed=main保持。
+- 已明确暂存32文件，cached diff --check通过；索引32／dist6文本高置信密钥、冲突标记、私人路径扫描无命中，排除路径与素材变更0（无Pets原件／DOCX／环境／会话或构建产物），不作绝对无秘密保证。下一步commit并正常push test。
+- 下一步第一个动作：明确暂存本轮32文件（27修改＋5新增，实际Git核实）、cached diff检查与索引／dist秘密／排除路径扫描→commit／push test→CLI与verify-live --pets确认生产1.7未变→main快进正常push→原缓存CLI watch／getSite核验正确commit ready→verify-live --match-dist --pets→6份记录文档以[skip netlify]同步两分支并回test。用户已授权直接发布，不操作真实业务／账号／密码，不发生产测试公告；保留原未跟踪Pets素材。
+- 活跃后台／子agent：无。阻塞：无。
+
+### 本轮过程证据（以本节上方最新结果为准）
+
+- 用户授权三项完善、同步两本说明书与README，验证通过后直接推main及既有公网；无子agent授权，不操作真实申请数据／账号／密码，不在生产发测试公告。
+- 已依序读取PLAN、STATE、AGENT、AGENT_LIMITS，核查等待排序、账号路由、平台管理、两本手册与五语言结构。Git当前test与origin/test一致，仅既有未跟踪Pets素材，保持不动。
+- 设计：等待编辑轻摆／按住放大加深／减少动态静态强调，红色删除计时；公告仅平台admin管理，公开GET供登录／工作台／分享，30秒及聚焦检查，身份隔离的本机已读提醒版本，独立CAS文档，不进入业务备份。
+- 已实现并通过局部浏览器：等待编辑轻摆、按住放大／深色、取消／丢失捕获清理和红色删除；独立announcements-v1文档／严格公共字段投影／管理CAS增删再提醒／限速／同源及预览边界；登录／账号／分享接收、30秒与聚焦轮询、本机身份隔离已读、延后已有编辑弹窗。
+- 已更新：两份网页手册、五语言phase21与版本1.8.0，无新增依赖；新增公告纯函数／服务端用例及本地动效／账号公告浏览器用例。相关文件为WaitingPanel、Announcements(新)、AccountGateway、OperatorConsole、App、styles、types、lib/announcements(新)、server/announcements(新)、accounts及测试、data手册／information、locales及package/lock。
+- 首轮npm test273项270通过，失败3项为手册翻译按段落索引移位及新增目录旧预期；已保留旧段落索引、过滤未定义旧映射并更新目录预期。首轮typecheck的已读字典unknown类型已修，均已由下方复跑通过覆盖。
+- 第二轮273/273单测与typecheck通过；最新局部本地13/13（含五语言320px两手册、真实鼠标／触控、减少动态、取消／丢失捕获）、公告账号3/3（登录／账号／分享、草稿延后、重复提醒／删除、轮询恢复、跨身份与跨标签页已读、纯离线无API）均通过。
+- 已修：持续动画测试改DOM滚动后真实指针操作（未停掉动效断言），捕获移到稳定grid以支持换位，错误提示放到公告Modal内避免inert阻断。已查看等待按住截图及德语320px公告编辑截图，布局和静态强调正常，用户正文保留原文。
+- README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY已更新候选状态；smoke-accounts新增公告跨服务／持久浏览器重启／再次提醒／删除，verify-live新增1.8与公共白名单／匿名管理401 GET检查，尚未执行。
+- 最终候选build/typecheck、273单测（18文件）、Function打包／静态隔离、launcher13/13、uv Excel22条、audit生产依赖零漏洞和两脚本语法检查均通过。JS index-6Kh0cNAJ.js809.00kB/gzip267.34kB，SHA256 `7b644aa1f786999b558604092b45ef19a7b97edf92d8b188477bcb62f68c700c`；CSS index-Byc5qegb.css47.66kB，SHA256 `15259f67476c25032bca9ab369b5ebdbf31129652e64e3791effd01765d7a591`。
+- Git fetch后test/main/origin均64b75ac；Netlify只读getSite仍原siteId、main／allowed=[main]、published6ae1f1b8a7e8d5830ea7fd7e ready／1cbf09f（1.7.0）。未动平台设置或数据。
+- 已人工复核公告公开投影、同源JSON／角色／二次会话／CAS边界，以及通知只挂载云端／分享、用户正文原文与编辑弹窗延后；docs/ACCOUNT_MAINTENANCE补充公告维护规则。初步31候选＋dist6文本高置信密钥／冲突／私人路径扫描无命中、排除路径变更0（之后新增维护文档，暂存时须重扫，不作绝对保证）。
+- 公网纯GET基线已通过：1.7.0上述两旧hash完全匹配、账号enabled／initialized=true，匿名data／反馈401，写入0；完整verify-live浏览器基线待本地回归结束后运行。
+- 完整本地95/95通过（独立单worker8.7分钟，后台已完成；原WebGL失败降级用例预期诊断保持）。最后词典核查发现新公告按钮短暂“正在处理…”缺翻译，已补三语言并加覆盖用例，单测变为274，需重新build／单测与后续账号验证；上述6Kh0cNAJ不再是最终产物。
+- 补完瞬态翻译后的274/274单测（18文件）、build/typecheck、完整云端15/15与账号18/18已全部通过。最终候选JS index-lQyQ8ZWS.js809.10kB/gzip267.38kB，CSS仍index-Byc5qegb.css；待记录最终hash。接下来不再改源码，跑四套预览／重启与最终本地95复跑、生产只读基线，再发布。
+- 下一步：等待95本地结果→完整15云端／18账号→全部预览与重启→verify-live --pets基线；验证通过后更新待发布记录、明确暂存及秘密扫描→test推送→生产未变确认→main快进推送→原Netlify部署→verify-live --match-dist --pets纯GET核验→收尾记录同步两分支。273单测、build／Function／launcher／Excel／audit已完成，无需无故重跑。未提交／push／部署。
+- 活跃后台／子agent：无。阻塞：无。
+
+## Phase20 / 1.7.0：已上线并核验（历史）
 
 - 本轮六项功能、五语言、两本说明书和README已完成，无新增依赖。应用`1cbf09f`先test再main正常推送，Production `6ae1f1b8a7e8d5830ea7fd7e`已published ready，commit=`1cbf09fcb078c58d0aebf2b4e6a55777f1769cb3`，原siteId／main／allowed=main保持。
 - 最终263单测／本地94／云端15／账号15、全部预览／服务浏览器重启、build／Function、launcher13／Excel22／audit生产依赖零漏洞均通过。verify-live --match-dist --pets已通过：最终JS/CSS匹配上述CZllMFjG／k3IPq1Ac hash，1.7.0发布说明／手册／320px／两模型／署名和账号保护正常，页面错误0、生产写入0；未用真实账号操作业务、密码或开关。
