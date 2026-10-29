@@ -2,7 +2,16 @@
 
 更新时间：2026-10-30。
 
-## 当前 Phase21 / 1.8.0：验证完成，待推送发布
+## 当前 Phase21 / 1.8.0：已上线并核验
+
+- 三项功能、五语言、两本说明书与README均完成，无新增依赖或技术栈。应用`5fd9327`已先test再main正常推送；Production `6ae36f348b6ff4321801eece`为published ready，commit=`5fd9327d17eedb9eba701db12fa14c426a6f91ec`，原siteId／main／allowed=[main]保持。
+- 最终274单测／本地95／云端15／账号18、全部预览与服务／浏览器重启、build／Function／launcher13／Excel22／audit生产依赖零漏洞均通过。verify-live --match-dist --pets已通过：JS/CSS匹配下方lQyQ8ZWS／Byc5qegb哈希，1.8.0说明／公开手册／320px／两模型与署名正常，公告公共字段白名单及匿名管理401、账号保护保持、页面错误0、生产写入0；没有真实账号或生产公告测试、业务／密码／开关操作。
+- 功能、验证与上线已完成，无待开发／发布项。本次仅6份记录（README、CHANGELOG、PLAN、CLOUD_DEPLOY、ACCEPTANCE、STATE）用[skip netlify]收尾，同步main和test并回test，避免重复构建；恢复时可实查Git确认文档收尾已同步，不自动启动新需求或重复部署。原未跟踪Pets素材不动，无活跃后台／子agent或阻塞。
+
+### 本轮发布过程证据（以下旧待办由上方实际结果覆盖）
+
+- 最新发布进度：应用提交`5fd9327`的32文件已先正常push test，之后verify-live --pets与CLI确认生产仍为1.7.0原deploy／hash／账号保护、页面错误0／写入0。main已从64b75ac快进到5fd9327并正常push，无force，当前分支main。
+- 下一步第一个动作：原缓存CLI watch等待本次main构建，getSite核验published commit必须为5fd9327且ready；运行verify-live --match-dist --pets，成功后更新6份记录文档并以[skip netlify]提交同步main／test、回test。当前仅STATE未提交及原未跟踪Pets，不操作生产业务／账号／密码或发送测试公告。
 
 - 最新实际结果：274单测、最终本地95/95（独立单worker8.6分钟）、云端15/15、账号18/18、build/typecheck、Function／静态隔离、launcher13、Excel22与audit生产依赖零漏洞全部通过。preview／pets-preview／accounts-preview（含公告跨服务与持久浏览器已读重启／再提醒／删除）／cloud-proxy均通过，无新增依赖。
 - 最终产物：JS index-lQyQ8ZWS.js，SHA256 `3a19b7bc4bdbb74051974c5c7d2d770174f16b7dcb1f4613162e254fbbc7bb70`；CSS index-Byc5qegb.css，SHA256 `15259f67476c25032bca9ab369b5ebdbf31129652e64e3791effd01765d7a591`。下方6Kh0cNAJ是过期候选；不再改源码，无需无故重跑完整套件。

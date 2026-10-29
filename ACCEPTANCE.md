@@ -1,6 +1,6 @@
 # 本轮验收与发布
 
-## Phase21 / 1.8.0 等待动效与全站公告（2026-10-30，验证通过，待发布）
+## Phase21 / 1.8.0 等待动效与全站公告（2026-10-30，已上线并核验）
 
 - 已实现等待编辑轻摆／按住放大深色／红色删除，尊重减少动态；公告独立存储、平台管理授权、严格公共投影、CAS发送／再提醒／确认删除，以及各云端页面轮询／身份已读与编辑延后。
 - 最终274/274单测（18文件）、build/typecheck、Function独立打包／静态隔离、launcher13/13、uv Excel22条与audit生产依赖零漏洞全部通过。覆盖真实触控排序／取消、减少动态静态强调、公告登录／账号／分享接收、编辑草稿不打断、重复提醒与删除、不改业务与密码。
@@ -8,7 +8,9 @@
 - 完整本地95/95（最终独立单worker8.6分钟，上一轮亦95/95）、云端15/15、账号18/18全部通过；preview／pets-preview／accounts-preview／cloud-proxy均通过。公告发送／删除与提醒跨服务持久化，独立持久浏览器已读跨重启保留、再次提醒重新弹出；跨身份与同身份标签页隔离／同步、30秒轮询断网恢复、纯离线不请求API均有实测。
 - 最终dist：JS index-lQyQ8ZWS.js809.10kB/gzip267.38kB，SHA256 `3a19b7bc4bdbb74051974c5c7d2d770174f16b7dcb1f4613162e254fbbc7bb70`；CSS index-Byc5qegb.css47.66kB，SHA256 `15259f67476c25032bca9ab369b5ebdbf31129652e64e3791effd01765d7a591`。两本说明书、README、五语言和版本已同步，无新增依赖或素材变更；既有npm／Vite loader／大包警告和无WebGL降级测试预期诊断保留。
 - 最后补齐公告“正在处理…”瞬态文案翻译并新增单测后，274单测、build、95本地／15云端／18账号及全部预览均通过，不修改源码后才完成最终回归。已查看等待按住及德语320px公告截图。
-- 发布前verify-live --pets通过：正式1.7.0原JS/CSS hash、账号true/true、匿名data／反馈401、两模型／署名／测试标识及中德320px正常，页面错误0、生产写入0。第一次GET TLS连接ECONNRESET，原命令重试通过，未关闭TLS验证或放宽断言。尚未提交／push／部署，未用真实账号、业务、密码或公告操作测试。
+- 发布前verify-live --pets通过：正式1.7.0原JS/CSS hash、账号true/true、匿名data／反馈401、两模型／署名／测试标识及中德320px正常，页面错误0、生产写入0。第一次GET TLS连接ECONNRESET，原命令重试通过，未关闭TLS验证或放宽断言。没有真实账号、业务、密码或生产公告操作测试。
+- 明确暂存32文件，cached diff检查及索引32／dist6文本高置信凭据、冲突、私人路径扫描无命中，排除路径与素材变更0（不作绝对无秘密保证）。应用`5fd9327`先正常push test，再CLI与verify-live --pets确认1.7.0生产基线未变，随后main从64b75ac快进并正常push，无force。
+- Production `6ae36f348b6ff4321801eece`已published ready，commit=`5fd9327d17eedb9eba701db12fa14c426a6f91ec`；原siteId、main／allowed=[main]保持。`verify-live --match-dist --pets`通过：JS/CSS匹配上方hash、1.8.0新说明／两本手册的公开部分／中德320px／两模型和署名正常，公告GET公共字段白名单通过且匿名管理401；账号enabled／initialized=true、匿名data／反馈401、页面错误0、生产写入0。没有发送真实公告、登录真实账号或修改申请数据／密码／开关。
 
 ## Phase20 / 1.7.0 配置、只读隐私与等待排序（2026-10-28，已上线）
 

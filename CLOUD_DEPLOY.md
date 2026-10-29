@@ -2,9 +2,9 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-本轮1.8.0等待动效／公告已通过274单测、本地95／云端15／账号18浏览器及全部预览／重启验证，待test→main→Production发布；当前生产仍为下方1.7.0。没有生产库迁移／初始化／账号开关变更；不得修改账号、生产数据、密码或开关，不在生产发测试公告。旧存档读取兼容，不主动重写存档。此前Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制。实际发布结果见`ACCEPTANCE.md`。
+本轮1.8.0等待动效／公告已通过274单测、本地95／云端15／账号18浏览器及全部预览／重启验证，完成test→main→Production发布和公网只读核验。没有生产库迁移／初始化／账号开关变更；不得修改账号、生产数据、密码或开关，不在生产发测试公告。旧存档读取兼容，不主动重写存档。此前Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制。实际发布结果见`ACCEPTANCE.md`。
 
-当前正式站为1.7.0，published deploy `6ae1f1b8a7e8d5830ea7fd7e`（commit `1cbf09fcb078c58d0aebf2b4e6a55777f1769cb3`）ready。琪亚娜模型与5张贴图仍随站点发布，本轮未改素材。构建门禁仍仅允许main生产上下文。`node scripts/verify-live.mjs --match-dist --pets`已通过：1.7.0发布说明与配置／关闭敏感信息／等待排序／精简注销手册、简中／德语320px说明书10模块、舞台入口及两模型、账号保护、错误0和生产写入0。正式JS `index-CZllMFjG.js` SHA256 `f643981aca4133d09bf7487ecd1dd7c4f67d3035e2c49c56aacfe4563aaef83f`，CSS `index-k3IPq1Ac.css` SHA256 `1c2823e61f325387d5e906483e06a2af6a968cba27b0f6a79bbddc2404416e9b`，均匹配dist。
+当前正式站为1.8.0，published deploy `6ae36f348b6ff4321801eece`（commit `5fd9327d17eedb9eba701db12fa14c426a6f91ec`）ready。琪亚娜模型与5张贴图仍随站点发布，本轮未改素材。构建门禁仍仅允许main生产上下文。`node scripts/verify-live.mjs --match-dist --pets`已通过：1.8.0发布说明／公告与等待动效手册、简中／德语320px说明书10模块、公告公共字段与匿名管理401、舞台入口及两模型、账号保护、错误0和生产写入0。正式JS `index-lQyQ8ZWS.js` SHA256 `3a19b7bc4bdbb74051974c5c7d2d770174f16b7dcb1f4613162e254fbbc7bb70`，CSS `index-Byc5qegb.css` SHA256 `15259f67476c25032bca9ab369b5ebdbf31129652e64e3791effd01765d7a591`，均匹配dist。原业务／密码／账号开关保持，没有向真实用户发测试公告。
 
 ## 日常发布（已有云库）
 
