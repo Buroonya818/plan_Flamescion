@@ -2,7 +2,20 @@
 
 更新时间：2026-10-30。
 
-## 当前 Phase22 / 1.9.0：验证全部通过，待发布
+## 当前 Phase22 / 1.9.0：已上线并核验
+
+- 六项功能、两本网页手册、五语言与README均完成，无新增依赖或素材。应用`d2abc0b`已先test再main正常推送，Production `6ae41b054341c646ab76cab0` published ready，commit=`d2abc0bcdce3a02d65df553c4693de8926720555`；原siteId／main／production／allowed保持。
+- 最终297单测、本地100／云端15／账号19浏览器（134项）、全部预览／跨服务与浏览器重启、build/typecheck／Function静态隔离／launcher13／Excel22／audit生产零漏洞全部通过。费用282CNY重启持久化与分享NULL投影已实测；上线JS/CSS与下方C_JppVOW／DDxSThsv最终哈希一致。
+- verify-live --match-dist --pets已通过：1.9新说明／费用隐私与计划日期手册／CarlosJoe署名、中德320px、两模型及原署名／测试标识、公告字段白名单与匿名管理401、账号保护正常，页面错误0、生产写入0；没有真实账号登录或业务／密码／开关／测试公告操作。
+- 功能、验证和发布均完成，无待开发／部署项。本次7文件（README／CHANGELOG／PLAN／CLOUD_DEPLOY／ACCEPTANCE／STATE及verify-live作者textContent字串核验修正）用[skip netlify]收尾，同步main/test后回test，避免重复构建；恢复时只需实查Git确认记录收尾同步，不重启旧需求或重复部署。原未跟踪Pets素材保持不动。
+- 活跃后台／子agent：无。阻塞：无，无待用户确认项。
+
+### 本轮发布过程证据（以下待办由上方成功结果覆盖）
+
+- 最新发布进度：48文件应用提交`d2abc0b`已先正常push test，再CLI及verify-live --pets确认生产仍1.8.0原部署／资产／账号保护且错误0／写入0；main已从d7f227e快进至d2abc0b并正常push，无force。当前分支main。
+- 下一步第一个动作：缓存CLI watch等待原站main构建，getSite核验published commit必须为d2abc0b且ready；执行verify-live --match-dist --pets。成功后6份记录文档以[skip netlify]收尾并同步main/test，回test。下方“待发布／未提交”均为过程历史，不重复提交或push应用。
+- Production `6ae41b054341c646ab76cab0`已published ready，commit=`d2abc0bcdce3a02d65df553c4693de8926720555`，原siteId／main／production／allowed保持。首次match-dist的JS/CSS与dist一致且账号／公告保护通过，作者断言因flex内innerText含换行失败；已改textContent精确比对（与本地toHaveText一致），未改站点源码／安全断言，待原命令复跑。收尾需包含此脚本，共7文件，以[skip netlify]避免重复构建。
+- 修正作者取文后，第二次match-dist已通过资产／1.9说明／五字段费用手册／中德320px，Focalors公网加载20秒超时；保持原超时与断言，原命令重试，不改模型／TLS或生产业务。
 
 - 六项完善、两本网页手册、五语言、README与版本1.9.0已完成，无新依赖／素材。最终297单测、完整本地100/100（10.7分钟）／云端15/15／账号19/19（共134浏览器）、build/typecheck、Function／静态隔离、launcher13、Excel22、audit生产依赖零漏洞全部通过。
 - 最终accounts-preview／preview／pets-preview／cloud-proxy再次全部通过；已实测100CNY报名费＋200HKD押金×0.91＝282CNY跨服务／浏览器重启保留，分享费用NULL投影、设置／会话保护与账号隔离保持。

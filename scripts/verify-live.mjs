@@ -53,7 +53,7 @@ try {
   if (await announcement.count()) await announcement.getByRole('button', { name: '我知道了', exact: true }).click()
   const { version } = JSON.parse(await readFile('package.json', 'utf8'))
   if (matchDist) await page.getByRole('button', { name: '版本更新说明', exact: true }).filter({ hasText: `v${version}` }).waitFor()
-  if (matchDist && version === '1.9.0') assert.equal(await page.locator('.author-footer').innerText(), '作者：CarlosJoe')
+  if (matchDist && version === '1.9.0') assert.equal(await page.locator('.author-footer').textContent(), '作者：CarlosJoe')
   for (const [locale, notes] of [['zh-CN', '版本更新说明'], ['de', 'Versionshinweise']]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
     await page.getByRole('button', { name: notes, exact: true }).click()
