@@ -10,6 +10,12 @@ export const MATERIAL_STATUS_MIGRATION: Readonly<Record<string, string>> = {
   PS未完成: '材料未准备', PS待修改: '材料欠缺', PS完成: '材料已备全',
 }
 export const materialStatus = (status: string | null) => status !== null && Object.hasOwn(MATERIAL_STATUS_MIGRATION, status) ? MATERIAL_STATUS_MIGRATION[status] : status
+export const applicationStatus = (status: string | null) => status === '计划递交' ? '填表完成' : status
+export const LEGACY_APPLICATION_OPTIONS: readonly StatusOption[] = [
+  { value: '未开始', tone: 'darkgray', advances: false, complete: false },
+  { value: '计划递交', tone: 'purple', advances: true, complete: false },
+  { value: '已递交', tone: 'green', advances: true, complete: true },
+]
 
 export const STAGES: readonly StageConfig[] = [
   { key: 'ps', label: '材料进度', options: [
@@ -19,7 +25,7 @@ export const STAGES: readonly StageConfig[] = [
   ] },
   { key: 'application', label: '网申进度', options: [
     { value: '未开始', tone: 'darkgray', advances: false, complete: false },
-    { value: '计划递交', tone: 'purple', advances: true, complete: false },
+    { value: '填表完成', tone: 'purple', advances: true, complete: false },
     { value: '已递交', tone: 'green', advances: true, complete: true },
   ] },
   { key: 'fee', label: '报名进度', options: [

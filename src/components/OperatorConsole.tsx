@@ -14,6 +14,7 @@ import { FeedbackInbox } from './AccountFeedback'
 import { WaitingPanel } from './WaitingPanel'
 import { AnnouncementManager } from './Announcements'
 import { AdminGuide } from './Information'
+import { ExpenseSummary } from './ExpenseSummary'
 
 interface User { id: string; username: string; cleanupPending?: boolean }
 interface Invitation { id: string; expires: number; maxUses: number; used: number; revoked: boolean }
@@ -108,6 +109,7 @@ function SupportArchive({ user, onBack }: { user: User; onBack: () => void }) {
       <WaitingPanel data={data} readOnly={!editable} disabled={busy} onSave={save} />
       {editable && <button className="button" disabled={busy} onClick={() => setAdvanced(true)}>编辑院校与配置</button>}
       <ProgramTable programs={data.programs} pinnedIds={data.pinnedIds} sortMode={sort} readOnly={!editable} filter={null} highlighted={null} onSort={async value => { setSort(value) }} onPins={async pinnedIds => { await save({ ...data, pinnedIds }) }} onClearFilter={() => {}} onEdit={(id, stage) => setEditor({ id, stage })} />
+      <ExpenseSummary programs={data.programs} />
       <GlobalTasks data={data} readOnly={!editable} onToggle={async (key, value) => { await save({ ...data, globals: { ...data.globals, [key]: value } }) }} />
       {advanced && <AdvancedAdmin data={data} disabled={!editable} onSave={save} onClose={() => setAdvanced(false)} />}
       {editor && target && <ProgressEditor key={`${editor.id}-${editor.stage}`} program={target} stage={editor.stage} readOnly={!editable} onClose={() => setEditor(null)} onSave={async (progress: Progress) => save(updateProgress(data, editor.id, editor.stage, progress))} />}

@@ -71,13 +71,15 @@ test('five languages and 320px keep original names and single-line scrolling wit
   await page.setViewportSize({ width: 320, height: 950 })
   for (const [locale, title] of [['zh-CN', '美好即将抵达......'], ['zh-TW', '美好即將抵達......'], ['en', 'Good things are on their way......'], ['ja', '素敵な知らせはもうすぐ......'], ['de', 'Gute Nachrichten sind unterwegs......']]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
-    await expect(page.locator('#waiting-heading')).toHaveText(title)
+    await page.locator('.waiting-entry-button').click()
+    await expect(page.getByRole('dialog').getByRole('heading', { name: title, exact: true })).toBeVisible()
     const name = page.getByTestId('waiting-program-001').locator('.marquee')
     await expect(name.locator('.marquee-text')).toHaveText(`${data.programs[0].school} · ${locale.startsWith('zh') ? data.programs[0].nameZh : data.programs[0].nameEn}`)
     await expect(name).toHaveClass(/is-overflowing/)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    await page.keyboard.press('Escape')
   }
-  await page.getByTestId('row-program-001').scrollIntoViewIfNeeded()
+  await page.getByTestId('mobile-program-001').scrollIntoViewIfNeeded()
   await page.screenshot({ path: 'test-results/phase161-table-de-mobile.png' })
 })
 

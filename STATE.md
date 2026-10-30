@@ -2,7 +2,46 @@
 
 更新时间：2026-10-30。
 
-## 当前 Phase21 / 1.8.0：已上线并核验
+## 当前 Phase22 / 1.9.0：验证全部通过，待发布
+
+- 六项完善、两本网页手册、五语言、README与版本1.9.0已完成，无新依赖／素材。最终297单测、完整本地100/100（10.7分钟）／云端15/15／账号19/19（共134浏览器）、build/typecheck、Function／静态隔离、launcher13、Excel22、audit生产依赖零漏洞全部通过。
+- 最终accounts-preview／preview／pets-preview／cloud-proxy再次全部通过；已实测100CNY报名费＋200HKD押金×0.91＝282CNY跨服务／浏览器重启保留，分享费用NULL投影、设置／会话保护与账号隔离保持。
+- 最终JS index-C_JppVOW.js 857.60kB/gzip284.36kB，SHA256 `a6f2445369a89bfd172aa26490216541f56f69875a5c88bb15a459a5f6c29949`；CSS index-DDxSThsv.css 51.86kB，SHA256 `3fcced417f104cdfdd62e3a2c02b5da93a7b35ed7c368bd4557f6e9e388ce3f0`。下方CEziyKO4是过期候选，不再改应用源码或重复完整验证。
+- verify-live --pets基线通过：生产仍1.8.0应用5fd9327／deploy6ae36f348b6ff4321801eece ready；原siteId/main/allowed=[main]保持，lQyQ8ZWS／Byc5qegb哈希、账号保护与两模型正常，页面错误0、写入0。没有真实业务／账号／密码／公告操作。
+- 下一步第一个动作：明确暂存本轮48文件（以Git实查为准，不含原未跟踪Pets）→cached diff／索引与dist秘密及排除路径扫描→commit／push test→再核验生产1.8未变→main快进正常push→缓存CLI watch/getSite核验本次commit ready→verify-live --match-dist --pets→6份发布记录[skip netlify]同步main/test并回test。用户已授权直接发布，无待用户确认项。
+- 活跃后台／子agent：无。阻塞：无。尚未提交／push／部署。
+- 已明确暂存48文件，cached diff --check通过；索引48与dist6文本高置信凭据／冲突标记／私人机器路径扫描无命中，排除路径0，无Pets原件、DOCX、环境秘密、会话、node_modules或dist提交（不作绝对无秘密保证）。下一步commit并正常push test，再核验生产1.8未变后main发布。
+
+### 本轮过程证据（以下早期待办由上方最终结果覆盖）
+
+- 用户授权六项完善、两本说明书与README同步，验证后直接推main与既有公网。已依序读PLAN／STATE／AGENT／AGENT_LIMITS；无子agent授权，不触碰生产业务／账号／密码，不发真实测试公告。
+- 用户已回答：费用按现有计划日期统计；实际人民币沿用已缴费／已缴纳的实际金额与手动汇率。缺金额／汇率明确提示、不按0计入；不新增实际付款日期或账单字段。
+- Git实查test与origin/test一致，仅既有未跟踪Pets素材；上轮1.8已上线，不重复开发／部署旧任务。已核查domain金额／状态／备份校验、隐私投影、ProgramTable、ProgressEditor、WaitingPanel、ViewerPassword与本地／云端读取。
+- 设计记录见PLAN Phase22。费用新增独立敏感项，受限金额用null边界投影并仅在受限解析上下文容许；旧明确隐藏选择保持。手机等待入口＋专业卡片／详情，桌面保留；拖动浮层跟随及Web Animations平滑让位；筛选仅本地视图，作者全局底部。
+- 已实现（待浏览器验证）：expenses纯函数／ExpenseSummary（计划日期区间、实际人民币、缺汇率警告、逐日与未设日期）、money敏感字段／服务端及本地投影null／仅受限parseSnapshot容许，完整备份仍严格拒绝；旧网申状态及自定义配色迁移至填表完成。
+- 已实现（待浏览器验证）：useNarrowLayout、手机等待按钮／滚动Modal、专业移动卡片与7阶段详情、大学／优先度／难度组合筛选（隐藏项禁用、数据源投影、全量费用不随筛选）、全局AuthorFooter。WaitingPanel已改跟随指针浮层、占位及Web Animations让位，Offer暖色；保留键盘／触控／取消与减少动态。浮层Portal在原dialog内或body，避免手机原生模态遮挡。
+- 变更涉及domain／customization／stages／detailAccess／cloud、ViewerPassword／ProgressEditor／ProgramTable／WaitingPanel、App／OperatorConsole／main／styles，新增expenses、ExpenseSummary、AuthorFooter、useNarrowLayout及单测／e2e/phase22.spec.ts。无新增依赖，未动素材。
+- 已执行：297/297单测（19文件，含32隐私组合、费用／迁移5项、服务端及账号金额隔离2项）及typecheck通过；最初新业务浏览器4/4通过。新增phase22五语言移动用例、账号实际费用保护／旧会话撤销用例，版本与lock已1.9.0，两本网页手册和phase22五语言已同步，无新增依赖。
+- 局部30浏览器23通过：费用／独立筛选／移动卡片7阶段／跟手与让位、旧材料／手机／等待对话框均通过。失败7个：缺独立“押金”翻译1个、旧四项测试未主动取消新增money4个、说明书未引用完整开关名1个，均已补齐；手机触控取消后第二次拖动失败1个，已加指针ID保护（忽略过期cancel/lost事件）、测试等待取消归位过渡完成，并加第二次拾起／移动前断言，待复跑。未放宽权限或超时。
+- 截图发现中文手机标题与筛选横挤，已让所有语言.table-heading纵排；移动长名称两行截断但完整原文留在可访问名称／详情。尚未构建；根README／CHANGELOG／验收／部署及预览／公网脚本尚需同步本轮。
+- 下一步：复跑configuration-waiting／phase22／sensitive-detail及新增账号保护用例；补根文档与smoke-accounts费用持久化／verify-live1.9，之后完整验证并按test→main→Production发布。未提交／push／部署。
+- 最新局部复跑本地18/18、账号2/2均通过，触控重复拾起／真实让位与费用保护撤销正常。已查看中德320px卡片及等待窗口截图，无横溢；手机等待窗口已去掉重复标题（保留Modal标题和无障碍名称）。根README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY候选记录已同步。
+- smoke-accounts已加入实际报名费100CNY＋押金200HKD×0.91=282CNY的跨服务／浏览器持久化与分享NULL投影；verify-live已加入1.9说明／作者署名／公开手册断言；handler旧库读取用例同时覆盖旧网申配色与状态且不回写。以上最后变更尚待build／完整测试。
+- 下一个动作：不再改源码，build／297单测／完整100本地→15云端→19账号、4套预览与重启、Function／launcher／Excel／audit，若发现真实问题先修复再复跑；生产只读基线仍应为1.8.0。全部通过后明确暂存／秘密扫描→test→main→原Production→GET核验与文档收尾。当前无后台／子agent，未提交／push／部署。
+- 最新完整本地100项93通过、7失败（19.2分钟，单worker）。失败：application跨页冲突点击原页宿舍按钮超时、320px旧表格sticky断言；features的Offer跨页清空、跨页移除管理密码登出、旧备份更新只读备注、后段跨页重设查看密码；未改宠物Kiana lift瞬时值轮询为0。尚未证明背景调度／资源因素，先原样复跑其余6项，再修过期手机断言，不放宽权限或超时。
+- 最新build/typecheck／297单测／Function静态隔离／launcher13／Excel22／audit生产零漏洞和两脚本语法全部通过。候选JS index-CEziyKO4.js 855.98kB/gzip283.98kB，SHA256 `df76824cf1f4f846ba841efa807870d9cd338dee3f1939deb1cc63c9d470f1a2`；CSS index-DDxSThsv.css 51.86kB，SHA256 `3fcced417f104cdfdd62e3a2c02b5da93a7b35ed7c368bd4557f6e9e388ce3f0`。git fetch已完成，仍在test，未提交／push／部署，原未跟踪Pets不动。
+- 下一步：原样复跑6项→修手机断言→完整100本地／15云端／19账号→4套预览重启与生产1.8基线。全过后才test→main发布，最终GET核验和6份记录收尾。
+- 原样针对复跑8项7通过：全部5个跨页失败原样通过（未改权限或应用）；宠物动作仍失败。trace显示lift取样0.004／0.052／0.057后默认退避至约1秒，连续取到落地0，动作正常结束。仅调整3个短周期跳跃断言为50ms采样，阈值及5000ms超时不变，不改宠物源码。手机320断言已改紧凑专业按钮且无表格，820继续检验sticky表格。
+- 最终独立完整本地100/100通过（单worker9.5分钟），5个跨页原断言及宠物动作均通过，无应用源码改动。下一步完整云端15／账号19与四套预览重启；dist哈希仍上述不变。无后台／子agent，尚未提交／push／发布。
+- 云端完整15项14通过，唯独320px初始化旧tbody计数断言；已改桌面行／移动卡片统一计数，并用手机7阶段入口验证Offer选中，原安全投影／备注和金额不泄露断言保持。待全15复跑。
+- 完整云端15/15复跑通过，完整账号19/19通过（3.6分钟）；本地100／云端15／账号19均已全过。下一步accounts-preview／preview／pets-preview／cloud-proxy及生产GET基线，尚未提交／push／部署。
+- accounts-preview（含282CNY实付费用重启与分享NULL保护）、dist preview与pets-preview全部通过；cloud-proxy因旧默认四字段预期失败，已更新五字段并增加fee／deposit.money为null断言，待原脚本复跑。未改应用源码或dist。
+- cloud-proxy修后通过；verify-live --pets只读基线通过，生产仍1.8.0原5fd9327／6ae36f348b6ff4321801eece及lQyQ8ZWS／Byc5qegb两hash、原siteId/main/allowed保持，页面错误0、写入0。最终人工复核发现管理员手册旧段落仍泛称金额可读及关闭敏感弹窗只列四项，已改为受保护费用不提供、确认弹窗五项，补五语言；仅文案修正，需重build／单测和相关浏览器，旧CEziyKO4不再最终候选。
+- 文案修正后297单测、build/typecheck、Function／静态隔离再次通过。最终候选JS index-C_JppVOW.js 857.60kB/gzip284.36kB，SHA256 `a6f2445369a89bfd172aa26490216541f56f69875a5c88bb15a459a5f6c29949`；CSS仍DDxSThsv及上方3fcc哈希。README与CLOUD_DEPLOY现行四字段／金额自由文本旧表述已同步五字段和费用边界；不再改应用源码，最后完整134浏览器与预览复跑后发布。
+- 最终文案版完整本地100/100再次通过（10.7分钟）。下一步最终云端15／账号19及四套重启预览；无后台／子agent。既有无WebGL降级测试预期诊断不作故障。
+- 活跃后台／子agent：无。阻塞：上述回归与剩余验证未完成，无待用户确认项。
+
+## Phase21 / 1.8.0：已上线并核验（历史）
 
 - 三项功能、五语言、两本说明书与README均完成，无新增依赖或技术栈。应用`5fd9327`已先test再main正常推送；Production `6ae36f348b6ff4321801eece`为published ready，commit=`5fd9327d17eedb9eba701db12fa14c426a6f91ec`，原siteId／main／allowed=[main]保持。
 - 最终274单测／本地95／云端15／账号18、全部预览与服务／浏览器重启、build／Function／launcher13／Excel22／audit生产依赖零漏洞均通过。verify-live --match-dist --pets已通过：JS/CSS匹配下方lQyQ8ZWS／Byc5qegb哈希，1.8.0说明／公开手册／320px／两模型与署名正常，公告公共字段白名单及匿名管理401、账号保护保持、页面错误0、生产写入0；没有真实账号或生产公告测试、业务／密码／开关操作。

@@ -3,7 +3,7 @@ import { extended } from '../src/lib/customization'
 import { createInitialData, STORAGE_KEY } from '../src/lib/domain'
 import { localDate } from '../src/lib/dates'
 import { DETAIL_ACCESS_KEY } from '../src/lib/auth'
-import { setViewerPassword, TEST_PASSWORD, VIEW_PASSWORD, visitAdmin } from './helpers'
+import { openStage, setViewerPassword, TEST_PASSWORD, VIEW_PASSWORD, visitAdmin } from './helpers'
 
 const pageErrors = new WeakMap<object, string[]>()
 test.beforeEach(async ({ page }) => {
@@ -36,7 +36,7 @@ test('advanced editing from the last row expands below that row and focuses with
 test('success and error feedback pop up in the viewport without scrolling or losing modal drafts', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 })
   await visitAdmin(page)
-  await page.getByTestId('row-program-022').getByRole('button', { name: /^网申进度/ }).press('Enter')
+  await openStage(page, 'program-022', /^网申进度/)
   let dialog = page.getByRole('dialog')
   await dialog.getByLabel('备注', { exact: false }).fill('popup-saved-marker')
   await dialog.getByRole('button', { name: '保存', exact: true }).click()
@@ -71,7 +71,8 @@ for (const [field, label] of fields) test(`public detail independently hides ${f
   await visitAdmin(page); await setViewerPassword(page)
   await page.getByRole('button', { name: '设置查看密码', exact: true }).click()
   let dialog = page.getByRole('dialog')
-  await expect(dialog.locator('.sensitive-options input[type=checkbox]')).toHaveCount(4)
+  await expect(dialog.locator('.sensitive-options input[type=checkbox]')).toHaveCount(5)
+  await dialog.getByLabel('费用金额', { exact: true }).uncheck()
   for (const [, option] of fields) await dialog.getByLabel(option, { exact: true }).setChecked(option === label)
   await dialog.getByLabel('管理员密码', { exact: true }).fill(TEST_PASSWORD)
   await dialog.getByRole('button', { name: '保存设置', exact: true }).click()
@@ -129,7 +130,7 @@ test('new controls and both manuals are translated in all five languages at 320p
     await page.getByLabel('Language / 语言').selectOption(locale)
     await page.locator('.backup-actions button').filter({ hasText: /设置查看密码|設置查看密碼|Set viewer password|閲覧パスワード設定|Lesepasswort festlegen/ }).click()
     const dialog = page.getByRole('dialog')
-    await expect(dialog.locator('.sensitive-options input')).toHaveCount(4)
+    await expect(dialog.locator('.sensitive-options input')).toHaveCount(5)
     if (locale === 'en' || locale === 'de') expect(await dialog.innerText()).not.toMatch(/[\u3400-\u9fff]/)
     expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
     if (locale === 'de') await page.screenshot({ path: 'test-results/sensitive-options-de-320.png' })

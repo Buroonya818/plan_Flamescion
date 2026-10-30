@@ -119,9 +119,9 @@ export function ViewerPassword({ cloud, onClose, onChanged }: { cloud: boolean; 
         <PasswordInput label="管理员密码" autoComplete="current-password" required minLength={6} maxLength={256} value={adminPassword} onChange={event => setAdminPassword(event.target.value)} />
         <label className="consent-label detail-access-option"><input type="checkbox" checked={required} onChange={event => { setRequired(event.target.checked); if (!event.target.checked) { setPassword(''); setConfirmation('') } }} /><span>详细模式查看敏感信息需要密码</span></label>
         <fieldset className="sensitive-options" disabled={!required}><legend>未验证查看密码时隐藏的信息</legend>
-          {([['school', '院校'], ['program', '专业'], ['difficulty', '难度'], ['priority', '优先度']] as const).map(([key, label]) => <label className="check-label" key={key}><input type="checkbox" checked={hiddenFields.includes(key)} onChange={event => setHiddenFields(SENSITIVE_FIELDS.filter(field => field === key ? event.target.checked : hiddenFields.includes(field)))} />{label}</label>)}
+          {([['school', '院校'], ['program', '专业'], ['difficulty', '难度'], ['priority', '优先度'], ['money', '费用金额']] as const).map(([key, label]) => <label className="check-label" key={key}><input type="checkbox" checked={hiddenFields.includes(key)} onChange={event => setHiddenFields(SENSITIVE_FIELDS.filter(field => field === key ? event.target.checked : hiddenFields.includes(field)))} />{label}</label>)}
         </fieldset>
-        <p className="field-hint">任何人都可进入只读详细模式；勾选项在验证查看密码后显示。等待卡片、阶段表、日历和详情同步隐藏；备注、金额及自定义文字不会自动脱敏，请勿写入不愿公开的信息。录取模式仍公开Offer名称。</p>
+        <p className="field-hint">勾选项在验证查看密码后显示。费用金额会同时隐藏计划金额、实际金额、币种、汇率和费用汇总；已有明确隐藏选择保持不变，请按需勾选新增费用项。备注及自定义文字不会自动脱敏，请勿写入不愿公开的信息。录取模式仍仅公开Offer安全信息。</p>
         {!required && <p className="cloud-warning">{account ? '关闭后，任何持有分享链接的人均可读取该账号的详细数据（含备注、金额和备份）；编辑仍需管理员密码。' : '关闭后，任何人均可读取详细数据（含备注、金额和备份）；编辑仍需管理员密码。'}</p>}
         {required && <section className="viewer-password-section" aria-labelledby="viewer-password-title">
           <h3 id="viewer-password-title">查看密码</h3>

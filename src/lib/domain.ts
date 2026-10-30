@@ -1,5 +1,5 @@
 import { PROGRAMS } from '../data/programs'
-import { CURRENCIES, GLOBAL_TASKS, materialStatus, SORT_OPTIONS, STAGES } from '../data/stages'
+import { applicationStatus, CURRENCIES, GLOBAL_TASKS, materialStatus, SORT_OPTIONS, STAGES } from '../data/stages'
 import { STAGE_KEYS } from '../types'
 import type { AppData, Customization, Money, Program, ProgramInfo, Progress, SortMode, StageKey, StatusFilter, Task } from '../types'
 import { materialItems, parseCustomization, programInfo, recommendationItems } from './customization'
@@ -29,7 +29,7 @@ export function createInitialData(sortMode: SortMode = 'serial'): AppData {
 }
 
 export function optionFor(stage: StageKey, status: string | null, customization?: Customization) {
-  return (customization?.stages[stage] ?? STAGES.find(config => config.key === stage)?.options)?.find(option => option.value === status)
+  return (customization?.stages[stage] ?? STAGES.find(config => config.key === stage)?.options)?.find(option => option.value === (stage === 'application' ? applicationStatus(status) : status))
 }
 
 export const isComplete = (stage: StageKey, status: string | null, customization?: Customization) => optionFor(stage, status, customization)?.complete === true
@@ -39,7 +39,7 @@ const bottomRank = (program: Program) => program.stages.admission.status === '�
 // 等权状态放在同一档；未设置永远为 0。与待办结束判定、最远阶段判定互相独立。
 export const STATUS_RANKS: Record<StageKey, readonly (readonly string[])[]> = {
   ps: [['材料未准备'], ['材料欠缺'], ['材料已备全']],
-  application: [['未开始'], ['计划递交'], ['已递交']],
+  application: [['未开始'], ['填表完成'], ['已递交']],
   fee: [['待缴费'], ['已缴费']],
   recommendation: [['未开始'], ['部分提交'], ['不需要·需二次确认'], ['全部提交']],
   admission: [['拒信'], ['等待中'], ['补充材料'], ['笔试', '面试'], ['WL'], ['Offer']],
@@ -47,7 +47,7 @@ export const STATUS_RANKS: Record<StageKey, readonly (readonly string[])[]> = {
   deposit: [['未缴纳'], ['计划缴纳'], ['已缴纳']],
 }
 const statusRank = (program: Program, key: StageKey, customization?: Customization) => {
-  const status = program.stages[key].status
+  const status = key === 'application' ? applicationStatus(program.stages[key].status) : program.stages[key].status
   const builtIn = STATUS_RANKS[key].findIndex(group => group.includes(status ?? '')) + 1
   return builtIn || (status && customization ? STATUS_RANKS[key].length + customization.stages[key].findIndex(o => o.value === status) + 1 : 0)
 }
@@ -94,7 +94,7 @@ export function sortPrograms(programs: readonly Program[], mode: SortMode, pinne
 }
 
 export function filterPrograms(programs: readonly Program[], filter: StatusFilter | null): Program[] {
-  return filter ? programs.filter(program => program.stages[filter.stage].status === filter.status) : [...programs]
+  return filter ? programs.filter(program => filter.stage === 'application' ? applicationStatus(program.stages.application.status) === applicationStatus(filter.status) : program.stages[filter.stage].status === filter.status) : [...programs]
 }
 
 export function tasksFor(programs: readonly Program[], customization?: Customization): Task[] {
@@ -108,7 +108,7 @@ export function statusCounts(programs: readonly Program[], stage: StageKey, cust
   const counts = new Map<string | null, number>([[null, 0]])
   for (const option of customization?.stages[stage] ?? STAGES.find(config => config.key === stage)!.options) counts.set(option.value, 0)
   for (const program of programs) {
-    const status = program.stages[stage].status
+    const status = stage === 'application' ? applicationStatus(program.stages[stage].status) : program.stages[stage].status
     counts.set(status, (counts.get(status) ?? 0) + 1)
   }
   return counts
@@ -167,7 +167,7 @@ const validNumber = (value: unknown): value is number | null => value === null |
 const validCurrency = (value: unknown) => CURRENCIES.some(currency => currency.value === value)
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 
-export function progressError(stage: StageKey, progress: Progress, customization?: Customization): string | null {
+export function progressError(stage: StageKey, progress: Progress, customization?: Customization, hiddenMoney = false): string | null {
   if (progress.status !== null && !optionFor(stage, progress.status, customization)) return '无效的进度状态。'
   if (progress.date && !isDate(progress.date)) return '请选择有效的计划日期。'
   if (stage === 'admission') {
@@ -179,6 +179,7 @@ export function progressError(stage: StageKey, progress: Progress, customization
   if (stage !== 'recommendation' && stage !== 'ps' && progress.missing.length > 0) return '该环节不支持缺少项目。'
   const moneyStage = stage === 'fee' || stage === 'deposit'
   if (!moneyStage) return progress.money === null ? null : '该环节不支持金额数据。'
+  if (hiddenMoney && progress.money === null) return null
   const money = progress.money
   if (!money || !validNumber(money.planned) || !validNumber(money.actual) || !validNumber(money.exchangeRate)) return '金额必须是非负的有限数字，未填写请留空。'
   if (!validCurrency(money.plannedCurrency) || !validCurrency(money.actualCurrency)) return '请选择有效币种。'
@@ -189,7 +190,7 @@ export function progressError(stage: StageKey, progress: Progress, customization
 }
 
 /** 校验完成前不修改当前存档；只重建白名单字段，不信任导入对象。 */
-export function parseBackup(input: unknown, publicProjection = false): AppData {
+export function parseBackup(input: unknown, publicProjection = false, hiddenMoney = false): AppData {
   if (!isObject(input) || ![1, 2].includes(input.schemaVersion as number)) throw new Error('不支持的备份版本，请选择本应用导出的 JSON 文件。')
   const v2 = input.schemaVersion === 2
   const customization = v2 ? parseCustomization(input.customization) : undefined
@@ -219,12 +220,15 @@ export function parseBackup(input: unknown, publicProjection = false): AppData {
       if (!isObject(value) || !(value.status === null || typeof value.status === 'string') || typeof value.date !== 'string' || typeof value.note !== 'string' || !Array.isArray(value.missing)) throw new Error(`专业 ${seed.serial} 的 ${key} 数据无效。`)
       let money: Money | null = null
       if (key === 'fee' || key === 'deposit') {
-        if (!isObject(value.money)) throw new Error(`专业 ${seed.serial} 缺少金额字段。`)
-        const m = value.money
-        money = { planned: m.planned, actual: m.actual, plannedCurrency: m.plannedCurrency, actualCurrency: m.actualCurrency, exchangeRate: m.exchangeRate } as Money
+        if (hiddenMoney) { if (value.money !== null) throw new Error('受限费用视图包含金额，已停止读取。') }
+        else {
+          if (!isObject(value.money)) throw new Error(`专业 ${seed.serial} 缺少金额字段。`)
+          const m = value.money
+          money = { planned: m.planned, actual: m.actual, plannedCurrency: m.plannedCurrency, actualCurrency: m.actualCurrency, exchangeRate: m.exchangeRate } as Money
+        }
       } else if (value.money !== null) throw new Error('非金额环节包含了无效金额。')
-      const progress = { status: key === 'ps' ? materialStatus(value.status as string | null) : value.status, date: value.date, note: value.note, missing: [...value.missing], money, ...(key === 'admission' ? { offerDate: value.offerDate === undefined ? '' : value.offerDate } : value.offerDate === undefined ? {} : { offerDate: value.offerDate }) } as Progress
-      const error = progressError(key, progress, customization)
+      const progress = { status: key === 'ps' ? materialStatus(value.status as string | null) : key === 'application' ? applicationStatus(value.status as string | null) : value.status, date: value.date, note: value.note, missing: [...value.missing], money, ...(key === 'admission' ? { offerDate: value.offerDate === undefined ? '' : value.offerDate } : value.offerDate === undefined ? {} : { offerDate: value.offerDate }) } as Progress
+      const error = progressError(key, progress, customization, hiddenMoney)
       if (error) throw new Error(`专业 ${seed.serial}：${error}`)
       stages[key] = progress
     }

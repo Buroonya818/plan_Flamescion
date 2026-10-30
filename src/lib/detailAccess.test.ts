@@ -9,7 +9,7 @@ describe('sensitive detail projection', () => {
     expect(parseHiddenFields([])).toEqual([])
     for (const value of [null, false, {}, 'school', ['school', 'school'], ['notes'], [1]]) expect(() => parseHiddenFields(value)).toThrow()
   })
-  it.each(Array.from({ length: 16 }, (_, mask) => mask))('independently applies all four field combinations %s without mutating originals', mask => {
+  it.each(Array.from({ length: 32 }, (_, mask) => mask))('independently applies all five field combinations %s without mutating originals', mask => {
     const data = extended(createInitialData('custom'))
     data.programs = data.programs.slice(0, 1)
     const p = data.programs[0]
@@ -22,7 +22,7 @@ describe('sensitive detail projection', () => {
     const before = structuredClone(data)
     const hidden = SENSITIVE_FIELDS.filter((_, index) => mask & 1 << index)
     const result = restrictedDetail(data, hidden)
-    expect(parseBackup(result)).toEqual(result)
+    expect(parseBackup(result, false, hidden.includes('money'))).toEqual(result)
     expect(data).toEqual(before)
     const q = result.programs[0]
     expect(q.school).toBe(hidden.includes('school') ? '—' : p.school)
@@ -41,7 +41,7 @@ describe('sensitive detail projection', () => {
   })
   it('projects legacy archives into validated v2 without restoring hidden seed names', () => {
     const data = createInitialData()
-    const projected = parseBackup(restrictedDetail(data, [...SENSITIVE_FIELDS]))
+    const projected = parseBackup(restrictedDetail(data, [...SENSITIVE_FIELDS]), false, true)
     expect(projected.programs).toHaveLength(22)
     expect(projected.programs.every(p => p.school === '—' && p.nameZh === '—' && p.url === '')).toBe(true)
     expect(data.schemaVersion).toBe(1)

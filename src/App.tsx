@@ -31,6 +31,7 @@ import { DetailVisibilityContext } from './components/DetailVisibilityContext'
 import { PopupNotice } from './components/PopupNotice'
 import { detailConcealed, rememberConcealed } from './lib/detailPreference'
 import { AnnouncementNotifications } from './components/Announcements'
+import { ExpenseSummary } from './components/ExpenseSummary'
 
 function download(text: string, filename: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }))
@@ -108,6 +109,7 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
   const [filter, setFilter] = useState<StatusFilter | null>(null)
   const [editor, setEditor] = useState<{ id: string; stage: StageKey } | null>(null)
   const [highlighted, setHighlighted] = useState<string | null>(null)
+  const [filterResetToken, setFilterResetToken] = useState(0)
   const [notice, setNotice] = useState<{ id: number; text: string; error: boolean } | null>(null)
   const noticeId = useRef(0)
   const [storageNoticeId, setStorageNoticeId] = useState(0)
@@ -142,6 +144,7 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
   }
 
   function openTask(id: string, stage: StageKey) {
+    setFilterResetToken(value => value + 1)
     if (filter) { setFilter(null); notify('已清除表格筛选，定位到所选任务。') }
     setHighlighted(id)
     setEditor({ id, stage })
@@ -179,7 +182,8 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
       <div className="top-grid"><Overview programs={data.programs} tasks={tasks} /><TaskCalendar tasks={tasks} programs={data.programs} onOpen={openTask} readOnly={!editable} /></div>
       <WaitingPanel data={data} readOnly={!editable} disabled={busy} onSave={(next, businessChange = true) => commit(next, false, businessChange)} />
       <StageSummary data={data} filter={filter} onFilter={value => { setFilter(value); document.getElementById('programs')?.scrollIntoView({ block: 'start', behavior: 'smooth' }) }} />
-      <ProgramTable programs={data.programs} sortMode={sortMode} pinnedIds={data.pinnedIds} readOnly={!editable} onPins={async pinnedIds => { if (await commit({ ...data, pinnedIds })) notify('自定义置顶顺序已保存。') }} filter={filter} highlighted={highlighted} onSort={async sortMode => { if (editable) await commit({ ...data, sortMode }, false, false); else setViewSort(sortMode) }} onClearFilter={() => setFilter(null)} onEdit={(id, stage) => setEditor({ id, stage })} />
+      <ProgramTable key={JSON.stringify(detailVisibility)} filterResetToken={filterResetToken} programs={data.programs} sortMode={sortMode} pinnedIds={data.pinnedIds} readOnly={!editable} onPins={async pinnedIds => { if (await commit({ ...data, pinnedIds })) notify('自定义置顶顺序已保存。') }} filter={filter} highlighted={highlighted} onSort={async sortMode => { if (editable) await commit({ ...data, sortMode }, false, false); else setViewSort(sortMode) }} onClearFilter={() => setFilter(null)} onEdit={(id, stage) => setEditor({ id, stage })} />
+      <ExpenseSummary key={`expenses-${JSON.stringify(detailVisibility)}`} programs={data.programs} />
       <GlobalTasks data={data} readOnly={!editable} onToggle={async (key, value) => { if (await commit({ ...data, globals: { ...data.globals, [key]: value } })) notify('入学准备清单已更新。') }} />
     </main>
     <footer className="app-footer"><span><Icon name="shield" size={15} />{cloud ? '只有管理员可修改数据或访问设置。' : '你的进度、备注和金额只保存在此浏览器，不上传服务器。'}</span><span>{cloud ? '约每 30 秒检查更新；离线不会自动保存。' : '记得定期导出备份，为每一步留一份底。'}</span></footer>
@@ -193,7 +197,7 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
     {tool === 'code' && editable && cloud && account?.role === 'user' && <UserCode onClose={() => setTool(null)} />}
     {tool === 'login' && !editable && !shared && <AdminLogin cloud={cloud} onClose={() => setTool(null)} onSuccess={() => onMode('admin')} />}
     {tool === 'unlock' && !editable && <DetailUnlock cloud={cloud} sharedUser={sharedUser} onClose={() => setTool(null)} onUnlocked={async () => { setEditor(null); await revealSensitive?.(); setTool(null); setViewSort(null) }} />}
-    {tool === 'conceal' && !editable && <Modal title="关闭敏感信息" onClose={() => { if (!switching) setTool(null) }}><p>确认关闭敏感信息？将隐藏管理员指定的院校、专业、难度和优先度，保留其他只读内容；不会修改存档或全局保护设置。已下载的副本无法收回。</p>{switchError && <p className="form-error" role="alert">{switchError}</p>}<div className="login-actions"><button className="button" disabled={switching} onClick={() => setTool(null)}>取消</button><button className="button primary" disabled={switching} onClick={async () => { setSwitching(true); setEditor(null); setViewSort(null); setFilter(null); setHighlighted(null); setNotice(null); try { await hideSensitive?.(); setTool(null) } catch (failure) { setSwitchError(failure instanceof Error ? failure.message : '云端读取失败。') } finally { setSwitching(false) } }}>确认关闭</button></div></Modal>}
+    {tool === 'conceal' && !editable && <Modal title="关闭敏感信息" onClose={() => { if (!switching) setTool(null) }}><p>确认关闭敏感信息？将隐藏管理员勾选的院校、专业、难度、优先度和费用金额，保留未勾选的只读内容；不会修改存档或全局保护设置。已下载的副本无法收回。</p>{switchError && <p className="form-error" role="alert">{switchError}</p>}<div className="login-actions"><button className="button" disabled={switching} onClick={() => setTool(null)}>取消</button><button className="button primary" disabled={switching} onClick={async () => { setSwitching(true); setEditor(null); setViewSort(null); setFilter(null); setHighlighted(null); setNotice(null); try { await hideSensitive?.(); setTool(null) } catch (failure) { setSwitchError(failure instanceof Error ? failure.message : '云端读取失败。') } finally { setSwitching(false) } }}>确认关闭</button></div></Modal>}
     {tool === 'logout' && editable && <Modal title="管理员登出" onClose={() => { if (!switching) setTool(null) }}><p className="information-intro">退出管理权限后，可返回主页或免密进入详细模式。</p>{switchError && <p className="form-error" role="alert">{switchError}</p>}<div className="login-actions"><button className="button" disabled={switching} onClick={() => setTool(null)}>取消</button><button className="button" disabled={switching} onClick={() => void exit()}>返回主页</button><button className="button primary" disabled={switching} onClick={() => void exit(true)}>进入详细模式</button></div></Modal>}
   </div></Localized></DetailVisibilityContext.Provider>
 }

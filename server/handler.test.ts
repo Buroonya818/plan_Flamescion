@@ -7,7 +7,7 @@ import { extended } from '../src/lib/customization'
 import { parseBackup } from '../src/lib/domain'
 import { selectWaiting } from '../src/lib/waiting'
 import { configureMaterials, configureRecommendations } from '../src/lib/recommendations'
-import { LEGACY_PS_OPTIONS } from '../src/data/stages'
+import { LEGACY_APPLICATION_OPTIONS, LEGACY_PS_OPTIONS } from '../src/data/stages'
 import { SENSITIVE_FIELDS } from '../src/lib/detailAccess'
 
 const token = 'test-initialization-token-not-production-00001'
@@ -35,16 +35,36 @@ async function initialized() {
 }
 
 describe('云端初始化与公开读取', () => {
+  it('projects paid money to null unless viewing is authorized and never accepts the projection as a replacement archive', async () => {
+    const b = await initialized()
+    b.snapshot.data.programs[0].stages.fee.status = '已缴费'
+    b.snapshot.data.programs[0].stages.fee.money.actual = 6789.12
+    const saved = await call(b.handler, 'save', 'PUT', { data: b.snapshot.data, revision: b.snapshot.revision }, b.cookie)
+    expect(saved.status).toBe(200)
+    const full = await saved.json(), before = structuredClone(b.repo.entries.get(PLANNER_KEY))
+    const publicRead = await (await call(b.handler, 'data')).json()
+    expect(publicRead.detailVisibility.hiddenFields).toContain('money')
+    expect(publicRead.data.programs[0].stages.fee.money).toBeNull()
+    expect(publicRead.data.programs[0].stages.fee.status).toBe('已缴费')
+    expect(JSON.stringify(publicRead)).not.toContain('6789.12')
+    expect((await call(b.handler, 'save', 'PUT', { data: publicRead.data, revision: full.revision }, b.cookie)).status).toBe(400)
+    expect((await (await call(b.handler, 'data', 'GET', undefined, b.cookie)).json()).data).toEqual(full.data)
+    expect(b.repo.entries.get(PLANNER_KEY)).toEqual(before)
+  })
   it('reads old PS values and customized colors without rewriting stored business data or credentials', async () => {
     const b = await initialized()
     const entry = b.repo.entries.get(PLANNER_KEY)!
     const document = entry.data as { data: ReturnType<typeof createInitialData> }
     document.data = extended(document.data)
     document.data.customization!.stages.ps = LEGACY_PS_OPTIONS.map(o => ({ ...o, color: '#123456' }))
+    document.data.customization!.stages.application = LEGACY_APPLICATION_OPTIONS.map(o => ({ ...o, color: '#654321' }))
+    document.data.programs[0].stages.application.status = '计划递交'
     document.data.programs[0].stages.ps.status = 'PS待修改'
     const original = structuredClone(entry)
     const read = await (await call(b.handler, 'data', 'GET', undefined, b.cookie)).json()
     expect(read.data.programs[0].stages.ps.status).toBe('材料欠缺')
+    expect(read.data.programs[0].stages.application.status).toBe('填表完成')
+    expect(read.data.customization.stages.application[1]).toMatchObject({ value: '填表完成', color: '#654321', advances: true, complete: false })
     expect(read.data.customization.stages.ps[0]).toMatchObject({ value: '材料未准备', color: '#123456', advances: false })
     expect(read.data.updatedAt).toBe(document.data.updatedAt)
     expect(b.repo.entries.get(PLANNER_KEY)).toEqual(original)

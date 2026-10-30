@@ -12,7 +12,7 @@ describe('local detail protection and password controls', () => {
     for (const raw of ['false', '{}', '{"version":1,"passwordRequired":"false"}', '{bad']) expect(() => detailPasswordRequired({ getItem: () => raw })).toThrow()
   })
   it('validates all four local visibility options and retains safe defaults for older settings', () => {
-    expect(localHiddenFields({ getItem: () => null })).toEqual(['school', 'program', 'difficulty', 'priority'])
+    expect(localHiddenFields({ getItem: () => null })).toEqual(['school', 'program', 'difficulty', 'priority', 'money'])
     expect(localHiddenFields({ getItem: () => '{"version":1,"passwordRequired":true,"hiddenFields":["program"]}' })).toEqual(['program'])
     for (const hiddenFields of [null, ['notes'], ['school', 'school']]) {
       const storage = { getItem: () => JSON.stringify({ version: 1, passwordRequired: false, hiddenFields }) }

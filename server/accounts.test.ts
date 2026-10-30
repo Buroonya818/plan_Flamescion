@@ -47,6 +47,28 @@ async function invite(base: Awaited<ReturnType<typeof active>>, operator: string
 }
 
 describe('account initialization and isolation', () => {
+  it('keeps selected cost amounts out of account/share responses and preserves legacy explicit visibility settings without rewriting archives', async () => {
+    const b = await active(), account = await b.login(), admin = await b.mode(account)
+    const read = await (await call(b.handler, 'data', 'GET', undefined, admin)).json()
+    read.data.programs[0].stages.fee.status = '已缴费'; read.data.programs[0].stages.fee.money.actual = 8765.43
+    expect((await call(b.handler, 'save', 'PUT', read, admin)).status).toBe(200)
+    const before = await (await call(b.handler, 'data', 'GET', undefined, admin)).json()
+    for (const action of ['data', 'share-data&publicUser=Kiana']) {
+      const response = await (await call(b.handler, action, 'GET', undefined, action === 'data' ? account : '')).json()
+      expect(response.detailVisibility.hiddenFields).toContain('money')
+      expect(response.data.programs[0].stages.fee.money).toBeNull()
+      expect(JSON.stringify(response)).not.toContain('8765.43')
+    }
+    expect((await (await call(b.handler, 'share-data&publicUser=test')).json()).data.programs[0].stages.fee.money).toBeNull()
+    expect(await (await call(b.handler, 'data', 'GET', undefined, admin)).json()).toEqual(before)
+    const entry = b.repo.entries.get(PLANNER_KEY)!, raw = entry.data as object
+    await b.repo.write(PLANNER_KEY, { ...raw, hiddenFields: ['school'] }, entry.etag)
+    const legacyBefore = structuredClone(b.repo.entries.get(PLANNER_KEY))
+    const legacy = await (await call(b.handler, 'share-data&publicUser=Kiana')).json()
+    expect(legacy.detailVisibility.hiddenFields).toEqual(['school'])
+    expect(legacy.data.programs[0].stages.fee.money.actual).toBe(8765.43)
+    expect(b.repo.entries.get(PLANNER_KEY)).toEqual(legacyBefore)
+  })
   it('keeps material configuration and selections private to their own account and out of Offer sharing', async () => {
     const b = await active(), kiana = await b.mode(await b.login()), other = await b.mode(await b.login('test'))
     const original = await (await call(b.handler, 'data', 'GET', undefined, other)).json()

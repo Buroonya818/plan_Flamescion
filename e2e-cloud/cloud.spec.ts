@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import type { BrowserContext, Page } from '@playwright/test'
 import { createInitialData, STORAGE_KEY } from '../src/lib/domain'
 import { AUTH_KEY } from '../src/lib/auth'
-import { enterAdmin, enterDetail, setViewerPassword, TEST_PASSWORD, VIEW_PASSWORD, visitAdmin } from '../e2e/helpers'
+import { enterAdmin, enterDetail, openStage, setViewerPassword, TEST_PASSWORD, VIEW_PASSWORD, visitAdmin } from '../e2e/helpers'
 import { selectWaiting } from '../src/lib/waiting'
 
 const TOKEN = 'isolated-test-setup-token-not-production-0001'
@@ -29,7 +29,7 @@ async function bootstrap(page: Page) {
   await page.getByLabel('确认密码', { exact: true }).fill(TEST_PASSWORD)
   await page.getByRole('checkbox').check()
   await page.getByRole('button', { name: '初始化空白云端', exact: true }).click()
-  await expect(page.locator('tbody tr')).toHaveCount(22)
+  await expect(page.locator('tbody tr, .program-mobile-card')).toHaveCount(22)
 }
 async function device(context: BrowserContext, id: string) {
   await context.setExtraHTTPHeaders({ 'x-flamescion-test-id': id })
@@ -45,6 +45,7 @@ test('full read-only details can hide sensitive fields, revoke the viewer sessio
   await page.getByRole('dialog').getByRole('button', { name: '进入详细模式', exact: true }).click()
   await expect(row(page)).toBeVisible()
   await page.getByRole('button', { name: '关闭敏感信息', exact: true }).click()
+  await expect(page.getByRole('dialog')).toContainText('费用金额')
   await page.getByRole('dialog').getByRole('button', { name: '确认关闭', exact: true }).click()
   await expect(page.getByTestId('row-visible-1')).toBeVisible()
   await expect(page.getByRole('button', { name: '导出备份', exact: true })).toHaveCount(0)
@@ -467,7 +468,9 @@ test('窄手机云端初始化不横溢，大字请求仅取 Offer 安全投影'
   data.programs[21].stages.fee.money!.actual = 12345
   page.once('dialog', dialog => dialog.accept())
   await page.locator('input[type=file]').setInputFiles({ name: 'offers.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data)) })
-  await expect(row(page, 22).getByRole('button', { name: /^录取状态/ })).toContainText('Offer')
+  await openStage(page, 'program-022', /^录取状态/)
+  await expect(page.getByRole('dialog').getByRole('button', { name: 'Offer', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await page.keyboard.press('Escape')
   await page.getByRole('button', { name: '管理员登出', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: '返回主页', exact: true }).click()
   await expect(page.getByRole('button', { name: '录取模式' })).toBeEnabled()

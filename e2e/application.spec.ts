@@ -3,11 +3,11 @@ import type { Page } from '@playwright/test'
 import { createInitialData, STORAGE_KEY } from '../src/lib/domain'
 import { STAGES } from '../src/data/stages'
 import { PROGRAMS } from '../src/data/programs'
-import { reloadAdmin, visitAdmin } from './helpers'
+import { openStage, reloadAdmin, visitAdmin } from './helpers'
 
 const row = (page: Page, serial = 1) => page.getByTestId(`row-program-${String(serial).padStart(3, '0')}`)
 async function edit(page: Page, label = '材料进度', serial = 1) {
-  await row(page, serial).getByRole('button', { name: new RegExp(`^${label}：`) }).click()
+  await openStage(page, `program-${String(serial).padStart(3, '0')}`, new RegExp(`^${label}：`))
   return page.getByRole('dialog')
 }
 async function load(page: Page, data = createInitialData()) {
@@ -205,7 +205,7 @@ test('桌面横向滚动时两列固定且不重叠，详情链接正确，Escap
   await expect(page.getByRole('dialog')).toHaveCount(0)
 })
 
-test('手机无页面横向溢出，表格可滚动，弹窗与金额输入可操作', async ({ page }) => {
+test('手机无页面横向溢出，专业卡片打开详情且金额输入可操作', async ({ page }) => {
   await page.setViewportSize({width:390,height:844})
   await visitAdmin(page)
   expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -213,8 +213,10 @@ test('手机无页面横向溢出，表格可滚动，弹窗与金额输入可�
   await dialog.getByRole('button',{name:'计划缴纳',exact:true}).click()
   await dialog.getByLabel('计划金额',{exact:true}).fill('500')
   await dialog.getByRole('button',{name:'保存',exact:true}).click()
-  await expect(row(page).getByRole('button',{name:/^押金进度/})).toContainText('500 CNY')
-  await page.locator('.table-scroll').evaluate(element => { element.scrollLeft = 0 })
+  const saved = await edit(page, '押金进度')
+  await expect(saved.getByLabel('计划金额', { exact: true })).toHaveValue('500')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('.table-scroll')).toHaveCount(0)
   await page.screenshot({path:'test-results/mobile.png',fullPage:true})
 })
 
@@ -290,7 +292,10 @@ test('平板 820px 与窄手机 320px 布局无横向溢出', async ({ page }) =
     await visitAdmin(page)
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
     await expect(page.getByRole('button',{name:'导出备份',exact:true})).toBeVisible()
-    await expect(row(page).locator('.sticky-program')).toBeVisible()
+    if (width <= 600) {
+      await expect(page.getByTestId('mobile-program-001').locator('.mobile-program-button')).toBeVisible()
+      await expect(page.locator('.table-scroll')).toHaveCount(0)
+    } else await expect(row(page).locator('.sticky-program')).toBeVisible()
   }
 })
 

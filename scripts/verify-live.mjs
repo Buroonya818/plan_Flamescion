@@ -53,6 +53,7 @@ try {
   if (await announcement.count()) await announcement.getByRole('button', { name: '我知道了', exact: true }).click()
   const { version } = JSON.parse(await readFile('package.json', 'utf8'))
   if (matchDist) await page.getByRole('button', { name: '版本更新说明', exact: true }).filter({ hasText: `v${version}` }).waitFor()
+  if (matchDist && version === '1.9.0') assert.equal(await page.locator('.author-footer').innerText(), '作者：CarlosJoe')
   for (const [locale, notes] of [['zh-CN', '版本更新说明'], ['de', 'Versionshinweise']]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
     await page.getByRole('button', { name: notes, exact: true }).click()
@@ -77,6 +78,11 @@ try {
       const text = await release.innerText()
       for (const content of ['摇摆', '减少动态', '红色', '公告', '再次提醒', '说明书']) assert(text.includes(content))
     }
+    if (matchDist && version === '1.9.0' && locale === 'zh-CN') {
+      const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: 'v1.9.0', exact: true }) })
+      const text = await release.innerText()
+      for (const content of ['实际人民币', '费用金额', '填表完成', '跟随指针', '手机', '筛选', '作者署名']) assert(text.includes(content))
+    }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     assert(await page.getByRole('dialog').evaluate(el => el.scrollWidth <= el.clientWidth))
     if (locale === 'de') {
@@ -84,7 +90,7 @@ try {
       await page.screenshot({ path: `test-results/live-${matchDist ? version : 'baseline'}.png` })
     }
     await page.keyboard.press('Escape')
-    if (matchDist && ['1.5.0', '1.6.0', '1.7.0', '1.8.0'].includes(version)) {
+    if (matchDist && ['1.5.0', '1.6.0', '1.7.0', '1.8.0', '1.9.0'].includes(version)) {
       await page.getByRole('button', { name: locale === 'de' ? 'Handbuch' : '说明书', exact: true }).click()
       const manual = page.getByRole('dialog')
       assert.equal(await manual.locator('.guide-section').count(), 10)
@@ -103,6 +109,10 @@ try {
         const text = await manual.innerText()
         for (const content of ['网站公告', '每30秒', '公共访问身份', '纯离线副本', '减少动态', '红色']) assert(text.includes(content))
       }
+      if (version === '1.9.0' && locale === 'zh-CN') {
+        const text = await manual.innerText()
+        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', '手机端', '筛选单一大学', 'CarlosJoe']) assert(text.includes(content))
+      }
       assert(await manual.evaluate(el => el.scrollWidth <= el.clientWidth))
       await page.keyboard.press('Escape')
     }
@@ -111,7 +121,7 @@ try {
     await page.getByLabel('Language / 语言').selectOption('zh-CN')
     await page.emulateMedia({ reducedMotion: 'reduce' })
     const opener = page.getByRole('button', { name: /^(打开宠物|打开小小舞台)$/, exact: true })
-    if (matchDist && ['1.5.0', '1.6.0', '1.7.0', '1.8.0'].includes(version)) {
+    if (matchDist && ['1.5.0', '1.6.0', '1.7.0', '1.8.0', '1.9.0'].includes(version)) {
       assert((await opener.innerText()).includes('小小舞台'))
       await opener.focus(); await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown')
       assert.equal(Math.round((await opener.boundingBox()).y), 28)

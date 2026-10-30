@@ -1,12 +1,12 @@
 import type { AppData } from '../types'
 import { configFor, defaultCustomization, extended } from './customization'
 
-export const SENSITIVE_FIELDS = ['school', 'program', 'difficulty', 'priority'] as const
+export const SENSITIVE_FIELDS = ['school', 'program', 'difficulty', 'priority', 'money'] as const
 export type SensitiveField = typeof SENSITIVE_FIELDS[number]
 export interface DetailVisibility { restricted: boolean; hiddenFields: SensitiveField[] }
 export const FULL_DETAIL: DetailVisibility = { restricted: false, hiddenFields: [] }
 
-/** Missing settings in older archives retain protection for all four fields. */
+/** Missing settings protect every field; existing explicit selections remain unchanged. */
 export function parseHiddenFields(value: unknown): SensitiveField[] {
   if (value === undefined) return [...SENSITIVE_FIELDS]
   if (!Array.isArray(value) || value.some(field => !SENSITIVE_FIELDS.includes(field)) || new Set(value).size !== value.length) throw new Error('敏感信息选项无效。')
@@ -29,6 +29,7 @@ export function restrictedDetail(data: AppData, fields: SensitiveField[]): AppDa
     ...(hidden.has('school') || hidden.has('program') ? { url: '' } : {}),
     ...(hidden.has('difficulty') ? { difficultyCode: 'D', difficulty: defaults.difficulty.find(t => t.id === 'D')!.label } : {}),
     ...(hidden.has('priority') ? { priority: 'E' } : {}),
+    ...(hidden.has('money') ? { stages: { ...p.stages, fee: { ...p.stages.fee, money: null }, deposit: { ...p.stages.deposit, money: null } } } : {}),
   }))
   next.pinnedIds = next.pinnedIds.map(id => ids.get(id)!)
   if (next.waitingOrder) next.waitingOrder = next.waitingOrder.map(id => ids.get(id)!)

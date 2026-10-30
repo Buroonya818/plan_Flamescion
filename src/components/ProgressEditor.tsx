@@ -9,9 +9,11 @@ import { useCustomization } from './CustomizationContext'
 import { DEFAULT_MATERIAL_ITEMS, DEFAULT_RECOMMENDATION_ITEMS, materialItems, optionStyle, recommendationItems } from '../lib/customization'
 import { tr } from '../lib/i18n'
 import { PopupNotice } from './PopupNotice'
+import { useDetailVisibility } from './DetailVisibilityContext'
 
 export function ProgressEditor({ program, stage, onClose, onSave, readOnly = false }: { program: Program; stage: StageKey; onClose: () => void; onSave: (progress: Progress) => boolean | Promise<boolean>; readOnly?: boolean }) {
   const customization = useCustomization()
+  const hiddenMoney = useDetailVisibility().hiddenFields.includes('money')
   const base = STAGES.find(item => item.key === stage)!
   const config = { ...base, options: customization?.stages[stage] ?? base.options }
   const items = stage === 'ps' ? materialItems(customization) : recommendationItems(customization)
@@ -53,7 +55,7 @@ export function ProgressEditor({ program, stage, onClose, onSave, readOnly = fal
           <p className="field-hint">设置日期后，未结束的任务会计入任务日历。</p>
           {stage === 'admission' && draft.status === 'Offer' && <><label>录取日期 <span className="optional">选填</span><input type="date" min="1000-01-01" max="9999-12-31" value={draft.offerDate ?? ''} onChange={event => setDraft({ ...draft, offerDate: event.target.value })} /></label><p className="field-hint">Offer 实际录取日期，将显示在录取模式；不替代任务计划日期。</p></>}
           <label>备注 <span className="optional">选填</span><textarea value={draft.note} maxLength={10000} rows={4} placeholder="记录材料要求、提醒事项或下一步…" onChange={event => setDraft({ ...draft, note: event.target.value })} /></label>
-          {draft.money && <MoneyFields money={draft.money} onChange={money => setDraft({ ...draft, money })} />}
+          {hiddenMoney && (stage === 'fee' || stage === 'deposit') ? <p className="readonly-caption">费用金额已隐藏，请验证查看密码后查看。</p> : draft.money && <MoneyFields money={draft.money} onChange={money => setDraft({ ...draft, money })} />}
         </div>
       </div></fieldset>
       {error && <PopupNotice text={error} onClose={() => setError('')} />}

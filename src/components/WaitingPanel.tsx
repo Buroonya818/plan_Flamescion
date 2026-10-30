@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { AppData, Program, WaitingSource } from '../types'
 import { localDate } from '../lib/dates'
 import { moveWaiting, selectWaiting, WAITING_SOURCES, waitingPrograms, waitingResult } from '../lib/waiting'
@@ -6,6 +7,7 @@ import { currentLocale, Localized, tf, tr } from '../lib/i18n'
 import { Modal } from './Modal'
 import { PopupNotice } from './PopupNotice'
 import { MarqueeText } from './MarqueeText'
+import { useNarrowLayout } from '../hooks/useNarrowLayout'
 
 /** Refresh civil-day counts even when a workspace stays open past midnight. */
 export function useToday() {
@@ -27,20 +29,46 @@ export function WaitingLabel({ program, today }: { program: Program; today?: str
   </span></Localized>
 }
 
-export function WaitingPanel({ data, onSave, readOnly = false, disabled = false }: { data: AppData; onSave: (data: AppData, businessChange?: boolean) => boolean | Promise<boolean>; readOnly?: boolean; disabled?: boolean }) {
+interface WaitingProps { data: AppData; onSave: (data: AppData, businessChange?: boolean) => boolean | Promise<boolean>; readOnly?: boolean; disabled?: boolean }
+export function WaitingPanel(props: WaitingProps) {
+  const narrow = useNarrowLayout(), [open, setOpen] = useState(false), [busy, setBusy] = useState(false)
+  if (!narrow) return <WaitingRecords {...props} />
+  return <Localized><section className="panel waiting-panel waiting-entry"><button className="waiting-entry-button" onClick={() => setOpen(true)}><strong>美好即将抵达......</strong><span>{tf('查看 {0} 个项目的等待时间', [waitingPrograms(props.data).length])}</span></button>{open && <Modal title="美好即将抵达......" wide onClose={() => { if (!busy) setOpen(false) }}><div className="waiting-dialog"><WaitingRecords {...props} embedded onBusyChange={setBusy} /></div></Modal>}</section></Localized>
+}
+
+function WaitingRecords({ data, onSave, readOnly = false, disabled = false, onBusyChange, embedded = false }: WaitingProps & { onBusyChange?: (busy: boolean) => void; embedded?: boolean }) {
   const today = useToday()
   const [configure, setConfigure] = useState(false), [id, setId] = useState(''), [source, setSource] = useState<WaitingSource | ''>('')
   const [saving, setSaving] = useState(false), [error, setError] = useState('')
   const candidates = data.programs.filter(p => p.stages.admission.status !== '拒信')
   const [editingOrder, setEditingOrder] = useState(false), [order, setOrder] = useState<string[]>([])
   const [deleting, setDeleting] = useState<Program | null>(null)
-  const drag = useRef<{ id: string; initial: string[]; pointerId: number } | null>(null)
-  const [grabbed, setGrabbed] = useState<string | null>(null)
+  const drag = useRef<{ id: string; initial: string[]; pointerId: number; offsetX: number; offsetY: number; left: number; top: number } | null>(null)
+  const [pickup, setPickup] = useState<{ id: string; left: number; top: number; width: number; height: number } | null>(null)
+  const grabbed = pickup?.id ?? null
+  const grid = useRef<HTMLDivElement>(null), floating = useRef<HTMLElement>(null)
+  const previousRects = useRef(new Map<string, DOMRect>()), animations = useRef(new Map<string, Animation>())
   const tracked = waitingPrograms(data, editingOrder ? order : data.waitingOrder)
   const ids = tracked.map(p => p.id)
   const target = candidates.find(p => p.id === id)
-  function endDrag(cancel = false) { if (cancel && drag.current) setOrder(drag.current.initial); drag.current = null; setGrabbed(null) }
-  useEffect(() => { if (readOnly || disabled || !editingOrder) { drag.current = null; setGrabbed(null) } }, [readOnly, disabled, editingOrder])
+  function captureLayout() { previousRects.current = new Map([...grid.current?.querySelectorAll<HTMLElement>('[data-waiting-id]') ?? []].map(el => [el.dataset.waitingId!, el.getBoundingClientRect()])) }
+  function endDrag(cancel = false) { if (cancel && drag.current) { captureLayout(); setOrder(drag.current.initial) } drag.current = null; setPickup(null) }
+  useEffect(() => { if (readOnly || disabled || !editingOrder) { drag.current = null; setPickup(null) } }, [readOnly, disabled, editingOrder])
+  useEffect(() => { onBusyChange?.(saving); return () => onBusyChange?.(false) }, [saving, onBusyChange])
+  useEffect(() => { if (grabbed) { const cancel = (event: KeyboardEvent) => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); endDrag(true) } }; document.body.classList.add('waiting-sorting'); window.addEventListener('keydown', cancel, true); return () => { document.body.classList.remove('waiting-sorting'); window.removeEventListener('keydown', cancel, true) } } }, [grabbed])
+  const layoutKey = ids.join('|')
+  useLayoutEffect(() => {
+    for (const animation of animations.current.values()) animation.cancel()
+    animations.current.clear()
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (const el of grid.current?.querySelectorAll<HTMLElement>('[data-waiting-id]') ?? []) {
+        const old = previousRects.current.get(el.dataset.waitingId!), rect = el.getBoundingClientRect()
+        if (old && el.dataset.waitingId !== drag.current?.id && (Math.abs(old.left - rect.left) > 2 || Math.abs(old.top - rect.top) > 2)) animations.current.set(el.dataset.waitingId!, el.animate([{ translate: `${old.left - rect.left}px ${old.top - rect.top}px` }, { translate: '0px 0px' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' }))
+      }
+    }
+    previousRects.current.clear()
+  }, [layoutKey])
+  useEffect(() => () => { for (const animation of animations.current.values()) animation.cancel() }, [])
   function choose(program?: Program) { setId(program?.id ?? ''); setSource(program?.waiting?.source ?? ''); setError('') }
   async function save() {
     if (!target || readOnly || disabled) return
@@ -63,23 +91,33 @@ export function WaitingPanel({ data, onSave, readOnly = false, disabled = false 
     catch (failure) { setError(failure instanceof Error ? failure.message : '等待设置保存失败。') }
     finally { setSaving(false) }
   }
-     return <Localized><section className="panel waiting-panel" aria-labelledby="waiting-heading"><div className="section-heading"><h2 id="waiting-heading">美好即将抵达......</h2>{!readOnly && <div className="waiting-actions">{editingOrder ? <><button className="button small" disabled={disabled || saving} onClick={() => { endDrag(); setEditingOrder(false) }}>取消排序</button><button className="button small primary" disabled={disabled || saving || grabbed !== null} onClick={() => void saveOrder()}>保存项目顺序</button></> : <><button className="button small" disabled={disabled || saving || tracked.length < 2} onClick={() => { setOrder(ids); setEditingOrder(true); setError('') }}>编辑项目顺序</button><button className="button small" disabled={disabled || saving || !candidates.length} onClick={() => { choose(candidates[0]); setConfigure(true) }}>新建等待记录表</button></>}</div>}</div>
+     return <Localized><section className="panel waiting-panel" aria-labelledby={embedded ? undefined : 'waiting-heading'} aria-label={embedded ? tr('美好即将抵达......') : undefined}><div className="section-heading">{!embedded && <h2 id="waiting-heading">美好即将抵达......</h2>}{!readOnly && <div className="waiting-actions">{editingOrder ? <><button className="button small" disabled={disabled || saving} onClick={() => { endDrag(); setEditingOrder(false) }}>取消排序</button><button className="button small primary" disabled={disabled || saving || grabbed !== null} onClick={() => void saveOrder()}>保存项目顺序</button></> : <><button className="button small" disabled={disabled || saving || tracked.length < 2} onClick={() => { setOrder(ids); setEditingOrder(true); setError('') }}>编辑项目顺序</button><button className="button small" disabled={disabled || saving || !candidates.length} onClick={() => { choose(candidates[0]); setConfigure(true) }}>新建等待记录表</button></>}</div>}</div>
     <p className="field-hint">按每个专业选定环节的日期计时；Offer 后冻结，拒信不显示。</p>
     {editingOrder && <p className="field-hint" role="status">拖动排序手柄，或聚焦手柄使用方向键、Home／End；保存后生效，取消不修改。</p>}
     {error && !configure && <PopupNotice text={error} onClose={() => setError('')} />}
-    {tracked.length ? <div className={`waiting-grid${editingOrder && !readOnly ? ' is-editing' : ''}`}
-      onPointerMove={event => { if (!drag.current || drag.current.pointerId !== event.pointerId || readOnly || disabled || saving) return; const dragged = drag.current.id; const target = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-waiting-id]')?.dataset.waitingId; if (target) setOrder(current => moveWaiting(current, dragged, target)); if (event.clientY < 70) window.scrollBy(0, -18); else if (event.clientY > innerHeight - 70) window.scrollBy(0, 18) }}
+    {tracked.length ? <div ref={grid} className={`waiting-grid${editingOrder && !readOnly ? ' is-editing' : ''}`}
+      onPointerMove={event => {
+        if (!drag.current || drag.current.pointerId !== event.pointerId || readOnly || disabled || saving) return
+        const held = drag.current
+        if (floating.current) floating.current.style.translate = `${event.clientX - held.offsetX - held.left}px ${event.clientY - held.offsetY - held.top}px`
+        const target = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-waiting-id]')?.dataset.waitingId
+        if (target && target !== held.id && ids.includes(target)) { captureLayout(); setOrder(current => moveWaiting(current, held.id, target)) }
+        const scroller = event.currentTarget.closest<HTMLElement>('.waiting-dialog'), bounds = scroller?.getBoundingClientRect()
+        const delta = event.clientY < (bounds?.top ?? 0) + 60 ? -18 : event.clientY > (bounds?.bottom ?? innerHeight) - 60 ? 18 : 0
+        if (scroller) scroller.scrollTop += delta; else if (delta) window.scrollBy(0, delta)
+      }}
       onPointerUp={event => { if (drag.current?.pointerId !== event.pointerId) return; endDrag(); if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId) }}
-      onPointerCancel={() => endDrag(true)} onLostPointerCapture={() => endDrag(true)}>{tracked.map(program => {
+      onPointerCancel={event => { if (drag.current?.pointerId === event.pointerId) endDrag(true) }} onLostPointerCapture={event => { if (drag.current?.pointerId === event.pointerId) endDrag(true) }}>{tracked.map(program => {
       const result = waitingResult(program, today)!
-      return <article className={`waiting-card${grabbed === program.id ? ' is-dragging' : ''}`} key={program.id} data-waiting-id={program.id} data-testid={`waiting-${program.id}`}>
+      return <article className={`waiting-card${result.offer ? ' is-offer' : ''}${grabbed === program.id ? ' is-placeholder' : ''}`} key={program.id} data-waiting-id={program.id} data-testid={`waiting-${program.id}`}>
         {editingOrder && !readOnly && <button type="button" className="button small waiting-drag" disabled={disabled || saving} aria-label={tf('拖动项目 {0}', [program.serial])}
-          onPointerDown={event => { if (event.button !== 0 || !event.isPrimary || drag.current) return; drag.current = { id: program.id, initial: ids, pointerId: event.pointerId }; setGrabbed(program.id); event.currentTarget.closest<HTMLElement>('.waiting-grid')!.setPointerCapture(event.pointerId) }}
+          onPointerDown={event => { if (event.button !== 0 || !event.isPrimary || drag.current) return; const rect = event.currentTarget.closest<HTMLElement>('.waiting-card')!.getBoundingClientRect(); drag.current = { id: program.id, initial: ids, pointerId: event.pointerId, offsetX: event.clientX - rect.left, offsetY: event.clientY - rect.top, left: rect.left, top: rect.top }; setPickup({ id: program.id, left: rect.left, top: rect.top, width: rect.width, height: rect.height }); event.currentTarget.closest<HTMLElement>('.waiting-grid')!.setPointerCapture(event.pointerId) }}
           onContextMenu={event => event.preventDefault()}
-          onKeyDown={event => { const index = ids.indexOf(program.id); const target = event.key === 'Home' ? ids[0] : event.key === 'End' ? ids.at(-1) : ['ArrowUp', 'ArrowLeft'].includes(event.key) ? ids[index - 1] : ['ArrowDown', 'ArrowRight'].includes(event.key) ? ids[index + 1] : undefined; if (target) { event.preventDefault(); setOrder(moveWaiting(ids, program.id, target)) } }}
+          onKeyDown={event => { if (event.key === 'Escape' && drag.current) { event.preventDefault(); event.stopPropagation(); endDrag(true); return } const index = ids.indexOf(program.id); const target = event.key === 'Home' ? ids[0] : event.key === 'End' ? ids.at(-1) : ['ArrowUp', 'ArrowLeft'].includes(event.key) ? ids[index - 1] : ['ArrowDown', 'ArrowRight'].includes(event.key) ? ids[index + 1] : undefined; if (target) { event.preventDefault(); captureLayout(); setOrder(moveWaiting(ids, program.id, target)) } }}
         >↕ <span>拖动排序</span></button>}
         <strong className="waiting-name"><MarqueeText focusable text={`${program.school} · ${currentLocale().startsWith('zh') || !program.nameEn ? program.nameZh : program.nameEn}`} /></strong><WaitingLabel program={program} today={today} /><small>{WAITING_SOURCES.find(s => s.value === program.waiting!.source)!.label} · <time>{result.start || tr('起点日期未设置')}</time>{result.offer && result.end && <> → <time>{result.end}</time></>}</small>{result.recorded && <small>结束日期为标记 Offer 当天，不代表实际录取日期。</small>}{!readOnly && <div className="waiting-actions"><button className="text-button" disabled={disabled || saving || editingOrder} aria-label={`${tr('调整等待起点')} ${program.serial}`} onClick={() => { choose(program); setConfigure(true) }}>调整等待起点</button><button className="text-button danger-quiet" disabled={disabled || saving || editingOrder} aria-label={tf('删除项目计时 {0}', [program.serial])} onClick={() => { setDeleting(program); setError('') }}>删除项目计时</button></div>}</article>
     })}</div> : <p className="waiting-empty">尚未设置等待起点。</p>}
+    {pickup && (() => { const program = tracked.find(p => p.id === pickup.id); if (!program) return null; const result = waitingResult(program, today)!; return createPortal(<Localized><article ref={floating} className={`waiting-card waiting-floating is-dragging${result.offer ? ' is-offer' : ''}`} aria-hidden="true" style={{ left: pickup.left, top: pickup.top, width: pickup.width, minHeight: pickup.height }}><span className="button small waiting-drag">↕ {tr('拖动排序')}</span><strong className="waiting-name" data-verbatim>{program.school} · {currentLocale().startsWith('zh') || !program.nameEn ? program.nameZh : program.nameEn}</strong><WaitingLabel program={program} today={today} /><small>{WAITING_SOURCES.find(s => s.value === program.waiting!.source)!.label} · {result.start || tr('起点日期未设置')}</small></article></Localized>, grid.current?.closest('dialog') ?? document.body) })()}
     {configure && !readOnly && <Modal title="设置等待起点" onClose={() => { if (!saving) setConfigure(false) }}><form className="cloud-tool-form" onSubmit={event => { event.preventDefault(); void save() }}>
       <fieldset className="editor-fieldset" disabled={saving || disabled}>
         <label>选择专业<select aria-label="选择专业" value={id} onChange={event => choose(candidates.find(p => p.id === event.target.value))}>{candidates.map(p => <option data-verbatim key={p.id} value={p.id}>{p.serial}. {p.school} · {currentLocale().startsWith('zh') || !p.nameEn ? p.nameZh : p.nameEn}</option>)}</select></label>

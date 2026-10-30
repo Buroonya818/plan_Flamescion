@@ -37,5 +37,6 @@ export function parseSnapshot(value: CloudSnapshot, publicProjection = false): C
   if (typeof value.revision !== 'string' || !value.revision) throw new CloudError('云端版本标识无效，已停止写入。')
   const visibility = value.detailVisibility
   if (visibility !== undefined && (!visibility || typeof visibility.restricted !== 'boolean')) throw new CloudError('敏感信息选项无效。')
-  return { ...value, data: parseBackup(value.data, publicProjection), detailVisibility: visibility ? { restricted: visibility.restricted, hiddenFields: visibility.restricted ? parseHiddenFields(visibility.hiddenFields) : [] } : FULL_DETAIL }
+  const hiddenFields = visibility?.restricted ? parseHiddenFields(visibility.hiddenFields) : []
+  return { ...value, data: parseBackup(value.data, publicProjection, hiddenFields.includes('money')), detailVisibility: visibility ? { restricted: visibility.restricted, hiddenFields } : FULL_DETAIL }
 }

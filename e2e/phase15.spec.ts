@@ -124,15 +124,17 @@ test('new waiting and recommendation dialogs localize in five languages and fit 
   await page.setViewportSize({ width: 320, height: 950 })
   for (const [locale, waiting, recommendationTab] of [['zh-CN', '新建等待记录表', '网推多选项'], ['zh-TW', '新建等待記錄表', '網推多選項'], ['en', 'New waiting record', 'Recommendation items'], ['ja', '待機記録を新規作成', '推薦の複数選択項目'], ['de', 'Neuen Warteeintrag anlegen', 'Empfehlungselemente']]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
+    await page.locator('.waiting-entry-button').click()
     await page.getByRole('button', { name: waiting, exact: true }).click()
     if (locale === 'en' || locale === 'de') {
-      const uiText = await page.getByRole('dialog').evaluate(el => { const copy = el.cloneNode(true) as HTMLElement; copy.querySelectorAll('[data-verbatim]').forEach(node => node.remove()); return copy.textContent })
+      const uiText = await page.getByRole('dialog').last().evaluate(el => { const copy = el.cloneNode(true) as HTMLElement; copy.querySelectorAll('[data-verbatim]').forEach(node => node.remove()); return copy.textContent })
       expect(uiText).not.toMatch(/[\u3400-\u9fff]/)
-      await expect(page.getByRole('dialog').locator('option[data-verbatim]').first()).toContainText('新加坡国立大学')
+      await expect(page.getByRole('dialog').last().locator('option[data-verbatim]').first()).toContainText('新加坡国立大学')
     }
-    expect(await page.getByRole('dialog').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
-    if (locale === 'de') await page.getByRole('dialog').screenshot({ path: 'test-results/phase15-waiting-dialog-de-mobile.png' })
+    expect(await page.getByRole('dialog').last().evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+    if (locale === 'de') await page.getByRole('dialog').last().screenshot({ path: 'test-results/phase15-waiting-dialog-de-mobile.png' })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    await page.keyboard.press('Escape')
     await page.keyboard.press('Escape')
     await page.locator('.advanced-toolbar .button.primary').click()
     await page.getByRole('dialog').getByRole('button', { name: recommendationTab, exact: true }).click()

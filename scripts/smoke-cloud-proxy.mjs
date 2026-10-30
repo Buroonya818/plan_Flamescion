@@ -59,9 +59,11 @@ try {
   assert.equal(restricted.status, 200)
   const publicView = await restricted.json()
   assert.equal(publicView.detailVisibility.restricted, true)
-  assert.deepEqual(publicView.detailVisibility.hiddenFields, ['school', 'program', 'difficulty', 'priority'])
+  assert.deepEqual(publicView.detailVisibility.hiddenFields, ['school', 'program', 'difficulty', 'priority', 'money'])
   assert.equal(publicView.data.programs[0].school, '—')
   assert.equal(publicView.data.programs[0].nameZh, '—')
+  assert.equal(publicView.data.programs[0].stages.fee.money, null)
+  assert.equal(publicView.data.programs[0].stages.deposit.money, null)
   console.log('PASS: real loopback proxy rewrites Origin, carries separate downgrade cookies, revokes administrator access and returns only redacted details after viewer logout against an isolated backend.')
 } finally {
   if (previous === undefined) delete process.env.FLAMESCION_CLOUD_URL

@@ -141,8 +141,9 @@ test('material editor and advanced tab localize in five languages at 320px witho
     ['de', 'Unterlagenfortschritt', 'Fehlende Unterlagen', 'Unterlagenelemente'],
   ]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
-    // At 320px the table is horizontally scrollable with sticky columns. Exercise keyboard access.
-    const cell = page.getByTestId('row-program-001').getByRole('button', { name: new RegExp(`^${stage}：`) })
+    const program = page.getByTestId('mobile-program-001').locator('.mobile-program-button')
+    await program.focus(); await program.press('Enter')
+    const cell = page.getByRole('dialog').getByRole('button', { name: new RegExp(`^${stage}：`) })
     await cell.focus(); await cell.press('Enter')
     const dialog = page.getByRole('dialog')
     await expect(dialog.getByRole('group', { name: legend, exact: true })).toBeVisible()

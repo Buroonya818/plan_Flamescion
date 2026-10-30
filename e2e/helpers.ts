@@ -4,6 +4,12 @@ import type { Page } from '@playwright/test'
 // 仅测试使用的密码；应用本身没有默认密码，也不预置凭据。
 export const TEST_PASSWORD = 'test-only-password'
 export const VIEW_PASSWORD = 'test-view-only-password'
+export async function openStage(page: Page, id: string, name: RegExp) {
+  if (await page.locator('.program-mobile-list').count()) {
+    await page.getByTestId(`mobile-${id}`).locator('.mobile-program-button').click()
+    await page.getByRole('dialog').getByRole('button', { name }).click()
+  } else await page.getByTestId(`row-${id}`).getByRole('button', { name }).click()
+}
 export async function setViewerPassword(page: Page, password = VIEW_PASSWORD) {
   await page.getByRole('button', { name: '设置查看密码', exact: true }).click()
   const dialog = page.getByRole('dialog')
