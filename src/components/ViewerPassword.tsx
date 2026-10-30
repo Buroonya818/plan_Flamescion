@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AUTH_KEY, DETAIL_ACCESS_KEY, VIEWER_KEY, createCredential, detailPasswordRequired, localHiddenFields, readCredential, verifyPassword } from '../lib/auth'
-import { parseHiddenFields, SENSITIVE_FIELDS } from '../lib/detailAccess'
+import { DETAIL_POLICY_VERSION, parseHiddenFields, SENSITIVE_FIELDS } from '../lib/detailAccess'
 import type { SensitiveField } from '../lib/detailAccess'
 import { cloudRequest } from '../lib/cloud'
 import type { CloudStatus } from '../lib/cloud'
@@ -82,7 +82,7 @@ export function ViewerPassword({ cloud, onClose, onChanged }: { cloud: boolean; 
       if (!admin || !await verifyPassword(adminPassword, admin)) throw new Error('管理员密码不正确。')
       if (required && !readCredential(localStorage, VIEWER_KEY)) throw new Error('请先设置查看密码，再开启密码保护。')
       if (localStorage.getItem(AUTH_KEY) !== before || localStorage.getItem(DETAIL_ACCESS_KEY) !== accessBefore) throw new Error('访问设置已变化，请重新打开设置后重试。')
-      localStorage.setItem(DETAIL_ACCESS_KEY, JSON.stringify({ version: 1, passwordRequired: required, hiddenFields }))
+      localStorage.setItem(DETAIL_ACCESS_KEY, JSON.stringify({ version: 1, policyVersion: DETAIL_POLICY_VERSION, passwordRequired: required, hiddenFields }))
     }
   }
 
@@ -119,9 +119,9 @@ export function ViewerPassword({ cloud, onClose, onChanged }: { cloud: boolean; 
         <PasswordInput label="管理员密码" autoComplete="current-password" required minLength={6} maxLength={256} value={adminPassword} onChange={event => setAdminPassword(event.target.value)} />
         <label className="consent-label detail-access-option"><input type="checkbox" checked={required} onChange={event => { setRequired(event.target.checked); if (!event.target.checked) { setPassword(''); setConfirmation('') } }} /><span>详细模式查看敏感信息需要密码</span></label>
         <fieldset className="sensitive-options" disabled={!required}><legend>未验证查看密码时隐藏的信息</legend>
-          {([['school', '院校'], ['program', '专业'], ['difficulty', '难度'], ['priority', '优先度'], ['money', '费用金额']] as const).map(([key, label]) => <label className="check-label" key={key}><input type="checkbox" checked={hiddenFields.includes(key)} onChange={event => setHiddenFields(SENSITIVE_FIELDS.filter(field => field === key ? event.target.checked : hiddenFields.includes(field)))} />{label}</label>)}
+          {([['school', '院校'], ['program', '专业'], ['difficulty', '难度'], ['priority', '优先度'], ['money', '费用金额'], ['notes', '备注'], ['preparation', '前期材料与考试成绩']] as const).map(([key, label]) => <label className="check-label" key={key}><input type="checkbox" checked={hiddenFields.includes(key)} onChange={event => setHiddenFields(SENSITIVE_FIELDS.filter(field => field === key ? event.target.checked : hiddenFields.includes(field)))} />{label}</label>)}
         </fieldset>
-        <p className="field-hint">勾选项在验证查看密码后显示。费用金额会同时隐藏计划金额、实际金额、币种、汇率和费用汇总；已有明确隐藏选择保持不变，请按需勾选新增费用项。备注及自定义文字不会自动脱敏，请勿写入不愿公开的信息。录取模式仍仅公开Offer安全信息。</p>
+        <p className="field-hint">升级后隐藏项会一次性全部勾选，沿用原保护开关及查看密码；此后可自行调整。费用金额包含币种、汇率和汇总；备注与前期材料／考试在未验证的响应中移除，原文保留。请逐项检查备注并在进度或材料编辑中清理不必要的敏感内容；自定义名称仍需自行检查。录取模式仅公开Offer安全信息。</p>
         {!required && <p className="cloud-warning">{account ? '关闭后，任何持有分享链接的人均可读取该账号的详细数据（含备注、金额和备份）；编辑仍需管理员密码。' : '关闭后，任何人均可读取详细数据（含备注、金额和备份）；编辑仍需管理员密码。'}</p>}
         {required && <section className="viewer-password-section" aria-labelledby="viewer-password-title">
           <h3 id="viewer-password-title">查看密码</h3>

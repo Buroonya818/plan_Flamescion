@@ -53,35 +53,15 @@ try {
   if (await announcement.count()) await announcement.getByRole('button', { name: '我知道了', exact: true }).click()
   const { version } = JSON.parse(await readFile('package.json', 'utf8'))
   if (matchDist) await page.getByRole('button', { name: '版本更新说明', exact: true }).filter({ hasText: `v${version}` }).waitFor()
-  if (matchDist && version === '1.9.0') assert.equal(await page.locator('.author-footer').textContent(), '作者：CarlosJoe')
+  if (matchDist) assert.equal(await page.locator('.author-footer').count(), 0)
   for (const [locale, notes] of [['zh-CN', '版本更新说明'], ['de', 'Versionshinweise']]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
     await page.getByRole('button', { name: notes, exact: true }).click()
     if (matchDist) await page.getByRole('dialog').getByRole('heading', { name: `v${version}`, exact: true }).waitFor()
-    if (matchDist && version === '1.4.1' && locale === 'zh-CN') {
-      const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: 'v1.4.1', exact: true }) })
-      assert((await release.innerText()).includes('材料未准备、材料欠缺、材料已备全'))
-      assert((await release.innerText()).includes('高级管理员可增删改材料选项'))
-    }
-    if (matchDist && version === '1.6.0' && locale === 'zh-CN') {
-      const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: 'v1.6.0', exact: true }) })
+    if (matchDist && locale === 'zh-CN') {
+      const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: `v${version}`, exact: true }) })
       const text = await release.innerText()
-      for (const content of ['院校、专业、难度、优先度', '浮动弹窗', '新建等待记录表']) assert(text.includes(content))
-    }
-    if (matchDist && version === '1.7.0' && locale === 'zh-CN') {
-      const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: 'v1.7.0', exact: true }) })
-      const text = await release.innerText()
-      for (const content of ['院校与专业分开编辑', '编号升序', '关闭敏感信息', '排序', '删除计时', '最终确认']) assert(text.includes(content))
-    }
-    if (matchDist && version === '1.8.0' && locale === 'zh-CN') {
-      const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: 'v1.8.0', exact: true }) })
-      const text = await release.innerText()
-      for (const content of ['摇摆', '减少动态', '红色', '公告', '再次提醒', '说明书']) assert(text.includes(content))
-    }
-    if (matchDist && version === '1.9.0' && locale === 'zh-CN') {
-      const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: 'v1.9.0', exact: true }) })
-      const text = await release.innerText()
-      for (const content of ['实际人民币', '费用金额', '填表完成', '跟随指针', '手机', '筛选', '作者署名']) assert(text.includes(content))
+      for (const content of ['多类多场考试', '平滑折叠', 'D1/D2/D3', '十币种', '琪亚娜引文', '原文保留', '全部勾选']) assert(text.includes(content))
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     assert(await page.getByRole('dialog').evaluate(el => el.scrollWidth <= el.clientWidth))
@@ -90,29 +70,20 @@ try {
       await page.screenshot({ path: `test-results/live-${matchDist ? version : 'baseline'}.png` })
     }
     await page.keyboard.press('Escape')
-    if (matchDist && ['1.5.0', '1.6.0', '1.7.0', '1.8.0', '1.9.0'].includes(version)) {
+    if (matchDist) {
       await page.getByRole('button', { name: locale === 'de' ? 'Handbuch' : '说明书', exact: true }).click()
       const manual = page.getByRole('dialog')
       assert.equal(await manual.locator('.guide-section').count(), 10)
       assert((await manual.innerText()).includes('OpenAI'))
       assert((await manual.innerText()).includes('DeepSeek'))
       if (locale === 'zh-CN') assert((await manual.locator('.guide-section').last().innerText()).includes('版权'))
-      if (version === '1.6.0' && locale === 'zh-CN') {
+      if (locale === 'zh-CN') {
         const text = await manual.innerText()
-        for (const content of ['任何人都可进入只读详细模式', '院校、专业、难度、优先度', '查看敏感信息', '受限详细模式不提供完整备份', '自由文本不会自动去除敏感内容']) assert(text.includes(content))
-      }
-      if (version === '1.7.0' && locale === 'zh-CN') {
-        const text = await manual.innerText()
-        for (const content of ['关闭敏感信息', '当前标签页', '项目顺序', '无需重复输入用户名或勾选', '受限详细模式不提供完整备份']) assert(text.includes(content))
-      }
-      if (version === '1.8.0' && locale === 'zh-CN') {
-        const text = await manual.innerText()
-        for (const content of ['网站公告', '每30秒', '公共访问身份', '纯离线副本', '减少动态', '红色']) assert(text.includes(content))
-      }
-      if (version === '1.9.0' && locale === 'zh-CN') {
-        const text = await manual.innerText()
-        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', '手机端', '筛选单一大学', 'CarlosJoe']) assert(text.includes(content))
-      }
+        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', 'CarlosJoe']) assert(text.includes(content))
+        assert.equal(await manual.locator('.author-footer').textContent(), '作者：CarlosJoe')
+        assert((await manual.locator('.manual-quotation').textContent()).includes('当执拗的黑暗填满长夜的时候'))
+      } else assert(!/[\u3400-\u9fff]/.test(await manual.innerText()))
+      assert(await manual.locator('.author-footer').evaluate(el => el.previousElementSibling?.id === 'manual-terms'))
       assert(await manual.evaluate(el => el.scrollWidth <= el.clientWidth))
       await page.keyboard.press('Escape')
     }
@@ -121,7 +92,7 @@ try {
     await page.getByLabel('Language / 语言').selectOption('zh-CN')
     await page.emulateMedia({ reducedMotion: 'reduce' })
     const opener = page.getByRole('button', { name: /^(打开宠物|打开小小舞台)$/, exact: true })
-    if (matchDist && ['1.5.0', '1.6.0', '1.7.0', '1.8.0', '1.9.0'].includes(version)) {
+    if (matchDist) {
       assert((await opener.innerText()).includes('小小舞台'))
       await opener.focus(); await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown')
       assert.equal(Math.round((await opener.boundingBox()).y), 28)

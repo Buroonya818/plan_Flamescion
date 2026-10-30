@@ -7,9 +7,10 @@ describe('sensitive detail projection', () => {
   it('defaults old settings closed and rejects malformed, duplicate or unknown fields', () => {
     expect(parseHiddenFields(undefined)).toEqual(SENSITIVE_FIELDS)
     expect(parseHiddenFields([])).toEqual([])
-    for (const value of [null, false, {}, 'school', ['school', 'school'], ['notes'], [1]]) expect(() => parseHiddenFields(value)).toThrow()
+    for (const value of [null, false, {}, 'school', ['school', 'school'], ['unknown'], [1]]) expect(() => parseHiddenFields(value)).toThrow()
   })
-  it.each(Array.from({ length: 32 }, (_, mask) => mask))('independently applies all five field combinations %s without mutating originals', mask => {
+  it('covers all privacy combinations in one matrix without duplicating fixture cases', () => {
+    for (let mask = 0; mask < 1 << SENSITIVE_FIELDS.length; mask++) {
     const data = extended(createInitialData('custom'))
     data.programs = data.programs.slice(0, 1)
     const p = data.programs[0]
@@ -18,6 +19,8 @@ describe('sensitive detail projection', () => {
     data.customization!.priority[0].label = 'private-priority'; p.priority = 'A'
     data.customization!.difficulty[0].label = 'private-difficulty'; p.difficultyCode = data.customization!.difficulty[0].id; p.difficulty = 'private-difficulty'
     p.stages.application.date = '2026-09-01'; p.waiting = { source: 'application' }
+    p.stages.application.note = 'private-stage-note'
+    data.preparation = { items: { passport: { status: 'ready', date: '', note: 'private-preparation-note' } }, selectedExams: [], exams: [] }
     data.pinnedIds = [p.id]
     const before = structuredClone(data)
     const hidden = SENSITIVE_FIELDS.filter((_, index) => mask & 1 << index)
@@ -28,7 +31,7 @@ describe('sensitive detail projection', () => {
     expect(q.school).toBe(hidden.includes('school') ? '—' : p.school)
     expect(q.nameZh).toBe(hidden.includes('program') ? '—' : p.nameZh)
     expect(q.url).toBe(hidden.includes('school') || hidden.includes('program') ? '' : p.url)
-    expect(q.difficultyCode).toBe(hidden.includes('difficulty') ? 'D' : p.difficultyCode)
+    expect(q.difficultyCode).toBe(hidden.includes('difficulty') ? 'D1' : p.difficultyCode)
     expect(q.priority).toBe(hidden.includes('priority') ? 'E' : p.priority)
     expect(q.waiting).toEqual(p.waiting)
     expect(result.pinnedIds).toEqual([q.id])
@@ -38,6 +41,9 @@ describe('sensitive detail projection', () => {
     if (hidden.includes('program')) { expect(text).not.toContain('private-program'); expect(text).not.toContain('private-program-en') }
     if (hidden.includes('difficulty')) expect(text).not.toContain('private-difficulty')
     if (hidden.includes('priority')) expect(text).not.toContain('private-priority')
+    if (hidden.includes('notes')) { expect(text).not.toContain('private-stage-note'); expect(text).not.toContain('private-preparation-note') }
+    expect(result.preparation === undefined).toBe(hidden.includes('preparation'))
+    }
   })
   it('projects legacy archives into validated v2 without restoring hidden seed names', () => {
     const data = createInitialData()

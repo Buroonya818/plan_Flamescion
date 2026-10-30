@@ -35,6 +35,40 @@ async function initialized() {
 }
 
 describe('云端初始化与公开读取', () => {
+  it('upgrades legacy privacy once without rewriting archives, revokes old viewing grants and independently protects notes/preparation', async () => {
+    const b = await initialized()
+    expect((await call(b.handler, 'detail-password', 'POST', { adminPassword: password, newPassword: 'private-view-password' }, b.cookie)).status).toBe(200)
+    const login = await call(b.handler, 'detail-login', 'POST', { password: 'private-view-password' })
+    const oldViewer = login.headers.get('set-cookie')!.split(';')[0]
+    for (const entry of b.repo.entries.values()) { const raw = entry.data as Record<string, unknown>; if (raw.role === 'detail') delete raw.detailPolicyVersion }
+    const entry = b.repo.entries.get(PLANNER_KEY)!, raw = entry.data as Record<string, unknown>
+    delete raw.detailPolicyVersion; raw.hiddenFields = ['program']
+    const data = raw.data as ReturnType<typeof createInitialData>
+    data.preparation = { items: { passport: { status: 'ready', date: '', note: 'sensitive-material-note' } }, selectedExams: ['ielts'], exams: [{ id: 'one', type: 'ielts', variant: 'ielts', date: '2026-01-01', resultDate: '', scores: { total: 7.5 }, note: 'sensitive-exam-note' }] }
+    const before = structuredClone(entry)
+    const read = await (await call(b.handler, 'data', 'GET', undefined, oldViewer)).json()
+    expect(read.detailVisibility).toEqual({ restricted: true, hiddenFields: [...SENSITIVE_FIELDS] })
+    expect(read.data).not.toHaveProperty('preparation')
+    expect(read.data.programs[21].stages.admission.note).toBe('')
+    expect((await (await call(b.handler, 'data', 'GET', undefined, b.cookie)).json()).data).toEqual(data)
+    expect(b.repo.entries.get(PLANNER_KEY)).toEqual(before)
+    const renewed = await call(b.handler, 'detail-login', 'POST', { password: 'private-view-password' })
+    expect((await (await call(b.handler, 'data', 'GET', undefined, renewed.headers.get('set-cookie')!.split(';')[0])).json()).data).toEqual(data)
+    raw.detailPasswordRequired = false
+    expect((await (await call(b.handler, 'data')).json()).data).toEqual(data)
+    raw.detailPasswordRequired = true
+    const status = await (await call(b.handler, 'status', 'GET', undefined, b.cookie)).json()
+    expect((await call(b.handler, 'detail-access', 'POST', { adminPassword: password, passwordRequired: true, hiddenFields: ['notes'], revision: status.revision }, b.cookie)).status).toBe(200)
+    const after = await (await call(b.handler, 'data')).json()
+    expect(after.detailVisibility.hiddenFields).toEqual(['notes'])
+    expect(after.data.preparation.exams[0].scores.total).toBe(7.5)
+    expect(after.data.preparation.exams[0].note).toBe('')
+    expect(after.data.preparation.items.passport.note).toBe('')
+    expect((await (await call(b.handler, 'offers')).json()).data).not.toHaveProperty('preparation')
+    const stored = b.repo.entries.get(PLANNER_KEY)!.data as Record<string, unknown>
+    expect(stored.detailPolicyVersion).toBe(2); expect(stored.data).toEqual(data)
+    expect(stored.credential).toEqual(raw.credential); expect(stored.viewerCredential).toEqual(raw.viewerCredential)
+  })
   it('projects paid money to null unless viewing is authorized and never accepts the projection as a replacement archive', async () => {
     const b = await initialized()
     b.snapshot.data.programs[0].stages.fee.status = '已缴费'
@@ -354,7 +388,7 @@ describe('详细模式独立密码与角色隔离', () => {
   it('malformed stored hidden-field settings fail closed without rewriting the archive', async () => {
     const { handler, repo } = await initialized()
     const entry = repo.entries.get(PLANNER_KEY)!
-    for (const hiddenFields of [null, ['school', 'school'], ['notes'], 'school']) {
+    for (const hiddenFields of [null, ['school', 'school'], ['unknown'], 'school']) {
       const damaged = { ...(entry.data as object), hiddenFields }
       repo.entries.set(PLANNER_KEY, { ...entry, data: damaged })
       expect((await call(handler, 'data')).status).toBe(503)

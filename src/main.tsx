@@ -5,7 +5,6 @@ import './styles.css'
 import { currentLocale, setLocale } from './lib/i18n'
 import { ProductInfoBar, UserManualProvider } from './components/Information'
 import { PetCompanion } from './components/PetCompanion'
-import { AuthorFooter } from './components/AuthorFooter'
 
 setLocale(currentLocale())
-createRoot(document.getElementById('root')!).render(<StrictMode><UserManualProvider><ProductInfoBar /><App /><AuthorFooter /><PetCompanion /></UserManualProvider></StrictMode>)
+createRoot(document.getElementById('root')!).render(<StrictMode><UserManualProvider><ProductInfoBar /><App /><PetCompanion /></UserManualProvider></StrictMode>)

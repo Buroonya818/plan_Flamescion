@@ -6,7 +6,7 @@ import type { AppData } from '../src/types'
 import type { Credential } from '../src/lib/auth'
 import type { Entry, Repository } from './repository'
 import { settleWaiting, waitingResult } from '../src/lib/waiting'
-import { FULL_DETAIL, parseHiddenFields, restrictedDetail } from '../src/lib/detailAccess'
+import { DETAIL_POLICY_VERSION, FULL_DETAIL, parseHiddenFields, restrictedDetail, upgradeHiddenFields } from '../src/lib/detailAccess'
 import type { SensitiveField } from '../src/lib/detailAccess'
 
 export const SITE_ORIGIN = 'https://kiana-planflamescion-applymaster.netlify.app'
@@ -21,8 +21,8 @@ const equal = (a: string, b: string) => timingSafeEqual(Buffer.from(digest(a), '
 const object = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 
 type Role = 'admin' | 'detail'
-export interface Document { version: 1; data: AppData; credential: Credential; authEpoch: string; viewerCredential: Credential | null; viewerEpoch: string | null; detailPasswordRequired: boolean; hiddenFields?: SensitiveField[] }
-interface Session { epoch: string; expires: number; role: Role }
+export interface Document { version: 1; data: AppData; credential: Credential; authEpoch: string; viewerCredential: Credential | null; viewerEpoch: string | null; detailPasswordRequired: boolean; hiddenFields?: SensitiveField[]; detailPolicyVersion?: number }
+interface Session { epoch: string; expires: number; role: Role; detailPolicyVersion?: number }
 export interface CloudContext { ip: string; production: boolean }
 export interface Options { setupToken?: string; origin?: string; now?: () => number }
 export class HttpError extends Error { constructor(public status: number, message: string) { super(message) } }
@@ -84,7 +84,7 @@ function inputData(value: unknown): AppData {
 export function serverStamped(previous: AppData, input: AppData, now: number): AppData {
   const at = new Date(now).toISOString()
   const byId = new Map(previous.programs.map(program => [program.id, program]))
-  let changed = JSON.stringify(previous.globals) !== JSON.stringify(input.globals) || JSON.stringify(previous.pinnedIds) !== JSON.stringify(input.pinnedIds) || JSON.stringify(previous.customization) !== JSON.stringify(input.customization) || JSON.stringify(previous.schools) !== JSON.stringify(input.schools) || previous.programs.length !== input.programs.length
+  let changed = JSON.stringify(previous.preparation) !== JSON.stringify(input.preparation) || JSON.stringify(previous.globals) !== JSON.stringify(input.globals) || JSON.stringify(previous.pinnedIds) !== JSON.stringify(input.pinnedIds) || JSON.stringify(previous.customization) !== JSON.stringify(input.customization) || JSON.stringify(previous.schools) !== JSON.stringify(input.schools) || previous.programs.length !== input.programs.length
   const programs = input.programs.map(raw => {
     const before = byId.get(raw.id)
     const program = settleWaiting(raw, before, at.slice(0, 10))
@@ -102,7 +102,7 @@ function publicData(data: AppData, large: boolean): AppData {
     return { ...safe, schemaVersion: 2, customization: defaultCustomization(), updatedAt: data.updatedAt,
       pinnedIds: data.pinnedIds.filter(id => data.programs.some(p => p.id === id && p.stages.admission.status === 'Offer')),
       programs: data.programs.filter(p => p.stages.admission.status === 'Offer').map(p => {
-        const blank = createProgram({ ...p, priority: 'E', difficulty: 'D稳妥', difficultyCode: 'D', url: '' })
+        const blank = createProgram({ ...p, priority: 'E', difficulty: 'D1稳妥', difficultyCode: 'D1', url: '' })
         blank.stages.admission.status = 'Offer'; blank.stages.admission.offerDate = p.stages.admission.offerDate ?? ''
         const days = waitingResult(p)?.days
         return { ...blank, updatedAt: p.updatedAt, ...(typeof days === 'number' ? { offerWaitDays: days } : {}) }
@@ -137,7 +137,7 @@ export function createHandler(repo: Repository, options: Options = {}) {
       if (viewerCredential && (typeof raw.viewerEpoch !== 'string' || raw.viewerEpoch.length < 16)) throw new Error('viewer epoch')
       if (raw.detailPasswordRequired !== undefined && typeof raw.detailPasswordRequired !== 'boolean') throw new Error('access setting')
       if (raw.viewerEpoch != null && (typeof raw.viewerEpoch !== 'string' || raw.viewerEpoch.length < 16)) throw new Error('viewer epoch')
-      return { entry, doc: { version: 1, authEpoch: raw.authEpoch, credential: credentialFrom(raw.credential), data: parseBackup(raw.data), viewerCredential, viewerEpoch: typeof raw.viewerEpoch === 'string' ? raw.viewerEpoch : null, detailPasswordRequired: raw.detailPasswordRequired !== false, hiddenFields: parseHiddenFields(raw.hiddenFields) } }
+      return { entry, doc: { version: 1, authEpoch: raw.authEpoch, credential: credentialFrom(raw.credential), data: parseBackup(raw.data), viewerCredential, viewerEpoch: typeof raw.viewerEpoch === 'string' ? raw.viewerEpoch : null, detailPasswordRequired: raw.detailPasswordRequired !== false, hiddenFields: upgradeHiddenFields(raw.hiddenFields, raw.detailPolicyVersion), detailPolicyVersion: DETAIL_POLICY_VERSION } }
     } catch { throw new HttpError(503, '云端存档无法校验，已停止写入。请在 Netlify 备份数据库后检查，不要重新初始化。') }
   }
   async function authenticated(request: Request, doc: Document, role: Role = 'admin'): Promise<boolean> {
@@ -146,11 +146,11 @@ export function createHandler(repo: Repository, options: Options = {}) {
     const session = await repo.read(`sessions/${digest(token)}`)
     const value = session?.data
     // Only old administrator sessions may omit role; a detail session can never upgrade itself.
-    return object(value) && (value.role === role || role === 'admin' && value.role === undefined) && typeof value.expires === 'number' && value.expires > now() && value.epoch === (role === 'admin' ? doc.authEpoch : doc.viewerEpoch ?? doc.authEpoch)
+    return object(value) && (value.role === role || role === 'admin' && value.role === undefined) && (role === 'admin' || value.detailPolicyVersion === DETAIL_POLICY_VERSION) && typeof value.expires === 'number' && value.expires > now() && value.epoch === (role === 'admin' ? doc.authEpoch : doc.viewerEpoch ?? doc.authEpoch)
   }
   async function newSession(doc: Document, role: Role = 'admin'): Promise<string> {
     const token = randomBytes(32).toString('hex')
-    const result = await repo.write(`sessions/${digest(token)}`, { epoch: role === 'admin' ? doc.authEpoch : doc.viewerEpoch ?? doc.authEpoch, expires: now() + SESSION_MS, role } satisfies Session, null)
+    const result = await repo.write(`sessions/${digest(token)}`, { epoch: role === 'admin' ? doc.authEpoch : doc.viewerEpoch ?? doc.authEpoch, expires: now() + SESSION_MS, role, ...(role === 'detail' ? { detailPolicyVersion: DETAIL_POLICY_VERSION } : {}) } satisfies Session, null)
     if (!result.modified) throw new HttpError(503, '无法创建登录会话，请重试。')
     return cookieFor(token, SESSION_MS / 1000, role)
   }
@@ -214,7 +214,7 @@ export function createHandler(repo: Repository, options: Options = {}) {
         const credential = body.credential !== undefined ? credentialFrom(body.credential) : await makeCredential(passwordFrom(body.password))
         const viewerCredential = body.viewerCredential === undefined || body.viewerCredential === null ? null : credentialFrom(body.viewerCredential)
         if (viewerCredential && equal(viewerCredential.hash, credential.hash) && viewerCredential.salt === credential.salt) throw new HttpError(400, '查看密码必须独立于管理员密码。')
-        const doc: Document = { version: 1, data, credential, authEpoch: randomUUID(), viewerCredential, viewerEpoch: viewerCredential ? randomUUID() : null, detailPasswordRequired: true }
+        const doc: Document = { version: 1, data, credential, authEpoch: randomUUID(), viewerCredential, viewerEpoch: viewerCredential ? randomUUID() : null, detailPasswordRequired: true, detailPolicyVersion: DETAIL_POLICY_VERSION }
         const result = await repo.write(PLANNER_KEY, doc, null)
         if (!result.modified || !result.etag) throw new HttpError(409, '另一页面已初始化云端，请刷新并登录；未覆盖已有数据。')
         // If session creation fails the database still exists; a normal login can recover safely.

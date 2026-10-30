@@ -5,6 +5,7 @@ import { localDate } from '../lib/dates'
 import { moveWaiting, selectWaiting, WAITING_SOURCES, waitingPrograms, waitingResult } from '../lib/waiting'
 import { currentLocale, Localized, tf, tr } from '../lib/i18n'
 import { Modal } from './Modal'
+import { CollapseBody, usePanelCollapse } from './PanelCollapse'
 import { PopupNotice } from './PopupNotice'
 import { MarqueeText } from './MarqueeText'
 import { useNarrowLayout } from '../hooks/useNarrowLayout'
@@ -32,11 +33,13 @@ export function WaitingLabel({ program, today }: { program: Program; today?: str
 interface WaitingProps { data: AppData; onSave: (data: AppData, businessChange?: boolean) => boolean | Promise<boolean>; readOnly?: boolean; disabled?: boolean }
 export function WaitingPanel(props: WaitingProps) {
   const narrow = useNarrowLayout(), [open, setOpen] = useState(false), [busy, setBusy] = useState(false)
+  const collapse = usePanelCollapse('美好即将抵达......')
   if (!narrow) return <WaitingRecords {...props} />
-  return <Localized><section className="panel waiting-panel waiting-entry"><button className="waiting-entry-button" onClick={() => setOpen(true)}><strong>美好即将抵达......</strong><span>{tf('查看 {0} 个项目的等待时间', [waitingPrograms(props.data).length])}</span></button>{open && <Modal title="美好即将抵达......" wide onClose={() => { if (!busy) setOpen(false) }}><div className="waiting-dialog"><WaitingRecords {...props} embedded onBusyChange={setBusy} /></div></Modal>}</section></Localized>
+  return <Localized><section className="panel waiting-panel waiting-entry"><div className="section-heading"><h2>美好即将抵达......</h2>{collapse.toggle}</div><CollapseBody {...collapse}><button className="waiting-entry-button" onClick={() => setOpen(true)}><strong>美好即将抵达......</strong><span>{tf('查看 {0} 个项目的等待时间', [waitingPrograms(props.data).length])}</span></button></CollapseBody>{open && <Modal title="美好即将抵达......" wide onClose={() => { if (!busy) setOpen(false) }}><div className="waiting-dialog"><WaitingRecords {...props} embedded onBusyChange={setBusy} /></div></Modal>}</section></Localized>
 }
 
 function WaitingRecords({ data, onSave, readOnly = false, disabled = false, onBusyChange, embedded = false }: WaitingProps & { onBusyChange?: (busy: boolean) => void; embedded?: boolean }) {
+  const collapse = usePanelCollapse('美好即将抵达......')
   const today = useToday()
   const [configure, setConfigure] = useState(false), [id, setId] = useState(''), [source, setSource] = useState<WaitingSource | ''>('')
   const [saving, setSaving] = useState(false), [error, setError] = useState('')
@@ -91,7 +94,7 @@ function WaitingRecords({ data, onSave, readOnly = false, disabled = false, onBu
     catch (failure) { setError(failure instanceof Error ? failure.message : '等待设置保存失败。') }
     finally { setSaving(false) }
   }
-     return <Localized><section className="panel waiting-panel" aria-labelledby={embedded ? undefined : 'waiting-heading'} aria-label={embedded ? tr('美好即将抵达......') : undefined}><div className="section-heading">{!embedded && <h2 id="waiting-heading">美好即将抵达......</h2>}{!readOnly && <div className="waiting-actions">{editingOrder ? <><button className="button small" disabled={disabled || saving} onClick={() => { endDrag(); setEditingOrder(false) }}>取消排序</button><button className="button small primary" disabled={disabled || saving || grabbed !== null} onClick={() => void saveOrder()}>保存项目顺序</button></> : <><button className="button small" disabled={disabled || saving || tracked.length < 2} onClick={() => { setOrder(ids); setEditingOrder(true); setError('') }}>编辑项目顺序</button><button className="button small" disabled={disabled || saving || !candidates.length} onClick={() => { choose(candidates[0]); setConfigure(true) }}>新建等待记录表</button></>}</div>}</div>
+     return <Localized><section className="panel waiting-panel" aria-labelledby={embedded ? undefined : 'waiting-heading'} aria-label={embedded ? tr('美好即将抵达......') : undefined}>{!embedded && <div className="section-heading"><h2 id="waiting-heading">美好即将抵达......</h2>{collapse.toggle}</div>}<CollapseBody id={collapse.id} collapsed={!embedded && collapse.collapsed}><div className="section-heading">{!readOnly && <div className="waiting-actions">{editingOrder ? <><button className="button small" disabled={disabled || saving} onClick={() => { endDrag(); setEditingOrder(false) }}>取消排序</button><button className="button small primary" disabled={disabled || saving || grabbed !== null} onClick={() => void saveOrder()}>保存项目顺序</button></> : <><button className="button small" disabled={disabled || saving || tracked.length < 2} onClick={() => { setOrder(ids); setEditingOrder(true); setError('') }}>编辑项目顺序</button><button className="button small" disabled={disabled || saving || !candidates.length} onClick={() => { choose(candidates[0]); setConfigure(true) }}>新建等待记录表</button></>}</div>}</div>
     <p className="field-hint">按每个专业选定环节的日期计时；Offer 后冻结，拒信不显示。</p>
     {editingOrder && <p className="field-hint" role="status">拖动排序手柄，或聚焦手柄使用方向键、Home／End；保存后生效，取消不修改。</p>}
     {error && !configure && <PopupNotice text={error} onClose={() => setError('')} />}
@@ -118,6 +121,7 @@ function WaitingRecords({ data, onSave, readOnly = false, disabled = false, onBu
         <strong className="waiting-name"><MarqueeText focusable text={`${program.school} · ${currentLocale().startsWith('zh') || !program.nameEn ? program.nameZh : program.nameEn}`} /></strong><WaitingLabel program={program} today={today} /><small>{WAITING_SOURCES.find(s => s.value === program.waiting!.source)!.label} · <time>{result.start || tr('起点日期未设置')}</time>{result.offer && result.end && <> → <time>{result.end}</time></>}</small>{result.recorded && <small>结束日期为标记 Offer 当天，不代表实际录取日期。</small>}{!readOnly && <div className="waiting-actions"><button className="text-button" disabled={disabled || saving || editingOrder} aria-label={`${tr('调整等待起点')} ${program.serial}`} onClick={() => { choose(program); setConfigure(true) }}>调整等待起点</button><button className="text-button danger-quiet" disabled={disabled || saving || editingOrder} aria-label={tf('删除项目计时 {0}', [program.serial])} onClick={() => { setDeleting(program); setError('') }}>删除项目计时</button></div>}</article>
     })}</div> : <p className="waiting-empty">尚未设置等待起点。</p>}
     {pickup && (() => { const program = tracked.find(p => p.id === pickup.id); if (!program) return null; const result = waitingResult(program, today)!; return createPortal(<Localized><article ref={floating} className={`waiting-card waiting-floating is-dragging${result.offer ? ' is-offer' : ''}`} aria-hidden="true" style={{ left: pickup.left, top: pickup.top, width: pickup.width, minHeight: pickup.height }}><span className="button small waiting-drag">↕ {tr('拖动排序')}</span><strong className="waiting-name" data-verbatim>{program.school} · {currentLocale().startsWith('zh') || !program.nameEn ? program.nameZh : program.nameEn}</strong><WaitingLabel program={program} today={today} /><small>{WAITING_SOURCES.find(s => s.value === program.waiting!.source)!.label} · {result.start || tr('起点日期未设置')}</small></article></Localized>, grid.current?.closest('dialog') ?? document.body) })()}
+    </CollapseBody>
     {configure && !readOnly && <Modal title="设置等待起点" onClose={() => { if (!saving) setConfigure(false) }}><form className="cloud-tool-form" onSubmit={event => { event.preventDefault(); void save() }}>
       <fieldset className="editor-fieldset" disabled={saving || disabled}>
         <label>选择专业<select aria-label="选择专业" value={id} onChange={event => choose(candidates.find(p => p.id === event.target.value))}>{candidates.map(p => <option data-verbatim key={p.id} value={p.id}>{p.serial}. {p.school} · {currentLocale().startsWith('zh') || !p.nameEn ? p.nameZh : p.nameEn}</option>)}</select></label>

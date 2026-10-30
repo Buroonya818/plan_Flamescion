@@ -12,6 +12,7 @@ import { defaultCustomization, DEFAULT_MATERIAL_ITEMS, DEFAULT_RECOMMENDATION_IT
 import { MarqueeText } from './MarqueeText'
 import { useDetailVisibility } from './DetailVisibilityContext'
 import { useNarrowLayout } from '../hooks/useNarrowLayout'
+import { CollapseBody, usePanelCollapse } from './PanelCollapse'
 
 function liveProgress(program: Program, customization: ReturnType<typeof useCustomization>) {
   const index = furthestStage(program, customization)
@@ -23,6 +24,7 @@ function liveProgress(program: Program, customization: ReturnType<typeof useCust
 export function ProgramTable({ programs, sortMode, filter, onSort, onClearFilter, onEdit, highlighted, pinnedIds, onPins, readOnly = false, filterResetToken = 0 }: {
   programs: Program[]; sortMode: SortMode; filter: StatusFilter | null; onSort: (value: SortMode) => void; onClearFilter: () => void; onEdit: (id: string, stage: StageKey) => void; highlighted: string | null; pinnedIds: string[]; onPins: (ids: string[]) => void; readOnly?: boolean; filterResetToken?: number
 }) {
+   const collapse = usePanelCollapse('阶段任务规划')
    const [detailId, setDetailId] = useState<string | null>(null)
    const detail = programs.find(program => program.id === detailId)
    const customization = useCustomization()
@@ -35,13 +37,14 @@ export function ProgramTable({ programs, sortMode, filter, onSort, onClearFilter
     const school = schools.includes(schoolFilter) ? schoolFilter : '', priority = !hiddenPriority && config.priority.some(t => t.id === priorityFilter) ? priorityFilter : '', difficulty = !hiddenDifficulty && config.difficulty.some(t => t.id === difficultyFilter) ? difficultyFilter : ''
     const visible = sortPrograms(filterPrograms(programs, filter).filter(p => (!school || p.school === school) && (!priority || p.priority === priority) && (!difficulty || p.difficultyCode === difficulty)), sortMode, pinnedIds, customization)
     const clear = () => { setSchoolFilter(''); setPriorityFilter(''); setDifficultyFilter(''); onClearFilter() }
-    useEffect(() => { if (highlighted) { setSchoolFilter(''); setPriorityFilter(''); setDifficultyFilter('') } }, [highlighted, filterResetToken])
+     useEffect(() => { if (highlighted) { setSchoolFilter(''); setPriorityFilter(''); setDifficultyFilter('') } }, [highlighted, filterResetToken])
+     useEffect(() => { if (highlighted || filterResetToken) collapse.expand() }, [highlighted, filterResetToken])
   return <Localized><section className="panel table-panel" id="programs" aria-labelledby="programs-heading">
-    <div className="section-heading table-heading"><div><span className="eyebrow">每一步，都离目标更近</span><h2 id="programs-heading"><Icon name="list" />阶段任务规划 <span className="count-pill">{visible.length} / {programs.length}</span></h2></div>
+    <div className="section-heading"><div><span className="eyebrow">每一步，都离目标更近</span><h2 id="programs-heading"><Icon name="list" />阶段任务规划 <span className="count-pill">{visible.length} / {programs.length}</span></h2></div>{collapse.toggle}</div>
+    <CollapseBody {...collapse}>
       <div className="program-controls"><div className="program-filters"><label>大学<select aria-label="筛选大学" disabled={hiddenSchool} value={school} onChange={e => setSchoolFilter(e.target.value)}><option value="">{hiddenSchool ? '已隐藏' : '全部大学'}</option>{schools.map(name => <option data-verbatim key={name} value={name}>{name}</option>)}</select></label>{([['priority', '优先度', priority, hiddenPriority, config.priority, setPriorityFilter], ['difficulty', '难度', difficulty, hiddenDifficulty, config.difficulty, setDifficultyFilter]] as const).map(([key, label, value, hidden, tags, set]) => <label key={key}>{label}<select aria-label={key === 'priority' ? '筛选优先度' : '筛选难度'} disabled={hidden} value={value} onChange={e => set(e.target.value)}><option value="">{hidden ? '已隐藏' : '全部'}</option>{!hidden && tags.map(tag => <option data-verbatim key={tag.id} value={tag.id}>{tag.label}</option>)}</select></label>)}</div>
         <label className="sort-label">查看顺序<select aria-label="查看顺序" value={sortMode} onChange={event => onSort(event.target.value as SortMode)}>{SORT_OPTIONS.filter(option => !(hiddenDifficulty && option.value === 'difficulty' || hiddenPriority && ['priority', 'custom'].includes(option.value))).map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
       </div>
-    </div>
     <div className="table-description"><span><Icon name="edit" size={14} />{readOnly ? '只读模式 · 点击进度查看完整信息' : '点击任意进度，安排你的下一步'}</span><span>{narrow ? '点击专业查看七个环节与完整信息' : '序号和专业固定 · 表格可横向滚动'}</span></div>
     {sortMode === 'custom' && <div className="pin-manager"><strong>自定义置顶</strong><p>{readOnly ? '管理员设置的置顶顺序；当前为只读。' : '在专业名称下点击「置顶」，用上移／下移排列。筛选不会隐藏此完整置顶列表。'}其余专业按优先度 A–E 排列。</p>
       {pinnedIds.length ? <ol className="pin-list">{pinnedIds.map((id, index) => {
@@ -78,6 +81,7 @@ export function ProgramTable({ programs, sortMode, filter, onSort, onClearFilter
       {visible.length === 0 && <div className="empty-state"><Icon name="list" size={28} /><strong>暂时没有符合条件的专业</strong><button className="button" onClick={clear}>显示全部专业</button></div>}
     </div>}
     <div className="table-footnote">难度与优先度沿用 Excel 配色；两者是选校指标，不代表申请进度。{sortMode === 'progress' && ' 当前按最远阶段排序；先比较该阶段档位，再向前比较，同值按序号。已放弃置底，拒信在其后。'}</div>
+    </CollapseBody>
     {detail && <Modal title="专业详情" onClose={() => setDetailId(null)}>
       <div className="detail-body program-detail-body"><div className="detail-school"><span className="mini-serial">{String(detail.serial).padStart(2, '0')}</span><div data-verbatim><h3>{detail.school}</h3><span className="muted">{detail.schoolCode}</span></div></div><h3 data-verbatim>{detail.nameZh}</h3><p data-verbatim className="english-detail">{detail.nameEn}</p><p className="latest-update">专业最新修改：{formatUpdatedAt(detail.updatedAt, currentLocale())}</p><div className="detail-indicators"><span>难度 {hiddenDifficulty ? tr('已隐藏') : <Indicator program={detail} type="difficulty" />}</span><span>优先度 {hiddenPriority ? tr('已隐藏') : <Indicator program={detail} type="priority" />}</span></div><p className="live-progress">{tf('当前实时进度：{0}', [liveProgress(detail, customization)])}</p>
         <div className="program-stage-list">{STAGES.map(stage => { const progress = detail.stages[stage.key]; return <button className="program-stage-button" key={stage.key} aria-label={`${tr(stage.label)}：${detail.serial} ${detail.nameZh}`} onClick={() => { setDetailId(null); onEdit(detail.id, stage.key) }}><strong>{stage.label}</strong><StatusBadge stage={stage.key} status={progress.status} /><time>{progress.date || tr('未设置日期')}</time>{progress.note && <span data-verbatim className="stage-preview-note">{progress.note}</span>}{(stage.key === 'fee' || stage.key === 'deposit') && hiddenMoney && <small>费用金额已隐藏</small>}</button> })}</div>

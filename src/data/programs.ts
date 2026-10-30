@@ -32,12 +32,17 @@ const schools: Record<string, string> = {
   UoE爱丁堡: '爱丁堡大学',
 }
 
-export const PROGRAMS: readonly ProgramInfo[] = rows.map(([schoolCode, nameZh, nameEn, priority, difficulty, url], index) => ({
+export const difficultyCode = (value: unknown) => value === 'D' ? 'D1' : value
+export const difficultyLabel = (value: unknown) => value === 'D稳妥' ? 'D1稳妥' : value
+
+export const PROGRAMS: readonly ProgramInfo[] = rows.map(([schoolCode, nameZh, nameEn, priority, originalDifficulty, url], index) => {
+  const difficulty = difficultyLabel(originalDifficulty) as string
+  return {
   id: `program-${String(index + 1).padStart(3, '0')}`,
   serial: index + 1,
   school: schools[schoolCode], schoolCode, nameZh, nameEn, priority, difficulty, url,
   difficultyCode: difficulty.match(/^[A-Z]+\d*/)?.[0] ?? '',
-}))
+}})
 
 export const PRIORITY_COLORS: Record<Priority, string> = {
   A: '#28F8C2', B: '#00B0F0', C: '#92D050', D: '#FFFF00', E: 'transparent',
@@ -45,5 +50,10 @@ export const PRIORITY_COLORS: Record<Priority, string> = {
 
 export const DIFFICULTY_COLORS: Record<string, string> = {
   A1: '#7030A0', A2: '#C00000', A3: '#FF0000', B1: '#FFC000', B2: '#FFFF00', B3: '#FFFF00',
-  C0: '#92D050', C1: '#92D050', C2: '#00B050', C3: '#00B050', C4: '#00B050', D: '#00B0F0',
+  C0: '#92D050', C1: '#92D050', C2: '#00B050', C3: '#00B050', C4: '#00B050', D1: '#00B0F0', D2: '#66CFE3', D3: '#C3EDF5',
+}
+
+export const DIFFICULTY_LABELS: Record<string, string> = {
+  ...Object.fromEntries(PROGRAMS.map(program => [program.difficultyCode, program.difficulty])),
+  D1: 'D1稳妥', D2: 'D2稳妥偏保', D3: 'D3保底',
 }

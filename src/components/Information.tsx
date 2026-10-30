@@ -4,6 +4,7 @@ import { ADMIN_GUIDE, APP_VERSION, RELEASE_NOTES } from '../data/information'
 import { LanguageSelector, Localized } from '../lib/i18n'
 import { Modal } from './Modal'
 import { USER_MANUAL } from '../data/userManual'
+import { AuthorFooter } from './AuthorFooter'
 
 const ManualContext = createContext<{ open: () => void; inline: number; register: () => () => void } | null>(null)
 
@@ -27,8 +28,9 @@ export function UserManual({ onClose }: { onClose: () => void }) {
       <p className="information-intro">这份说明书介绍查看、分享与日常功能；编辑管理操作请由存档所有者参阅独立说明。阅读不会修改存档或授予访问权限。</p>
       <nav className="guide-navigation" aria-label="说明书目录">{USER_MANUAL.map(section => <button type="button" className="button small" key={section.id} onClick={() => document.getElementById(`manual-${section.id}`)?.scrollIntoView({ block: 'start' })}>{section.title}</button>)}</nav>
       {USER_MANUAL.map(section => <section className="guide-section" id={`manual-${section.id}`} key={section.id} aria-labelledby={`manual-heading-${section.id}`}>
-        <h3 id={`manual-heading-${section.id}`}>{section.title}</h3><ul>{section.paragraphs.map(text => <li key={text}>{text}</li>)}</ul>
+        <h3 id={`manual-heading-${section.id}`}>{section.title}</h3>{section.id === 'start' && <blockquote className="manual-quotation"><p>当执拗的黑暗填满长夜的时候，它或许是在等待一颗划破自己的流星。</p><cite>——琪亚娜·卡斯兰娜</cite></blockquote>}<ul>{section.paragraphs.map(text => <li key={text}>{text}</li>)}</ul>
       </section>)}
+      <AuthorFooter />
     </div>
     <div className="modal-footer"><span /><button type="button" className="button" onClick={onClose}>关闭</button></div>
   </Modal>

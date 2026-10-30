@@ -1,4 +1,4 @@
-import { DIFFICULTY_COLORS, PRIORITY_COLORS, PROGRAMS } from '../data/programs'
+import { difficultyCode, difficultyLabel, DIFFICULTY_COLORS, DIFFICULTY_LABELS, PRIORITY_COLORS } from '../data/programs'
 import { applicationStatus, GLOBAL_TASKS, LEGACY_APPLICATION_OPTIONS, LEGACY_PS_OPTIONS, materialStatus, STAGES } from '../data/stages'
 import type { AppData, Customization, GlobalKey, StatusOption, Tag } from '../types'
 
@@ -10,7 +10,7 @@ export const materialItems = (config?: Customization) => config?.materialItems ?
 export function defaultCustomization(): Customization {
   return {
     priority: Object.entries(PRIORITY_COLORS).map(([id, color]) => ({ id, label: id, color })),
-    difficulty: Object.entries(DIFFICULTY_COLORS).map(([id, color]) => ({ id, label: PROGRAMS.find(p => p.difficultyCode === id)!.difficulty, color })),
+    difficulty: Object.entries(DIFFICULTY_COLORS).map(([id, color]) => ({ id, label: DIFFICULTY_LABELS[id], color })),
     stages: Object.fromEntries(STAGES.map(s => [s.key, s.options.map(o => ({ ...o }))])) as Customization['stages'],
     globals: Object.fromEntries(GLOBAL_TASKS.map(g => [g.key, [
       { value: 'false', label: '未完成', tone: 'gray', advances: false, complete: false },
@@ -76,10 +76,17 @@ export function parseCustomization(raw: unknown): Customization {
         return builtIn ? { ...option, value: status, advances: builtIn.advances } : option
       }), base)
     }
-    return options(value, base)
+    const parsed = options(value, base)
+    return key === 'admission' ? parsed.map(option => option.value === '等待中' && option.tone === 'gray' && option.color === undefined ? { ...option, tone: 'purple' as const } : option) : parsed
+  }
+  let difficulty = raw.difficulty
+  if (Array.isArray(difficulty) && difficulty.some(t => object(t) && t.id === 'D')) {
+    const migrated: unknown[] = difficulty.map(t => object(t) ? { ...t, id: difficultyCode(t.id), label: difficultyLabel(t.label) } : t)
+    for (const tag of defaults.difficulty.filter(t => ['D2', 'D3'].includes(t.id))) if (!migrated.some(t => object(t) && t.id === tag.id)) migrated.push(tag)
+    difficulty = migrated
   }
   return {
-    priority: tags(raw.priority, defaults.priority), difficulty: tags(raw.difficulty, defaults.difficulty),
+    priority: tags(raw.priority, defaults.priority), difficulty: tags(difficulty, defaults.difficulty),
     stages: Object.fromEntries(STAGES.map(s => [s.key, stageOptions(s.key, s.options)])) as Customization['stages'],
     globals: Object.fromEntries(GLOBAL_TASKS.map(g => [g.key, options((raw.globals as Record<string, unknown>)[g.key], defaults.globals[g.key])])) as Customization['globals'],
     ...(raw.recommendationItems !== undefined ? { recommendationItems: [...raw.recommendationItems as string[]] } : {}),
@@ -88,6 +95,7 @@ export function parseCustomization(raw: unknown): Customization {
 }
 
 export function programInfo(raw: Record<string, unknown>, config: Customization) {
+  raw = { ...raw, difficultyCode: difficultyCode(raw.difficultyCode), difficulty: difficultyLabel(raw.difficulty) }
   if (!id(raw.id) || !Number.isSafeInteger(raw.serial) || (raw.serial as number) < 1 || (raw.serial as number) > 1_000_000 || !text(raw.school, 200) || !text(raw.schoolCode, 100) || !text(raw.nameZh, 500) || typeof raw.nameEn !== 'string' || raw.nameEn.length > 500 || typeof raw.url !== 'string' || raw.url.length > 2000) throw new Error('专业基础信息无效。')
   if (raw.url) { try { if (!['https:', 'http:'].includes(new URL(raw.url).protocol)) throw new Error() } catch { throw new Error('官网链接必须是 HTTP 或 HTTPS 地址，或留空。') } }
   if (!config.priority.some(t => t.id === raw.priority) || !config.difficulty.some(t => t.id === raw.difficultyCode) || typeof raw.difficulty !== 'string' || raw.difficulty.length > 120) throw new Error('专业引用了未知指标标签。')

@@ -1,10 +1,11 @@
-import { PROGRAMS } from '../data/programs'
+import { difficultyCode, difficultyLabel, PROGRAMS } from '../data/programs'
 import { applicationStatus, CURRENCIES, GLOBAL_TASKS, materialStatus, SORT_OPTIONS, STAGES } from '../data/stages'
 import { STAGE_KEYS } from '../types'
 import type { AppData, Customization, Money, Program, ProgramInfo, Progress, SortMode, StageKey, StatusFilter, Task } from '../types'
 import { materialItems, parseCustomization, programInfo, recommendationItems } from './customization'
 import { isDate, localDate } from './dates'
 import { parseWaiting, settleWaiting } from './waiting'
+import { parsePreparation } from './preparation'
 export { isDate, localDate } from './dates'
 
 export const STORAGE_KEY = 'flamescion.applications.v1'
@@ -119,7 +120,15 @@ export function updateProgress(data: AppData, id: string, stage: StageKey, progr
   const target = data.programs.find(program => program.id === id)!
   if (JSON.stringify(target.stages[stage]) === JSON.stringify(progress)) return data
   const updatedAt = new Date().toISOString()
-  return { ...data, updatedAt, programs: data.programs.map(program => program.id === id ? settleWaiting({ ...program, updatedAt, stages: { ...program.stages, [stage]: structuredClone(progress) } }, program) : program) }
+  return { ...data, updatedAt, programs: data.programs.map(program => {
+    if (program.id !== id) return program
+    const stages = { ...program.stages, [stage]: structuredClone(progress) }
+    if (stage === 'fee' && progress.status === '已缴费' && program.stages.fee.status !== '已缴费') {
+      if ([null, '未开始', '填表完成'].includes(stages.application.status)) stages.application = { ...stages.application, status: '已递交' }
+      if (stages.admission.status === null) stages.admission = { ...stages.admission, status: '等待中' }
+    }
+    return settleWaiting({ ...program, updatedAt, stages }, program)
+  }) }
 }
 
 export function movePin(ids: readonly string[], id: string, delta: -1 | 1): string[] {
@@ -211,7 +220,8 @@ export function parseBackup(input: unknown, publicProjection = false, hiddenMone
     if (serials.has(seed.serial)) throw new Error('专业序号重复。')
     serials.add(seed.serial)
     for (const key of v2 ? [] : Object.keys(seed) as (keyof typeof seed)[]) {
-      if (raw[key] !== seed[key]) throw new Error(`专业 ${seed.serial} 的基础信息与原始数据不一致。`)
+      const value = key === 'difficultyCode' ? difficultyCode(raw[key]) : key === 'difficulty' ? difficultyLabel(raw[key]) : raw[key]
+      if (value !== seed[key]) throw new Error(`专业 ${seed.serial} 的基础信息与原始数据不一致。`)
     }
     if (!isObject(raw.stages)) throw new Error(`专业 ${seed.serial} 缺少进度数据。`)
     const stages = {} as Program['stages']
@@ -261,7 +271,8 @@ export function parseBackup(input: unknown, publicProjection = false, hiddenMone
   }
   const waitingOrder = input.waitingOrder
   if (waitingOrder !== undefined && (!Array.isArray(waitingOrder) || waitingOrder.some(id => typeof id !== 'string' || !ids.has(id)) || new Set(waitingOrder).size !== waitingOrder.length)) throw new Error('等待排序包含未知或重复的专业 ID。')
-  return { schemaVersion: v2 ? 2 : 1, programs: v2 ? programs : PROGRAMS.map(seed => byId.get(seed.id) ?? createProgram(seed)), globals, sortMode, pinnedIds: [...pinnedIds], updatedAt: parseUpdatedAt(input.updatedAt), ...(customization ? { customization } : {}), ...(schools ? { schools } : {}), ...(waitingOrder !== undefined ? { waitingOrder: [...waitingOrder as string[]] } : {}) }
+   const preparation = parsePreparation(input.preparation)
+   return { schemaVersion: v2 ? 2 : 1, programs: v2 ? programs : PROGRAMS.map(seed => byId.get(seed.id) ?? createProgram(seed)), globals, sortMode, pinnedIds: [...pinnedIds], updatedAt: parseUpdatedAt(input.updatedAt), ...(customization ? { customization } : {}), ...(schools ? { schools } : {}), ...(waitingOrder !== undefined ? { waitingOrder: [...waitingOrder as string[]] } : {}), ...(preparation ? { preparation } : {}) }
 }
 
 export interface LoadResult { data: AppData; error: string; raw: string | null }

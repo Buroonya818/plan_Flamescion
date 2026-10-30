@@ -51,6 +51,7 @@ describe('account initialization and isolation', () => {
     const b = await active(), account = await b.login(), admin = await b.mode(account)
     const read = await (await call(b.handler, 'data', 'GET', undefined, admin)).json()
     read.data.programs[0].stages.fee.status = '已缴费'; read.data.programs[0].stages.fee.money.actual = 8765.43
+    read.data.preparation = { items: { passport: { status: 'ready', date: '', note: 'private-preparation-account' } }, selectedExams: ['ielts'], exams: [{ id: 'one', type: 'ielts', variant: 'ielts', date: '2026-01-01', resultDate: '', scores: { total: 7.5 }, note: 'private-exam-account' }] }
     expect((await call(b.handler, 'save', 'PUT', read, admin)).status).toBe(200)
     const before = await (await call(b.handler, 'data', 'GET', undefined, admin)).json()
     for (const action of ['data', 'share-data&publicUser=Kiana']) {
@@ -58,6 +59,8 @@ describe('account initialization and isolation', () => {
       expect(response.detailVisibility.hiddenFields).toContain('money')
       expect(response.data.programs[0].stages.fee.money).toBeNull()
       expect(JSON.stringify(response)).not.toContain('8765.43')
+      expect(response.data).not.toHaveProperty('preparation')
+      expect(response.data.programs[0].stages.ps.note).toBe('')
     }
     expect((await (await call(b.handler, 'share-data&publicUser=test')).json()).data.programs[0].stages.fee.money).toBeNull()
     expect(await (await call(b.handler, 'data', 'GET', undefined, admin)).json()).toEqual(before)
@@ -68,6 +71,16 @@ describe('account initialization and isolation', () => {
     expect(legacy.detailVisibility.hiddenFields).toEqual(['school'])
     expect(legacy.data.programs[0].stages.fee.money.actual).toBe(8765.43)
     expect(b.repo.entries.get(PLANNER_KEY)).toEqual(legacyBefore)
+    const current = b.repo.entries.get(PLANNER_KEY)!, old = { ...(current.data as Record<string, unknown>) }
+    delete old.detailPolicyVersion
+    await b.repo.write(PLANNER_KEY, old, current.etag)
+    const unmigrated = structuredClone(b.repo.entries.get(PLANNER_KEY))
+    const upgraded = await (await call(b.handler, 'share-data&publicUser=Kiana')).json()
+    expect(upgraded.detailVisibility.hiddenFields).toContain('preparation')
+    expect(upgraded.data).not.toHaveProperty('preparation')
+    expect(b.repo.entries.get(PLANNER_KEY)).toEqual(unmigrated)
+    const other = await (await call(b.handler, 'data', 'GET', undefined, await b.mode(await b.login('test')))).json()
+    expect(other.data).not.toHaveProperty('preparation')
   })
   it('keeps material configuration and selections private to their own account and out of Offer sharing', async () => {
     const b = await active(), kiana = await b.mode(await b.login()), other = await b.mode(await b.login('test'))

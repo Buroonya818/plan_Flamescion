@@ -59,7 +59,7 @@ try {
   assert.equal(restricted.status, 200)
   const publicView = await restricted.json()
   assert.equal(publicView.detailVisibility.restricted, true)
-  assert.deepEqual(publicView.detailVisibility.hiddenFields, ['school', 'program', 'difficulty', 'priority', 'money'])
+  assert.deepEqual(publicView.detailVisibility.hiddenFields, ['school', 'program', 'difficulty', 'priority', 'money', 'notes', 'preparation'])
   assert.equal(publicView.data.programs[0].school, '—')
   assert.equal(publicView.data.programs[0].nameZh, '—')
   assert.equal(publicView.data.programs[0].stages.fee.money, null)

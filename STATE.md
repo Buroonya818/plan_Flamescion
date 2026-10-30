@@ -2,7 +2,48 @@
 
 更新时间：2026-10-30。
 
-## 当前 Phase22 / 1.9.0：已上线并核验
+## 当前 Phase23 / 1.10.0：功能已接入，完整回归中，未提交／发布
+
+### 最新断点（优先于下方过程记录）
+
+- **发布前最终结果**：276单测／本地103（最终10.5分钟）／云端15／账号19（137浏览器）全过，build/typecheck／Function静态隔离／全部4套preview及重启／launcher13／Excel22／audit生产零漏洞通过；所有后台已结束、无子agent。新专业D1与原材料译名冲突已修，最终源码不再改。
+- 53文件已明确暂存，cached diff --check通过；索引53＋dist6文本高置信凭据／冲突／私人路径扫描无命中，排除路径0，无Pets／DOCX／环境／会话／构建产物暂存（不作绝对无秘密保证）。下一步正常commit／push test，生产基线再次确认后main快进push；尚未提交或部署。
+- 最终dist：JS index-B-Rhw_zM.js927.07kB/gzip310.78，SHA256 `430e6c5c0f7859b3270a6e2585d03eb6463ce1ebeb539303734bbc6a05f1fe0d`；CSS index-CnmIY3dh.css55.49kB，SHA256 `7bd1f4b3eb1edef4fb6ab5fda00c482a56c89d35ea69c8d999a8c784b7dcc09d`。旧vcKkRXF7不再候选。
+- verify-live --pets基线通过：正式仍1.9.0原C_JppVOW／DDxSThsv及哈希、账号保护／两模型／中德320px正常，错误0、写入0；Netlify原siteId/main/allowed保持。下一步明确暂存本轮53文件（按Git实查，不含Pets）→cached diff／秘密与排除路径扫描→commit及正常push test→再核验生产未变→main快进push→原站ready／正确commit→verify-live --match-dist --pets→6份发布记录[skip netlify]同步两分支并回test。未提交／push／部署，无待确认项。
+
+### 前期核查记录（由上方最终结果覆盖）
+
+- 用户八项功能全部已实现并接入：十币种／D1–D3迁移／安全缴费联动；16项全账号准备、多类多场版本成绩／有效期／严格可选备份；七项隐私v2及旧grant失效／原文保留；八大面板平滑折叠；四筛选同尺寸上置；手册引文／条款后作者、两份手册及五语言。package/lock1.10.0，无新依赖／素材。
+- 最新已过：276/276单测（21文件）、build/typecheck、局部15/15浏览器（含新3项、多场3记录／取消刷新／只读隐私、联动币种难度／折叠动画与reduce、五语言320px两手册）、Function独立编译／静态隔离、launcher13、Excel22、audit生产零漏洞、verify-live与smoke-accounts语法。
+- 当前候选dist：index-vcKkRXF7.js927.13kB/gzip310.80、index-CnmIY3dh.css55.49kB；hash待记。完整本地103浏览器后台`sh_18bbf5885001G0kMh3K2gs7PtB`单worker运行，等待自动完成通知，不轮询；期间不改源码／server，不并行跑其它浏览器。无子agent。
+- README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY／PLAN／docs索引已同步候选状态。verify-live清除旧版本专属分支，现核验当前版本、7隐私／成绩说明／引文／作者条款后，生产基线仍可不带match-dist读取；smoke-accounts新增护照原备注／IELTS7.5及分享去除、跨服务浏览器重启与账号隔离，尚未跑该脚本。
+- 待完成：本地完整结果→修真实失败→云端15／账号19完整浏览器→4套preview／重启（含新准备持久化）→最终hash／diff与秘密扫描／只读生产基线→test正常push→确认原1.9生产未变→main快进正常push→原Netlify ready及match-dist／pets纯GET核验→发布记录同步main/test。若源码再改，重建并相应回归。
+- 关键后续检查：旧e2e的notes默认可见／隐私项数量或作者底部预期可能仍需更新（已先更新phase22、sensitive-detail、accounts及proxy/smoke）；不以删测试解决。两手册总目录仍10/11。考试规则文档已补DALF C2=2×50、DELE C2=33.33/33.33/33.34、旧GMAT兼容0–60与典型6–51。release.status已accepted但这是源码候选，不代表实际发布。
+- Git仍test未提交；旧Pets/Fukaluosi/Texture2D/Texture2D、腰部穿模图、Pets/Xiao保持不动且不得暂存。未操作任何生产记录／密码／开关／公告。无待用户确认项，授权仍验证后直接main＋原公网。
+- 补充已执行：git fetch成功；Netlify仅白名单读取核验原siteId、main／allowed=[main]、1.9.0部署6ae41b054341c646ab76cab0 ready／commit d2abc0b保持。Git diff --check通过，52候选文本高置信凭据／冲突／私人机器路径无命中，候选排除路径0（非绝对无秘密保证，正式暂存后仍须重扫）。候选JS SHA256 `87ccbcfd05e7715502b14165f0fd0a53acde01e6f1b070241aea4a75b38db0da`，CSS `7bd1f4b3eb1edef4fb6ab5fda00c482a56c89d35ea69c8d999a8c784b7dcc09d`；源码若变这些hash不再最终。
+- 全本地后台已完成：101/103通过（11.1分钟）。2失败为真实旧引用／译名冲突：AdvancedAdmin.newProgram仍查D导致新增崩溃；phase23重复“材料进度”覆盖旧日德译名导致既有移动流程无法定位。已改新专业默认D1、删除重复译名沿用原materials词典；原断言／超时不改。所有后台已结束，无子agent；下一步定向advanced／materials／phase23复跑，再最终build／单测／完整回归。vcKkRXF7因源码修改不再最终候选。
+- 修复后advanced／materials／phase23定向14/14通过、完整276单测与build/typecheck通过；新候选JS index-B-Rhw_zM.js927.07kB/gzip310.78，CSS不变。完整云端15/15通过。账号完整18/19，唯一旧分享测试仍断言匿名备注可见，已改为页面不可见＋API note为空，保留后续查看密码解锁原文与只读断言，待完整19复跑。无后台／子agent，尚未发布。
+- 账号完整19/19复跑通过；accounts-preview（新增护照备注／IELTS7.5原文跨服务浏览器重启、分享不返准备及阶段备注、另一账号无准备）、preview／pets-preview／cloud-proxy全部通过。源码自B-Rhw_zM构建后未改。下一步最终本地103独立单worker复跑，再Function／hash／生产基线、发布记录与明确暂存扫描→test→main→原站；无后台／子agent，未提交／推送。
+
+### 本轮过程记录（下方较早未完成项以上方为准）
+
+- 用户授权八项完善、指定1.10.0、更新两本手册／README／五语言，验证后test→main→既有Production；无子agent授权，不访问或修改真实业务／密码，不发生产测试公告。用户确认录取等待中安全推进；旧隐私全部勾选但沿用保护开关／密码；备注对外隐藏、原文保留。
+- 已实现十币种及字母序／符号；D→D1旧v1／v2及目录兼容、D2／D3协调颜色，原始Excel行保持；默认等待紫色且保留明确自定义颜色；本次新改为已缴费安全推进网申／录取，不改日期备注、不回退、不在读档／导入推进历史。
+- 变更：src/types、data/{programs,stages}、lib/{customization,domain,detailAccess}、server/handler、scripts/verify-excel.py；新增lib/upgrades.test.ts、docs/EXAM_RULES.md。已实查Git：test、未提交／push／部署，旧未跟踪Pets不动。应用版本仍1.9.0，待完成整体再升1.10.0。
+- 已执行：typecheck通过、upgrades定向5/5、uv离线Excel22核对通过；完整测试尚未执行，detailAccess.test中D占位旧预期待更新。考试官方研究已记录来源／日期，DALF C2、DELE C2、旧GMAT精确分项尚待核实，不能假称已验证。
+- 下一步：完成考试范围核实，新增可选preparation严格schema／多场成绩／有效期及旧备份兼容，再落实隐私策略版本／旧选择全选一次／旧查看授权失效、备注及准备边界投影。接着准备手机窗口、折叠动画、筛选、引用／署名／五语言／两手册／版本；有依据精简测试，完整回归及原站发布。
+- 尚未完成：除上述基础逻辑外其余Phase23功能／文档／完整验证／发布。材料为每账号全局清单，不上传证件。无剩余待用户确认项；无活跃后台／子agent。
+- 新增data/preparation.ts、lib/preparation.ts及单测：16项材料、12类考试／版本与等级量表、多场记录、严格日期／范围／步长／原子导入、可选旧档兼容、公历有效期（TOPIK公布日／永久证书／90天提醒）；serverStamped已纳入准备修改且不改专业时间。DALF／DELE C2及旧GMAT官方范围补核写入EXAM_RULES。
+- 已编写隐私策略v2：旧选择全选一次、沿用开关／密码，未来当前版本选择可保留；server handler／accounts读边界统一升级，旧detail会话缺策略版本失效、admin保持；本地grant含策略版本。备注全阶段及材料／考试备注独立去除、preparation整项可移除，原文不变。ViewerPassword新增两项及检查提示。服务端旧会话／开关／CAS定向验证仍待新增。
+- 最新typecheck通过；preparation／upgrades／detailAccess三文件43/43定向通过。UI准备／折叠等尚未实现，完整测试尚未跑，发布仍未开始。下一步实现准备编辑与手机窗口，并补隐私服务端迁移回归；不声称整体已完成。
+- 已接入PreparationPanel（单项状态／日期／备注、考试多选多场／版本确认／原报告范围、取消与失败草稿、并发准备变更拦截、只读、手机独立滚动窗口）；PanelCollapse统一平滑grid高度／淡入、aria与inert／键盘／减少动态，总览／日历／等待／汇总／任务／费用／全局／准备已接入，任务定位自动展开。四筛选同尺寸上置，作者仅说明书条款后、引文样式已加。尚待实际浏览器验证。
+- 两份网页手册及phase23五语言词典已补，新版本package/lock为1.10.0。完整单测首轮3项旧预期（EUR已合法、notes已合法、旧隐私选择升级）已修；最新276项275通过，唯一失败为最新release.status仍testing（非预发布版本要求accepted），应在正式验收就绪后改accepted再最终回归，不删除或放宽此断言。typecheck通过；服务端旧隐私／旧grant失效与不重写原文新用例已通过。
+- 测试精简：32个隐私组合case合为一个矩阵，实际检查128组合，未减安全断言；新增preparation测试4项、upgrades5项与phase23浏览器3个综合用例。下一步先运行phase23浏览器定位真实UI问题，再同步旧e2e作者／隐私／脚本预期、README及发布文档。未提交／push／部署，无活跃后台／子agent。
+- 新功能浏览器首轮2/3通过，护照只读备注的包裹label在textarea已有原文时exact匹配失败，已补显式aria-label，未放宽测试。复跑phase23＋phase22＋sensitive-detail共15/15通过：多类型3场成绩、取消／刷新／原文保护、联动／10币种／D1–D3、折叠动画与减少动态、五语言320px／两手册／作者仅条款后全部通过。已看护照窗口和德语320px手册截图。
+- 已同步旧e2e作者位置、7隐私项及账号／代理脚本预期；server/accounts原安全用例加入preparation账号隔离与旧策略只读升级不回写。cloud.parseSnapshot补受限备注／准备响应拒读。release状态已按正常非预发布1.10.0改accepted，待最终全套验证；没有发布到公网，不能把版本说明标记当作上线证据。
+- 最新完整276/276单测（21文件）、build/typecheck通过。当前候选JS index-vcKkRXF7.js927.13kB/gzip310.80，CSS index-CnmIY3dh.css55.49kB；未记hash，后续如改源码须重建。全本地103浏览器已后台运行`sh_18bbf5885001G0kMh3K2gs7PtB`（单worker，等待完成通知、不轮询）；运行期间不改src/server源码、不并行开其它浏览器。当前可完善README／验收／部署记录和独立验证脚本。
+
+## Phase22 / 1.9.0：已上线并核验（历史）
 
 - 六项功能、两本网页手册、五语言与README均完成，无新增依赖或素材。应用`d2abc0b`已先test再main正常推送，Production `6ae41b054341c646ab76cab0` published ready，commit=`d2abc0bcdce3a02d65df553c4693de8926720555`；原siteId／main／production／allowed保持。
 - 最终297单测、本地100／云端15／账号19浏览器（134项）、全部预览／跨服务与浏览器重启、build/typecheck／Function静态隔离／launcher13／Excel22／audit生产零漏洞全部通过。费用282CNY重启持久化与分享NULL投影已实测；上线JS/CSS与下方C_JppVOW／DDxSThsv最终哈希一致。

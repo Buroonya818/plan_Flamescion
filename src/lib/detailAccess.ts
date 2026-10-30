@@ -1,16 +1,23 @@
 import type { AppData } from '../types'
 import { configFor, defaultCustomization, extended } from './customization'
 
-export const SENSITIVE_FIELDS = ['school', 'program', 'difficulty', 'priority', 'money'] as const
+export const DETAIL_POLICY_VERSION = 2
+export const SENSITIVE_FIELDS = ['school', 'program', 'difficulty', 'priority', 'money', 'notes', 'preparation'] as const
 export type SensitiveField = typeof SENSITIVE_FIELDS[number]
 export interface DetailVisibility { restricted: boolean; hiddenFields: SensitiveField[] }
 export const FULL_DETAIL: DetailVisibility = { restricted: false, hiddenFields: [] }
 
-/** Missing settings protect every field; existing explicit selections remain unchanged. */
+/** Validate explicit current selections separately from the one-time policy upgrade. */
 export function parseHiddenFields(value: unknown): SensitiveField[] {
   if (value === undefined) return [...SENSITIVE_FIELDS]
   if (!Array.isArray(value) || value.some(field => !SENSITIVE_FIELDS.includes(field)) || new Set(value).size !== value.length) throw new Error('敏感信息选项无效。')
   return SENSITIVE_FIELDS.filter(field => value.includes(field))
+}
+
+export function upgradeHiddenFields(value: unknown, version: unknown): SensitiveField[] {
+  const fields = parseHiddenFields(value)
+  if (version !== undefined && version !== 1 && version !== DETAIL_POLICY_VERSION) throw new Error('敏感信息选项无效。')
+  return version === DETAIL_POLICY_VERSION ? fields : [...SENSITIVE_FIELDS]
 }
 
 /** Shared read-only projection; never mutate or save it over the private archive. */
@@ -27,10 +34,15 @@ export function restrictedDetail(data: AppData, fields: SensitiveField[]): AppDa
     ...(hidden.has('school') ? { school: '—', schoolCode: '—' } : {}),
     ...(hidden.has('program') ? { nameZh: '—', nameEn: '' } : {}),
     ...(hidden.has('school') || hidden.has('program') ? { url: '' } : {}),
-    ...(hidden.has('difficulty') ? { difficultyCode: 'D', difficulty: defaults.difficulty.find(t => t.id === 'D')!.label } : {}),
+    ...(hidden.has('difficulty') ? { difficultyCode: 'D1', difficulty: defaults.difficulty.find(t => t.id === 'D1')!.label } : {}),
     ...(hidden.has('priority') ? { priority: 'E' } : {}),
-    ...(hidden.has('money') ? { stages: { ...p.stages, fee: { ...p.stages.fee, money: null }, deposit: { ...p.stages.deposit, money: null } } } : {}),
+    stages: Object.fromEntries(Object.entries(p.stages).map(([key, progress]) => [key, { ...progress, ...(hidden.has('notes') ? { note: '' } : {}), ...(hidden.has('money') && ['fee', 'deposit'].includes(key) ? { money: null } : {}) }])) as typeof p.stages,
   }))
+  if (hidden.has('preparation')) delete next.preparation
+  else if (hidden.has('notes') && next.preparation) {
+    next.preparation.items = Object.fromEntries(Object.entries(next.preparation.items).map(([key, item]) => [key, { ...item, note: '' }]))
+    next.preparation.exams = next.preparation.exams.map(exam => ({ ...exam, note: '' }))
+  }
   next.pinnedIds = next.pinnedIds.map(id => ids.get(id)!)
   if (next.waitingOrder) next.waitingOrder = next.waitingOrder.map(id => ids.get(id)!)
   // The catalog can contain empty schools not represented by any program.

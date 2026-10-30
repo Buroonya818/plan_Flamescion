@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createElement } from 'react'
 import { PasswordInput } from '../components/PasswordInput'
 import { setLocale } from './i18n'
+import { SENSITIVE_FIELDS } from './detailAccess'
 
 describe('local detail protection and password controls', () => {
   it('keeps missing legacy settings protected and accepts only explicit boolean settings', () => {
@@ -11,10 +12,13 @@ describe('local detail protection and password controls', () => {
     expect(detailPasswordRequired({ getItem: key => key === DETAIL_ACCESS_KEY ? '{"version":1,"passwordRequired":false}' : null })).toBe(false)
     for (const raw of ['false', '{}', '{"version":1,"passwordRequired":"false"}', '{bad']) expect(() => detailPasswordRequired({ getItem: () => raw })).toThrow()
   })
-  it('validates all four local visibility options and retains safe defaults for older settings', () => {
-    expect(localHiddenFields({ getItem: () => null })).toEqual(['school', 'program', 'difficulty', 'priority', 'money'])
-    expect(localHiddenFields({ getItem: () => '{"version":1,"passwordRequired":true,"hiddenFields":["program"]}' })).toEqual(['program'])
-    for (const hiddenFields of [null, ['notes'], ['school', 'school']]) {
+  it('upgrades old selections to all fields, retains current explicit choices and preserves disabled protection', () => {
+    expect(localHiddenFields({ getItem: () => null })).toEqual(SENSITIVE_FIELDS)
+    const old = { getItem: () => '{"version":1,"passwordRequired":false,"hiddenFields":["program"]}' }
+    expect(localHiddenFields(old)).toEqual(SENSITIVE_FIELDS)
+    expect(detailPasswordRequired(old)).toBe(false)
+    expect(localHiddenFields({ getItem: () => '{"version":1,"policyVersion":2,"passwordRequired":true,"hiddenFields":["program"]}' })).toEqual(['program'])
+    for (const hiddenFields of [null, ['unknown'], ['school', 'school']]) {
       const storage = { getItem: () => JSON.stringify({ version: 1, passwordRequired: false, hiddenFields }) }
       expect(() => localHiddenFields(storage)).toThrow()
       expect(() => detailPasswordRequired(storage)).toThrow()

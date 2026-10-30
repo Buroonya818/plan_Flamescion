@@ -1,7 +1,7 @@
 export const STAGE_KEYS = ['ps', 'application', 'fee', 'recommendation', 'admission', 'decision', 'deposit'] as const
 export type StageKey = typeof STAGE_KEYS[number]
 export type Tone = 'gray' | 'darkgray' | 'orange' | 'purple' | 'green' | 'yellow' | 'blue' | 'red'
-export type Currency = 'CNY' | 'HKD' | 'SGD' | 'GBP' | 'USD'
+export type Currency = 'AUD' | 'CNY' | 'EUR' | 'GBP' | 'HKD' | 'JPY' | 'KRW' | 'MOP' | 'SGD' | 'USD'
 export type SortMode = 'serial' | 'priority' | 'difficulty' | 'progress' | 'custom'
 export type ViewMode = 'detail' | 'large' | 'admin'
 export type Priority = string
@@ -58,7 +58,14 @@ export interface AppData {
   customization?: Customization
   schools?: SchoolInfo[]
   waitingOrder?: string[]
+  preparation?: Preparation
 }
+
+export type PreparationStatus = 'unset' | 'working' | 'ready' | 'na'
+export interface PreparationItem { status: PreparationStatus; date: string; note: string }
+export type ExamType = 'ielts' | 'toefl' | 'det' | 'pte' | 'jlpt' | 'testdaf' | 'delf-dalf' | 'dele' | 'topik' | 'gre' | 'gmat' | 'gmat-focus'
+export interface ExamSitting { id: string; type: ExamType; variant: string; date: string; resultDate: string; scores: Record<string, number | null>; note: string }
+export interface Preparation { items: Record<string, PreparationItem>; selectedExams: ExamType[]; exams: ExamSitting[] }
 
 export interface SchoolInfo { name: string; code: string }
 

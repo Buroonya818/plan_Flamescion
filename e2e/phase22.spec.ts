@@ -70,7 +70,7 @@ test('school, priority and difficulty filters combine left of sorting without ch
   await expect(page.getByTestId('row-program-001').getByRole('button', { name: /^网申进度/ })).toContainText('填表完成')
 })
 
-test('320px mobile waiting entry and compact program buttons open full stage details, preserve access and show the author in every mode', async ({ page }) => {
+test('320px mobile waiting entry and compact program buttons open full stage details and preserve access', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 }); await seed(page)
   const errors: string[] = []; page.on('pageerror', e => errors.push(e.message))
   await expect(page.locator('tbody')).toHaveCount(0)
@@ -87,14 +87,14 @@ test('320px mobile waiting entry and compact program buttons open full stage det
   await expect(page.getByRole('dialog').getByRole('button', { name: '填表完成', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('dialog').getByRole('button', { name: '已递交', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: '保存', exact: true }).click()
-  await expect(page.locator('.author-footer')).toHaveText('作者：CarlosJoe')
+  await expect(page.locator('.author-footer')).toHaveCount(0)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.screenshot({ path: 'test-results/phase22-mobile-cards.png' })
   await page.getByRole('button', { name: '管理员登出', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: '返回主页', exact: true }).click()
-  await expect(page.locator('.author-footer')).toHaveText('作者：CarlosJoe')
+  await expect(page.locator('.author-footer')).toHaveCount(0)
   await page.getByRole('button', { name: '录取模式', exact: false }).click()
-  await expect(page.locator('.author-footer')).toHaveText('作者：CarlosJoe')
+  await expect(page.locator('.author-footer')).toHaveCount(0)
   expect(errors).toEqual([])
 })
 
@@ -127,7 +127,6 @@ test('five-language mobile cost controls, filters, stage details and waiting ent
     if (locale === 'en' || locale === 'de') {
       expect(await page.locator('.expense-panel').innerText()).not.toMatch(/[\u3400-\u9fff]/)
       expect(await page.locator('.live-progress').first().innerText()).not.toMatch(/[\u3400-\u9fff]/)
-      expect(await page.locator('.author-footer').innerText()).not.toMatch(/[\u3400-\u9fff]/)
     }
     await page.getByTestId('mobile-program-001').locator('.mobile-program-button').click()
     const detail = page.getByRole('dialog')

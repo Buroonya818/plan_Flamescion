@@ -46,6 +46,8 @@ for serial, (actual, (expected, colors)) in enumerate(zip(rows, records), 1):
         assert actual[5] == expected["G"], (serial, "Excel official link")
     assert priority_colors[actual[3]] == colors["C"], (serial, "priority color")
     code = re.match(r"[A-Z]+\d*", actual[4])[0]
+    if code == "D":
+        code = "D1"  # User-authorized 1.10.0 label/code migration, original Excel and fill preserved.
     assert difficulty_colors[code] == colors["D"], (serial, "difficulty color")
 
 print(f"PASS: all {len(rows)} original serials, school codes, Chinese/English names, priorities, difficulties and links match.")

@@ -168,7 +168,7 @@ describe('备份与持久化安全', () => {
     if (kind === '错误状态') data.programs[0].stages.ps.status = '已递交'
     if (kind === '非法日期') data.programs[0].stages.ps.date = '2026-02-30'
     if (kind === '负数金额') data.programs[0].stages.fee.money!.actual = -2
-    if (kind === '非法币种') Object.assign(data.programs[0].stages.fee.money!, { actualCurrency: 'EUR' })
+    if (kind === '非法币种') Object.assign(data.programs[0].stages.fee.money!, { actualCurrency: 'INVALID' })
     if (kind === '错误全局任务') Object.assign(data.globals, { housing: 'true' })
     if (kind === '付费缺金额') data.programs[0].stages.deposit.status = '已缴纳'
     if (kind === '未知版本') Object.assign(data, { schemaVersion: 2 })

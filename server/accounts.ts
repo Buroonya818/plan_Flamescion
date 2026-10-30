@@ -5,7 +5,7 @@ import type { Credential } from '../src/lib/auth'
 import type { Entry, Repository } from './repository'
 import { COOKIE_NAME, VIEWER_COOKIE_NAME, PLANNER_KEY, SITE_ORIGIN, createHandler, credentialFrom, HttpError, makeCredential, matches, passwordFrom, readBody, response, serverStamped } from './handler'
 import type { CloudContext, Document, Options } from './handler'
-import { parseHiddenFields } from '../src/lib/detailAccess'
+import { DETAIL_POLICY_VERSION, upgradeHiddenFields } from '../src/lib/detailAccess'
 import type { FeedbackMessage } from '../src/types'
 import { changeAnnouncement, readAnnouncements } from './announcements'
 
@@ -67,7 +67,7 @@ function parseArchive(value: unknown): Document {
   if (!object(value) || value.version !== 1 || typeof value.authEpoch !== 'string' || value.authEpoch.length < 16 || value.detailPasswordRequired !== undefined && typeof value.detailPasswordRequired !== 'boolean') throw new Error('archive')
   const viewerCredential = value.viewerCredential == null ? null : credentialFrom(value.viewerCredential)
   if (viewerCredential && (typeof value.viewerEpoch !== 'string' || value.viewerEpoch.length < 16)) throw new Error('viewer epoch')
-  return { version: 1, data: parseBackup(value.data), credential: credentialFrom(value.credential), authEpoch: value.authEpoch, viewerCredential, viewerEpoch: typeof value.viewerEpoch === 'string' ? value.viewerEpoch : null, detailPasswordRequired: value.detailPasswordRequired !== false, hiddenFields: parseHiddenFields(value.hiddenFields) }
+  return { version: 1, data: parseBackup(value.data), credential: credentialFrom(value.credential), authEpoch: value.authEpoch, viewerCredential, viewerEpoch: typeof value.viewerEpoch === 'string' ? value.viewerEpoch : null, detailPasswordRequired: value.detailPasswordRequired !== false, hiddenFields: upgradeHiddenFields(value.hiddenFields, value.detailPolicyVersion), detailPolicyVersion: DETAIL_POLICY_VERSION }
 }
 const accountCookie = (token: string, age = SESSION_MS / 1000) => `${ACCOUNT_COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${age}`
 const clearModes = () => [COOKIE_NAME, VIEWER_COOKIE_NAME].map(name => `${name}=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`)

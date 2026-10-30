@@ -11,8 +11,12 @@ import { currentLocale, Localized, tr } from '../lib/i18n'
 import { taskUrgency } from '../lib/dates'
 import { useToday } from './WaitingPanel'
 import { useDetailVisibility } from './DetailVisibilityContext'
+import { CollapseBody, usePanelCollapse } from './PanelCollapse'
+import { PreparationPanel } from './PreparationPanel'
+import type { Preparation } from '../types'
 
 export function Overview({ programs, tasks }: { programs: Program[]; tasks: Task[] }) {
+  const collapse = usePanelCollapse('申请总览')
   const customization = useCustomization()
   const { hiddenFields } = useDetailVisibility()
   const stats = [
@@ -23,14 +27,17 @@ export function Overview({ programs, tasks }: { programs: Program[]; tasks: Task
   ] as const
   const submitted = stats[1].value
   return <Localized><section className="panel overview-panel" aria-labelledby="overview-heading">
-    <div className="section-heading"><h2 id="overview-heading"><Icon name="chart" />申请总览</h2><span className="subtle-label">你的目标，一目了然</span></div>
+    <div className="section-heading"><h2 id="overview-heading"><Icon name="chart" />申请总览</h2>{collapse.toggle}</div>
+    <CollapseBody {...collapse}>
     <div className="overview-hero"><div><span className="hero-label">目标申请专业</span><div className="hero-number">{programs.length}<span>个</span></div><span className="hero-caption">{hiddenFields.includes('school') ? '院校信息已隐藏' : tr(`跨越 ${new Set(programs.map(p => p.school)).size} 所院校，奔赴下一段旅程`)}</span></div><div className="hero-symbol"><Icon name="plane" size={42} /></div></div>
     <div className="overview-stats">{stats.map(stat => <div className={`stat-card stat-${stat.tone}`} key={stat.label}><span className="stat-icon"><Icon name={stat.icon} size={17} /></span><span className="stat-label">{stat.label}</span><div className="stat-number">{stat.value}<small>{stat.unit}</small></div></div>)}</div>
     <div className="overview-progress"><div><span>网申递交情况</span><strong>{submitted} / {programs.length}</strong></div><div className="track"><span style={{ width: `${submitted / (programs.length || 1) * 100}%` }} /></div><p>不必一步到位，每一次推进都值得记录。</p></div>
+    </CollapseBody>
   </section></Localized>
 }
 
 export function TaskCalendar({ tasks, programs, onOpen, readOnly = false }: { tasks: Task[]; programs: Program[]; onOpen: (id: string, stage: StageKey) => void; readOnly?: boolean }) {
+  const collapse = usePanelCollapse('任务日历')
   const [month, setMonth] = useState(() => { const now = new Date(); return { year: now.getFullYear(), month: now.getMonth() } })
   const [selectedDate, setSelectedDate] = useState<string | null>(null)
   const today = useToday()
@@ -39,7 +46,8 @@ export function TaskCalendar({ tasks, programs, onOpen, readOnly = false }: { ta
   const dayTasks = tasks.filter(task => task.date === selectedDate)
   function move(delta: number) { const next = new Date(month.year, month.month + delta, 1); setMonth({ year: next.getFullYear(), month: next.getMonth() }) }
   return <Localized><section className="panel calendar-panel" aria-labelledby="calendar-heading">
-    <div className="section-heading"><h2 id="calendar-heading"><Icon name="calendar" />任务日历</h2><span className="subtle-label">点击日期查看待办</span></div>
+    <div className="section-heading"><h2 id="calendar-heading"><Icon name="calendar" />任务日历</h2>{collapse.toggle}</div>
+    <CollapseBody {...collapse}>
     <div className="calendar-inner"><div className="calendar-toolbar"><div className="month-controls"><button className="icon-button" aria-label="上个月" onClick={() => move(-1)}><Icon name="left" size={16} /></button><h3>{new Date(month.year, month.month).toLocaleDateString(currentLocale(), { year: 'numeric', month: 'long' })}</h3><button className="icon-button" aria-label="下个月" onClick={() => move(1)}><Icon name="right" size={16} /></button></div><button className="today-button" onClick={() => { const now = new Date(); setMonth({ year: now.getFullYear(), month: now.getMonth() }) }}>回到今天</button></div>
       <div className="weekdays">{['一','二','三','四','五','六','日'].map(day => <span key={day}>{day}</span>)}</div>
       <div className="calendar-grid">{monthDays(month.year, month.month).map(day => {
@@ -49,6 +57,7 @@ export function TaskCalendar({ tasks, programs, onOpen, readOnly = false }: { ta
       })}</div>
       <div className="calendar-legend"><span><i className="legend-dot" />数字 = 当天未完成任务数</span><span>{tasks.length ? `已安排 ${tasks.length} 项待办` : '设置计划日期，待办会出现在这里'}</span></div>
     </div>
+    </CollapseBody>
     {selectedDate && <Modal title={`${selectedDate} · 待办任务`} onClose={() => setSelectedDate(null)}>
       <p className="day-intro">{dayTasks.length ? `共 ${dayTasks.length} 项未完成任务，点击可${tr(readOnly ? '查看' : '编辑')}对应进度。` : '这一天没有已安排的未完成任务。'}</p>
       <div className="day-task-list">{dayTasks.map(task => {
@@ -61,12 +70,15 @@ export function TaskCalendar({ tasks, programs, onOpen, readOnly = false }: { ta
   </section></Localized>
 }
 
-export function StageSummary({ data, filter, onFilter }: { data: AppData; filter: StatusFilter | null; onFilter: (filter: StatusFilter) => void }) {
+export function StageSummary({ data, filter, onFilter, readOnly, disabled, onPreparation }: { data: AppData; filter: StatusFilter | null; onFilter: (filter: StatusFilter) => void; readOnly: boolean; disabled?: boolean; onPreparation: (preparation: Preparation) => boolean | Promise<boolean> }) {
+  const collapse = usePanelCollapse('阶段汇总')
   const [tab, setTab] = useState('during')
   const tabs = [{ id: 'before', label: '申请前', desc: '材料筹备' }, { id: 'during', label: '申请中', desc: '申请与录取跟进' }, { id: 'after', label: '申请后', desc: '入学后置' }]
   const complete = GLOBAL_TASKS.filter(g => globalComplete(data, g.key)).length
   const customization = useCustomization()
-  return <Localized><section className="panel summary-panel" aria-labelledby="summary-heading"><div className="section-heading"><h2 id="summary-heading"><Icon name="chart" />阶段汇总</h2><span className="subtle-label">统计全部 {data.programs.length} 个专业 · 点击状态筛选</span></div>
+  return <Localized><section className="panel summary-panel" aria-labelledby="summary-heading"><div className="section-heading"><h2 id="summary-heading"><Icon name="chart" />阶段汇总</h2>{collapse.toggle}</div>
+    <CollapseBody {...collapse}>
+    <p className="subtle-label">统计全部 {data.programs.length} 个专业 · 点击状态筛选</p>
     <div className="stage-tabs" role="tablist" aria-label="申请阶段">{tabs.map((item, index) => <button key={item.id} id={`tab-${item.id}`} role="tab" aria-selected={tab === item.id} aria-controls="stage-content" tabIndex={tab === item.id ? 0 : -1} className={`stage-tab tab-${item.id} ${tab === item.id ? 'active' : ''}`} onClick={() => setTab(item.id)} onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); const next = tabs[(index + (event.key === 'ArrowRight' ? 1 : 2)) % 3]; setTab(next.id); document.getElementById(`tab-${next.id}`)?.focus() } }}><span>{item.label}</span><span className="tab-separator">|</span>{item.desc}</button>)}</div>
     <div id="stage-content" role="tabpanel" aria-labelledby={`tab-${tab}`}>
       {tab === 'after' ? <div className="post-summary"><div className="post-summary-icon"><Icon name="plane" size={30} /></div><div><h3>入学准备，统一管理</h3><p>6 个全局任务，不按专业重复填写，也不受 Offer 状态限制。</p></div><a href="#post-tasks" className="button">查看全局任务 <Icon name="right" size={15} /></a><span className="post-ratio">{complete}<small> / 6 已完成</small></span></div>
@@ -81,12 +93,14 @@ export function StageSummary({ data, filter, onFilter }: { data: AppData; filter
           })}</div></article>
         })}</div>}
     </div>
-  </section></Localized>
+    </CollapseBody>
+  </section>{tab === 'before' && <PreparationPanel data={data} readOnly={readOnly} disabled={disabled} onSave={onPreparation} />}</Localized>
 }
 
 export function GlobalTasks({ data, onToggle, readOnly = false }: { data: AppData; onToggle: (key: GlobalKey, value: boolean | string) => void; readOnly?: boolean }) {
+  const collapse = usePanelCollapse('申请后 · 入学准备')
   const complete = GLOBAL_TASKS.filter(g => globalComplete(data, g.key)).length
-  return <Localized><section className="panel post-panel" id="post-tasks" aria-labelledby="post-heading"><div className="section-heading"><div><span className="eyebrow">开启下一段旅程</span><h2 id="post-heading"><Icon name="plane" />申请后 · 入学准备</h2></div><span className="global-total">已完成 <strong>{complete}</strong> / 6</span></div><p className="post-caption">{readOnly ? '详细模式 · 只读查看全局准备清单。' : '你的全局准备清单。无论申请进展如何，都可以从这里开始。'}</p><div className="global-grid">{GLOBAL_TASKS.map((task, index) => {
+  return <Localized><section className="panel post-panel" id="post-tasks" aria-labelledby="post-heading"><div className="section-heading"><div><span className="eyebrow">开启下一段旅程</span><h2 id="post-heading"><Icon name="plane" />申请后 · 入学准备</h2></div>{collapse.toggle}</div><CollapseBody {...collapse}><span className="global-total">已完成 <strong>{complete}</strong> / 6</span><p className="post-caption">{readOnly ? '详细模式 · 只读查看全局准备清单。' : '你的全局准备清单。无论申请进展如何，都可以从这里开始。'}</p><div className="global-grid">{GLOBAL_TASKS.map((task, index) => {
     const current = globalOption(data, task.key)
     const options = configFor(data).globals[task.key]
     return <div key={task.key}>
@@ -96,5 +110,5 @@ export function GlobalTasks({ data, onToggle, readOnly = false }: { data: AppDat
       </button>
       {options.length > 2 && <label className="global-level">进度档位<select aria-label={`${tr(task.label)} ${tr('进度档位')}`} disabled={readOnly} value={String(data.globals[task.key])} onChange={e => onToggle(task.key, e.target.value === 'true' ? true : e.target.value === 'false' ? false : e.target.value)}>{options.map(o => <option data-verbatim={o.value.startsWith('custom-')} key={o.value} value={o.value}>{o.label ?? o.value}</option>)}</select></label>}
     </div>
-  })}</div></section></Localized>
+  })}</div></CollapseBody></section></Localized>
 }

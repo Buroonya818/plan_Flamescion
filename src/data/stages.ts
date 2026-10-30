@@ -39,7 +39,7 @@ export const STAGES: readonly StageConfig[] = [
     { value: '部分提交', tone: 'blue', advances: true, complete: false },
   ] },
   { key: 'admission', label: '录取状态', options: [
-    { value: '等待中', tone: 'gray', advances: true, complete: false },
+    { value: '等待中', tone: 'purple', advances: true, complete: false },
     { value: '补充材料', tone: 'blue', advances: true, complete: false },
     { value: '笔试', tone: 'blue', advances: true, complete: false },
     { value: '面试', tone: 'blue', advances: true, complete: false },
@@ -67,8 +67,11 @@ export const SORT_OPTIONS: { value: SortMode; label: string }[] = [
 ]
 
 export const CURRENCIES: { value: Currency; label: string }[] = [
-  { value: 'CNY', label: 'CNY 人民币' }, { value: 'HKD', label: 'HKD 港币' },
-  { value: 'SGD', label: 'SGD 新加坡元' }, { value: 'GBP', label: 'GBP 英镑' }, { value: 'USD', label: 'USD 美元' },
+  { value: 'AUD', label: 'AUD A$ 澳大利亚元' }, { value: 'CNY', label: 'CNY￥人民币' },
+  { value: 'EUR', label: 'EUR € 欧元' }, { value: 'GBP', label: 'GBP £ 英镑' },
+  { value: 'HKD', label: 'HKD HK$ 港币' }, { value: 'JPY', label: 'JPY ¥ 日元' },
+  { value: 'KRW', label: 'KRW ₩ 韩元' }, { value: 'MOP', label: 'MOP MOP$ 澳门元' },
+  { value: 'SGD', label: 'SGD S$ 新加坡元' }, { value: 'USD', label: 'USD US$ 美元' },
 ]
 
 export const GLOBAL_TASKS: { key: GlobalKey; label: string; hint: string }[] = [

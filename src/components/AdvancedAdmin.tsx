@@ -41,7 +41,7 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
     if (editing && ids.includes(editing.id)) setEditing(null)
   }
   function newProgram(school: SchoolInfo) {
-    setEditing({ id: customId(), serial: Math.max(0, ...draft.programs.map(p => p.serial)) + 1, school: school.name, schoolCode: school.code, nameZh: '', nameEn: '', url: '', priority: 'E', difficulty: config.difficulty.find(t => t.id === 'D')!.label, difficultyCode: 'D' })
+    setEditing({ id: customId(), serial: Math.max(0, ...draft.programs.map(p => p.serial)) + 1, school: school.name, schoolCode: school.code, nameZh: '', nameEn: '', url: '', priority: 'E', difficulty: config.difficulty.find(t => t.id === 'D1')!.label, difficultyCode: 'D1' })
   }
   function keepSchool() {
     if (!schoolEdit) return
