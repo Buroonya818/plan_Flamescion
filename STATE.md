@@ -2,10 +2,19 @@
 
 更新时间：2026-10-30。
 
-## 当前 Phase23 / 1.10.0：功能已接入，完整回归中，未提交／发布
+## 当前 Phase23 / 1.10.0：已上线并核验
 
 ### 最新断点（优先于下方过程记录）
 
+- 八项功能、两本网页说明书、五语言及README已完成。应用`552046a`先test再main正常推送，Production `6ae453b299579eee242c6262`已published ready，commit=`552046a8c0509f7c3b32a843075f88036b496aa2`；原siteId／main／allowed=[main]保持。
+- 最终276单测、本地103／云端15／账号19（137浏览器）、build/typecheck、Function静态隔离、四套preview／跨服务浏览器重启、launcher13／Excel22／audit生产零漏洞均通过。新准备护照原备注／IELTS7.5跨重启保留、分享边界与账号隔离已实测；没有新依赖或素材。
+- verify-live --match-dist --pets通过：线上JS B-Rhw_zM／CSS CnmIY3dh与下方最终hash完全匹配，1.10.0新说明／成绩有效期与七项隐私／引文／CarlosJoe仅条款后、中德320px、两模型／原署名／测试标识、账号保护与公告公共字段／匿名管理401正常，页面错误0、生产写入0。没有登录真实账号或修改业务／密码／开关／公告。
+- 功能、验证与公网发布已完成，无待开发或部署项。本次仅README／CHANGELOG／PLAN／CLOUD_DEPLOY／ACCEPTANCE／STATE六份记录以[skip netlify]收尾，同步main/test并回test，避免重复构建；恢复时只实查Git确认记录同步，不重启旧任务或重复部署。原未跟踪Pets保持不动，无后台／子agent，无阻塞或待确认项。
+
+### 本轮发布过程（以下旧待办已由上方成功结果覆盖）
+
+- **最新发布进度**：53文件应用提交`552046a`已先正常push test；随后CLI与verify-live --pets再次确认1.9.0原部署／哈希／账号保护未变、错误0／写入0；main已从1166f90快进到552046a并正常push，无force。当前分支main，应用已上传，尚待Netlify构建与线上核验。
+- 下一步第一个动作：缓存CLI watch等待本次原站main构建，getSite核验published commit必须552046a且ready；执行verify-live --match-dist --pets。通过后README／CHANGELOG／PLAN／CLOUD_DEPLOY／ACCEPTANCE／STATE六文件记录实际上线，以[skip netlify]同步main/test并回test。不操作生产账号／业务／密码／开关／公告，不重新部署旧版本。
 - **发布前最终结果**：276单测／本地103（最终10.5分钟）／云端15／账号19（137浏览器）全过，build/typecheck／Function静态隔离／全部4套preview及重启／launcher13／Excel22／audit生产零漏洞通过；所有后台已结束、无子agent。新专业D1与原材料译名冲突已修，最终源码不再改。
 - 53文件已明确暂存，cached diff --check通过；索引53＋dist6文本高置信凭据／冲突／私人路径扫描无命中，排除路径0，无Pets／DOCX／环境／会话／构建产物暂存（不作绝对无秘密保证）。下一步正常commit／push test，生产基线再次确认后main快进push；尚未提交或部署。
 - 最终dist：JS index-B-Rhw_zM.js927.07kB/gzip310.78，SHA256 `430e6c5c0f7859b3270a6e2585d03eb6463ce1ebeb539303734bbc6a05f1fe0d`；CSS index-CnmIY3dh.css55.49kB，SHA256 `7bd1f4b3eb1edef4fb6ab5fda00c482a56c89d35ea69c8d999a8c784b7dcc09d`。旧vcKkRXF7不再候选。
