@@ -1,13 +1,16 @@
 # 本轮验收与发布
 
-## Phase26 / 2.1.1 关联排名与海外校区（2026-10-31，本地完整验收完成，待发布）
+## Phase26 / 2.1.1 关联排名与海外校区（2026-10-31，已发布并核验）
 
 - 258唯一院校ID：原248＋Chula及9海外校区，257唯一QID＋Birmingham Dubai官方校区来源单独审核；不借用母校QID。11合办及9新校区分别展示五榜关联参考，Xiamen／Technion／Kean为只读参考对象，不进入可选父校目录。
 - 新QAT其它区／QAR／qa本地旗、校区默认计划币种与配置遮罩安全已接；CPT只依DOCX离线解析，文档335行分组严格核验，只导出现有66USA，9未覆盖；文档排名未读取用于排名库，原DOCX不提交。
 - 五语言320pxQatar／DOCX显示、无外部请求／原文件请求、关联与本校分离、配置取消及草稿保持已测，德语320px截图已人工查看。旧目的地／币种数及THA空态断言已按新增QAT／QAR／Chula更新，原安全断言保留，最终完整验收通过见下方。
 - 最终 **300单测、本地122／cloud15／accounts19（156浏览器）全部通过**，build／typecheck／Function隔离、launcher13、Excel22、audit生产依赖0漏洞通过；四套preview／跨服务浏览器重启通过。新版两手册／五语言／原隐私／旧备份／CAS覆盖保留。
 - 最终dist：JS `index-CJeXv2SK.js`1,221.81kB/gzip384.93，SHA256 `296F18DD7F672188060550D607CE88E4BEB29756E16E7BF1614F3923201ED7C0`；CSS `index-BktHte5A.css`61.73kB/gzip13.93，SHA256 `67643A7CF054AD9C577BDB8E4920F2EF1F2EF818078421C5AC4EF30F93D99B69`。
-- 旧生产2.1.0基线`verify-live --pets`已通过（模型首次公网超时，未改超时的原命令重试通过），原siteId／main／保护与资产保持，错误0／生产写入0。尚未commit／push／部署；原Pets与cpt1031.docx排除，后续test→main→原站ready／线上match-dist只读核验。
+- 发布前旧生产2.1.0基线`verify-live --pets`通过（模型首次公网超时，未改超时的原命令重试通过）。52个明确暂存文件cached diff通过；索引52＋dist35文本高置信凭据／冲突／私人绝对路径／排除产物扫描零命中（非绝对无秘密保证），原Pets／cpt1031.docx／构建与会话均未提交。
+- 应用 **`d8e6f2a0413a1f21446341018b51f63f3af0b63a`** 先正常push test，再确认旧生产未变后main快进push；Netlify **Production `6ae5f1c1c9f37ef54d1d2f19` published ready**，commit正确，原siteId／main／allowed=[main]保持，无force或重置。
+- `node scripts/verify-live.mjs --match-dist --pets`完整通过：线上JS／CSS原始SHA匹配上述dist；qa等国旗与MIT许可、2.1.1说明／手册的258／QAT-QAR／DOCX、简中／德语320px、公告公共白名单／匿名管理401及两模型／原署名／测试标识均正常；公开版本条目不含内部协助变化。已看公网德语320px截图。
+- 页面错误0／生产写入0，没有登录真实账号或读写其业务／密码／开关／公告；账号enabled／initialized保持true。发布记录仅文档以`[skip netlify]`同步main／test，不再修改应用或重复部署。
 
 ## Phase25 / 2.1.0 推荐人、材料费用与院校体验（2026-10-31，已发布并核验）
 

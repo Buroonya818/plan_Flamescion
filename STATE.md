@@ -2,15 +2,19 @@
 
 更新时间：2026-10-31。
 
-## 当前 Phase26 / 2.1.1：本地完整验收完成，待发布
+## 当前 Phase26 / 2.1.1：已完成并上线核验
 
 ### 最新续接摘要（优先于下方过程描述）
 
 - 七项源码、258校库、QAT／QAR、DOCX CPT、两本手册／README／五语言／2.1.1版本已完成。内部兑换后15分钟、码仍60秒，仅内部维护／测试，不在公开更新日志。原cpt1031.docx／Pets不提交，不查询外部CPT。
 - **最终300/300单测、122本地＋15cloud＋19accounts（156浏览器）全部通过**，build／typecheck、Function隔离、launcher13、Excel22、生产依赖audit0漏洞及四套preview／跨重启全部通过。德语320pxQAT截图已看，全部授权与隐私断言保持。
 - 最终dist JS `index-CJeXv2SK.js`1,221.81kB/gzip384.93，SHA256 `296F18DD7F672188060550D607CE88E4BEB29756E16E7BF1614F3923201ED7C0`；CSS `index-BktHte5A.css`61.73kB/gzip13.93，SHA256 `67643A7CF054AD9C577BDB8E4920F2EF1F2EF818078421C5AC4EF30F93D99B69`。之后不改应用源码。
-- 发布前生产`verify-live --pets`基线通过（首轮Focalors公网加载20秒超时，原命令重试通过，未改超时）；仍为2.1.0原deploy`6ae5cfa9b77db1ed705c01ec`／commit07d61df，账号保护与两模型正常，错误0／写入0。Netlify原siteId／main／allowed=[main]保持，Git fetch已完成。
-- 当前test全部未commit／push／部署。无后台／子agent／阻塞。下一步候选文档记录最终验收→明确暂存（排除DOCX／Pets／构建和会话）→cached diff／秘密与私人路径扫描→commit／push test→确认旧生产未变→main快进push→原Netlifyready／正确commit→verify-live --match-dist --pets纯GET→实际发布记录同步两分支／回test。不读写真实账号业务／密码／开关／公告。
+- 发布前生产`verify-live --pets`基线通过（首轮Focalors公网加载20秒超时，原命令重试通过，未改超时）；test推送后再次确认旧2.1.0原deploy／资产／账号保护未变，错误0／写入0。
+- 应用52文件提交 **`d8e6f2a0413a1f21446341018b51f63f3af0b63a`** 先正常push test，再main从974d37e快进正常push，无force／重置。Netlify **Production `6ae5f1c1c9f37ef54d1d2f19` published ready**，白名单核验commit正确，原siteId／main／allowed=[main]保持。
+- `node scripts/verify-live.mjs --match-dist --pets`**完整通过**：线上JS／CSS原始SHA与上述dist一致；qa等国旗／MIT许可、2.1.1说明及手册的258／QAT-QAR／DOCX、简中德语320px、账号true/true与匿名data／反馈／公告管理401、公告公共白名单及两模型／原署名／测试标识均正常。已看公网德语320px截图，公开更新条目无内部授权变化；页面错误0／生产写入0，无真实账号登录或业务／密码／开关／公告操作。
+- 功能、验证和上线已完成；当前main仅6份发布记录文档待`[skip netlify]`提交同步main／test并回test，不再改应用或重复部署。原DOCX／Pets仍未跟踪。无后台／子agent／阻塞；恢复时先实查Git，不把下方历史“未提交／待上线”当作新待办。
+
+### 本轮发布前复核记录（以下待办已由上方成功结果覆盖）
 - 续接后实读规则并核对diff／Git，test未提交；再次fetch完成，diff --check通过。额外逐字段核验原248校的身份／名称／国家／五榜／National全未改，恰好10新增；DOCX导出只有id／nameEn／status／原状态／段落，无排名；公开2.1.1说明与CHANGELOG未含内部授权变化。verify-live仅加强qa旗／QAT-QAR与258／DOCX手册及公开日志保密断言，语法通过，不影响最终应用资产；修正ACCEPTANCE已过期候选措辞。下一步明确暂存52个本轮文件后扫描索引与dist，再正常提交／推送。
 - 已明确暂存52个本轮文件，cached diff --check通过；索引52＋dist35文本高置信凭据／冲突／私人绝对路径扫描无命中、排除产物0（非绝对无秘密保证）。原Pets／DOCX保持未跟踪，最终JS／CSS哈希复核一致。下一步应用提交并正常push test，再只读确认旧生产原deploy未变后main快进发布；未操作生产业务／账号。
 
