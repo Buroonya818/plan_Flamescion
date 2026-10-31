@@ -8,11 +8,12 @@
 
 - 13项功能、248校库／CPT、两本手册／五语言／README已完成；297/297单测、本地118／cloud15／accounts19（152/152浏览器）、最终build／typecheck、Function独立构建／静态隔离、launcher13／Excel22／生产依赖audit零漏洞均通过。
 - 最终dist：JS `index-BA22FNfG.js`（1,192.93kB/gzip379.50），SHA256 `6CF9F0BFF5409072E46CE18BFAFDA32FB59838766B69938FDC9E034FE9CB4BD6`；CSS `index-BktHte5A.css`（61.73kB/gzip13.93），SHA256 `67643A7CF054AD9C577BDB8E4920F2EF1F2EF818078421C5AC4EF30F93D99B69`。之后仅文档修改。
-- production preview、pets-preview、accounts-preview、cloud-proxy四套全部通过；新25USD×7已付材料费＋原282合计457CNY、999CNY未付排除与推荐人沟通true/提交false均跨服务／浏览器重启保留，money／notes分享移除、另一账号不变。生产`verify-live --pets`基线通过，仍2.0-pre1旧资产、账号／公告保护与两模型正常，页面错误0、写入0。
+- production preview、pets-preview、accounts-preview、cloud-proxy四套全部通过；新25USD×7已付材料费＋原282合计457CNY、999CNY未付排除与推荐人沟通true/提交false均跨服务／浏览器重启保留，money／notes分享移除、另一账号不变。发布前`verify-live --pets`确认旧2.0-pre1基线未变；发布后2.1.0核验见下方，均页面错误0、写入0。
 - 应用68文件`07d61df6aadd84684f0222788820c22247d4136e`先test再main正常push，旧生产基线确认未变后才main快进；Production **`6ae5cfa9b77db1ed705c01ec`published ready**且commit正确，原siteId／main／allowed=[main]保持，无force／重置。
 - `node scripts/verify-live.mjs --match-dist --pets`**完整通过**：线上JS/CSS原始SHA与上述dist一致；国旗SVG／MIT许可、2.1说明／两手册／简中及德语320px、账号true/true与匿名data／反馈／公告管理401、公告公共白名单及两模型／署名／测试标识均正常。页面错误0、生产写入0，没有真实账号登录／业务／密码／开关／公告操作。
 - 首次SVG比较只遇Windows CRLF／Netlify LF，独立核对三旗线上与Git HEAD原始字节完全一致；开发核验脚本仅规范CRLF再比较内容SHA，主动／外部内容检查保留，不改其它空白或标记，不为此重发应用。已修后完整命令成功。
-- cached diff及索引高置信凭据／冲突／私人路径／排除项扫描通过，原Pets／bug.png未提交。无后台／子agent／阻塞。功能、验证与部署已完成；当前main仅补六份实际发布记录和开发核验脚本，以[skip netlify]同步main/test后回test，不自动启动新需求或重复部署。
+- 发布记录提交`7881a97`（[skip netlify]）已同步本地／远端main与test，已回test；Netlify再次确认仍为上述应用deploy，文档提交没有替换生产。最后一次`verify-live --match-dist --pets`复核也完整通过，生产写入0。
+- cached diff及索引高置信凭据／冲突／私人路径／排除项扫描通过，原Pets／bug.png未提交且保持原样。当前仅保存本条结束断点，不改应用。无后台／子agent／阻塞；功能、验证、部署及发布记录均已完成，无待开发／部署项。恢复时先实查Git，不自动启动新需求或重复部署。
 
 ### 本轮过程记录
 - 恢复后实查Git仍test未提交，fetch完成；Netlify只读白名单核对原siteId／main／allowed=[main]及已发布`6ae5b25` ready／commit`0a154e2`保持。候选67文件高置信凭据／冲突／私人路径扫描零命中（非绝对无秘密保证）；尚未暂存。两smoke/verify脚本语法通过。当前dist SHA256：JS `4159F1F22A89B649854D4A16EE1A926EA145A146BC5FCFC56F190A2CE21C3A9E`，CSS `E635D248662623BEDF0551B28976E8DCC59127EF523040E2631FBAF3A719BB8B`。
