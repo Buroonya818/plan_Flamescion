@@ -2,11 +2,11 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-**2.0.0-pre1完整验收通过，尚未提交／推送／部署**：已纳入未发布的1.10.1，新增19币种、25目的地、院校扩展资料、247所本地院校知识库及直达配置。290单测、本地111／云端15／账号19浏览器、build／typecheck、Function隔离及四套预览／重启全部通过。当前正式站仍为下方1.10.0；完成test→main发布与只读核验后再更新本节实际结果。
+**2.0.0-pre1已通过完整验收并发布**：已纳入1.10.1，新增19币种、25目的地、院校扩展资料、247所本地院校知识库及直达配置。290单测、本地111／云端15／账号19浏览器、build／typecheck、Function隔离及四套预览／重启全部通过。应用`0a154e2`按test→main发布，Production `6ae5b25dd0733085c00bc7d5` ready；线上资产匹配最终dist，国旗SVG／EU旗与MIT许可、2.0说明、五语言手册公开部分、账号／公告保护及只读舞台核验通过，错误0、生产写入0。没有初始化／清库／改密码／开关或发测试公告。
 
 1.10.0已通过276单测、本地103／云端15／账号19（137浏览器）及全部预览／重启验证，完成test→main→Production发布和公网只读核验。没有生产库初始化／批量改写／账号开关变更；不得修改账号、生产数据、密码或开关，不在生产发测试公告。旧存档读边界兼容，不主动重写业务。此前Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制，实际结果见`ACCEPTANCE.md`。
 
-当前正式站为1.10.0，published deploy `6ae453b299579eee242c6262`（commit `552046a8c0509f7c3b32a843075f88036b496aa2`）ready。原siteId／main／allowed=[main]保持，未改素材。`node scripts/verify-live.mjs --match-dist --pets`通过新说明／考试有效期／七项隐私／引文／CarlosJoe仅条款后、简中／德语320px手册、公告公开白名单与匿名管理401、两模型／原署名／测试标识及账号保护，错误0、生产写入0。JS `index-B-Rhw_zM.js` SHA256 `430e6c5c0f7859b3270a6e2585d03eb6463ce1ebeb539303734bbc6a05f1fe0d`，CSS `index-CnmIY3dh.css` SHA256 `7bd1f4b3eb1edef4fb6ab5fda00c482a56c89d35ea69c8d999a8c784b7dcc09d`，均匹配已验证dist。没有真实账号操作或测试公告。
+当前正式站为2.0.0-pre1，published deploy `6ae5b25dd0733085c00bc7d5`（commit `0a154e2f203ec15eec38ffca5ec535298e97a781`）ready。原siteId／main／allowed=[main]保持。`node scripts/verify-live.mjs --match-dist --pets`通过线上JS/CSS与最终dist一致、`/flags/hk.svg`／`cn.svg`／`eu.svg`及MIT许可匹配、2.0说明／19币种／247知识库文案、简中／德语320px手册、公告公开白名单与匿名管理401、两模型及账号保护，错误0、生产写入0。JS `index-CkKLFMnr.js` SHA256 `705861a871ad1b686253756ac6c379254d382db4d6b0dccd683ebbaf9011ce86`，CSS `index-DUzYAEww.css` SHA256 `5013475591226417861420c05f17fd19d7f322c6a0870603d9817b591fb5b501`。没有真实账号登录、业务／密码／开关修改或测试公告。
 
 ## 日常发布（已有云库）
 
@@ -14,7 +14,7 @@
 
 费用受限响应的fee／deposit.money为null，仅受限解析接受；notes移除环节及材料／考试备注，preparation移除整个准备扩展，私人原文保留，客户端也拒绝含受保护字段的受限响应。准备为可选业务字段，旧v1／v2无需填补，用户明确保存才新增；考试范围／版本／日期严格校验、原子导入、服务端计时。旧D→D1及网申“计划递交”兼容读取不改业务时间，缴费联动仅真实编辑发生，不在读取补历史；不新增在线汇率或考试平台连接。
 
-院校目录schools及等待顺序waitingOrder继续可选，目录校验大学名称／简称及引用一致性，顺序严格校验稳定ID；受限投影移除隐藏大学目录并重映射排序引用。隐藏偏好仅当前标签页，云端关闭敏感信息撤销共用查看会话并按指定字段投影，不改变全局密码配置。七项配置按账号私存，不进入业务备份。舞台偏好只存本机，原Pets DOCX和私人附录不得进入Git、dist或部署包。
+院校目录schools及等待顺序waitingOrder继续可选；2.0的英文名／其它名／国家／knowledgeId也是可选字段，旧存档不补猜，目录校验大学名称／简称／元数据及引用一致性，顺序严格校验稳定ID；受限投影移除隐藏大学目录并重映射排序引用。247所知识库为静态公共JSON，不进入用户云端存档，也不随申请备份导出。隐藏偏好仅当前标签页，云端关闭敏感信息撤销共用查看会话并按指定字段投影，不改变全局密码配置。七项配置按账号私存，不进入业务备份。舞台偏好只存本机，原Pets DOCX和私人附录不得进入Git、dist或部署包。
 
 1. 在 `test` 开发、隔离验证、推送test；核验生产部署／资产未变，再按授权合并／推送main。
 2. 保留备份与当前库；**不初始化、不清空、不改密码、不改账号开关**。

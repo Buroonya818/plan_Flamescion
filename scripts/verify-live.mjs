@@ -89,7 +89,7 @@ try {
       if (locale === 'zh-CN') assert((await manual.locator('.guide-section').last().innerText()).includes('版权'))
       if (locale === 'zh-CN') {
         const text = await manual.innerText()
-        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', '19币种', '院校知识库', 'CSRankings', 'CarlosJoe']) assert(text.includes(content))
+        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', '院校知识库', 'CSRankings', 'CarlosJoe']) assert(text.includes(content))
         assert.equal(await manual.locator('.author-footer').textContent(), '作者：CarlosJoe')
         assert((await manual.locator('.manual-quotation').textContent()).includes('当执拗的黑暗填满长夜的时候'))
       } else assert(!/[\u3400-\u9fff]/.test(await manual.innerText()))
