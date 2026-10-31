@@ -11,7 +11,7 @@
 - 最终候选dist：JS index-CkKLFMnr.js1,120.96kB／gzip360.68kB，SHA256 `705861A871AD1B686253756AC6C379254D382DB4D6B0DCCD683EBBAF9011CE86`；CSS index-DUzYAEww.css59.10kB／gzip13.36kB，SHA256 `5013475591226417861420C05F17FD19D7F322C6A0870603D9817B591FB5B501`。不得再改应用源码，否则需重建并重验。
 - 应用`0a154e2`已先正常push test，生产基线确认仍1.10.0（deploy `6ae453b299579eee242c6262`／commit `552046a`）后，main快进并正常push，无force。Production `6ae5b25dd0733085c00bc7d5`已published ready，commit=`0a154e2f203ec15eec38ffca5ec535298e97a781`，原siteId／main／allowed=[main]保持。
 - `verify-live --match-dist --pets`通过：线上JS／CSS SHA256与最终dist完全一致；`/flags/hk.svg`、`cn.svg`、`eu.svg`与MIT许可匹配且无主动内容；2.0说明／19币种／247知识库文案、简中／德语320px手册、公告公开白名单与匿名管理401、两模型及账号保护正常，页面错误0、生产写入0。没有真实账号登录，没有修改生产业务、密码、开关或发测试公告。
-- 应用与公网发布完成；剩余仅发布记录同步及原Pets保持不动，无待开发项。
+- 应用与公网发布完成；发布记录提交`a3ae00e`以[skip netlify]同步main／test，Production保持`6ae5b25` ready，未触发替换部署。原Pets未跟踪素材保持不动，无待开发项。
 
 ## Phase23.1 / 1.10.1 成绩展示与百分位（2026-10-31，已纳入2.0.0-pre1）
 
