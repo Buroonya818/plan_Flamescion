@@ -63,6 +63,38 @@
     ]
   },
   {
+    "id": "birmingham-dubai",
+    "identitySource": "https://www.birmingham.ac.uk/dubai",
+    "names": {
+      "zh-CN": "伯明翰大学迪拜分校",
+      "zh-TW": "伯明翰大學迪拜分校",
+      "en": "University of Birmingham Dubai",
+      "ja": "バーミンガム大学ドバイ校",
+      "de": "University of Birmingham Dubai"
+    },
+    "nameEn": "University of Birmingham Dubai",
+    "nativeName": "University of Birmingham Dubai",
+    "abbreviation": "Birmingham Dubai",
+    "country": "ARE",
+    "aliases": [
+      "University of Birmingham Dubai"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "relations": [
+      {
+        "id": "gbr-universityofbirmingham",
+        "source": "https://www.birmingham.ac.uk/dubai"
+      }
+    ]
+  },
+  {
     "id": "aus-adelaideuniversity",
     "wikidata": "Q123125135",
     "names": {
@@ -1096,6 +1128,12 @@
         "id": "hkbu",
         "source": "https://www.bnbu.edu.cn/en/"
       }
+    ],
+    "relations": [
+      {
+        "id": "hkbu",
+        "source": "https://www.bnbu.edu.cn/en/"
+      }
     ]
   },
   {
@@ -1125,6 +1163,12 @@
     "nationalRank": null,
     "jointOrder": 4,
     "partners": [
+      {
+        "id": "hkg-cityuniversityofhongkongcityuhk",
+        "source": "https://uga.cityu-dg.edu.cn/en/major"
+      }
+    ],
+    "relations": [
       {
         "id": "hkg-cityuniversityofhongkongcityuhk",
         "source": "https://uga.cityu-dg.edu.cn/en/major"
@@ -1162,6 +1206,12 @@
         "id": "usa-dukeuniversity",
         "source": "https://admissions.dukekunshan.edu.cn/en/dkus-connection-with-duke-university/"
       }
+    ],
+    "relations": [
+      {
+        "id": "usa-dukeuniversity",
+        "source": "https://admissions.dukekunshan.edu.cn/en/dkus-connection-with-duke-university/"
+      }
     ]
   },
   {
@@ -1192,9 +1242,50 @@
     "jointOrder": 8,
     "partners": [
       {
-        "nameZh": "以色列理工学院",
-        "nameEn": "Technion – Israel Institute of Technology",
-        "source": "https://www.gtiit.edu.cn/en/"
+        "source": "https://www.gtiit.edu.cn/en/",
+        "reference": {
+          "names": {
+            "zh-CN": "以色列理工学院",
+            "zh-TW": "以色列理工學院",
+            "en": "Technion – Israel Institute of Technology",
+            "ja": "テクニオン・イスラエル工科大学",
+            "de": "Technion – Israel Institute of Technology"
+          },
+          "nameEn": "Technion – Israel Institute of Technology",
+          "country": "ISR",
+          "rankings": {
+            "qs": "334",
+            "the": "326–350",
+            "arwu": "101–150",
+            "usnews": "=394",
+            "cs": "40"
+          },
+          "nationalRank": null
+        }
+      }
+    ],
+    "relations": [
+      {
+        "source": "https://www.gtiit.edu.cn/en/",
+        "reference": {
+          "names": {
+            "zh-CN": "以色列理工学院",
+            "zh-TW": "以色列理工學院",
+            "en": "Technion – Israel Institute of Technology",
+            "ja": "テクニオン・イスラエル工科大学",
+            "de": "Technion – Israel Institute of Technology"
+          },
+          "nameEn": "Technion – Israel Institute of Technology",
+          "country": "ISR",
+          "rankings": {
+            "qs": "334",
+            "the": "326–350",
+            "arwu": "101–150",
+            "usnews": "=394",
+            "cs": "40"
+          },
+          "nationalRank": null
+        }
       }
     ]
   },
@@ -1225,6 +1316,12 @@
     "nationalRank": null,
     "jointOrder": 0,
     "partners": [
+      {
+        "id": "usa-newyorkuniversitynyu",
+        "source": "https://shanghai.nyu.edu/about"
+      }
+    ],
+    "relations": [
       {
         "id": "usa-newyorkuniversitynyu",
         "source": "https://shanghai.nyu.edu/about"
@@ -1262,6 +1359,12 @@
         "id": "rus-lomonosovmoscowstateuniversity",
         "source": "https://en.smbu.edu.cn/About_the_University/Brief.htm"
       }
+    ],
+    "relations": [
+      {
+        "id": "rus-lomonosovmoscowstateuniversity",
+        "source": "https://en.smbu.edu.cn/About_the_University/Brief.htm"
+      }
     ]
   },
   {
@@ -1291,6 +1394,12 @@
     "nationalRank": null,
     "jointOrder": 2,
     "partners": [
+      {
+        "id": "hkg-chineseuniversityofhongkongcuhk",
+        "source": "https://www.cuhk.edu.cn/en/about-us"
+      }
+    ],
+    "relations": [
       {
         "id": "hkg-chineseuniversityofhongkongcuhk",
         "source": "https://www.cuhk.edu.cn/en/about-us"
@@ -1328,6 +1437,12 @@
         "id": "hkg-hongkonguniversityofscienceandtechnology",
         "source": "https://www.hkust-gz.edu.cn/about/"
       }
+    ],
+    "relations": [
+      {
+        "id": "hkg-hongkonguniversityofscienceandtechnology",
+        "source": "https://www.hkust-gz.edu.cn/about/"
+      }
     ]
   },
   {
@@ -1357,6 +1472,12 @@
     "nationalRank": null,
     "jointOrder": 6,
     "partners": [
+      {
+        "id": "gbr-universityofnottingham",
+        "source": "https://www.nottingham.edu.cn/en/about/who-we-are.aspx"
+      }
+    ],
+    "relations": [
       {
         "id": "gbr-universityofnottingham",
         "source": "https://www.nottingham.edu.cn/en/about/who-we-are.aspx"
@@ -1392,9 +1513,50 @@
     "jointOrder": 9,
     "partners": [
       {
-        "nameZh": "肯恩大学",
-        "nameEn": "Kean University",
-        "source": "https://www.kean.edu/wku"
+        "source": "https://www.kean.edu/wku",
+        "reference": {
+          "names": {
+            "zh-CN": "肯恩大学",
+            "zh-TW": "肯恩大學",
+            "en": "Kean University",
+            "ja": "キーン大学",
+            "de": "Kean University"
+          },
+          "nameEn": "Kean University",
+          "country": "USA",
+          "rankings": {
+            "qs": null,
+            "the": null,
+            "arwu": null,
+            "usnews": null,
+            "cs": null
+          },
+          "nationalRank": null
+        }
+      }
+    ],
+    "relations": [
+      {
+        "source": "https://www.kean.edu/wku",
+        "reference": {
+          "names": {
+            "zh-CN": "肯恩大学",
+            "zh-TW": "肯恩大學",
+            "en": "Kean University",
+            "ja": "キーン大学",
+            "de": "Kean University"
+          },
+          "nameEn": "Kean University",
+          "country": "USA",
+          "rankings": {
+            "qs": null,
+            "the": null,
+            "arwu": null,
+            "usnews": null,
+            "cs": null
+          },
+          "nationalRank": null
+        }
       }
     ]
   },
@@ -1427,6 +1589,12 @@
     "nationalRank": null,
     "jointOrder": 5,
     "partners": [
+      {
+        "id": "gbr-universityofliverpool",
+        "source": "https://www.xjtlu.edu.cn/en/about"
+      }
+    ],
+    "relations": [
       {
         "id": "gbr-universityofliverpool",
         "source": "https://www.xjtlu.edu.cn/en/about"
@@ -4008,6 +4176,38 @@
     "nationalRank": null
   },
   {
+    "id": "monash-malaysia",
+    "wikidata": "Q16934243",
+    "names": {
+      "zh-CN": "莫纳什大学马来西亚分校",
+      "zh-TW": "莫納什大學馬來西亞分校",
+      "en": "Monash University Malaysia",
+      "ja": "モナシュ大学マレーシア校",
+      "de": "Monash University Malaysia"
+    },
+    "nameEn": "Monash University Malaysia",
+    "nativeName": "Monash University Malaysia",
+    "abbreviation": "Monash Malaysia",
+    "country": "MYS",
+    "aliases": [
+      "Monash University Malaysia"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": "521"
+    },
+    "nationalRank": null,
+    "relations": [
+      {
+        "id": "aus-monashuniversity",
+        "source": "https://www.monash.edu.my/"
+      }
+    ]
+  },
+  {
     "id": "mys-universitikebangsaanmalaysiaukm",
     "wikidata": "Q1444125",
     "names": {
@@ -4146,6 +4346,120 @@
       "cs": null
     },
     "nationalRank": null
+  },
+  {
+    "id": "nottingham-malaysia",
+    "wikidata": "Q4327703",
+    "names": {
+      "zh-CN": "诺丁汉大学马来西亚分校",
+      "zh-TW": "諾丁漢大學馬來西亞分校",
+      "en": "University of Nottingham Malaysia",
+      "ja": "ノッティンガム大学マレーシア校",
+      "de": "University of Nottingham Malaysia"
+    },
+    "nameEn": "University of Nottingham Malaysia",
+    "nativeName": "University of Nottingham Malaysia",
+    "abbreviation": "UNM",
+    "country": "MYS",
+    "aliases": [
+      "University of Nottingham Malaysia"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "relations": [
+      {
+        "id": "gbr-universityofnottingham",
+        "source": "https://www.nottingham.edu.my/"
+      }
+    ]
+  },
+  {
+    "id": "southampton-malaysia",
+    "wikidata": "Q83371852",
+    "names": {
+      "zh-CN": "南安普顿大学马来西亚分校",
+      "zh-TW": "南安普頓大學馬來西亞分校",
+      "en": "University of Southampton Malaysia",
+      "ja": "サウサンプトン大学マレーシア校",
+      "de": "University of Southampton Malaysia"
+    },
+    "nameEn": "University of Southampton Malaysia",
+    "nativeName": "University of Southampton Malaysia",
+    "abbreviation": "UoSM",
+    "country": "MYS",
+    "aliases": [
+      "University of Southampton Malaysia"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "relations": [
+      {
+        "id": "gbr-universityofsouthampton",
+        "source": "https://www.southampton.ac.uk/my/"
+      }
+    ]
+  },
+  {
+    "id": "xiamen-malaysia",
+    "wikidata": "Q55637988",
+    "names": {
+      "zh-CN": "厦门大学（马来西亚分校）",
+      "zh-TW": "廈門大學（馬來西亞分校）",
+      "en": "Xiamen University Malaysia",
+      "ja": "厦門大学マレーシア校",
+      "de": "Xiamen University Malaysia"
+    },
+    "nameEn": "Xiamen University Malaysia",
+    "nativeName": "Xiamen University Malaysia",
+    "abbreviation": "XMUM",
+    "country": "MYS",
+    "aliases": [
+      "Xiamen University Malaysia"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "relations": [
+      {
+        "source": "https://www.xmu.edu.my/",
+        "reference": {
+          "names": {
+            "zh-CN": "厦门大学",
+            "zh-TW": "廈門大學",
+            "en": "Xiamen University",
+            "ja": "厦門大学",
+            "de": "Xiamen University"
+          },
+          "nameEn": "Xiamen University",
+          "country": "CHN",
+          "rankings": {
+            "qs": "=303",
+            "the": "=224",
+            "arwu": "101–150",
+            "usnews": "176",
+            "cs": "138"
+          },
+          "nationalRank": null
+        }
+      }
+    ]
   },
   {
     "id": "nld-delftuniversityoftechnology",
@@ -4496,6 +4810,102 @@
     "nationalRank": null
   },
   {
+    "id": "cmu-qatar",
+    "wikidata": "Q890704",
+    "names": {
+      "zh-CN": "卡内基梅隆大学卡塔尔分校",
+      "zh-TW": "卡內基梅隆大學卡塔爾分校",
+      "en": "Carnegie Mellon University in Qatar",
+      "ja": "カーネギーメロン大学カタール校",
+      "de": "Carnegie Mellon University in Qatar"
+    },
+    "nameEn": "Carnegie Mellon University in Qatar",
+    "nativeName": "جامعة كارنيجي ميلون في قطر",
+    "abbreviation": "CMU-Q",
+    "country": "QAT",
+    "aliases": [
+      "Carnegie Mellon University in Qatar"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "relations": [
+      {
+        "id": "usa-carnegiemellonuniversity",
+        "source": "https://www.qatar.cmu.edu/"
+      }
+    ]
+  },
+  {
+    "id": "georgetown-qatar",
+    "wikidata": "Q5547063",
+    "names": {
+      "zh-CN": "乔治城大学卡塔尔分校",
+      "zh-TW": "喬治城大學卡塔爾分校",
+      "en": "Georgetown University in Qatar",
+      "ja": "ジョージタウン大学カタール校",
+      "de": "Georgetown University in Qatar"
+    },
+    "nameEn": "Georgetown University in Qatar",
+    "nativeName": "جامعة جورجتاون في قطر",
+    "abbreviation": "GU-Q",
+    "country": "QAT",
+    "aliases": [
+      "Georgetown University in Qatar"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "relations": [
+      {
+        "id": "usa-georgetownuniversity",
+        "source": "https://www.qatar.georgetown.edu/"
+      }
+    ]
+  },
+  {
+    "id": "northwestern-qatar",
+    "wikidata": "Q890759",
+    "names": {
+      "zh-CN": "西北大学卡塔尔分校",
+      "zh-TW": "西北大學卡塔爾分校",
+      "en": "Northwestern University in Qatar",
+      "ja": "ノースウェスタン大学カタール校",
+      "de": "Northwestern University in Qatar"
+    },
+    "nameEn": "Northwestern University in Qatar",
+    "nativeName": "جامعة نورثويسترن في قطر",
+    "abbreviation": "NU-Q",
+    "country": "QAT",
+    "aliases": [
+      "Northwestern University in Qatar"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "relations": [
+      {
+        "id": "usa-northwesternuniversity",
+        "source": "https://www.qatar.northwestern.edu/"
+      }
+    ]
+  },
+  {
     "id": "rus-lomonosovmoscowstateuniversity",
     "wikidata": "Q13164",
     "names": {
@@ -4576,6 +4986,43 @@
       "cs": "19"
     },
     "nationalRank": null
+  },
+  {
+    "id": "tum-asia",
+    "wikidata": "Q5551132",
+    "names": {
+      "zh-CN": "慕尼黑工业大学亚洲校区",
+      "zh-TW": "慕尼黑工業大學亞洲校區",
+      "en": "Technical University of Munich Asia",
+      "ja": "ミュンヘン工科大学アジア校",
+      "de": "Technische Universität München Asia"
+    },
+    "nameEn": "Technical University of Munich Asia",
+    "nativeName": "TUM Asia",
+    "abbreviation": "TUM Asia",
+    "country": "SGP",
+    "aliases": [
+      "TUM Asia",
+      "Technical University of Munich Asia",
+      "German Institute of Science and Technology",
+      "GIST",
+      "慕尼黑工业大学亚洲校区",
+      "新加坡德国科技学院"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "relations": [
+      {
+        "id": "deu-technicaluniversityofmunich",
+        "source": "https://tum-asia.edu.sg/"
+      }
+    ]
   },
   {
     "id": "swe-chalmersuniversityoftechnology",
@@ -4762,6 +5209,32 @@
     "nationalRank": null
   },
   {
+    "id": "chulalongkorn",
+    "wikidata": "Q855730",
+    "names": {
+      "zh-CN": "朱拉隆功大学",
+      "zh-TW": "朱拉隆功大學",
+      "en": "Chulalongkorn University",
+      "ja": "チュラーロンコーン大学",
+      "de": "Chulalongkorn-Universität"
+    },
+    "nameEn": "Chulalongkorn University",
+    "nativeName": "จุฬาลงกรณ์มหาวิทยาลัย",
+    "abbreviation": "Chula",
+    "country": "THA",
+    "aliases": [
+      "Chulalongkorn University"
+    ],
+    "rankings": {
+      "qs": "212",
+      "the": "501–550",
+      "arwu": "601–700",
+      "usnews": "=491",
+      "cs": "615"
+    },
+    "nationalRank": null
+  },
+  {
     "id": "usa-arizonastateuniversity",
     "wikidata": "Q670897",
     "names": {
@@ -4793,16 +5266,15 @@
       "url": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3"
     },
     "cpt": {
+      "id": "usa-arizonastateuniversity",
       "nameEn": "Arizona State University",
-      "nameZh": "亚利桑那州立大学",
-      "state": "AZ",
-      "status": "normal",
-      "policySource": "https://issc.asu.edu/f-1j-1-students/employment/f1-cpt",
-      "evidence": "一手",
-      "scope": "无",
-      "sourceChecked": "2026-08-22",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1114,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -4834,8 +5306,10 @@
     "nationalRank": null,
     "cpt": {
       "status": "uncovered",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -4866,15 +5340,15 @@
     },
     "nationalRank": "=31",
     "cpt": {
+      "id": "usa-bostoncollegebc",
       "nameEn": "Boston College",
-      "nameZh": "波士顿学院",
-      "state": "MA",
-      "status": "normal",
-      "policySource": "https://www.bc.edu/bc-web/offices/international.html",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 922,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -4905,15 +5379,15 @@
     },
     "nationalRank": "=34",
     "cpt": {
+      "id": "usa-bostonuniversity",
       "nameEn": "Boston University",
-      "nameZh": "波士顿大学",
-      "state": "MA",
-      "status": "normal",
-      "policySource": "https://www.bu.edu/isso/international-students/off-campus-student-employment-training/curricular-practical-training-cpt/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 942,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -4943,15 +5417,15 @@
     },
     "nationalRank": "=16",
     "cpt": {
+      "id": "usa-brownuniversity",
       "nameEn": "Brown University",
-      "nameZh": "布朗大学",
-      "state": "RI",
-      "status": "normal",
-      "policySource": "https://global.brown.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 842,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -4983,15 +5457,15 @@
     },
     "nationalRank": "=5",
     "cpt": {
+      "id": "usa-californiainstituteoftechnologycaltech",
       "nameEn": "California Institute of Technology (Caltech)",
-      "nameZh": "加州理工学院",
-      "state": "CA",
-      "status": "normal",
-      "policySource": "https://international.caltech.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 834,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5021,15 +5495,15 @@
     },
     "nationalRank": "=14",
     "cpt": {
+      "id": "usa-carnegiemellonuniversity",
       "nameEn": "Carnegie Mellon University",
-      "nameZh": "卡耐基梅隆大学",
-      "state": "PA",
-      "status": "review",
-      "policySource": "https://www.cmu.edu/oie/news-and-events/2025-2026/august/cpt-broadcast-message.html",
-      "evidence": "一手",
-      "scope": "审查加强",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 866,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5060,16 +5534,15 @@
     },
     "nationalRank": "=44",
     "cpt": {
+      "id": "usa-casewesternreserveuniversity",
       "nameEn": "Case Western Reserve University",
-      "nameZh": "凯斯西储大学",
-      "state": "OH",
-      "status": "normal",
-      "policySource": "https://case.edu/visa/international-students/international-student-employment/f-1-student-employment-and-training",
-      "evidence": "一手",
-      "scope": "无",
-      "sourceChecked": "2026-08-18",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 974,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5099,15 +5572,15 @@
     },
     "nationalRank": "=12",
     "cpt": {
+      "id": "usa-columbiauniversity",
       "nameEn": "Columbia University",
-      "nameZh": "哥伦比亚大学",
-      "state": "NY",
-      "status": "normal",
-      "policySource": "https://isso.columbia.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 850,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5137,15 +5610,15 @@
     },
     "nationalRank": "=14",
     "cpt": {
+      "id": "usa-cornelluniversity",
       "nameEn": "Cornell University",
-      "nameZh": "康奈尔大学",
-      "state": "NY",
-      "status": "normal",
-      "policySource": "https://international.globallearning.cornell.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 838,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5175,15 +5648,15 @@
     },
     "nationalRank": "=12",
     "cpt": {
+      "id": "usa-dartmouthcollege",
       "nameEn": "Dartmouth College",
-      "nameZh": "达特茅斯学院",
-      "state": "NH",
-      "status": "normal",
-      "policySource": "https://ovis.dartmouth.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 846,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5213,15 +5686,15 @@
     },
     "nationalRank": "8",
     "cpt": {
+      "id": "usa-dukeuniversity",
       "nameEn": "Duke University",
-      "nameZh": "杜克大学",
-      "state": "NC",
-      "status": "normal",
-      "policySource": "https://visaservices.duke.edu/student-visas/f-1-students/curricular-practical-training-cpt",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 818,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5251,15 +5724,15 @@
     },
     "nationalRank": "=23",
     "cpt": {
+      "id": "usa-emoryuniversity",
       "nameEn": "Emory University",
-      "nameZh": "埃默里大学",
-      "state": "GA",
       "status": "normal",
-      "policySource": "http://isss.emory.edu/students/cpt",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "documentStatus": "无变化",
+      "sourceParagraph": 13,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5289,15 +5762,15 @@
     },
     "nationalRank": "=23",
     "cpt": {
+      "id": "usa-georgetownuniversity",
       "nameEn": "Georgetown University",
-      "nameZh": "乔治城大学",
-      "state": "DC",
-      "status": "normal",
-      "policySource": "https://internationalservices.georgetown.edu/students/employment/cpt/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 882,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5328,15 +5801,15 @@
     },
     "nationalRank": "=29",
     "cpt": {
+      "id": "usa-georgiainstituteoftechnology",
       "nameEn": "Georgia Institute of Technology",
-      "nameZh": "佐治亚理工学院",
-      "state": "GA",
-      "status": "normal",
-      "policySource": "https://isss.oie.gatech.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 906,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5366,16 +5839,15 @@
     },
     "nationalRank": "3",
     "cpt": {
+      "id": "usa-harvarduniversity",
       "nameEn": "Harvard University",
-      "nameZh": "哈佛大学",
-      "state": "MA",
       "status": "suspend",
-      "policySource": "https://www.hio.harvard.edu/visas-immigration/student",
-      "evidence": "二手（GSAS 暂停部分）",
-      "scope": "暂停申请（GSAS 博士生群体）",
-      "note": "暂停消息来源为 GSAS 发给博士生的内部邮件（经小红书流出），HIO 官网暂无公告，请以官方后续通知为准。",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 806,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5406,8 +5878,10 @@
     "nationalRank": null,
     "cpt": {
       "status": "uncovered",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5440,16 +5914,15 @@
     },
     "nationalRank": "=73",
     "cpt": {
+      "id": "usa-indianauniversitybloomington",
       "nameEn": "Indiana University, Bloomington",
-      "nameZh": "印第安纳大学伯明顿分校",
-      "state": "IN",
-      "status": "review",
-      "policySource": "https://ois.iu.edu/student-employment/work-authorization/f1/curricular.html",
-      "evidence": "一手",
-      "scope": "审查加强 / 政策监控更新",
-      "sourceChecked": "2026-08-18",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1046,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5480,15 +5953,15 @@
     },
     "nationalRank": "=9",
     "cpt": {
+      "id": "usa-johnshopkinsuniversity",
       "nameEn": "Johns Hopkins University",
-      "nameZh": "约翰霍普金斯大学",
-      "state": "MD",
-      "status": "normal",
-      "policySource": "https://ois.jhu.edu/students/current-f-1-students/f-1-training-and-employment/curricular-practical-training/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 822,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5518,15 +5991,15 @@
     },
     "nationalRank": "=44",
     "cpt": {
+      "id": "usa-lehighuniversity",
       "nameEn": "Lehigh University",
-      "nameZh": "里海大学",
-      "state": "PA",
-      "status": "normal",
-      "policySource": "https://global.lehigh.edu/oiss",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 958,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5558,15 +6031,15 @@
     },
     "nationalRank": "1",
     "cpt": {
+      "id": "usa-massachusettsinstituteoftechnologymit",
       "nameEn": "Massachusetts Institute of Technology (MIT)",
-      "nameZh": "麻省理工学院",
-      "state": "MA",
-      "status": "normal",
-      "policySource": "https://iso.mit.edu/employment/f-1-curricular-practical-training/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 802,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5597,8 +6070,10 @@
     "nationalRank": null,
     "cpt": {
       "status": "uncovered",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5628,16 +6103,15 @@
     },
     "nationalRank": "=69",
     "cpt": {
+      "id": "usa-michiganstateuniversity",
       "nameEn": "Michigan State University",
-      "nameZh": "密歇根州立大学",
-      "state": "MI",
-      "status": "normal",
-      "policySource": "https://oiss.isp.msu.edu/immigration1/visa-immigration/status/",
-      "evidence": "一手",
-      "scope": "无",
-      "sourceChecked": "2026-08-18",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1010,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5668,15 +6142,15 @@
     },
     "nationalRank": "=31",
     "cpt": {
+      "id": "usa-newyorkuniversitynyu",
       "nameEn": "New York University (NYU)",
-      "nameZh": "纽约大学",
-      "state": "NY",
-      "status": "normal",
-      "policySource": "https://www.nyu.edu/students/student-information-and-resources/student-visa-and-immigration.html",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 910,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5708,15 +6182,15 @@
     },
     "nationalRank": "=42",
     "cpt": {
+      "id": "usa-northeasternuniversity",
       "nameEn": "Northeastern University",
-      "nameZh": "东北大学",
-      "state": "MA",
-      "status": "normal",
-      "policySource": "https://international.northeastern.edu/ogs/guidance_on_new_dhs_rule/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "review",
+      "documentStatus": "审查加强",
+      "sourceParagraph": 716,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5747,15 +6221,15 @@
     },
     "nationalRank": "=9",
     "cpt": {
+      "id": "usa-northwesternuniversity",
       "nameEn": "Northwestern University",
-      "nameZh": "西北大学",
-      "state": "IL",
-      "status": "normal",
-      "policySource": "https://www.northwestern.edu/oiss/legal-compliance/employment/f-1-off-campus/cpt/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 826,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5788,15 +6262,15 @@
     },
     "nationalRank": "=44",
     "cpt": {
+      "id": "usa-ohiostateuniversitymaincampus",
       "nameEn": "The Ohio State University",
-      "nameZh": "俄亥俄州立大学",
-      "state": "OH",
-      "status": "normal",
-      "policySource": "https://oia.osu.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 938,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5828,16 +6302,15 @@
     },
     "nationalRank": "=55",
     "cpt": {
+      "id": "usa-pennsylvaniastateuniversity",
       "nameEn": "The Pennsylvania State University, University Park",
-      "nameZh": "宾夕法尼亚州立大学",
-      "state": "PA",
-      "status": "normal",
-      "policySource": "https://global.psu.edu/page/f-1-curricular-practical-training-cpt",
-      "evidence": "一手",
-      "scope": "无",
-      "sourceChecked": "2026-08-18",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 998,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5867,15 +6340,15 @@
     },
     "nationalRank": "2",
     "cpt": {
+      "id": "usa-princetonuniversity",
       "nameEn": "Princeton University",
-      "nameZh": "普林斯顿大学",
-      "state": "NJ",
-      "status": "normal",
-      "policySource": "https://davisic.princeton.edu/immigration/current-students/curricular-practical-training-cpt",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 798,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5907,16 +6380,15 @@
     },
     "nationalRank": "=55",
     "cpt": {
+      "id": "usa-purdueuniversity",
       "nameEn": "Purdue University, Main Campus",
-      "nameZh": "普渡大学主校区",
-      "state": "IN",
-      "status": "review",
-      "policySource": "https://www.purdue.edu/gpp/iss/student/f1/employment/cpt.html",
-      "evidence": "一手",
-      "scope": "审批范围收紧（仅限主修学位必修）",
-      "sourceChecked": "2026-08-22",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 962,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5946,15 +6418,15 @@
     },
     "nationalRank": "=16",
     "cpt": {
+      "id": "usa-riceuniversity",
       "nameEn": "Rice University",
-      "nameZh": "莱斯大学",
-      "state": "TX",
       "status": "normal",
-      "policySource": "https://oiss.rice.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "documentStatus": "无变化",
+      "sourceParagraph": 9,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -5985,8 +6457,10 @@
     "nationalRank": null,
     "cpt": {
       "status": "uncovered",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6019,15 +6493,15 @@
     },
     "nationalRank": "=44",
     "cpt": {
+      "id": "usa-rutgersthestateuniversityofnewjerseynewbrunswick",
       "nameEn": "Rutgers University, New Brunswick",
-      "nameZh": "罗格斯大学新布朗斯维克分校",
-      "state": "NJ",
-      "status": "normal",
-      "policySource": "https://global.rutgers.edu/all-alerts",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 946,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6057,15 +6531,15 @@
     },
     "nationalRank": "=5",
     "cpt": {
+      "id": "usa-stanforduniversity",
       "nameEn": "Stanford University",
-      "nameZh": "斯坦福大学",
-      "state": "CA",
-      "status": "normal",
-      "policySource": "https://bechtel.stanford.edu/immigration/f-1-and-j-1-students/f-1-employment/curricular-practical-training-cpt",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 810,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6097,16 +6571,15 @@
     },
     "nationalRank": "=59",
     "cpt": {
+      "id": "usa-stonybrookuniversity",
       "nameEn": "Stony Brook University (SUNY)",
-      "nameZh": "纽约州立大学石溪分校",
-      "state": "NY",
-      "status": "review",
-      "policySource": "https://www.stonybrook.edu/visa/",
-      "evidence": "一手",
-      "scope": "审查加强 / 举办专项信息说明会",
-      "sourceChecked": "2026-08-18",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1002,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6137,16 +6610,15 @@
     },
     "nationalRank": "=59",
     "cpt": {
+      "id": "usa-texasaandmuniversity",
       "nameEn": "Texas A&M University",
-      "nameZh": "德州农工大学",
-      "state": "TX",
-      "status": "normal",
-      "policySource": "https://global.tamu.edu/isss/students/employment/index.html",
-      "evidence": "一手",
-      "scope": "无",
-      "sourceChecked": "2026-08-18",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 978,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6184,8 +6656,10 @@
     ],
     "cpt": {
       "status": "uncovered",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6215,15 +6689,15 @@
     },
     "nationalRank": "=31",
     "cpt": {
+      "id": "usa-tuftsuniversity",
       "nameEn": "Tufts University",
-      "nameZh": "塔夫茨大学",
-      "state": "MA",
-      "status": "normal",
-      "policySource": "https://icenter.tufts.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 926,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6259,16 +6733,15 @@
       "url": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3"
     },
     "cpt": {
+      "id": "usa-universityofalabamaatbirmingham",
       "nameEn": "University of Alabama at Birmingham",
-      "nameZh": "阿拉巴马大学伯明翰分校",
-      "state": "AL",
-      "status": "normal",
-      "policySource": "https://www.uab.edu/global/about/programs-services/isss",
-      "evidence": "待核实",
-      "scope": "无",
-      "sourceChecked": "2026-08-22",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1158,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6303,16 +6776,15 @@
       "url": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3"
     },
     "cpt": {
+      "id": "usa-universityofarizona",
       "nameEn": "University of Arizona",
-      "nameZh": "亚利桑那大学",
-      "state": "AZ",
-      "status": "normal",
-      "policySource": "https://international.arizona.edu/international-students/cpt",
-      "evidence": "一手",
-      "scope": "无",
-      "sourceChecked": "2026-08-22",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1110,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6344,16 +6816,15 @@
     },
     "nationalRank": "=20",
     "cpt": {
+      "id": "usa-universityofcaliforniaberkeleyucb",
       "nameEn": "University of California, Berkeley",
-      "nameZh": "加州大学伯克利分校",
-      "state": "CA",
       "status": "suspend",
-      "policySource": "https://internationaloffice.berkeley.edu/students/employment/cpt",
-      "evidence": "一手",
-      "scope": "暂停 Course Credit CPT（官网公告）",
-      "sourceChecked": "2026-08-22",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 854,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6384,15 +6855,15 @@
     },
     "nationalRank": "=34",
     "cpt": {
+      "id": "usa-universityofcaliforniadavis",
       "nameEn": "University of California, Davis",
-      "nameZh": "加州大学戴维斯分校",
-      "state": "CA",
       "status": "suspend",
-      "policySource": "https://siss.ucdavis.edu/",
-      "evidence": "一手",
-      "scope": "暂停（Course Credit CPT）",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 914,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6424,15 +6895,15 @@
     },
     "nationalRank": "=34",
     "cpt": {
+      "id": "usa-universityofcaliforniairvine",
       "nameEn": "University of California, Irvine",
-      "nameZh": "加州大学尔湾分校",
-      "state": "CA",
-      "status": "normal",
-      "policySource": "https://ic.uci.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 918,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6464,15 +6935,15 @@
     },
     "nationalRank": "=20",
     "cpt": {
+      "id": "usa-universityofcalifornialosangelesucla",
       "nameEn": "University of California, Los Angeles (UCLA)",
-      "nameZh": "加州大学洛杉矶分校",
-      "state": "CA",
-      "status": "normal",
-      "policySource": "https://internationalcenter.ucla.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 858,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6505,15 +6976,15 @@
     },
     "nationalRank": "=29",
     "cpt": {
+      "id": "usa-universityofcaliforniasandiegoucsd",
       "nameEn": "University of California, San Diego",
-      "nameZh": "加州大学圣地亚哥分校",
-      "state": "CA",
-      "status": "normal",
-      "policySource": "https://ispo.ucsd.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 894,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6552,8 +7023,10 @@
     ],
     "cpt": {
       "status": "uncovered",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6585,15 +7058,15 @@
     },
     "nationalRank": "=44",
     "cpt": {
+      "id": "usa-universityofcaliforniasantabarbaraucsb",
       "nameEn": "University of California, Santa Barbara",
-      "nameZh": "加州大学圣巴巴拉分校",
-      "state": "CA",
       "status": "normal",
-      "policySource": "https://oiss.ucsb.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "documentStatus": "无变化",
+      "sourceParagraph": 21,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6628,17 +7101,15 @@
       "url": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3"
     },
     "cpt": {
+      "id": "usa-universityofcaliforniasantacruz",
       "nameEn": "University of California, Santa Cruz",
-      "nameZh": "加州大学圣克鲁兹分校",
-      "state": "CA",
       "status": "normal",
-      "policySource": "https://isss.ucsc.edu/students/current-f-1/employment/cpt.html",
-      "evidence": "一手",
-      "scope": "无",
-      "sourceChecked": "2026-08-18",
-      "note": "UC 系统成员，官网已发布 DoS 新规公告；需关注 Berkeley/Davis 收紧的系统传导影响。",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "documentStatus": "无变化",
+      "sourceParagraph": 61,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6670,15 +7141,15 @@
     },
     "nationalRank": "=9",
     "cpt": {
+      "id": "usa-universityofchicago",
       "nameEn": "University of Chicago",
-      "nameZh": "芝加哥大学",
-      "state": "IL",
       "status": "normal",
-      "policySource": "https://internationalaffairs.uchicago.edu/students/current-students/curricular-practical-training",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "documentStatus": "无变化",
+      "sourceParagraph": 5,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6716,8 +7187,10 @@
     ],
     "cpt": {
       "status": "uncovered",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6751,16 +7224,15 @@
       "url": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3"
     },
     "cpt": {
+      "id": "usa-universityofcoloradoboulder",
       "nameEn": "University of Colorado Boulder",
-      "nameZh": "科罗拉多大学博尔德分校",
-      "state": "CO",
       "status": "suspend",
-      "policySource": "https://www.colorado.edu/isss/students/current-students/f-1-student-overview/curricular-practical-training-cpt",
-      "evidence": "一手",
-      "scope": "暂停非必修专业的 CPT 审批",
-      "sourceChecked": "2026-08-22",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1106,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6791,15 +7263,15 @@
     },
     "nationalRank": "=34",
     "cpt": {
+      "id": "usa-universityofflorida",
       "nameEn": "University of Florida",
-      "nameZh": "佛罗里达大学",
-      "state": "FL",
-      "status": "normal",
-      "policySource": "https://internationalcenter.ufl.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 902,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6833,15 +7305,15 @@
     },
     "nationalRank": "=34",
     "cpt": {
+      "id": "usa-universityofillinoisurbanachampaign",
       "nameEn": "University of Illinois at Urbana-Champaign",
-      "nameZh": "伊利诺伊大学厄巴纳-香槟分校",
-      "state": "IL",
-      "status": "normal",
-      "policySource": "https://isss.illinois.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 930,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6873,15 +7345,15 @@
     },
     "nationalRank": "=49",
     "cpt": {
+      "id": "usa-universityofmarylandcollegepark",
       "nameEn": "University of Maryland, College Park",
-      "nameZh": "马里兰大学帕克分校",
-      "state": "MD",
-      "status": "normal",
-      "policySource": "https://isss.umd.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 950,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6918,8 +7390,10 @@
     ],
     "cpt": {
       "status": "uncovered",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6951,16 +7425,15 @@
     },
     "nationalRank": "=59",
     "cpt": {
+      "id": "usa-universityofmassachusettsamherst",
       "nameEn": "University of Massachusetts, Amherst",
-      "nameZh": "马萨诸塞大学阿默斯特分校",
-      "state": "MA",
-      "status": "normal",
-      "policySource": "https://www.umass.edu/global-affairs/international-students-scholars/immigration/f1-students/employment/cpt",
-      "evidence": "一手",
-      "scope": "无",
-      "sourceChecked": "2026-08-18",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1022,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -6993,16 +7466,15 @@
     },
     "nationalRank": "25",
     "cpt": {
+      "id": "usa-universityofmichiganannarbor",
       "nameEn": "University of Michigan",
-      "nameZh": "密歇根大学",
-      "state": "MI",
-      "status": "review",
-      "policySource": "https://internationalcenter.umich.edu/",
-      "evidence": "一手",
-      "scope": "内部复核加强（未发专项公告）",
-      "note": "追踪表「具体措施」栏为无，但其政策页已明示加强审核，故本图标记为审查加强。",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 870,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7033,16 +7505,15 @@
     },
     "nationalRank": "=59",
     "cpt": {
+      "id": "usa-universityofminnesota",
       "nameEn": "University of Minnesota, Twin Cities",
-      "nameZh": "明尼苏达大学双城分校",
-      "state": "MN",
-      "status": "review",
-      "policySource": "https://isss.umn.edu/fstudents/employment/cpt",
-      "evidence": "一手",
-      "scope": "审查加强 / 全站更新说明",
-      "sourceChecked": "2026-08-18",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1006,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7073,15 +7544,15 @@
     },
     "nationalRank": "=27",
     "cpt": {
+      "id": "usa-universityofnorthcarolinaatchapelhill",
       "nameEn": "University of North Carolina at Chapel Hill",
-      "nameZh": "北卡罗来纳大学教堂山分校",
-      "state": "NC",
-      "status": "normal",
-      "policySource": "https://isss.unc.edu/student-employment/cpt/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 886,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7111,15 +7582,15 @@
     },
     "nationalRank": "=20",
     "cpt": {
+      "id": "usa-universityofnotredame",
       "nameEn": "University of Notre Dame",
-      "nameZh": "圣母大学",
-      "state": "IN",
-      "status": "normal",
-      "policySource": "https://issa.nd.edu/students/employment/optional-practical-training/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 874,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7149,15 +7620,15 @@
     },
     "nationalRank": "7",
     "cpt": {
+      "id": "usa-universityofpennsylvania",
       "nameEn": "University of Pennsylvania",
-      "nameZh": "宾夕法尼亚大学",
-      "state": "PA",
-      "status": "normal",
-      "policySource": "https://global.upenn.edu/isss/cpt/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 830,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7188,16 +7659,15 @@
     },
     "nationalRank": "=59",
     "cpt": {
+      "id": "usa-universityofpittsburghpittsburghcampus",
       "nameEn": "University of Pittsburgh",
-      "nameZh": "匹兹堡大学",
-      "state": "PA",
-      "status": "normal",
-      "policySource": "https://isgs.pitt.edu/f-1-students/practical-training",
-      "evidence": "二手",
-      "scope": "无",
-      "sourceChecked": "2026-08-18",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1042,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7228,15 +7698,15 @@
     },
     "nationalRank": "=49",
     "cpt": {
+      "id": "usa-universityofrochester",
       "nameEn": "University of Rochester",
-      "nameZh": "罗切斯特大学",
-      "state": "NY",
-      "status": "normal",
-      "policySource": "https://www.rochester.edu/iso/current-students/working/f-1-cpt/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 970,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7266,15 +7736,15 @@
     },
     "nationalRank": "=27",
     "cpt": {
+      "id": "usa-universityofsoutherncalifornia",
       "nameEn": "University of Southern California (USC)",
-      "nameZh": "南加州大学",
-      "state": "CA",
       "status": "normal",
-      "policySource": "https://ois.usc.edu/employment/curricular-practical-training-cpt/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "documentStatus": "无变化",
+      "sourceParagraph": 17,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7305,15 +7775,15 @@
     },
     "nationalRank": "=34",
     "cpt": {
+      "id": "usa-universityoftexasataustin",
       "nameEn": "University of Texas at Austin",
-      "nameZh": "德克萨斯大学奥斯汀分校",
-      "state": "TX",
-      "status": "normal",
-      "policySource": "https://global.utexas.edu/isss",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 898,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7352,8 +7822,10 @@
     ],
     "cpt": {
       "status": "uncovered",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7387,16 +7859,15 @@
       "url": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4"
     },
     "cpt": {
+      "id": "usa-universityofutah",
       "nameEn": "University of Utah",
-      "nameZh": "犹他大学",
-      "state": "UT",
       "status": "normal",
-      "policySource": "https://isss.utah.edu/f-1-visa-program/employment/curricular-practical-training/index.php",
-      "evidence": "一手",
-      "scope": "无",
-      "sourceChecked": "2026-08-22",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "documentStatus": "无变化",
+      "sourceParagraph": 69,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7427,15 +7898,15 @@
     },
     "nationalRank": "26",
     "cpt": {
+      "id": "usa-universityofvirginiamaincampus",
       "nameEn": "University of Virginia",
-      "nameZh": "弗吉尼亚大学",
-      "state": "VA",
-      "status": "normal",
-      "policySource": "https://issp.virginia.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 890,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7465,15 +7936,15 @@
     },
     "nationalRank": "=49",
     "cpt": {
+      "id": "usa-universityofwashington",
       "nameEn": "University of Washington",
-      "nameZh": "华盛顿大学西雅图分校",
-      "state": "WA",
-      "status": "normal",
-      "policySource": "https://iss.washington.edu/duration-of-status/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 954,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7506,15 +7977,15 @@
     },
     "nationalRank": "=34",
     "cpt": {
+      "id": "usa-universityofwisconsinmadison",
       "nameEn": "University of Wisconsin, Madison",
-      "nameZh": "威斯康星大学麦迪逊分校",
-      "state": "WI",
-      "status": "normal",
-      "policySource": "https://iss.wisc.edu/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 934,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7544,15 +8015,15 @@
     },
     "nationalRank": "=16",
     "cpt": {
+      "id": "usa-vanderbiltuniversity",
       "nameEn": "Vanderbilt University",
-      "nameZh": "范德堡大学",
-      "state": "TN",
-      "status": "normal",
-      "policySource": "https://www.vanderbilt.edu/isss/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 862,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7582,16 +8053,15 @@
     },
     "nationalRank": "=42",
     "cpt": {
+      "id": "usa-villanovauniversity",
       "nameEn": "Villanova University",
-      "nameZh": "维拉诺瓦大学",
-      "state": "PA",
       "status": "normal",
-      "policySource": "https://www1.villanova.edu/university/student-life/intl.html",
-      "evidence": "二手",
-      "scope": "无",
-      "sourceChecked": "2026-08-18",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "documentStatus": "无变化",
+      "sourceParagraph": 29,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7622,16 +8092,15 @@
     },
     "nationalRank": "=34",
     "cpt": {
+      "id": "usa-wakeforestuniversitywfu",
       "nameEn": "Wake Forest University",
-      "nameZh": "维克森林大学",
-      "state": "NC",
       "status": "normal",
-      "policySource": "https://iss.wfu.edu/student-employment/cpt/",
-      "evidence": "一手",
-      "scope": "无",
-      "sourceChecked": "2026-08-18",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "documentStatus": "无变化",
+      "sourceParagraph": 25,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7663,15 +8132,15 @@
     },
     "nationalRank": "=16",
     "cpt": {
+      "id": "usa-washingtonuniversityinstlouis",
       "nameEn": "Washington University in St. Louis",
-      "nameZh": "圣路易斯华盛顿大学",
-      "state": "MO",
-      "status": "normal",
-      "policySource": "https://oiss.washu.edu/category/student-employment/f-1-employment/",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 878,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   },
@@ -7701,15 +8170,15 @@
     },
     "nationalRank": "4",
     "cpt": {
+      "id": "usa-yaleuniversity",
       "nameEn": "Yale University",
-      "nameZh": "耶鲁大学",
-      "state": "CT",
-      "status": "normal",
-      "policySource": "https://oiss.yale.edu/employment-taxes/employment-for-international-students/f-1-students/curricular-practical-training",
-      "evidence": "一手",
-      "scope": "无",
-      "source": "https://cptmap.com/",
-      "sourceUpdated": "上次更新：2026年8月22日",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 814,
+      "sourceType": "user-document",
+      "source": "cpt1031.docx",
+      "sourceSha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+      "sourceUpdated": "文档未注明核实日期",
       "collectedAt": "2026-10-31"
     }
   }

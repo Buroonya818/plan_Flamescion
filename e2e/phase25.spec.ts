@@ -122,7 +122,7 @@ test('English planning and waiting display school metadata without rewriting the
   expect(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)).toBe(before)
 })
 
-test('CPT scopes, clear national ranks, independent NYUAD rank and all joint partners remain local read-only references', async ({ page }) => {
+test('document CPT source, clear national ranks, independent NYUAD rank and all joint partners remain local read-only references', async ({ page }) => {
   const external: string[] = []
   page.on('request', request => { if (/cptmap|wikidata|usnews\.com|xuanxiao|nyuad\.nyu/i.test(request.url())) external.push(request.url()) })
   await visitAdmin(page)
@@ -132,9 +132,9 @@ test('CPT scopes, clear national ranks, independent NYUAD rank and all joint par
   await dialog.getByRole('searchbox').fill('Harvard')
   const harvard = dialog.locator('[data-university-id="usa-harvarduniversity"]')
   await expect(harvard.locator('.cpt-status')).toHaveText('暂停收紧')
-  await harvard.getByText('适用范围与证据（来源原文）', { exact: true }).click()
-  await expect(harvard.locator('.university-cpt')).toContainText('GSAS')
-  await expect(harvard.locator('.university-cpt')).toContainText('二手')
+  await expect(harvard.locator('.university-cpt')).toContainText('cpt1031.docx')
+  await expect(harvard.locator('.university-cpt')).not.toContainText('GSAS')
+  await expect(harvard.locator('.university-cpt')).toContainText('未作外部核验')
   expect(await harvard.locator('.university-national > strong').evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16)
   await search.fill('NYUAD')
   const nyuad = dialog.locator('[data-university-id="nyu-abudhabi"]')

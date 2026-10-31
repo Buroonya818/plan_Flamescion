@@ -95,7 +95,7 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
     <label>难度<select aria-label="难度" value={editing.difficultyCode} onChange={e => setEditing({ ...editing, difficultyCode: e.target.value, difficulty: config.difficulty.find(t => t.id === e.target.value)!.label })}>{config.difficulty.map(t => <option data-verbatim key={t.id} value={t.id}>{t.label}</option>)}</select></label>
     <div className="login-actions"><button className="button" onClick={() => setEditing(null)}>取消专业编辑</button><button className="button primary" onClick={keepProgram}>保留到配置草稿</button></div>
   </div>
-  return <Modal title="管理院校、标签与档位" wide onClose={() => { if (!saving) onClose() }}>
+  return <Modal title="管理院校、标签与档位" wide closeOnBackdrop={false} onClose={() => { if (!saving) onClose() }}>
     <p className="readonly-caption">当前为配置草稿，点击保存配置后统一生效；取消不会改变存档。建议先导出备份。</p>
     {disabled && <p className="cloud-warning">授权已到期，草稿保留为只读，请复制需要的内容后重新获取授权。</p>}
     <fieldset className="editor-fieldset" disabled={saving || disabled}>

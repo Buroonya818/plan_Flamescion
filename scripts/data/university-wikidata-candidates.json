@@ -6854,5 +6854,158 @@
         "description": "graduate medical school at Yale University"
       }
     ]
+  },
+  "birmingham-dubai": {
+    "name": "University of Birmingham Dubai",
+    "query": "University of Birmingham Dubai",
+    "country": "ARE",
+    "candidates": []
+  },
+  "monash-malaysia": {
+    "name": "Monash University Malaysia",
+    "query": "Monash University Malaysia",
+    "country": "MYS",
+    "candidates": [
+      {
+        "id": "Q16934243",
+        "label": "Monash University Malaysia",
+        "description": "private university in Malaysia"
+      }
+    ]
+  },
+  "nottingham-malaysia": {
+    "name": "University of Nottingham Malaysia",
+    "query": "University of Nottingham Malaysia",
+    "country": "MYS",
+    "candidates": [
+      {
+        "id": "Q4327703",
+        "label": "University of Nottingham Malaysia Campus",
+        "description": "Malaysian franchise of the University of Nottingham"
+      },
+      {
+        "id": "Q99290503",
+        "label": "University of Nottingham Malaysia Faculty of Engineering",
+        "description": "campus"
+      },
+      {
+        "id": "Q101013446",
+        "label": "University of Nottingham Malaysia Faculty of Arts and Social Sciences",
+        "description": "faculty"
+      },
+      {
+        "id": "Q101013447",
+        "label": "University of Nottingham Malaysia Faculty of Science",
+        "description": "faculty"
+      }
+    ]
+  },
+  "southampton-malaysia": {
+    "name": "University of Southampton Malaysia",
+    "query": "University of Southampton Malaysia",
+    "country": "MYS",
+    "candidates": [
+      {
+        "id": "Q83371852",
+        "label": "University of Southampton Malaysia",
+        "description": "campus of University of Southampton in Iskandar, Johor, Malaysia"
+      }
+    ]
+  },
+  "xiamen-malaysia": {
+    "name": "Xiamen University Malaysia",
+    "query": "Xiamen University Malaysia",
+    "country": "MYS",
+    "candidates": [
+      {
+        "id": "Q55637988",
+        "label": "Xiamen University Malaysia",
+        "description": "private university in Malaysia"
+      },
+      {
+        "id": "Q128823838",
+        "label": "Xiamen University Malaysia: A Chinese Branch Campus",
+        "description": "scholarly article"
+      }
+    ]
+  },
+  "cmu-qatar": {
+    "name": "Carnegie Mellon University in Qatar",
+    "query": "Carnegie Mellon University in Qatar",
+    "country": "QAT",
+    "candidates": [
+      {
+        "id": "Q890704",
+        "label": "Carnegie Mellon University, Qatar",
+        "description": "university in Qatar"
+      }
+    ]
+  },
+  "georgetown-qatar": {
+    "name": "Georgetown University in Qatar",
+    "query": "Georgetown University in Qatar",
+    "country": "QAT",
+    "candidates": [
+      {
+        "id": "Q5547063",
+        "label": "Georgetown University in Qatar",
+        "description": "Georgetown University campus in Qatar"
+      }
+    ]
+  },
+  "northwestern-qatar": {
+    "name": "Northwestern University in Qatar",
+    "query": "Northwestern University in Qatar",
+    "country": "QAT",
+    "candidates": [
+      {
+        "id": "Q890759",
+        "label": "Northwestern University in Qatar",
+        "description": "university campus in Education City, Doha, Qatar"
+      }
+    ]
+  },
+  "tum-asia": {
+    "name": "TUM Asia",
+    "query": "TUM Asia",
+    "country": "SGP",
+    "candidates": [
+      {
+        "id": "Q5551132",
+        "label": "TUM Asia",
+        "description": "university in Singapore"
+      }
+    ]
+  },
+  "chulalongkorn": {
+    "name": "Chulalongkorn University",
+    "query": "Chulalongkorn University",
+    "country": "THA",
+    "candidates": [
+      {
+        "id": "Q855730",
+        "label": "Chulalongkorn University",
+        "description": "autonomous public research university in Bangkok, Thailand"
+      },
+      {
+        "id": "Q56810203",
+        "label": "Niwat Chansiripornchai",
+        "description": "researcher"
+      },
+      {
+        "id": "Q100974932",
+        "label": "Chulalongkorn University Faculty of Science",
+        "description": "faculty in Bangkok"
+      },
+      {
+        "id": "Q100979676",
+        "label": "Chulalongkorn University Faculty of Veterinary Science",
+        "description": "faculty"
+      },
+      {
+        "id": "Q131852433",
+        "label": "Chulalongkorn University"
+      }
+    ]
   }
 }

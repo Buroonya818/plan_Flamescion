@@ -34,6 +34,7 @@ export const OTHER_DESTINATIONS: readonly Destination[] = [
   { code: 'MYS', alpha2: 'MY', name: '马来西亚', currency: 'MYR' },
   { code: 'NLD', alpha2: 'NL', name: '荷兰', currency: 'EUR', eu: true },
   { code: 'NZL', alpha2: 'NZ', name: '新西兰', currency: 'NZD' },
+  { code: 'QAT', alpha2: 'QA', name: '卡塔尔', currency: 'QAR' },
   { code: 'RUS', alpha2: 'RU', name: '俄罗斯', currency: 'RUB' },
   { code: 'SWE', alpha2: 'SE', name: '瑞典', currency: 'SEK', eu: true },
   { code: 'THA', alpha2: 'TH', name: '泰国', currency: 'THB' },

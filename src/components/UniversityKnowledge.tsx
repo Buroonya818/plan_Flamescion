@@ -33,6 +33,7 @@ export function UniversityKnowledge({ universities, onClose }: { universities: r
         <UniversityReferenceDetails university={u} universities={universities} />
         {u.note && <p className="field-hint">{tr(u.note)}</p>}
         {u.wikidata && <a className="university-source" href={`https://www.wikidata.org/wiki/${u.wikidata}`} target="_blank" rel="noreferrer">名称资料来源</a>}
+        {!u.wikidata && u.identitySource && <a className="university-source" href={u.identitySource} target="_blank" rel="noreferrer">名称资料来源</a>}
       </article>)}
       {!results.length && <p>没有匹配的院校；可改用英文名或简称搜索。</p>}
     </div>

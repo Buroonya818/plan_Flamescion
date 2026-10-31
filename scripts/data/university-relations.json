@@ -10,6 +10,15 @@
     "usa-universityofutah": "university-of-utah"
   },
   "relations": {
+    "xiamen-malaysia": [{ "referenceId": "xiamen", "source": "https://www.xmu.edu.my/" }],
+    "nottingham-malaysia": [{ "id": "gbr-universityofnottingham", "source": "https://www.nottingham.edu.my/" }],
+    "southampton-malaysia": [{ "id": "gbr-universityofsouthampton", "source": "https://www.southampton.ac.uk/my/" }],
+    "monash-malaysia": [{ "id": "aus-monashuniversity", "source": "https://www.monash.edu.my/" }],
+    "tum-asia": [{ "id": "deu-technicaluniversityofmunich", "source": "https://tum-asia.edu.sg/" }],
+    "birmingham-dubai": [{ "id": "gbr-universityofbirmingham", "source": "https://www.birmingham.ac.uk/dubai" }],
+    "georgetown-qatar": [{ "id": "usa-georgetownuniversity", "source": "https://www.qatar.georgetown.edu/" }],
+    "cmu-qatar": [{ "id": "usa-carnegiemellonuniversity", "source": "https://www.qatar.cmu.edu/" }],
+    "northwestern-qatar": [{ "id": "usa-northwesternuniversity", "source": "https://www.qatar.northwestern.edu/" }],
     "nyu-abudhabi": [{ "id": "usa-newyorkuniversitynyu", "source": "https://nyuad.nyu.edu/en/about.html" }],
     "usa-universityofmassachusetts": [{ "id": "usa-universityofmassachusettsamherst", "source": "https://www.massachusetts.edu/education/campus-finder" }],
     "usa-universityofcaliforniasanfrancisco": [{ "nameZh": "加利福尼亚大学系统", "nameEn": "University of California system", "source": "https://www.ucsf.edu/about" }],
@@ -26,8 +35,8 @@
     "xjtlu": [{ "id": "gbr-universityofliverpool", "source": "https://www.xjtlu.edu.cn/en/about" }],
     "nottingham-ningbo": [{ "id": "gbr-universityofnottingham", "source": "https://www.nottingham.edu.cn/en/about/who-we-are.aspx" }],
     "bn-bu": [{ "id": "hkbu", "source": "https://www.bnbu.edu.cn/en/" }],
-    "gtiit": [{ "nameZh": "以色列理工学院", "nameEn": "Technion – Israel Institute of Technology", "source": "https://www.gtiit.edu.cn/en/" }],
-    "wenzhou-kean": [{ "nameZh": "肯恩大学", "nameEn": "Kean University", "source": "https://www.kean.edu/wku" }],
+    "gtiit": [{ "referenceId": "technion", "source": "https://www.gtiit.edu.cn/en/" }],
+    "wenzhou-kean": [{ "referenceId": "kean", "source": "https://www.kean.edu/wku" }],
     "smbu": [{ "id": "rus-lomonosovmoscowstateuniversity", "source": "https://en.smbu.edu.cn/About_the_University/Brief.htm" }]
   }
 }

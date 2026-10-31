@@ -19,7 +19,7 @@ for (const path of assets) {
   console.log(`${path} SHA256 ${sha(bytes)}${matchDist ? ' MATCHES DIST' : ''}`)
 }
 if (matchDist) {
-  for (const code of ['hk', 'cn', 'eu']) {
+  for (const code of ['hk', 'cn', 'eu', 'qa']) {
     const response = await get(`/flags/${code}.svg`); assert.equal(response.status, 200)
     const svg = await response.text()
     assert(svg.includes('<svg')); assert(!/<script|<foreignObject|\b(?:href|src)\s*=\s*["'](?:https?:|data:|\/\/)/i.test(svg))
@@ -74,7 +74,8 @@ try {
     if (matchDist && locale === 'zh-CN') {
       const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: `v${version}`, exact: true }) })
       const text = await release.innerText()
-      for (const content of ['推荐人', '材料', '248所', 'CPT', '百分位']) assert(text.includes(content), `Missing release text: ${content}`)
+      for (const content of ['关联院校', '258所', '卡塔尔', 'QAR', 'cpt1031.docx', '草稿']) assert(text.includes(content), `Missing release text: ${content}`)
+      assert(!/15\s*分钟|动态验证码|临时协助/.test(text), 'Internal assistance changes must stay out of public release notes')
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     assert(await page.getByRole('dialog').evaluate(el => el.scrollWidth <= el.clientWidth))
@@ -92,7 +93,7 @@ try {
       if (locale === 'zh-CN') assert((await manual.locator('.guide-section').last().innerText()).includes('版权'))
       if (locale === 'zh-CN') {
         const text = await manual.innerText()
-        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', '院校知识库', 'CSRankings', 'CarlosJoe']) assert(text.includes(content))
+        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', 'QAR', '258所', '卡塔尔QAT', 'cpt1031.docx', '院校知识库', 'CSRankings', 'CarlosJoe']) assert(text.includes(content))
         assert.equal(await manual.locator('.author-footer').textContent(), '作者：CarlosJoe')
         assert((await manual.locator('.manual-quotation').textContent()).includes('当执拗的黑暗填满长夜的时候'))
       } else assert(!/[\u3400-\u9fff]/.test(await manual.innerText()))

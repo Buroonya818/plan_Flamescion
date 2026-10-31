@@ -1,6 +1,15 @@
 {
   "status": "accepted",
   "choices": {
+    "chulalongkorn": "Q855730",
+    "xiamen-malaysia": "Q55637988",
+    "nottingham-malaysia": "Q4327703",
+    "southampton-malaysia": "Q83371852",
+    "monash-malaysia": "Q16934243",
+    "tum-asia": "Q5551132",
+    "georgetown-qatar": "Q5547063",
+    "cmu-qatar": "Q890704",
+    "northwestern-qatar": "Q890759",
     "nyu-abudhabi": "Q566189",
     "are-khalifauniversity": "Q6399651",
     "aus-adelaideuniversity": "Q123125135",
@@ -250,7 +259,20 @@
     "usa-washingtonuniversityinstlouis": "Q777403",
     "usa-yaleuniversity": "Q49112"
   },
+  "manualIdentities": {
+    "birmingham-dubai": { "source": "https://www.birmingham.ac.uk/dubai", "reviewedAt": "2026-10-31", "method": "Official University of Birmingham Dubai campus page, campus selector and Dubai International Academic City address verified. No separate Wikidata search result; never reuse the UK parent QID." }
+  },
   "queries": {
+    "chulalongkorn": "Chulalongkorn University",
+    "xiamen-malaysia": "Xiamen University Malaysia",
+    "nottingham-malaysia": "University of Nottingham Malaysia",
+    "southampton-malaysia": "University of Southampton Malaysia",
+    "monash-malaysia": "Monash University Malaysia",
+    "tum-asia": "TUM Asia",
+    "birmingham-dubai": "University of Birmingham Dubai",
+    "georgetown-qatar": "Georgetown University in Qatar",
+    "cmu-qatar": "Carnegie Mellon University in Qatar",
+    "northwestern-qatar": "Northwestern University in Qatar",
     "deu-chariteuniversitatsmedizinberlin": "Charité",
     "usa-indianauniversitybloomington": "Indiana University Bloomington",
     "usa-newyorkuniversitynyu": "New York University",

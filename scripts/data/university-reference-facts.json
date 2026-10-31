@@ -1,0 +1,190 @@
+{
+  "collectedAt": "2026-10-31T07:30:37.662Z",
+  "sources": {
+    "qs": {
+      "url": "https://www.topuniversities.com/world-university-rankings",
+      "nid": "4153156",
+      "edition": "2027",
+      "rows": 1504,
+      "method": "Official public endpoint pages 0-10 read by webfetch; native fetch receives HTTP403",
+      "sha256": "26dee687199af5cc937ef90ef5669ce1f443a9d778ccebfe9b4f40b08c02903e"
+    },
+    "the": {
+      "url": "https://www.timeshighereducation.com/world-university-rankings/latest/world-ranking",
+      "edition": "2027",
+      "rows": 3146,
+      "sha256": "32b4c6022513bc3ddd367b0f1a945d206602329b93969f0f4f4e50d3f02114ec"
+    },
+    "arwu": {
+      "url": "https://www.shanghairanking.com/rankings/arwu/2026",
+      "payloadUrl": "https://www.shanghairanking.com/_nuxt/static/1793351018/rankings/arwu/2026/payload.js",
+      "edition": "2026",
+      "rows": 1000,
+      "sha256": "d53fda3b4f0b8deeb8cb87be5deb9389ab5c7510705f3f4bd8aed088a1ed70cf"
+    },
+    "usnews-global": {
+      "url": "https://xuanxiao.org/en/rankings/usnews/global-rankings/2027",
+      "officialUrl": "https://www.usnews.com/education/best-global-universities/rankings",
+      "edition": "2026–2027",
+      "rows": 2250,
+      "method": "Publicly attributed reproduction; official site currently inaccessible",
+      "published": "2026-06-16",
+      "crossCheck": "https://www.sohu.com/a/1037334345_121123992",
+      "sha256": "70d0b4c51048ffd1814e82a05420e8e16c92690f3030d79b6c24f38030675a27"
+    },
+    "csrankings": {
+      "url": "https://csrankings.org/#/index?all&world",
+      "from": "2016",
+      "to": "2026",
+      "areas": "All Areas",
+      "region": "world",
+      "rows": 675,
+      "sha256": "aa190db423df01d2558370edc2b763e1ceee7aca700e721d60582393485c5248"
+    }
+  },
+  "references": {
+    "xiamen": {
+      "names": {
+        "zh-CN": "厦门大学",
+        "zh-TW": "廈門大學",
+        "en": "Xiamen University",
+        "ja": "厦門大学",
+        "de": "Xiamen University"
+      },
+      "nameEn": "Xiamen University",
+      "country": "CHN",
+      "rankings": {
+        "qs": "=303",
+        "the": "=224",
+        "arwu": "101–150",
+        "usnews": "176",
+        "cs": "138"
+      },
+      "nationalRank": null,
+      "facts": {
+        "qs": {
+          "sourceId": "296994",
+          "name": "Xiamen University",
+          "rank": "=303",
+          "country": "China"
+        },
+        "the": {
+          "sourceId": "i-57469681",
+          "name": "Xiamen University",
+          "rank": "=224",
+          "country": "China"
+        },
+        "arwu": {
+          "sourceId": "xiamen-university",
+          "name": "Xiamen University",
+          "rank": "101-150",
+          "country": "China"
+        },
+        "usnews": {
+          "sourceId": "xiamen-university",
+          "name": "Xiamen University (XMU)",
+          "rank": "176",
+          "country": "China"
+        },
+        "cs": {
+          "sourceId": "Xiamen University",
+          "name": "Xiamen University",
+          "rank": "138",
+          "country": "China"
+        }
+      }
+    },
+    "technion": {
+      "names": {
+        "zh-CN": "以色列理工学院",
+        "zh-TW": "以色列理工學院",
+        "en": "Technion – Israel Institute of Technology",
+        "ja": "テクニオン・イスラエル工科大学",
+        "de": "Technion – Israel Institute of Technology"
+      },
+      "nameEn": "Technion – Israel Institute of Technology",
+      "country": "ISR",
+      "rankings": {
+        "qs": "334",
+        "the": "326–350",
+        "arwu": "101–150",
+        "usnews": "=394",
+        "cs": "40"
+      },
+      "nationalRank": null,
+      "facts": {
+        "qs": {
+          "sourceId": "297261",
+          "name": "Technion - Israel Institute of Technology",
+          "rank": "334",
+          "country": "Israel"
+        },
+        "the": {
+          "sourceId": "i-44668751",
+          "name": "Technion Israel Institute of Technology",
+          "rank": "326–350",
+          "country": "Israel"
+        },
+        "arwu": {
+          "sourceId": "technion-israel-institute-of-technology",
+          "name": "Technion-Israel Institute of Technology",
+          "rank": "101-150",
+          "country": "Israel"
+        },
+        "usnews": {
+          "sourceId": "technion-israel-institute-of-technology",
+          "name": "Technion – Israel Institute of Technology",
+          "rank": "394 =",
+          "country": "Israel"
+        },
+        "cs": {
+          "sourceId": "Technion",
+          "name": "Technion",
+          "rank": "40",
+          "country": "Israel"
+        }
+      }
+    },
+    "kean": {
+      "names": {
+        "zh-CN": "肯恩大学",
+        "zh-TW": "肯恩大學",
+        "en": "Kean University",
+        "ja": "キーン大学",
+        "de": "Kean University"
+      },
+      "nameEn": "Kean University",
+      "country": "USA",
+      "rankings": {
+        "qs": null,
+        "the": null,
+        "arwu": null,
+        "usnews": null,
+        "cs": null
+      },
+      "nationalRank": null,
+      "facts": {
+        "qs": {
+          "absentFromCompleteSnapshot": true,
+          "searchedName": "Kean University"
+        },
+        "the": {
+          "absentFromCompleteSnapshot": true,
+          "searchedName": "Kean University"
+        },
+        "arwu": {
+          "absentFromCompleteSnapshot": true,
+          "searchedName": "Kean University"
+        },
+        "usnews": {
+          "absentFromCompleteSnapshot": true,
+          "searchedName": "Kean University"
+        },
+        "cs": {
+          "absentFromCompleteSnapshot": true,
+          "searchedName": "Kean University"
+        }
+      }
+    }
+  }
+}

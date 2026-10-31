@@ -74,6 +74,20 @@
       ]
     },
     {
+      "id": "birmingham-dubai",
+      "identityKey": "ARE:universityofbirminghamdubai",
+      "name": "University of Birmingham Dubai",
+      "canonicalName": "University of Birmingham Dubai",
+      "country": "ARE",
+      "nameZh": "伯明翰大学迪拜分校",
+      "reasons": [
+        "supplement"
+      ],
+      "rankings": {},
+      "sourceIds": {},
+      "aliases": []
+    },
+    {
       "id": "aus-adelaideuniversity",
       "identityKey": "AUS:adelaideuniversity",
       "name": "Adelaide University",
@@ -4105,6 +4119,26 @@
       ]
     },
     {
+      "id": "monash-malaysia",
+      "identityKey": "MYS:monashuniversitymalaysia",
+      "name": "Monash University Malaysia",
+      "canonicalName": "Monash University Malaysia",
+      "country": "MYS",
+      "nameZh": "莫纳什大学马来西亚分校",
+      "reasons": [
+        "supplement"
+      ],
+      "rankings": {
+        "csrankings": "521"
+      },
+      "sourceIds": {
+        "csrankings": "Monash University Malaysia"
+      },
+      "aliases": [
+        "Monash University Malaysia"
+      ]
+    },
+    {
       "id": "mys-universitikebangsaanmalaysiaukm",
       "identityKey": "MYS:universitikebangsaanmalaysia",
       "name": "Universiti Kebangsaan Malaysia (UKM)",
@@ -4236,6 +4270,48 @@
         "Universiti Teknologi Malaysia (UTM)",
         "Universiti Teknologi Malaysia"
       ]
+    },
+    {
+      "id": "nottingham-malaysia",
+      "identityKey": "MYS:universityofnottinghammalaysia",
+      "name": "University of Nottingham Malaysia",
+      "canonicalName": "University of Nottingham Malaysia",
+      "country": "MYS",
+      "nameZh": "诺丁汉大学马来西亚分校",
+      "reasons": [
+        "supplement"
+      ],
+      "rankings": {},
+      "sourceIds": {},
+      "aliases": []
+    },
+    {
+      "id": "southampton-malaysia",
+      "identityKey": "MYS:universityofsouthamptonmalaysia",
+      "name": "University of Southampton Malaysia",
+      "canonicalName": "University of Southampton Malaysia",
+      "country": "MYS",
+      "nameZh": "南安普顿大学马来西亚分校",
+      "reasons": [
+        "supplement"
+      ],
+      "rankings": {},
+      "sourceIds": {},
+      "aliases": []
+    },
+    {
+      "id": "xiamen-malaysia",
+      "identityKey": "MYS:xiamenuniversitymalaysia",
+      "name": "Xiamen University Malaysia",
+      "canonicalName": "Xiamen University Malaysia",
+      "country": "MYS",
+      "nameZh": "厦门大学（马来西亚分校）",
+      "reasons": [
+        "supplement"
+      ],
+      "rankings": {},
+      "sourceIds": {},
+      "aliases": []
     },
     {
       "id": "nld-delftuniversityoftechnology",
@@ -4622,6 +4698,48 @@
       ]
     },
     {
+      "id": "cmu-qatar",
+      "identityKey": "QAT:carnegiemellonuniversityinqatar",
+      "name": "Carnegie Mellon University in Qatar",
+      "canonicalName": "Carnegie Mellon University in Qatar",
+      "country": "QAT",
+      "nameZh": "卡内基梅隆大学卡塔尔分校",
+      "reasons": [
+        "supplement"
+      ],
+      "rankings": {},
+      "sourceIds": {},
+      "aliases": []
+    },
+    {
+      "id": "georgetown-qatar",
+      "identityKey": "QAT:georgetownuniversityinqatar",
+      "name": "Georgetown University in Qatar",
+      "canonicalName": "Georgetown University in Qatar",
+      "country": "QAT",
+      "nameZh": "乔治城大学卡塔尔分校",
+      "reasons": [
+        "supplement"
+      ],
+      "rankings": {},
+      "sourceIds": {},
+      "aliases": []
+    },
+    {
+      "id": "northwestern-qatar",
+      "identityKey": "QAT:northwesternuniversityinqatar",
+      "name": "Northwestern University in Qatar",
+      "canonicalName": "Northwestern University in Qatar",
+      "country": "QAT",
+      "nameZh": "西北大学卡塔尔分校",
+      "reasons": [
+        "supplement"
+      ],
+      "rankings": {},
+      "sourceIds": {},
+      "aliases": []
+    },
+    {
       "id": "rus-lomonosovmoscowstateuniversity",
       "identityKey": "RUS:lomonosovmoscowstateuniversity",
       "name": "Lomonosov Moscow State University",
@@ -4708,6 +4826,20 @@
         "National University of Singapore (NUS)",
         "National University of Singapore"
       ]
+    },
+    {
+      "id": "tum-asia",
+      "identityKey": "SGP:tumasia",
+      "name": "TUM Asia",
+      "canonicalName": "TUM Asia",
+      "country": "SGP",
+      "nameZh": "慕尼黑工业大学亚洲校区",
+      "reasons": [
+        "supplement"
+      ],
+      "rankings": {},
+      "sourceIds": {},
+      "aliases": []
     },
     {
       "id": "swe-chalmersuniversityoftechnology",
@@ -4900,6 +5032,34 @@
       },
       "aliases": [
         "Uppsala University"
+      ]
+    },
+    {
+      "id": "chulalongkorn",
+      "identityKey": "THA:chulalongkornuniversity",
+      "name": "Chulalongkorn University",
+      "canonicalName": "Chulalongkorn University",
+      "country": "THA",
+      "nameZh": "朱拉隆功大学",
+      "reasons": [
+        "supplement"
+      ],
+      "rankings": {
+        "qs": "212",
+        "the": "501–550",
+        "arwu": "601-700",
+        "csrankings": "615",
+        "usnews-global": "491 ="
+      },
+      "sourceIds": {
+        "qs": "294531",
+        "the": "i-88947184",
+        "arwu": "chulalongkorn-university",
+        "csrankings": "Chulalongkorn University",
+        "usnews-global": "chulalongkorn-university"
+      },
+      "aliases": [
+        "Chulalongkorn University"
       ]
     },
     {

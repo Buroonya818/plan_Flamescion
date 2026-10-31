@@ -1,6 +1,6 @@
 {
   "collectedAt": "2026-10-31",
-  "institutions": 248,
+  "institutions": 258,
   "coverage": {
     "qs": {
       "threshold": 200,
@@ -44,6 +44,12 @@
       "sources": {
         "csrankings": "NYU Abu Dhabi"
       },
+      "reasons": [
+        "supplement"
+      ]
+    },
+    "birmingham-dubai": {
+      "sources": {},
       "reasons": [
         "supplement"
       ]
@@ -1901,6 +1907,14 @@
         "the"
       ]
     },
+    "monash-malaysia": {
+      "sources": {
+        "csrankings": "Monash University Malaysia"
+      },
+      "reasons": [
+        "supplement"
+      ]
+    },
     "mys-universitikebangsaanmalaysiaukm": {
       "sources": {
         "qs": "294876",
@@ -1954,6 +1968,24 @@
       },
       "reasons": [
         "qs"
+      ]
+    },
+    "nottingham-malaysia": {
+      "sources": {},
+      "reasons": [
+        "supplement"
+      ]
+    },
+    "southampton-malaysia": {
+      "sources": {},
+      "reasons": [
+        "supplement"
+      ]
+    },
+    "xiamen-malaysia": {
+      "sources": {},
+      "reasons": [
+        "supplement"
       ]
     },
     "nld-delftuniversityoftechnology": {
@@ -2138,6 +2170,24 @@
         "qs"
       ]
     },
+    "cmu-qatar": {
+      "sources": {},
+      "reasons": [
+        "supplement"
+      ]
+    },
+    "georgetown-qatar": {
+      "sources": {},
+      "reasons": [
+        "supplement"
+      ]
+    },
+    "northwestern-qatar": {
+      "sources": {},
+      "reasons": [
+        "supplement"
+      ]
+    },
     "rus-lomonosovmoscowstateuniversity": {
       "sources": {
         "qs": "294842",
@@ -2177,6 +2227,12 @@
         "the",
         "arwu",
         "usnews-global"
+      ]
+    },
+    "tum-asia": {
+      "sources": {},
+      "reasons": [
+        "supplement"
       ]
     },
     "swe-chalmersuniversityoftechnology": {
@@ -2268,6 +2324,18 @@
         "the",
         "arwu",
         "usnews-global"
+      ]
+    },
+    "chulalongkorn": {
+      "sources": {
+        "qs": "294531",
+        "the": "i-88947184",
+        "arwu": "chulalongkorn-university",
+        "csrankings": "Chulalongkorn University",
+        "usnews-global": "chulalongkorn-university"
+      },
+      "reasons": [
+        "supplement"
       ]
     },
     "usa-arizonastateuniversity": {

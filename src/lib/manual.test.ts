@@ -10,7 +10,10 @@ describe('public manual content and translations', () => {
     expect(new Set(USER_MANUAL.map(section => section.id)).size).toBe(USER_MANUAL.length)
     const text = JSON.stringify(USER_MANUAL)
     for (const content of ['材料', 'JSON', 'Netlify', 'OpenAI', 'DeepSeek', 'OpenCode', 'WebGL2', '只读分享']) expect(text).toContain(content)
-    for (const content of ['高级管理员', '动态验证码', '账号系统初始化', '管理密码', '.docx', '目前生效', 'SSSS', 'Face 2 Face', 'Pets/']) expect(text).not.toContain(content)
+    // Only this explicitly approved source label is public; private attachments
+    // and their paths remain forbidden, and the DOCX itself is never served.
+    const privateText = text.replaceAll('cpt1031.docx', '')
+    for (const content of ['高级管理员', '动态验证码', '账号系统初始化', '管理密码', '.docx', '目前生效', 'SSSS', 'Face 2 Face', 'Pets/']) expect(privateText).not.toContain(content)
     expect(ADMIN_GUIDE.some(section => section.id === 'manual')).toBe(true)
   })
   it('attributes relevant private rules without claiming statutory law or a model reuse license', () => {

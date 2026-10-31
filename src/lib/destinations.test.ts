@@ -12,7 +12,7 @@ describe('destinations, currencies and optional university metadata', () => {
     expect(POPULAR_DESTINATIONS.map(d => d.code)).toEqual(['USA', 'GBR', 'AUS', 'HKG', 'SGP', 'CAN', 'CHN', 'JPN'])
     expect(OTHER_DESTINATIONS.map(d => d.code)).toEqual(OTHER_DESTINATIONS.map(d => d.code).sort())
     expect(DESTINATIONS.map(d => d.code)).toEqual(DESTINATIONS.map(d => d.code).sort())
-    expect(new Set(DESTINATIONS.map(d => d.code)).size).toBe(25)
+    expect(new Set(DESTINATIONS.map(d => d.code)).size).toBe(26)
     expect(DESTINATIONS.filter(d => d.eu).map(d => d.code)).toEqual(['AUT', 'DEU', 'DNK', 'ESP', 'FIN', 'FRA', 'ITA', 'NLD', 'SWE'])
     for (const d of DESTINATIONS) {
       expect(CURRENCIES.some(c => c.value === d.currency)).toBe(true)

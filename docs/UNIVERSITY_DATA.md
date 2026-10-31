@@ -1,6 +1,6 @@
 # 院校知识库：来源、身份与更新口径
 
-> 2.1.0 数据说明。本次本地库 **248 所院校**；包含原247所及NYU阿布扎比校区。最终验证／发布状态以 `STATE.md`／`ACCEPTANCE.md` 为准。
+> 2.1.1 数据说明。本次本地库 **258 所院校**；在2.1.0的248所基础上增加朱拉隆功大学及9所海外校区。最终验证／发布状态以 `STATE.md`／`ACCEPTANCE.md` 为准。
 
 ## 收录范围与快照
 
@@ -17,9 +17,9 @@
 | U.S. News National Universities | 2027 | [公开转载：选校网](https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027)，前100行核验收录边界；2.1补第3／4页核对既有院校较后名次 | 前200行，收录门槛仍前50含并列51校 |
 | CSRankings | **2016–2026 · All Areas · World** | [官方网站默认年份、选择全部领域及全球](https://csrankings.org/#/index?all&world) | 675 |
 
-本次生成 248 所唯一院校，按目的地：ARE 2、AUS 16、AUT 3、CAN 11、CHE 7、CHN 11、DEU 19、DNK 3、ESP 3、FIN 2、FRA 9、GBR 30、HKG 6、ITA 6、JPN 8、KOR 7、MAC 2、MYS 5、NLD 11、NZL 2、RUS 1、SGP 2、SWE 7、USA 75。THA 本次四榜前 200 无符合院校，因此不虚构收录；其他国家仅收门槛内或指定补充。CHN 的 11 所全部为指定独立法人中外合办，不含普通大陆高校。
+本次生成258所唯一院校：ARE3、AUS16、AUT3、CAN11、CHE7、CHN11、DEU19、DNK3、ESP3、FIN2、FRA9、GBR30、HKG6、ITA6、JPN8、KOR7、MAC2、MYS9、NLD11、NZL2、QAT3、RUS1、SGP3、SWE7、THA1、USA75。QAT为其它地区，不改变热门顺序。CHN仍仅指定11所独立法人中外合办，参考母校不作为普通大陆可选院校加入。
 
-**U.S. News 来源限制：**本轮访问[全球官方页](https://www.usnews.com/education/best-global-universities/rankings)及[全美官方页](https://www.usnews.com/best-colleges/rankings/national-universities)超时或 HTTP/2 错误，未声称直接下载官方完整数据。转载页显式引用官方榜单，版本、日期及部分名次另与[欧美同学会 2026-06-16 转载](https://www.sohu.com/a/1037334345_121123992)、[普瑞教育 2026-09-22 报道](https://www.puruigroup.com/c-3/l-17/d-9400)交叉核对；这不等于逐项取得官方认证。需使用最新名次作决定时应复查榜单及大学官网。
+**U.S. News 来源限制：**原2.0排名快照采集时访问[全球官方页](https://www.usnews.com/education/best-global-universities/rankings)及[全美官方页](https://www.usnews.com/best-colleges/rankings/national-universities)超时或HTTP/2错误，未声称直接下载官方完整数据。转载页显式引用官方榜单，版本、日期及部分名次另与[欧美同学会2026-06-16转载](https://www.sohu.com/a/1037334345_121123992)、[普瑞教育2026-09-22报道](https://www.puruigroup.com/c-3/l-17/d-9400)交叉核对。本次2.1.1复用原完整排名快照，未用CPT文档的排名，不等于逐项取得官方认证。
 
 CSRankings 默认起止年均包含端点，因此本次是 2016–2026，而不是自行改成十个完整自然年。它衡量所选领域与区间的计算机研究发表，不是本科教学、全部学科或个人录取竞争力的排序。
 
@@ -40,13 +40,21 @@ CSRankings 默认起止年均包含端点，因此本次是 2016–2026，而不
 - UMass系统与Amherst继续分列，即使中文显示改成“马萨诸塞大学”也不改变系统身份；Amherst的全美=59仅为关联参考，不是系统名次。UCSF、UT医学机构和CU Anschutz只列真实所属系统，不套用Berkeley／Austin／Boulder名次；独立医学院／科研大学没有可替代母校，保留NA说明。
 - 11所合办的外方合作院校依次为NYU、Duke、CUHK、HKUST、CityUHK、Liverpool、Nottingham、HKBU、Technion、Kean、Lomonosov Moscow State University。关联链接见`scripts/data/university-relations.json`；中国香港合作方保留其真实地区，不冒称外国。
 
-## CPT政策参考（2.1.0）
+### 2.1.1 新增海外校区及关联五榜
 
-- 来源：[cptmap.com](https://cptmap.com/)，采集 **2026-10-31**。页面顶部声明“上次更新：2026年8月22日”；个别条目另有核对日期，不能把采集日期冒称各校官方政策最后更新日。
-- 采集其公开DATA字面量335条状态事实：normal309、review20、suspend6。只保存状态、名称、学校政策链接、证据等级和必要范围注释，不分发其网站代码、地图、照片、用户评论或分析追踪脚本，不调用其写接口。
-- 75所USA中66个身份显式对应；另9个（系统、独立医学／科研机构等）未覆盖，显示“未覆盖／待核实”，**不是“无变化”**。Purdue主校、Stony Brook使用显式别名；Baylor College of Medicine不映射Baylor University，UMass系统不映射Amherst。非USA校区不复制美国母校CPT状态。
-- 状态分别显示“无变化／审查加强／暂停收紧”，仅反映追踪站的快照判断，并非本项目对当前校方政策的逐条认证。例如哈佛暂停记录仅指GSAS博士生且来源自述为二手内部邮件，不扩大成全校禁止；Berkeley记录区分课程学分型与学位必修型。
-- UI保留适用范围、证据原文、来源声明及学校政策链接；请以学校国际学生办公室／DSO的最新指引为准。本项目不作CPT资格、签证或移民法律判断，不提供保证。来源事实与显式对应分别见`cpt-reference.json`、`university-cpt-mapping.json`。
+- 朱拉隆功大学五榜：QS2027 **212**、THE2027 **501–550**、U.S. News全球2026–2027 **=491**、ARWU2026 **601–700**、CS2016–2026 **615**。均来自既有完整快照，不以“未进前200”误作NA。
+- 新增XMUM、Nottingham Malaysia、Southampton Malaysia、Monash Malaysia、TUM Asia（新加坡）、Birmingham Dubai、Georgetown Qatar、CMU Qatar及Northwestern Qatar。Monash Malaysia有独立CS **521**；其余8校区在本版完整五榜未发现独立记录，本校五榜显示NA；相关母校另列，不继承美国母校National排名或CPT。
+- 11所大陆合办均新增“关联院校（非本校排名）”五榜表，保留原伙伴名称。本校原独立名次不变；9新校区也以同样方式另列母校五榜。五榜外的National只在关联对象为USA时列示。
+- Xiamen、Technion与Kean未在可选目录中，使用独立只读reference对象。`prepare-overseas-reference-facts.mjs`只从原五榜完整归档提取，校验各源1504／3146／1000／2250／675行及SHA；事实存`university-reference-facts.json`。Xiamen为=303／=224／176／101–150／138；Technion为334／326–350／=394／101–150／40（QS／THE／USNewsGlobal／ARWU／CS）。Kean未在五榜快照中收录，五NA不代表不存在或排名差。
+- 258个稳定ID使用257个唯一Wikidata实体；Birmingham Dubai未找到独立实体，以[官方Dubai校区页](https://www.birmingham.ac.uk/dubai)及Dubai International Academic City地址显式审核，保存identitySource，不借用英国母校QID。其余新校区以独立实体的名称／国家／官方域名核对；身份页面仅用于非CPT身份资料。
+
+## CPT政策参考（2.1.1：仅用户文档）
+
+- **唯一更新依据：用户提供`cpt1031.docx`**，不查询学校官网或其它网站进行CPT核验，也不使用文档内任何排名。离线标准ZIP/XML提取正文，不执行宏、外部关系或链接；原DOCX不提交／不随站点分发。
+- 文件SHA256：`5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9`。`import-cpt-document.py`严格核验三组335条：无变化177、审查加强20、暂停／收紧138；只导出现有USA的显式匹配，不新增文档中的其它大学。
+- 已有75USA中66明确对应：无变化9、审查加强1、暂停收紧56；9个系统／独立医学科研机构等未覆盖，明确“未覆盖／待核实”，不是“无变化”。Purdue与Stony Brook保留显式身份对应，Baylor医学院不套Baylor University，UMass系统不套Amherst。
+- 文档没有逐校适用范围、证据等级或政策核实日期；不保留旧网站的GSAS／课程型等范围细节冒充此文档的说明。导入日2026-10-31不代表官方政策更新日；来源标签明确是用户文档、未作外部核验，不作签证／CPT资格／法律保证。
+- 应用生成器只读取`cpt-document-reference.json`，旧2.1.0网站快照`cpt-reference.json`仅留历史审计，不再用于当前CPT。只保存匹配身份／状态／原段落位置及文档哈希，不保存文档排名、私人元数据或原件；非USA海外校区不复制母校CPT。
 
 ## 复核与维护
 
@@ -55,7 +63,7 @@ CSRankings 默认起止年均包含端点，因此本次是 2016–2026，而不
 1. `scripts/collect-university-sources.mjs` 收集公开原始快照到临时目录；QS／U.S. News 在原生请求不可达时须另行从合法公开来源归档并注明方法，不绕过登录／付费。
 2. `scripts/prepare-university-facts.mjs <snapshot-directory>` 校验原数量、唯一来源 ID，保留支持目的地的事实及原文件 SHA256 到 `scripts/data/university-ranking-facts.json`。
 3. `scripts/data/university-identities.json` 显式记录审阅过的跨榜别名与补充院校；`scripts/build-university-catalog.mjs` 进行离线并集及来源匹配，冲突须人工解决。当前校验四榜门槛源行恰好覆盖一次：QS 164、THE 173、ARWU 153、U.S. News 全球 160、全美 51。
-4. `scripts/collect-university-metadata.mjs` 缓存 Wikidata 身份候选、名称及相关字段；必须人工检查身份、国家／地区、机构类型及更名，不自动采信搜索首项。`scripts/data/university-metadata-review.json` 记录248个显式选择及纠错（如巴黎西岱大学、伦敦大学学院、Rutgers New Brunswick），`scripts/data/university-editorial.json` 记录人工校名／简称补充。
+4. `scripts/collect-university-metadata.mjs`缓存Wikidata候选；必须人工核对身份／国家／机构类型，不自动采信首项。`university-metadata-review.json`记录257个显式QID及1个官方来源身份；`university-editorial.json`补五语言与简称，手工名称覆盖不允许改独立排名。
 5. `scripts/generate-university-catalog.mjs --draft` 只生成未审阅提案；审阅完成后冻结身份并正式生成 `src/data/universities.json`。应用只导入生成后的本地 JSON，不实时抓取、不调用 Wikidata 或排名 API。
 6. 发布前检查覆盖门槛的每一来源行、全部指定补充、跨榜冲突、五语言名称、本国语言名、简称、NA 理由以及父子机构边界，再执行完整单测／浏览器验证。
 

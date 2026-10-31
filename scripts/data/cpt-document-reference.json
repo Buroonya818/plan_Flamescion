@@ -1,0 +1,489 @@
+{
+  "sourceType": "user-document",
+  "source": "cpt1031.docx",
+  "sha256": "5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9",
+  "importedAt": "2026-10-31",
+  "sourceUpdated": null,
+  "method": "User-supplied document only; no external CPT verification; all document rankings ignored.",
+  "sourceRecords": 335,
+  "sourceCounts": {
+    "normal": 177,
+    "review": 20,
+    "suspend": 138
+  },
+  "records": [
+    {
+      "id": "usa-arizonastateuniversity",
+      "nameEn": "Arizona State University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1114
+    },
+    {
+      "id": "usa-bostoncollegebc",
+      "nameEn": "Boston College",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 922
+    },
+    {
+      "id": "usa-bostonuniversity",
+      "nameEn": "Boston University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 942
+    },
+    {
+      "id": "usa-brownuniversity",
+      "nameEn": "Brown University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 842
+    },
+    {
+      "id": "usa-californiainstituteoftechnologycaltech",
+      "nameEn": "California Institute of Technology (Caltech)",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 834
+    },
+    {
+      "id": "usa-carnegiemellonuniversity",
+      "nameEn": "Carnegie Mellon University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 866
+    },
+    {
+      "id": "usa-casewesternreserveuniversity",
+      "nameEn": "Case Western Reserve University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 974
+    },
+    {
+      "id": "usa-columbiauniversity",
+      "nameEn": "Columbia University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 850
+    },
+    {
+      "id": "usa-cornelluniversity",
+      "nameEn": "Cornell University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 838
+    },
+    {
+      "id": "usa-dartmouthcollege",
+      "nameEn": "Dartmouth College",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 846
+    },
+    {
+      "id": "usa-dukeuniversity",
+      "nameEn": "Duke University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 818
+    },
+    {
+      "id": "usa-emoryuniversity",
+      "nameEn": "Emory University",
+      "status": "normal",
+      "documentStatus": "无变化",
+      "sourceParagraph": 13
+    },
+    {
+      "id": "usa-georgetownuniversity",
+      "nameEn": "Georgetown University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 882
+    },
+    {
+      "id": "usa-georgiainstituteoftechnology",
+      "nameEn": "Georgia Institute of Technology",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 906
+    },
+    {
+      "id": "usa-harvarduniversity",
+      "nameEn": "Harvard University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 806
+    },
+    {
+      "id": "usa-indianauniversitybloomington",
+      "nameEn": "Indiana University, Bloomington",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1046
+    },
+    {
+      "id": "usa-johnshopkinsuniversity",
+      "nameEn": "Johns Hopkins University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 822
+    },
+    {
+      "id": "usa-lehighuniversity",
+      "nameEn": "Lehigh University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 958
+    },
+    {
+      "id": "usa-massachusettsinstituteoftechnologymit",
+      "nameEn": "Massachusetts Institute of Technology (MIT)",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 802
+    },
+    {
+      "id": "usa-michiganstateuniversity",
+      "nameEn": "Michigan State University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1010
+    },
+    {
+      "id": "usa-newyorkuniversitynyu",
+      "nameEn": "New York University (NYU)",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 910
+    },
+    {
+      "id": "usa-northeasternuniversity",
+      "nameEn": "Northeastern University",
+      "status": "review",
+      "documentStatus": "审查加强",
+      "sourceParagraph": 716
+    },
+    {
+      "id": "usa-northwesternuniversity",
+      "nameEn": "Northwestern University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 826
+    },
+    {
+      "id": "usa-ohiostateuniversitymaincampus",
+      "nameEn": "The Ohio State University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 938
+    },
+    {
+      "id": "usa-pennsylvaniastateuniversity",
+      "nameEn": "The Pennsylvania State University, University Park",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 998
+    },
+    {
+      "id": "usa-princetonuniversity",
+      "nameEn": "Princeton University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 798
+    },
+    {
+      "id": "usa-purdueuniversity",
+      "nameEn": "Purdue University, Main Campus",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 962
+    },
+    {
+      "id": "usa-riceuniversity",
+      "nameEn": "Rice University",
+      "status": "normal",
+      "documentStatus": "无变化",
+      "sourceParagraph": 9
+    },
+    {
+      "id": "usa-rutgersthestateuniversityofnewjerseynewbrunswick",
+      "nameEn": "Rutgers University, New Brunswick",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 946
+    },
+    {
+      "id": "usa-stanforduniversity",
+      "nameEn": "Stanford University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 810
+    },
+    {
+      "id": "usa-stonybrookuniversity",
+      "nameEn": "Stony Brook University (SUNY)",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1002
+    },
+    {
+      "id": "usa-texasaandmuniversity",
+      "nameEn": "Texas A&M University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 978
+    },
+    {
+      "id": "usa-tuftsuniversity",
+      "nameEn": "Tufts University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 926
+    },
+    {
+      "id": "usa-universityofalabamaatbirmingham",
+      "nameEn": "University of Alabama at Birmingham",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1158
+    },
+    {
+      "id": "usa-universityofarizona",
+      "nameEn": "University of Arizona",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1110
+    },
+    {
+      "id": "usa-universityofcaliforniaberkeleyucb",
+      "nameEn": "University of California, Berkeley",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 854
+    },
+    {
+      "id": "usa-universityofcaliforniadavis",
+      "nameEn": "University of California, Davis",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 914
+    },
+    {
+      "id": "usa-universityofcaliforniairvine",
+      "nameEn": "University of California, Irvine",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 918
+    },
+    {
+      "id": "usa-universityofcalifornialosangelesucla",
+      "nameEn": "University of California, Los Angeles (UCLA)",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 858
+    },
+    {
+      "id": "usa-universityofcaliforniasandiegoucsd",
+      "nameEn": "University of California, San Diego",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 894
+    },
+    {
+      "id": "usa-universityofcaliforniasantabarbaraucsb",
+      "nameEn": "University of California, Santa Barbara",
+      "status": "normal",
+      "documentStatus": "无变化",
+      "sourceParagraph": 21
+    },
+    {
+      "id": "usa-universityofcaliforniasantacruz",
+      "nameEn": "University of California, Santa Cruz",
+      "status": "normal",
+      "documentStatus": "无变化",
+      "sourceParagraph": 61
+    },
+    {
+      "id": "usa-universityofchicago",
+      "nameEn": "University of Chicago",
+      "status": "normal",
+      "documentStatus": "无变化",
+      "sourceParagraph": 5
+    },
+    {
+      "id": "usa-universityofcoloradoboulder",
+      "nameEn": "University of Colorado Boulder",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1106
+    },
+    {
+      "id": "usa-universityofflorida",
+      "nameEn": "University of Florida",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 902
+    },
+    {
+      "id": "usa-universityofillinoisurbanachampaign",
+      "nameEn": "University of Illinois at Urbana-Champaign",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 930
+    },
+    {
+      "id": "usa-universityofmarylandcollegepark",
+      "nameEn": "University of Maryland, College Park",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 950
+    },
+    {
+      "id": "usa-universityofmassachusettsamherst",
+      "nameEn": "University of Massachusetts, Amherst",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1022
+    },
+    {
+      "id": "usa-universityofmichiganannarbor",
+      "nameEn": "University of Michigan",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 870
+    },
+    {
+      "id": "usa-universityofminnesota",
+      "nameEn": "University of Minnesota, Twin Cities",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1006
+    },
+    {
+      "id": "usa-universityofnorthcarolinaatchapelhill",
+      "nameEn": "University of North Carolina at Chapel Hill",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 886
+    },
+    {
+      "id": "usa-universityofnotredame",
+      "nameEn": "University of Notre Dame",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 874
+    },
+    {
+      "id": "usa-universityofpennsylvania",
+      "nameEn": "University of Pennsylvania",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 830
+    },
+    {
+      "id": "usa-universityofpittsburghpittsburghcampus",
+      "nameEn": "University of Pittsburgh",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 1042
+    },
+    {
+      "id": "usa-universityofrochester",
+      "nameEn": "University of Rochester",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 970
+    },
+    {
+      "id": "usa-universityofsoutherncalifornia",
+      "nameEn": "University of Southern California (USC)",
+      "status": "normal",
+      "documentStatus": "无变化",
+      "sourceParagraph": 17
+    },
+    {
+      "id": "usa-universityoftexasataustin",
+      "nameEn": "University of Texas at Austin",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 898
+    },
+    {
+      "id": "usa-universityofutah",
+      "nameEn": "University of Utah",
+      "status": "normal",
+      "documentStatus": "无变化",
+      "sourceParagraph": 69
+    },
+    {
+      "id": "usa-universityofvirginiamaincampus",
+      "nameEn": "University of Virginia",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 890
+    },
+    {
+      "id": "usa-universityofwashington",
+      "nameEn": "University of Washington",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 954
+    },
+    {
+      "id": "usa-universityofwisconsinmadison",
+      "nameEn": "University of Wisconsin, Madison",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 934
+    },
+    {
+      "id": "usa-vanderbiltuniversity",
+      "nameEn": "Vanderbilt University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 862
+    },
+    {
+      "id": "usa-villanovauniversity",
+      "nameEn": "Villanova University",
+      "status": "normal",
+      "documentStatus": "无变化",
+      "sourceParagraph": 29
+    },
+    {
+      "id": "usa-wakeforestuniversitywfu",
+      "nameEn": "Wake Forest University",
+      "status": "normal",
+      "documentStatus": "无变化",
+      "sourceParagraph": 25
+    },
+    {
+      "id": "usa-washingtonuniversityinstlouis",
+      "nameEn": "Washington University in St. Louis",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 878
+    },
+    {
+      "id": "usa-yaleuniversity",
+      "nameEn": "Yale University",
+      "status": "suspend",
+      "documentStatus": "暂停/收紧",
+      "sourceParagraph": 814
+    }
+  ],
+  "uncovered": [
+    "usa-baylorcollegeofmedicinebcm",
+    "usa-icahnschoolofmedicineatmountsinai",
+    "usa-mayocliniccollegeofmedicineandscience",
+    "usa-rockefelleruniversity",
+    "usa-universityoftexasmdandersoncancercenter",
+    "usa-universityofcaliforniasanfrancisco",
+    "usa-universityofcoloradoanschutzmedicalcampus",
+    "usa-universityofmassachusetts",
+    "usa-universityoftexassouthwesternmedicalcenter"
+  ]
+}

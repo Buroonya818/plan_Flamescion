@@ -2,6 +2,8 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
+**2.1.1本地完整验收完成，待发布**：300单测、本地122／cloud15／accounts19、build／Function隔离及四套preview／跨重启全过，旧生产基线只读核验通过。258库／关联五榜、26目的地／QAR、配置草稿保护与文档CPT仅更新代码和公共参考资料；不上传DOCX、不在运行时联网或重建云端申请库，原密码／保护／业务保持。内部授权机制见维护文档，不放公开更新条目。下一步按授权test→main→原站ready及线上只读核验。
+
 **2.1.0已发布并核验**：297单测、本地118／云端15／账号19浏览器、build／Function隔离及四套预览／跨重启通过。应用`07d61df`已按test→main正常push，Production `6ae5cfa9b77db1ed705c01ec` ready；线上JS/CSS原始SHA匹配dist、两手册／说明／账号保护及两模型只读核验通过，错误0、写入0。新materialFees（<=50笔）与recommenders（<=50人）为可选字段，旧档兼容；money／notes边界分别移除费用／推荐人记录，不重置开关、密码或账号，不猜历史付款／提交状态。
 
 **2.0.0-pre1已通过完整验收并发布**：已纳入1.10.1，新增19币种、25目的地、院校扩展资料、247所本地院校知识库及直达配置。290单测、本地111／云端15／账号19浏览器、build／typecheck、Function隔离及四套预览／重启全部通过。应用`0a154e2`按test→main发布，Production `6ae5b25dd0733085c00bc7d5` ready；线上资产匹配最终dist，国旗SVG／EU旗与MIT许可、2.0说明、五语言手册公开部分、账号／公告保护及只读舞台核验通过，错误0、生产写入0。没有初始化／清库／改密码／开关或发测试公告。

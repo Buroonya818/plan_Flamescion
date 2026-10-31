@@ -61,13 +61,13 @@ test('preparation saves multiple exam types/sittings and scores, survives reload
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY)).toEqual(stored)
 })
 
-test('payment safely advances states, nineteen currencies and D1-D3 are available, and collapses animate without business changes', async ({ page }) => {
+test('payment safely advances states, twenty currencies and D1-D3 are available, and collapses animate without business changes', async ({ page }) => {
   await visitAdmin(page)
   await openStage(page, 'program-001', /^报名进度/)
   const dialog = page.getByRole('dialog')
   const currency = dialog.getByLabel('实际金额币种', { exact: true })
-  await expect(currency.locator('option')).toHaveCount(19)
-  expect(await currency.locator('option').evaluateAll(options => options.map(o => (o as HTMLOptionElement).value))).toEqual(['AED', 'AUD', 'CAD', 'CHF', 'CNY', 'DKK', 'EUR', 'GBP', 'HKD', 'JPY', 'KRW', 'MOP', 'MYR', 'NZD', 'RUB', 'SEK', 'SGD', 'THB', 'USD'])
+  await expect(currency.locator('option')).toHaveCount(20)
+  expect(await currency.locator('option').evaluateAll(options => options.map(o => (o as HTMLOptionElement).value))).toEqual(['AED', 'AUD', 'CAD', 'CHF', 'CNY', 'DKK', 'EUR', 'GBP', 'HKD', 'JPY', 'KRW', 'MOP', 'MYR', 'NZD', 'QAR', 'RUB', 'SEK', 'SGD', 'THB', 'USD'])
   await dialog.getByRole('button', { name: '已缴费', exact: true }).click()
   await dialog.getByLabel('实际金额', { exact: true }).fill('10')
   await dialog.getByRole('button', { name: '保存', exact: true }).click()

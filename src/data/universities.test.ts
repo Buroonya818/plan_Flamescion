@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import facts from '../../scripts/data/university-ranking-facts.json'
 import coverage from '../../scripts/data/university-coverage.json'
-import cpt from '../../scripts/data/cpt-reference.json'
-import cptMapping from '../../scripts/data/university-cpt-mapping.json'
+import cpt from '../../scripts/data/cpt-document-reference.json'
 import nationalCompletion from '../../scripts/data/university-national-completion.json'
 import { UNIVERSITIES } from './universities'
 import { destinationFor } from './destinations'
@@ -14,10 +13,14 @@ const rawRank = (rank: string | undefined) => rank && /^=?\s*\d/.test(rank) ? (r
 
 describe('reviewed 2026-10-31 university reference snapshot', () => {
   it('covers every required source row exactly once, including all rank-49 national ties, without adding ordinary mainland schools', () => {
-    expect(UNIVERSITIES).toHaveLength(248)
-    expect(coverage.institutions).toBe(248)
-    expect(new Set(UNIVERSITIES.map(u => u.id)).size).toBe(248)
-    expect(new Set(UNIVERSITIES.map(u => u.wikidata)).size).toBe(248)
+    expect(UNIVERSITIES).toHaveLength(258)
+    expect(coverage.institutions).toBe(258)
+    expect(new Set(UNIVERSITIES.map(u => u.id)).size).toBe(258)
+    const qids = UNIVERSITIES.map(u => u.wikidata).filter(Boolean)
+    expect(qids).toHaveLength(257)
+    expect(new Set(qids).size).toBe(qids.length)
+    expect(UNIVERSITIES.filter(u => !u.wikidata).map(u => u.id)).toEqual(['birmingham-dubai'])
+    expect(UNIVERSITIES.find(u => u.id === 'birmingham-dubai')?.identitySource).toBe('https://www.birmingham.ac.uk/dubai')
     const matches = coverage.matches as Record<string, { sources: Record<string, string>; reasons: string[] }>
     for (const [source, dataset] of Object.entries(facts.sources)) {
       if (source === 'csrankings') continue
@@ -35,7 +38,8 @@ describe('reviewed 2026-10-31 university reference snapshot', () => {
     const matches = coverage.matches as Record<string, { sources: Record<string, string> }>
     for (const u of UNIVERSITIES) {
       expect(destinationFor(u.country)).toBeDefined()
-      expect(u.wikidata).toMatch(/^Q\d+$/)
+      if (u.wikidata) expect(u.wikidata).toMatch(/^Q\d+$/)
+      else expect(u.identitySource).toMatch(/^https:\/\//)
       expect(u.nameEn.trim()).not.toBe('')
       expect(u.nativeName.trim()).not.toBe('')
       expect(u.abbreviation.trim()).not.toBe('')
@@ -70,15 +74,23 @@ describe('reviewed 2026-10-31 university reference snapshot', () => {
     expect(usa.filter(u => u.cpt?.status !== 'uncovered')).toHaveLength(66)
     expect(usa.filter(u => u.cpt?.status === 'uncovered')).toHaveLength(9)
     for (const u of usa) {
-      expect(u.cpt?.source).toBe('https://cptmap.com/')
-      const key = cptMapping.matches[u.id as keyof typeof cptMapping.matches]
-      if (key) {
-        const row = cpt.records.find(r => r.nameEn === key)!
+      expect(u.cpt?.source).toBe('cpt1031.docx')
+      expect(u.cpt?.sourceType).toBe('user-document')
+      expect(u.cpt?.sourceSha256).toBe(cpt.sha256)
+      const row = cpt.records.find(r => r.id === u.id)
+      if (row) {
         expect(row).toBeDefined()
         expect(u.cpt).toMatchObject(row)
       } else expect(u.cpt?.status).toBe('uncovered')
+      expect(u.cpt?.policySource).toBeUndefined()
+      expect(u.cpt?.scope).toBeUndefined()
+      expect(u.cpt?.evidence).toBeUndefined()
     }
-    expect(UNIVERSITIES.find(u => u.id === 'usa-harvarduniversity')?.cpt?.scope).toContain('GSAS')
+    expect(usa.filter(u => u.cpt?.status === 'normal')).toHaveLength(9)
+    expect(usa.filter(u => u.cpt?.status === 'review')).toHaveLength(1)
+    expect(usa.filter(u => u.cpt?.status === 'suspend')).toHaveLength(56)
+    expect(UNIVERSITIES.find(u => u.id === 'usa-princetonuniversity')?.cpt?.status).toBe('suspend')
+    expect(UNIVERSITIES.find(u => u.id === 'usa-northeasternuniversity')?.cpt?.status).toBe('review')
     expect(UNIVERSITIES.find(u => u.id === 'usa-baylorcollegeofmedicinebcm')?.cpt?.status).toBe('uncovered')
     expect(UNIVERSITIES.find(u => u.id === 'usa-universityofmassachusetts')?.cpt?.status).toBe('uncovered')
     expect(UNIVERSITIES.filter(u => u.country !== 'USA').every(u => !u.cpt)).toBe(true)
@@ -99,6 +111,7 @@ describe('reviewed 2026-10-31 university reference snapshot', () => {
       for (const r of [...u.partners ?? [], ...u.relations ?? []]) {
         expect(r.source).toMatch(/^https:\/\//)
         if (r.id) expect(UNIVERSITIES.some(other => other.id === r.id)).toBe(true)
+        else if (r.reference) expect(Object.keys(r.reference.rankings)).toHaveLength(5)
         else expect(r.nameEn && r.nameZh).toBeTruthy()
       }
       if (u.nationalSource) expect(u.nationalRank).toBe(nationalCompletion.records.find(r => r.sourceId === u.nationalSource?.id)?.rank)

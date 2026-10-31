@@ -12,10 +12,10 @@ const review = await read('scripts/data/university-metadata-review.json')
 const editorial = await read('scripts/data/university-editorial.json').catch(() => ({ records: {} }))
 const relations = await read('scripts/data/university-relations.json')
 const national = await read('scripts/data/university-national-completion.json')
-const cpt = await read('scripts/data/cpt-reference.json')
-const cptMapping = await read('scripts/data/university-cpt-mapping.json')
+const cpt = await read('scripts/data/cpt-document-reference.json')
+const referenceFacts = await read('scripts/data/university-reference-facts.json')
 const toCN = Converter({ from: 'tw', to: 'cn' }), toTW = Converter({ from: 'cn', to: 'tw' })
-const nativeLanguages = { ARE: 'ar', AUS: 'en', AUT: 'de', CAN: 'en', CHE: 'de', CHN: 'zh-cn', DEU: 'de', DNK: 'da', ESP: 'es', FIN: 'fi', FRA: 'fr', GBR: 'en', HKG: 'zh-tw', ITA: 'it', JPN: 'ja', KOR: 'ko', MAC: 'zh-tw', MYS: 'ms', NLD: 'nl', NZL: 'en', RUS: 'ru', SGP: 'en', SWE: 'sv', THA: 'th', USA: 'en' }
+const nativeLanguages = { ARE: 'ar', AUS: 'en', AUT: 'de', CAN: 'en', CHE: 'de', CHN: 'zh-cn', DEU: 'de', DNK: 'da', ESP: 'es', FIN: 'fi', FRA: 'fr', GBR: 'en', HKG: 'zh-tw', ITA: 'it', JPN: 'ja', KOR: 'ko', MAC: 'zh-tw', MYS: 'ms', NLD: 'nl', NZL: 'en', QAT: 'ar', RUS: 'ru', SGP: 'en', SWE: 'sv', THA: 'th', USA: 'en' }
 const swissFrench = new Set(['CHE:epfl', 'CHE:universityofgeneva', 'CHE:universityoflausanne'])
 const labels = (e, ...languages) => languages.map(l => e?.labels?.[l]?.value).find(Boolean)
 function statements(e, property) {
@@ -42,11 +42,23 @@ const sourceKeys = { qs: 'qs', the: 'the', arwu: 'arwu', usnews: 'usnews-global'
 function rank(value) { return value ? (value.includes('=') ? '=' : '') + value.replaceAll('=', '').trim().replace(/-/g, '–') : null }
 const issues = [], records = {}
 const joints = ['nyu-shanghai', 'duke-kunshan', 'cuhk-shenzhen', 'hkust-guangzhou', 'cityu-dongguan', 'xjtlu', 'nottingham-ningbo', 'bn-bu', 'gtiit', 'wenzhou-kean', 'smbu']
+function resolveRelations(items) {
+  return items.map(({ referenceId, ...relation }) => {
+    if (!referenceId) return relation
+    const reference = referenceFacts.references[referenceId]
+    if (!reference) throw new Error(`Unknown reviewed reference identity ${referenceId}`)
+    const { names, nameEn, country, rankings, nationalRank } = reference
+    return { ...relation, reference: { names, nameEn, country, rankings, nationalRank } }
+  })
+}
+const uniqueQids = values => new Set(values.map(r => r.wikidata).filter(Boolean)).size === values.filter(r => r.wikidata).length
 for (const c of catalog) {
   const choice = review.choices[c.id] ?? candidates[c.id]?.candidates[0]?.id, e = entities[choice]
+  const manual = review.manualIdentities?.[c.id]
   const zh = c.nameZh ?? labels(e, 'zh-cn', 'zh-hans', 'zh', 'zh-tw'), tw = c.nameZh ? toTW(c.nameZh) : labels(e, 'zh-tw', 'zh-hant', 'zh', 'zh-cn')
   const proposed = {
     id: c.id, wikidata: choice,
+    ...(manual ? { identitySource: manual.source } : {}),
     names: { 'zh-CN': zh ? toCN(zh) : '', 'zh-TW': tw ? toTW(tw) : '', en: labels(e, 'en') ?? '', ja: labels(e, 'ja') ?? '', de: labels(e, 'de') ?? '' },
     nameEn: labels(e, 'en') ?? c.canonicalName,
     nativeName: nativeName(e, c) ?? '', abbreviation: abbreviation(e, c) ?? '', country: c.country,
@@ -66,26 +78,27 @@ for (const c of catalog) {
     record.nationalRank = row.rank
     record.nationalSource = { id: row.sourceId, url: row.source }
   }
-  if (relations.relations[c.id]) record.relations = relations.relations[c.id]
-  if (relations.partners[c.id]) record.partners = relations.partners[c.id]
+  if (relations.relations[c.id]) record.relations = resolveRelations(relations.relations[c.id])
+  if (relations.partners[c.id]) record.partners = resolveRelations(relations.partners[c.id])
+  if (c.country === 'CHN' && record.partners) record.relations = record.partners
   if (c.country === 'USA') {
-    const name = cptMapping.matches[c.id], row = cpt.records.find(r => r.nameEn === name)
-    if (name && !row) throw new Error(`Missing reviewed CPT identity: ${c.id}`)
-    record.cpt = { ...(row ?? { status: 'uncovered' }), source: cpt.source, sourceUpdated: cpt.sourceUpdated, collectedAt: cpt.collectedAt }
+    const row = cpt.records.find(r => r.id === c.id)
+    if (!row && !cpt.uncovered.includes(c.id)) throw new Error(`Missing document CPT identity review: ${c.id}`)
+    record.cpt = { ...(row ?? { status: 'uncovered' }), sourceType: cpt.sourceType, source: cpt.source, sourceSha256: cpt.sha256, sourceUpdated: cpt.sourceUpdated ?? '文档未注明核实日期', collectedAt: cpt.importedAt }
   }
   for (const field of ['nameEn', 'nativeName', 'abbreviation']) if (!record[field]?.trim()) issues.push(`${c.id}: missing ${field}`)
   for (const [locale, name] of Object.entries(record.names)) if (!name.trim()) issues.push(`${c.id}: missing ${locale} name`)
-  if (!e) issues.push(`${c.id}: missing verified Wikidata entity ${choice ?? '(no candidate)'}`)
+  if (!e && !(manual && /^https:\/\//.test(manual.source) && manual.reviewedAt && manual.method)) issues.push(`${c.id}: missing verified Wikidata entity or explicit official-source identity`)
   records[c.id] = record
 }
 for (const [id, items] of Object.entries({ ...relations.relations, ...relations.partners })) {
   if (!records[id]) throw new Error(`Unknown relation origin: ${id}`)
-  for (const item of items) if (item.id && !records[item.id] || !item.id && (!item.nameZh || !item.nameEn) || !/^https:\/\//.test(item.source)) throw new Error(`Invalid relation: ${id}`)
+  for (const item of items) if (item.id && !records[item.id] || item.referenceId && !referenceFacts.references[item.referenceId] || !item.id && !item.referenceId && (!item.nameZh || !item.nameEn) || !/^https:\/\//.test(item.source)) throw new Error(`Invalid relation: ${id}`)
 }
-for (const id of Object.keys(cptMapping.matches)) if (records[id]?.country !== 'USA') throw new Error(`Invalid CPT mapping destination: ${id}`)
+for (const row of cpt.records) if (records[row.id]?.country !== 'USA') throw new Error(`Invalid document CPT destination: ${row.id}`)
 if (process.argv.includes('--accept-reviewed-identities')) {
   if (issues.length) throw new Error('Resolve every missing field before accepting the completed identity review.')
-  if (new Set(Object.values(records).map(r => r.wikidata)).size !== catalog.length) throw new Error('Resolve duplicate entities before accepting the identity review.')
+  if (!uniqueQids(Object.values(records))) throw new Error('Resolve duplicate entities before accepting the identity review.')
   review.choices = Object.fromEntries(catalog.map(c => [c.id, records[c.id].wikidata]))
   review.status = 'accepted'
   review.reviewedAt = '2026-10-31'
@@ -97,9 +110,9 @@ if (process.argv.includes('--accept-reviewed-identities')) {
   console.log('UNREVIEWED metadata proposals:', catalog.length, '; missing fields / identities:', issues.length)
   console.log(issues.join('\n'))
 } else {
-  if (review.status !== 'accepted' || catalog.some(c => !review.choices[c.id])) throw new Error('Every Wikidata identity must be explicitly reviewed and the review marked accepted.')
+  if (review.status !== 'accepted' || catalog.some(c => !review.choices[c.id] && !review.manualIdentities?.[c.id])) throw new Error('Every identity needs an explicitly reviewed Wikidata entity or official source.')
   if (issues.length) throw new Error(`Incomplete metadata:\n${issues.join('\n')}`)
-  if (new Set(Object.values(records).map(r => r.wikidata)).size !== catalog.length) throw new Error('Duplicate Wikidata identities: inspect system/campus or name conflation.')
+  if (!uniqueQids(Object.values(records))) throw new Error('Duplicate Wikidata identities: inspect system/campus or name conflation.')
   await writeFile('src/data/universities.json', JSON.stringify(Object.values(records), null, 2) + '\n')
   await writeFile('scripts/data/university-coverage.json', JSON.stringify({ collectedAt: '2026-10-31', institutions: catalog.length, coverage, matches: Object.fromEntries(catalog.map(c => [c.id, { sources: c.sourceIds, reasons: c.reasons }])) }, null, 2) + '\n')
   console.log('Generated reviewed local catalog and source-row coverage audit:', catalog.length)

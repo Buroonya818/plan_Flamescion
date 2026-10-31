@@ -75,6 +75,7 @@ export const CURRENCIES: { value: Currency; label: string }[] = [
   { value: 'HKD', label: 'HKD HK$ 港币' }, { value: 'JPY', label: 'JPY ¥ 日元' },
   { value: 'KRW', label: 'KRW ₩ 韩元' }, { value: 'MOP', label: 'MOP MOP$ 澳门元' },
   { value: 'MYR', label: 'MYR RM 马来西亚林吉特' }, { value: 'NZD', label: 'NZD NZ$ 新西兰元' },
+  { value: 'QAR', label: 'QAR ر.ق 卡塔尔里亚尔' },
   { value: 'RUB', label: 'RUB ₽ 俄罗斯卢布' }, { value: 'SEK', label: 'SEK kr 瑞典克朗' },
   { value: 'SGD', label: 'SGD S$ 新加坡元' }, { value: 'THB', label: 'THB ฿ 泰铢' },
   { value: 'USD', label: 'USD US$ 美元' },

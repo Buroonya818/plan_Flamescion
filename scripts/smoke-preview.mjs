@@ -43,7 +43,7 @@ try {
   await expect(page.locator('tbody tr')).toHaveCount(22)
   await page.getByRole('button', { name: '院校知识库', exact: true }).click()
   const knowledge = page.getByRole('dialog')
-  await expect(knowledge.getByRole('status')).toContainText('248')
+  await expect(knowledge.getByRole('status')).toContainText('258')
   await knowledge.getByLabel('搜索院校', { exact: true }).fill('HKU')
   await expect(knowledge.locator('[data-university-id="hkg-universityofhongkong"]')).toContainText('University of Hong Kong')
   await knowledge.locator('.modal-heading .icon-button').click()

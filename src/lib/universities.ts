@@ -4,8 +4,9 @@ import type { SchoolInfo } from '../types'
 export const RANKING_KEYS = ['qs', 'the', 'usnews', 'arwu', 'cs'] as const
 export type RankingKey = typeof RANKING_KEYS[number]
 export type UniversityOrder = 'country' | RankingKey
-export interface UniversityRelation { id?: string; nameZh?: string; nameEn?: string; source: string }
-export interface CptReference { status: 'normal' | 'review' | 'suspend' | 'uncovered'; source: string; sourceUpdated: string; collectedAt: string; nameEn?: string; policySource?: string; evidence?: string; scope?: string; note?: string; sourceChecked?: string }
+export interface UniversityReference { names: Record<Locale, string>; nameEn: string; country: string; rankings: Record<RankingKey, string | null>; nationalRank: string | null }
+export interface UniversityRelation { id?: string; nameZh?: string; nameEn?: string; source: string; reference?: UniversityReference }
+export interface CptReference { status: 'normal' | 'review' | 'suspend' | 'uncovered'; source: string; sourceType?: 'user-document'; sourceSha256?: string; sourceUpdated: string; collectedAt: string; nameEn?: string; policySource?: string; evidence?: string; scope?: string; note?: string; sourceChecked?: string }
 export interface University {
   id: string
   names: Record<Locale, string>
@@ -18,6 +19,7 @@ export interface University {
   nationalRank: string | null
   jointOrder?: number
   wikidata?: string
+  identitySource?: string
   note?: string
   nationalSource?: { id: string; url: string }
   relations?: UniversityRelation[]

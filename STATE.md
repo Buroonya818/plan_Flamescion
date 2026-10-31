@@ -2,7 +2,42 @@
 
 更新时间：2026-10-31。
 
-## 当前 Phase25 / 2.1.0：已完成并上线核验
+## 当前 Phase26 / 2.1.1：本地完整验收完成，待发布
+
+### 最新续接摘要（优先于下方过程描述）
+
+- 七项源码、258校库、QAT／QAR、DOCX CPT、两本手册／README／五语言／2.1.1版本已完成。内部兑换后15分钟、码仍60秒，仅内部维护／测试，不在公开更新日志。原cpt1031.docx／Pets不提交，不查询外部CPT。
+- **最终300/300单测、122本地＋15cloud＋19accounts（156浏览器）全部通过**，build／typecheck、Function隔离、launcher13、Excel22、生产依赖audit0漏洞及四套preview／跨重启全部通过。德语320pxQAT截图已看，全部授权与隐私断言保持。
+- 最终dist JS `index-CJeXv2SK.js`1,221.81kB/gzip384.93，SHA256 `296F18DD7F672188060550D607CE88E4BEB29756E16E7BF1614F3923201ED7C0`；CSS `index-BktHte5A.css`61.73kB/gzip13.93，SHA256 `67643A7CF054AD9C577BDB8E4920F2EF1F2EF818078421C5AC4EF30F93D99B69`。之后不改应用源码。
+- 发布前生产`verify-live --pets`基线通过（首轮Focalors公网加载20秒超时，原命令重试通过，未改超时）；仍为2.1.0原deploy`6ae5cfa9b77db1ed705c01ec`／commit07d61df，账号保护与两模型正常，错误0／写入0。Netlify原siteId／main／allowed=[main]保持，Git fetch已完成。
+- 当前test全部未commit／push／部署。无后台／子agent／阻塞。下一步候选文档记录最终验收→明确暂存（排除DOCX／Pets／构建和会话）→cached diff／秘密与私人路径扫描→commit／push test→确认旧生产未变→main快进push→原Netlifyready／正确commit→verify-live --match-dist --pets纯GET→实际发布记录同步两分支／回test。不读写真实账号业务／密码／开关／公告。
+- 续接后实读规则并核对diff／Git，test未提交；再次fetch完成，diff --check通过。额外逐字段核验原248校的身份／名称／国家／五榜／National全未改，恰好10新增；DOCX导出只有id／nameEn／status／原状态／段落，无排名；公开2.1.1说明与CHANGELOG未含内部授权变化。verify-live仅加强qa旗／QAT-QAR与258／DOCX手册及公开日志保密断言，语法通过，不影响最终应用资产；修正ACCEPTANCE已过期候选措辞。下一步明确暂存52个本轮文件后扫描索引与dist，再正常提交／推送。
+- 已明确暂存52个本轮文件，cached diff --check通过；索引52＋dist35文本高置信凭据／冲突／私人绝对路径扫描无命中、排除产物0（非绝对无秘密保证）。原Pets／DOCX保持未跟踪，最终JS／CSS哈希复核一致。下一步应用提交并正常push test，再只读确认旧生产原deploy未变后main快进发布；未操作生产业务／账号。
+
+### 本轮过程记录
+- **上述文档待办现已完成候选版本**：package／lock2.1.1、公开RELEASE_NOTES四条（不含内部授权时长）、共享两手册指南20币种／26目的地／258校／关联五榜／DOCX来源、Admin配置遮罩说明与phase26完整五语言；README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY／UNIVERSITY_DATA已同步候选，明确未发布。新德语320pxQAT截图已实际查看，校区名／阿文名／本校NA与独立滚动正常。
+- smoke-preview目录258、cloud目录258／版本2.1.1、verify-live新版本文字关联院校／258／QAR／DOCX／草稿已同步。**build／typecheck通过**：候选JS `index-CJeXv2SK.js` 1,221.81kB/gzip384.93，CSS `index-BktHte5A.css`61.73kB/gzip13.93。完整unit新文档后299/300，唯一旧手册测试禁止一切“.docx”，与用户明确CPT来源名冲突；已仅豁免精确cpt1031.docx标签，保留其它DOCX／私有Pets路径／内部名称全部禁用，尚未复跑。
+- 当前无后台／子agent。下一步第一个动作：复跑全300单测；定向information/manual/phase24/26查新译文与旧THA空态断言（现在Chula一校，不应再期待0）；随后完整本地122／cloud15／accounts19（含900000ms授时断言），Function／launcher／Excel／audit／四preview及最后生产旧2.1基线→暂存排除DOCX/Pets→test→main→原站。所有改动未提交／推送，生产仍2.1.0。
+- **最新完整单测300/300通过**。新文档后定向浏览器21项20通过、1项只是旧其它目的地代码清单漏QAT；已补QAT于NZL后、RUS前（原热门／键盘／取消／隐私断言保持）。其它20项包括新4项、Admin／User两手册及五语言320px、Chula取代THA空库并保留无结果测试全部通过。当前无后台。下一步最终build及完整122本地→cloud15→accounts19→其它全套隔离验收；如源码不再改，记录最终资产hash并按用户授权直接发布。未提交或部署。
+- **最终源码完整本地122/122浏览器通过**（12.3分钟）；最新build仍JS CJeXv2SK／CSS BktHte5A，typecheck通过，完整单测300/300。所有新版QAT／关联／CPT／遮罩／五语言及原安全流程通过，未提高超时或引入重试。无后台／子agent。下一步cloud15、accounts19（新15分钟授时响应断言）、Function／四preview／launcher／Excel／audit、生产基线／暂存扫描／test→main→原站核验；未commit／push／部署。
+- **完整三套浏览器156/156通过**：本地122、cloud15、accounts19（包括900000ms服务端授权响应、重发撤销／只读草稿保持，未将此写入公开日志）。300单测／最终build通过；无后台／子agent。下一步只剩Function／launcher／Excel／audit与四preview重启、最终hash／生产2.1基线／暂存审阅扫描、test→main→原站ready与线上只读核验／收尾。
+
+- 已收到用户七项需求及验证后直接main／原公网授权；无子agent。按序实读PLAN／STATE／AGENT／AGENT_LIMITS。Git仍test与origin/test同步974d37e，仅原Pets＋新用户`cpt1031.docx`未跟踪；上轮bug.png已不在工作区，本轮未删除。原DOCX／Pets不提交。
+- 已核查本地248库生成／排名事实、11伙伴关系、目的地／币种、AdvancedAdmin与15分钟相关服务端。临时授权现兑换后仍沿用码的60秒expires，应把兑换后到期独立延长15分钟，不延长未兑换动态码的有效期；服务端两次检查与重发撤销保留，不能在公开release notes记此项。
+- 已只读提取DOCX正文（不执行宏或外部关系），SHA256 `5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9`，正文为三分组＋逐校中英文名／状态，夹排名（必须忽略）。首轮Python中文stdout编码乱码，英文可读，需用UTF-8或JSON转义重新提取做严格匹配。**本轮没有联网查询CPT**，后续也只依文档。原始六榜快照在批准临时目录的flamescion-university-sources-Cu9wIo，可优先离线补新校与参考母校排名。
+- 尚未改应用／版本／运行测试／build／提交／推送，生产仍2.1.0应用07d61df、deploy6ae5cfa9b77db1ed705c01ec。无后台／子agent／阻塞。下一步先准确解析DOCX并只导出匹配现有USA的CPT事实，再核查原完整快照的新10校／关联方独立排名与身份；同步实现QAT/QAR、防遮罩退出、内部15分钟授权及测试。
+- 已新增离线`import-cpt-document.py`，标准zip/XML解析不执行文档／关系，335行分组结构严格校验（normal177／review20／suspend138）；只导出现有USA66个显式身份的CPT至`cpt-document-reference.json`：normal9／review1／suspend56，9未覆盖。未保存文档排名／原DOCX，未查询外部CPT。generator已改当前CPT源为此JSON并成功生成旧248库；UI已支持文档非链接来源与未核验／日期范围说明，不再套旧cptmap范围或政策链接。新phase26词典已接。
+- 小步源码已实现：AdvancedAdmin禁遮罩关闭；QAT在其它地区、QAR币种／类型／默认映射、qa.svg取同版flag-icons7.5.0（原MIT许可）；server兑换后expires=now+15分钟，未兑换动态码仍60秒，重发／单次／会话目标／CAS及写前二次检查保持。内部维护说明更新，不在公开日志；accounts定向39/39通过，测试含59秒兑换后仍完整15分钟、截止前1ms成功／截止即403及未兑换60秒失效。首次typecheck仅新JSON sourceType字符串宽类型，已补cptSourceType显式收窄，尚未复跑。
+- 离线原快照核实Chula五榜：QS212／THE501–550／USNewsGlobal=491／ARWU601–700／CS615；Monash Malaysia独立CS521，其它新9校区在完整五榜快照未发现独立记录（不复制母校）。新`prepare-overseas-reference-facts.mjs`已从原完整五榜提取仅作参考的Xiamen（=303／=224／176／101–150／138）与Technion（334／326–350／=394／101–150／40），Kean五榜未收录保留NA，输出`university-reference-facts.json`，不新增普通大陆／以色列可选院校。
+- identities新增10个明确supplements，builder成功258候选，四榜／全美国门槛覆盖164／173／153／160／51不变，CHN仍11、USA仍75。metadata collector已完成10新搜索并尊重一次429等待3秒，9个新实体已缓存：ChulaQ855730、XMUMQ55637988、NottinghamMYQ4327703、SouthamptonMYQ83371852、MonashMYQ16934243、TUMAsiaQ5551132、GUQQ5547063、CMUQQ890704、NUQQ890759；名称／描述／国家／官方域名已实际检查吻合，**尚未填显式choices或多语editorial**。Birmingham Dubai无Wikidata候选，须以真实官方校区来源显式审核身份，不得拿母校QID冒充。
+- 当前应用JSON仍248（只是CPT已更新），258候选尚未最终生成。未改package2.1.0、手册／README／发布日志，未跑新e2e／完整unit／build／Function／preview，未提交或推送。无后台／子agent。下一步：核实非CPT的新校区身份和Birmingham官方来源→支持无QID但有显式官方来源的身份→补五语言、11合办＋9校区关联排名（含Xiamen/Technion/Kean参考对象）→最终生成258→CPT与QAT／交互／时长全测试及文档2.1.1→全套验收后发布。
+- **最新：258库已正式生成并接入**。9新QID已显式审阅写choices，全部10校五语言／原名／简称editorial补齐；Birmingham Dubai在Wikidata无候选，以官方`https://www.birmingham.ac.uk/dubai`200网页（校区选择及迪拜地址）单独manualIdentities审阅、identitySource链接，不借用英国母校QID。generator允许显式官方来源替代缺QID，仍逐校审阅／非空元数据／QID去重；最终258唯一ID、257唯一QID＋1官方身份。
+- 非CPT身份用途访问了9校区官网（没有查询CPT）：XMUM／NottinghamMY／SouthamptonMY／TUMAsia／BirminghamDubai／GUQ／CMUQ／NUQ均200且正文校区身份吻合，MonashMY403未绕过，已由单独Wikidata国家／身份与完整CS事实确认。未将这些页面用于CPT。
+- 新大学关系已接：11CHN自动将伙伴解析成关联排名表，9新校区各有单独母校关联；Xiamen/Technion/Kean通过referenceFacts嵌入五语言只读参考对象，不进可选目录。本校五榜保持source事实；只有MonashMY本校CS521，其余8校区本校NA；Chula完整5榜已填。美国国榜仅当关联对象USA时显示，不在外国母校下乱列National NA；Kean不在五榜完整快照故五NA明确保留。相关数据／类型／组件与官方身份来源均已接。
+- 最新typecheck通过。完整unit首轮**298/300通过**，唯二旧25目的地／19币种断言已按QAT/QAR改26／20，随后catalog＋phase26＋destinations＋upgrades **17/17通过**。新phase26单测3项验证11关联排名、9校区独立与母校分离、Chula五榜、Qatar其它区／QAR旧档不改。accounts39/39此前已通过15分钟边界。
+- 旧e2e已开始同步：phase23币种20、phase24目录258、phase25 CPT不再要求旧GSAS范围而要求docx／未外验，accounts兑换响应新增900000ms断言；**尚未运行浏览器**。当前package仍2.1.0，两手册／README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY及公开版本未更新；smoke/cloud/verify旧248数量／2.1版本断言仍需同步。下一步加phase26新浏览器（关联五榜／QAT/QAR／防遮罩／DOCX只读），更新文档2.1.1与翻译（phase25词典按UNIVERSITY_GUIDE索引生成key，phase26须覆盖改写后的完整新段），再全单测／build／完整三套浏览器／四preview后test→main发布。无后台／子agent，全部未提交／push／部署。
+
+## Phase25 / 2.1.0：已完成并上线核验
 
 ### 最新断点（优先于下方过程记录）
 

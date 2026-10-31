@@ -43396,5 +43396,1995 @@
       "P576": [],
       "P1365": []
     }
+  },
+  "Q16934243": {
+    "id": "Q16934243",
+    "labels": {
+      "en": {
+        "language": "en",
+        "value": "Monash University Malaysia"
+      },
+      "ja": {
+        "language": "ja",
+        "value": "モナシュ大学マレーシアキャンパス"
+      },
+      "zh": {
+        "language": "zh",
+        "value": "莫纳什大学马来西亚分校"
+      },
+      "ms": {
+        "language": "ms",
+        "value": "University Monash Kampus Malaysia"
+      },
+      "zh-hant": {
+        "language": "zh-hant",
+        "value": "莫納什大學馬來西亞分校"
+      }
+    },
+    "description": "private university in Malaysia",
+    "aliases": {},
+    "claims": {
+      "P17": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P17",
+            "hash": "975d028a40c8e1efe41fe87c14ed0f872688608e",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 833,
+                "id": "Q833"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q16934243$232A9F0A-F62B-4C54-A818-7E332333DDD5",
+          "rank": "normal"
+        }
+      ],
+      "P31": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P31",
+            "hash": "482db304b57e4b3a7a5b3a6e2256db7c639c49b0",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 3918,
+                "id": "Q3918"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q16934243$6F716274-5E3B-4BC8-9726-76A910301F19",
+          "rank": "normal"
+        }
+      ],
+      "P1559": [],
+      "P1448": [],
+      "P1813": [],
+      "P856": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P856",
+            "hash": "02b4d63ddbf944d1e2cb50d811ccb1aa8715f7d1",
+            "datavalue": {
+              "value": "https://www.monash.edu.my/",
+              "type": "string"
+            },
+            "datatype": "url"
+          },
+          "type": "statement",
+          "id": "Q16934243$8445F18F-769B-4D79-B7E9-DD6A9CFFD3E5",
+          "rank": "normal",
+          "references": [
+            {
+              "hash": "608a60297c75f2d15f7bc4c894a4e5dab77c3b17",
+              "snaks": {
+                "P143": [
+                  {
+                    "snaktype": "value",
+                    "property": "P143",
+                    "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 328,
+                        "id": "Q328"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P4656": [
+                  {
+                    "snaktype": "value",
+                    "property": "P4656",
+                    "hash": "a0e06dc3a75ab324c90accfafa4113b445bd08e8",
+                    "datavalue": {
+                      "value": "https://en.wikipedia.org/w/index.php?title=Monash_University_Malaysia_Campus&oldid=851893587",
+                      "type": "string"
+                    },
+                    "datatype": "url"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P143",
+                "P4656"
+              ]
+            }
+          ]
+        }
+      ],
+      "P576": [],
+      "P1365": []
+    }
+  },
+  "Q4327703": {
+    "id": "Q4327703",
+    "labels": {
+      "ru": {
+        "language": "ru",
+        "value": "Ноттингемский университет в Малайзии"
+      },
+      "en": {
+        "language": "en",
+        "value": "University of Nottingham Malaysia Campus"
+      },
+      "ms": {
+        "language": "ms",
+        "value": "Universiti Nottingham Malaysia"
+      },
+      "zh": {
+        "language": "zh",
+        "value": "诺丁汉大学"
+      }
+    },
+    "description": "Malaysian franchise of the University of Nottingham",
+    "aliases": {
+      "ru": [
+        {
+          "language": "ru",
+          "value": "University of Nottingham Malaysia Campus"
+        }
+      ],
+      "ms": [
+        {
+          "language": "ms",
+          "value": "University of Nottingham Malaysia Campus"
+        },
+        {
+          "language": "ms",
+          "value": "Universiti Nottingham Kampus Malaysia"
+        }
+      ],
+      "zh": [
+        {
+          "language": "zh",
+          "value": "諾丁漢大學校"
+        },
+        {
+          "language": "zh",
+          "value": "馬來西亞分校"
+        }
+      ],
+      "ar": [
+        {
+          "language": "ar",
+          "value": "جامعة نوتتينغام مالايسيا كامبوس"
+        }
+      ]
+    },
+    "claims": {
+      "P17": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P17",
+            "hash": "975d028a40c8e1efe41fe87c14ed0f872688608e",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 833,
+                "id": "Q833"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q4327703$9554C258-F835-40E5-9024-9BC9BF773433",
+          "rank": "normal"
+        }
+      ],
+      "P31": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P31",
+            "hash": "482db304b57e4b3a7a5b3a6e2256db7c639c49b0",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 3918,
+                "id": "Q3918"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "q4327703$105E8C56-19AF-4127-B42D-087BC16D659B",
+          "rank": "normal",
+          "references": [
+            {
+              "hash": "288ab581e7d2d02995a26dfa8b091d96e78457fc",
+              "snaks": {
+                "P143": [
+                  {
+                    "snaktype": "value",
+                    "property": "P143",
+                    "hash": "6a164248fc96bfa583bbb495cb63ae6401ec203c",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 206855,
+                        "id": "Q206855"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P143"
+              ]
+            }
+          ]
+        }
+      ],
+      "P1559": [],
+      "P1448": [],
+      "P1813": [],
+      "P856": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P856",
+            "hash": "149faa70ea01bf296e077fc16bd9f4d8685f175e",
+            "datavalue": {
+              "value": "http://www.nottingham.edu.my/",
+              "type": "string"
+            },
+            "datatype": "url"
+          },
+          "type": "statement",
+          "id": "Q4327703$5D7D4AA6-E6F4-4BA6-8C37-1B3FD2C40622",
+          "rank": "normal",
+          "references": [
+            {
+              "hash": "98a9d3d4f77f78f7fd61df8552bd8698208ed0ef",
+              "snaks": {
+                "P248": [
+                  {
+                    "snaktype": "value",
+                    "property": "P248",
+                    "hash": "8ab77c7cd50031c3ae514693b69b28bd375a315a",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 648625,
+                        "id": "Q648625"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P248"
+              ]
+            }
+          ]
+        }
+      ],
+      "P576": [],
+      "P1365": []
+    }
+  },
+  "Q83371852": {
+    "id": "Q83371852",
+    "labels": {
+      "en": {
+        "language": "en",
+        "value": "University of Southampton Malaysia"
+      }
+    },
+    "description": "campus of University of Southampton in Iskandar, Johor, Malaysia",
+    "aliases": {},
+    "claims": {
+      "P17": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P17",
+            "hash": "975d028a40c8e1efe41fe87c14ed0f872688608e",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 833,
+                "id": "Q833"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q83371852$8598210b-4e69-b65d-dd0d-8fa4102954fa",
+          "rank": "normal"
+        }
+      ],
+      "P31": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P31",
+            "hash": "482db304b57e4b3a7a5b3a6e2256db7c639c49b0",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 3918,
+                "id": "Q3918"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q83371852$4ef7d753-4e9f-0a52-9a48-91f60498fb1f",
+          "rank": "normal"
+        }
+      ],
+      "P1559": [],
+      "P1448": [],
+      "P1813": [],
+      "P856": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P856",
+            "hash": "ff841b93188a3ad4a915ccc2cac8fc22e4ad033d",
+            "datavalue": {
+              "value": "https://www.southampton.ac.uk/my/",
+              "type": "string"
+            },
+            "datatype": "url"
+          },
+          "type": "statement",
+          "id": "Q83371852$e50444f1-4c1d-ce6c-9c0c-8a1c4b49bbbb",
+          "rank": "normal"
+        }
+      ],
+      "P576": [],
+      "P1365": []
+    }
+  },
+  "Q55637988": {
+    "id": "Q55637988",
+    "labels": {
+      "en": {
+        "language": "en",
+        "value": "Xiamen University Malaysia"
+      },
+      "zh": {
+        "language": "zh",
+        "value": "厦门大学马来西亚分校"
+      }
+    },
+    "description": "private university in Malaysia",
+    "aliases": {},
+    "claims": {
+      "P17": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P17",
+            "hash": "975d028a40c8e1efe41fe87c14ed0f872688608e",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 833,
+                "id": "Q833"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q55637988$95C3F973-358D-4A6D-B8A8-27CDB74A4B93",
+          "rank": "normal",
+          "references": [
+            {
+              "hash": "b556ff2ac289ad5ceb3df984ac658e8d02fca05a",
+              "snaks": {
+                "P143": [
+                  {
+                    "snaktype": "value",
+                    "property": "P143",
+                    "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 328,
+                        "id": "Q328"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P4656": [
+                  {
+                    "snaktype": "value",
+                    "property": "P4656",
+                    "hash": "90aeb6e582d309bc5e54f05f0f8006f1b577d6ef",
+                    "datavalue": {
+                      "value": "https://en.wikipedia.org/w/index.php?title=Xiamen_University_Malaysia&oldid=848533205",
+                      "type": "string"
+                    },
+                    "datatype": "url"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P143",
+                "P4656"
+              ]
+            }
+          ]
+        }
+      ],
+      "P31": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P31",
+            "hash": "482db304b57e4b3a7a5b3a6e2256db7c639c49b0",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 3918,
+                "id": "Q3918"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q55637988$0C3E24F3-FF3A-4272-B948-87E57355093B",
+          "rank": "normal"
+        }
+      ],
+      "P1559": [],
+      "P1448": [],
+      "P1813": [],
+      "P856": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P856",
+            "hash": "99f2a6dd19b33f9307b2b8ae5a60bc8f98c59992",
+            "datavalue": {
+              "value": "https://www.xmu.edu.my",
+              "type": "string"
+            },
+            "datatype": "url"
+          },
+          "type": "statement",
+          "qualifiers": {
+            "P407": [
+              {
+                "snaktype": "value",
+                "property": "P407",
+                "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 1860,
+                    "id": "Q1860"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              }
+            ]
+          },
+          "qualifiers-order": [
+            "P407"
+          ],
+          "id": "Q55637988$B83D550A-3D32-4FE4-8D69-A426C88AD5C1",
+          "rank": "normal",
+          "references": [
+            {
+              "hash": "b556ff2ac289ad5ceb3df984ac658e8d02fca05a",
+              "snaks": {
+                "P143": [
+                  {
+                    "snaktype": "value",
+                    "property": "P143",
+                    "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 328,
+                        "id": "Q328"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P4656": [
+                  {
+                    "snaktype": "value",
+                    "property": "P4656",
+                    "hash": "90aeb6e582d309bc5e54f05f0f8006f1b577d6ef",
+                    "datavalue": {
+                      "value": "https://en.wikipedia.org/w/index.php?title=Xiamen_University_Malaysia&oldid=848533205",
+                      "type": "string"
+                    },
+                    "datatype": "url"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P143",
+                "P4656"
+              ]
+            }
+          ]
+        }
+      ],
+      "P576": [],
+      "P1365": []
+    }
+  },
+  "Q890704": {
+    "id": "Q890704",
+    "labels": {
+      "es": {
+        "language": "es",
+        "value": "Universidad Carnegie Mellon de Catar"
+      },
+      "en": {
+        "language": "en",
+        "value": "Carnegie Mellon University, Qatar"
+      },
+      "ar": {
+        "language": "ar",
+        "value": "جامعة كارنيغي ميلون"
+      },
+      "ja": {
+        "language": "ja",
+        "value": "カーネギーメロン大学カタール校"
+      },
+      "fr": {
+        "language": "fr",
+        "value": "université Carnegie Mellon"
+      }
+    },
+    "description": "university in Qatar",
+    "aliases": {
+      "ar": [
+        {
+          "language": "ar",
+          "value": "جامعه كارنغي ميلون"
+        },
+        {
+          "language": "ar",
+          "value": "جامعة كارنغي ميلون"
+        },
+        {
+          "language": "ar",
+          "value": "جامعة كارنيغي ميلون في قطر"
+        },
+        {
+          "language": "ar",
+          "value": "جامعة كارنغي ميلون(قطر)"
+        }
+      ],
+      "en": [
+        {
+          "language": "en",
+          "value": "Carnegie Mellon University in Qatar"
+        }
+      ]
+    },
+    "claims": {
+      "P17": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P17",
+            "hash": "8ba99c078ab46e426c8a6170c2a536bb5fd188c4",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 846,
+                "id": "Q846"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q890704$782D0DE2-E9B5-4F63-ABD8-9652C2BB7BC7",
+          "rank": "normal",
+          "references": [
+            {
+              "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+              "snaks": {
+                "P143": [
+                  {
+                    "snaktype": "value",
+                    "property": "P143",
+                    "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 328,
+                        "id": "Q328"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P143"
+              ]
+            }
+          ]
+        }
+      ],
+      "P31": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P31",
+            "hash": "482db304b57e4b3a7a5b3a6e2256db7c639c49b0",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 3918,
+                "id": "Q3918"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q890704$41048F40-68BB-4E32-AC29-2A1D0D70FF46",
+          "rank": "normal"
+        }
+      ],
+      "P1559": [],
+      "P1448": [],
+      "P1813": [],
+      "P856": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P856",
+            "hash": "d121fe3ed817400f8ba18307782b4e5adb5705ab",
+            "datavalue": {
+              "value": "http://www.qatar.cmu.edu",
+              "type": "string"
+            },
+            "datatype": "url"
+          },
+          "type": "statement",
+          "qualifiers": {
+            "P407": [
+              {
+                "snaktype": "value",
+                "property": "P407",
+                "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 1860,
+                    "id": "Q1860"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              }
+            ]
+          },
+          "qualifiers-order": [
+            "P407"
+          ],
+          "id": "Q890704$26F26F87-D387-40C5-B8B9-61BF0700E253",
+          "rank": "normal",
+          "references": [
+            {
+              "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+              "snaks": {
+                "P143": [
+                  {
+                    "snaktype": "value",
+                    "property": "P143",
+                    "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 328,
+                        "id": "Q328"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P143"
+              ]
+            }
+          ]
+        }
+      ],
+      "P576": [],
+      "P1365": []
+    }
+  },
+  "Q5547063": {
+    "id": "Q5547063",
+    "labels": {
+      "ar": {
+        "language": "ar",
+        "value": "جامعة جورجتاون"
+      },
+      "en": {
+        "language": "en",
+        "value": "Georgetown University in Qatar"
+      },
+      "fr": {
+        "language": "fr",
+        "value": "université de Georgetown au Qatar"
+      }
+    },
+    "description": "Georgetown University campus in Qatar",
+    "aliases": {
+      "en": [
+        {
+          "language": "en",
+          "value": "SFS-Q"
+        },
+        {
+          "language": "en",
+          "value": "GU-Q"
+        },
+        {
+          "language": "en",
+          "value": "Georgetown University School of Foreign Service in Qatar"
+        }
+      ],
+      "fr": [
+        {
+          "language": "fr",
+          "value": "GU-Q"
+        }
+      ]
+    },
+    "claims": {
+      "P17": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P17",
+            "hash": "8ba99c078ab46e426c8a6170c2a536bb5fd188c4",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 846,
+                "id": "Q846"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q5547063$F8CE80EB-F0DF-4FD8-8199-2564620AD636",
+          "rank": "normal",
+          "references": [
+            {
+              "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+              "snaks": {
+                "P143": [
+                  {
+                    "snaktype": "value",
+                    "property": "P143",
+                    "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 328,
+                        "id": "Q328"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P143"
+              ]
+            }
+          ]
+        }
+      ],
+      "P31": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P31",
+            "hash": "6ca27349003311d7c3587eab02e2df616fc3efd6",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 189004,
+                "id": "Q189004"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q5547063$43831FA3-B5DE-4AD0-A704-4F0DCCD947A3",
+          "rank": "normal",
+          "references": [
+            {
+              "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+              "snaks": {
+                "P143": [
+                  {
+                    "snaktype": "value",
+                    "property": "P143",
+                    "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 328,
+                        "id": "Q328"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P143"
+              ]
+            }
+          ]
+        }
+      ],
+      "P1559": [],
+      "P1448": [],
+      "P1813": [],
+      "P856": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P856",
+            "hash": "ddc4b57f5749ef60f034546385ec99a1eedf4b61",
+            "datavalue": {
+              "value": "https://www.qatar.georgetown.edu/",
+              "type": "string"
+            },
+            "datatype": "url"
+          },
+          "type": "statement",
+          "qualifiers": {
+            "P407": [
+              {
+                "snaktype": "value",
+                "property": "P407",
+                "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 1860,
+                    "id": "Q1860"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              }
+            ]
+          },
+          "qualifiers-order": [
+            "P407"
+          ],
+          "id": "Q5547063$29EC51C2-03BD-474D-8405-FE28A02E4CA5",
+          "rank": "normal",
+          "references": [
+            {
+              "hash": "98a9d3d4f77f78f7fd61df8552bd8698208ed0ef",
+              "snaks": {
+                "P248": [
+                  {
+                    "snaktype": "value",
+                    "property": "P248",
+                    "hash": "8ab77c7cd50031c3ae514693b69b28bd375a315a",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 648625,
+                        "id": "Q648625"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P248"
+              ]
+            }
+          ]
+        }
+      ],
+      "P576": [],
+      "P1365": []
+    }
+  },
+  "Q890759": {
+    "id": "Q890759",
+    "labels": {
+      "es": {
+        "language": "es",
+        "value": "Universidad del noroeste"
+      },
+      "en": {
+        "language": "en",
+        "value": "Northwestern University in Qatar"
+      },
+      "ar": {
+        "language": "ar",
+        "value": "جامعة نورث وسترن في قطر"
+      },
+      "de": {
+        "language": "de",
+        "value": "NU-Q"
+      },
+      "ca": {
+        "language": "ca",
+        "value": "Universitat Northwestern a Qatar"
+      },
+      "fr": {
+        "language": "fr",
+        "value": "Northwestern University au Qatar"
+      },
+      "zh": {
+        "language": "zh",
+        "value": "西北大学卡塔尔校区"
+      }
+    },
+    "description": "university campus in Education City, Doha, Qatar",
+    "aliases": {
+      "ar": [
+        {
+          "language": "ar",
+          "value": "جامعة نورث وسترن في (قطر)"
+        },
+        {
+          "language": "ar",
+          "value": "جامعة نورث وسترن"
+        }
+      ],
+      "en": [
+        {
+          "language": "en",
+          "value": "NU-Q"
+        }
+      ],
+      "fr": [
+        {
+          "language": "fr",
+          "value": "NU-Q"
+        }
+      ]
+    },
+    "claims": {
+      "P17": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P17",
+            "hash": "8ba99c078ab46e426c8a6170c2a536bb5fd188c4",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 846,
+                "id": "Q846"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q890759$1FB15998-FC38-4B23-B0FC-0DA01AE1419B",
+          "rank": "normal",
+          "references": [
+            {
+              "hash": "6532c9ef2417eefd46fcbed66e3de76f8c277e1e",
+              "snaks": {
+                "P2427": [
+                  {
+                    "snaktype": "value",
+                    "property": "P2427",
+                    "hash": "1fc0192e7dcb2baa8054c37c4a703b224cdfd9ad",
+                    "datavalue": {
+                      "value": "grid.452115.6",
+                      "type": "string"
+                    },
+                    "datatype": "external-id"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P2427"
+              ]
+            },
+            {
+              "hash": "4451f640c7ca68e501e840088957eaa3f90ac6c2",
+              "snaks": {
+                "P248": [
+                  {
+                    "snaktype": "value",
+                    "property": "P248",
+                    "hash": "d29d09e6acaeb2bde42bcc6eb145b6c39fd49019",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 18912790,
+                        "id": "Q18912790"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P244": [
+                  {
+                    "snaktype": "value",
+                    "property": "P244",
+                    "hash": "3cec065ef8000188393333d0c84b087a74732182",
+                    "datavalue": {
+                      "value": "no2013114945",
+                      "type": "string"
+                    },
+                    "datatype": "external-id"
+                  }
+                ],
+                "P813": [
+                  {
+                    "snaktype": "value",
+                    "property": "P813",
+                    "hash": "5559c1a24ab822ef36f846df1563e3e60f84773a",
+                    "datavalue": {
+                      "value": {
+                        "time": "+2020-11-03T00:00:00Z",
+                        "timezone": 0,
+                        "before": 0,
+                        "after": 0,
+                        "precision": 11,
+                        "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                      },
+                      "type": "time"
+                    },
+                    "datatype": "time"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P248",
+                "P244",
+                "P813"
+              ]
+            },
+            {
+              "hash": "fd9e23ac466fdb780b7c17a547a2bf3b68bbe01b",
+              "snaks": {
+                "P854": [
+                  {
+                    "snaktype": "value",
+                    "property": "P854",
+                    "hash": "b71d7d8e6798909e4f57b146ce7a60b3f07800bd",
+                    "datavalue": {
+                      "value": "https://www.qf.org.qa/education/northwestern-university-in-qatar",
+                      "type": "string"
+                    },
+                    "datatype": "url"
+                  },
+                  {
+                    "snaktype": "value",
+                    "property": "P854",
+                    "hash": "439d6b5a63646c6b42eaa89ecaaee646e8bcd411",
+                    "datavalue": {
+                      "value": "https://www.qf.org.qa/ar/education/northwestern-university-in-qatar",
+                      "type": "string"
+                    },
+                    "datatype": "url"
+                  }
+                ],
+                "P813": [
+                  {
+                    "snaktype": "value",
+                    "property": "P813",
+                    "hash": "5559c1a24ab822ef36f846df1563e3e60f84773a",
+                    "datavalue": {
+                      "value": {
+                        "time": "+2020-11-03T00:00:00Z",
+                        "timezone": 0,
+                        "before": 0,
+                        "after": 0,
+                        "precision": 11,
+                        "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                      },
+                      "type": "time"
+                    },
+                    "datatype": "time"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P854",
+                "P813"
+              ]
+            }
+          ]
+        }
+      ],
+      "P31": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P31",
+            "hash": "482db304b57e4b3a7a5b3a6e2256db7c639c49b0",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 3918,
+                "id": "Q3918"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q890759$ED375A90-F09E-40A9-9FCF-D4BF1A6438C0",
+          "rank": "normal"
+        }
+      ],
+      "P1559": [],
+      "P1448": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P1448",
+            "hash": "7658bd8724c0f506531d7b030b5d0a729359dd99",
+            "datavalue": {
+              "value": {
+                "text": "Northwestern University in Qatar",
+                "language": "en"
+              },
+              "type": "monolingualtext"
+            },
+            "datatype": "monolingualtext"
+          },
+          "type": "statement",
+          "id": "Q890759$e2af700d-4151-0c60-39e4-b72f04a71924",
+          "rank": "normal"
+        }
+      ],
+      "P1813": [],
+      "P856": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P856",
+            "hash": "3686b34b5ace90ea9584e5e43ad2c5dd069227ae",
+            "datavalue": {
+              "value": "http://www.qatar.northwestern.edu/",
+              "type": "string"
+            },
+            "datatype": "url"
+          },
+          "type": "statement",
+          "qualifiers": {
+            "P407": [
+              {
+                "snaktype": "value",
+                "property": "P407",
+                "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 1860,
+                    "id": "Q1860"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              }
+            ],
+            "P2241": [
+              {
+                "snaktype": "value",
+                "property": "P2241",
+                "hash": "105d2bc25c8e2dffd7699885ce8c4e0ab28500d8",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 92056121,
+                    "id": "Q92056121"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              }
+            ]
+          },
+          "qualifiers-order": [
+            "P407",
+            "P2241"
+          ],
+          "id": "Q890759$53BB869C-4598-4A61-B0CB-339EE56F8278",
+          "rank": "deprecated",
+          "references": [
+            {
+              "hash": "6532c9ef2417eefd46fcbed66e3de76f8c277e1e",
+              "snaks": {
+                "P2427": [
+                  {
+                    "snaktype": "value",
+                    "property": "P2427",
+                    "hash": "1fc0192e7dcb2baa8054c37c4a703b224cdfd9ad",
+                    "datavalue": {
+                      "value": "grid.452115.6",
+                      "type": "string"
+                    },
+                    "datatype": "external-id"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P2427"
+              ]
+            }
+          ]
+        },
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P856",
+            "hash": "987d1d16f8111ce9fbcb4fe58c9169a735dd152e",
+            "datavalue": {
+              "value": "https://www.qatar.northwestern.edu/",
+              "type": "string"
+            },
+            "datatype": "url"
+          },
+          "type": "statement",
+          "qualifiers": {
+            "P407": [
+              {
+                "snaktype": "value",
+                "property": "P407",
+                "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 1860,
+                    "id": "Q1860"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              }
+            ]
+          },
+          "qualifiers-order": [
+            "P407"
+          ],
+          "id": "Q890759$12d613cf-4c20-d5a3-fe2d-4a976ff530ac",
+          "rank": "normal"
+        },
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P856",
+            "hash": "4c44226a6a6c06dd5f95e35ba81c57972c80b0e0",
+            "datavalue": {
+              "value": "https://www.qatar.northwestern.edu/ar/",
+              "type": "string"
+            },
+            "datatype": "url"
+          },
+          "type": "statement",
+          "qualifiers": {
+            "P407": [
+              {
+                "snaktype": "value",
+                "property": "P407",
+                "hash": "1b1356fe89ad919c93fbcf2b7754a7a6ae114093",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 13955,
+                    "id": "Q13955"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              }
+            ]
+          },
+          "qualifiers-order": [
+            "P407"
+          ],
+          "id": "Q890759$4f61aded-4d7c-0d7b-e770-f3fd0b234d39",
+          "rank": "normal"
+        }
+      ],
+      "P576": [],
+      "P1365": []
+    }
+  },
+  "Q5551132": {
+    "id": "Q5551132",
+    "labels": {
+      "en": {
+        "language": "en",
+        "value": "TUM Asia"
+      },
+      "ms": {
+        "language": "ms",
+        "value": "Institut Sains dan Teknologi Jerman (Singapura)"
+      },
+      "zh": {
+        "language": "zh",
+        "value": "新加坡德國科技學院"
+      }
+    },
+    "description": "university in Singapore",
+    "aliases": {
+      "ms": [
+        {
+          "language": "ms",
+          "value": "Institut Sains dan Teknologi German (Singapura)"
+        }
+      ],
+      "zh": [
+        {
+          "language": "zh",
+          "value": "德國慕尼黑工業大學"
+        }
+      ],
+      "en": [
+        {
+          "language": "en",
+          "value": "German Institute of Science and Technology"
+        }
+      ],
+      "ar": [
+        {
+          "language": "ar",
+          "value": "توم آسيا"
+        }
+      ]
+    },
+    "claims": {
+      "P17": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P17",
+            "hash": "59571a290b13aa49bfed67e811ebfd5966758ac1",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 334,
+                "id": "Q334"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q5551132$8F7F60ED-1EB4-46B2-9BC0-C574D77D86F7",
+          "rank": "normal"
+        }
+      ],
+      "P31": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P31",
+            "hash": "482db304b57e4b3a7a5b3a6e2256db7c639c49b0",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 3918,
+                "id": "Q3918"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q5551132$1491A202-6DAC-4EF7-94EF-F84A645F814D",
+          "rank": "normal"
+        }
+      ],
+      "P1559": [],
+      "P1448": [],
+      "P1813": [],
+      "P856": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P856",
+            "hash": "f89e99050e00257b0870b7190f0409657bdd2dc0",
+            "datavalue": {
+              "value": "http://www.gist.edu.sg/",
+              "type": "string"
+            },
+            "datatype": "url"
+          },
+          "type": "statement",
+          "id": "Q5551132$F40952B2-FFE9-4A0C-8C88-51821A481ECF",
+          "rank": "normal",
+          "references": [
+            {
+              "hash": "98a9d3d4f77f78f7fd61df8552bd8698208ed0ef",
+              "snaks": {
+                "P248": [
+                  {
+                    "snaktype": "value",
+                    "property": "P248",
+                    "hash": "8ab77c7cd50031c3ae514693b69b28bd375a315a",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 648625,
+                        "id": "Q648625"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P248"
+              ]
+            }
+          ]
+        }
+      ],
+      "P576": [],
+      "P1365": []
+    }
+  },
+  "Q855730": {
+    "id": "Q855730",
+    "labels": {
+      "zh-hans": {
+        "language": "zh-hans",
+        "value": "朱拉隆功大学"
+      },
+      "zh-hant": {
+        "language": "zh-hant",
+        "value": "朱拉隆功大學"
+      },
+      "ko": {
+        "language": "ko",
+        "value": "쭐랄롱꼰 대학교"
+      },
+      "fr": {
+        "language": "fr",
+        "value": "Université Chulalongkorn"
+      },
+      "es": {
+        "language": "es",
+        "value": "Universidad de Chulalongkorn"
+      },
+      "en": {
+        "language": "en",
+        "value": "Chulalongkorn University"
+      },
+      "de": {
+        "language": "de",
+        "value": "Chulalongkorn-Universität"
+      },
+      "ja": {
+        "language": "ja",
+        "value": "チュラーロンコーン大学"
+      },
+      "sv": {
+        "language": "sv",
+        "value": "Chulalongkornuniversitetet"
+      },
+      "nl": {
+        "language": "nl",
+        "value": "Chulalongkorn-universiteit"
+      },
+      "da": {
+        "language": "da",
+        "value": "Chulalongkorn"
+      },
+      "it": {
+        "language": "it",
+        "value": "Università Chulalongkorn"
+      },
+      "zh": {
+        "language": "zh",
+        "value": "朱拉隆功大学"
+      },
+      "ru": {
+        "language": "ru",
+        "value": "Чулалонгкорнский университет"
+      },
+      "ar": {
+        "language": "ar",
+        "value": "جامعة شولالونغكورن"
+      },
+      "ms": {
+        "language": "ms",
+        "value": "Universiti Chulalongkorn"
+      },
+      "ca": {
+        "language": "ca",
+        "value": "Universitat Chulalongkorn"
+      },
+      "zh-tw": {
+        "language": "zh-tw",
+        "value": "朱拉隆功大學"
+      },
+      "fi": {
+        "language": "fi",
+        "value": "Chulalongkornin yliopisto"
+      },
+      "zh-cn": {
+        "language": "zh-cn",
+        "value": "朱拉隆功大学"
+      }
+    },
+    "description": "autonomous public research university in Bangkok, Thailand",
+    "aliases": {
+      "ko": [
+        {
+          "language": "ko",
+          "value": "출랄롱꼰 대학교"
+        },
+        {
+          "language": "ko",
+          "value": "출라롱콘 대학교"
+        },
+        {
+          "language": "ko",
+          "value": "출랄롱코른 대학교"
+        },
+        {
+          "language": "ko",
+          "value": "쭐라롱껀 대학교"
+        },
+        {
+          "language": "ko",
+          "value": "출라롱꼰 대학교"
+        }
+      ],
+      "de": [
+        {
+          "language": "de",
+          "value": "Chulalongkorn Universität"
+        },
+        {
+          "language": "de",
+          "value": "Chulalongkorn University"
+        }
+      ],
+      "ja": [
+        {
+          "language": "ja",
+          "value": "チュラロンコーン大学"
+        },
+        {
+          "language": "ja",
+          "value": "チュラロンコン大学"
+        }
+      ],
+      "nl": [
+        {
+          "language": "nl",
+          "value": "Chulalongkorn Universiteit"
+        },
+        {
+          "language": "nl",
+          "value": "Chulalongkorn University"
+        }
+      ],
+      "da": [
+        {
+          "language": "da",
+          "value": "Chulalongkorn Universitet"
+        },
+        {
+          "language": "da",
+          "value": "Chulalongkorn University"
+        }
+      ],
+      "en": [
+        {
+          "language": "en",
+          "value": "Chula"
+        },
+        {
+          "language": "en",
+          "value": "CU"
+        },
+        {
+          "language": "en",
+          "value": "ChulalongkornU"
+        },
+        {
+          "language": "en",
+          "value": "Pillar of the Kingdom"
+        },
+        {
+          "language": "en",
+          "value": "The University of Siam"
+        },
+        {
+          "language": "en",
+          "value": "Chamchuri"
+        },
+        {
+          "language": "en",
+          "value": "Sam Yan"
+        },
+        {
+          "language": "en",
+          "value": "Chulangkorn"
+        },
+        {
+          "language": "en",
+          "value": "Chulalongkorn University"
+        }
+      ],
+      "zh-hans": [
+        {
+          "language": "zh-hans",
+          "value": "詹∙孔诺雍"
+        }
+      ],
+      "zh": [
+        {
+          "language": "zh",
+          "value": "朱拉隆功大學"
+        },
+        {
+          "language": "zh",
+          "value": "詹∙孔诺雍"
+        }
+      ],
+      "fi": [
+        {
+          "language": "fi",
+          "value": "Chula"
+        },
+        {
+          "language": "fi",
+          "value": "CU"
+        }
+      ]
+    },
+    "claims": {
+      "P17": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P17",
+            "hash": "87c028980b49a57a32c8d71feefbeaa8852d8239",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 869,
+                "id": "Q869"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q855730$A907E942-F20B-4DA8-914C-76CA923364BF",
+          "rank": "normal",
+          "references": [
+            {
+              "hash": "a485f103d8bf9fa6ad239df1553ec452f595ca79",
+              "snaks": {
+                "P2427": [
+                  {
+                    "snaktype": "value",
+                    "property": "P2427",
+                    "hash": "1487c6f7b8fb62c2cb546f41282b8760706ee779",
+                    "datavalue": {
+                      "value": "grid.7922.e",
+                      "type": "string"
+                    },
+                    "datatype": "external-id"
+                  }
+                ],
+                "P248": [
+                  {
+                    "snaktype": "value",
+                    "property": "P248",
+                    "hash": "90ed57226f81c281580343f40e5859831bf9b38e",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 27768150,
+                        "id": "Q27768150"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ],
+                "P813": [
+                  {
+                    "snaktype": "value",
+                    "property": "P813",
+                    "hash": "d78b41e6e38956f96b9eca20b6fa9b2a1b566263",
+                    "datavalue": {
+                      "value": {
+                        "time": "+2020-05-13T00:00:00Z",
+                        "timezone": 0,
+                        "before": 0,
+                        "after": 0,
+                        "precision": 11,
+                        "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                      },
+                      "type": "time"
+                    },
+                    "datatype": "time"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P2427",
+                "P248",
+                "P813"
+              ]
+            }
+          ]
+        }
+      ],
+      "P31": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P31",
+            "hash": "b936086d3ba325db2743ffd1acccaae93509f356",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 62078547,
+                "id": "Q62078547"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q855730$21ebd78e-4752-8a08-a4fb-f056f416e29e",
+          "rank": "normal",
+          "references": [
+            {
+              "hash": "23f445b40b8cc51bb7061e7e625bf0922fc23907",
+              "snaks": {
+                "P813": [
+                  {
+                    "snaktype": "value",
+                    "property": "P813",
+                    "hash": "6f9ec5b21ab348d071f768a6f79c79de74b9a51e",
+                    "datavalue": {
+                      "value": {
+                        "time": "+2019-03-21T00:00:00Z",
+                        "timezone": 0,
+                        "before": 0,
+                        "after": 0,
+                        "precision": 11,
+                        "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                      },
+                      "type": "time"
+                    },
+                    "datatype": "time"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P813"
+              ]
+            }
+          ]
+        },
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P31",
+            "hash": "fcf37a21d6d0ff11e2b15ee767ad7b1b5d22e0f6",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 7950347,
+                "id": "Q7950347"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q855730$07bb1e26-4d91-7e04-c8c9-5a66116aac96",
+          "rank": "normal"
+        },
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P31",
+            "hash": "8478cc1d1783e10a550ac9ff04b677a5dca9cd0a",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 96888669,
+                "id": "Q96888669"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q855730$5BF3AE43-10A1-4676-A237-1239DD2A85B6",
+          "rank": "normal"
+        },
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P31",
+            "hash": "36e6e009d905bf4bed341d53c9c4e36e5d235da8",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 38723,
+                "id": "Q38723"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q855730$6d4f2565-473d-2e09-b0e3-ae78946ce3c3",
+          "rank": "normal"
+        }
+      ],
+      "P1559": [],
+      "P1448": [],
+      "P1813": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P1813",
+            "hash": "6c28c2763f974c50bd70fd6f4c2ed65e531d90bc",
+            "datavalue": {
+              "value": {
+                "text": "จุฬาฯ",
+                "language": "th"
+              },
+              "type": "monolingualtext"
+            },
+            "datatype": "monolingualtext"
+          },
+          "type": "statement",
+          "id": "Q855730$3eb521b7-40f9-58d6-dd89-d4d18221770e",
+          "rank": "normal"
+        }
+      ],
+      "P856": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P856",
+            "hash": "d13a25b76722484890a406a1f20cb970940b1224",
+            "datavalue": {
+              "value": "https://www.chula.ac.th/",
+              "type": "string"
+            },
+            "datatype": "url"
+          },
+          "type": "statement",
+          "qualifiers": {
+            "P407": [
+              {
+                "snaktype": "value",
+                "property": "P407",
+                "hash": "8c313cf850c6e371c45c4680e2ca50572d2ae46c",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 9217,
+                    "id": "Q9217"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              }
+            ]
+          },
+          "qualifiers-order": [
+            "P407"
+          ],
+          "id": "Q855730$5603F69C-C62F-4C3B-B0B6-AEEC3FD85D70",
+          "rank": "normal",
+          "references": [
+            {
+              "hash": "4039352b9a2ad25003b4eb5fbed16ec6a0be647a",
+              "snaks": {
+                "P143": [
+                  {
+                    "snaktype": "value",
+                    "property": "P143",
+                    "hash": "1114560767f181853282b1b9f2ac5c04727036f2",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 565074,
+                        "id": "Q565074"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P143"
+              ]
+            }
+          ]
+        }
+      ],
+      "P576": [],
+      "P1365": []
+    }
   }
 }

@@ -13,6 +13,8 @@ export const ACCOUNTS_KEY = 'accounts-control-v1'
 export const ACCOUNT_COOKIE = 'flamescion_account'
 export const SHARE_COOKIE = 'flamescion_shared_viewer'
 const SESSION_MS = 8 * 60 * 60 * 1000
+const CODE_MS = 60_000
+const EDIT_GRANT_MS = 15 * 60_000
 const hash = (value: string) => createHash('sha256').update(value).digest('hex')
 const same = (a: string, b: string) => timingSafeEqual(Buffer.from(hash(a), 'hex'), Buffer.from(hash(b), 'hex'))
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -361,7 +363,7 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         const status = await scoped(new Request(new URL('/api/cloud?action=status', origin), { headers: request.headers }), context)
         if (!(await status.json()).authenticated) throw new HttpError(403, '请先进入管理员模式，再生成动态验证码。')
         await rateLimit(`code:${auth.user.id}:${context.ip}`)
-        const code = String(randomInt(1_000_000)).padStart(6, '0'), nonce = randomBytes(16).toString('hex'), expires = now() + 60_000
+        const code = String(randomInt(1_000_000)).padStart(6, '0'), nonce = randomBytes(16).toString('hex'), expires = now() + CODE_MS
         const consent: Consent = { nonce, hash: hash(`${nonce}:${code}`), expires, attempts: 0 }
         await storeControl({ ...current.doc, users: current.doc.users.map(u => u.id === auth.user!.id ? { ...u, consent } : u) }, current.entry.etag)
         return response({ code, expires, serverNow: now() })
@@ -400,8 +402,9 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
             await storeControl({ ...current.doc, users: current.doc.users.map(u => u.id === user.id ? { ...u, consent: { ...c, attempts: c.attempts + 1 } } : u) }, current.entry.etag)
             throw new HttpError(403, '验证码无效、已使用或已过期。')
           }
-          await storeControl({ ...current.doc, users: current.doc.users.map(u => u.id === user.id ? { ...u, consent: { ...c, redeemedBy: auth.tokenHash } } : u) }, current.entry.etag)
-          return response({ expires: c.expires, serverNow: now() })
+          const expires = now() + EDIT_GRANT_MS
+          await storeControl({ ...current.doc, users: current.doc.users.map(u => u.id === user.id ? { ...u, consent: { ...c, expires, redeemedBy: auth.tokenHash } } : u) }, current.entry.etag)
+          return response({ expires, serverNow: now() })
         }
         const entry = await repo.read(user.archiveKey)
         if (!entry) throw new HttpError(404, '用户档案不可用。')
