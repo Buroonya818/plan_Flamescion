@@ -2,6 +2,7 @@
   "aliases": {},
   "nameGroups": [
     ["ARE", "Khalifa University", "Khalifa University of Science and Technology"],
+    ["ARE", "NYU Abu Dhabi", "New York University Abu Dhabi"],
     ["AUS", "University of Wollongong", "University of Wollongong (UOW)"],
     ["CAN", "University of Calgary", "University of Calgary (UCalgary)"],
     ["CAN", "Western University", "Western University (UWO)"],
@@ -30,7 +31,7 @@
     ["NLD", "Eindhoven University of Technology", "Eindhoven University of Technology (TU/e)"],
     ["USA", "Northeastern University", "Northeastern University, US", "Northeastern University (Boston)"],
     ["USA", "Rutgers University", "Rutgers University–New Brunswick"],
-    ["USA", "Stony Brook University", "Stony Brook University, State University of New York"],
+    ["USA", "Stony Brook University", "Stony Brook University, State University of New York", "Stony Brook University (SBU)"],
     ["AUS", "Australian National University", "Australian National University (ANU)"],
     ["AUS", "Macquarie University", "Macquarie University (Sydney, Australia)"],
     ["AUS", "Queensland University of Technology", "Queensland University of Technology (QUT)", "Queensland Univ. of Technology"],
@@ -152,6 +153,7 @@
   ],
   "separate": [],
   "supplements": [
+    { "id": "nyu-abudhabi", "name": "NYU Abu Dhabi", "country": "ARE", "nameZh": "纽约大学（阿布扎比分校）" },
     { "id": "nyu-shanghai", "name": "NYU Shanghai", "country": "CHN", "nameZh": "上海纽约大学" },
     { "id": "duke-kunshan", "name": "Duke Kunshan University", "country": "CHN", "nameZh": "昆山杜克大学" },
     { "id": "cuhk-shenzhen", "name": "The Chinese University of Hong Kong, Shenzhen", "country": "CHN", "nameZh": "香港中文大学（深圳）" },

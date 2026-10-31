@@ -36,7 +36,12 @@ export function restrictedDetail(data: AppData, fields: SensitiveField[]): AppDa
     ...(hidden.has('school') || hidden.has('program') ? { url: '' } : {}),
     ...(hidden.has('difficulty') ? { difficultyCode: 'D1', difficulty: defaults.difficulty.find(t => t.id === 'D1')!.label } : {}),
     ...(hidden.has('priority') ? { priority: 'E' } : {}),
-    stages: Object.fromEntries(Object.entries(p.stages).map(([key, progress]) => [key, { ...progress, ...(hidden.has('notes') ? { note: '' } : {}), ...(hidden.has('money') && ['fee', 'deposit'].includes(key) ? { money: null } : {}) }])) as typeof p.stages,
+    stages: Object.fromEntries(Object.entries(p.stages).map(([key, progress]) => {
+      const next = { ...progress, ...(hidden.has('notes') ? { note: '' } : {}), ...(hidden.has('money') && ['fee', 'deposit'].includes(key) ? { money: null } : {}) }
+      if (hidden.has('money')) delete next.materialFees
+      if (hidden.has('notes')) delete next.recommenders
+      return [key, next]
+    })) as typeof p.stages,
   }))
   if (hidden.has('preparation')) delete next.preparation
   else if (hidden.has('notes') && next.preparation) {

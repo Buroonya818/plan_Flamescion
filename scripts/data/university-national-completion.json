@@ -1,0 +1,716 @@
+{
+  "collectedAt": "2026-10-31",
+  "edition": "2027",
+  "pages": [
+    {
+      "url": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "sha256": "7f8effbd161d08c9d1e85cebf85f29084e4a6ad03099a690be6c6a38e7b9f9e4"
+    },
+    {
+      "url": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "sha256": "244ed02e265cdd4ed816447dd92b3a4f4f1024f67316dc144f93e357fc706ed1"
+    }
+  ],
+  "records": [
+    {
+      "sourceId": "chapman-university",
+      "name": "Chapman University",
+      "position": 100,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=100"
+    },
+    {
+      "sourceId": "creighton-university",
+      "name": "Creighton University",
+      "position": 100,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=100"
+    },
+    {
+      "sourceId": "elon-university",
+      "name": "Elon University",
+      "position": 100,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=100"
+    },
+    {
+      "sourceId": "florida-international-university",
+      "name": "Florida International University",
+      "position": 100,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=100"
+    },
+    {
+      "sourceId": "saint-louis-university",
+      "name": "Saint Louis University",
+      "position": 100,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=100"
+    },
+    {
+      "sourceId": "university-of-iowa",
+      "name": "University of Iowa",
+      "position": 100,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=100"
+    },
+    {
+      "sourceId": "university-of-san-diego",
+      "name": "University of San Diego",
+      "position": 100,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=100"
+    },
+    {
+      "sourceId": "university-of-south-florida",
+      "name": "University of South Florida",
+      "position": 100,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=100"
+    },
+    {
+      "sourceId": "fairfield-university",
+      "name": "Fairfield University",
+      "position": 109,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=109"
+    },
+    {
+      "sourceId": "loyola-marymount-university",
+      "name": "Loyola Marymount University",
+      "position": 109,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=109"
+    },
+    {
+      "sourceId": "temple-university",
+      "name": "Temple University",
+      "position": 109,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=109"
+    },
+    {
+      "sourceId": "university-of-california-santa-cruz",
+      "name": "University of California, Santa Cruz",
+      "position": 109,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=109"
+    },
+    {
+      "sourceId": "university-of-colorado-boulder",
+      "name": "University of Colorado Boulder",
+      "position": 109,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=109"
+    },
+    {
+      "sourceId": "university-of-new-hampshire",
+      "name": "University of New Hampshire",
+      "position": 109,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=109"
+    },
+    {
+      "sourceId": "university-of-tennessee-at-knoxville",
+      "name": "University of Tennessee at Knoxville",
+      "position": 109,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=109"
+    },
+    {
+      "sourceId": "brigham-young-university",
+      "name": "Brigham Young University",
+      "position": 116,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=116"
+    },
+    {
+      "sourceId": "iowa-state-university",
+      "name": "Iowa State University",
+      "position": 116,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=116"
+    },
+    {
+      "sourceId": "university-of-oklahoma",
+      "name": "University of Oklahoma",
+      "position": 116,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=116"
+    },
+    {
+      "sourceId": "university-of-oregon",
+      "name": "University of Oregon",
+      "position": 116,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=116"
+    },
+    {
+      "sourceId": "university-of-san-francisco",
+      "name": "University of San Francisco",
+      "position": 116,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=116"
+    },
+    {
+      "sourceId": "arizona-state-university",
+      "name": "Arizona State University",
+      "position": 121,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=121"
+    },
+    {
+      "sourceId": "george-mason-university",
+      "name": "George Mason University",
+      "position": 121,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=121"
+    },
+    {
+      "sourceId": "illinois-institute-of-technology",
+      "name": "Illinois Institute of Technology",
+      "position": 121,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=121"
+    },
+    {
+      "sourceId": "loyola-university-chicago",
+      "name": "Loyola University Chicago",
+      "position": 121,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=121"
+    },
+    {
+      "sourceId": "university-at-albany-state-university-of-new-york",
+      "name": "University at Albany, State University of New York",
+      "position": 121,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=121"
+    },
+    {
+      "sourceId": "university-of-arizona",
+      "name": "University of Arizona",
+      "position": 121,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=121"
+    },
+    {
+      "sourceId": "university-of-central-florida",
+      "name": "University of Central Florida",
+      "position": 121,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=121"
+    },
+    {
+      "sourceId": "university-of-dayton",
+      "name": "University of Dayton",
+      "position": 121,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=121"
+    },
+    {
+      "sourceId": "university-of-denver",
+      "name": "University of Denver",
+      "position": 121,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=121"
+    },
+    {
+      "sourceId": "university-of-south-carolina",
+      "name": "University of South Carolina",
+      "position": 121,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=121"
+    },
+    {
+      "sourceId": "the-university-of-texas-at-dallas",
+      "name": "The University of Texas at Dallas",
+      "position": 121,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=121"
+    },
+    {
+      "sourceId": "university-of-the-pacific",
+      "name": "University of the Pacific",
+      "position": 121,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=121"
+    },
+    {
+      "sourceId": "clark-university",
+      "name": "Clark University",
+      "position": 133,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=133"
+    },
+    {
+      "sourceId": "miami-university",
+      "name": "Miami University",
+      "position": 133,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=133"
+    },
+    {
+      "sourceId": "thomas-jefferson-university",
+      "name": "Thomas Jefferson University",
+      "position": 133,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=133"
+    },
+    {
+      "sourceId": "university-of-vermont",
+      "name": "University of Vermont",
+      "position": 133,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=133"
+    },
+    {
+      "sourceId": "california-state-university-long-beach",
+      "name": "California State University, Long Beach",
+      "position": 137,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=137"
+    },
+    {
+      "sourceId": "clarkson-university",
+      "name": "Clarkson University",
+      "position": 137,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=137"
+    },
+    {
+      "sourceId": "james-madison-university",
+      "name": "James Madison University",
+      "position": 137,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=137"
+    },
+    {
+      "sourceId": "saint-josephs-university",
+      "name": "Saint Joseph's University",
+      "position": 137,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=137"
+    },
+    {
+      "sourceId": "san-diego-state-university",
+      "name": "San Diego State University",
+      "position": 137,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=137"
+    },
+    {
+      "sourceId": "san-jose-state-university",
+      "name": "San Jose State University",
+      "position": 137,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=137"
+    },
+    {
+      "sourceId": "st-johns-university-d8242c",
+      "name": "St. John's University",
+      "position": 137,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=137"
+    },
+    {
+      "sourceId": "university-of-alabama-at-birmingham",
+      "name": "University of Alabama at Birmingham",
+      "position": 137,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=137"
+    },
+    {
+      "sourceId": "university-of-houston",
+      "name": "University of Houston",
+      "position": 137,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=137"
+    },
+    {
+      "sourceId": "university-of-maryland-baltimore-county",
+      "name": "University of Maryland, Baltimore County",
+      "position": 137,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=137"
+    },
+    {
+      "sourceId": "university-of-scranton",
+      "name": "University of Scranton",
+      "position": 137,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=137"
+    },
+    {
+      "sourceId": "california-state-university-los-angeles",
+      "name": "California State University Los Angeles",
+      "position": 148,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=148"
+    },
+    {
+      "sourceId": "catholic-university-of-america",
+      "name": "Catholic University of America",
+      "position": 148,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=148"
+    },
+    {
+      "sourceId": "mercer-university",
+      "name": "Mercer University",
+      "position": 148,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=3",
+      "rank": "=148"
+    },
+    {
+      "sourceId": "university-of-kansas",
+      "name": "University of Kansas",
+      "position": 148,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=148"
+    },
+    {
+      "sourceId": "university-of-kentucky",
+      "name": "University of Kentucky",
+      "position": 148,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=148"
+    },
+    {
+      "sourceId": "university-of-massachusetts-lowell",
+      "name": "University of Massachusetts Lowell",
+      "position": 148,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=148"
+    },
+    {
+      "sourceId": "university-of-rhode-island",
+      "name": "University of Rhode Island",
+      "position": 148,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=148"
+    },
+    {
+      "sourceId": "university-of-tulsa",
+      "name": "University of Tulsa",
+      "position": 148,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=148"
+    },
+    {
+      "sourceId": "california-state-university-fullerton",
+      "name": "California State University, Fullerton",
+      "position": 156,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=156"
+    },
+    {
+      "sourceId": "city-college-of-new-york",
+      "name": "City College of New York",
+      "position": 156,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=156"
+    },
+    {
+      "sourceId": "duquesne-university",
+      "name": "Duquesne University",
+      "position": 156,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=156"
+    },
+    {
+      "sourceId": "florida-agricultural-and-mechanical-university",
+      "name": "Florida Agricultural and Mechanical University",
+      "position": 156,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=156"
+    },
+    {
+      "sourceId": "kansas-state-university",
+      "name": "Kansas State University",
+      "position": 156,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=156"
+    },
+    {
+      "sourceId": "montclair-state-university",
+      "name": "Montclair State University",
+      "position": 156,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=156"
+    },
+    {
+      "sourceId": "oregon-state-university",
+      "name": "Oregon State University",
+      "position": 156,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=156"
+    },
+    {
+      "sourceId": "quinnipiac-university",
+      "name": "Quinnipiac University",
+      "position": 156,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=156"
+    },
+    {
+      "sourceId": "seton-hall-university",
+      "name": "Seton Hall University",
+      "position": 156,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=156"
+    },
+    {
+      "sourceId": "university-of-alabama",
+      "name": "University of Alabama",
+      "position": 156,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=156"
+    },
+    {
+      "sourceId": "university-of-portland",
+      "name": "University of Portland",
+      "position": 156,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=156"
+    },
+    {
+      "sourceId": "university-of-st-thomas-minnesota",
+      "name": "University of St. Thomas - Minnesota",
+      "position": 156,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=156"
+    },
+    {
+      "sourceId": "virginia-commonwealth-university",
+      "name": "Virginia Commonwealth University",
+      "position": 156,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=156"
+    },
+    {
+      "sourceId": "bradley-university",
+      "name": "Bradley University",
+      "position": 169,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=169"
+    },
+    {
+      "sourceId": "butler-university",
+      "name": "Butler University",
+      "position": 169,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=169"
+    },
+    {
+      "sourceId": "colorado-state-university",
+      "name": "Colorado State University",
+      "position": 169,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=169"
+    },
+    {
+      "sourceId": "depaul-university",
+      "name": "DePaul University",
+      "position": 169,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=169"
+    },
+    {
+      "sourceId": "michigan-technological-university",
+      "name": "Michigan Technological University",
+      "position": 169,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=169"
+    },
+    {
+      "sourceId": "monmouth-university",
+      "name": "Monmouth University",
+      "position": 169,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=169"
+    },
+    {
+      "sourceId": "simmons-university",
+      "name": "Simmons University",
+      "position": 169,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=169"
+    },
+    {
+      "sourceId": "touro-college",
+      "name": "Touro University",
+      "position": 169,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=169"
+    },
+    {
+      "sourceId": "university-of-nebraska-lincoln",
+      "name": "University of Nebraska–Lincoln",
+      "position": 169,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=169"
+    },
+    {
+      "sourceId": "university-of-north-carolina-at-charlotte",
+      "name": "University of North Carolina at Charlotte",
+      "position": 169,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=169"
+    },
+    {
+      "sourceId": "hunter-college",
+      "name": "Hunter College",
+      "position": 179,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=179"
+    },
+    {
+      "sourceId": "gallaudet-university",
+      "name": "Gallaudet University",
+      "position": 179,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=179"
+    },
+    {
+      "sourceId": "seattle-university",
+      "name": "Seattle University",
+      "position": 179,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=179"
+    },
+    {
+      "sourceId": "university-of-cincinnati",
+      "name": "University of Cincinnati",
+      "position": 179,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=179"
+    },
+    {
+      "sourceId": "university-of-louisville",
+      "name": "University of Louisville",
+      "position": 179,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=179"
+    },
+    {
+      "sourceId": "university-of-mississippi",
+      "name": "University of Mississippi",
+      "position": 179,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=179"
+    },
+    {
+      "sourceId": "university-of-utah",
+      "name": "University of Utah",
+      "position": 179,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=179"
+    },
+    {
+      "sourceId": "california-lutheran-university",
+      "name": "California Lutheran University",
+      "position": 186,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=186"
+    },
+    {
+      "sourceId": "texas-tech-university",
+      "name": "Texas Tech University",
+      "position": 186,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=186"
+    },
+    {
+      "sourceId": "university-of-detroit-mercy",
+      "name": "University of Detroit Mercy",
+      "position": 186,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=186"
+    },
+    {
+      "sourceId": "university-of-hawaii-at-manoa",
+      "name": "University of Hawaiʻi at Mānoa",
+      "position": 186,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=186"
+    },
+    {
+      "sourceId": "wayne-state-university",
+      "name": "Wayne State University",
+      "position": 186,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=186"
+    },
+    {
+      "sourceId": "adelphi-university",
+      "name": "Adelphi University",
+      "position": 191,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=191"
+    },
+    {
+      "sourceId": "drake-university",
+      "name": "Drake University",
+      "position": 191,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=191"
+    },
+    {
+      "sourceId": "florida-atlantic-university",
+      "name": "Florida Atlantic University",
+      "position": 191,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=191"
+    },
+    {
+      "sourceId": "georgia-state-university",
+      "name": "Georgia State University",
+      "position": 191,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=191"
+    },
+    {
+      "sourceId": "hofstra-university",
+      "name": "Hofstra University",
+      "position": 191,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=191"
+    },
+    {
+      "sourceId": "missouri-university-of-science-and-technology",
+      "name": "Missouri University of Science and Technology",
+      "position": 191,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=191"
+    },
+    {
+      "sourceId": "oklahoma-state-university",
+      "name": "Oklahoma State University",
+      "position": 191,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=191"
+    },
+    {
+      "sourceId": "rowan-university",
+      "name": "Rowan University",
+      "position": 191,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=191"
+    },
+    {
+      "sourceId": "samford-university",
+      "name": "Samford University",
+      "position": 191,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=191"
+    },
+    {
+      "sourceId": "university-of-arkansas-at-fayetteville",
+      "name": "University of Arkansas at Fayetteville",
+      "position": 191,
+      "source": "https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027?page=4",
+      "rank": "=191"
+    }
+  ]
+}

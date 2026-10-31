@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import facts from '../../scripts/data/university-ranking-facts.json'
 import coverage from '../../scripts/data/university-coverage.json'
+import cpt from '../../scripts/data/cpt-reference.json'
+import cptMapping from '../../scripts/data/university-cpt-mapping.json'
+import nationalCompletion from '../../scripts/data/university-national-completion.json'
 import { UNIVERSITIES } from './universities'
 import { destinationFor } from './destinations'
 import { parseSchoolInfo } from '../lib/schools'
@@ -11,10 +14,10 @@ const rawRank = (rank: string | undefined) => rank && /^=?\s*\d/.test(rank) ? (r
 
 describe('reviewed 2026-10-31 university reference snapshot', () => {
   it('covers every required source row exactly once, including all rank-49 national ties, without adding ordinary mainland schools', () => {
-    expect(UNIVERSITIES).toHaveLength(247)
-    expect(coverage.institutions).toBe(247)
-    expect(new Set(UNIVERSITIES.map(u => u.id)).size).toBe(247)
-    expect(new Set(UNIVERSITIES.map(u => u.wikidata)).size).toBe(247)
+    expect(UNIVERSITIES).toHaveLength(248)
+    expect(coverage.institutions).toBe(248)
+    expect(new Set(UNIVERSITIES.map(u => u.id)).size).toBe(248)
+    expect(new Set(UNIVERSITIES.map(u => u.wikidata)).size).toBe(248)
     const matches = coverage.matches as Record<string, { sources: Record<string, string>; reasons: string[] }>
     for (const [source, dataset] of Object.entries(facts.sources)) {
       if (source === 'csrankings') continue
@@ -60,5 +63,45 @@ describe('reviewed 2026-10-31 university reference snapshot', () => {
     expect(searchUniversities(UNIVERSITIES, 'UCSD')[0].wikidata).toBe('Q622664')
     expect(searchUniversities(UNIVERSITIES, 'UIC')[0].id).toBe('bn-bu')
     expect(searchUniversities(UNIVERSITIES, '華聖頓大學-聖路易斯').some(u => u.wikidata === 'Q219563')).toBe(false)
+  })
+  it('keeps all 75 USA CPT identities scoped to the source, with 66 reviewed matches and nine explicit uncovered records', () => {
+    const usa = UNIVERSITIES.filter(u => u.country === 'USA')
+    expect(usa).toHaveLength(75)
+    expect(usa.filter(u => u.cpt?.status !== 'uncovered')).toHaveLength(66)
+    expect(usa.filter(u => u.cpt?.status === 'uncovered')).toHaveLength(9)
+    for (const u of usa) {
+      expect(u.cpt?.source).toBe('https://cptmap.com/')
+      const key = cptMapping.matches[u.id as keyof typeof cptMapping.matches]
+      if (key) {
+        const row = cpt.records.find(r => r.nameEn === key)!
+        expect(row).toBeDefined()
+        expect(u.cpt).toMatchObject(row)
+      } else expect(u.cpt?.status).toBe('uncovered')
+    }
+    expect(UNIVERSITIES.find(u => u.id === 'usa-harvarduniversity')?.cpt?.scope).toContain('GSAS')
+    expect(UNIVERSITIES.find(u => u.id === 'usa-baylorcollegeofmedicinebcm')?.cpt?.status).toBe('uncovered')
+    expect(UNIVERSITIES.find(u => u.id === 'usa-universityofmassachusetts')?.cpt?.status).toBe('uncovered')
+    expect(UNIVERSITIES.filter(u => u.country !== 'USA').every(u => !u.cpt)).toBe(true)
+  })
+  it('adds NYU Abu Dhabi independent CS rank, national completion and partner references without copying parent ranks', () => {
+    const nyuad = UNIVERSITIES.find(u => u.id === 'nyu-abudhabi')!
+    expect(nyuad.wikidata).toBe('Q566189')
+    expect(nyuad.country).toBe('ARE')
+    expect(nyuad.rankings).toEqual({ qs: null, the: null, arwu: null, usnews: null, cs: '214' })
+    expect(nyuad.nationalRank).toBeNull()
+    expect(nyuad.relations?.[0].id).toBe('usa-newyorkuniversitynyu')
+    expect(searchUniversities(UNIVERSITIES, 'NYUAD')[0]).toBe(nyuad)
+    expect(UNIVERSITIES.find(u => u.id === 'gbr-imperialcollegelondon')?.names['zh-CN']).toBe('帝国理工学院（伦敦帝国学院）')
+    expect(UNIVERSITIES.find(u => u.id === 'usa-universityofmassachusetts')?.names['zh-CN']).toBe('马萨诸塞大学')
+    expect(UNIVERSITIES.find(u => u.id === 'usa-stonybrookuniversity')?.nationalRank).toBe('=59')
+    for (const u of UNIVERSITIES) {
+      if (u.country === 'CHN') expect(u.partners?.length).toBeGreaterThan(0)
+      for (const r of [...u.partners ?? [], ...u.relations ?? []]) {
+        expect(r.source).toMatch(/^https:\/\//)
+        if (r.id) expect(UNIVERSITIES.some(other => other.id === r.id)).toBe(true)
+        else expect(r.nameEn && r.nameZh).toBeTruthy()
+      }
+      if (u.nationalSource) expect(u.nationalRank).toBe(nationalCompletion.records.find(r => r.sourceId === u.nationalSource?.id)?.rank)
+    }
   })
 })

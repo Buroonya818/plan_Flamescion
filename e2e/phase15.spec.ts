@@ -105,7 +105,8 @@ test('recommendation options can be renamed, added, removed and canceled without
   dialog = await recommendations(page); await dialog.getByLabel('选项名称 1', { exact: true }).fill('取消草稿')
   await dialog.getByRole('button', { name: '取消', exact: true }).click()
   await reloadAdmin(page)
-  await expect(page.getByTestId('row-program-001')).toContainText('导师推荐、第二封推荐')
+  await expect(page.getByTestId('row-program-001')).toContainText('导师推荐 · 待确认')
+  await expect(page.getByTestId('row-program-001')).toContainText('第二封推荐 · 待确认')
   await expect(page.locator('tbody')).not.toContainText('取消草稿')
   await page.getByRole('button', { name: '管理员登出', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: '进入详细模式', exact: true }).click()
@@ -125,7 +126,7 @@ test('new waiting and recommendation dialogs localize in five languages and fit 
     if (locale === 'en' || locale === 'de') {
       const uiText = await page.getByRole('dialog').last().evaluate(el => { const copy = el.cloneNode(true) as HTMLElement; copy.querySelectorAll('[data-verbatim]').forEach(node => node.remove()); return copy.textContent })
       expect(uiText).not.toMatch(/[\u3400-\u9fff]/)
-      await expect(page.getByRole('dialog').last().locator('option[data-verbatim]').first()).toContainText('新加坡国立大学')
+      await expect(page.getByRole('dialog').last().locator('option[data-verbatim]').first()).toContainText(locale === 'en' ? 'National University of Singapore' : '新加坡国立大学')
     }
     expect(await page.getByRole('dialog').last().evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
     if (locale === 'de') await page.getByRole('dialog').last().screenshot({ path: 'test-results/phase15-waiting-dialog-de-mobile.png' })

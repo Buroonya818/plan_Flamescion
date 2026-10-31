@@ -1,6 +1,7 @@
 import packageInfo from '../../package.json' with { type: 'json' }
 import { PREPARATION_GUIDE } from './preparation'
 import { CURRENCY_GUIDE, UNIVERSITY_GUIDE } from './universityGuide'
+import { ADMIN_RECOMMENDER_GUIDE, ENGLISH_SCHOOL_GUIDE, EXPENSE_GUIDE, RECOMMENDER_GUIDE, WORKFLOW_PRIVACY_GUIDE } from './workflowGuide'
 
 export const APP_VERSION = packageInfo.version
 export interface ReleaseNote {
@@ -12,6 +13,12 @@ export interface ReleaseNote {
 }
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  { version: '2.1.0', date: '2026-10-31', status: 'accepted', title: '推荐人、材料费用与院校参考完善', changes: [
+    '新增计划推荐人状态与独立推荐人信息表，可就地新增并记录沟通、提交；事件草稿不再因点击窗口外而丢失。',
+    '材料支持多笔成绩递交等费用，已付实际金额计入材料小计和费用总计；沿用币种、手动汇率、计划日期分组及隐私保护。',
+    '院校库增至248所，加入NYU阿布扎比独立CSRankings名次；补全美国内部名次和关联说明、11所合办外方院校，以及注明日期、范围、证据的CPT来源快照。',
+    '目的地滚动条支持真实拖动、热门优先且移除欧盟旗；知识库窗口高度固定，修手机候选点击与按钮尺寸，英文等待和任务规划显示英文校名，百分位标签改为%。',
+  ] },
   { version: '2.0.0-pre1', date: '2026-10-31', status: 'testing', title: '目的地币种、院校资料与知识库', changes: [
     '新增CAD、MYR、RUB、THB、NZD、CHF、SEK、AED、DKK，共19币种；25个目的地按热门顺序和ISO三字码排列，使用本地国旗SVG，欧盟成员附欧盟旗。',
     '编辑院校可填英文名、其它名称和所属国家地区；新增专业按目的地预选计划币种，仍可手动切换，历史金额和手动币种不改写。',
@@ -190,12 +197,15 @@ export const ADMIN_GUIDE = [
     '点击“编辑项目顺序”才开启等待卡片拖动；触控可拖动手柄，键盘可用方向键和Home／End。保存项目顺序后持久化，取消不修改；此顺序独立于专业表，不更新业务修改时间。',
     '排序编辑时卡片轻微摇摆；按住手柄后浮动卡片跟随鼠标或触控移动，原位保留占位，其他卡片平滑让位。松开保留排序草稿，取消恢复；减少动态时关闭摇摆、缩放和让位过渡，但仍可直接拖动或用键盘排序。Offer卡片以暖色和文字共同提示。',
     '“调整等待起点”右侧的红色“删除项目计时”需要再次确认，只移除该项目等待起点和冻结用时，保留专业、进度与录取日期；以后可重新新建。',
-    '“管理院校、标签与档位”的“网推多选项”可新增、改名或删除缺少项；与其他页签共用草稿，点击“保存配置”统一生效，取消不保存。',
+    ADMIN_RECOMMENDER_GUIDE,
     '点击专业的进度单元格，选择状态，填写计划日期和备注后保存；取消不保存，清除须确认且只影响当前环节。',
-    '网推部分提交可记录缺少项；录取状态选Offer后可另填真实录取日期，不用计划日期代替。',
+    RECOMMENDER_GUIDE,
+    '录取状态选Offer后可另填真实录取日期，不用计划日期代替。',
     '报名和押金分别记录计划／实际金额及币种。已缴费或已缴纳须填写实际金额；非人民币汇率由管理员手动填写，不获取在线汇率。',
     '网申“填表完成”替代旧“计划递交”，不等于已经递交。旧记录与自定义配色兼容，保留日期、备注及原修改时间；只有真实编辑并保存才写入业务存档。',
-    '阶段任务规划下的“实际费用统计”统计全部专业已缴报名费、已缴押金和两者合计，仅用实际金额与已有手动汇率，按每笔四舍五入到人民币分后累计。日期筛选使用现有计划日期，不是实际付款日期；未设日期在全部日期下单列，有日期区间时不计入。缺金额、汇率或超出范围会提示，补全前不是完整支出总额。',
+    EXPENSE_GUIDE,
+    WORKFLOW_PRIVACY_GUIDE,
+    ENGLISH_SCHOOL_GUIDE,
     '本次将报名改为“已缴费”并保存时，未设置、未开始或填表完成的网申推进为已递交，未设置的录取补为紫色等待中；已有面试、WL、Offer、拒信和自定义状态保留，日期备注不变。撤销缴费不倒退，读取或导入旧已缴费记录不触发联动。',
     CURRENCY_GUIDE,
     ...PREPARATION_GUIDE,

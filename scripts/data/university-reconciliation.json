@@ -54,6 +54,26 @@
       ]
     },
     {
+      "id": "nyu-abudhabi",
+      "identityKey": "ARE:nyuabudhabi",
+      "name": "NYU Abu Dhabi",
+      "canonicalName": "NYU Abu Dhabi",
+      "country": "ARE",
+      "nameZh": "纽约大学（阿布扎比分校）",
+      "reasons": [
+        "supplement"
+      ],
+      "rankings": {
+        "csrankings": "214"
+      },
+      "sourceIds": {
+        "csrankings": "NYU Abu Dhabi"
+      },
+      "aliases": [
+        "NYU Abu Dhabi"
+      ]
+    },
+    {
       "id": "aus-adelaideuniversity",
       "identityKey": "AUS:adelaideuniversity",
       "name": "Adelaide University",
@@ -5967,18 +5987,21 @@
         "the": "326–350",
         "arwu": "151-200",
         "csrankings": "45",
-        "usnews-global": "236"
+        "usnews-global": "236",
+        "usnews-national": "59 ="
       },
       "sourceIds": {
         "qs": "297276",
         "the": "i-10396992",
         "arwu": "stony-brook-university",
         "csrankings": "Stony Brook University",
-        "usnews-global": "stony-brook-university"
+        "usnews-global": "stony-brook-university",
+        "usnews-national": "stony-brook-university"
       },
       "aliases": [
         "Stony Brook University, State University of New York",
-        "Stony Brook University"
+        "Stony Brook University",
+        "Stony Brook University (SBU)"
       ]
     },
     {

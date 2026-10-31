@@ -38,7 +38,13 @@ export interface Progress {
   missing: MissingItem[]
   money: Money | null
   offerDate?: string
+  recommenders?: Recommender[]
+  materialFees?: MaterialFee[]
 }
+
+export interface Recommender { name: string; communicated: boolean; submitted: boolean }
+export const MATERIAL_FEE_KINDS = ['toefl', 'gre', 'gmat', 'other'] as const
+export interface MaterialFee { id: string; kind: typeof MATERIAL_FEE_KINDS[number]; paid: boolean; money: Money }
 
 export interface Program extends ProgramInfo {
   stages: Record<StageKey, Progress>

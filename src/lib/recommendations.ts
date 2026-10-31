@@ -23,8 +23,9 @@ function configureItems(data: AppData, edits: RecommendationEdit[], stage: 'ps' 
   next.programs = next.programs.map(program => {
     const progress = program.stages[stage]
     const missing = progress.missing.flatMap(value => names.has(value) ? [names.get(value)!] : [])
-    if (JSON.stringify(missing) === JSON.stringify(progress.missing)) return program
-    return { ...program, updatedAt: at, stages: { ...program.stages, [stage]: { ...progress, missing } } }
+    const recommenders = stage === 'recommendation' && progress.recommenders ? progress.recommenders.flatMap(r => names.has(r.name) ? [{ ...r, name: names.get(r.name)! }] : old.includes(r.name) ? [] : [r]) : undefined
+    if (JSON.stringify(missing) === JSON.stringify(progress.missing) && JSON.stringify(recommenders) === JSON.stringify(progress.recommenders)) return program
+    return { ...program, updatedAt: at, stages: { ...program.stages, [stage]: { ...progress, missing, ...(recommenders ? { recommenders } : {}) } } }
   })
   const validated = parseBackup(next)
   if (JSON.stringify(validated) === JSON.stringify(extended(data))) return data

@@ -2,6 +2,48 @@
 
 更新时间：2026-10-31。
 
+## 当前 Phase25 / 2.1.0：本地完整验收完成，待发布
+
+### 最新断点（优先于下方过程记录）
+
+- 13项功能、248校库／CPT、两本手册／五语言／README已完成；297/297单测、本地118／cloud15／accounts19（152/152浏览器）、最终build／typecheck、Function独立构建／静态隔离、launcher13／Excel22／生产依赖audit零漏洞均通过。
+- 最终dist：JS `index-BA22FNfG.js`（1,192.93kB/gzip379.50），SHA256 `6CF9F0BFF5409072E46CE18BFAFDA32FB59838766B69938FDC9E034FE9CB4BD6`；CSS `index-BktHte5A.css`（61.73kB/gzip13.93），SHA256 `67643A7CF054AD9C577BDB8E4920F2EF1F2EF818078421C5AC4EF30F93D99B69`。之后仅文档修改。
+- production preview、pets-preview、accounts-preview、cloud-proxy四套全部通过；新25USD×7已付材料费＋原282合计457CNY、999CNY未付排除与推荐人沟通true/提交false均跨服务／浏览器重启保留，money／notes分享移除、另一账号不变。生产`verify-live --pets`基线通过，仍2.0-pre1旧资产、账号／公告保护与两模型正常，页面错误0、写入0。
+- 当前test未commit／push，生产仍原`6ae5b25dd0733085c00bc7d5`／`0a154e2`，原siteId／main／allowed=[main]保持。无后台／子agent／阻塞。下一步明确暂存排除原Pets／bug.png→cached diff与秘密／排除项扫描→commit／push test→生产未变再核对→main快进push→Netlify ready／正确commit→`verify-live --match-dist --pets`只读核验→实际发布记录同步main/test。
+- 68个本轮发布文件已明确暂存，cached diff --check通过，索引高置信凭据／冲突／私人路径扫描无命中，排除项0；原Pets／bug.png未暂存。branch main/test及远端均在`be4e4d3`，可正常快进，无force／重置。下一步提交并先push test。
+
+### 本轮过程记录
+- 恢复后实查Git仍test未提交，fetch完成；Netlify只读白名单核对原siteId／main／allowed=[main]及已发布`6ae5b25` ready／commit`0a154e2`保持。候选67文件高置信凭据／冲突／私人路径扫描零命中（非绝对无秘密保证）；尚未暂存。两smoke/verify脚本语法通过。当前dist SHA256：JS `4159F1F22A89B649854D4A16EE1A926EA145A146BC5FCFC56F190A2CE21C3A9E`，CSS `E635D248662623BEDF0551B28976E8DCC59127EF523040E2631FBAF3A719BB8B`。
+- 额外来源核查：SMBU `/About_the_University/Brief.htm` 明确jointly founded with Lomonosov MSU；DKU admissions `/en/dkus-connection-with-duke-university/` 正常且明确Duke/Wuhan joint-venture与法律独立；CityU-DG主站虽200实际返回Error，招生站`https://uga.cityu-dg.edu.cn/en/major`正常、正文及官方链接明确两校。待46项结束后把这三条改成可读来源、重新生成。还应修通用网推选项旧“部分提交缺少”说明与删除引用计数（现有确认仍在，但计数未含recommenders）。这两处不在浏览器运行期间修改。
+- 46项结束44通过2失败：一处旧英文等待测试仍要求中文名，按需求改成英文预期；另一处是真实翻译遗漏，新增RecommendationFields／MaterialFeeFields／UniversityReferenceDetails均已各自包Localized（外层不会翻译子组件内部）。通用候选说明改为推荐人，删除确认计数包含新记录且不重复计算；新浏览器验证新记录引用数与取消不写档，单测补删除只去通用人名、不删内联其它人名。三校来源已换可读URL并重生成248库。
+- 这批修正后297/297完整单测、typecheck／build通过（当时JS FvAEC-o8）；随后看德语320px截图发现原`.editor-grid`最小内容宽度使新费用表内部被overflow:hidden裁切，dialog无横溢断言未捕捉。已改minmax(0,...)列、内部最小宽度、费用类别全宽、手机材料金额单列；强化测试为每个输入／选择／按钮均在编辑器边界内，不用隐藏溢出掩盖。最新phase25 **7/7全部通过**（含英CPT／伙伴真实译文、五语言320px费用／推荐人、取消不写档），新德语截图已查看不再裁切。最新CSS后尚须最终build／完整本地／cloud／accounts及四preview，之前dist hash不再最终。无后台／子agent，下一步完整118本地最终源码回归。
+- **最终源码完整浏览器152/152通过**：本地118/118（12.9分钟，含强化内部边界断言），cloud15/15，accounts19/19；均独立单worker，未降低安全断言或增加重试。所有后台结束，无子agent。下一步最终build／Function复核→四套preview（新457CNY／推荐人跨重启尚未实跑）→生产只读基线／暂存扫描／test→main发布。仍未commit／push／部署。
+
+- 最新用户授权13项完善，验证后直接main及原公网；无子agent授权，不操作生产业务／密码／开关。已依序实际读取四份规则，Git test同步origin，原Pets＋用户bug.png未跟踪且不纳入。
+- 已查看bug.png、ProgressEditor／Modal／DestinationSelector／Autocomplete／Knowledge／domain／customization／expenses／detailAccess。发现目的地onBlur会在滚动条夺焦时关闭，列表在文档流内挤下正文；候选输入onBlur直接卸载列表可使触控click丢失。将改为容器外pointer关闭、内部焦点边界及覆盖式列表。
+- 已访问cptmap首页，来源提供normal/review/suspend三类；尚未提取并核对数据，不把未覆盖当normal。其它13项尚未实施，未运行本轮测试／构建。
+- 活跃后台／子agent：无。下一步：提取CPT快照与关联事实，修可独立验证的选择器／候选／窗口；再实现网推／材料费用可选schema与隐私、汇总、UI，最后全部文档测试与发布。
+- 小步已实施（未完整验收）：Modal新增closeOnBackdrop，编辑事件禁遮罩关闭；目的地覆盖式真实滚动列表且不因null失焦关闭、删除EU旗、知识库热门优先／固定窗口高度；候选关闭改容器边界＋外部pointer，防触控失焦卸载；移动toolbar一致字体padding高度。
+- 网推／材料费用基础已接：Progress可选recommenders（name／communicated／submitted，<=50唯一），旧missing不自动推断；新增计划状态且严格校验旧catalog后兼容补入。RecommendationFields支持三态共表／就地添加／独立两标记；材料materialFees多笔kind／paid／Money，MaterialFeeFields＋expenseSummary材料小计与总计。domain严格白名单解析／金额校验；detailAccess在money保护边界删除全部材料费用。configureRecommendations迁移配置名称时保留独立状态／就地人名。
+- 英文学校显示新增lib/schoolDisplay.ts，ProgramTable／WaitingPanel使用显式nameEn或精确本地库名称，不修改存档、不按缩写猜、不会恢复隐藏“—”。百分位字段标签已改%短名，值和范围未动；phase25词典接入。
+- 定向unit **9/9通过**（phase25四项＋expenses五项）；typecheck通过。新e2e/phase25五项**后台`sh_19180f17c001LY1f4bR36L4ugv`运行，等待通知，不轮询、不改src/server直到结束**。尚未build／全套测试／文档与版本，无子agent。
+- CPT开发采集脚本collect-cpt-reference.mjs只词法解析公开DATA字面量，不执行第三方JS／analytics；已生成scripts/data/cpt-reference.json：335条，normal309／review20／suspend6，采集2026-10-31，网页声明更新2026-08-22（个别sourceChecked更晚，须同时展示不冒称全量当前官方核验）。247库75USA精确初匹配61，另Purdue主校／Stony Brook需显式别名；系统UMass／独立医学院不复制其它校CPT。尚未映射接入应用。
+- 资料核查：NYUAD官网https://nyuad.nyu.edu/en/about.html确认NYU全球网络校区，与Abu Dhabi合作设立；英文Wikipedia明确Wikidata **Q566189**（先猜Q624098实际为法国市镇，已排除，不入库）。NYUAD不继承NYU独立排名，可关联显示NYU名次。此前已有事实里Stony Brook National '=59'因别名(SBU)未匹配而NA，需修identity，不能以NA掩盖。新National2027 page3公开页含ASU'=121'、Arizona'=121'、UAB'=137'、UCSC'=109'、Boulder'=109'；尚未存事实／接库。可继续采集page4核Utah，补现有USA完整国榜资料。
+- UI新浏览器最终**5/5通过**（后台sh_1918582ea0015W3x0XrER66FUs已完成），已查看phase25-knowledge与nus-touch-320截图：真实拖动后目的地滚至MAC→THA，外层正文未下移，NUS触控填入中文／英文／简称／SGP。首轮2个label exact漏选填，已补显式aria-label；目的地onBlur即便relatedTarget为dialog仍会关，现改Tab关闭＋外部pointer关闭；保留原生滚动，不模拟滚动条。原headless默认--hide-scrollbars使鼠标实际选中文字，测试显式ignore该参数后真实native thumb拖动断言通过（未放宽scrollTop>0）。
+- 完整unit初轮293/294，唯一旧总分百分位标签预期，已改总分%（未重跑全套）；定向9/9及typecheck此前通过。现无活跃后台／子agent。
+- 数据新增scripts/data/university-cpt-mapping.json显式审核**66USA匹配**，其余9无匹配不继承；university-relations.json录11合办伙伴及适当系统／校区关联（尚未全网页核实／接UI）。national-completion脚本原生403不绕过，以工具合法取得page3/4公开HTML解析100条事实（含Utah'=179'），已存university-national-completion.json，尚未接入生成器。NYUAD在原CS事实独立rank **214**（不可全填NA），已加supplement／显式QID／editorial，待builder与collector获取Q566189缓存后生成248库。帝国／UMass中文已改editorial，尚未生成src JSON。
+- **数据现已生成接入248库**：builder覆盖四榜／全美门槛仍164/173/153/160/51恰好一次；collector只新增Q566189，缓存248；generator新增严格CPT显式映射／六校国榜完成／伙伴引用校验，生成universities.json及coverage 248。新UniversityReferenceDetails显示USA全部国榜（加大加深、无则NA）、相关校区／系统的非本校参考名次、11伙伴、66匹配＋9未覆盖CPT／日期／原文证据／范围／官方政策链接；NYUAD仅CS214，四榜NA，另列NYU参考；Stony =59已补alias。帝国中文及UMass中文已生成。
+- 新data catalog测试增加CPT全75／66+9与Harvard GSAS／Baylor不串校／系统不继承、NYUADCS214／248QID与伙伴／nationalCompletion事实。最新定向 **48/48单测通过**（phase25＋catalog＋accounts）；server/accounts新增真实隔离save／坏费用原子400／另一账号不变／分享money与notes字段剔除／查看密码只读恢复且401写入。typecheck最终通过（JSON枚举需显式cptStatus收窄，已修）。
+- 新推荐人姓名／沟通／提交按既有notes隐藏项剔除，UI提示隐藏，cloud.parseSnapshot拒收含受保护recommenders的响应；新materialFees按money剔除。原策略开关／密码不改，旧missing原样兼容。
+- 最新定向浏览器 **14/14通过**（phase23-1 3、phase24 5、phase25 6）：已含当前248库／CPT范围／NYUADCS／11伙伴、全五语言320px、手机NUS真实tap、原生thumb、草稿／费用／英文显示，无外部请求／不写库。后台sh_1918a4a180016xVz74Z5Vzwuy8已结束，无后台／子agent。
+- 官方关系链接核查：Node取17个官方URL，多数200；CUHK／Nottingham旧path404已修至/en/about-us和/en/about/who-we-are.aspx，Wenzhou官网503换Kean官方/wku；NYUAD、Shanghai、XJTLU、HKUST-GZ、BNBU、GTIIT、UMass、UC、UT、CU来源内容已读。Duke昆山官网403未绕过，CityU-DG／SMBU首页200但正文无英文partner需再补可读简介或直接伙伴来源验证；具体伙伴是既有明确合作身份，不可描述为全官网认证。脚本+JSON关系链接已修且最终generator重跑。
+- 版本与手册进行中：package／lock已2.1.0，RELEASE_NOTES加2.1 accepted（候选状态，不代表上线）；新workflowGuide共用网推／材料费用／notes与money隐私／英文显示，AdminGuide与UserManual接入，UniversityGuide更新热门／去EU／固定高度／248／CPT；phase25已补完整五语言长段及发布说明。**这批最新文档／译文／版本修改后尚未重跑单测／build／浏览器**。README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY根记录尚未转2.1；verify-live断言仍2.0（需更新），smoke-accounts百分位标签已改，需加新费用／推荐人跨重启。
+- **下一步首个动作**：运行typecheck＋全单测核对最新两手册翻译（预计297单测），修真实翻译缺漏；更新README等候选状态及verify-live新版本断言；补5语言320px材料费／推荐人表与云端浏览器／跨重启新字段。最后完整本地约117／cloud15／accounts19、build／Function／launcher／Excel／audit／四preview／重启、生产只读基线→明确暂存排除Pets与bug.png→test→main→既有Netlify→线上只读核验／记录收尾。未提交／推送／部署，生产仍2.0-pre1。
+- 最新完整单测 **297/297通过**（含最新2.1两手册／词典／版本）；最终build尚未做。根README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY已更新2.1候选及CPT／248／费用与隐私，明确未发布，不改技术徽章。UNIVERSITY_DATA完整新增CPT来源335／匹配66+9／范围及NYUAD、Stony和国榜6校事实，去EU与热门口径。
+- 已补smoke-accounts：通过UI新增25USD×7已付材料费＋999CNY未付计划，原282合计变457；内联推荐人沟通true/提交false。服务／浏览器重启后校验多笔与两旗保留、分享移除、另一账号隔离。该脚本尚未执行。verify-live发布说明断言更新推荐人／材料／248／CPT／百分位；手册断言及flags包含eu旧asset仍在（UI不显示），需最终执行。
+- e2e/phase25新增第7项五语言320px推荐人／费用表与取消不写档，尚未跑。app/phase15旧网推断言已由缺少逗号串改为选中推荐人待确认行；phase23-1／smoke-accounts百分位标签改%，phase24／cloud／preview数量改248且热门序，cloud版本2.1；保留原只读／持久化／取消安全断言。
+- 当前活跃后台／子agent：无。下一步：typecheck／build→定向phase25全7＋information/manual与受影响旧网推测试，查真实布局／翻译；全本地118、云15、账号19及Function／四preview／launcher／Excel／audit，最后生产基线／暂存秘密扫描／test→main→原站ready与read-only match-dist核验。源码／生成器／全部文档均未commit或push。
+
 ## Phase24 / 2.0.0-pre1：已完成、已上线并核验（2026-10-31）
 
 - **完成快照**：19币种／25目的地／本地SVG国旗＋EU旗、院校扩展资料与目的地默认计划币种、247所审核院校库、候选填充、只读知识库、直达配置全部上线。290单测、本地111／云端15／账号19（共145浏览器）、build／typecheck、Function隔离、launcher13、Excel22、audit0漏洞、四套preview／重启全过。

@@ -37,6 +37,7 @@ export const STAGES: readonly StageConfig[] = [
     { value: '不需要·需二次确认', tone: 'yellow', advances: true, complete: false },
     { value: '全部提交', tone: 'green', advances: true, complete: true },
     { value: '部分提交', tone: 'blue', advances: true, complete: false },
+    { value: '计划推荐人中', tone: 'purple', advances: true, complete: false },
   ] },
   { key: 'admission', label: '录取状态', options: [
     { value: '等待中', tone: 'purple', advances: true, complete: false },

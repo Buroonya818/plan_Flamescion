@@ -1,6 +1,6 @@
 {
   "collectedAt": "2026-10-31",
-  "institutions": 247,
+  "institutions": 248,
   "coverage": {
     "qs": {
       "threshold": 200,
@@ -38,6 +38,14 @@
       },
       "reasons": [
         "qs"
+      ]
+    },
+    "nyu-abudhabi": {
+      "sources": {
+        "csrankings": "NYU Abu Dhabi"
+      },
+      "reasons": [
+        "supplement"
       ]
     },
     "aus-adelaideuniversity": {
@@ -2784,7 +2792,8 @@
         "the": "i-10396992",
         "arwu": "stony-brook-university",
         "csrankings": "Stony Brook University",
-        "usnews-global": "stony-brook-university"
+        "usnews-global": "stony-brook-university",
+        "usnews-national": "stony-brook-university"
       },
       "reasons": [
         "arwu"

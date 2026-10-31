@@ -412,6 +412,34 @@ async function sharedReady() {
 }
 
 describe('account-free, viewer-only sharing', () => {
+  it('keeps recommender names and multi-line material fees account-private, validates atomically and restores only to read-only verified sharing', async () => {
+    const b = await sharedReady(), other = await b.mode(await b.login('test'))
+    const otherBefore = await (await call(b.handler, 'data', 'GET', undefined, other)).json()
+    const snapshot = await (await call(b.handler, 'data', 'GET', undefined, b.admin)).json()
+    const data = structuredClone(snapshot.data), p = data.programs[0]
+    p.stages.recommendation.status = '计划推荐人中'
+    p.stages.recommendation.recommenders = [{ name: 'private-recommender-phase25', communicated: true, submitted: false }]
+    p.stages.ps.materialFees = [{ id: 'private-fee-phase25', kind: 'toefl', paid: true, money: { planned: 30, plannedCurrency: 'USD', actual: 25, actualCurrency: 'USD', exchangeRate: 7 } }]
+    expect((await call(b.handler, 'save', 'PUT', { data, revision: snapshot.revision }, b.admin)).status).toBe(200)
+    const saved = await (await call(b.handler, 'data', 'GET', undefined, b.admin)).json()
+    expect(saved.data.programs[0].stages.ps.materialFees).toEqual(p.stages.ps.materialFees)
+    const invalid = structuredClone(saved.data); invalid.programs[0].stages.ps.materialFees[0].money.actual = -1
+    expect((await call(b.handler, 'save', 'PUT', { data: invalid, revision: saved.revision }, b.admin)).status).toBe(400)
+    for (const [action, cookie] of [['data', b.account], ['share-data&publicUser=Kiana', '']]) {
+      const hidden = await (await call(b.handler, action, 'GET', undefined, cookie)).json()
+      expect(hidden.data.programs[0].stages.ps).not.toHaveProperty('materialFees')
+      expect(hidden.data.programs[0].stages.recommendation).not.toHaveProperty('recommenders')
+      expect(JSON.stringify(hidden)).not.toContain('private-recommender-phase25')
+      expect(JSON.stringify(hidden)).not.toContain('private-fee-phase25')
+    }
+    expect(await (await call(b.handler, 'data', 'GET', undefined, other)).json()).toEqual(otherBefore)
+    const viewer = await b.shareLogin()
+    const revealed = await (await call(b.handler, 'share-data&publicUser=Kiana', 'GET', undefined, viewer)).json()
+    expect(revealed.data.programs[0].stages.recommendation.recommenders).toEqual(p.stages.recommendation.recommenders)
+    expect(revealed.data.programs[0].stages.ps.materialFees).toEqual(p.stages.ps.materialFees)
+    expect((await call(b.handler, 'save', 'PUT', { data, revision: saved.revision }, viewer)).status).toBe(401)
+    expect(await (await call(b.handler, 'data', 'GET', undefined, b.admin)).json()).toEqual(saved)
+  })
   it('isolates optional school metadata per account, conceals it from anonymous shares and restores it only to a verified read-only viewer', async () => {
     const b = await sharedReady(), other = await b.mode(await b.login('test'))
     const otherBefore = await (await call(b.handler, 'data', 'GET', undefined, other)).json()

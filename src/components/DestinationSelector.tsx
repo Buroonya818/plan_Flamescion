@@ -6,7 +6,7 @@ import { tr, useLocale } from '../lib/i18n'
 
 /** Self-hosted SVGs also work on Windows where emoji flags are often letters. */
 export function DestinationLabel({ destination }: { destination: Destination }) {
-  return <span className="destination-label"><img className="destination-flag" src={`/flags/${destination.alpha2.toLowerCase()}.svg`} alt="" />{destination.eu && <img className="destination-flag" src="/flags/eu.svg" alt={tr('欧盟成员')} />}<span><b>{destination.code}</b> · {tr(destination.name)}</span></span>
+  return <span className="destination-label"><img className="destination-flag" src={`/flags/${destination.alpha2.toLowerCase()}.svg`} alt="" /><span><b>{destination.code}</b> · {tr(destination.name)}</span></span>
 }
 
 export function DestinationSelector({ value, onChange, alphabetical = false, label = '所属国家地区', emptyLabel = '未选择' }: { value: string; onChange: (value: string) => void; alphabetical?: boolean; label?: string; emptyLabel?: string }) {
@@ -44,7 +44,7 @@ export function DestinationSelector({ value, onChange, alphabetical = false, lab
       if (next >= 0) setActive(next)
     }
   }
-  return <div className="destination-field" ref={root} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) }}>
+  return <div className="destination-field" ref={root} onKeyDown={event => { if (event.key === 'Tab') setOpen(false) }}>
     <span id={`${id}-label`}>{tr(label)}</span>
     <button type="button" ref={trigger} className="destination-trigger" aria-labelledby={`${id}-label ${id}-value`} aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? `${id}-list` : undefined}
       onClick={() => { setActive(index); setOpen(!open) }} onKeyDown={event => { if (['ArrowDown', 'ArrowUp'].includes(event.key)) { event.preventDefault(); setActive(index); setOpen(true) } }}>

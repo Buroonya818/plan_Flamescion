@@ -71,7 +71,7 @@ try {
     if (matchDist && locale === 'zh-CN') {
       const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: `v${version}`, exact: true }) })
       const text = await release.innerText()
-      for (const content of ['19币种', '25个目的地', '247所', '院校知识库', '计划币种', 'NA']) assert(text.includes(content))
+      for (const content of ['推荐人', '材料', '248所', 'CPT', '百分位']) assert(text.includes(content), `Missing release text: ${content}`)
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     assert(await page.getByRole('dialog').evaluate(el => el.scrollWidth <= el.clientWidth))

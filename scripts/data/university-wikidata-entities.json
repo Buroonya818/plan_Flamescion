@@ -43179,5 +43179,222 @@
       "P576": [],
       "P1365": []
     }
+  },
+  "Q566189": {
+    "id": "Q566189",
+    "labels": {
+      "en": {
+        "language": "en",
+        "value": "New York University Abu Dhabi"
+      },
+      "da": {
+        "language": "da",
+        "value": "New York University Abu Dhabi"
+      },
+      "ar": {
+        "language": "ar",
+        "value": "جامعة نيويورك أبو ظبي"
+      },
+      "ja": {
+        "language": "ja",
+        "value": "ニューヨーク大学アブダビ校"
+      },
+      "ko": {
+        "language": "ko",
+        "value": "뉴욕 대학교 아부다비"
+      },
+      "zh": {
+        "language": "zh",
+        "value": "阿布扎比紐約大學"
+      },
+      "de": {
+        "language": "de",
+        "value": "New York University Abu Dhabi"
+      },
+      "ca": {
+        "language": "ca",
+        "value": "Universitat de Nova York a Abu Dhabi"
+      }
+    },
+    "description": "liberal arts and research university in the United Arab Emirates",
+    "aliases": {
+      "en": [
+        {
+          "language": "en",
+          "value": "NYU Abu Dhabi"
+        },
+        {
+          "language": "en",
+          "value": "NYUAD"
+        }
+      ],
+      "ar": [
+        {
+          "language": "ar",
+          "value": "NYUAD"
+        }
+      ],
+      "ja": [
+        {
+          "language": "ja",
+          "value": "NYUアブダビ校舎"
+        }
+      ],
+      "zh": [
+        {
+          "language": "zh",
+          "value": "纽大阿布扎比校区"
+        }
+      ]
+    },
+    "claims": {
+      "P17": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P17",
+            "hash": "7de83bc3075bd3c57ead8c4d42073df5e85412a6",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 878,
+                "id": "Q878"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q566189$51e3453c-43ff-42a0-1216-45d29bb7bbdc",
+          "rank": "normal"
+        }
+      ],
+      "P31": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P31",
+            "hash": "15220bcc8d0dd4cf8cd1a8ed4a98ae2db3578133",
+            "datavalue": {
+              "value": {
+                "entity-type": "item",
+                "numeric-id": 902104,
+                "id": "Q902104"
+              },
+              "type": "wikibase-entityid"
+            },
+            "datatype": "wikibase-item"
+          },
+          "type": "statement",
+          "id": "Q566189$0506faba-40b4-66ef-898f-d5a7f752b022",
+          "rank": "normal"
+        }
+      ],
+      "P1559": [],
+      "P1448": [],
+      "P1813": [],
+      "P856": [
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P856",
+            "hash": "2d4a0679584d7f6899c58c48f0d9d67c2b764b83",
+            "datavalue": {
+              "value": "https://nyuad.nyu.edu",
+              "type": "string"
+            },
+            "datatype": "url"
+          },
+          "type": "statement",
+          "qualifiers": {
+            "P407": [
+              {
+                "snaktype": "value",
+                "property": "P407",
+                "hash": "daf1c4fcb58181b02dff9cc89deb084004ddae4b",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 1860,
+                    "id": "Q1860"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              }
+            ]
+          },
+          "qualifiers-order": [
+            "P407"
+          ],
+          "id": "Q566189$E77AA75F-46F0-409E-8F77-F031695CE42A",
+          "rank": "preferred",
+          "references": [
+            {
+              "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+              "snaks": {
+                "P143": [
+                  {
+                    "snaktype": "value",
+                    "property": "P143",
+                    "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                    "datavalue": {
+                      "value": {
+                        "entity-type": "item",
+                        "numeric-id": 328,
+                        "id": "Q328"
+                      },
+                      "type": "wikibase-entityid"
+                    },
+                    "datatype": "wikibase-item"
+                  }
+                ]
+              },
+              "snaks-order": [
+                "P143"
+              ]
+            }
+          ]
+        },
+        {
+          "mainsnak": {
+            "snaktype": "value",
+            "property": "P856",
+            "hash": "ee8ed7b7dbdad5662cc992308d36dac52eda3e49",
+            "datavalue": {
+              "value": "https://nyuad.nyu.edu/ar/",
+              "type": "string"
+            },
+            "datatype": "url"
+          },
+          "type": "statement",
+          "qualifiers": {
+            "P407": [
+              {
+                "snaktype": "value",
+                "property": "P407",
+                "hash": "1b1356fe89ad919c93fbcf2b7754a7a6ae114093",
+                "datavalue": {
+                  "value": {
+                    "entity-type": "item",
+                    "numeric-id": 13955,
+                    "id": "Q13955"
+                  },
+                  "type": "wikibase-entityid"
+                },
+                "datatype": "wikibase-item"
+              }
+            ]
+          },
+          "qualifiers-order": [
+            "P407"
+          ],
+          "id": "Q566189$50db9998-4cfa-2295-89ec-95ed99df04f4",
+          "rank": "normal"
+        }
+      ],
+      "P576": [],
+      "P1365": []
+    }
   }
 }

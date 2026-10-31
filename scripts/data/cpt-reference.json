@@ -1,0 +1,3313 @@
+{
+  "source": "https://cptmap.com/",
+  "collectedAt": "2026-10-31",
+  "sourceUpdated": "上次更新：2026年8月22日",
+  "sha256": "52c8b7b3e06d87173d1b90ae9f1c9788cb0f4754633039d261c421fb1adf7193",
+  "records": [
+    {
+      "nameEn": "Princeton University",
+      "nameZh": "普林斯顿大学",
+      "state": "NJ",
+      "status": "normal",
+      "policySource": "https://davisic.princeton.edu/immigration/current-students/curricular-practical-training-cpt",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Massachusetts Institute of Technology (MIT)",
+      "nameZh": "麻省理工学院",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://iso.mit.edu/employment/f-1-curricular-practical-training/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Harvard University",
+      "nameZh": "哈佛大学",
+      "state": "MA",
+      "status": "suspend",
+      "policySource": "https://www.hio.harvard.edu/visas-immigration/student",
+      "evidence": "二手（GSAS 暂停部分）",
+      "scope": "暂停申请（GSAS 博士生群体）",
+      "note": "暂停消息来源为 GSAS 发给博士生的内部邮件（经小红书流出），HIO 官网暂无公告，请以官方后续通知为准。"
+    },
+    {
+      "nameEn": "Stanford University",
+      "nameZh": "斯坦福大学",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://bechtel.stanford.edu/immigration/f-1-and-j-1-students/f-1-employment/curricular-practical-training-cpt",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Yale University",
+      "nameZh": "耶鲁大学",
+      "state": "CT",
+      "status": "normal",
+      "policySource": "https://oiss.yale.edu/employment-taxes/employment-for-international-students/f-1-students/curricular-practical-training",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of Chicago",
+      "nameZh": "芝加哥大学",
+      "state": "IL",
+      "status": "normal",
+      "policySource": "https://internationalaffairs.uchicago.edu/students/current-students/curricular-practical-training",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Duke University",
+      "nameZh": "杜克大学",
+      "state": "NC",
+      "status": "normal",
+      "policySource": "https://visaservices.duke.edu/student-visas/f-1-students/curricular-practical-training-cpt",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Johns Hopkins University",
+      "nameZh": "约翰霍普金斯大学",
+      "state": "MD",
+      "status": "normal",
+      "policySource": "https://ois.jhu.edu/students/current-f-1-students/f-1-training-and-employment/curricular-practical-training/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Northwestern University",
+      "nameZh": "西北大学",
+      "state": "IL",
+      "status": "normal",
+      "policySource": "https://www.northwestern.edu/oiss/legal-compliance/employment/f-1-off-campus/cpt/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of Pennsylvania",
+      "nameZh": "宾夕法尼亚大学",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://global.upenn.edu/isss/cpt/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "California Institute of Technology (Caltech)",
+      "nameZh": "加州理工学院",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://international.caltech.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Cornell University",
+      "nameZh": "康奈尔大学",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://international.globallearning.cornell.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Brown University",
+      "nameZh": "布朗大学",
+      "state": "RI",
+      "status": "normal",
+      "policySource": "https://global.brown.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Dartmouth College",
+      "nameZh": "达特茅斯学院",
+      "state": "NH",
+      "status": "normal",
+      "policySource": "https://ovis.dartmouth.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Columbia University",
+      "nameZh": "哥伦比亚大学",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://isso.columbia.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of California, Berkeley",
+      "nameZh": "加州大学伯克利分校",
+      "state": "CA",
+      "status": "suspend",
+      "policySource": "https://internationaloffice.berkeley.edu/students/employment/cpt",
+      "evidence": "一手",
+      "scope": "暂停 Course Credit CPT（官网公告）",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Rice University",
+      "nameZh": "莱斯大学",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://oiss.rice.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of California, Los Angeles (UCLA)",
+      "nameZh": "加州大学洛杉矶分校",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://internationalcenter.ucla.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Vanderbilt University",
+      "nameZh": "范德堡大学",
+      "state": "TN",
+      "status": "normal",
+      "policySource": "https://www.vanderbilt.edu/isss/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Carnegie Mellon University",
+      "nameZh": "卡耐基梅隆大学",
+      "state": "PA",
+      "status": "review",
+      "policySource": "https://www.cmu.edu/oie/news-and-events/2025-2026/august/cpt-broadcast-message.html",
+      "evidence": "一手",
+      "scope": "审查加强"
+    },
+    {
+      "nameEn": "University of Michigan",
+      "nameZh": "密歇根大学",
+      "state": "MI",
+      "status": "review",
+      "policySource": "https://internationalcenter.umich.edu/",
+      "evidence": "一手",
+      "scope": "内部复核加强（未发专项公告）",
+      "note": "追踪表「具体措施」栏为无，但其政策页已明示加强审核，故本图标记为审查加强。"
+    },
+    {
+      "nameEn": "University of Notre Dame",
+      "nameZh": "圣母大学",
+      "state": "IN",
+      "status": "normal",
+      "policySource": "https://issa.nd.edu/students/employment/optional-practical-training/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Washington University in St. Louis",
+      "nameZh": "圣路易斯华盛顿大学",
+      "state": "MO",
+      "status": "normal",
+      "policySource": "https://oiss.washu.edu/category/student-employment/f-1-employment/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Emory University",
+      "nameZh": "埃默里大学",
+      "state": "GA",
+      "status": "normal",
+      "policySource": "http://isss.emory.edu/students/cpt",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Georgetown University",
+      "nameZh": "乔治城大学",
+      "state": "DC",
+      "status": "normal",
+      "policySource": "https://internationalservices.georgetown.edu/students/employment/cpt/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of North Carolina at Chapel Hill",
+      "nameZh": "北卡罗来纳大学教堂山分校",
+      "state": "NC",
+      "status": "normal",
+      "policySource": "https://isss.unc.edu/student-employment/cpt/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of Virginia",
+      "nameZh": "弗吉尼亚大学",
+      "state": "VA",
+      "status": "normal",
+      "policySource": "https://issp.virginia.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of Southern California (USC)",
+      "nameZh": "南加州大学",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://ois.usc.edu/employment/curricular-practical-training-cpt/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of California, San Diego",
+      "nameZh": "加州大学圣地亚哥分校",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://ispo.ucsd.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of Texas at Austin",
+      "nameZh": "德克萨斯大学奥斯汀分校",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://global.utexas.edu/isss",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of Florida",
+      "nameZh": "佛罗里达大学",
+      "state": "FL",
+      "status": "normal",
+      "policySource": "https://internationalcenter.ufl.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Georgia Institute of Technology",
+      "nameZh": "佐治亚理工学院",
+      "state": "GA",
+      "status": "normal",
+      "policySource": "https://isss.oie.gatech.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "New York University (NYU)",
+      "nameZh": "纽约大学",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.nyu.edu/students/student-information-and-resources/student-visa-and-immigration.html",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of California, Davis",
+      "nameZh": "加州大学戴维斯分校",
+      "state": "CA",
+      "status": "suspend",
+      "policySource": "https://siss.ucdavis.edu/",
+      "evidence": "一手",
+      "scope": "暂停（Course Credit CPT）"
+    },
+    {
+      "nameEn": "University of California, Irvine",
+      "nameZh": "加州大学尔湾分校",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://ic.uci.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Boston College",
+      "nameZh": "波士顿学院",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.bc.edu/bc-web/offices/international.html",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Tufts University",
+      "nameZh": "塔夫茨大学",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://icenter.tufts.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of Illinois at Urbana-Champaign",
+      "nameZh": "伊利诺伊大学厄巴纳-香槟分校",
+      "state": "IL",
+      "status": "normal",
+      "policySource": "https://isss.illinois.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of Wisconsin, Madison",
+      "nameZh": "威斯康星大学麦迪逊分校",
+      "state": "WI",
+      "status": "normal",
+      "policySource": "https://iss.wisc.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of California, Santa Barbara",
+      "nameZh": "加州大学圣巴巴拉分校",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://oiss.ucsb.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "The Ohio State University",
+      "nameZh": "俄亥俄州立大学",
+      "state": "OH",
+      "status": "normal",
+      "policySource": "https://oia.osu.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Boston University",
+      "nameZh": "波士顿大学",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.bu.edu/isso/international-students/off-campus-student-employment-training/curricular-practical-training-cpt/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Rutgers University, New Brunswick",
+      "nameZh": "罗格斯大学新布朗斯维克分校",
+      "state": "NJ",
+      "status": "normal",
+      "policySource": "https://global.rutgers.edu/all-alerts",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of Maryland, College Park",
+      "nameZh": "马里兰大学帕克分校",
+      "state": "MD",
+      "status": "normal",
+      "policySource": "https://isss.umd.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of Washington",
+      "nameZh": "华盛顿大学西雅图分校",
+      "state": "WA",
+      "status": "normal",
+      "policySource": "https://iss.washington.edu/duration-of-status/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Lehigh University",
+      "nameZh": "里海大学",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://global.lehigh.edu/oiss",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Northeastern University",
+      "nameZh": "东北大学",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://international.northeastern.edu/ogs/guidance_on_new_dhs_rule/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Purdue University, Main Campus",
+      "nameZh": "普渡大学主校区",
+      "state": "IN",
+      "status": "review",
+      "policySource": "https://www.purdue.edu/gpp/iss/student/f1/employment/cpt.html",
+      "evidence": "一手",
+      "scope": "审批范围收紧（仅限主修学位必修）",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Georgia",
+      "nameZh": "佐治亚大学",
+      "state": "GA",
+      "status": "normal",
+      "policySource": "https://isl.uga.edu/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "University of Rochester",
+      "nameZh": "罗切斯特大学",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.rochester.edu/iso/current-students/working/f-1-cpt/",
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "nameEn": "Case Western Reserve University",
+      "nameZh": "凯斯西储大学",
+      "state": "OH",
+      "status": "normal",
+      "policySource": "https://case.edu/visa/international-students/international-student-employment/f-1-student-employment-and-training",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Florida State University",
+      "nameZh": "佛罗里达州立大学",
+      "state": "FL",
+      "status": "review",
+      "policySource": "https://cge.fsu.edu/federal-immigration-and-state-florida-updates",
+      "evidence": "一手",
+      "scope": "审查加强 / 政策收紧说明",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Texas A&M University",
+      "nameZh": "德州农工大学",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://global.tamu.edu/isss/students/employment/index.html",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Virginia Tech",
+      "nameZh": "弗吉尼亚理工学院",
+      "state": "VA",
+      "status": "normal",
+      "policySource": "https://international.vt.edu/employment/cpt.html",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Wake Forest University",
+      "nameZh": "维克森林大学",
+      "state": "NC",
+      "status": "normal",
+      "policySource": "https://iss.wfu.edu/student-employment/cpt/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "William & Mary",
+      "nameZh": "威廉与玛丽学院",
+      "state": "VA",
+      "status": "normal",
+      "policySource": "https://www.wm.edu/offices/revescenter/issp/visasandimmigration/f1student/employment/cpt/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "University of California, Merced",
+      "nameZh": "加州大学默塞德分校",
+      "state": "CA",
+      "status": "suspend",
+      "policySource": "https://iss.ucmerced.edu/students/current/cpt",
+      "evidence": "一手",
+      "scope": "暂停 CPT 受理（政策复审中）",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Villanova University",
+      "nameZh": "维拉诺瓦大学",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://www1.villanova.edu/university/student-life/intl.html",
+      "evidence": "二手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "George Washington University",
+      "nameZh": "乔治华盛顿大学",
+      "state": "DC",
+      "status": "normal",
+      "policySource": "https://internationalservices.gwu.edu/curricular-practical-training",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "The Pennsylvania State University, University Park",
+      "nameZh": "宾夕法尼亚州立大学",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://global.psu.edu/page/f-1-curricular-practical-training-cpt",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Santa Clara University",
+      "nameZh": "圣塔克拉拉大学",
+      "state": "CA",
+      "status": "suspend",
+      "policySource": "https://www.scu.edu/globalengagement/international-students/employment-for-international-students/cpt/",
+      "evidence": "一手",
+      "scope": "部分暂停（仅受理学位必修，其余搁置）",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Stony Brook University (SUNY)",
+      "nameZh": "纽约州立大学石溪分校",
+      "state": "NY",
+      "status": "review",
+      "policySource": "https://www.stonybrook.edu/visa/",
+      "evidence": "一手",
+      "scope": "审查加强 / 举办专项信息说明会",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "University of Minnesota, Twin Cities",
+      "nameZh": "明尼苏达大学双城分校",
+      "state": "MN",
+      "status": "review",
+      "policySource": "https://isss.umn.edu/fstudents/employment/cpt",
+      "evidence": "一手",
+      "scope": "审查加强 / 全站更新说明",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Michigan State University",
+      "nameZh": "密歇根州立大学",
+      "state": "MI",
+      "status": "normal",
+      "policySource": "https://oiss.isp.msu.edu/immigration1/visa-immigration/status/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "North Carolina State University",
+      "nameZh": "北卡罗来纳州立大学",
+      "state": "NC",
+      "status": "review",
+      "policySource": "https://internationalservices.ncsu.edu/immigrationupdates/",
+      "evidence": "一手",
+      "scope": "审查加强 / 政策监控更新",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Rensselaer Polytechnic Institute",
+      "nameZh": "伦斯勒理工学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://isss.rpi.edu/resources/employment-us",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "University of Massachusetts, Amherst",
+      "nameZh": "马萨诸塞大学阿默斯特分校",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.umass.edu/global-affairs/international-students-scholars/immigration/f1-students/employment/cpt",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "University of Miami",
+      "nameZh": "迈阿密大学",
+      "state": "FL",
+      "status": "review",
+      "policySource": "https://isss.miami.edu/common-procedures/cpt/",
+      "evidence": "一手",
+      "scope": "审查加强 / 持续监控更新",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Brandeis University",
+      "nameZh": "布兰迪斯大学",
+      "state": "MA",
+      "status": "review",
+      "policySource": "https://www.brandeis.edu/isso/employment/curricular-practical-training/",
+      "evidence": "一手",
+      "scope": "审查加强 / 持续监控更新",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Tulane University of Louisiana",
+      "nameZh": "杜兰大学",
+      "state": "LA",
+      "status": "review",
+      "policySource": "https://oiss.tulane.edu/",
+      "evidence": "一手",
+      "scope": "审查加强 / 持续监控更新",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "University of Connecticut",
+      "nameZh": "康涅狄格大学",
+      "state": "CT",
+      "status": "review",
+      "policySource": "https://international.global.uconn.edu/",
+      "evidence": "一手",
+      "scope": "审查加强 / 全站政策评估与沟通",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "University of Pittsburgh",
+      "nameZh": "匹兹堡大学",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://isgs.pitt.edu/f-1-students/practical-training",
+      "evidence": "二手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Binghamton University (SUNY)",
+      "nameZh": "纽约州立大学宾汉姆顿分校",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.binghamton.edu/international/student-scholar-services/employment/f1-curricular-practical-training.html",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Indiana University, Bloomington",
+      "nameZh": "印第安纳大学伯明顿分校",
+      "state": "IN",
+      "status": "review",
+      "policySource": "https://ois.iu.edu/student-employment/work-authorization/f1/curricular.html",
+      "evidence": "一手",
+      "scope": "审查加强 / 政策监控更新",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Clemson University",
+      "nameZh": "克莱姆森大学",
+      "state": "SC",
+      "status": "review",
+      "policySource": "https://www.clemson.edu/campus-life/campus-services/international/immigration-updates.html",
+      "evidence": "一手",
+      "scope": "审查加强 / 政策监控更新",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Rutgers University, Newark",
+      "nameZh": "罗格斯大学纽瓦克分校",
+      "state": "NJ",
+      "status": "normal",
+      "policySource": "https://www.newark.rutgers.edu/academics/office-student-affairs/international-students",
+      "evidence": "二手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Syracuse University",
+      "nameZh": "雪城大学",
+      "state": "NY",
+      "status": "review",
+      "policySource": "https://international.syr.edu/current-students/f-1-students/f-1-employment/curricular-practical-training-cpt/",
+      "evidence": "一手",
+      "scope": "审查加强 / 积极政策支持",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "University at Buffalo (SUNY)",
+      "nameZh": "纽约州立大学布法罗分校",
+      "state": "NY",
+      "status": "review",
+      "policySource": "https://www.buffalo.edu/international-student-services/immigration-visa/f-1-student/curricular-practical-training--cpt-.html",
+      "evidence": "一手",
+      "scope": "审查加强 / 全站更新 + 专项 FAQ",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "University of California, Riverside",
+      "nameZh": "加州大学河滨分校",
+      "state": "CA",
+      "status": "review",
+      "policySource": "https://international.ucr.edu/students/employment-and-taxes",
+      "evidence": "一手",
+      "scope": "审查加强 / 持续政策监控",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Colorado School of Mines",
+      "nameZh": "科罗拉多矿业大学",
+      "state": "CO",
+      "status": "normal",
+      "policySource": "https://www.mines.edu/international-student-services/f-1-students/employment/cpt/",
+      "evidence": "二手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Drexel University",
+      "nameZh": "德雷塞尔大学",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://drexel.edu/scdc/co-op/policies/international-students",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "New Jersey Institute of Technology",
+      "nameZh": "新泽西理工学院",
+      "state": "NJ",
+      "status": "normal",
+      "policySource": "https://www.njit.edu/global/status/employment/off-campus/curricular-practical-training.php",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Stevens Institute of Technology",
+      "nameZh": "史蒂文斯理工学院",
+      "state": "NJ",
+      "status": "normal",
+      "policySource": "https://www.stevens.edu/off-campus-employment/isss-f1-students/cpt-work-authorization",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Pepperdine University",
+      "nameZh": "佩珀代因大学",
+      "state": "CA",
+      "status": "review",
+      "policySource": "https://www.pepperdine.edu/international-students/f-1-students/cpt.htm",
+      "evidence": "一手",
+      "scope": "审查加强 / 政策监控更新",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "University of Illinois Chicago",
+      "nameZh": "伊利诺伊大学芝加哥分校",
+      "state": "IL",
+      "status": "normal",
+      "policySource": "https://ois.uic.edu/immigration/f-1-student/f-1-curricular-practical-training/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Worcester Polytechnic Institute",
+      "nameZh": "伍斯特理工学院",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.wpi.edu/academics/graduate/graduate-student-experience/internships",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Yeshiva University",
+      "nameZh": "叶史瓦大学",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.yu.edu/international/employment",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "American University",
+      "nameZh": "美利坚大学",
+      "state": "DC",
+      "status": "review",
+      "policySource": "https://www.american.edu/student-affairs/isss/curricular-practical-training.cfm",
+      "evidence": "一手",
+      "scope": "审查加强 / 持续政策监控",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Baylor University",
+      "nameZh": "贝勒大学",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://globalengagement.web.baylor.edu/international-student-and-scholar-services/international-students/f-1-student-processes-0",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Howard University",
+      "nameZh": "霍华德大学",
+      "state": "DC",
+      "status": "normal",
+      "policySource": "https://provost.howard.edu/international-engagement/international-student-services/employment",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Marquette University",
+      "nameZh": "马凯特大学",
+      "state": "WI",
+      "status": "normal",
+      "policySource": "https://www.marquette.edu/oie/current-students/curricular-practical-training.php",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Rochester Institute of Technology",
+      "nameZh": "罗切斯特理工学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.rit.edu/iss/curricular-practical-training-cpt",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Southern Methodist University",
+      "nameZh": "南卫理公会大学",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://www.smu.edu/enrollment-services/international/curricularpracticaltraining",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "University of California, Santa Cruz",
+      "nameZh": "加州大学圣克鲁兹分校",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://isss.ucsc.edu/students/current-f-1/employment/cpt.html",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18",
+      "note": "UC 系统成员，官网已发布 DoS 新规公告；需关注 Berkeley/Davis 收紧的系统传导影响。"
+    },
+    {
+      "nameEn": "University of Delaware",
+      "nameZh": "特拉华大学",
+      "state": "DE",
+      "status": "review",
+      "policySource": "https://www.udel.edu/academics/global/isss/students/undergrad-grad-students/employment/",
+      "evidence": "一手",
+      "scope": "审查加强 / 持续政策监控",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "University of South Florida",
+      "nameZh": "南佛罗里达大学",
+      "state": "FL",
+      "status": "review",
+      "policySource": "https://www.usf.edu/world/international-services/employment/off-campus-employment/curricular-practical-training-cpt.aspx",
+      "evidence": "一手",
+      "scope": "审查加强 / 详细 FAQ 发布",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Florida International University",
+      "nameZh": "佛罗里达国际大学",
+      "state": "FL",
+      "status": "normal",
+      "policySource": "https://isss.fiu.edu/international-students/current-f-1-students/f-1-practical-training/curricular-practical-training/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Fordham University",
+      "nameZh": "福特汉姆大学",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.fordham.edu/academics/academic-resources/international-services/students/current-students/f-1-students/working-legally-in-the-us/curricular-practical-training/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Rutgers University, Camden",
+      "nameZh": "罗格斯大学卡姆登分校",
+      "state": "NJ",
+      "status": "normal",
+      "policySource": "https://international.camden.rutgers.edu/curricular-practical-training/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "Texas Christian University",
+      "nameZh": "德克萨斯基督教大学",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://internationalservices.tcu.edu/curricular-practical-training",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "nameEn": "University of Colorado Boulder",
+      "nameZh": "科罗拉多大学博尔德分校",
+      "state": "CO",
+      "status": "suspend",
+      "policySource": "https://www.colorado.edu/isss/students/current-students/f-1-student-overview/curricular-practical-training-cpt",
+      "evidence": "一手",
+      "scope": "暂停非必修专业的 CPT 审批",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Utah",
+      "nameZh": "犹他大学",
+      "state": "UT",
+      "status": "normal",
+      "policySource": "https://isss.utah.edu/f-1-visa-program/employment/curricular-practical-training/index.php",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Iowa",
+      "nameZh": "爱荷华大学",
+      "state": "IA",
+      "status": "normal",
+      "policySource": "https://international.uiowa.edu/isss/current-students/f-1-students/CPT",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Temple University",
+      "nameZh": "天普大学",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://global.temple.edu/isss/hosting-departments/information-departments/hiring-foreign-nationals-temple-university/practical-training-f%E2%80%901-and-j-1-students",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Arizona",
+      "nameZh": "亚利桑那大学",
+      "state": "AZ",
+      "status": "normal",
+      "policySource": "https://international.arizona.edu/international-students/cpt",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Arizona State University",
+      "nameZh": "亚利桑那州立大学",
+      "state": "AZ",
+      "status": "normal",
+      "policySource": "https://issc.asu.edu/f-1j-1-students/employment/f1-cpt",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Auburn University",
+      "nameZh": "奥本大学",
+      "state": "AL",
+      "status": "normal",
+      "policySource": "https://global.auburn.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Tennessee, Knoxville",
+      "nameZh": "田纳西大学诺克斯维尔分校",
+      "state": "TN",
+      "status": "normal",
+      "policySource": "https://isss.utk.edu/portal/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Oregon",
+      "nameZh": "俄勒冈大学",
+      "state": "OR",
+      "status": "normal",
+      "policySource": "https://isss.uoregon.edu/curricular-practical-training-cpt",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Gonzaga University",
+      "nameZh": "冈萨加大学",
+      "state": "WA",
+      "status": "normal",
+      "policySource": "https://isss.gonzaga.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Loyola Marymount University",
+      "nameZh": "洛约拉马利蒙特大学",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://international.lmu.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Brigham Young University, Provo",
+      "nameZh": "杨百翰大学",
+      "state": "UT",
+      "status": "normal",
+      "policySource": "https://iss.byu.edu/cpt",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "George Mason University",
+      "nameZh": "乔治梅森大学",
+      "state": "VA",
+      "status": "normal",
+      "policySource": "https://global.gmu.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Saint Louis University",
+      "nameZh": "圣路易斯大学",
+      "state": "MO",
+      "status": "normal",
+      "policySource": "https://www.slu.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of South Carolina",
+      "nameZh": "南卡罗来纳大学",
+      "state": "SC",
+      "status": "normal",
+      "policySource": "https://sc.edu/about/offices_and_divisions/international_student_and_scholar_support/iss/immigration/student-employment/off-campus-employment/f-1-employment-curricular-practical-training/index.php",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Vermont",
+      "nameZh": "佛蒙特大学",
+      "state": "VT",
+      "status": "normal",
+      "policySource": "https://www.uvm.edu/global",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Iowa State University",
+      "nameZh": "爱荷华州立大学",
+      "state": "IA",
+      "status": "normal",
+      "policySource": "https://isso.dso.iastate.edu/students/j-1-students/curricular-practical-training",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Kansas",
+      "nameZh": "堪萨斯大学",
+      "state": "KS",
+      "status": "normal",
+      "policySource": "https://iss.ku.edu/f-1-cpt-curricular-practical-training",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Missouri",
+      "nameZh": "密苏里大学",
+      "state": "MO",
+      "status": "normal",
+      "policySource": "https://international.missouri.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Oklahoma",
+      "nameZh": "俄克拉荷马大学",
+      "state": "OK",
+      "status": "normal",
+      "policySource": "https://www.ou.edu/cas/international-studies",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Texas at Dallas",
+      "nameZh": "德克萨斯大学达拉斯分校",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://isso.utdallas.edu/employment-and-internships/is-employment/cpt/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Kentucky",
+      "nameZh": "肯塔基大学",
+      "state": "KY",
+      "status": "normal",
+      "policySource": "https://international.uky.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Denver",
+      "nameZh": "丹佛大学",
+      "state": "CO",
+      "status": "normal",
+      "policySource": "https://isss.du.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of San Diego",
+      "nameZh": "圣地亚哥大学",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.sandiego.edu/international/oiss/f-1/career-readiness-cpt-option.php",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Dayton",
+      "nameZh": "戴顿大学",
+      "state": "OH",
+      "status": "normal",
+      "policySource": "https://udayton.edu/centers/global-intercultural-affairs/index.php",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "San Diego State University",
+      "nameZh": "圣地亚哥州立大学",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.sdsu.edu/international-student-center/employment-in-the-us/cpt",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Central Florida",
+      "nameZh": "中佛罗里达大学",
+      "state": "FL",
+      "status": "normal",
+      "policySource": "https://global.ucf.edu/international-students-scholars-and-professionals/employment/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Colorado State University",
+      "nameZh": "科罗拉多州立大学",
+      "state": "CO",
+      "status": "normal",
+      "policySource": "https://international.colostate.edu/isss/resources/forms-directory/curricular-practical-training/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Cincinnati",
+      "nameZh": "辛辛那提大学",
+      "state": "OH",
+      "status": "normal",
+      "policySource": "https://www.international.uc.edu/students/co-op.html",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of New Hampshire",
+      "nameZh": "新罕布什尔大学",
+      "state": "NH",
+      "status": "normal",
+      "policySource": "https://www.unh.edu/global/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Tulsa",
+      "nameZh": "塔尔萨大学",
+      "state": "OK",
+      "status": "normal",
+      "policySource": "https://utulsa.edu/academics/global-engagement/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Oregon State University",
+      "nameZh": "俄勒冈州立大学",
+      "state": "OR",
+      "status": "normal",
+      "policySource": "https://internationalservices.oregonstate.edu/students/working-here/curricular-practical-training",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Nebraska, Lincoln",
+      "nameZh": "内布拉斯加大学林肯分校",
+      "state": "NE",
+      "status": "normal",
+      "policySource": "https://global.unl.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Alabama",
+      "nameZh": "阿拉巴马大学",
+      "state": "AL",
+      "status": "normal",
+      "policySource": "https://oie.ua.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Alabama at Birmingham",
+      "nameZh": "阿拉巴马大学伯明翰分校",
+      "state": "AL",
+      "status": "normal",
+      "policySource": "https://www.uab.edu/global/about/programs-services/isss",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Clark University",
+      "nameZh": "克拉克大学",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.clarku.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Houston",
+      "nameZh": "休斯顿大学",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://www.uh.edu/human-resources/employees/foreign-nationals/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Miami University, Oxford",
+      "nameZh": "迈阿密大学牛津分校",
+      "state": "OH",
+      "status": "normal",
+      "policySource": "https://miamioh.edu/global-initiatives/international-student-scholar-services/visa-immigration/employment-work-authorization/curricular-practical-training.html",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Maryland, Baltimore County",
+      "nameZh": "马里兰大学巴尔的摩郡分校",
+      "state": "MD",
+      "status": "normal",
+      "policySource": "https://isss.umbc.edu/international-students-f-1/current-students-employment/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Elon University",
+      "nameZh": "依隆大学",
+      "state": "NC",
+      "status": "normal",
+      "policySource": "https://www.elon.edu/u/academics/global-education-center/international-community/intl-student-employment/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "The New School",
+      "nameZh": "新学院大学",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.newschool.edu/international-students-scholars/employment/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of the Pacific",
+      "nameZh": "太平洋大学",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.pacific.edu/admission/graduate/international",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Chapman University",
+      "nameZh": "查普曼大学",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.chapman.edu/page-not-found.aspx",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Creighton University",
+      "nameZh": "克瑞顿大学",
+      "state": "NE",
+      "status": "normal",
+      "policySource": "https://www.creighton.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Duquesne University",
+      "nameZh": "杜肯大学",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://www.duq.edu/admission-and-aid/how-to-apply/international/index.php?utm_source=duq&utm_medium=redirect&utm_campaign=international",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "James Madison University",
+      "nameZh": "詹姆斯麦迪逊大学",
+      "state": "VA",
+      "status": "normal",
+      "policySource": "https://www.jmu.edu/global/isss/student-immigration/cpt.shtml",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Seton Hall University",
+      "nameZh": "西东大学",
+      "state": "NJ",
+      "status": "normal",
+      "policySource": "https://www.shu.edu/diplomacy/webinar?utm_source=short_url&utm_medium=kiosk&utm_campaign=dipl_unglobalqr",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University at Albany (SUNY)",
+      "nameZh": "纽约州立大学奥尔巴尼分校",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.albany.edu/international-education",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Loyola University Chicago",
+      "nameZh": "洛约拉大学芝加哥分校",
+      "state": "IL",
+      "status": "normal",
+      "policySource": "https://isss.luc.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "DePaul University",
+      "nameZh": "德保罗大学",
+      "state": "IL",
+      "status": "normal",
+      "policySource": "https://offices.depaul.edu/global-engagement/student-resources/student-services/Pages/default.aspx",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Hofstra University",
+      "nameZh": "霍夫斯特拉大学",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.hofstra.edu/admission/international/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Illinois Institute of Technology",
+      "nameZh": "伊利诺伊理工大学",
+      "state": "IL",
+      "status": "normal",
+      "policySource": "https://isss.iit.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Clarkson University",
+      "nameZh": "克拉克森大学",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.clarkson.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Michigan Technological University",
+      "nameZh": "密歇根理工大学",
+      "state": "MI",
+      "status": "normal",
+      "policySource": "https://www.mtu.edu/international/newly-admitted/resources/employment/cpt/index.html",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Missouri University of Science & Technology",
+      "nameZh": "密苏里科技大学",
+      "state": "MO",
+      "status": "normal",
+      "policySource": "https://international.mst.edu/employment/f-1/cpt/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Rhode Island",
+      "nameZh": "罗德岛大学",
+      "state": "RI",
+      "status": "normal",
+      "policySource": "https://web.uri.edu/global/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Texas Tech University",
+      "nameZh": "德州理工大学",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://www.ttu.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Virginia Commonwealth University",
+      "nameZh": "弗吉尼亚联邦大学",
+      "state": "VA",
+      "status": "normal",
+      "policySource": "https://global.vcu.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Washington State University",
+      "nameZh": "华盛顿州立大学",
+      "state": "WA",
+      "status": "normal",
+      "policySource": "https://www.wsu.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Ohio University",
+      "nameZh": "俄亥俄大学",
+      "state": "OH",
+      "status": "normal",
+      "policySource": "https://www.ohio.edu/admissions/international",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Mississippi",
+      "nameZh": "密西西比大学",
+      "state": "MS",
+      "status": "normal",
+      "policySource": "https://isss.olemiss.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of St. Thomas (MN)",
+      "nameZh": "圣托马斯大学",
+      "state": "MN",
+      "status": "normal",
+      "policySource": "https://www.stthomas.edu/admissions/international/index.html",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Hawaii at Manoa",
+      "nameZh": "夏威夷大学马诺阿分校",
+      "state": "HI",
+      "status": "normal",
+      "policySource": "https://www.hawaii.edu/offices/vp-academic-strategy/international-initiatives/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Arkansas",
+      "nameZh": "阿肯色大学",
+      "state": "AR",
+      "status": "normal",
+      "policySource": "https://international-students.uark.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Louisville",
+      "nameZh": "路易斯维尔大学",
+      "state": "KY",
+      "status": "normal",
+      "policySource": "https://louisville.edu/international/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Mississippi State University",
+      "nameZh": "密西西比州立大学",
+      "state": "MS",
+      "status": "normal",
+      "policySource": "https://www.international.msstate.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Massachusetts Lowell",
+      "nameZh": "马萨诸塞大学洛厄尔分校",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.uml.edu/engineering/experiential-learning/doctoral-cpt.aspx",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "St. John's University",
+      "nameZh": "圣约翰大学",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://iss.stjohns.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Louisiana State University",
+      "nameZh": "路易斯安那州立大学",
+      "state": "LA",
+      "status": "normal",
+      "policySource": "https://itservice.lsu.edu/TDClient/62/intlservices/KB/Category/322/Curricular-Practical-Training",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Florida A&M University",
+      "nameZh": "佛罗里达农工大学",
+      "state": "FL",
+      "status": "normal",
+      "policySource": "https://www.famu.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of San Francisco",
+      "nameZh": "旧金山大学",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.usfca.edu/life-at-usf/campus-experience/student-support/international-student-scholar-services",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Kansas State University",
+      "nameZh": "堪萨斯州立大学",
+      "state": "KS",
+      "status": "normal",
+      "policySource": "https://online.k-state.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Oklahoma State University",
+      "nameZh": "俄克拉荷马州立大学",
+      "state": "OK",
+      "status": "normal",
+      "policySource": "https://www.okstate.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Idaho",
+      "nameZh": "爱达荷大学",
+      "state": "ID",
+      "status": "normal",
+      "policySource": "https://www.uidaho.edu/international",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of New Mexico",
+      "nameZh": "新墨西哥大学",
+      "state": "NM",
+      "status": "normal",
+      "policySource": "https://isss.unm.edu/students/work/work-and-rules.html",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Massachusetts Boston",
+      "nameZh": "马萨诸塞大学波士顿分校",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.umb.edu/academics/program-finder/global-governance-human-security-phd/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Catholic University of America",
+      "nameZh": "美国天主教大学",
+      "state": "DC",
+      "status": "normal",
+      "policySource": "https://global.catholic.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of North Carolina at Charlotte",
+      "nameZh": "北卡罗来纳大学夏洛特分校",
+      "state": "NC",
+      "status": "normal",
+      "policySource": "https://isso.charlotte.edu/programs-workshops/workshops/cpt/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Mercer University",
+      "nameZh": "默瑟大学",
+      "state": "GA",
+      "status": "normal",
+      "policySource": "https://globalengagement.mercer.edu/global-pathways-and-immigration/working-as-an-international-student/curricular-practical-training-cpt/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Seattle University",
+      "nameZh": "西雅图大学",
+      "state": "WA",
+      "status": "normal",
+      "policySource": "https://www.seattleu.edu/admissions-aid/international-admissions/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Samford University",
+      "nameZh": "桑福德大学",
+      "state": "AL",
+      "status": "normal",
+      "policySource": "https://www.samford.edu/global-engagement/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Butler University",
+      "nameZh": "巴特勒大学",
+      "state": "IN",
+      "status": "normal",
+      "policySource": "https://www.butler.edu/admission-aid/international/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Fairfield University",
+      "nameZh": "费尔菲尔德大学",
+      "state": "CT",
+      "status": "normal",
+      "policySource": "https://www.fairfield.edu/academics/experiential-learning/global-fairfield/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Maine",
+      "nameZh": "缅因大学",
+      "state": "ME",
+      "status": "normal",
+      "policySource": "https://www.maine.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Quinnipiac University",
+      "nameZh": "昆尼皮亚克大学",
+      "state": "CT",
+      "status": "normal",
+      "policySource": "https://international.qu.edu/employment/curricular-practical-training-cpt/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "West Virginia University",
+      "nameZh": "西弗吉尼亚大学",
+      "state": "WV",
+      "status": "normal",
+      "policySource": "https://isss.wvu.edu/students-services/unpaid-vs-paid-work",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Wyoming",
+      "nameZh": "怀俄明大学",
+      "state": "WY",
+      "status": "normal",
+      "policySource": "https://international.uwyo.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Georgia State University",
+      "nameZh": "佐治亚州立大学",
+      "state": "GA",
+      "status": "normal",
+      "policySource": "https://isss.gsu.edu/current-students/f-1-students/f-1-employment/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of North Carolina Wilmington",
+      "nameZh": "北卡罗来纳大学威尔明顿分校",
+      "state": "NC",
+      "status": "normal",
+      "policySource": "https://www.uncw.edu/seahawk-life/support-success/international/?utm_source=international&utm_medium=301&utm_id=REDIR1",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Willamette University",
+      "nameZh": "威拉米特大学",
+      "state": "OR",
+      "status": "normal",
+      "policySource": "https://www.willamette.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Xavier University",
+      "nameZh": "泽维尔大学",
+      "state": "OH",
+      "status": "normal",
+      "policySource": "https://www.xavier.edu/international/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "SUNY College of Environmental Science and Forestry",
+      "nameZh": "纽约州立大学环境科学与林业学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.esf.edu/international-education/current-students/cpt.php",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Wayne State University",
+      "nameZh": "韦恩州立大学",
+      "state": "MI",
+      "status": "normal",
+      "policySource": "https://oip.wayne.edu/oiss",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Colorado Denver",
+      "nameZh": "科罗拉多大学丹佛分校",
+      "state": "CO",
+      "status": "normal",
+      "policySource": "https://www.ucdenver.edu/offices/international-affairs/newsroom/articles/detail/taking-full-advantage-of-professional-development-cpt-opt-stem-opt",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Pace University",
+      "nameZh": "佩斯大学",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.pace.edu/international",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "East Carolina University",
+      "nameZh": "东卡罗来纳大学",
+      "state": "NC",
+      "status": "normal",
+      "policySource": "https://www.ecu.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of North Carolina at Greensboro",
+      "nameZh": "北卡罗来纳大学格林斯博罗分校",
+      "state": "NC",
+      "status": "normal",
+      "policySource": "https://isss.uncg.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Florida Atlantic University",
+      "nameZh": "佛罗里达大西洋大学",
+      "state": "FL",
+      "status": "normal",
+      "policySource": "https://iss.fau.edu/istart/controllers/start/StartEngine.cfm",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Florida Institute of Technology",
+      "nameZh": "佛罗里达理工学院",
+      "state": "FL",
+      "status": "normal",
+      "policySource": "https://www.fit.edu/international-student-and-scholar-services/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Stetson University",
+      "nameZh": "斯泰森大学",
+      "state": "FL",
+      "status": "normal",
+      "policySource": "https://www.stetson.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Alabama in Huntsville",
+      "nameZh": "阿拉巴马大学亨茨维尔分校",
+      "state": "AL",
+      "status": "normal",
+      "policySource": "https://www.uah.edu/isss/students/student-employment",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Belmont University",
+      "nameZh": "贝尔蒙特大学",
+      "state": "TN",
+      "status": "normal",
+      "policySource": "https://www.belmont.edu/admissions/international/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Texas at Arlington",
+      "nameZh": "德克萨斯大学阿灵顿分校",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://www.uta.edu/admissions/international",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Texas at San Antonio",
+      "nameZh": "德克萨斯大学圣安东尼奥分校",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://international.utsa.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Nevada, Reno",
+      "nameZh": "内华达大学里诺分校",
+      "state": "NV",
+      "status": "normal",
+      "policySource": "https://www.unr.edu/oiss/current-students/f-1/work-authorization/curricular-practical-training",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Nevada, Las Vegas",
+      "nameZh": "内华达大学拉斯维加斯分校",
+      "state": "NV",
+      "status": "normal",
+      "policySource": "https://www.unlv.edu/international-student-scholar-compliance",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Rowan University",
+      "nameZh": "罗文大学",
+      "state": "NJ",
+      "status": "normal",
+      "policySource": "https://global.rowan.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Thomas Jefferson University",
+      "nameZh": "托马斯杰斐逊大学",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://isss.jefferson.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Saint Joseph's University",
+      "nameZh": "圣约瑟夫大学",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://www.sju.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Illinois State University",
+      "nameZh": "伊利诺伊州立大学",
+      "state": "IL",
+      "status": "normal",
+      "policySource": "https://www.ilstu.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Wisconsin-Milwaukee",
+      "nameZh": "威斯康星大学密尔沃基分校",
+      "state": "WI",
+      "status": "normal",
+      "policySource": "https://www.uwm.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Kent State University",
+      "nameZh": "肯特州立大学",
+      "state": "OH",
+      "status": "normal",
+      "policySource": "https://isss.kent.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Missouri-Kansas City",
+      "nameZh": "密苏里大学堪萨斯城分校",
+      "state": "MO",
+      "status": "normal",
+      "policySource": "https://www.umkc.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Montana State University",
+      "nameZh": "蒙大拿州立大学",
+      "state": "MT",
+      "status": "normal",
+      "policySource": "https://www.montana.edu/international/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "New Mexico State University",
+      "nameZh": "新墨西哥州立大学",
+      "state": "NM",
+      "status": "normal",
+      "policySource": "https://isss.nmsu.edu/current-students/cpt.html",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Nova Southeastern University",
+      "nameZh": "诺瓦东南大学",
+      "state": "FL",
+      "status": "normal",
+      "policySource": "https://www.nova.edu/international-affairs/employment/curricular-practical-training.html",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Memphis",
+      "nameZh": "孟菲斯大学",
+      "state": "TN",
+      "status": "normal",
+      "policySource": "https://www.memphis.edu/iss-sandbox/current-students-employment/cpt.php",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of North Texas",
+      "nameZh": "北德克萨斯大学",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://international.unt.edu/international-students/employment-taxes/f-1-curricular-practical-training.html",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Texas at El Paso",
+      "nameZh": "德克萨斯大学埃尔帕索分校",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://www.utep.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Wichita State University",
+      "nameZh": "威奇托州立大学",
+      "state": "KS",
+      "status": "normal",
+      "policySource": "https://www.wichita.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Utah State University",
+      "nameZh": "犹他州立大学",
+      "state": "UT",
+      "status": "normal",
+      "policySource": "https://isss.usu.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Northern Arizona University",
+      "nameZh": "北亚利桑那大学",
+      "state": "AZ",
+      "status": "normal",
+      "policySource": "https://nau.edu/center-international-education/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Old Dominion University",
+      "nameZh": "欧道明大学",
+      "state": "VA",
+      "status": "normal",
+      "policySource": "https://online.odu.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Montclair State University",
+      "nameZh": "蒙特克莱尔州立大学",
+      "state": "NJ",
+      "status": "normal",
+      "policySource": "https://inside.montclair.edu/resources/global-engagement-office/f-1-student-employment/curricular-practical-training-cpt",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Marist University",
+      "nameZh": "玛丽斯特大学",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.marist.edu/study-abroad",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Ball State University",
+      "nameZh": "波尔州立大学",
+      "state": "IN",
+      "status": "normal",
+      "policySource": "https://www.bsu.edu/admissions/international",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Northern Illinois University",
+      "nameZh": "北伊利诺伊大学",
+      "state": "IL",
+      "status": "normal",
+      "policySource": "https://www.niu.edu/international/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Southern Illinois University Carbondale",
+      "nameZh": "南伊利诺伊大学卡本代尔分校",
+      "state": "IL",
+      "status": "normal",
+      "policySource": "https://siu.edu/international/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Boise State University",
+      "nameZh": "博伊西州立大学",
+      "state": "ID",
+      "status": "normal",
+      "policySource": "https://www.boisestate.edu/global-international/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Massachusetts Dartmouth",
+      "nameZh": "马萨诸塞大学达特茅斯分校",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.umassd.edu/international/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "CUNY City College",
+      "nameZh": "纽约城市学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.ccny.cuny.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Texas State University",
+      "nameZh": "德克萨斯州立大学",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://www.txstate.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Abilene Christian University",
+      "nameZh": "阿比林基督教大学",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://acu.edu/admissions-aid/international/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Bowling Green State University",
+      "nameZh": "博林格林州立大学",
+      "state": "OH",
+      "status": "normal",
+      "policySource": "https://www.bgsu.edu/international-programs-and-partnerships.html",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Toledo",
+      "nameZh": "托莱多大学",
+      "state": "OH",
+      "status": "normal",
+      "policySource": "https://www.utoledo.edu/international",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "San Jose State University",
+      "nameZh": "圣何塞州立大学",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.sjsu.edu/ae/programs/msae/cptandoptresources.php",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "California State University, Long Beach",
+      "nameZh": "加州州立大学长滩分校",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.csulb.edu/international/current-students/curricular-practical-training",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "California State University, Fullerton",
+      "nameZh": "加州州立大学富勒顿分校",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://international.fullerton.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Morgan State University",
+      "nameZh": "摩根州立大学",
+      "state": "MD",
+      "status": "normal",
+      "policySource": "https://www.morgan.edu/internationalaffairs",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "North Dakota State University",
+      "nameZh": "北达科他州立大学",
+      "state": "ND",
+      "status": "normal",
+      "policySource": "https://www.ndsu.edu/international",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of North Dakota",
+      "nameZh": "北达科他大学",
+      "state": "ND",
+      "status": "normal",
+      "policySource": "https://und.edu/academics/international-center/international-student-scholar-services/cpt.html",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "South Dakota State University",
+      "nameZh": "南达科他州立大学",
+      "state": "SD",
+      "status": "normal",
+      "policySource": "https://www.sdstate.edu/international-student-scholar-engagement",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Montana",
+      "nameZh": "蒙大拿大学",
+      "state": "MT",
+      "status": "normal",
+      "policySource": "https://www.umt.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Portland State University",
+      "nameZh": "波特兰州立大学",
+      "state": "OR",
+      "status": "normal",
+      "policySource": "https://www.pdx.edu/admissions/international",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Western Michigan University",
+      "nameZh": "西密歇根大学",
+      "state": "MI",
+      "status": "normal",
+      "policySource": "https://wmich.edu/international",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Towson University",
+      "nameZh": "陶森大学",
+      "state": "MD",
+      "status": "normal",
+      "policySource": "https://www.towson.edu/academics/international/?utm_source=redirect&utm_medium=print&utm_content=international",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Liberty University",
+      "nameZh": "利伯缇大学",
+      "state": "VA",
+      "status": "normal",
+      "policySource": "https://www.liberty.edu/residential/international/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Kennesaw State University",
+      "nameZh": "肯尼索州立大学",
+      "state": "GA",
+      "status": "normal",
+      "policySource": "https://campus.kennesaw.edu/current-students/academics/global-education/international-student-scholar-services/f-1/curricular-practical-training.php",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Louisiana Tech University",
+      "nameZh": "路易斯安那理工大学",
+      "state": "LA",
+      "status": "normal",
+      "policySource": "https://www.latech.edu/student-life/international-affairs/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Louisiana at Lafayette",
+      "nameZh": "路易斯安那大学拉法叶分校",
+      "state": "LA",
+      "status": "normal",
+      "policySource": "https://it.louisiana.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of Alaska Fairbanks",
+      "nameZh": "阿拉斯加大学费尔班克斯分校",
+      "state": "AK",
+      "status": "normal",
+      "policySource": "https://www.alaska.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Sacred Heart University",
+      "nameZh": "圣心大学",
+      "state": "CT",
+      "status": "normal",
+      "policySource": "https://iss.sacredheart.edu/WebAdvisor.aspx?ReturnUrl=%2f",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Marshall University",
+      "nameZh": "马歇尔大学",
+      "state": "WV",
+      "status": "normal",
+      "policySource": "https://www.marshall.edu/international/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Hampton University",
+      "nameZh": "汉普顿大学",
+      "state": "VA",
+      "status": "normal",
+      "policySource": "https://home.hamptonu.edu/online/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "North Carolina A&T State University",
+      "nameZh": "北卡罗来纳农工州立大学",
+      "state": "NC",
+      "status": "normal",
+      "policySource": "https://www.ncat.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Tuskegee University",
+      "nameZh": "塔斯基吉大学",
+      "state": "AL",
+      "status": "normal",
+      "policySource": "https://www.tuskegee.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of the Incarnate Word",
+      "nameZh": "化身圣言大学",
+      "state": "TX",
+      "status": "normal",
+      "policySource": "https://global.uiw.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Adelphi University",
+      "nameZh": "艾德菲大学",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.adelphi.edu/international-services/employment/cpt/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "University of La Verne",
+      "nameZh": "拉文大学",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.laverne.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Azusa Pacific University",
+      "nameZh": "阿兹塞太平洋大学",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.apu.edu/international/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Biola University",
+      "nameZh": "拜欧拉大学",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.biola.edu/",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "California State University, Fresno",
+      "nameZh": "加州州立大学弗雷斯诺分校",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://cge.fresnostate.edu/international/current/employment/cpt.html",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "San Francisco State University",
+      "nameZh": "旧金山州立大学",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://international.sfsu.edu/cpt",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "nameEn": "Williams College",
+      "nameZh": "威廉姆斯学院",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.williams.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Amherst College",
+      "nameZh": "阿默斯特学院",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.amherst.edu/offices/immigration-services/international-student-resources/employment-taxes/off-campus-employment/curricular-practical-training-cpt-",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Swarthmore College",
+      "nameZh": "斯沃斯莫尔学院",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://www.swarthmore.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Pomona College",
+      "nameZh": "波莫纳学院",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.pomona.edu/international-student-scholar-services/employment-us/curricular-practical-training",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Wellesley College",
+      "nameZh": "韦尔斯利学院",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.wellesley.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Bowdoin College",
+      "nameZh": "鲍登学院",
+      "state": "ME",
+      "status": "normal",
+      "policySource": "https://www.bowdoin.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Carleton College",
+      "nameZh": "卡尔顿学院",
+      "state": "MN",
+      "status": "normal",
+      "policySource": "https://www.carleton.edu/international/employment/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Claremont McKenna College",
+      "nameZh": "克莱蒙特·麦肯纳学院",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.cmc.edu/student-life/international-student-services/current-students/cpt",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Middlebury College",
+      "nameZh": "明德学院",
+      "state": "VT",
+      "status": "normal",
+      "policySource": "https://www.middlebury.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Wesleyan University",
+      "nameZh": "卫斯理安大学",
+      "state": "CT",
+      "status": "normal",
+      "policySource": "https://www.wesleyan.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Grinnell College",
+      "nameZh": "格林内尔学院",
+      "state": "IA",
+      "status": "normal",
+      "policySource": "https://www.grinnell.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Hamilton College",
+      "nameZh": "汉密尔顿学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.hamilton.edu/offices/international-student-services/employment-cpt",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Haverford College",
+      "nameZh": "哈弗福德学院",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://www.haverford.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Barnard College",
+      "nameZh": "巴纳德学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.barnard.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Colgate University",
+      "nameZh": "科尔盖特大学",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.colgate.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Davidson College",
+      "nameZh": "戴维森学院",
+      "state": "NC",
+      "status": "normal",
+      "policySource": "https://www.davidson.edu/offices-and-services/international-student-engagement",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Smith College",
+      "nameZh": "史密斯学院",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.smith.edu/your-campus/offices-services/international-students-scholars/current-students/working-us/curricular",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Vassar College",
+      "nameZh": "瓦萨学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.vassar.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Washington and Lee University",
+      "nameZh": "华盛顿与李大学",
+      "state": "VA",
+      "status": "normal",
+      "policySource": "https://www.wlu.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Colby College",
+      "nameZh": "科尔比学院",
+      "state": "ME",
+      "status": "normal",
+      "policySource": "https://www.colby.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Bates College",
+      "nameZh": "贝茨学院",
+      "state": "ME",
+      "status": "normal",
+      "policySource": "https://www.bates.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Harvey Mudd College",
+      "nameZh": "哈维·穆德学院",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.hmc.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Macalester College",
+      "nameZh": "麦卡莱斯特学院",
+      "state": "MN",
+      "status": "normal",
+      "policySource": "https://www.macalester.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Bryn Mawr College",
+      "nameZh": "布林莫尔学院",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://www.brynmawr.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Oberlin College",
+      "nameZh": "欧柏林学院",
+      "state": "OH",
+      "status": "normal",
+      "policySource": "https://www.oberlin.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Scripps College",
+      "nameZh": "斯克利普斯学院",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.scrippscollege.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Pitzer College",
+      "nameZh": "皮策学院",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.pitzer.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Occidental College",
+      "nameZh": "西方学院",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.oxy.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Mount Holyoke College",
+      "nameZh": "曼荷莲学院",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.mtholyoke.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Bucknell University",
+      "nameZh": "巴克内尔大学",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://www.bucknell.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Lafayette College",
+      "nameZh": "拉法耶特学院",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://www.lafayette.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Franklin & Marshall College",
+      "nameZh": "富兰克林与马歇尔学院",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://www.fandm.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Kenyon College",
+      "nameZh": "凯尼恩学院",
+      "state": "OH",
+      "status": "normal",
+      "policySource": "https://www.kenyon.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Trinity College (CT)",
+      "nameZh": "三一学院",
+      "state": "CT",
+      "status": "normal",
+      "policySource": "https://www.trincoll.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Union College",
+      "nameZh": "联合学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.union.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Dickinson College",
+      "nameZh": "迪金森学院",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://www.dickinson.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Skidmore College",
+      "nameZh": "斯基德莫尔学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.skidmore.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Whitman College",
+      "nameZh": "惠特曼学院",
+      "state": "WA",
+      "status": "normal",
+      "policySource": "https://www.whitman.edu/international-student-and-scholar-services/current-international-students/employment-options",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Reed College",
+      "nameZh": "里德学院",
+      "state": "OR",
+      "status": "normal",
+      "policySource": "https://www.reed.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Colorado College",
+      "nameZh": "科罗拉多学院",
+      "state": "CO",
+      "status": "normal",
+      "policySource": "https://www.coloradocollege.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Connecticut College",
+      "nameZh": "康涅狄格学院",
+      "state": "CT",
+      "status": "normal",
+      "policySource": "https://www.conncoll.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "St. Olaf College",
+      "nameZh": "圣奥拉夫学院",
+      "state": "MN",
+      "status": "normal",
+      "policySource": "https://www.stolaf.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Denison University",
+      "nameZh": "丹尼森大学",
+      "state": "OH",
+      "status": "normal",
+      "policySource": "https://www.denison.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "University of Richmond",
+      "nameZh": "里士满大学",
+      "state": "VA",
+      "status": "normal",
+      "policySource": "https://global.richmond.edu/international-students/stay/employment/index.html",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Bard College",
+      "nameZh": "巴德学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.bard.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Sarah Lawrence College",
+      "nameZh": "莎拉·劳伦斯学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.sarahlawrence.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Gettysburg College",
+      "nameZh": "葛底斯堡学院",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://www.gettysburg.edu/offices/international-student-services/current-students/cpt",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "DePauw University",
+      "nameZh": "德堡大学",
+      "state": "IN",
+      "status": "normal",
+      "policySource": "https://www.depauw.edu/academics/centers/cdi/internationalstudents/employment/f-1-cpt/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Rhode Island School of Design (RISD)",
+      "nameZh": "罗德岛设计学院",
+      "state": "RI",
+      "status": "normal",
+      "policySource": "https://issa.risd.edu/employment/f1-off-campus/cpt",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Pratt Institute",
+      "nameZh": "普瑞特艺术学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.pratt.edu/administrative-departments/office-of-the-provost/office-of-international-affairs/practical-training-and-employment/curricular-practical-training-cpt/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "School of the Art Institute of Chicago (SAIC)",
+      "nameZh": "芝加哥艺术学院",
+      "state": "IL",
+      "status": "normal",
+      "policySource": "https://www.saic.edu/international-affairs",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "California Institute of the Arts (CalArts)",
+      "nameZh": "加州艺术学院",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.calarts.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "ArtCenter College of Design",
+      "nameZh": "艺术中心设计学院",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.artcenter.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Savannah College of Art and Design (SCAD)",
+      "nameZh": "萨凡纳艺术与设计学院",
+      "state": "GA",
+      "status": "normal",
+      "policySource": "https://www.scad.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Maryland Institute College of Art (MICA)",
+      "nameZh": "马里兰艺术学院",
+      "state": "MD",
+      "status": "normal",
+      "policySource": "https://www.mica.edu/academics/global-education-office/iss/employment/cpt/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "California College of the Arts (CCA)",
+      "nameZh": "加利福尼亚艺术学院",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.cca.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Fashion Institute of Technology (FIT)",
+      "nameZh": "纽约时装学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.fitnyc.edu/life-at-fit/student-support/iss/f1-employment.php",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "School of Visual Arts (SVA)",
+      "nameZh": "纽约视觉艺术学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://sva.edu/life-at-sva/international-students",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Cranbrook Academy of Art",
+      "nameZh": "克兰布鲁克艺术学院",
+      "state": "MI",
+      "status": "normal",
+      "policySource": "https://www.cranbrookart.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Otis College of Art and Design",
+      "nameZh": "奥蒂斯艺术与设计学院",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.otis.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Ringling College of Art and Design",
+      "nameZh": "瑞格林艺术与设计学院",
+      "state": "FL",
+      "status": "normal",
+      "policySource": "https://www.ringling.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "The Cooper Union",
+      "nameZh": "库伯联盟学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://cooper.edu/admissions/international/student-employment",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Massachusetts College of Art and Design (MassArt)",
+      "nameZh": "马萨诸塞艺术与设计学院",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.massart.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Academy of Art University",
+      "nameZh": "旧金山艺术大学",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.academyart.edu/admissions/international/international-student-resources/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "The Juilliard School",
+      "nameZh": "茱莉亚学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.juilliard.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Berklee College of Music",
+      "nameZh": "伯克利音乐学院",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.berklee.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Curtis Institute of Music",
+      "nameZh": "柯蒂斯音乐学院",
+      "state": "PA",
+      "status": "normal",
+      "policySource": "https://www.curtis.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "New England Conservatory of Music",
+      "nameZh": "新英格兰音乐学院",
+      "state": "MA",
+      "status": "normal",
+      "policySource": "https://www.necmusic.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Manhattan School of Music",
+      "nameZh": "曼哈顿音乐学院",
+      "state": "NY",
+      "status": "normal",
+      "policySource": "https://www.msmnyc.edu/about/offices-staff/iss/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Cleveland Institute of Music",
+      "nameZh": "克利夫兰音乐学院",
+      "state": "OH",
+      "status": "normal",
+      "policySource": "https://www.cim.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "San Francisco Conservatory of Music",
+      "nameZh": "旧金山音乐学院",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://www.sfcm.edu",
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    },
+    {
+      "nameEn": "Colburn School",
+      "nameZh": "科尔本音乐学院",
+      "state": "CA",
+      "status": "normal",
+      "policySource": "https://colburnschool.edu/conservatory/apply-to-the-conservatory/international-students/",
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-25"
+    }
+  ]
+}

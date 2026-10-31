@@ -35,7 +35,7 @@ const score = (id: string, label: string, min: number, max: number, step = 1): S
 const skills = (min: number, max: number, step = 1) => ['听力', '阅读', '写作', '口语'].map((label, i) => score(['listening', 'reading', 'writing', 'speaking'][i], label, min, max, step))
 const total = (min: number, max: number, step = 1) => score('total', '总分', min, max, step)
 const percentile = (id: string, label: string): ScoreField => ({ ...score(id, label, 0, 100, .01), unit: '%' })
-const withPercentiles = (fields: ScoreField[]) => fields.flatMap(f => [f, percentile(`${f.id}-percentile`, `${f.label}百分位排名`)])
+const withPercentiles = (fields: ScoreField[]) => fields.flatMap(f => [f, percentile(`${f.id}-percentile`, `${f.label}%`)])
 const french = 'https://www.france-education-international.fr/diplome/dalf'
 const spanish = 'https://examenes.cervantes.es/es/dele/preparar-prueba'
 const gmat = 'https://www.gmac.com/gmat-other-assessments/about-the-gmat-exam'

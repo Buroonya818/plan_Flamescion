@@ -10,6 +10,10 @@ const candidates = await read('scripts/data/university-wikidata-candidates.json'
 const entities = await read('scripts/data/university-wikidata-entities.json')
 const review = await read('scripts/data/university-metadata-review.json')
 const editorial = await read('scripts/data/university-editorial.json').catch(() => ({ records: {} }))
+const relations = await read('scripts/data/university-relations.json')
+const national = await read('scripts/data/university-national-completion.json')
+const cpt = await read('scripts/data/cpt-reference.json')
+const cptMapping = await read('scripts/data/university-cpt-mapping.json')
 const toCN = Converter({ from: 'tw', to: 'cn' }), toTW = Converter({ from: 'cn', to: 'tw' })
 const nativeLanguages = { ARE: 'ar', AUS: 'en', AUT: 'de', CAN: 'en', CHE: 'de', CHN: 'zh-cn', DEU: 'de', DNK: 'da', ESP: 'es', FIN: 'fi', FRA: 'fr', GBR: 'en', HKG: 'zh-tw', ITA: 'it', JPN: 'ja', KOR: 'ko', MAC: 'zh-tw', MYS: 'ms', NLD: 'nl', NZL: 'en', RUS: 'ru', SGP: 'en', SWE: 'sv', THA: 'th', USA: 'en' }
 const swissFrench = new Set(['CHE:epfl', 'CHE:universityofgeneva', 'CHE:universityoflausanne'])
@@ -56,11 +60,29 @@ for (const c of catalog) {
   const override = editorial.records[c.id] ?? {}
   const allowed = ['nameEn', 'nativeName', 'abbreviation', 'aliases', 'note']
   const record = { ...proposed, ...Object.fromEntries(Object.entries(override).filter(([key]) => allowed.includes(key))), names: { ...proposed.names, ...(override.nameEn ? { en: override.nameEn } : {}), ...override.names } }
+  if (relations.nationalCompletion[c.id]) {
+    const row = national.records.find(r => r.sourceId === relations.nationalCompletion[c.id])
+    if (!row || c.country !== 'USA') throw new Error(`Missing reviewed national fact: ${c.id}`)
+    record.nationalRank = row.rank
+    record.nationalSource = { id: row.sourceId, url: row.source }
+  }
+  if (relations.relations[c.id]) record.relations = relations.relations[c.id]
+  if (relations.partners[c.id]) record.partners = relations.partners[c.id]
+  if (c.country === 'USA') {
+    const name = cptMapping.matches[c.id], row = cpt.records.find(r => r.nameEn === name)
+    if (name && !row) throw new Error(`Missing reviewed CPT identity: ${c.id}`)
+    record.cpt = { ...(row ?? { status: 'uncovered' }), source: cpt.source, sourceUpdated: cpt.sourceUpdated, collectedAt: cpt.collectedAt }
+  }
   for (const field of ['nameEn', 'nativeName', 'abbreviation']) if (!record[field]?.trim()) issues.push(`${c.id}: missing ${field}`)
   for (const [locale, name] of Object.entries(record.names)) if (!name.trim()) issues.push(`${c.id}: missing ${locale} name`)
   if (!e) issues.push(`${c.id}: missing verified Wikidata entity ${choice ?? '(no candidate)'}`)
   records[c.id] = record
 }
+for (const [id, items] of Object.entries({ ...relations.relations, ...relations.partners })) {
+  if (!records[id]) throw new Error(`Unknown relation origin: ${id}`)
+  for (const item of items) if (item.id && !records[item.id] || !item.id && (!item.nameZh || !item.nameEn) || !/^https:\/\//.test(item.source)) throw new Error(`Invalid relation: ${id}`)
+}
+for (const id of Object.keys(cptMapping.matches)) if (records[id]?.country !== 'USA') throw new Error(`Invalid CPT mapping destination: ${id}`)
 if (process.argv.includes('--accept-reviewed-identities')) {
   if (issues.length) throw new Error('Resolve every missing field before accepting the completed identity review.')
   if (new Set(Object.values(records).map(r => r.wikidata)).size !== catalog.length) throw new Error('Resolve duplicate entities before accepting the identity review.')

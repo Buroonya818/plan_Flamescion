@@ -1,5 +1,6 @@
 import { PREPARATION_GUIDE } from './preparation'
 import { CURRENCY_GUIDE, UNIVERSITY_GUIDE } from './universityGuide'
+import { ENGLISH_SCHOOL_GUIDE, EXPENSE_GUIDE, RECOMMENDER_GUIDE, WORKFLOW_PRIVACY_GUIDE } from './workflowGuide'
 /** Public, static help only: no account records, credentials or private source attachments. */
 export const USER_MANUAL = [
   { id: 'start', title: '开始使用与语言', paragraphs: [
@@ -13,7 +14,7 @@ export const USER_MANUAL = [
   ] },
   { id: 'programs', title: '专业、阶段与查看顺序', paragraphs: [
     '院校与专业可分别隐藏，等待卡片、阶段表、日历和详情保持一致；受限时相关简称、英文名和官网链接也会隐藏。可见的长名称持续向左滚动，悬停或键盘聚焦可暂停，减少动态时可手动横滚。',
-    '材料、网申、报名、网推、录取、Offer决断和押金共7个环节。点击进度单元格可只读查看状态、计划日期、备注与适用金额；材料欠缺和网推部分提交会显示所选缺少项。缺少项只是标签，不是证件上传入口。',
+    RECOMMENDER_GUIDE,
     '可按序号、优先度、难度、申请进度或已有自定义置顶顺序查看；被隐藏指标的相关排序暂不可用。进度排序优先最远阶段，同阶段比较档位；放弃和拒信仅在该排序置底。难度和优先度不是完成进度。',
     '查看顺序左侧可组合筛选单一大学、优先度和难度；只改变专业列表，不修改存档、日历、总览或费用汇总。隐藏的指标不能用于筛选，清除筛选恢复全部列表；从日历定位任务会清除列表条件。',
     '手机端“美好即将抵达......”收为按钮，点开后在独立滚动窗口查看等待项目；阶段任务规划改为专业按钮，下方显示最远有效阶段及其状态。点开专业可查看7环节，再点对应环节查看或编辑；详细模式始终只读，桌面仍保留表格。',
@@ -21,6 +22,7 @@ export const USER_MANUAL = [
     '本次将报名改为“已缴费”并保存时，未设置、未开始或填表完成的网申推进为已递交，未设置的录取补为紫色等待中；已有面试、WL、Offer、拒信和自定义状态保留，日期备注不变。撤销缴费不倒退，读取或导入旧已缴费记录不触发联动。',
     '大学、优先度、难度、查看顺序的标签统一在控件上方，尺寸一致；查看顺序用淡紫色区分。难度D兼容为D1稳妥，并新增D2稳妥偏保、D3保底，不改原序号或自定义颜色。',
     ...UNIVERSITY_GUIDE,
+    ENGLISH_SCHOOL_GUIDE,
   ] },
   { id: 'overview', title: '总览、日历与等待', paragraphs: [
     '总览与阶段汇总统计全部专业；点击汇总状态可筛选列表，清除筛选可恢复全部。筛选和只读排序不改存档，也不改变全量统计。',
@@ -33,7 +35,8 @@ export const USER_MANUAL = [
   { id: 'money', title: '金额与入学准备', paragraphs: [
     CURRENCY_GUIDE,
     '宿舍、机票、存款、体检、Uncon/Firm和签证是6项全局任务，不按专业重复计算。详细模式可查看当前状态，需要更新内容时请联系存档所有者。',
-    '阶段任务规划下的“实际费用统计”统计全部专业已缴报名费、已缴押金和两者合计，仅用实际金额与已有手动汇率，按每笔四舍五入到人民币分后累计。日期筛选使用现有计划日期，不是实际付款日期；未设日期在全部日期下单列，有日期区间时不计入。缺金额、汇率或超出范围会提示，补全前不是完整支出总额。',
+    EXPENSE_GUIDE,
+    WORKFLOW_PRIVACY_GUIDE,
   ] },
   { id: 'archives', title: '备份、同步与安全', paragraphs: [
     '受限详细模式不提供完整备份。验证查看密码或关闭保护后可导出JSON，含专业、进度、备注、金额、准备清单、全部考试场次及配置，不含密码或反馈。旧备份没有准备字段仍可读取；导入整份替换而非合并，请妥善保管。',

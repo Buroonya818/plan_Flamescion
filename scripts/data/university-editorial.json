@@ -1,5 +1,7 @@
 {
   "records": {
+    "gbr-imperialcollegelondon": { "names": { "zh-CN": "帝国理工学院（伦敦帝国学院）", "zh-TW": "帝國理工學院（倫敦帝國學院）" }, "aliases": ["Imperial College London", "Imperial", "帝国理工学院", "伦敦帝国学院", "帝國理工學院", "倫敦帝國學院"] },
+    "nyu-abudhabi": { "abbreviation": "NYUAD", "nameEn": "New York University Abu Dhabi", "nativeName": "جامعة نيويورك أبوظبي", "names": { "zh-CN": "纽约大学（阿布扎比分校）", "zh-TW": "紐約大學（阿布扎比分校）", "ja": "ニューヨーク大学アブダビ校", "de": "New York University Abu Dhabi" }, "aliases": ["NYU Abu Dhabi", "NYUAD", "New York University Abu Dhabi", "纽约大学阿布扎比分校", "阿布扎比纽约大学"] },
     "are-khalifauniversity": { "abbreviation": "KU", "nativeName": "جامعة خليفة للعلوم والتكنولوجيا" },
     "aus-adelaideuniversity": { "abbreviation": "Adelaide", "names": { "zh-CN": "阿德莱德大学", "zh-TW": "阿德萊德大學", "ja": "アデレード大学", "de": "Adelaide University" } },
     "aus-australiannationaluniversityanu": { "abbreviation": "ANU" },
@@ -144,7 +146,7 @@
     "usa-universityofcoloradoanschutzmedicalcampus": { "abbreviation": "CU Anschutz", "nameEn": "University of Colorado Anschutz Medical Campus", "nativeName": "University of Colorado Anschutz Medical Campus", "names": { "zh-CN": "科罗拉多大学安舒茨医学校区", "zh-TW": "科羅拉多大學安舒茨醫學校區" } },
     "usa-universityofcoloradoboulder": { "abbreviation": "CU Boulder" },
     "usa-universityofmarylandcollegepark": { "abbreviation": "UMD", "nameEn": "University of Maryland, College Park", "nativeName": "University of Maryland, College Park", "names": { "zh-CN": "马里兰大学帕克分校", "zh-TW": "馬里蘭大學學院市分校" } },
-    "usa-universityofmassachusetts": { "abbreviation": "UMass System", "names": { "zh-CN": "马萨诸塞大学系统", "zh-TW": "麻薩諸塞大學系統", "en": "University of Massachusetts System", "ja": "マサチューセッツ大学システム", "de": "University of Massachusetts System" } },
+    "usa-universityofmassachusetts": { "abbreviation": "UMass System", "names": { "zh-CN": "马萨诸塞大学", "zh-TW": "馬薩諸塞大學", "en": "University of Massachusetts System", "ja": "マサチューセッツ大学システム", "de": "University of Massachusetts System" } },
     "usa-universityofmassachusettsamherst": { "abbreviation": "UMass Amherst", "names": { "zh-CN": "马萨诸塞大学阿默斯特分校", "zh-TW": "麻薩諸塞大學阿默斯特分校" } },
     "usa-universityofminnesota": { "abbreviation": "UMN", "names": { "zh-CN": "明尼苏达大学双城分校", "zh-TW": "明尼蘇達大學雙城分校" } },
     "usa-universityofnorthcarolinaatchapelhill": { "abbreviation": "UNC-Chapel Hill", "names": { "zh-CN": "北卡罗来纳大学教堂山分校" } },

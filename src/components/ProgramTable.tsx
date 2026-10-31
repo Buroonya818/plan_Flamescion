@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { SORT_OPTIONS, STAGES } from '../data/stages'
 import { filterPrograms, formatUpdatedAt, furthestStage, movePin, optionFor, referenceCny, sortPrograms } from '../lib/domain'
-import type { Program, SortMode, StageKey, StatusFilter } from '../types'
+import type { Program, SchoolInfo, SortMode, StageKey, StatusFilter } from '../types'
 import { Indicator, StatusBadge } from './Badges'
 import { Icon } from './Icon'
 import { Modal } from './Modal'
@@ -13,6 +13,7 @@ import { MarqueeText } from './MarqueeText'
 import { useDetailVisibility } from './DetailVisibilityContext'
 import { useNarrowLayout } from '../hooks/useNarrowLayout'
 import { CollapseBody, usePanelCollapse } from './PanelCollapse'
+import { schoolDisplay } from '../lib/schoolDisplay'
 
 function liveProgress(program: Program, customization: ReturnType<typeof useCustomization>) {
   const index = furthestStage(program, customization)
@@ -21,9 +22,10 @@ function liveProgress(program: Program, customization: ReturnType<typeof useCust
   return status ? `${tr(STAGES.find(s => s.key === stage)!.label)}-${status.startsWith('custom-') ? optionFor(stage, status, customization)?.label ?? status : tr(status)}` : tr('尚未开始')
 }
 
-export function ProgramTable({ programs, sortMode, filter, onSort, onClearFilter, onEdit, highlighted, pinnedIds, onPins, readOnly = false, filterResetToken = 0 }: {
-  programs: Program[]; sortMode: SortMode; filter: StatusFilter | null; onSort: (value: SortMode) => void; onClearFilter: () => void; onEdit: (id: string, stage: StageKey) => void; highlighted: string | null; pinnedIds: string[]; onPins: (ids: string[]) => void; readOnly?: boolean; filterResetToken?: number
+export function ProgramTable({ programs: storedPrograms, schools: schoolMetadata, sortMode, filter, onSort, onClearFilter, onEdit, highlighted, pinnedIds, onPins, readOnly = false, filterResetToken = 0 }: {
+  programs: Program[]; schools?: SchoolInfo[]; sortMode: SortMode; filter: StatusFilter | null; onSort: (value: SortMode) => void; onClearFilter: () => void; onEdit: (id: string, stage: StageKey) => void; highlighted: string | null; pinnedIds: string[]; onPins: (ids: string[]) => void; readOnly?: boolean; filterResetToken?: number
 }) {
+   const programs = storedPrograms.map(p => ({ ...p, school: schoolDisplay(p.school, schoolMetadata, currentLocale()) }))
    const collapse = usePanelCollapse('阶段任务规划')
    const [detailId, setDetailId] = useState<string | null>(null)
    const detail = programs.find(program => program.id === detailId)
@@ -68,6 +70,8 @@ export function ProgramTable({ programs, sortMode, filter, onSort, onClearFilter
               <span className={`cell-date ${progress.date ? '' : 'no-date'}`}>{progress.date || (readOnly ? '未设置日期' : '点击设置')}</span>
               {stage.key === 'admission' && progress.status === 'Offer' && progress.offerDate && <span className="cell-extra">录取 {progress.offerDate}</span>}
               {(stage.key === 'recommendation' && progress.status === '部分提交' || stage.key === 'ps' && progress.status === '材料欠缺') && progress.missing.length > 0 && <span className="cell-extra">缺：<span data-verbatim>{progress.missing.map(item => (stage.key === 'ps' ? DEFAULT_MATERIAL_ITEMS : DEFAULT_RECOMMENDATION_ITEMS).includes(item) ? tr(item) : item).join(currentLocale().startsWith('zh') ? '、' : ', ')}</span></span>}
+              {stage.key === 'recommendation' && progress.recommenders?.map(r => <span className="cell-extra" key={r.name}><span data-verbatim>{r.name}</span> · {r.submitted ? '已提交' : r.communicated ? '已沟通递交' : '待确认'}</span>)}
+              {stage.key === 'ps' && !hiddenMoney && progress.materialFees?.length ? <span className="cell-extra">{tf('材料费用：{0} 笔', [progress.materialFees.length])}</span> : null}
               {!hiddenMoney && progress.money && <>
                 {progress.money.planned !== null && <span className="cell-extra">计划 {formatAmount(progress.money.planned)} {progress.money.plannedCurrency}</span>}
                 {progress.money.actual !== null && <span className="cell-extra">实际 {formatAmount(progress.money.actual)} {progress.money.actualCurrency}</span>}

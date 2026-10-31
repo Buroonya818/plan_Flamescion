@@ -65,6 +65,12 @@ export function parseCustomization(raw: unknown): Customization {
   if (raw.materialItems !== undefined && (!Array.isArray(raw.materialItems) || raw.materialItems.length > 50 || raw.materialItems.some(v => !text(v, 60) || String(v).trim() !== v) || new Set(raw.materialItems).size !== raw.materialItems.length)) throw new Error('材料选项需唯一且为1–60字，最多50项。')
   function stageOptions(key: keyof Customization['stages'], base: readonly StatusOption[]) {
     const value = (raw as { stages: Record<string, unknown> }).stages[key]
+    if (key === 'recommendation' && Array.isArray(value) && !value.some(v => object(v) && v.value === '计划推荐人中')) {
+      // Validate the complete previous catalog before adding the new built-in.
+      const previous = options(value, base.filter(o => o.value !== '计划推荐人中'))
+      const at = previous.findIndex(o => o.value === '部分提交') + 1
+      return [...previous.slice(0, at), { ...base.find(o => o.value === '计划推荐人中')! }, ...previous.slice(at)]
+    }
     if (key === 'application' && Array.isArray(value) && value.some(v => object(v) && v.value === '计划递交')) {
       return options(options(value, LEGACY_APPLICATION_OPTIONS).map(option => ({ ...option, value: applicationStatus(option.value)! })), base)
     }

@@ -1,0 +1,33 @@
+{
+  "reviewedAt": "2026-10-31",
+  "notes": "Reference relations are not rank inheritance. Independent institutions remain separate; constituent-campus ranks are labelled as reference only.",
+  "nationalCompletion": {
+    "usa-arizonastateuniversity": "arizona-state-university",
+    "usa-universityofarizona": "university-of-arizona",
+    "usa-universityofalabamaatbirmingham": "university-of-alabama-at-birmingham",
+    "usa-universityofcaliforniasantacruz": "university-of-california-santa-cruz",
+    "usa-universityofcoloradoboulder": "university-of-colorado-boulder",
+    "usa-universityofutah": "university-of-utah"
+  },
+  "relations": {
+    "nyu-abudhabi": [{ "id": "usa-newyorkuniversitynyu", "source": "https://nyuad.nyu.edu/en/about.html" }],
+    "usa-universityofmassachusetts": [{ "id": "usa-universityofmassachusettsamherst", "source": "https://www.massachusetts.edu/education/campus-finder" }],
+    "usa-universityofcaliforniasanfrancisco": [{ "nameZh": "加利福尼亚大学系统", "nameEn": "University of California system", "source": "https://www.ucsf.edu/about" }],
+    "usa-universityoftexasmdandersoncancercenter": [{ "nameZh": "得克萨斯大学系统", "nameEn": "University of Texas System", "source": "https://www.utsystem.edu/institutions" }],
+    "usa-universityoftexassouthwesternmedicalcenter": [{ "nameZh": "得克萨斯大学系统", "nameEn": "University of Texas System", "source": "https://www.utsystem.edu/institutions" }],
+    "usa-universityofcoloradoanschutzmedicalcampus": [{ "nameZh": "科罗拉多大学系统", "nameEn": "University of Colorado system", "source": "https://www.cu.edu/cu-system/our-four-campuses" }]
+  },
+  "partners": {
+    "nyu-shanghai": [{ "id": "usa-newyorkuniversitynyu", "source": "https://shanghai.nyu.edu/about" }],
+    "duke-kunshan": [{ "id": "usa-dukeuniversity", "source": "https://admissions.dukekunshan.edu.cn/en/dkus-connection-with-duke-university/" }],
+    "cuhk-shenzhen": [{ "id": "hkg-chineseuniversityofhongkongcuhk", "source": "https://www.cuhk.edu.cn/en/about-us" }],
+    "hkust-guangzhou": [{ "id": "hkg-hongkonguniversityofscienceandtechnology", "source": "https://www.hkust-gz.edu.cn/about/" }],
+    "cityu-dongguan": [{ "id": "hkg-cityuniversityofhongkongcityuhk", "source": "https://uga.cityu-dg.edu.cn/en/major" }],
+    "xjtlu": [{ "id": "gbr-universityofliverpool", "source": "https://www.xjtlu.edu.cn/en/about" }],
+    "nottingham-ningbo": [{ "id": "gbr-universityofnottingham", "source": "https://www.nottingham.edu.cn/en/about/who-we-are.aspx" }],
+    "bn-bu": [{ "id": "hkbu", "source": "https://www.bnbu.edu.cn/en/" }],
+    "gtiit": [{ "nameZh": "以色列理工学院", "nameEn": "Technion – Israel Institute of Technology", "source": "https://www.gtiit.edu.cn/en/" }],
+    "wenzhou-kean": [{ "nameZh": "肯恩大学", "nameEn": "Kean University", "source": "https://www.kean.edu/wku" }],
+    "smbu": [{ "id": "rus-lomonosovmoscowstateuniversity", "source": "https://en.smbu.edu.cn/About_the_University/Brief.htm" }]
+  }
+}

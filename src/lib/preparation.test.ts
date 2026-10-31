@@ -76,7 +76,7 @@ describe('preparation and examination archive', () => {
     expect(examScoreEntries({ ...sitting('gre'), scores: { verbal: 162 } }).some(e => e.id === 'vq-sum')).toBe(false)
     const rankOnly = { ...sitting('gmat-focus'), scores: { 'total-percentile': 99 } }
     expect(examValidity(rankOnly, '2026-10-31').state).toBe('pending')
-    expect(examScoreEntries(rankOnly)).toEqual([{ id: 'total-percentile', label: '总分百分位排名', value: '99%' }])
+    expect(examScoreEntries(rankOnly)).toEqual([{ id: 'total-percentile', label: '总分%', value: '99%' }])
   })
 
   it('handles leap-day anniversaries, expiration/90-day boundaries, permanent diplomas, future/pending and TOPIK result-date validity', () => {

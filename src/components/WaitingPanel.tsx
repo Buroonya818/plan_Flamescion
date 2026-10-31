@@ -9,6 +9,7 @@ import { CollapseBody, usePanelCollapse } from './PanelCollapse'
 import { PopupNotice } from './PopupNotice'
 import { MarqueeText } from './MarqueeText'
 import { useNarrowLayout } from '../hooks/useNarrowLayout'
+import { schoolDisplay } from '../lib/schoolDisplay'
 
 /** Refresh civil-day counts even when a workspace stays open past midnight. */
 export function useToday() {
@@ -43,7 +44,8 @@ function WaitingRecords({ data, onSave, readOnly = false, disabled = false, onBu
   const today = useToday()
   const [configure, setConfigure] = useState(false), [id, setId] = useState(''), [source, setSource] = useState<WaitingSource | ''>('')
   const [saving, setSaving] = useState(false), [error, setError] = useState('')
-  const candidates = data.programs.filter(p => p.stages.admission.status !== '拒信')
+  const displayProgram = (p: Program) => ({ ...p, school: schoolDisplay(p.school, data.schools, currentLocale()) })
+  const candidates = data.programs.filter(p => p.stages.admission.status !== '拒信').map(displayProgram)
   const [editingOrder, setEditingOrder] = useState(false), [order, setOrder] = useState<string[]>([])
   const [deleting, setDeleting] = useState<Program | null>(null)
   const drag = useRef<{ id: string; initial: string[]; pointerId: number; offsetX: number; offsetY: number; left: number; top: number } | null>(null)
@@ -51,7 +53,7 @@ function WaitingRecords({ data, onSave, readOnly = false, disabled = false, onBu
   const grabbed = pickup?.id ?? null
   const grid = useRef<HTMLDivElement>(null), floating = useRef<HTMLElement>(null)
   const previousRects = useRef(new Map<string, DOMRect>()), animations = useRef(new Map<string, Animation>())
-  const tracked = waitingPrograms(data, editingOrder ? order : data.waitingOrder)
+  const tracked = waitingPrograms(data, editingOrder ? order : data.waitingOrder).map(displayProgram)
   const ids = tracked.map(p => p.id)
   const target = candidates.find(p => p.id === id)
   function captureLayout() { previousRects.current = new Map([...grid.current?.querySelectorAll<HTMLElement>('[data-waiting-id]') ?? []].map(el => [el.dataset.waitingId!, el.getBoundingClientRect()])) }

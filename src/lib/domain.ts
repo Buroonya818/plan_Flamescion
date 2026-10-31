@@ -1,6 +1,6 @@
 import { difficultyCode, difficultyLabel, PROGRAMS } from '../data/programs'
 import { applicationStatus, CURRENCIES, GLOBAL_TASKS, materialStatus, SORT_OPTIONS, STAGES } from '../data/stages'
-import { STAGE_KEYS } from '../types'
+import { MATERIAL_FEE_KINDS, STAGE_KEYS } from '../types'
 import type { AppData, Currency, Customization, Money, Program, ProgramInfo, Progress, SortMode, StageKey, StatusFilter, Task } from '../types'
 import { materialItems, parseCustomization, programInfo, recommendationItems } from './customization'
 import { isDate, localDate } from './dates'
@@ -43,7 +43,7 @@ export const STATUS_RANKS: Record<StageKey, readonly (readonly string[])[]> = {
   ps: [['材料未准备'], ['材料欠缺'], ['材料已备全']],
   application: [['未开始'], ['填表完成'], ['已递交']],
   fee: [['待缴费'], ['已缴费']],
-  recommendation: [['未开始'], ['部分提交'], ['不需要·需二次确认'], ['全部提交']],
+  recommendation: [['未开始'], ['计划推荐人中'], ['部分提交'], ['不需要·需二次确认'], ['全部提交']],
   admission: [['拒信'], ['等待中'], ['补充材料'], ['笔试', '面试'], ['WL'], ['Offer']],
   decision: [['已放弃'], ['未开始'], ['计划决断'], ['已接受']],
   deposit: [['未缴纳'], ['计划缴纳'], ['已缴纳']],
@@ -177,6 +177,15 @@ const validNumber = (value: unknown): value is number | null => value === null |
 const validCurrency = (value: unknown) => CURRENCIES.some(currency => currency.value === value)
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 
+function moneyError(money: Money | null, paid = false): string | null {
+  if (!money || !validNumber(money.planned) || !validNumber(money.actual) || !validNumber(money.exchangeRate)) return '金额必须是非负的有限数字，未填写请留空。'
+  if (!validCurrency(money.plannedCurrency) || !validCurrency(money.actualCurrency)) return '请选择有效币种。'
+  if (money.exchangeRate !== null && money.exchangeRate <= 0) return '人民币汇率必须大于 0。'
+  if (paid && money.actual === null) return '已付款状态必须填写实际金额及币种。'
+  if (money.actual !== null && money.actualCurrency !== 'CNY' && money.exchangeRate !== null && referenceCny(money) === null) return '人民币参考金额超出可计算范围。'
+  return null
+}
+
 export function progressError(stage: StageKey, progress: Progress, customization?: Customization, hiddenMoney = false): string | null {
   if (progress.status !== null && !optionFor(stage, progress.status, customization)) return '无效的进度状态。'
   if (progress.date && !isDate(progress.date)) return '请选择有效的计划日期。'
@@ -187,16 +196,22 @@ export function progressError(stage: StageKey, progress: Progress, customization
   const missingItems = stage === 'ps' ? materialItems(customization) : recommendationItems(customization)
   if (!Array.isArray(progress.missing) || progress.missing.some(item => !missingItems.includes(item)) || new Set(progress.missing).size !== progress.missing.length) return stage === 'ps' ? '材料缺少项目无效。' : '网推缺少项目无效。'
   if (stage !== 'recommendation' && stage !== 'ps' && progress.missing.length > 0) return '该环节不支持缺少项目。'
+  if (progress.recommenders !== undefined) {
+    if (stage !== 'recommendation' || !Array.isArray(progress.recommenders) || progress.recommenders.length > 50 || progress.recommenders.some(r => !r || typeof r.name !== 'string' || !r.name.trim() || r.name !== r.name.trim() || r.name.length > 60 || typeof r.communicated !== 'boolean' || typeof r.submitted !== 'boolean') || new Set(progress.recommenders.map(r => r.name)).size !== progress.recommenders.length) return '推荐人信息无效，名称需唯一且为1–60字，最多50人。'
+  }
+  if (progress.materialFees !== undefined) {
+    if (stage !== 'ps' || !Array.isArray(progress.materialFees) || progress.materialFees.length > 50 || new Set(progress.materialFees.map(f => f?.id)).size !== progress.materialFees.length) return '材料费用列表无效，最多50笔。'
+    if (hiddenMoney) return '受限费用视图包含金额，已停止读取。'
+    for (const fee of progress.materialFees) {
+      if (!fee || typeof fee.id !== 'string' || !/^[A-Za-z0-9_-]{1,100}$/.test(fee.id) || !MATERIAL_FEE_KINDS.includes(fee.kind) || typeof fee.paid !== 'boolean') return '材料费用列表无效，最多50笔。'
+      const error = moneyError(fee.money, fee.paid)
+      if (error) return error
+    }
+  }
   const moneyStage = stage === 'fee' || stage === 'deposit'
   if (!moneyStage) return progress.money === null ? null : '该环节不支持金额数据。'
   if (hiddenMoney && progress.money === null) return null
-  const money = progress.money
-  if (!money || !validNumber(money.planned) || !validNumber(money.actual) || !validNumber(money.exchangeRate)) return '金额必须是非负的有限数字，未填写请留空。'
-  if (!validCurrency(money.plannedCurrency) || !validCurrency(money.actualCurrency)) return '请选择有效币种。'
-  if (money.exchangeRate !== null && money.exchangeRate <= 0) return '人民币汇率必须大于 0。'
-  if ((progress.status === '已缴费' || progress.status === '已缴纳') && money.actual === null) return '已付款状态必须填写实际金额及币种。'
-  if (money.actual !== null && money.actualCurrency !== 'CNY' && money.exchangeRate !== null && referenceCny(money) === null) return '人民币参考金额超出可计算范围。'
-  return null
+  return moneyError(progress.money, progress.status === '已缴费' || progress.status === '已缴纳')
 }
 
 /** 校验完成前不修改当前存档；只重建白名单字段，不信任导入对象。 */
@@ -239,6 +254,14 @@ export function parseBackup(input: unknown, publicProjection = false, hiddenMone
         }
       } else if (value.money !== null) throw new Error('非金额环节包含了无效金额。')
       const progress = { status: key === 'ps' ? materialStatus(value.status as string | null) : key === 'application' ? applicationStatus(value.status as string | null) : value.status, date: value.date, note: value.note, missing: [...value.missing], money, ...(key === 'admission' ? { offerDate: value.offerDate === undefined ? '' : value.offerDate } : value.offerDate === undefined ? {} : { offerDate: value.offerDate }) } as Progress
+      if (value.recommenders !== undefined) {
+        if (!Array.isArray(value.recommenders) || value.recommenders.some(r => !isObject(r))) throw new Error('推荐人信息无效，名称需唯一且为1–60字，最多50人。')
+        progress.recommenders = value.recommenders.map(r => ({ name: r.name, communicated: r.communicated, submitted: r.submitted })) as Progress['recommenders']
+      }
+      if (value.materialFees !== undefined) {
+        if (!Array.isArray(value.materialFees) || value.materialFees.some(f => !isObject(f) || !isObject(f.money))) throw new Error('材料费用列表无效，最多50笔。')
+        progress.materialFees = value.materialFees.map(f => ({ id: f.id, kind: f.kind, paid: f.paid, money: { planned: f.money.planned, actual: f.money.actual, plannedCurrency: f.money.plannedCurrency, actualCurrency: f.money.actualCurrency, exchangeRate: f.money.exchangeRate } })) as Progress['materialFees']
+      }
       const error = progressError(key, progress, customization, hiddenMoney)
       if (error) throw new Error(`专业 ${seed.serial}：${error}`)
       stages[key] = progress
