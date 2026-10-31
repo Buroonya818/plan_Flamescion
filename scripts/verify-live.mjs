@@ -23,10 +23,13 @@ if (matchDist) {
     const response = await get(`/flags/${code}.svg`); assert.equal(response.status, 200)
     const svg = await response.text()
     assert(svg.includes('<svg')); assert(!/<script|<foreignObject|\b(?:href|src)\s*=\s*["'](?:https?:|data:|\/\/)/i.test(svg))
-    assert.equal(sha(Buffer.from(svg)), sha(await readFile(`dist/flags/${code}.svg`)))
+    // Git/Netlify use LF, while Windows may copy CRLF SVGs into local dist.
+    // Normalize that single text-encoding difference, not markup or whitespace.
+    const local = await readFile(`dist/flags/${code}.svg`, 'utf8')
+    assert.equal(sha(Buffer.from(svg.replaceAll('\r\n', '\n'))), sha(Buffer.from(local.replaceAll('\r\n', '\n'))))
   }
   assert.equal((await get('/flags/LICENSE')).status, 200)
-  console.log('Local flag SVGs and MIT license match dist; no active/external SVG content.')
+  console.log('Local flag SVGs match dist with LF/CRLF normalized; MIT license present, no active/external SVG content.')
 }
 const statusResponse = await get('/api/cloud?action=account-status')
 assert.equal(statusResponse.status, 200)

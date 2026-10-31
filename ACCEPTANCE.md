@@ -1,6 +1,6 @@
 # 本轮验收与发布
 
-## Phase25 / 2.1.0 推荐人、材料费用与院校体验（2026-10-31，本地完整验收完成，待发布）
+## Phase25 / 2.1.0 推荐人、材料费用与院校体验（2026-10-31，已发布并核验）
 
 - 13项已实现；297单测通过（含新schema／费用汇总／隐私／身份与账号原子校验），14项定向浏览器通过：旧成绩3、新旧院校11；真实触控NUS、真实可拖原生滚动条、固定窗口／热门／无EU、点外部保草稿、推荐人／多费用／英文显示、248库／CPT范围／伙伴及独立NYUADCS214均验证。
 - CPT只保存公开快照事实，335来源行显式匹配66USA，9未覆盖不作normal；哈佛GSAS二手暂停范围保留。国榜补石溪=59与六校较后名次，11合办外方及相关系统／校区不替代本校排名。全部四榜／全美门槛源行仍恰好覆盖一次。
@@ -8,7 +8,9 @@
 - **最终297/297单测、本地118/118／云端15/15／账号19/19（共152浏览器）全部通过**，typecheck／build／Function隔离、launcher13、Excel22、audit生产依赖零漏洞通过。真实多语言遗漏已修（新子组件各自Localized）；德语材料费内部裁切已修minmax列和手机金额单列，强化为全部控件边界检查，不只检查外层无横溢。
 - 四套preview／重启全部通过；原282＋25USD×7已付材料费=457CNY，999CNY未付计划排除，推荐人沟通true/提交false跨服务／浏览器重启保留，分享移除、账号隔离不变。生产只读基线`verify-live --pets`通过，旧部署／资产与账号保护保持，错误0、写入0。
 - 最终dist：JS `index-BA22FNfG.js` 1,192.93kB/gzip379.50，SHA256 `6CF9F0BFF5409072E46CE18BFAFDA32FB59838766B69938FDC9E034FE9CB4BD6`；CSS `index-BktHte5A.css` 61.73kB/gzip13.93，SHA256 `67643A7CF054AD9C577BDB8E4920F2EF1F2EF818078421C5AC4EF30F93D99B69`。
-- 尚未提交、推送或部署，生产仍2.0.0-pre1。原Pets与用户bug.png不纳入发布；下一步明确暂存扫描后test→main→原站ready与match-dist只读核验。
+- 68文件明确暂存、cached diff与高置信凭据／冲突／私人路径／排除项扫描通过；原Pets与用户bug.png未提交。应用`07d61df6aadd84684f0222788820c22247d4136e`先push test，再确认旧生产未变，main正常快进并push，无force／重置。
+- Production **`6ae5cfa9b77db1ed705c01ec`已published ready**，commit为上述应用提交，原siteId／main／allowed=[main]保持。`verify-live --match-dist --pets`通过：线上JS/CSS原始SHA与最终dist一致，SVG／MIT许可、2.1说明、两手册与简中／德语320px、账号true／true及匿名管理401、公告公共白名单和两模型正常；页面错误0、生产写入0，无真实账号登录／业务／密码／开关／公告操作。
+- 首次SVG哈希核验仅遇Windows本地CRLF和Netlify LF差异；独立检查三旗线上与Git HEAD原始字节完全一致。开发核验脚本现仅规范CRLF为LF后比SHA，保留主动内容／外部引用拦截，不改其它空白或标记，不因此重发应用。
 
 ## Phase24 / 2.0.0-pre1 目的地币种、院校资料与知识库（2026-10-31，已发布）
 
