@@ -1,30 +1,31 @@
 import { difficultyCode, difficultyLabel, PROGRAMS } from '../data/programs'
 import { applicationStatus, CURRENCIES, GLOBAL_TASKS, materialStatus, SORT_OPTIONS, STAGES } from '../data/stages'
 import { STAGE_KEYS } from '../types'
-import type { AppData, Customization, Money, Program, ProgramInfo, Progress, SortMode, StageKey, StatusFilter, Task } from '../types'
+import type { AppData, Currency, Customization, Money, Program, ProgramInfo, Progress, SortMode, StageKey, StatusFilter, Task } from '../types'
 import { materialItems, parseCustomization, programInfo, recommendationItems } from './customization'
 import { isDate, localDate } from './dates'
 import { parseWaiting, settleWaiting } from './waiting'
 import { parsePreparation } from './preparation'
+import { parseSchoolInfo } from './schools'
 export { isDate, localDate } from './dates'
 
 export const STORAGE_KEY = 'flamescion.applications.v1'
 export const LEGACY_PROGRAM_COUNT = 20
-export const emptyMoney = (): Money => ({ planned: null, plannedCurrency: 'CNY', actual: null, actualCurrency: 'CNY', exchangeRate: null })
-export const emptyProgress = (stage: StageKey): Progress => ({
-  status: null, date: '', note: '', missing: [], money: stage === 'fee' || stage === 'deposit' ? emptyMoney() : null,
+export const emptyMoney = (plannedCurrency: Currency = 'CNY'): Money => ({ planned: null, plannedCurrency, actual: null, actualCurrency: 'CNY', exchangeRate: null })
+export const emptyProgress = (stage: StageKey, plannedCurrency: Currency = 'CNY'): Progress => ({
+  status: null, date: '', note: '', missing: [], money: stage === 'fee' || stage === 'deposit' ? emptyMoney(plannedCurrency) : null,
   ...(stage === 'admission' ? { offerDate: '' } : {}),
 })
 
-export function createProgram(info: ProgramInfo): Program {
+export function createProgram(info: ProgramInfo, plannedCurrency: Currency = 'CNY'): Program {
   const { id, serial, school, schoolCode, nameZh, nameEn, url, priority, difficulty, difficultyCode } = info
-  return { id, serial, school, schoolCode, nameZh, nameEn, url, priority, difficulty, difficultyCode, updatedAt: null, stages: Object.fromEntries(STAGE_KEYS.map(key => [key, emptyProgress(key)])) as Program['stages'] }
+  return { id, serial, school, schoolCode, nameZh, nameEn, url, priority, difficulty, difficultyCode, updatedAt: null, stages: Object.fromEntries(STAGE_KEYS.map(key => [key, emptyProgress(key, plannedCurrency)])) as Program['stages'] }
 }
 
 export function createInitialData(sortMode: SortMode = 'serial'): AppData {
   return {
     schemaVersion: 1, sortMode, pinnedIds: [], updatedAt: null,
-    programs: PROGRAMS.map(createProgram),
+    programs: PROGRAMS.map(info => createProgram(info)),
     globals: Object.fromEntries(GLOBAL_TASKS.map(task => [task.key, false])) as AppData['globals'],
   }
 }
@@ -263,9 +264,10 @@ export function parseBackup(input: unknown, publicProjection = false, hiddenMone
     if (!v2 || !Array.isArray(input.schools) || input.schools.length > 1000) throw new Error('院校配置无效。')
     const names = new Set<string>()
     schools = input.schools.map(s => {
-      if (!isObject(s) || typeof s.name !== 'string' || !s.name.trim() || s.name.length > 200 || typeof s.code !== 'string' || !s.code.trim() || s.code.length > 100 || names.has(s.name)) throw new Error('院校配置无效。')
-      names.add(s.name)
-      return { name: s.name, code: s.code }
+      const school = parseSchoolInfo(s)
+      if (names.has(school.name)) throw new Error('院校配置无效。')
+      names.add(school.name)
+      return school
     })
     if (programs.some(p => !schools!.some(s => s.name === p.school && s.code === p.schoolCode))) throw new Error('专业引用了未知或不一致的院校。')
   }

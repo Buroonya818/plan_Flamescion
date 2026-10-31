@@ -5,6 +5,7 @@ export const PREPARATION_GUIDE = [
   '语言及GRE/GMAT可多选，每类可记录多场考试、考试日期、版本或等级、总分及分项。空白不是0；切换版本或删除场次需要确认，不自动换分。GRE只显示V+Q参考合计，写作单列；纸考TestDaF记录各科TDN，没有数字总分。',
   'IELTS、TOEFL、DET、PTE参考2年，GRE/GMAT参考5年；TOPIK从成绩公布日起2年，未填公布日不猜期限。JLPT、TestDaF、DELF-DALF、DELE证书无固定失效期，但院校可要求近期成绩。临近90天或过期会提醒，不删除记录；以报告和院校要求为准。',
   '主要功能框右侧可平滑折叠或展开，支持键盘和减少动态；折叠保留内容与草稿，不更改申请数据或修改时间。日历定位和阶段筛选会展开任务规划。',
+  '准备区直接显示每场已填总分、分项和百分位，空白不作0。GMAT各版本可填写总分及单科百分位（0–100%，最多两位小数），按报告记录，不自动换算。GRE可另填V+Q总分参考百分位，但ETS不提供官方合计百分位，不可将单科百分位平均或相加。成绩及百分位统一受“前期材料与考试成绩”隐藏项保护，未验证时从展示数据中移除，原文保留。',
 ] as const
 
 export const PREPARATION_ITEMS = [
@@ -28,11 +29,13 @@ export const EXAM_TYPES: { value: ExamType; label: string; graduate?: boolean }[
   { value: 'topik', label: '韩国语能力测试 TOPIK' }, { value: 'gre', label: 'GRE', graduate: true },
   { value: 'gmat', label: 'GMAT（旧版）', graduate: true }, { value: 'gmat-focus', label: 'GMAT Focus / 现行GMAT', graduate: true },
 ]
-export interface ScoreField { id: string; label: string; min: number; max: number; step: number; choices?: string[] }
+export interface ScoreField { id: string; label: string; min: number; max: number; step: number; choices?: string[]; unit?: '%' }
 export interface ExamVariant { id: string; type: ExamType; label: string; fields: ScoreField[]; years: number | null; source: string }
 const score = (id: string, label: string, min: number, max: number, step = 1): ScoreField => ({ id, label, min, max, step })
 const skills = (min: number, max: number, step = 1) => ['听力', '阅读', '写作', '口语'].map((label, i) => score(['listening', 'reading', 'writing', 'speaking'][i], label, min, max, step))
 const total = (min: number, max: number, step = 1) => score('total', '总分', min, max, step)
+const percentile = (id: string, label: string): ScoreField => ({ ...score(id, label, 0, 100, .01), unit: '%' })
+const withPercentiles = (fields: ScoreField[]) => fields.flatMap(f => [f, percentile(`${f.id}-percentile`, `${f.label}百分位排名`)])
 const french = 'https://www.france-education-international.fr/diplome/dalf'
 const spanish = 'https://examenes.cervantes.es/es/dele/preparar-prueba'
 const gmat = 'https://www.gmac.com/gmat-other-assessments/about-the-gmat-exam'
@@ -51,7 +54,7 @@ export const EXAM_VARIANTS: ExamVariant[] = [
     const max = format === 'pbt' ? 100 : 200
     return { id: `topik-${level}-${format}`, type: 'topik' as const, label: `TOPIK ${level === 1 ? 'I' : 'II'} ${format.toUpperCase()}`, fields: [total(0, max * (level === 1 ? 2 : 3)), score('listening', '听力', 0, max), score('reading', '阅读', 0, max), ...(level === 2 ? [score('writing', '写作', 0, max)] : [])], years: 2, source: 'https://www.niied.go.kr/web/NIIED/contents/niiedEng/eng_topikOverview' }
   })),
-  { id: 'gre', type: 'gre', label: 'GRE General', fields: [score('verbal', '语文 V', 130, 170), score('quant', '数学 Q', 130, 170), score('writing', '分析写作 AWA', 0, 6, .5)], years: 5, source: 'https://www.ets.org/gre/test-takers/general-test/scores/get-scores.html' },
-  { id: 'gmat', type: 'gmat', label: 'GMAT（旧版）', fields: [total(200, 800, 10), score('quant', '数学 Q', 0, 60), score('verbal', '语文 V', 0, 60), score('ir', '综合推理 IR', 1, 8), score('writing', '分析写作 AWA', 0, 6, .5)], years: 5, source: gmat },
-  { id: 'gmat-focus', type: 'gmat-focus', label: 'GMAT Focus / 现行GMAT', fields: [total(205, 805, 10), score('quant', '数学 Q', 60, 90), score('verbal', '语文 V', 60, 90), score('di', '数据洞察 DI', 60, 90)], years: 5, source: 'https://www.mba.com/exams/gmat-exam/scores' },
+  { id: 'gre', type: 'gre', label: 'GRE General', fields: [score('verbal', '语文 V', 130, 170), score('quant', '数学 Q', 130, 170), score('writing', '分析写作 AWA', 0, 6, .5), percentile('total-percentile', 'V+Q总分百分位（参考，非官方）')], years: 5, source: 'https://www.ets.org/gre/test-takers/general-test/scores/get-scores.html' },
+  { id: 'gmat', type: 'gmat', label: 'GMAT（旧版）', fields: withPercentiles([total(200, 800, 10), score('quant', '数学 Q', 0, 60), score('verbal', '语文 V', 0, 60), score('ir', '综合推理 IR', 1, 8), score('writing', '分析写作 AWA', 0, 6, .5)]), years: 5, source: gmat },
+  { id: 'gmat-focus', type: 'gmat-focus', label: 'GMAT Focus / 现行GMAT', fields: withPercentiles([total(205, 805, 10), score('quant', '数学 Q', 60, 90), score('verbal', '语文 V', 60, 90), score('di', '数据洞察 DI', 60, 90)]), years: 5, source: 'https://www.mba.com/exams/gmat-exam/scores' },
 ]

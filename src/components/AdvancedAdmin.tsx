@@ -5,10 +5,15 @@ import { createProgram, parseBackup } from '../lib/domain'
 import type { AppData, GlobalKey, ProgramInfo, SchoolInfo, StageKey, StatusOption } from '../types'
 import { configureSchool, programGroups, schoolsFor } from '../lib/programConfiguration'
 import { Modal } from './Modal'
-import { tr } from '../lib/i18n'
+import { currentLocale, tr } from '../lib/i18n'
 import { MissingItemFields } from './MissingItemFields'
 import { configureMaterials, configureRecommendations } from '../lib/recommendations'
 import { PopupNotice } from './PopupNotice'
+import { DestinationSelector } from './DestinationSelector'
+import { destinationFor } from '../data/destinations'
+import { UNIVERSITIES } from '../data/universities'
+import { UniversityAutocomplete } from './UniversityAutocomplete'
+import { schoolFromUniversity } from '../lib/universities'
 
 export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { data: AppData; onSave: (data: AppData) => Promise<boolean>; onClose: () => void; disabled?: boolean }) {
   const [draft, setDraft] = useState(() => extended(data))
@@ -51,7 +56,8 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
   function keepProgram() {
     if (!editing) return
     const old = draft.programs.find(p => p.id === editing.id)
-    const merged = old ? { ...old, ...editing } : createProgram(editing)
+    const school = schoolsFor(draft).find(s => s.name === editing.school)
+    const merged = old ? { ...old, ...editing } : createProgram(editing, destinationFor(school?.country)?.currency)
     const program = old && JSON.stringify(old) === JSON.stringify(merged) ? old : { ...merged, updatedAt: new Date().toISOString() }
     const next = { ...draft, programs: old ? draft.programs.map(p => p.id === old.id ? program : p) : [...draft.programs, { ...program, updatedAt: new Date().toISOString() }] }
     try { parseBackup(next); setDraft(next); setEditing(null); setError('') } catch (e) { setError(e instanceof Error ? e.message : '专业基础信息无效。') }
@@ -72,8 +78,12 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
   const editingExisting = editing && draft.programs.some(p => p.id === editing.id)
   const editingAny = !!editing || !!schoolEdit
   const schoolForm = schoolEdit && <div ref={form} className="advanced-program-form advanced-school-form">
-    <label>院校名称<input value={schoolEdit.value.name} maxLength={200} onChange={e => setSchoolEdit({ ...schoolEdit, value: { ...schoolEdit.value, name: e.target.value } })} /></label>
+    <UniversityAutocomplete universities={UNIVERSITIES} value={schoolEdit.value.name} onChange={name => setSchoolEdit({ ...schoolEdit, value: { ...schoolEdit.value, name, knowledgeId: undefined } })} onPick={university => setSchoolEdit({ ...schoolEdit, value: schoolFromUniversity(university, currentLocale()) })} />
+    <label>英文院校名称<input value={schoolEdit.value.nameEn ?? ''} maxLength={500} onChange={e => setSchoolEdit({ ...schoolEdit, value: { ...schoolEdit.value, nameEn: e.target.value } })} /></label>
+    <label>其它名称（选填）<input value={schoolEdit.value.otherName ?? ''} maxLength={500} onChange={e => setSchoolEdit({ ...schoolEdit, value: { ...schoolEdit.value, otherName: e.target.value } })} /></label>
     <label>院校简称<input value={schoolEdit.value.code} maxLength={100} onChange={e => setSchoolEdit({ ...schoolEdit, value: { ...schoolEdit.value, code: e.target.value } })} /></label>
+    <DestinationSelector value={schoolEdit.value.country ?? ''} onChange={country => setSchoolEdit({ ...schoolEdit, value: { ...schoolEdit.value, country, knowledgeId: country === schoolEdit.value.country ? schoolEdit.value.knowledgeId : undefined } })} />
+    <p className="field-hint">新增专业按目的地预选计划币种；既有费用与手动币种不改写。</p>
     <p className="field-hint">院校修改会同步所有所属专业，保留专业进度。</p>
     <div className="login-actions"><button className="button" onClick={() => setSchoolEdit(null)}>取消院校编辑</button><button className="button primary" onClick={keepSchool}>保留院校到草稿</button></div>
   </div>
@@ -85,7 +95,7 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
     <label>难度<select aria-label="难度" value={editing.difficultyCode} onChange={e => setEditing({ ...editing, difficultyCode: e.target.value, difficulty: config.difficulty.find(t => t.id === e.target.value)!.label })}>{config.difficulty.map(t => <option data-verbatim key={t.id} value={t.id}>{t.label}</option>)}</select></label>
     <div className="login-actions"><button className="button" onClick={() => setEditing(null)}>取消专业编辑</button><button className="button primary" onClick={keepProgram}>保留到配置草稿</button></div>
   </div>
-  return <Modal title="高级管理员配置" wide onClose={() => { if (!saving) onClose() }}>
+  return <Modal title="管理院校、标签与档位" wide onClose={() => { if (!saving) onClose() }}>
     <p className="readonly-caption">当前为配置草稿，点击保存配置后统一生效；取消不会改变存档。建议先导出备份。</p>
     {disabled && <p className="cloud-warning">授权已到期，草稿保留为只读，请复制需要的内容后重新获取授权。</p>}
     <fieldset className="editor-fieldset" disabled={saving || disabled}>

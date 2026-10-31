@@ -33,6 +33,9 @@ import { detailConcealed, rememberConcealed } from './lib/detailPreference'
 import { AnnouncementNotifications } from './components/Announcements'
 import { ExpenseSummary } from './components/ExpenseSummary'
 import { updatePreparation } from './lib/preparation'
+import { destinationFor } from './data/destinations'
+import { UNIVERSITIES } from './data/universities'
+import { UniversityKnowledge } from './components/UniversityKnowledge'
 
 function download(text: string, filename: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }))
@@ -100,10 +103,9 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
   const editable = !shared && mode === 'admin'
   const account = useAccount()
   const { data, commit, error, raw, savedAt, busy = false, ready = true, reload, detailVisibility = FULL_DETAIL, hideSensitive, revealSensitive } = store
-  const [tool, setTool] = useState<'migration' | 'password' | 'viewer' | 'advanced' | 'guide' | 'login' | 'logout' | 'code' | 'unlock' | 'conceal' | null>(null)
+  const [tool, setTool] = useState<'migration' | 'password' | 'viewer' | 'advanced' | 'knowledge' | 'guide' | 'login' | 'logout' | 'code' | 'unlock' | 'conceal' | null>(null)
   const [switching, setSwitching] = useState(false)
   const [switchError, setSwitchError] = useState('')
-  const [advanced, setAdvanced] = useState(false)
   const [viewSort, setViewSort] = useState<SortMode | null>(null)
   const preferredSort = editable ? data.sortMode : viewSort ?? data.sortMode
   const sortMode = detailVisibility.hiddenFields.includes('priority') && ['priority', 'custom'].includes(preferredSort) || detailVisibility.hiddenFields.includes('difficulty') && preferredSort === 'difficulty' ? 'serial' : preferredSort
@@ -174,7 +176,7 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
       </div></div>
       {editable && <input ref={fileInput} type="file" accept=".json,application/json" hidden aria-label="选择备份 JSON 文件" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file) }} />}
     </header>
-    {editable && <div className="advanced-toolbar"><button className="button small" disabled={busy} onClick={() => setTool('guide')}>管理员使用说明</button><button className="button small" disabled={busy} onClick={() => { if (advanced) { setAdvanced(false); setTool(null) } else if (window.confirm(tr('进入高级管理员模式？可增删院校／专业、修改标签和进度档位。请先备份；删除数据无法撤销。'))) { setAdvanced(true); setTool('advanced') } }}>{advanced ? '退出高级管理员模式' : '高级管理员模式'}</button>{advanced && <button className="button small primary" disabled={busy} onClick={() => setTool('advanced')}>管理院校、标签与档位</button>}{cloud && account?.role === 'user' && <><button className="button small" disabled={busy} onClick={() => setTool('code')}>动态验证码</button>{!data.programs.length && <button className="button small primary" disabled={busy} onClick={() => { setAdvanced(true); setTool('advanced') }}>添加第一个院校 / 专业</button>}</>}</div>}
+    {editable && <div className="advanced-toolbar"><button className="button small" disabled={busy} onClick={() => setTool('guide')}>管理员使用说明</button><button className="button small primary" disabled={busy} onClick={() => setTool('advanced')}>管理院校、标签与档位</button><button className="button small" disabled={busy} onClick={() => setTool('knowledge')}>院校知识库</button>{cloud && account?.role === 'user' && <><button className="button small" disabled={busy} onClick={() => setTool('code')}>动态验证码</button>{!data.programs.length && <button className="button small primary" disabled={busy} onClick={() => setTool('advanced')}>添加第一个院校 / 专业</button>}</>}</div>}
     <main>
       {!editable && detailVisibility.restricted && <p className="readonly-caption">当前为公开只读内容，部分信息由管理员隐藏。输入查看密码可显示完整内容。</p>}
       <div className="page-intro"><p>把复杂的申请，变成清晰的下一步。</p><span><i className="live-dot" />{data.programs.length} 个目标专业 · {cloud ? '云端共享管理' : '全程本地管理'}</span></div>
@@ -189,11 +191,12 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
     </main>
     <footer className="app-footer"><span><Icon name="shield" size={15} />{cloud ? '只有管理员可修改数据或访问设置。' : '你的进度、备注和金额只保存在此浏览器，不上传服务器。'}</span><span>{cloud ? '约每 30 秒检查更新；离线不会自动保存。' : '记得定期导出备份，为每一步留一份底。'}</span></footer>
     {notice && <PopupNotice key={notice.id} text={notice.text} error={notice.error} onClose={() => setNotice(null)} />}
-    {editor && target && <ProgressEditor key={`${editor.id}-${editor.stage}-${editable ? '' : JSON.stringify(target.stages[editor.stage])}`} program={target} stage={editor.stage} readOnly={!editable} onClose={() => setEditor(null)} onSave={saveProgress} />}
+    {editor && target && <ProgressEditor key={`${editor.id}-${editor.stage}-${editable ? '' : JSON.stringify(target.stages[editor.stage])}`} program={target} stage={editor.stage} plannedCurrency={destinationFor(data.schools?.find(s => s.name === target.school)?.country)?.currency} readOnly={!editable} onClose={() => setEditor(null)} onSave={saveProgress} />}
     {tool === 'migration' && !cloud && <CloudMigration onClose={() => setTool(null)} onComplete={onCloud} />}
     {tool === 'password' && cloud && <CloudPassword onClose={() => setTool(null)} onChanged={() => { setTool(null); void reload?.(); notify('云端管理员密码已修改，其他设备的旧会话已失效。') }} />}
     {tool === 'viewer' && editable && <ViewerPassword cloud={cloud} onClose={() => setTool(null)} onChanged={async () => { await reload?.(); window.dispatchEvent(new Event('flamescion-security-changed')); setTool(null); notify('查看密码或访问设置已保存，管理员密码与申请数据不变。') }} />}
-    {tool === 'advanced' && editable && advanced && <AdvancedAdmin data={data} onClose={() => setTool(null)} onSave={async next => { const ok = await commit(next); if (ok) { setFilter(null); setEditor(null); setHighlighted(null); notify('高级配置已保存。') } return ok }} />}
+    {tool === 'advanced' && editable && <AdvancedAdmin data={data} onClose={() => setTool(null)} onSave={async next => { const ok = await commit(next); if (ok) { setFilter(null); setEditor(null); setHighlighted(null); notify('院校、标签与档位配置已保存。') } return ok }} />}
+    {tool === 'knowledge' && editable && <UniversityKnowledge universities={UNIVERSITIES} onClose={() => setTool(null)} />}
     {tool === 'guide' && editable && <AdminGuide onClose={() => setTool(null)} />}
     {tool === 'code' && editable && cloud && account?.role === 'user' && <UserCode onClose={() => setTool(null)} />}
     {tool === 'login' && !editable && !shared && <AdminLogin cloud={cloud} onClose={() => setTool(null)} onSuccess={() => onMode('admin')} />}

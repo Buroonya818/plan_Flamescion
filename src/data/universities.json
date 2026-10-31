@@ -1,0 +1,6680 @@
+[
+  {
+    "id": "are-khalifauniversity",
+    "wikidata": "Q6399651",
+    "names": {
+      "zh-CN": "哈利法大学",
+      "zh-TW": "哈利法大學",
+      "en": "Khalifa University",
+      "ja": "ハリーファ大学",
+      "de": "Khalifa University"
+    },
+    "nameEn": "Khalifa University",
+    "nativeName": "جامعة خليفة للعلوم والتكنولوجيا",
+    "abbreviation": "KU",
+    "country": "ARE",
+    "aliases": [
+      "Khalifa University",
+      "Khalifa University of Science and Technology"
+    ],
+    "rankings": {
+      "qs": "147",
+      "the": "=235",
+      "arwu": "601–700",
+      "usnews": "=340",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-adelaideuniversity",
+    "wikidata": "Q123125135",
+    "names": {
+      "zh-CN": "阿德莱德大学",
+      "zh-TW": "阿德萊德大學",
+      "en": "Adelaide University",
+      "ja": "アデレード大学",
+      "de": "Adelaide University"
+    },
+    "nameEn": "Adelaide University",
+    "nativeName": "Adelaide University",
+    "abbreviation": "Adelaide",
+    "country": "AUS",
+    "aliases": [
+      "Adelaide University"
+    ],
+    "rankings": {
+      "qs": "79",
+      "the": "=141",
+      "arwu": "101–150",
+      "usnews": "=85",
+      "cs": "186"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-australiannationaluniversityanu",
+    "wikidata": "Q127990",
+    "names": {
+      "zh-CN": "澳大利亚国立大学",
+      "zh-TW": "澳洲國立大學",
+      "en": "Australian National University",
+      "ja": "オーストラリア国立大学",
+      "de": "Australian National University"
+    },
+    "nameEn": "Australian National University",
+    "nativeName": "Australian National University",
+    "abbreviation": "ANU",
+    "country": "AUS",
+    "aliases": [
+      "Australian National University (ANU)",
+      "Australian National University",
+      "The Australian National University"
+    ],
+    "rankings": {
+      "qs": "29",
+      "the": "77",
+      "arwu": "101–150",
+      "usnews": "81",
+      "cs": "146"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-curtinuniversity",
+    "wikidata": "Q1145497",
+    "names": {
+      "zh-CN": "科廷大学",
+      "zh-TW": "科廷大學",
+      "en": "Curtin University",
+      "ja": "カーティン大学",
+      "de": "Curtin University"
+    },
+    "nameEn": "Curtin University",
+    "nativeName": "Curtin University",
+    "abbreviation": "Curtin",
+    "country": "AUS",
+    "aliases": [
+      "Curtin University"
+    ],
+    "rankings": {
+      "qs": "189",
+      "the": "=292",
+      "arwu": "201–300",
+      "usnews": "=155",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-deakinuniversity",
+    "wikidata": "Q1180978",
+    "names": {
+      "zh-CN": "迪肯大学",
+      "zh-TW": "迪肯大學",
+      "en": "Deakin University",
+      "ja": "ディーキン大学",
+      "de": "Deakin University"
+    },
+    "nameEn": "Deakin University",
+    "nativeName": "Deakin University",
+    "abbreviation": "Deakin",
+    "country": "AUS",
+    "aliases": [
+      "Deakin University"
+    ],
+    "rankings": {
+      "qs": "227",
+      "the": "218",
+      "arwu": "201–300",
+      "usnews": "=142",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-macquarieuniversitysydneyaustralia",
+    "wikidata": "Q741082",
+    "names": {
+      "zh-CN": "麦考瑞大学",
+      "zh-TW": "麥覺理大學",
+      "en": "Macquarie University",
+      "ja": "マッコーリー大学",
+      "de": "Macquarie University"
+    },
+    "nameEn": "Macquarie University",
+    "nativeName": "Macquarie University",
+    "abbreviation": "MQ",
+    "country": "AUS",
+    "aliases": [
+      "Macquarie University (Sydney, Australia)",
+      "Macquarie University"
+    ],
+    "rankings": {
+      "qs": "=126",
+      "the": "=161",
+      "arwu": "301–400",
+      "usnews": "=173",
+      "cs": "186"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-monashuniversity",
+    "wikidata": "Q598841",
+    "names": {
+      "zh-CN": "蒙纳士大学",
+      "zh-TW": "蒙納許大學",
+      "en": "Monash University",
+      "ja": "モナシュ大学",
+      "de": "Monash University"
+    },
+    "nameEn": "Monash University",
+    "nativeName": "Monash University",
+    "abbreviation": "Monash",
+    "country": "AUS",
+    "aliases": [
+      "Monash University"
+    ],
+    "rankings": {
+      "qs": "31",
+      "the": "61",
+      "arwu": "76",
+      "usnews": "38",
+      "cs": "89"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-queenslanduniversityoftechnologyqut",
+    "wikidata": "Q1144750",
+    "names": {
+      "zh-CN": "昆士兰科技大学",
+      "zh-TW": "昆士蘭科技大學",
+      "en": "Queensland University of Technology",
+      "ja": "クイーンズランド工科大学",
+      "de": "Queensland University of Technology"
+    },
+    "nameEn": "Queensland University of Technology",
+    "nativeName": "Queensland University of Technology",
+    "abbreviation": "QUT",
+    "country": "AUS",
+    "aliases": [
+      "Queensland University of Technology (QUT)",
+      "Queensland University of Technology",
+      "Queensland Univ. of Technology"
+    ],
+    "rankings": {
+      "qs": "240",
+      "the": "=222",
+      "arwu": "301–400",
+      "usnews": "172",
+      "cs": "393"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-rmituniversity",
+    "wikidata": "Q1057890",
+    "names": {
+      "zh-CN": "皇家墨尔本理工大学",
+      "zh-TW": "皇家墨爾本理工大學",
+      "en": "RMIT University",
+      "ja": "RMIT大学",
+      "de": "RMIT University"
+    },
+    "nameEn": "RMIT University",
+    "nativeName": "RMIT University",
+    "abbreviation": "RMIT",
+    "country": "AUS",
+    "aliases": [
+      "RMIT University"
+    ],
+    "rankings": {
+      "qs": "=119",
+      "the": "=239",
+      "arwu": "301–400",
+      "usnews": "=173",
+      "cs": "214"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-swinburneuniversityoftechnology",
+    "wikidata": "Q787234",
+    "names": {
+      "zh-CN": "斯威本科技大学",
+      "zh-TW": "斯威本科技大學",
+      "en": "Swinburne University of Technology",
+      "ja": "スウィンバーン工科大学",
+      "de": "Swinburne University of Technology"
+    },
+    "nameEn": "Swinburne University of Technology",
+    "nativeName": "Swinburne University of Technology",
+    "abbreviation": "Swinburne",
+    "country": "AUS",
+    "aliases": [
+      "Swinburne University of Technology"
+    ],
+    "rankings": {
+      "qs": "291",
+      "the": "294",
+      "arwu": "201–300",
+      "usnews": "=164",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-universityofmelbourne",
+    "wikidata": "Q319078",
+    "names": {
+      "zh-CN": "墨尔本大学",
+      "zh-TW": "墨爾本大學",
+      "en": "University of Melbourne",
+      "ja": "メルボルン大学",
+      "de": "Universität Melbourne"
+    },
+    "nameEn": "University of Melbourne",
+    "nativeName": "University of Melbourne",
+    "abbreviation": "UniMelb",
+    "country": "AUS",
+    "aliases": [
+      "The University of Melbourne",
+      "University of Melbourne"
+    ],
+    "rankings": {
+      "qs": "=22",
+      "the": "=34",
+      "arwu": "37",
+      "usnews": "=28",
+      "cs": "100"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-universityofnewsouthwalesunswsydney",
+    "wikidata": "Q734764",
+    "names": {
+      "zh-CN": "新南威尔士大学",
+      "zh-TW": "新南威爾斯大學",
+      "en": "University of New South Wales",
+      "ja": "ニューサウスウェールズ大学",
+      "de": "University of New South Wales"
+    },
+    "nameEn": "University of New South Wales",
+    "nativeName": "University of New South Wales",
+    "abbreviation": "UNSW",
+    "country": "AUS",
+    "aliases": [
+      "The University of New South Wales (UNSW Sydney)",
+      "UNSW Sydney",
+      "The University of New South Wales",
+      "UNSW",
+      "University of New South Wales"
+    ],
+    "rankings": {
+      "qs": "19",
+      "the": "=75",
+      "arwu": "81",
+      "usnews": "=33",
+      "cs": "109"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-universityofqueensland",
+    "wikidata": "Q866012",
+    "names": {
+      "zh-CN": "昆士兰大学",
+      "zh-TW": "昆士蘭大學",
+      "en": "University of Queensland",
+      "ja": "クイーンズランド大学",
+      "de": "University of Queensland"
+    },
+    "nameEn": "University of Queensland",
+    "nativeName": "University of Queensland",
+    "abbreviation": "UQ",
+    "country": "AUS",
+    "aliases": [
+      "The University of Queensland",
+      "University of Queensland",
+      "The University of Queensland (UQ)"
+    ],
+    "rankings": {
+      "qs": "=40",
+      "the": "=73",
+      "arwu": "73",
+      "usnews": "=42",
+      "cs": "214"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-universityofsydney",
+    "wikidata": "Q487556",
+    "names": {
+      "zh-CN": "悉尼大学",
+      "zh-TW": "雪梨大學",
+      "en": "University of Sydney",
+      "ja": "シドニー大学",
+      "de": "Universität Sydney"
+    },
+    "nameEn": "University of Sydney",
+    "nativeName": "The University of Sydney",
+    "abbreviation": "USYD",
+    "country": "AUS",
+    "aliases": [
+      "The University of Sydney",
+      "University of Sydney",
+      "The University of Sydney (USYD)"
+    ],
+    "rankings": {
+      "qs": "28",
+      "the": "=51",
+      "arwu": "79",
+      "usnews": "31",
+      "cs": "65"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-universityoftechnologysydneyuts",
+    "wikidata": "Q1145731",
+    "names": {
+      "zh-CN": "悉尼科技大学",
+      "zh-TW": "雪梨科技大學",
+      "en": "University of Technology Sydney",
+      "ja": "シドニー工科大学",
+      "de": "University of Technology, Sydney"
+    },
+    "nameEn": "University of Technology Sydney",
+    "nativeName": "University of Technology Sydney",
+    "abbreviation": "UTS",
+    "country": "AUS",
+    "aliases": [
+      "The University of Technology Sydney (UTS)",
+      "University of Technology Sydney"
+    ],
+    "rankings": {
+      "qs": "=87",
+      "the": "152",
+      "arwu": "201–300",
+      "usnews": "=85",
+      "cs": "162"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-universityofwesternaustralia",
+    "wikidata": "Q1517021",
+    "names": {
+      "zh-CN": "西澳大利亚大学",
+      "zh-TW": "西澳大學",
+      "en": "University of Western Australia",
+      "ja": "西オーストラリア大学",
+      "de": "University of Western Australia"
+    },
+    "nameEn": "University of Western Australia",
+    "nativeName": "University of Western Australia",
+    "abbreviation": "UWA",
+    "country": "AUS",
+    "aliases": [
+      "The University of Western Australia",
+      "University of Western Australia",
+      "The University of Western Australia (UWA)"
+    ],
+    "rankings": {
+      "qs": "=77",
+      "the": "=173",
+      "arwu": "101–150",
+      "usnews": "90",
+      "cs": "317"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aus-universityofwollongong",
+    "wikidata": "Q1350021",
+    "names": {
+      "zh-CN": "伍伦贡大学",
+      "zh-TW": "臥隆崗大學",
+      "en": "University of Wollongong",
+      "ja": "ウーロンゴン大学",
+      "de": "University of Wollongong"
+    },
+    "nameEn": "University of Wollongong",
+    "nativeName": "University of Wollongong",
+    "abbreviation": "UOW",
+    "country": "AUS",
+    "aliases": [
+      "University of Wollongong",
+      "University of Wollongong (UOW)"
+    ],
+    "rankings": {
+      "qs": "195",
+      "the": "=247",
+      "arwu": "301–400",
+      "usnews": "=204",
+      "cs": "317"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aut-medicaluniversityofvienna",
+    "wikidata": "Q700731",
+    "names": {
+      "zh-CN": "维也纳医科大学",
+      "zh-TW": "維也納醫科大學",
+      "en": "Medical University of Vienna",
+      "ja": "ウィーン医科大学",
+      "de": "Medizinische Universität Wien"
+    },
+    "nameEn": "Medical University of Vienna",
+    "nativeName": "Medizinische Universität Wien",
+    "abbreviation": "MedUni Wien",
+    "country": "AUT",
+    "aliases": [
+      "Medical University of Vienna"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": "=180",
+      "arwu": "201–300",
+      "usnews": "=213",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aut-technischeuniversitatwien",
+    "wikidata": "Q689400",
+    "names": {
+      "zh-CN": "维也纳科技大学",
+      "zh-TW": "維也納科技大學",
+      "en": "Vienna University of Technology",
+      "ja": "ウィーン工科大学",
+      "de": "Technische Universität Wien"
+    },
+    "nameEn": "Vienna University of Technology",
+    "nativeName": "Technische Universität Wien",
+    "abbreviation": "TU Wien",
+    "country": "AUT",
+    "aliases": [
+      "Technische Universität Wien",
+      "TU Wien",
+      "Vienna University of Technology"
+    ],
+    "rankings": {
+      "qs": "=191",
+      "the": "301–325",
+      "arwu": "301–400",
+      "usnews": "=550",
+      "cs": "81"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "aut-universityofvienna",
+    "wikidata": "Q165980",
+    "names": {
+      "zh-CN": "维也纳大学",
+      "zh-TW": "維也納大學",
+      "en": "University of Vienna",
+      "ja": "ウィーン大学",
+      "de": "Universität Wien"
+    },
+    "nameEn": "University of Vienna",
+    "nativeName": "Universität Wien",
+    "abbreviation": "Uni Wien",
+    "country": "AUT",
+    "aliases": [
+      "University of Vienna"
+    ],
+    "rankings": {
+      "qs": "=140",
+      "the": "95",
+      "arwu": "101–150",
+      "usnews": "=193",
+      "cs": "287"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "can-mcgilluniversity",
+    "wikidata": "Q201492",
+    "names": {
+      "zh-CN": "麦吉尔大学",
+      "zh-TW": "麥基爾大學",
+      "en": "McGill University",
+      "ja": "マギル大学",
+      "de": "McGill University"
+    },
+    "nameEn": "McGill University",
+    "nativeName": "McGill University",
+    "abbreviation": "McGill",
+    "country": "CAN",
+    "aliases": [
+      "McGill University"
+    ],
+    "rankings": {
+      "qs": "30",
+      "the": "43",
+      "arwu": "73",
+      "usnews": "=68",
+      "cs": "162"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "can-mcmasteruniversity",
+    "wikidata": "Q632891",
+    "names": {
+      "zh-CN": "麦克马斯特大学",
+      "zh-TW": "麥克馬斯特大學",
+      "en": "McMaster University",
+      "ja": "マックマスター大学",
+      "de": "McMaster University"
+    },
+    "nameEn": "McMaster University",
+    "nativeName": "McMaster University",
+    "abbreviation": "McMaster",
+    "country": "CAN",
+    "aliases": [
+      "McMaster University"
+    ],
+    "rankings": {
+      "qs": "=174",
+      "the": "=116",
+      "arwu": "101–150",
+      "usnews": "=150",
+      "cs": "348"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "can-queensuniversityatkingston",
+    "wikidata": "Q1420038",
+    "names": {
+      "zh-CN": "皇后大学",
+      "zh-TW": "皇后大學",
+      "en": "Queen's University",
+      "ja": "クイーンズ大学",
+      "de": "Queen’s University"
+    },
+    "nameEn": "Queen's University",
+    "nativeName": "Queen's University",
+    "abbreviation": "Queen's",
+    "country": "CAN",
+    "aliases": [
+      "Queen's University at Kingston",
+      "Queen’s University",
+      "Queen's University"
+    ],
+    "rankings": {
+      "qs": "=179",
+      "the": "=269",
+      "arwu": "201–300",
+      "usnews": "=415",
+      "cs": "393"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "can-universitedemontreal",
+    "wikidata": "Q392189",
+    "names": {
+      "zh-CN": "蒙特利尔大学",
+      "zh-TW": "蒙特婁大學",
+      "en": "University of Montreal",
+      "ja": "モントリオール大学",
+      "de": "Universität Montreal"
+    },
+    "nameEn": "University of Montreal",
+    "nativeName": "Université de Montréal",
+    "abbreviation": "UdeM",
+    "country": "CAN",
+    "aliases": [
+      "Université de Montréal",
+      "University of Montreal"
+    ],
+    "rankings": {
+      "qs": "=162",
+      "the": "132",
+      "arwu": "151–200",
+      "usnews": "=193",
+      "cs": "186"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "can-universityofalberta",
+    "wikidata": "Q640694",
+    "names": {
+      "zh-CN": "阿尔伯塔大学",
+      "zh-TW": "亞伯達大學",
+      "en": "University of Alberta",
+      "ja": "アルバータ大学",
+      "de": "University of Alberta"
+    },
+    "nameEn": "University of Alberta",
+    "nativeName": "University of Alberta",
+    "abbreviation": "UAlberta",
+    "country": "CAN",
+    "aliases": [
+      "University of Alberta"
+    ],
+    "rankings": {
+      "qs": "96",
+      "the": "=118",
+      "arwu": "101–150",
+      "usnews": "=164",
+      "cs": "162"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "can-universityofbritishcolumbia",
+    "wikidata": "Q391028",
+    "names": {
+      "zh-CN": "不列颠哥伦比亚大学",
+      "zh-TW": "英屬哥倫比亞大學",
+      "en": "University of British Columbia",
+      "ja": "ブリティッシュコロンビア大学",
+      "de": "Universität von British Columbia"
+    },
+    "nameEn": "University of British Columbia",
+    "nativeName": "The University of British Columbia",
+    "abbreviation": "UBC",
+    "country": "CAN",
+    "aliases": [
+      "University of British Columbia",
+      "University of British Columbia (UBC)"
+    ],
+    "rankings": {
+      "qs": "=45",
+      "the": "44",
+      "arwu": "54",
+      "usnews": "=42",
+      "cs": "58"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "can-universityofcalgary",
+    "wikidata": "Q1067471",
+    "names": {
+      "zh-CN": "卡尔加里大学",
+      "zh-TW": "卡爾加里大學",
+      "en": "University of Calgary",
+      "ja": "カルガリー大学",
+      "de": "University of Calgary"
+    },
+    "nameEn": "University of Calgary",
+    "nativeName": "University of Calgary",
+    "abbreviation": "UCalgary",
+    "country": "CAN",
+    "aliases": [
+      "University of Calgary",
+      "The University of Calgary",
+      "University of Calgary (UCalgary)"
+    ],
+    "rankings": {
+      "qs": "249",
+      "the": "=185",
+      "arwu": "201–300",
+      "usnews": "=208",
+      "cs": "242"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "can-universityofottawa",
+    "wikidata": "Q627969",
+    "names": {
+      "zh-CN": "渥太华大学",
+      "zh-TW": "渥太華大學",
+      "en": "University of Ottawa",
+      "ja": "オタワ大学",
+      "de": "Universität Ottawa"
+    },
+    "nameEn": "University of Ottawa",
+    "nativeName": "University of Ottawa",
+    "abbreviation": "uOttawa",
+    "country": "CAN",
+    "aliases": [
+      "University of Ottawa"
+    ],
+    "rankings": {
+      "qs": "=228",
+      "the": "=185",
+      "arwu": "201–300",
+      "usnews": "=264",
+      "cs": "287"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "can-universityoftoronto",
+    "wikidata": "Q180865",
+    "names": {
+      "zh-CN": "多伦多大学",
+      "zh-TW": "多倫多大學",
+      "en": "University of Toronto",
+      "ja": "トロント大学",
+      "de": "University of Toronto"
+    },
+    "nameEn": "University of Toronto",
+    "nativeName": "University of Toronto",
+    "abbreviation": "U of T",
+    "country": "CAN",
+    "aliases": [
+      "University of Toronto",
+      "University of Toronto (U of T)"
+    ],
+    "rankings": {
+      "qs": "32",
+      "the": "22",
+      "arwu": "24",
+      "usnews": "20",
+      "cs": "23"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "can-universityofwaterloo",
+    "wikidata": "Q1049470",
+    "names": {
+      "zh-CN": "滑铁卢大学",
+      "zh-TW": "滑鐵盧大學",
+      "en": "University of Waterloo",
+      "ja": "ウォータールー大学",
+      "de": "University of Waterloo"
+    },
+    "nameEn": "University of Waterloo",
+    "nativeName": "University of Waterloo",
+    "abbreviation": "UW",
+    "country": "CAN",
+    "aliases": [
+      "University of Waterloo"
+    ],
+    "rankings": {
+      "qs": "=113",
+      "the": "178",
+      "arwu": "151–200",
+      "usnews": "199",
+      "cs": "30"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "can-westernuniversity",
+    "wikidata": "Q1144262",
+    "names": {
+      "zh-CN": "西安大略大学",
+      "zh-TW": "西安大略大學",
+      "en": "Western University",
+      "ja": "ウェスタンオンタリオ大学",
+      "de": "University of Western Ontario"
+    },
+    "nameEn": "Western University",
+    "nativeName": "University of Western Ontario",
+    "abbreviation": "UWO",
+    "country": "CAN",
+    "aliases": [
+      "Western University",
+      "Western University (UWO)"
+    ],
+    "rankings": {
+      "qs": "=142",
+      "the": "=212",
+      "arwu": "201–300",
+      "usnews": "=309",
+      "cs": "451"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "che-epflecolepolytechniquefederaledelausanne",
+    "wikidata": "Q262760",
+    "names": {
+      "zh-CN": "洛桑联邦理工学院",
+      "zh-TW": "洛桑聯邦理工學院",
+      "en": "Swiss Federal Institute of Technology Lausanne",
+      "ja": "スイス連邦工科大学ローザンヌ校",
+      "de": "École polytechnique fédérale de Lausanne"
+    },
+    "nameEn": "Swiss Federal Institute of Technology Lausanne",
+    "nativeName": "École polytechnique fédérale de Lausanne",
+    "abbreviation": "EPFL",
+    "country": "CHE",
+    "aliases": [
+      "EPFL – École polytechnique fédérale de Lausanne",
+      "École Polytechnique Fédérale de Lausanne",
+      "Swiss Federal Institute of Technology Lausanne",
+      "EPFL",
+      "École Polytechnique Fédérale de Lausanne (EPFL)"
+    ],
+    "rankings": {
+      "qs": "=22",
+      "the": "36",
+      "arwu": "43",
+      "usnews": "80",
+      "cs": "35"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "che-ethzurich",
+    "wikidata": "Q11942",
+    "names": {
+      "zh-CN": "苏黎世联邦理工学院",
+      "zh-TW": "蘇黎世聯邦理工學院",
+      "en": "ETH Zurich",
+      "ja": "チューリッヒ工科大学",
+      "de": "ETH Zürich"
+    },
+    "nameEn": "ETH Zurich",
+    "nativeName": "ETH Zürich",
+    "abbreviation": "ETHZ",
+    "country": "CHE",
+    "aliases": [
+      "ETH Zurich"
+    ],
+    "rankings": {
+      "qs": "=8",
+      "the": "12",
+      "arwu": "19",
+      "usnews": "=33",
+      "cs": "10"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "che-universityofbasel",
+    "wikidata": "Q372608",
+    "names": {
+      "zh-CN": "巴塞尔大学",
+      "zh-TW": "巴塞爾大學",
+      "en": "University of Basel",
+      "ja": "バーゼル大学",
+      "de": "Universität Basel"
+    },
+    "nameEn": "University of Basel",
+    "nativeName": "Universität Basel",
+    "abbreviation": "Uni Basel",
+    "country": "CHE",
+    "aliases": [
+      "University of Basel"
+    ],
+    "rankings": {
+      "qs": "=150",
+      "the": "=111",
+      "arwu": "91",
+      "usnews": "=189",
+      "cs": "393"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "che-universityofbern",
+    "wikidata": "Q659080",
+    "names": {
+      "zh-CN": "伯恩大学",
+      "zh-TW": "伯恩大學",
+      "en": "University of Bern",
+      "ja": "ベルン大学",
+      "de": "Universität Bern"
+    },
+    "nameEn": "University of Bern",
+    "nativeName": "Universität Bern",
+    "abbreviation": "UniBE",
+    "country": "CHE",
+    "aliases": [
+      "University of Bern"
+    ],
+    "rankings": {
+      "qs": "=191",
+      "the": "=121",
+      "arwu": "151–200",
+      "usnews": "=113",
+      "cs": "451"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "che-universityofgeneva",
+    "wikidata": "Q503473",
+    "names": {
+      "zh-CN": "日内瓦大学",
+      "zh-TW": "日內瓦大學",
+      "en": "University of Geneva",
+      "ja": "ジュネーヴ大学",
+      "de": "Universität Genf"
+    },
+    "nameEn": "University of Geneva",
+    "nativeName": "Université de Genève",
+    "abbreviation": "UNIGE",
+    "country": "CHE",
+    "aliases": [
+      "University of Geneva"
+    ],
+    "rankings": {
+      "qs": "168",
+      "the": "=163",
+      "arwu": "55",
+      "usnews": "=129",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "che-universityoflausanne",
+    "wikidata": "Q658975",
+    "names": {
+      "zh-CN": "洛桑大学",
+      "zh-TW": "洛桑大學",
+      "en": "University of Lausanne",
+      "ja": "ローザンヌ大学",
+      "de": "Universität Lausanne"
+    },
+    "nameEn": "University of Lausanne",
+    "nativeName": "Université de Lausanne",
+    "abbreviation": "UNIL",
+    "country": "CHE",
+    "aliases": [
+      "University of Lausanne",
+      "University of Lausanne (UNIL)"
+    ],
+    "rankings": {
+      "qs": "=233",
+      "the": "=129",
+      "arwu": "151–200",
+      "usnews": "=179",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "che-universityofzurich",
+    "wikidata": "Q206702",
+    "names": {
+      "zh-CN": "苏黎世大学",
+      "zh-TW": "蘇黎世大學",
+      "en": "University of Zurich",
+      "ja": "チューリッヒ大学",
+      "de": "Universität Zürich"
+    },
+    "nameEn": "University of Zurich",
+    "nativeName": "Universität Zürich",
+    "abbreviation": "UZH",
+    "country": "CHE",
+    "aliases": [
+      "University of Zurich",
+      "University of Zurich (UZH)"
+    ],
+    "rankings": {
+      "qs": "=98",
+      "the": null,
+      "arwu": "65",
+      "usnews": "=64",
+      "cs": "162"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "bn-bu",
+    "wikidata": "Q16242349",
+    "names": {
+      "zh-CN": "北师香港浸会大学",
+      "zh-TW": "北師香港浸會大學",
+      "en": "Beijing Normal-Hong Kong Baptist University",
+      "ja": "北京師範香港バプテスト大学",
+      "de": "Beijing Normal-Hong Kong Baptist University"
+    },
+    "nameEn": "Beijing Normal-Hong Kong Baptist University",
+    "nativeName": "北师香港浸会大学",
+    "abbreviation": "BNBU",
+    "country": "CHN",
+    "aliases": [
+      "Beijing Normal-Hong Kong Baptist University",
+      "Beijing Normal University-Hong Kong Baptist University United International College",
+      "United International College",
+      "UIC",
+      "北师香港浸会大学",
+      "北京师范大学-香港浸会大学联合国际学院",
+      "北師香港浸會大學",
+      "北京師範大學-香港浸會大學聯合國際學院"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "jointOrder": 7
+  },
+  {
+    "id": "cityu-dongguan",
+    "wikidata": "Q109260019",
+    "names": {
+      "zh-CN": "香港城市大学（东莞）",
+      "zh-TW": "香港城市大學（東莞）",
+      "en": "City University of Hong Kong (Dongguan)",
+      "ja": "香港城市大学（東莞）",
+      "de": "City University of Hong Kong (Dongguan)"
+    },
+    "nameEn": "City University of Hong Kong (Dongguan)",
+    "nativeName": "香港城市大学（东莞）",
+    "abbreviation": "CityU(DG)",
+    "country": "CHN",
+    "aliases": [
+      "City University of Hong Kong (Dongguan)"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "jointOrder": 4
+  },
+  {
+    "id": "duke-kunshan",
+    "wikidata": "Q1391751",
+    "names": {
+      "zh-CN": "昆山杜克大学",
+      "zh-TW": "崑山杜克大學",
+      "en": "Duke Kunshan University",
+      "ja": "昆山デューク大学",
+      "de": "Duke-Kunshan-Universität"
+    },
+    "nameEn": "Duke Kunshan University",
+    "nativeName": "昆山杜克大学",
+    "abbreviation": "DKU",
+    "country": "CHN",
+    "aliases": [
+      "Duke Kunshan University"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "jointOrder": 1
+  },
+  {
+    "id": "gtiit",
+    "wikidata": "Q22079915",
+    "names": {
+      "zh-CN": "广东以色列理工学院",
+      "zh-TW": "廣東以色列理工學院",
+      "en": "Guangdong Technion-Israel Institute of Technology",
+      "ja": "広東イスラエル理工大学",
+      "de": "Guangdong Technion-Israel Institute of Technology"
+    },
+    "nameEn": "Guangdong Technion-Israel Institute of Technology",
+    "nativeName": "广东以色列理工学院",
+    "abbreviation": "GTIIT",
+    "country": "CHN",
+    "aliases": [
+      "Guangdong Technion-Israel Institute of Technology"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "jointOrder": 8
+  },
+  {
+    "id": "nyu-shanghai",
+    "wikidata": "Q13652966",
+    "names": {
+      "zh-CN": "上海纽约大学",
+      "zh-TW": "上海紐約大學",
+      "en": "New York University Shanghai",
+      "ja": "ニューヨーク大学上海校",
+      "de": "New York University Shanghai"
+    },
+    "nameEn": "New York University Shanghai",
+    "nativeName": "上海纽约大学",
+    "abbreviation": "NYU Shanghai",
+    "country": "CHN",
+    "aliases": [
+      "NYU Shanghai"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": "348"
+    },
+    "nationalRank": null,
+    "jointOrder": 0
+  },
+  {
+    "id": "smbu",
+    "wikidata": "Q48896669",
+    "names": {
+      "zh-CN": "深圳北理莫斯科大学",
+      "zh-TW": "深圳北理莫斯科大學",
+      "en": "Shenzhen MSU-BIT University",
+      "ja": "深圳北理モスクワ大学",
+      "de": "Shenzhen MSU-BIT University"
+    },
+    "nameEn": "Shenzhen MSU-BIT University",
+    "nativeName": "深圳北理莫斯科大学",
+    "abbreviation": "SMBU",
+    "country": "CHN",
+    "aliases": [
+      "Shenzhen MSU-BIT University"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "jointOrder": 10
+  },
+  {
+    "id": "cuhk-shenzhen",
+    "wikidata": "Q15934902",
+    "names": {
+      "zh-CN": "香港中文大学（深圳）",
+      "zh-TW": "香港中文大學（深圳）",
+      "en": "The Chinese University of Hong Kong, Shenzhen",
+      "ja": "香港中文大学（深圳）",
+      "de": "Chinesische Universität Hongkong, Shenzhen"
+    },
+    "nameEn": "The Chinese University of Hong Kong, Shenzhen",
+    "nativeName": "香港中文大学（深圳）",
+    "abbreviation": "CUHK-Shenzhen",
+    "country": "CHN",
+    "aliases": [
+      "The Chinese University of Hong Kong, Shenzhen"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": "401–500",
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "jointOrder": 2
+  },
+  {
+    "id": "hkust-guangzhou",
+    "wikidata": "Q99229082",
+    "names": {
+      "zh-CN": "香港科技大学（广州）",
+      "zh-TW": "香港科技大學（廣州）",
+      "en": "The Hong Kong University of Science and Technology (Guangzhou)",
+      "ja": "香港科技大学 (広州)",
+      "de": "Hong Kong University of Science and Technology (Guangzhou)"
+    },
+    "nameEn": "The Hong Kong University of Science and Technology (Guangzhou)",
+    "nativeName": "香港科技大学（广州）",
+    "abbreviation": "HKUST(GZ)",
+    "country": "CHN",
+    "aliases": [
+      "The Hong Kong University of Science and Technology (Guangzhou)"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": "801–900",
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "jointOrder": 3
+  },
+  {
+    "id": "nottingham-ningbo",
+    "wikidata": "Q1075625",
+    "names": {
+      "zh-CN": "宁波诺丁汉大学",
+      "zh-TW": "寧波諾丁漢大學",
+      "en": "University of Nottingham Ningbo China",
+      "ja": "寧波諾丁漢大学",
+      "de": "The University of Nottingham at Ningbo, China"
+    },
+    "nameEn": "University of Nottingham Ningbo China",
+    "nativeName": "宁波诺丁汉大学",
+    "abbreviation": "UNNC",
+    "country": "CHN",
+    "aliases": [
+      "University of Nottingham Ningbo China"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "jointOrder": 6
+  },
+  {
+    "id": "wenzhou-kean",
+    "wikidata": "Q6382152",
+    "names": {
+      "zh-CN": "温州肯恩大学",
+      "zh-TW": "溫州肯恩大學",
+      "en": "Wenzhou-Kean University",
+      "ja": "温州肯恩大学",
+      "de": "Wenzhou-Kean-Universität"
+    },
+    "nameEn": "Wenzhou-Kean University",
+    "nativeName": "温州肯恩大学",
+    "abbreviation": "WKU",
+    "country": "CHN",
+    "aliases": [
+      "Wenzhou–Kean University",
+      "Wenzhou-Kean University"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": "801–1000",
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "jointOrder": 9
+  },
+  {
+    "id": "xjtlu",
+    "wikidata": "Q13562485",
+    "names": {
+      "zh-CN": "西交利物浦大学",
+      "zh-TW": "西交利物浦大學",
+      "en": "Xi'an Jiaotong-Liverpool University",
+      "ja": "西安交通リバプール大学",
+      "de": "Xi’an Jiaotong-Liverpool University"
+    },
+    "nameEn": "Xi'an Jiaotong-Liverpool University",
+    "nativeName": "西交利物浦大学",
+    "abbreviation": "XJTLU",
+    "country": "CHN",
+    "aliases": [
+      "Xi'an Jiaotong Liverpool University",
+      "Xi’an Jiaotong-Liverpool University",
+      "Xi'an Jiaotong-Liverpool University"
+    ],
+    "rankings": {
+      "qs": "1001–1200",
+      "the": "651–700",
+      "arwu": "701–800",
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null,
+    "jointOrder": 5
+  },
+  {
+    "id": "deu-chariteuniversitatsmedizinberlin",
+    "wikidata": "Q162684",
+    "names": {
+      "zh-CN": "夏里特",
+      "zh-TW": "夏裡特",
+      "en": "Charité – University Medicine Berlin",
+      "ja": "シャリテ",
+      "de": "Charité"
+    },
+    "nameEn": "Charité – University Medicine Berlin",
+    "nativeName": "Charité – Universitätsmedizin Berlin",
+    "abbreviation": "Charité",
+    "country": "DEU",
+    "aliases": [
+      "Charité – Universitätsmedizin Berlin"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": "94",
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-freieuniversitaetberlin",
+    "wikidata": "Q153006",
+    "names": {
+      "zh-CN": "柏林自由大学",
+      "zh-TW": "柏林自由大學",
+      "en": "Freie Universität Berlin",
+      "ja": "ベルリン自由大学",
+      "de": "Freie Universität Berlin"
+    },
+    "nameEn": "Freie Universität Berlin",
+    "nativeName": "Freie Universität Berlin",
+    "abbreviation": "FUB",
+    "country": "DEU",
+    "aliases": [
+      "Freie Universitaet Berlin",
+      "Free University of Berlin",
+      "Freie Universität Berlin"
+    ],
+    "rankings": {
+      "qs": "=98",
+      "the": "=113",
+      "arwu": null,
+      "usnews": "63",
+      "cs": "393"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-goetheuniversityfrankfurt",
+    "wikidata": "Q50662",
+    "names": {
+      "zh-CN": "法兰克福歌德大学",
+      "zh-TW": "法蘭克福歌德大學",
+      "en": "Goethe University Frankfurt",
+      "ja": "ヨハン・ヴォルフガング・ゲーテ大学フランクフルト・アム・マイン",
+      "de": "Goethe-Universität Frankfurt am Main"
+    },
+    "nameEn": "Goethe University Frankfurt",
+    "nativeName": "Goethe-Universität Frankfurt am Main",
+    "abbreviation": "Goethe",
+    "country": "DEU",
+    "aliases": [
+      "Goethe-University Frankfurt am Main",
+      "Goethe University Frankfurt"
+    ],
+    "rankings": {
+      "qs": "=376",
+      "the": "193",
+      "arwu": "151–200",
+      "usnews": "=218",
+      "cs": "393"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-humboldtuniversitatzuberlin",
+    "wikidata": "Q152087",
+    "names": {
+      "zh-CN": "柏林洪堡大学",
+      "zh-TW": "柏林洪堡大學",
+      "en": "Humboldt-Universität zu Berlin",
+      "ja": "フンボルト大学ベルリン",
+      "de": "Humboldt-Universität zu Berlin"
+    },
+    "nameEn": "Humboldt-Universität zu Berlin",
+    "nativeName": "Humboldt-Universität zu Berlin",
+    "abbreviation": "HU Berlin",
+    "country": "DEU",
+    "aliases": [
+      "Humboldt-Universität zu Berlin",
+      "Humboldt University of Berlin"
+    ],
+    "rankings": {
+      "qs": "=140",
+      "the": "91",
+      "arwu": null,
+      "usnews": "51",
+      "cs": "348"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-kitkarlsruheinstituteoftechnology",
+    "wikidata": "Q309988",
+    "names": {
+      "zh-CN": "卡尔斯鲁厄理工学院",
+      "zh-TW": "卡爾斯魯厄理工學院",
+      "en": "Karlsruhe Institute of Technology",
+      "ja": "カールスルーエ工科大学",
+      "de": "Karlsruher Institut für Technologie"
+    },
+    "nameEn": "Karlsruhe Institute of Technology",
+    "nativeName": "Karlsruher Institut für Technologie",
+    "abbreviation": "KIT",
+    "country": "DEU",
+    "aliases": [
+      "KIT, Karlsruhe Institute of Technology",
+      "Karlsruhe Institute of Technology",
+      "Karlsruhe Institute of Technology (KIT)",
+      "Karlsruhe Inst. of Technology"
+    ],
+    "rankings": {
+      "qs": "110",
+      "the": "=143",
+      "arwu": "201–300",
+      "usnews": "=299",
+      "cs": "120"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-ludwigmaximiliansuniversitatmunchen",
+    "wikidata": "Q55044",
+    "names": {
+      "zh-CN": "慕尼黑大学",
+      "zh-TW": "慕尼黑大學",
+      "en": "Ludwig Maximilian University of Munich",
+      "ja": "ルートヴィヒ・マクシミリアン大学ミュンヘン",
+      "de": "Ludwig-Maximilians-Universität München"
+    },
+    "nameEn": "Ludwig Maximilian University of Munich",
+    "nativeName": "Ludwig-Maximilians-Universität München",
+    "abbreviation": "LMU",
+    "country": "DEU",
+    "aliases": [
+      "Ludwig-Maximilians-Universität München",
+      "LMU Munich",
+      "Ludwig-Maximilians-Universität München (LMU)"
+    ],
+    "rankings": {
+      "qs": "61",
+      "the": "41",
+      "arwu": "49",
+      "usnews": "50",
+      "cs": "162"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-rwthaachenuniversity",
+    "wikidata": "Q273263",
+    "names": {
+      "zh-CN": "亚琛工业大学",
+      "zh-TW": "阿亨工業大學",
+      "en": "RWTH Aachen University",
+      "ja": "アーヘン工科大学",
+      "de": "RWTH Aachen"
+    },
+    "nameEn": "RWTH Aachen University",
+    "nativeName": "Rheinisch-Westfälische Technische Hochschule Aachen",
+    "abbreviation": "RWTH Aachen",
+    "country": "DEU",
+    "aliases": [
+      "RWTH Aachen University"
+    ],
+    "rankings": {
+      "qs": "104",
+      "the": "90",
+      "arwu": "201–300",
+      "usnews": "=223",
+      "cs": "115"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-technicaluniversityofmunich",
+    "wikidata": "Q157808",
+    "names": {
+      "zh-CN": "慕尼黑工业大学",
+      "zh-TW": "慕尼黑工業大學",
+      "en": "Technical University of Munich",
+      "ja": "ミュンヘン工科大学",
+      "de": "Technische Universität München"
+    },
+    "nameEn": "Technical University of Munich",
+    "nativeName": "Technische Universität München",
+    "abbreviation": "TUM",
+    "country": "DEU",
+    "aliases": [
+      "Technical University of Munich",
+      "TU Munich",
+      "Technical University of Munich (TUM)"
+    ],
+    "rankings": {
+      "qs": "25",
+      "the": "25",
+      "arwu": "45",
+      "usnews": "73",
+      "cs": "41"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-technischeuniversitatberlintuberlin",
+    "wikidata": "Q51985",
+    "names": {
+      "zh-CN": "柏林工业大学",
+      "zh-TW": "柏林工業大學",
+      "en": "Technische Universität Berlin",
+      "ja": "ベルリン工科大学",
+      "de": "Technische Universität Berlin"
+    },
+    "nameEn": "Technische Universität Berlin",
+    "nativeName": "Technische Universität Berlin",
+    "abbreviation": "TU Berlin",
+    "country": "DEU",
+    "aliases": [
+      "Technische Universität Berlin (TU Berlin)",
+      "Technical University of Berlin",
+      "TU Berlin",
+      "Technische Universität Berlin"
+    ],
+    "rankings": {
+      "qs": "=158",
+      "the": "=171",
+      "arwu": "201–300",
+      "usnews": "=252",
+      "cs": "127"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-technischeuniversitatdresden",
+    "wikidata": "Q158158",
+    "names": {
+      "zh-CN": "德累斯顿工业大学",
+      "zh-TW": "德勒斯登工業大學",
+      "en": "Dresden University of Technology",
+      "ja": "ドレスデン工科大学",
+      "de": "Technische Universität Dresden"
+    },
+    "nameEn": "Dresden University of Technology",
+    "nativeName": "Technische Universität Dresden",
+    "abbreviation": "TU Dresden",
+    "country": "DEU",
+    "aliases": [
+      "Technische Universität Dresden",
+      "TU Dresden",
+      "Dresden University of Technology"
+    ],
+    "rankings": {
+      "qs": "=185",
+      "the": "=168",
+      "arwu": "151–200",
+      "usnews": "212",
+      "cs": "154"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-universitatheidelberg",
+    "wikidata": "Q151510",
+    "names": {
+      "zh-CN": "海德堡大学",
+      "zh-TW": "海德堡大學",
+      "en": "Heidelberg University",
+      "ja": "ルプレヒト・カール大学ハイデルベルク",
+      "de": "Ruprecht-Karls-Universität Heidelberg"
+    },
+    "nameEn": "Heidelberg University",
+    "nativeName": "Ruprecht-Karls-Universität Heidelberg",
+    "abbreviation": "Heidelberg",
+    "country": "DEU",
+    "aliases": [
+      "Universität Heidelberg",
+      "Heidelberg University"
+    ],
+    "rankings": {
+      "qs": "86",
+      "the": "=45",
+      "arwu": "59",
+      "usnews": "=68",
+      "cs": "264"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-universityofbonn",
+    "wikidata": "Q152171",
+    "names": {
+      "zh-CN": "波恩大学",
+      "zh-TW": "波昂大學",
+      "en": "University of Bonn",
+      "ja": "ライン・フリードリヒ・ヴィルヘルム大学ボン",
+      "de": "Rheinische Friedrich-Wilhelms-Universität Bonn"
+    },
+    "nameEn": "University of Bonn",
+    "nativeName": "Rheinische Friedrich-Wilhelms-Universität Bonn",
+    "abbreviation": "Uni Bonn",
+    "country": "DEU",
+    "aliases": [
+      "Rheinische Friedrich-Wilhelms-Universität Bonn",
+      "University of Bonn"
+    ],
+    "rankings": {
+      "qs": "=209",
+      "the": "89",
+      "arwu": "69",
+      "usnews": "=179",
+      "cs": "203"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-universityofcologne",
+    "wikidata": "Q54096",
+    "names": {
+      "zh-CN": "科隆大学",
+      "zh-TW": "科隆大學",
+      "en": "University of Cologne",
+      "ja": "ケルン大学",
+      "de": "Universität zu Köln"
+    },
+    "nameEn": "University of Cologne",
+    "nativeName": "Universität zu Köln",
+    "abbreviation": "Uni Köln",
+    "country": "DEU",
+    "aliases": [
+      "University of Cologne"
+    ],
+    "rankings": {
+      "qs": "269",
+      "the": "=163",
+      "arwu": "151–200",
+      "usnews": "=238",
+      "cs": "393"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-universityoffreiburg",
+    "wikidata": "Q153987",
+    "names": {
+      "zh-CN": "弗赖堡大学",
+      "zh-TW": "弗萊堡大學",
+      "en": "University of Freiburg",
+      "ja": "アルベルト・ルートヴィヒ大学フライブルク",
+      "de": "Albert-Ludwigs-Universität Freiburg"
+    },
+    "nameEn": "University of Freiburg",
+    "nativeName": "Albert-Ludwigs-Universität Freiburg",
+    "abbreviation": "Uni Freiburg",
+    "country": "DEU",
+    "aliases": [
+      "Albert-Ludwigs-Universitaet Freiburg",
+      "University of Freiburg"
+    ],
+    "rankings": {
+      "qs": "245",
+      "the": "=139",
+      "arwu": "101–150",
+      "usnews": "=227",
+      "cs": "226"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-universityofgottingen",
+    "wikidata": "Q152838",
+    "names": {
+      "zh-CN": "哥廷根大学",
+      "zh-TW": "哥廷根大學",
+      "en": "University of Göttingen",
+      "ja": "ゲオルク・アウグスト大学ゲッティンゲン",
+      "de": "Georg-August-Universität Göttingen"
+    },
+    "nameEn": "University of Göttingen",
+    "nativeName": "Georg-August-Universität Göttingen",
+    "abbreviation": "Uni Göttingen",
+    "country": "DEU",
+    "aliases": [
+      "University of Göttingen",
+      "University of Goettingen"
+    ],
+    "rankings": {
+      "qs": "=261",
+      "the": "=133",
+      "arwu": "151–200",
+      "usnews": "187",
+      "cs": "348"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-universityofhamburg",
+    "wikidata": "Q156725",
+    "names": {
+      "zh-CN": "汉堡大学",
+      "zh-TW": "漢堡大學",
+      "en": "University of Hamburg",
+      "ja": "ハンブルク大学",
+      "de": "Universität Hamburg"
+    },
+    "nameEn": "University of Hamburg",
+    "nativeName": "Universität Hamburg",
+    "abbreviation": "UHH",
+    "country": "DEU",
+    "aliases": [
+      "Universität Hamburg",
+      "University of Hamburg",
+      "Universität Hamburg (UHH)"
+    ],
+    "rankings": {
+      "qs": "=209",
+      "the": "=129",
+      "arwu": "201–300",
+      "usnews": "=146",
+      "cs": "242"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-universityofmunster",
+    "wikidata": "Q168426",
+    "names": {
+      "zh-CN": "明斯特大学",
+      "zh-TW": "明斯特大學",
+      "en": "University of Münster",
+      "ja": "ミュンスター大学",
+      "de": "Universität Münster"
+    },
+    "nameEn": "University of Münster",
+    "nativeName": "Universität Münster",
+    "abbreviation": "Uni Münster",
+    "country": "DEU",
+    "aliases": [
+      "University of Münster",
+      "University of Muenster"
+    ],
+    "rankings": {
+      "qs": "=370",
+      "the": "=194",
+      "arwu": "151–200",
+      "usnews": "=218",
+      "cs": "451"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-universityoftubingen",
+    "wikidata": "Q153978",
+    "names": {
+      "zh-CN": "蒂宾根大学",
+      "zh-TW": "杜賓根大學",
+      "en": "University of Tübingen",
+      "ja": "エバーハルト・カール大学テュービンゲン",
+      "de": "Eberhard Karls Universität Tübingen"
+    },
+    "nameEn": "University of Tübingen",
+    "nativeName": "Eberhard Karls Universität Tübingen",
+    "abbreviation": "EKUT",
+    "country": "DEU",
+    "aliases": [
+      "Eberhard Karls Universität Tübingen",
+      "University of Tübingen",
+      "University of Tuebingen"
+    ],
+    "rankings": {
+      "qs": "=230",
+      "the": "=101",
+      "arwu": "151–200",
+      "usnews": "=193",
+      "cs": "174"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "deu-universityofwurzburg",
+    "wikidata": "Q161976",
+    "names": {
+      "zh-CN": "维尔茨堡大学",
+      "zh-TW": "符茲堡大學",
+      "en": "University of Würzburg",
+      "ja": "ユリウス・マクシミリアン大学ヴュルツブルク",
+      "de": "Julius-Maximilians-Universität Würzburg"
+    },
+    "nameEn": "University of Würzburg",
+    "nativeName": "Julius-Maximilians-Universität Würzburg",
+    "abbreviation": "JMU",
+    "country": "DEU",
+    "aliases": [
+      "Julius-Maximilians-Universität Würzburg",
+      "University of Würzburg",
+      "University of Wuerzburg"
+    ],
+    "rankings": {
+      "qs": "430",
+      "the": "182",
+      "arwu": "201–300",
+      "usnews": "=249",
+      "cs": "226"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "dnk-aarhusuniversity",
+    "wikidata": "Q924265",
+    "names": {
+      "zh-CN": "奥胡斯大学",
+      "zh-TW": "奧胡斯大學",
+      "en": "Aarhus University",
+      "ja": "オーフス大学",
+      "de": "Universität Aarhus"
+    },
+    "nameEn": "Aarhus University",
+    "nativeName": "Aarhus Universitet",
+    "abbreviation": "AU",
+    "country": "DNK",
+    "aliases": [
+      "Aarhus University"
+    ],
+    "rankings": {
+      "qs": "=128",
+      "the": "=97",
+      "arwu": "81",
+      "usnews": "=117",
+      "cs": "106"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "dnk-technicaluniversityofdenmark",
+    "wikidata": "Q1269766",
+    "names": {
+      "zh-CN": "丹麦技术大学",
+      "zh-TW": "丹麥理工大學",
+      "en": "Technical University of Denmark",
+      "ja": "デンマーク工科大学",
+      "de": "Dänemarks Technische Universität"
+    },
+    "nameEn": "Technical University of Denmark",
+    "nativeName": "Danmarks Tekniske Universitet",
+    "abbreviation": "DTU",
+    "country": "DNK",
+    "aliases": [
+      "Technical University of Denmark",
+      "DTU",
+      "Technical University of Denmark (DTU)"
+    ],
+    "rankings": {
+      "qs": "105",
+      "the": "110",
+      "arwu": "101–150",
+      "usnews": "=189",
+      "cs": "242"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "dnk-universityofcopenhagen",
+    "wikidata": "Q186285",
+    "names": {
+      "zh-CN": "哥本哈根大学",
+      "zh-TW": "哥本哈根大學",
+      "en": "University of Copenhagen",
+      "ja": "コペンハーゲン大学",
+      "de": "Universität Kopenhagen"
+    },
+    "nameEn": "University of Copenhagen",
+    "nativeName": "Københavns Universitet",
+    "abbreviation": "UCPH",
+    "country": "DNK",
+    "aliases": [
+      "University of Copenhagen",
+      "University of Copenhagen (UCPH)"
+    ],
+    "rankings": {
+      "qs": "=90",
+      "the": "81",
+      "arwu": "34",
+      "usnews": "45",
+      "cs": "111"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "esp-complutenseuniversityofmadrid",
+    "wikidata": "Q219694",
+    "names": {
+      "zh-CN": "马德里康普顿斯大学",
+      "zh-TW": "馬德里康普頓斯大學",
+      "en": "Complutense University of Madrid",
+      "ja": "マドリード・コンプルテンセ大学",
+      "de": "Universität Complutense Madrid"
+    },
+    "nameEn": "Complutense University of Madrid",
+    "nativeName": "Universidad Complutense de Madrid",
+    "abbreviation": "UCM",
+    "country": "ESP",
+    "aliases": [
+      "Complutense University of Madrid",
+      "Universidad Complutense de Madrid"
+    ],
+    "rankings": {
+      "qs": "199",
+      "the": "401–450",
+      "arwu": "201–300",
+      "usnews": "=296",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "esp-universitatautonomadebarcelonauab",
+    "wikidata": "Q43452",
+    "names": {
+      "zh-CN": "巴塞罗那自治大学",
+      "zh-TW": "巴塞羅那自治大學",
+      "en": "Autonomous University of Barcelona",
+      "ja": "バルセロナ自治大学",
+      "de": "Autonome Universität Barcelona"
+    },
+    "nameEn": "Autonomous University of Barcelona",
+    "nativeName": "Universidad Autónoma de Barcelona",
+    "abbreviation": "UAB",
+    "country": "ESP",
+    "aliases": [
+      "Universitat Autònoma de Barcelona",
+      "Universitat Autònoma de Barcelona (UAB)",
+      "Autonomous University of Barcelona"
+    ],
+    "rankings": {
+      "qs": "211",
+      "the": "175",
+      "arwu": "201–300",
+      "usnews": "=131",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "esp-universitatdebarcelona",
+    "wikidata": "Q219615",
+    "names": {
+      "zh-CN": "巴塞罗那大学",
+      "zh-TW": "巴塞隆納大學",
+      "en": "University of Barcelona",
+      "ja": "バルセロナ大学",
+      "de": "Universität Barcelona"
+    },
+    "nameEn": "University of Barcelona",
+    "nativeName": "Universidad de Barcelona",
+    "abbreviation": "UB",
+    "country": "ESP",
+    "aliases": [
+      "Universitat de Barcelona",
+      "University of Barcelona"
+    ],
+    "rankings": {
+      "qs": "=165",
+      "the": "=143",
+      "arwu": "151–200",
+      "usnews": "88",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "fin-aaltouniversity",
+    "wikidata": "Q300980",
+    "names": {
+      "zh-CN": "阿尔托大学",
+      "zh-TW": "阿爾託大學",
+      "en": "Aalto University",
+      "ja": "アールト大学",
+      "de": "Aalto-Universität"
+    },
+    "nameEn": "Aalto University",
+    "nativeName": "Aalto-yliopisto",
+    "abbreviation": "Aalto",
+    "country": "FIN",
+    "aliases": [
+      "Aalto University"
+    ],
+    "rankings": {
+      "qs": "=126",
+      "the": "=183",
+      "arwu": "401–500",
+      "usnews": "=290",
+      "cs": "154"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "fin-universityofhelsinki",
+    "wikidata": "Q28695",
+    "names": {
+      "zh-CN": "赫尔辛基大学",
+      "zh-TW": "赫爾辛基大學",
+      "en": "University of Helsinki",
+      "ja": "ヘルシンキ大学",
+      "de": "Universität Helsinki"
+    },
+    "nameEn": "University of Helsinki",
+    "nativeName": "Helsingin yliopisto",
+    "abbreviation": "UH",
+    "country": "FIN",
+    "aliases": [
+      "University of Helsinki"
+    ],
+    "rankings": {
+      "qs": "=123",
+      "the": "=118",
+      "arwu": "101–150",
+      "usnews": "109",
+      "cs": "226"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "fra-aixmarseilleuniversity",
+    "wikidata": "Q2302586",
+    "names": {
+      "zh-CN": "艾克斯-马赛大学",
+      "zh-TW": "艾克斯-馬賽大學",
+      "en": "Aix-Marseille University",
+      "ja": "エクス＝マルセイユ大学",
+      "de": "Aix-Marseille Universität"
+    },
+    "nameEn": "Aix-Marseille University",
+    "nativeName": "Aix-Marseille Université",
+    "abbreviation": "AMU",
+    "country": "FRA",
+    "aliases": [
+      "Aix-Marseille University",
+      "Aix Marseille University",
+      "Aix-Marseille Université"
+    ],
+    "rankings": {
+      "qs": "=443",
+      "the": null,
+      "arwu": "151–200",
+      "usnews": "=247",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "fra-institutpolytechniquedeparis",
+    "wikidata": "Q48759778",
+    "names": {
+      "zh-CN": "巴黎理工学院",
+      "zh-TW": "巴黎理工學院",
+      "en": "Polytechnic Institute of Paris",
+      "ja": "パリ工科大学",
+      "de": "Institut Polytechnique de Paris"
+    },
+    "nameEn": "Polytechnic Institute of Paris",
+    "nativeName": "Institut polytechnique de Paris",
+    "abbreviation": "IP Paris",
+    "country": "FRA",
+    "aliases": [
+      "Institut Polytechnique de Paris"
+    ],
+    "rankings": {
+      "qs": "=43",
+      "the": "=75",
+      "arwu": "201–300",
+      "usnews": "=328",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "fra-sorbonneuniversity",
+    "wikidata": "Q41497113",
+    "names": {
+      "zh-CN": "索邦大学",
+      "zh-TW": "索邦大學",
+      "en": "Sorbonne University",
+      "ja": "ソルボンヌ大学",
+      "de": "Sorbonne Université"
+    },
+    "nameEn": "Sorbonne University",
+    "nativeName": "Sorbonne Université",
+    "abbreviation": "SU",
+    "country": "FRA",
+    "aliases": [
+      "Sorbonne University",
+      "Sorbonne Université"
+    ],
+    "rankings": {
+      "qs": "73",
+      "the": null,
+      "arwu": "55",
+      "usnews": "67",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "fra-universitegrenoblealpes",
+    "wikidata": "Q945876",
+    "names": {
+      "zh-CN": "格勒诺布尔大学",
+      "zh-TW": "格勒諾布爾大學",
+      "en": "Grenoble Alpes University",
+      "ja": "グルノーブル大学",
+      "de": "Universität Grenoble"
+    },
+    "nameEn": "Grenoble Alpes University",
+    "nativeName": "Université Grenoble Alpes",
+    "abbreviation": "UGA",
+    "country": "FRA",
+    "aliases": [
+      "Université Grenoble Alpes",
+      "Université Grenoble Alpes (UGA)"
+    ],
+    "rankings": {
+      "qs": "387",
+      "the": "401–450",
+      "arwu": "151–200",
+      "usnews": "=320",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "fra-universitepariscite",
+    "wikidata": "Q55849612",
+    "names": {
+      "zh-CN": "巴黎西岱大学",
+      "zh-TW": "巴黎西岱大學",
+      "en": "Paris Cité University",
+      "ja": "パリ-シテ大学",
+      "de": "Université Paris-Cité"
+    },
+    "nameEn": "Paris Cité University",
+    "nativeName": "Université Paris Cité",
+    "abbreviation": "UPCité",
+    "country": "FRA",
+    "aliases": [
+      "Université Paris Cité"
+    ],
+    "rankings": {
+      "qs": "=303",
+      "the": "=201",
+      "arwu": "57",
+      "usnews": "=61",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "fra-universiteparissaclay",
+    "wikidata": "Q109409389",
+    "names": {
+      "zh-CN": "巴黎-萨克雷大学",
+      "zh-TW": "巴黎-薩克雷大學",
+      "en": "Paris-Saclay University",
+      "ja": "パリ＝サクレー大学",
+      "de": "Universität Paris-Saclay"
+    },
+    "nameEn": "Paris-Saclay University",
+    "nativeName": "Université Paris-Saclay",
+    "abbreviation": "UPSaclay",
+    "country": "FRA",
+    "aliases": [
+      "Université Paris-Saclay",
+      "Paris-Saclay University"
+    ],
+    "rankings": {
+      "qs": "76",
+      "the": "78",
+      "arwu": "13",
+      "usnews": "=82",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "fra-universitepsl",
+    "wikidata": "Q1163431",
+    "names": {
+      "zh-CN": "巴黎文理研究大学",
+      "zh-TW": "巴黎文理研究大學",
+      "en": "Paris Sciences et Lettres University",
+      "ja": "PSL研究大学",
+      "de": "Université Paris Sciences et Lettres"
+    },
+    "nameEn": "Paris Sciences et Lettres University",
+    "nativeName": "Université Paris Sciences et Lettres",
+    "abbreviation": "PSL",
+    "country": "FRA",
+    "aliases": [
+      "Université PSL",
+      "Paris Sciences et Lettres – PSL Research University Paris",
+      "PSL University",
+      "Université Paris Sciences et Lettres (PSL)"
+    ],
+    "rankings": {
+      "qs": "34",
+      "the": "57",
+      "arwu": "33",
+      "usnews": "108",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "fra-universityofmontpellier",
+    "wikidata": "Q776223",
+    "names": {
+      "zh-CN": "蒙彼利埃大学",
+      "zh-TW": "蒙彼利埃大學",
+      "en": "University of Montpellier",
+      "ja": "モンペリエ大学",
+      "de": "Universität Montpellier"
+    },
+    "nameEn": "University of Montpellier",
+    "nativeName": "Université de Montpellier",
+    "abbreviation": "UM",
+    "country": "FRA",
+    "aliases": [
+      "Université de Montpellier",
+      "Montpellier University",
+      "University of Montpellier"
+    ],
+    "rankings": {
+      "qs": "473",
+      "the": "401–450",
+      "arwu": "151–200",
+      "usnews": "=259",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "fra-universityofstrasbourg",
+    "wikidata": "Q157575",
+    "names": {
+      "zh-CN": "斯特拉斯堡大学",
+      "zh-TW": "史特拉斯堡大學",
+      "en": "University of Strasbourg",
+      "ja": "ストラスブール大学",
+      "de": "Universität Straßburg"
+    },
+    "nameEn": "University of Strasbourg",
+    "nativeName": "Université de Strasbourg",
+    "abbreviation": "Unistra",
+    "country": "FRA",
+    "aliases": [
+      "Université de Strasbourg",
+      "University of Strasbourg"
+    ],
+    "rankings": {
+      "qs": "=456",
+      "the": null,
+      "arwu": "101–150",
+      "usnews": "=331",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-cardiffuniversity",
+    "wikidata": "Q1035745",
+    "names": {
+      "zh-CN": "卡迪夫大学",
+      "zh-TW": "卡地夫大學",
+      "en": "Cardiff University",
+      "ja": "カーディフ大学",
+      "de": "Cardiff University"
+    },
+    "nameEn": "Cardiff University",
+    "nativeName": "Cardiff University",
+    "abbreviation": "Cardiff",
+    "country": "GBR",
+    "aliases": [
+      "Cardiff University"
+    ],
+    "rankings": {
+      "qs": "=179",
+      "the": "=257",
+      "arwu": "201–300",
+      "usnews": "211",
+      "cs": "226"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-durhamuniversity",
+    "wikidata": "Q458393",
+    "names": {
+      "zh-CN": "杜伦大学",
+      "zh-TW": "杜倫大學",
+      "en": "Durham University",
+      "ja": "ダラム大学",
+      "de": "University of Durham"
+    },
+    "nameEn": "Durham University",
+    "nativeName": "Durham University",
+    "abbreviation": "Durham",
+    "country": "GBR",
+    "aliases": [
+      "Durham University"
+    ],
+    "rankings": {
+      "qs": "85",
+      "the": "=157",
+      "arwu": "201–300",
+      "usnews": "=270",
+      "cs": "317"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-imperialcollegelondon",
+    "wikidata": "Q189022",
+    "names": {
+      "zh-CN": "伦敦帝国学院",
+      "zh-TW": "倫敦帝國學院",
+      "en": "Imperial College London",
+      "ja": "インペリアル・カレッジ・ロンドン",
+      "de": "Imperial College London"
+    },
+    "nameEn": "Imperial College London",
+    "nativeName": "Imperial College of Science, Technology and Medicine",
+    "abbreviation": "Imperial",
+    "country": "GBR",
+    "aliases": [
+      "Imperial College London"
+    ],
+    "rankings": {
+      "qs": "=2",
+      "the": "8",
+      "arwu": "29",
+      "usnews": "=14",
+      "cs": "65"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-kingscollegelondon",
+    "wikidata": "Q245247",
+    "names": {
+      "zh-CN": "伦敦国王学院",
+      "zh-TW": "倫敦國王學院",
+      "en": "King's College London",
+      "ja": "キングス・カレッジ・ロンドン",
+      "de": "King’s College London"
+    },
+    "nameEn": "King's College London",
+    "nativeName": "King's College London",
+    "abbreviation": "KCL",
+    "country": "GBR",
+    "aliases": [
+      "King's College London",
+      "King’s College London",
+      "King's College London (KCL)"
+    ],
+    "rankings": {
+      "qs": "37",
+      "the": "40",
+      "arwu": "67",
+      "usnews": "=42",
+      "cs": "127"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-lancasteruniversity",
+    "wikidata": "Q262854",
+    "names": {
+      "zh-CN": "兰卡斯特大学",
+      "zh-TW": "蘭卡斯特大學",
+      "en": "Lancaster University",
+      "ja": "ランカスター大学",
+      "de": "Lancaster University"
+    },
+    "nameEn": "Lancaster University",
+    "nativeName": "University of Lancaster",
+    "abbreviation": "Lancaster",
+    "country": "GBR",
+    "aliases": [
+      "Lancaster University"
+    ],
+    "rankings": {
+      "qs": "164",
+      "the": "=183",
+      "arwu": "301–400",
+      "usnews": "=324",
+      "cs": "264"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-londonschoolofhygieneandtropicalmedicinelshtm",
+    "wikidata": "Q1126189",
+    "names": {
+      "zh-CN": "伦敦卫生与热带医学院",
+      "zh-TW": "倫敦衛生與熱帶醫學院",
+      "en": "London School of Hygiene and Tropical Medicine",
+      "ja": "ロンドン衛生・熱帯医療校",
+      "de": "London School of Hygiene and Tropical Medicine"
+    },
+    "nameEn": "London School of Hygiene and Tropical Medicine",
+    "nativeName": "London School of Hygiene and Tropical Medicine",
+    "abbreviation": "LSHTM",
+    "country": "GBR",
+    "aliases": [
+      "London School of Hygiene and Tropical Medicine",
+      "London School of Hygiene & Tropical Medicine",
+      "London School of Hygiene & Tropical Medicine (LSHTM)"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": "201–300",
+      "usnews": "=127",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-newcastleuniversity",
+    "wikidata": "Q837164",
+    "names": {
+      "zh-CN": "纽卡斯尔大学",
+      "zh-TW": "紐卡索大學",
+      "en": "Newcastle University",
+      "ja": "ニューカッスル大学",
+      "de": "Newcastle University"
+    },
+    "nameEn": "Newcastle University",
+    "nativeName": "Newcastle University",
+    "abbreviation": "Newcastle",
+    "country": "GBR",
+    "aliases": [
+      "Newcastle University"
+    ],
+    "rankings": {
+      "qs": "149",
+      "the": "=154",
+      "arwu": "201–300",
+      "usnews": "=202",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-queenmaryuniversityoflondon",
+    "wikidata": "Q195668",
+    "names": {
+      "zh-CN": "伦敦玛丽女王大学",
+      "zh-TW": "倫敦瑪麗女王大學",
+      "en": "Queen Mary University of London",
+      "ja": "ロンドン大学クイーン・メアリー",
+      "de": "Queen Mary University of London"
+    },
+    "nameEn": "Queen Mary University of London",
+    "nativeName": "Queen Mary University of London",
+    "abbreviation": "QMUL",
+    "country": "GBR",
+    "aliases": [
+      "Queen Mary University of London",
+      "Queen Mary University of London (QMUL)"
+    ],
+    "rankings": {
+      "qs": "103",
+      "the": "=129",
+      "arwu": "201–300",
+      "usnews": "101",
+      "cs": "186"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-queensuniversitybelfast",
+    "wikidata": "Q877925",
+    "names": {
+      "zh-CN": "贝尔法斯特女王大学",
+      "zh-TW": "貝爾法斯特女王大學",
+      "en": "Queen's University Belfast",
+      "ja": "クイーンズ大学ベルファスト",
+      "de": "Queen’s University Belfast"
+    },
+    "nameEn": "Queen's University Belfast",
+    "nativeName": "Queen's University of Belfast",
+    "abbreviation": "QUB",
+    "country": "GBR",
+    "aliases": [
+      "Queen's University Belfast",
+      "Queen’s University Belfast",
+      "Queen's University Belfast (QUB)"
+    ],
+    "rankings": {
+      "qs": "=174",
+      "the": "=196",
+      "arwu": "201–300",
+      "usnews": "241",
+      "cs": "264"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-londonschoolofeconomicsandpoliticalsciencelse",
+    "wikidata": "Q174570",
+    "names": {
+      "zh-CN": "伦敦政治经济学院",
+      "zh-TW": "倫敦政治經濟學院",
+      "en": "London School of Economics and Political Science",
+      "ja": "ロンドン・スクール・オブ・エコノミクス",
+      "de": "London School of Economics"
+    },
+    "nameEn": "London School of Economics and Political Science",
+    "nativeName": "The London School of Economics and Political Science",
+    "abbreviation": "LSE",
+    "country": "GBR",
+    "aliases": [
+      "The London School of Economics and Political Science (LSE)",
+      "London School of Economics and Political Science",
+      "The London School of Economics and Political Science",
+      "London School of Economics and Political Science (LSE)"
+    ],
+    "rankings": {
+      "qs": "62",
+      "the": "47",
+      "arwu": "101–150",
+      "usnews": "=223",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofedinburgh",
+    "wikidata": "Q160302",
+    "names": {
+      "zh-CN": "爱丁堡大学",
+      "zh-TW": "愛丁堡大學",
+      "en": "University of Edinburgh",
+      "ja": "エディンバラ大学",
+      "de": "Universität von Edinburgh"
+    },
+    "nameEn": "University of Edinburgh",
+    "nativeName": "University of Edinburgh",
+    "abbreviation": "Edinburgh",
+    "country": "GBR",
+    "aliases": [
+      "The University of Edinburgh",
+      "University of Edinburgh"
+    ],
+    "rankings": {
+      "qs": "35",
+      "the": "=29",
+      "arwu": "38",
+      "usnews": "41",
+      "cs": "38"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofmanchester",
+    "wikidata": "Q230899",
+    "names": {
+      "zh-CN": "曼彻斯特大学",
+      "zh-TW": "曼徹斯特大學",
+      "en": "University of Manchester",
+      "ja": "マンチェスター大学",
+      "de": "University of Manchester"
+    },
+    "nameEn": "University of Manchester",
+    "nativeName": "University of Manchester",
+    "abbreviation": "Manchester",
+    "country": "GBR",
+    "aliases": [
+      "The University of Manchester",
+      "University of Manchester"
+    ],
+    "rankings": {
+      "qs": "=40",
+      "the": "60",
+      "arwu": "51",
+      "usnews": "=68",
+      "cs": "203"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofsheffield",
+    "wikidata": "Q823917",
+    "names": {
+      "zh-CN": "谢菲尔德大学",
+      "zh-TW": "雪菲爾大學",
+      "en": "University of Sheffield",
+      "ja": "シェフィールド大学",
+      "de": "Universität Sheffield"
+    },
+    "nameEn": "University of Sheffield",
+    "nativeName": "University of Sheffield",
+    "abbreviation": "Sheffield",
+    "country": "GBR",
+    "aliases": [
+      "The University of Sheffield",
+      "University of Sheffield"
+    ],
+    "rankings": {
+      "qs": "=82",
+      "the": "=104",
+      "arwu": "151–200",
+      "usnews": "186",
+      "cs": "226"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-ucl",
+    "wikidata": "Q193196",
+    "names": {
+      "zh-CN": "伦敦大学学院",
+      "zh-TW": "倫敦大學學院",
+      "en": "University College London",
+      "ja": "ユニヴァーシティ・カレッジ・ロンドン",
+      "de": "University College London"
+    },
+    "nameEn": "University College London",
+    "nativeName": "University College London",
+    "abbreviation": "UCL",
+    "country": "GBR",
+    "aliases": [
+      "UCL",
+      "University College London",
+      "University College London (UCL)"
+    ],
+    "rankings": {
+      "qs": "=8",
+      "the": "=17",
+      "arwu": "17",
+      "usnews": "9",
+      "cs": "85"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofbath",
+    "wikidata": "Q1422458",
+    "names": {
+      "zh-CN": "巴斯大学",
+      "zh-TW": "巴斯大學",
+      "en": "University of Bath",
+      "ja": "バース大学",
+      "de": "University of Bath"
+    },
+    "nameEn": "University of Bath",
+    "nativeName": "University of Bath",
+    "abbreviation": "Bath",
+    "country": "GBR",
+    "aliases": [
+      "University of Bath"
+    ],
+    "rankings": {
+      "qs": "125",
+      "the": "=284",
+      "arwu": "501–600",
+      "usnews": "=386",
+      "cs": "214"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofbirmingham",
+    "wikidata": "Q223429",
+    "names": {
+      "zh-CN": "伯明翰大学",
+      "zh-TW": "伯明罕大學",
+      "en": "University of Birmingham",
+      "ja": "バーミンガム大学",
+      "de": "University of Birmingham"
+    },
+    "nameEn": "University of Birmingham",
+    "nativeName": "University of Birmingham",
+    "abbreviation": "Birmingham",
+    "country": "GBR",
+    "aliases": [
+      "University of Birmingham"
+    ],
+    "rankings": {
+      "qs": "=68",
+      "the": "=97",
+      "arwu": "101–150",
+      "usnews": "97",
+      "cs": "174"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofbristol",
+    "wikidata": "Q459506",
+    "names": {
+      "zh-CN": "布里斯托尔大学",
+      "zh-TW": "布里斯托大學",
+      "en": "University of Bristol",
+      "ja": "ブリストル大学",
+      "de": "University of Bristol"
+    },
+    "nameEn": "University of Bristol",
+    "nativeName": "University of Bristol",
+    "abbreviation": "Bristol",
+    "country": "GBR",
+    "aliases": [
+      "University of Bristol"
+    ],
+    "rankings": {
+      "qs": "57",
+      "the": "82",
+      "arwu": "91",
+      "usnews": "=115",
+      "cs": "174"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofcambridge",
+    "wikidata": "Q35794",
+    "names": {
+      "zh-CN": "剑桥大学",
+      "zh-TW": "劍橋大學",
+      "en": "University of Cambridge",
+      "ja": "ケンブリッジ大学",
+      "de": "University of Cambridge"
+    },
+    "nameEn": "University of Cambridge",
+    "nativeName": "University of Cambridge",
+    "abbreviation": "Cambridge",
+    "country": "GBR",
+    "aliases": [
+      "University of Cambridge"
+    ],
+    "rankings": {
+      "qs": "6",
+      "the": "5",
+      "arwu": "4",
+      "usnews": "5",
+      "cs": "74"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofexeter",
+    "wikidata": "Q1414861",
+    "names": {
+      "zh-CN": "埃克塞特大学",
+      "zh-TW": "艾希特大學",
+      "en": "University of Exeter",
+      "ja": "エクセター大学",
+      "de": "University of Exeter"
+    },
+    "nameEn": "University of Exeter",
+    "nativeName": "University of Exeter",
+    "abbreviation": "Exeter",
+    "country": "GBR",
+    "aliases": [
+      "University of Exeter"
+    ],
+    "rankings": {
+      "qs": "136",
+      "the": "=157",
+      "arwu": "151–200",
+      "usnews": "138",
+      "cs": "348"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofglasgow",
+    "wikidata": "Q192775",
+    "names": {
+      "zh-CN": "格拉斯哥大学",
+      "zh-TW": "格拉斯哥大學",
+      "en": "University of Glasgow",
+      "ja": "グラスゴー大学",
+      "de": "Universität Glasgow"
+    },
+    "nameEn": "University of Glasgow",
+    "nativeName": "University of Glasgow",
+    "abbreviation": "Glasgow",
+    "country": "GBR",
+    "aliases": [
+      "University of Glasgow"
+    ],
+    "rankings": {
+      "qs": "80",
+      "the": "83",
+      "arwu": "151–200",
+      "usnews": "=77",
+      "cs": "146"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofleeds",
+    "wikidata": "Q503424",
+    "names": {
+      "zh-CN": "利兹大学",
+      "zh-TW": "里茲大學",
+      "en": "University of Leeds",
+      "ja": "リーズ大学",
+      "de": "University of Leeds"
+    },
+    "nameEn": "University of Leeds",
+    "nativeName": "University of Leeds",
+    "abbreviation": "Leeds",
+    "country": "GBR",
+    "aliases": [
+      "University of Leeds"
+    ],
+    "rankings": {
+      "qs": "=77",
+      "the": "=113",
+      "arwu": "151–200",
+      "usnews": "=146",
+      "cs": "242"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofleicester",
+    "wikidata": "Q1333399",
+    "names": {
+      "zh-CN": "莱斯特大学",
+      "zh-TW": "萊斯特大學",
+      "en": "University of Leicester",
+      "ja": "レスター大学",
+      "de": "University of Leicester"
+    },
+    "nameEn": "University of Leicester",
+    "nativeName": "University of Leicester",
+    "abbreviation": "Leicester",
+    "country": "GBR",
+    "aliases": [
+      "University of Leicester"
+    ],
+    "rankings": {
+      "qs": "=314",
+      "the": "=209",
+      "arwu": "301–400",
+      "usnews": "=166",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofliverpool",
+    "wikidata": "Q499510",
+    "names": {
+      "zh-CN": "利物浦大学",
+      "zh-TW": "利物浦大學",
+      "en": "University of Liverpool",
+      "ja": "リヴァプール大学",
+      "de": "University of Liverpool"
+    },
+    "nameEn": "University of Liverpool",
+    "nativeName": "University of Liverpool",
+    "abbreviation": "Liverpool",
+    "country": "GBR",
+    "aliases": [
+      "University of Liverpool"
+    ],
+    "rankings": {
+      "qs": "139",
+      "the": "=154",
+      "arwu": "151–200",
+      "usnews": "169",
+      "cs": "203"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofnottingham",
+    "wikidata": "Q472316",
+    "names": {
+      "zh-CN": "诺丁汉大学",
+      "zh-TW": "諾丁漢大學",
+      "en": "University of Nottingham",
+      "ja": "ノッティンガム大学",
+      "de": "University of Nottingham"
+    },
+    "nameEn": "University of Nottingham",
+    "nativeName": "University of Nottingham",
+    "abbreviation": "Nottingham",
+    "country": "GBR",
+    "aliases": [
+      "University of Nottingham"
+    ],
+    "rankings": {
+      "qs": "=97",
+      "the": "=157",
+      "arwu": "101–150",
+      "usnews": "=155",
+      "cs": "317"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofoxford",
+    "wikidata": "Q34433",
+    "names": {
+      "zh-CN": "牛津大学",
+      "zh-TW": "牛津大學",
+      "en": "University of Oxford",
+      "ja": "オックスフォード大学",
+      "de": "University of Oxford"
+    },
+    "nameEn": "University of Oxford",
+    "nativeName": "University of Oxford",
+    "abbreviation": "Oxford",
+    "country": "GBR",
+    "aliases": [
+      "University of Oxford"
+    ],
+    "rankings": {
+      "qs": "4",
+      "the": "1",
+      "arwu": "7",
+      "usnews": "4",
+      "cs": "89"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofreading",
+    "wikidata": "Q1432632",
+    "names": {
+      "zh-CN": "雷丁大学",
+      "zh-TW": "雷丁大學",
+      "en": "University of Reading",
+      "ja": "レディング大学",
+      "de": "University of Reading"
+    },
+    "nameEn": "University of Reading",
+    "nativeName": "University of Reading",
+    "abbreviation": "Reading",
+    "country": "GBR",
+    "aliases": [
+      "University of Reading",
+      "The University of Reading"
+    ],
+    "rankings": {
+      "qs": "=196",
+      "the": "=219",
+      "arwu": "501–600",
+      "usnews": "=408",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofsouthampton",
+    "wikidata": "Q76473",
+    "names": {
+      "zh-CN": "南安普敦大学",
+      "zh-TW": "南安普敦大學",
+      "en": "University of Southampton",
+      "ja": "サウサンプトン大学",
+      "de": "Universität Southampton"
+    },
+    "nameEn": "University of Southampton",
+    "nativeName": "University of Southampton",
+    "abbreviation": "Southampton",
+    "country": "GBR",
+    "aliases": [
+      "University of Southampton"
+    ],
+    "rankings": {
+      "qs": "=111",
+      "the": "=136",
+      "arwu": "201–300",
+      "usnews": "=125",
+      "cs": "264"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofstandrews",
+    "wikidata": "Q216273",
+    "names": {
+      "zh-CN": "圣安德鲁斯大学",
+      "zh-TW": "聖安德魯斯大學",
+      "en": "University of St Andrews",
+      "ja": "セント・アンドルーズ大学",
+      "de": "University of St Andrews"
+    },
+    "nameEn": "University of St Andrews",
+    "nativeName": "University of St Andrews",
+    "abbreviation": "St Andrews",
+    "country": "GBR",
+    "aliases": [
+      "University of St Andrews"
+    ],
+    "rankings": {
+      "qs": "=115",
+      "the": "=185",
+      "arwu": "301–400",
+      "usnews": "375",
+      "cs": "451"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofwarwick",
+    "wikidata": "Q865528",
+    "names": {
+      "zh-CN": "华威大学",
+      "zh-TW": "華威大學",
+      "en": "University of Warwick",
+      "ja": "ウォーリック大学",
+      "de": "University of Warwick"
+    },
+    "nameEn": "University of Warwick",
+    "nativeName": "University of Warwick",
+    "abbreviation": "Warwick",
+    "country": "GBR",
+    "aliases": [
+      "University of Warwick",
+      "The University of Warwick"
+    ],
+    "rankings": {
+      "qs": "=68",
+      "the": "=113",
+      "arwu": "101–150",
+      "usnews": "200",
+      "cs": "154"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "gbr-universityofyork",
+    "wikidata": "Q967165",
+    "names": {
+      "zh-CN": "约克大学",
+      "zh-TW": "約克大學",
+      "en": "University of York",
+      "ja": "ヨーク大学",
+      "de": "University of York"
+    },
+    "nameEn": "University of York",
+    "nativeName": "University of York",
+    "abbreviation": "York",
+    "country": "GBR",
+    "aliases": [
+      "University of York"
+    ],
+    "rankings": {
+      "qs": "=158",
+      "the": "=168",
+      "arwu": "301–400",
+      "usnews": "=328",
+      "cs": "287"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "hkg-cityuniversityofhongkongcityuhk",
+    "wikidata": "Q787360",
+    "names": {
+      "zh-CN": "香港城市大学",
+      "zh-TW": "香港城市大學",
+      "en": "City University of Hong Kong",
+      "ja": "香港城市大学",
+      "de": "City University of Hong Kong"
+    },
+    "nameEn": "City University of Hong Kong",
+    "nativeName": "香港城市大學",
+    "abbreviation": "CityU",
+    "country": "HKG",
+    "aliases": [
+      "City University of Hong Kong (CityUHK)",
+      "City University of Hong Kong"
+    ],
+    "rankings": {
+      "qs": "=52",
+      "the": "70",
+      "arwu": "95",
+      "usnews": "47",
+      "cs": "85"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "hkbu",
+    "wikidata": "Q603686",
+    "names": {
+      "zh-CN": "香港浸会大学",
+      "zh-TW": "香港浸會大學",
+      "en": "Hong Kong Baptist University",
+      "ja": "香港浸会大学",
+      "de": "Hong Kong Baptist University"
+    },
+    "nameEn": "Hong Kong Baptist University",
+    "nativeName": "香港浸會大學",
+    "abbreviation": "HKBU",
+    "country": "HKG",
+    "aliases": [
+      "Hong Kong Baptist University",
+      "Hong Kong Baptist University (HKBU)"
+    ],
+    "rankings": {
+      "qs": "216",
+      "the": "=205",
+      "arwu": "601–700",
+      "usnews": "=371",
+      "cs": "174"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "hkg-chineseuniversityofhongkongcuhk",
+    "wikidata": "Q15570",
+    "names": {
+      "zh-CN": "香港中文大学",
+      "zh-TW": "香港中文大學",
+      "en": "The Chinese University of Hong Kong",
+      "ja": "香港中文大学",
+      "de": "Chinesische Universität Hongkong"
+    },
+    "nameEn": "The Chinese University of Hong Kong",
+    "nativeName": "香港中文大學",
+    "abbreviation": "CUHK",
+    "country": "HKG",
+    "aliases": [
+      "The Chinese University of Hong Kong (CUHK)",
+      "The Chinese University of Hong Kong",
+      "Chinese University of Hong Kong",
+      "Chinese University of Hong Kong (CUHK)"
+    ],
+    "rankings": {
+      "qs": "18",
+      "the": "42",
+      "arwu": "101–150",
+      "usnews": "=28",
+      "cs": "29"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "hkg-hongkongpolytechnicuniversity",
+    "wikidata": "Q1187271",
+    "names": {
+      "zh-CN": "香港理工大学",
+      "zh-TW": "香港理工大學",
+      "en": "Hong Kong Polytechnic University",
+      "ja": "香港理工大学",
+      "de": "Polytechnische Universität Hongkong"
+    },
+    "nameEn": "Hong Kong Polytechnic University",
+    "nativeName": "香港理工大學",
+    "abbreviation": "PolyU",
+    "country": "HKG",
+    "aliases": [
+      "The Hong Kong Polytechnic University",
+      "The Hong Kong Polytechnic Univ.",
+      "Hong Kong Polytechnic University (PolyU)",
+      "Hong Kong Polytechnic University"
+    ],
+    "rankings": {
+      "qs": "50",
+      "the": "79",
+      "arwu": "101–150",
+      "usnews": "52",
+      "cs": "100"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "hkg-hongkonguniversityofscienceandtechnology",
+    "wikidata": "Q1333303",
+    "names": {
+      "zh-CN": "香港科技大学",
+      "zh-TW": "香港科技大學",
+      "en": "Hong Kong University of Science and Technology",
+      "ja": "香港科技大学",
+      "de": "Hong Kong University of Science and Technology"
+    },
+    "nameEn": "Hong Kong University of Science and Technology",
+    "nativeName": "香港科技大學",
+    "abbreviation": "HKUST",
+    "country": "HKG",
+    "aliases": [
+      "The Hong Kong University of Science and Technology",
+      "HKUST",
+      "Hong Kong University of Science and Technology (HKUST)",
+      "Hong Kong University of Science and Technology"
+    ],
+    "rankings": {
+      "qs": "33",
+      "the": "58",
+      "arwu": "201–300",
+      "usnews": "=82",
+      "cs": "16"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "hkg-universityofhongkong",
+    "wikidata": "Q15568",
+    "names": {
+      "zh-CN": "香港大学",
+      "zh-TW": "香港大學",
+      "en": "University of Hong Kong",
+      "ja": "香港大学",
+      "de": "Universität Hongkong"
+    },
+    "nameEn": "University of Hong Kong",
+    "nativeName": "香港大學",
+    "abbreviation": "HKU",
+    "country": "HKG",
+    "aliases": [
+      "The University of Hong Kong",
+      "University of Hong Kong",
+      "University of Hong Kong (HKU)"
+    ],
+    "rankings": {
+      "qs": "11",
+      "the": "33",
+      "arwu": "62",
+      "usnews": "40",
+      "cs": "65"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "ita-almamaterstudiorumuniversitadibologna",
+    "wikidata": "Q131262",
+    "names": {
+      "zh-CN": "博洛尼亚大学",
+      "zh-TW": "波隆那大學",
+      "en": "University of Bologna",
+      "ja": "ボローニャ大学",
+      "de": "Universität Bologna"
+    },
+    "nameEn": "University of Bologna",
+    "nativeName": "Università di Bologna",
+    "abbreviation": "UNIBO",
+    "country": "ITA",
+    "aliases": [
+      "Alma Mater Studiorum - Università di Bologna",
+      "University of Bologna",
+      "University of Bologna (Unibo)"
+    ],
+    "rankings": {
+      "qs": "=123",
+      "the": "=111",
+      "arwu": "201–300",
+      "usnews": "=150",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "ita-politecnicodimilano",
+    "wikidata": "Q392904",
+    "names": {
+      "zh-CN": "米兰理工大学",
+      "zh-TW": "米蘭理工大學",
+      "en": "Polytechnic University of Milan",
+      "ja": "ミラノ工科大学",
+      "de": "Polytechnikum Mailand"
+    },
+    "nameEn": "Polytechnic University of Milan",
+    "nativeName": "Politecnico di Milano",
+    "abbreviation": "PoliMi",
+    "country": "ITA",
+    "aliases": [
+      "Politecnico di Milano",
+      "Polytechnic University of Milan",
+      "Politecnico di Milano (Polimi)"
+    ],
+    "rankings": {
+      "qs": "=87",
+      "the": "=157",
+      "arwu": "201–300",
+      "usnews": "=340",
+      "cs": "154"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "ita-sapienzauniversityofrome",
+    "wikidata": "Q209344",
+    "names": {
+      "zh-CN": "罗马第一大学",
+      "zh-TW": "羅馬第一大學",
+      "en": "Sapienza University of Rome",
+      "ja": "ローマ・ラ・サピエンツァ大学",
+      "de": "Universität La Sapienza"
+    },
+    "nameEn": "Sapienza University of Rome",
+    "nativeName": "Università degli Studi di Roma \"La Sapienza\"",
+    "abbreviation": "Sapienza",
+    "country": "ITA",
+    "aliases": [
+      "Sapienza University of Rome"
+    ],
+    "rankings": {
+      "qs": "=111",
+      "the": "=147",
+      "arwu": "151–200",
+      "usnews": "=155",
+      "cs": "138"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "ita-scuolanormalesuperioredipisa",
+    "wikidata": "Q672416",
+    "names": {
+      "zh-CN": "比萨高等师范学校",
+      "zh-TW": "比薩高等師範學校",
+      "en": "Scuola Normale Superiore",
+      "ja": "ピサ高等師範学校",
+      "de": "Scuola Normale Superiore"
+    },
+    "nameEn": "Scuola Normale Superiore",
+    "nativeName": "Scuola Normale Superiore",
+    "abbreviation": "SNS",
+    "country": "ITA",
+    "aliases": [
+      "Scuola Normale Superiore di Pisa",
+      "Scuola Normale Superiore - Pisa",
+      "Scuola Normale Superiore"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": "=147",
+      "arwu": "701–800",
+      "usnews": "=340",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "ita-universityofmilanunimi",
+    "wikidata": "Q46210",
+    "names": {
+      "zh-CN": "米兰大学",
+      "zh-TW": "米蘭大學",
+      "en": "University of Milan",
+      "ja": "ミラノ大学",
+      "de": "Universität Mailand"
+    },
+    "nameEn": "University of Milan",
+    "nativeName": "Università degli Studi di Milano",
+    "abbreviation": "UNIMI",
+    "country": "ITA",
+    "aliases": [
+      "University of Milan",
+      "University of Milan (UNIMI)"
+    ],
+    "rankings": {
+      "qs": "=270",
+      "the": "351–375",
+      "arwu": "201–300",
+      "usnews": "=160",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "ita-universityofpadua",
+    "wikidata": "Q193510",
+    "names": {
+      "zh-CN": "帕多瓦大学",
+      "zh-TW": "帕多瓦大學",
+      "en": "University of Padua",
+      "ja": "パドヴァ大学",
+      "de": "Universität Padua"
+    },
+    "nameEn": "University of Padua",
+    "nativeName": "Università degli Studi di Padova",
+    "abbreviation": "UNIPD",
+    "country": "ITA",
+    "aliases": [
+      "Università di Padova",
+      "University of Padua",
+      "University of Padova",
+      "University of Padua (UNIPD)"
+    ],
+    "rankings": {
+      "qs": "204",
+      "the": "=224",
+      "arwu": "151–200",
+      "usnews": "175",
+      "cs": "348"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "jpn-hokkaidouniversity",
+    "wikidata": "Q1057199",
+    "names": {
+      "zh-CN": "北海道大学",
+      "zh-TW": "北海道大學",
+      "en": "Hokkaido University",
+      "ja": "北海道大学",
+      "de": "Universität Hokkaidō"
+    },
+    "nameEn": "Hokkaido University",
+    "nativeName": "北海道大学",
+    "abbreviation": "Hokudai",
+    "country": "JPN",
+    "aliases": [
+      "Hokkaido University"
+    ],
+    "rankings": {
+      "qs": "=179",
+      "the": "376–400",
+      "arwu": "201–300",
+      "usnews": "=405",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "jpn-instituteofsciencetokyo",
+    "wikidata": "Q116264906",
+    "names": {
+      "zh-CN": "东京科学大学",
+      "zh-TW": "東京科學大學",
+      "en": "Institute of Science Tokyo",
+      "ja": "東京科学大学",
+      "de": "Wissenschaftsinstitut Tokio"
+    },
+    "nameEn": "Institute of Science Tokyo",
+    "nativeName": "東京科学大学",
+    "abbreviation": "Science Tokyo",
+    "country": "JPN",
+    "aliases": [
+      "Institute of Science Tokyo"
+    ],
+    "rankings": {
+      "qs": "=97",
+      "the": "=185",
+      "arwu": "151–200",
+      "usnews": "338",
+      "cs": "186"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "jpn-kyotouniversity",
+    "wikidata": "Q336264",
+    "names": {
+      "zh-CN": "京都大学",
+      "zh-TW": "京都大學",
+      "en": "Kyoto University",
+      "ja": "京都大学",
+      "de": "Universität Kyōto"
+    },
+    "nameEn": "Kyoto University",
+    "nativeName": "京都大学",
+    "abbreviation": "KyotoU",
+    "country": "JPN",
+    "aliases": [
+      "Kyoto University"
+    ],
+    "rankings": {
+      "qs": "64",
+      "the": "=62",
+      "arwu": "43",
+      "usnews": "=162",
+      "cs": "242"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "jpn-kyushuuniversity",
+    "wikidata": "Q1188786",
+    "names": {
+      "zh-CN": "九州大学",
+      "zh-TW": "九州大學",
+      "en": "Kyushu University",
+      "ja": "九州大学",
+      "de": "Universität Kyūshū"
+    },
+    "nameEn": "Kyushu University",
+    "nativeName": "九州大学",
+    "abbreviation": "Kyushu",
+    "country": "JPN",
+    "aliases": [
+      "Kyushu University"
+    ],
+    "rankings": {
+      "qs": "171",
+      "the": "301–325",
+      "arwu": "301–400",
+      "usnews": "=331",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "jpn-nagoyauniversity",
+    "wikidata": "Q1191132",
+    "names": {
+      "zh-CN": "名古屋大学",
+      "zh-TW": "名古屋大學",
+      "en": "Nagoya University",
+      "ja": "名古屋大学",
+      "de": "Universität Nagoya"
+    },
+    "nameEn": "Nagoya University",
+    "nativeName": "名古屋大学",
+    "abbreviation": "Nagoya",
+    "country": "JPN",
+    "aliases": [
+      "Nagoya University"
+    ],
+    "rankings": {
+      "qs": "156",
+      "the": "=242",
+      "arwu": "101–150",
+      "usnews": "=328",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "jpn-universityofosaka",
+    "wikidata": "Q651233",
+    "names": {
+      "zh-CN": "大阪大学",
+      "zh-TW": "大阪大學",
+      "en": "University of Osaka",
+      "ja": "大阪大学",
+      "de": "Universität Osaka"
+    },
+    "nameEn": "University of Osaka",
+    "nativeName": "大阪大学",
+    "abbreviation": "UOsaka",
+    "country": "JPN",
+    "aliases": [
+      "The University of Osaka",
+      "Osaka University",
+      "The University of Osaka (UOsaka)",
+      "University of Osaka"
+    ],
+    "rankings": {
+      "qs": "95",
+      "the": "=147",
+      "arwu": "101–150",
+      "usnews": "=264",
+      "cs": "214"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "jpn-universityoftokyo",
+    "wikidata": "Q7842",
+    "names": {
+      "zh-CN": "东京大学",
+      "zh-TW": "東京大學",
+      "en": "University of Tokyo",
+      "ja": "東京大学",
+      "de": "Universität Tokio"
+    },
+    "nameEn": "University of Tokyo",
+    "nativeName": "東京大学",
+    "abbreviation": "UTokyo",
+    "country": "JPN",
+    "aliases": [
+      "The University of Tokyo",
+      "University of Tokyo",
+      "The University of Tokyo (UTokyo)"
+    ],
+    "rankings": {
+      "qs": "39",
+      "the": "27",
+      "arwu": "30",
+      "usnews": "72",
+      "cs": "106"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "jpn-tohokuuniversity",
+    "wikidata": "Q1062129",
+    "names": {
+      "zh-CN": "东北大学",
+      "zh-TW": "東北大學",
+      "en": "Tohoku University",
+      "ja": "東北大学",
+      "de": "Universität Tōhoku"
+    },
+    "nameEn": "Tohoku University",
+    "nativeName": "東北大学",
+    "abbreviation": "Tohoku",
+    "country": "JPN",
+    "aliases": [
+      "Tohoku University"
+    ],
+    "rankings": {
+      "qs": "102",
+      "the": "=106",
+      "arwu": "201–300",
+      "usnews": "=268",
+      "cs": "287"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "kor-hanyanguniversity",
+    "wikidata": "Q40006",
+    "names": {
+      "zh-CN": "汉阳大学",
+      "zh-TW": "漢陽大學",
+      "en": "Hanyang University",
+      "ja": "漢陽大学校",
+      "de": "Hanyang-Universität"
+    },
+    "nameEn": "Hanyang University",
+    "nativeName": "한양대학교",
+    "abbreviation": "HYU",
+    "country": "KOR",
+    "aliases": [
+      "Hanyang University"
+    ],
+    "rankings": {
+      "qs": "155",
+      "the": "=296",
+      "arwu": "301–400",
+      "usnews": "=415",
+      "cs": "242"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "kor-kaist",
+    "wikidata": "Q39949",
+    "names": {
+      "zh-CN": "韩国科学技术院",
+      "zh-TW": "韓國科學技術院",
+      "en": "Korea Advanced Institute of Science and Technology",
+      "ja": "KAIST",
+      "de": "KAIST"
+    },
+    "nameEn": "Korea Advanced Institute of Science and Technology",
+    "nativeName": "한국과학기술원",
+    "abbreviation": "KAIST",
+    "country": "KOR",
+    "aliases": [
+      "KAIST",
+      "Korea Advanced Institute of Science and Technology (KAIST)",
+      "Korea Advanced Institute of Science and Technology"
+    ],
+    "rankings": {
+      "qs": "65",
+      "the": "64",
+      "arwu": "201–300",
+      "usnews": "=245",
+      "cs": "21"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "kor-koreauniversity",
+    "wikidata": "Q39997",
+    "names": {
+      "zh-CN": "高丽大学",
+      "zh-TW": "高麗大學",
+      "en": "Korea University",
+      "ja": "高麗大学校",
+      "de": "Korea University"
+    },
+    "nameEn": "Korea University",
+    "nativeName": "고려대학교",
+    "abbreviation": "KU",
+    "country": "KOR",
+    "aliases": [
+      "Korea University"
+    ],
+    "rankings": {
+      "qs": "=52",
+      "the": "128",
+      "arwu": "201–300",
+      "usnews": "=255",
+      "cs": "97"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "kor-pohanguniversityofscienceandtechnologypostech",
+    "wikidata": "Q40018",
+    "names": {
+      "zh-CN": "浦项工科大学",
+      "zh-TW": "浦項工科大學",
+      "en": "Pohang University of Science and Technology",
+      "ja": "浦項工科大学校",
+      "de": "Technisch-Naturwissenschaftliche Universität Pohang"
+    },
+    "nameEn": "Pohang University of Science and Technology",
+    "nativeName": "포항공과대학교",
+    "abbreviation": "POSTECH",
+    "country": "KOR",
+    "aliases": [
+      "Pohang University of Science And Technology (POSTECH)",
+      "Pohang University of Science and Technology (POSTECH)",
+      "Pohang University of Science and Technology",
+      "POSTECH"
+    ],
+    "rankings": {
+      "qs": "106",
+      "the": "=143",
+      "arwu": "301–400",
+      "usnews": "=345",
+      "cs": "100"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "kor-seoulnationaluniversity",
+    "wikidata": "Q39913",
+    "names": {
+      "zh-CN": "首尔大学",
+      "zh-TW": "首爾大學",
+      "en": "Seoul National University",
+      "ja": "ソウル大学校",
+      "de": "Nationaluniversität Seoul"
+    },
+    "nameEn": "Seoul National University",
+    "nativeName": "국립대학법인 서울대학교",
+    "abbreviation": "SNU",
+    "country": "KOR",
+    "aliases": [
+      "Seoul National University",
+      "Seoul National University (SNU)"
+    ],
+    "rankings": {
+      "qs": "38",
+      "the": "56",
+      "arwu": "87",
+      "usnews": "121",
+      "cs": "32"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "kor-sungkyunkwanuniversityskku",
+    "wikidata": "Q41085",
+    "names": {
+      "zh-CN": "成均馆大学",
+      "zh-TW": "成均館大學",
+      "en": "Sungkyunkwan University",
+      "ja": "成均館大学校",
+      "de": "Sungkyunkwan University"
+    },
+    "nameEn": "Sungkyunkwan University",
+    "nativeName": "성균관대학교",
+    "abbreviation": "SKKU",
+    "country": "KOR",
+    "aliases": [
+      "Sungkyunkwan University (SKKU)",
+      "Sungkyunkwan University"
+    ],
+    "rankings": {
+      "qs": "108",
+      "the": "68",
+      "arwu": "201–300",
+      "usnews": "244",
+      "cs": "138"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "kor-yonseiuniversity",
+    "wikidata": "Q39988",
+    "names": {
+      "zh-CN": "延世大学",
+      "zh-TW": "延世大學",
+      "en": "Yonsei University",
+      "ja": "延世大学校",
+      "de": "Yonsei University"
+    },
+    "nameEn": "Yonsei University",
+    "nativeName": "연세대학교",
+    "abbreviation": "Yonsei",
+    "country": "KOR",
+    "aliases": [
+      "Yonsei University",
+      "Yonsei University (Seoul campus)"
+    ],
+    "rankings": {
+      "qs": "42",
+      "the": "80",
+      "arwu": "151–200",
+      "usnews": "=135",
+      "cs": "109"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "must",
+    "wikidata": "Q847993",
+    "names": {
+      "zh-CN": "澳门科技大学",
+      "zh-TW": "澳門科技大學",
+      "en": "Macau University of Science and Technology",
+      "ja": "マカオ科技大学",
+      "de": "Macau University of Science and Technology"
+    },
+    "nameEn": "Macau University of Science and Technology",
+    "nativeName": "澳門科技大學",
+    "abbreviation": "MUST",
+    "country": "MAC",
+    "aliases": [
+      "Macau University of Science and Technology",
+      "MUST"
+    ],
+    "rankings": {
+      "qs": "=398",
+      "the": "=269",
+      "arwu": "601–700",
+      "usnews": "=568",
+      "cs": "393"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "macau",
+    "wikidata": "Q1563050",
+    "names": {
+      "zh-CN": "澳门大学",
+      "zh-TW": "澳門大學",
+      "en": "University of Macau",
+      "ja": "澳門大学",
+      "de": "Universität von Macau"
+    },
+    "nameEn": "University of Macau",
+    "nativeName": "澳門大學",
+    "abbreviation": "UM",
+    "country": "MAC",
+    "aliases": [
+      "University of Macau"
+    ],
+    "rankings": {
+      "qs": "267",
+      "the": "=154",
+      "arwu": "301–400",
+      "usnews": "=206",
+      "cs": "127"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "mys-universitikebangsaanmalaysiaukm",
+    "wikidata": "Q1444125",
+    "names": {
+      "zh-CN": "马来西亚国民大学",
+      "zh-TW": "馬來西亞國民大學",
+      "en": "National University of Malaysia",
+      "ja": "マレーシア国民大学",
+      "de": "Nationale Universität Malaysia"
+    },
+    "nameEn": "National University of Malaysia",
+    "nativeName": "Universiti Kebangsaan Malaysia",
+    "abbreviation": "UKM",
+    "country": "MYS",
+    "aliases": [
+      "Universiti Kebangsaan Malaysia (UKM)",
+      "Universiti Kebangsaan Malaysia",
+      "National University of Malaysia",
+      "National University of Malaysia (UKM)"
+    ],
+    "rankings": {
+      "qs": "130",
+      "the": "301–325",
+      "arwu": "701–800",
+      "usnews": "=546",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "mys-universitimalayaum",
+    "wikidata": "Q1142924",
+    "names": {
+      "zh-CN": "马来亚大学",
+      "zh-TW": "馬來亞大學",
+      "en": "Universiti Malaya",
+      "ja": "マラヤ大学",
+      "de": "Universität Malaya"
+    },
+    "nameEn": "Universiti Malaya",
+    "nativeName": "Universiti Malaya",
+    "abbreviation": "UM",
+    "country": "MYS",
+    "aliases": [
+      "Universiti Malaya (UM)",
+      "University of Malaya",
+      "Universiti Malaya"
+    ],
+    "rankings": {
+      "qs": "56",
+      "the": "=194",
+      "arwu": "601–700",
+      "usnews": "311",
+      "cs": "521"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "mys-universitiputramalaysiaupm",
+    "wikidata": "Q1458579",
+    "names": {
+      "zh-CN": "马来西亚博特拉大学",
+      "zh-TW": "馬來西亞博特拉大學",
+      "en": "University of Putra Malaysia",
+      "ja": "マレーシアプトラ大学",
+      "de": "Putra Universität Malaysia"
+    },
+    "nameEn": "University of Putra Malaysia",
+    "nativeName": "Universiti Putra Malaysia",
+    "abbreviation": "UPM",
+    "country": "MYS",
+    "aliases": [
+      "Universiti Putra Malaysia (UPM)",
+      "Universiti Putra Malaysia",
+      "University Putra Malaysia"
+    ],
+    "rankings": {
+      "qs": "138",
+      "the": "451–500",
+      "arwu": "801–900",
+      "usnews": "=543",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "mys-universitisainsmalaysiausm",
+    "wikidata": "Q1973130",
+    "names": {
+      "zh-CN": "马来西亚理科大学",
+      "zh-TW": "馬來西亞理科大學",
+      "en": "Universiti Sains Malaysia",
+      "ja": "マレーシアサインズ大学",
+      "de": "Science University Malaysia"
+    },
+    "nameEn": "Universiti Sains Malaysia",
+    "nativeName": "Universiti Sains Malaysia",
+    "abbreviation": "USM",
+    "country": "MYS",
+    "aliases": [
+      "Universiti Sains Malaysia (USM)",
+      "Universiti Sains Malaysia",
+      "University of Science, Malaysia"
+    ],
+    "rankings": {
+      "qs": "=128",
+      "the": "326–350",
+      "arwu": "501–600",
+      "usnews": "=378",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "mys-universititeknologimalaysiautm",
+    "wikidata": "Q24401",
+    "names": {
+      "zh-CN": "马来西亚工艺大学",
+      "zh-TW": "馬來西亞工藝大學",
+      "en": "University of Technology Malaysia",
+      "ja": "マレーシア技術大学",
+      "de": "Technische Universität Malaysia"
+    },
+    "nameEn": "University of Technology Malaysia",
+    "nativeName": "Universiti Teknologi Malaysia",
+    "abbreviation": "UTM",
+    "country": "MYS",
+    "aliases": [
+      "Universiti Teknologi Malaysia (UTM)",
+      "Universiti Teknologi Malaysia"
+    ],
+    "rankings": {
+      "qs": "=158",
+      "the": "401–450",
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "nld-delftuniversityoftechnology",
+    "wikidata": "Q752663",
+    "names": {
+      "zh-CN": "代尔夫特理工大学",
+      "zh-TW": "代爾夫特理工大學",
+      "en": "Delft University of Technology",
+      "ja": "デルフト工科大学",
+      "de": "Technische Universität Delft"
+    },
+    "nameEn": "Delft University of Technology",
+    "nativeName": "Technische Universiteit Delft",
+    "abbreviation": "TU Delft",
+    "country": "NLD",
+    "aliases": [
+      "Delft University of Technology",
+      "TU Delft"
+    ],
+    "rankings": {
+      "qs": "48",
+      "the": "50",
+      "arwu": "151–200",
+      "usnews": "=170",
+      "cs": "74"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "nld-eindhovenuniversityoftechnology",
+    "wikidata": "Q280824",
+    "names": {
+      "zh-CN": "埃因霍温理工大学",
+      "zh-TW": "埃因霍溫理工大學",
+      "en": "Eindhoven University of Technology",
+      "ja": "アイントホーフェン工科大学",
+      "de": "Technische Universität Eindhoven"
+    },
+    "nameEn": "Eindhoven University of Technology",
+    "nativeName": "Technische Universiteit Eindhoven",
+    "abbreviation": "TU/e",
+    "country": "NLD",
+    "aliases": [
+      "Eindhoven University of Technology",
+      "TU Eindhoven",
+      "Eindhoven University of Technology (TU/e)"
+    ],
+    "rankings": {
+      "qs": "152",
+      "the": "=180",
+      "arwu": "301–400",
+      "usnews": "=400",
+      "cs": "242"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "nld-erasmusuniversityrotterdam",
+    "wikidata": "Q633529",
+    "names": {
+      "zh-CN": "鹿特丹伊拉斯姆斯大学",
+      "zh-TW": "鹿特丹伊拉斯姆斯大學",
+      "en": "Erasmus University Rotterdam",
+      "ja": "ロッテルダム大学",
+      "de": "Erasmus-Universität Rotterdam"
+    },
+    "nameEn": "Erasmus University Rotterdam",
+    "nativeName": "Erasmus Universiteit Rotterdam",
+    "abbreviation": "EUR",
+    "country": "NLD",
+    "aliases": [
+      "Erasmus University Rotterdam",
+      "Erasmus University Rotterdam (EUR)"
+    ],
+    "rankings": {
+      "qs": "148",
+      "the": "109",
+      "arwu": "101–150",
+      "usnews": "89",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "nld-leidenuniversity",
+    "wikidata": "Q156598",
+    "names": {
+      "zh-CN": "莱顿大学",
+      "zh-TW": "萊登大學",
+      "en": "Leiden University",
+      "ja": "ライデン大学",
+      "de": "Universität Leiden"
+    },
+    "nameEn": "Leiden University",
+    "nativeName": "Universiteit Leiden",
+    "abbreviation": "Leiden",
+    "country": "NLD",
+    "aliases": [
+      "Leiden University"
+    ],
+    "rankings": {
+      "qs": "=119",
+      "the": "69",
+      "arwu": "101–150",
+      "usnews": "=61",
+      "cs": "287"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "nld-maastrichtuniversity",
+    "wikidata": "Q1137652",
+    "names": {
+      "zh-CN": "马斯特里赫特大学",
+      "zh-TW": "馬斯垂克大學",
+      "en": "Maastricht University",
+      "ja": "マーストリヒト大学",
+      "de": "Universität Maastricht"
+    },
+    "nameEn": "Maastricht University",
+    "nativeName": "Universiteit Maastricht",
+    "abbreviation": "UM",
+    "country": "NLD",
+    "aliases": [
+      "Maastricht University"
+    ],
+    "rankings": {
+      "qs": "254",
+      "the": "=133",
+      "arwu": "301–400",
+      "usnews": "=183",
+      "cs": "521"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "nld-radbouduniversitynijmegen",
+    "wikidata": "Q632004",
+    "names": {
+      "zh-CN": "奈梅亨拉德伯德大学",
+      "zh-TW": "拉德堡德大學",
+      "en": "Radboud University",
+      "ja": "ラドバウド大学",
+      "de": "Radboud-Universität Nijmegen"
+    },
+    "nameEn": "Radboud University",
+    "nativeName": "Radboud Universiteit Nijmegen",
+    "abbreviation": "Radboud",
+    "country": "NLD",
+    "aliases": [
+      "Radboud University",
+      "Radboud University Nijmegen"
+    ],
+    "rankings": {
+      "qs": "=283",
+      "the": "=161",
+      "arwu": "151–200",
+      "usnews": "=142",
+      "cs": "226"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "nld-universityofamsterdam",
+    "wikidata": "Q214341",
+    "names": {
+      "zh-CN": "阿姆斯特丹大学",
+      "zh-TW": "阿姆斯特丹大學",
+      "en": "University of Amsterdam",
+      "ja": "アムステルダム大学",
+      "de": "Universiteit van Amsterdam"
+    },
+    "nameEn": "University of Amsterdam",
+    "nativeName": "Universiteit van Amsterdam",
+    "abbreviation": "UvA",
+    "country": "NLD",
+    "aliases": [
+      "University of Amsterdam",
+      "University of Amsterdam (UvA)"
+    ],
+    "rankings": {
+      "qs": "60",
+      "the": "=62",
+      "arwu": "101–150",
+      "usnews": "39",
+      "cs": "132"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "nld-universityofgroningen",
+    "wikidata": "Q850730",
+    "names": {
+      "zh-CN": "格罗宁根大学",
+      "zh-TW": "格羅寧根大學",
+      "en": "University of Groningen",
+      "ja": "フローニンゲン大学",
+      "de": "Reichsuniversität Groningen"
+    },
+    "nameEn": "University of Groningen",
+    "nativeName": "Rijksuniversiteit Groningen",
+    "abbreviation": "RUG",
+    "country": "NLD",
+    "aliases": [
+      "University of Groningen",
+      "University of Groningen (RUG)"
+    ],
+    "rankings": {
+      "qs": "157",
+      "the": "87",
+      "arwu": "84",
+      "usnews": "=77",
+      "cs": "393"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "nld-utrechtuniversity",
+    "wikidata": "Q221653",
+    "names": {
+      "zh-CN": "乌得勒支大学",
+      "zh-TW": "烏特勒支大學",
+      "en": "Utrecht University",
+      "ja": "ユトレヒト大学",
+      "de": "Universität Utrecht"
+    },
+    "nameEn": "Utrecht University",
+    "nativeName": "Universiteit Utrecht",
+    "abbreviation": "UU",
+    "country": "NLD",
+    "aliases": [
+      "Utrecht University"
+    ],
+    "rankings": {
+      "qs": "=113",
+      "the": null,
+      "arwu": "60",
+      "usnews": "54",
+      "cs": "317"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "nld-vrijeuniversiteitamsterdam",
+    "wikidata": "Q1065414",
+    "names": {
+      "zh-CN": "阿姆斯特丹自由大学",
+      "zh-TW": "阿姆斯特丹自由大學",
+      "en": "Vrije Universiteit Amsterdam",
+      "ja": "アムステルダム自由大学",
+      "de": "Vrije Universiteit Amsterdam"
+    },
+    "nameEn": "Vrije Universiteit Amsterdam",
+    "nativeName": "Vrije Universiteit Amsterdam",
+    "abbreviation": "VU",
+    "country": "NLD",
+    "aliases": [
+      "Vrije Universiteit Amsterdam",
+      "VU Amsterdam"
+    ],
+    "rankings": {
+      "qs": "=185",
+      "the": "=176",
+      "arwu": "151–200",
+      "usnews": "91",
+      "cs": "203"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "nld-wageningenuniversityandresearch",
+    "wikidata": "Q422208",
+    "names": {
+      "zh-CN": "瓦赫宁恩大学",
+      "zh-TW": "瓦赫寧恩大學",
+      "en": "Wageningen University & Research",
+      "ja": "ヴァーヘニンゲン大学",
+      "de": "Wageningen University & Research"
+    },
+    "nameEn": "Wageningen University & Research",
+    "nativeName": "Wageningen University & Research",
+    "abbreviation": "WUR",
+    "country": "NLD",
+    "aliases": [
+      "Wageningen University & Research",
+      "Wageningen University & Research (WUR)"
+    ],
+    "rankings": {
+      "qs": "154",
+      "the": "=66",
+      "arwu": "101–150",
+      "usnews": "=119",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "nzl-universityofauckland",
+    "wikidata": "Q492467",
+    "names": {
+      "zh-CN": "奥克兰大学",
+      "zh-TW": "奧克蘭大學",
+      "en": "University of Auckland",
+      "ja": "オークランド大学",
+      "de": "University of Auckland"
+    },
+    "nameEn": "University of Auckland",
+    "nativeName": "University of Auckland",
+    "abbreviation": "UoA",
+    "country": "NZL",
+    "aliases": [
+      "The University of Auckland",
+      "University of Auckland"
+    ],
+    "rankings": {
+      "qs": "67",
+      "the": "=168",
+      "arwu": "201–300",
+      "usnews": "=117",
+      "cs": "264"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "nzl-universityofotago",
+    "wikidata": "Q1201513",
+    "names": {
+      "zh-CN": "奥塔哥大学",
+      "zh-TW": "奧塔哥大學",
+      "en": "University of Otago",
+      "ja": "オタゴ大学",
+      "de": "University of Otago"
+    },
+    "nameEn": "University of Otago",
+    "nativeName": "University of Otago",
+    "abbreviation": "Otago",
+    "country": "NZL",
+    "aliases": [
+      "University of Otago"
+    ],
+    "rankings": {
+      "qs": "198",
+      "the": "351–375",
+      "arwu": "401–500",
+      "usnews": "=290",
+      "cs": "393"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "rus-lomonosovmoscowstateuniversity",
+    "wikidata": "Q13164",
+    "names": {
+      "zh-CN": "莫斯科国立大学",
+      "zh-TW": "莫斯科國立大學",
+      "en": "Lomonosov Moscow State University",
+      "ja": "モスクワ大学",
+      "de": "Lomonossow-Universität"
+    },
+    "nameEn": "Lomonosov Moscow State University",
+    "nativeName": "Московский государственный университет имени М. В. Ломоносова",
+    "abbreviation": "MSU",
+    "country": "RUS",
+    "aliases": [
+      "Lomonosov Moscow State University",
+      "Moscow State University"
+    ],
+    "rankings": {
+      "qs": "=115",
+      "the": null,
+      "arwu": "151–200",
+      "usnews": "=517",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "sgp-nanyangtechnologicaluniversitysingaporentusingapore",
+    "wikidata": "Q721064",
+    "names": {
+      "zh-CN": "南洋理工大学",
+      "zh-TW": "南洋理工大學",
+      "en": "Nanyang Technological University",
+      "ja": "南洋理工大学",
+      "de": "Nanyang Technological University"
+    },
+    "nameEn": "Nanyang Technological University",
+    "nativeName": "Nanyang Technological University",
+    "abbreviation": "NTU Singapore",
+    "country": "SGP",
+    "aliases": [
+      "Nanyang Technological University, Singapore (NTU Singapore)",
+      "Nanyang Technological University, Singapore",
+      "Nanyang Technological University"
+    ],
+    "rankings": {
+      "qs": "12",
+      "the": "28",
+      "arwu": "84",
+      "usnews": "27",
+      "cs": "17"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "sgp-nationaluniversityofsingaporenus",
+    "wikidata": "Q738236",
+    "names": {
+      "zh-CN": "新加坡国立大学",
+      "zh-TW": "新加坡國立大學",
+      "en": "National University of Singapore",
+      "ja": "シンガポール国立大学",
+      "de": "National University of Singapore"
+    },
+    "nameEn": "National University of Singapore",
+    "nativeName": "National University of Singapore",
+    "abbreviation": "NUS",
+    "country": "SGP",
+    "aliases": [
+      "National University of Singapore (NUS)",
+      "National University of Singapore"
+    ],
+    "rankings": {
+      "qs": "10",
+      "the": "15",
+      "arwu": "53",
+      "usnews": "16",
+      "cs": "19"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "swe-chalmersuniversityoftechnology",
+    "wikidata": "Q836805",
+    "names": {
+      "zh-CN": "查尔摩斯工学院",
+      "zh-TW": "查爾摩斯工學院",
+      "en": "Chalmers University of Technology",
+      "ja": "チャルマース工科大学",
+      "de": "Technische Hochschule Chalmers"
+    },
+    "nameEn": "Chalmers University of Technology",
+    "nativeName": "Chalmers tekniska högskola",
+    "abbreviation": "Chalmers",
+    "country": "SWE",
+    "aliases": [
+      "Chalmers University of Technology"
+    ],
+    "rankings": {
+      "qs": "=174",
+      "the": "=257",
+      "arwu": "301–400",
+      "usnews": "=348",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "swe-karolinskainstitute",
+    "wikidata": "Q219564",
+    "names": {
+      "zh-CN": "卡罗琳学院",
+      "zh-TW": "卡羅琳學院",
+      "en": "Karolinska Institutet",
+      "ja": "カロリンスカ研究所",
+      "de": "Karolinska-Institut"
+    },
+    "nameEn": "Karolinska Institutet",
+    "nativeName": "Karolinska Institutet",
+    "abbreviation": "KI",
+    "country": "SWE",
+    "aliases": [
+      "Karolinska Institute",
+      "Karolinska Institutet"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": "55",
+      "arwu": "41",
+      "usnews": "=57",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "swe-kthroyalinstituteoftechnology",
+    "wikidata": "Q854280",
+    "names": {
+      "zh-CN": "皇家工学院",
+      "zh-TW": "皇家工學院",
+      "en": "KTH Royal Institute of Technology",
+      "ja": "スウェーデン王立工科大学",
+      "de": "Königliche Technische Hochschule"
+    },
+    "nameEn": "KTH Royal Institute of Technology",
+    "nativeName": "Kungliga Tekniska högskolan",
+    "abbreviation": "KTH",
+    "country": "SWE",
+    "aliases": [
+      "KTH Royal Institute of Technology",
+      "KTH Royal Inst. of Technology"
+    ],
+    "rankings": {
+      "qs": "=82",
+      "the": "=106",
+      "arwu": "201–300",
+      "usnews": "=249",
+      "cs": "162"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "swe-lunduniversity",
+    "wikidata": "Q218506",
+    "names": {
+      "zh-CN": "隆德大学",
+      "zh-TW": "隆德大學",
+      "en": "Lund University",
+      "ja": "ルンド大学",
+      "de": "Universität Lund"
+    },
+    "nameEn": "Lund University",
+    "nativeName": "Lunds universitet",
+    "abbreviation": "LU",
+    "country": "SWE",
+    "aliases": [
+      "Lund University"
+    ],
+    "rankings": {
+      "qs": "71",
+      "the": "=104",
+      "arwu": "101–150",
+      "usnews": "124",
+      "cs": "521"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "swe-stockholmuniversity",
+    "wikidata": "Q221645",
+    "names": {
+      "zh-CN": "斯德哥尔摩大学",
+      "zh-TW": "斯德哥爾摩大學",
+      "en": "Stockholm University",
+      "ja": "ストックホルム大学",
+      "de": "Universität Stockholm"
+    },
+    "nameEn": "Stockholm University",
+    "nativeName": "Stockholms universitet",
+    "abbreviation": "SU",
+    "country": "SWE",
+    "aliases": [
+      "Stockholm University"
+    ],
+    "rankings": {
+      "qs": "167",
+      "the": "=231",
+      "arwu": "101–150",
+      "usnews": "=193",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "swe-universityofgothenburg",
+    "wikidata": "Q371522",
+    "names": {
+      "zh-CN": "哥特堡大学",
+      "zh-TW": "哥特堡大學",
+      "en": "University of Gothenburg",
+      "ja": "ヨーテボリ大学",
+      "de": "Universität Göteborg"
+    },
+    "nameEn": "University of Gothenburg",
+    "nativeName": "Göteborgs universitet",
+    "abbreviation": "GU",
+    "country": "SWE",
+    "aliases": [
+      "University of Gothenburg"
+    ],
+    "rankings": {
+      "qs": "225",
+      "the": "=219",
+      "arwu": "151–200",
+      "usnews": "=177",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "swe-uppsalauniversity",
+    "wikidata": "Q185246",
+    "names": {
+      "zh-CN": "乌普萨拉大学",
+      "zh-TW": "烏普薩拉大學",
+      "en": "Uppsala University",
+      "ja": "ウプサラ大学",
+      "de": "Universität Uppsala"
+    },
+    "nameEn": "Uppsala University",
+    "nativeName": "Uppsala universitet",
+    "abbreviation": "UU",
+    "country": "SWE",
+    "aliases": [
+      "Uppsala University"
+    ],
+    "rankings": {
+      "qs": "=87",
+      "the": "=133",
+      "arwu": "94",
+      "usnews": "=146",
+      "cs": "242"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-arizonastateuniversity",
+    "wikidata": "Q670897",
+    "names": {
+      "zh-CN": "亚利桑那州立大学",
+      "zh-TW": "亞利桑那州立大學",
+      "en": "Arizona State University",
+      "ja": "アリゾナ州立大学",
+      "de": "Arizona State University"
+    },
+    "nameEn": "Arizona State University",
+    "nativeName": "Arizona State University",
+    "abbreviation": "ASU",
+    "country": "USA",
+    "aliases": [
+      "Arizona State University",
+      "Arizona State University (Tempe)",
+      "Arizona State University (ASU)"
+    ],
+    "rankings": {
+      "qs": "172",
+      "the": "200",
+      "arwu": "101–150",
+      "usnews": "=179",
+      "cs": "63"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-baylorcollegeofmedicinebcm",
+    "wikidata": "Q2892284",
+    "names": {
+      "zh-CN": "贝勒医学院",
+      "zh-TW": "貝勒醫學院",
+      "en": "Baylor College of Medicine",
+      "ja": "ベイラー医科大学",
+      "de": "Baylor College of Medicine"
+    },
+    "nameEn": "Baylor College of Medicine",
+    "nativeName": "Baylor College of Medicine",
+    "abbreviation": "BCM",
+    "country": "USA",
+    "aliases": [
+      "Baylor College of Medicine",
+      "Baylor College of Medicine (BCM)"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": "201–300",
+      "usnews": "=144",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-bostoncollegebc",
+    "wikidata": "Q49118",
+    "names": {
+      "zh-CN": "波士顿学院",
+      "zh-TW": "波士頓學院",
+      "en": "Boston College",
+      "ja": "ボストンカレッジ",
+      "de": "Boston College"
+    },
+    "nameEn": "Boston College",
+    "nativeName": "Boston College",
+    "abbreviation": "BC",
+    "country": "USA",
+    "aliases": [
+      "Boston College",
+      "Boston College (BC)"
+    ],
+    "rankings": {
+      "qs": "=549",
+      "the": "=284",
+      "arwu": "501–600",
+      "usnews": "=491",
+      "cs": "348"
+    },
+    "nationalRank": "=31"
+  },
+  {
+    "id": "usa-bostonuniversity",
+    "wikidata": "Q49110",
+    "names": {
+      "zh-CN": "波士顿大学",
+      "zh-TW": "波士頓大學",
+      "en": "Boston University",
+      "ja": "ボストン大学",
+      "de": "Boston University"
+    },
+    "nameEn": "Boston University",
+    "nativeName": "Boston University",
+    "abbreviation": "BU",
+    "country": "USA",
+    "aliases": [
+      "Boston University",
+      "Boston University (BU)"
+    ],
+    "rankings": {
+      "qs": "94",
+      "the": "86",
+      "arwu": "101–150",
+      "usnews": "96",
+      "cs": "60"
+    },
+    "nationalRank": "=34"
+  },
+  {
+    "id": "usa-brownuniversity",
+    "wikidata": "Q49114",
+    "names": {
+      "zh-CN": "布朗大学",
+      "zh-TW": "布朗大學",
+      "en": "Brown University",
+      "ja": "ブラウン大学",
+      "de": "Brown University"
+    },
+    "nameEn": "Brown University",
+    "nativeName": "Brown University",
+    "abbreviation": "Brown",
+    "country": "USA",
+    "aliases": [
+      "Brown University"
+    ],
+    "rankings": {
+      "qs": "66",
+      "the": "=73",
+      "arwu": "101–150",
+      "usnews": "=144",
+      "cs": "89"
+    },
+    "nationalRank": "=16"
+  },
+  {
+    "id": "usa-californiainstituteoftechnologycaltech",
+    "wikidata": "Q161562",
+    "names": {
+      "zh-CN": "加州理工学院",
+      "zh-TW": "加州理工學院",
+      "en": "California Institute of Technology",
+      "ja": "カリフォルニア工科大学",
+      "de": "California Institute of Technology"
+    },
+    "nameEn": "California Institute of Technology",
+    "nativeName": "California Institute of Technology",
+    "abbreviation": "Caltech",
+    "country": "USA",
+    "aliases": [
+      "California Institute of Technology (Caltech)",
+      "California Institute of Technology",
+      "California Inst. of Technology"
+    ],
+    "rankings": {
+      "qs": "7",
+      "the": "7",
+      "arwu": "10",
+      "usnews": "=23",
+      "cs": "203"
+    },
+    "nationalRank": "=5"
+  },
+  {
+    "id": "usa-carnegiemellonuniversity",
+    "wikidata": "Q190080",
+    "names": {
+      "zh-CN": "卡内基梅隆大学",
+      "zh-TW": "卡內基美隆大學",
+      "en": "Carnegie Mellon University",
+      "ja": "カーネギーメロン大学",
+      "de": "Carnegie Mellon University"
+    },
+    "nameEn": "Carnegie Mellon University",
+    "nativeName": "Carnegie Mellon University",
+    "abbreviation": "CMU",
+    "country": "USA",
+    "aliases": [
+      "Carnegie Mellon University"
+    ],
+    "rankings": {
+      "qs": "55",
+      "the": "24",
+      "arwu": "101–150",
+      "usnews": "112",
+      "cs": "1"
+    },
+    "nationalRank": "=14"
+  },
+  {
+    "id": "usa-casewesternreserveuniversity",
+    "wikidata": "Q1047060",
+    "names": {
+      "zh-CN": "凯斯西储大学",
+      "zh-TW": "凱斯西儲大學",
+      "en": "Case Western Reserve University",
+      "ja": "ケース・ウェスタン・リザーブ大学",
+      "de": "Case Western Reserve University"
+    },
+    "nameEn": "Case Western Reserve University",
+    "nativeName": "Case Western Reserve University",
+    "abbreviation": "CWRU",
+    "country": "USA",
+    "aliases": [
+      "Case Western Reserve University",
+      "Case Western Reserve University (CWRU)"
+    ],
+    "rankings": {
+      "qs": "=326",
+      "the": "=147",
+      "arwu": "151–200",
+      "usnews": "=189",
+      "cs": "287"
+    },
+    "nationalRank": "=44"
+  },
+  {
+    "id": "usa-columbiauniversity",
+    "wikidata": "Q49088",
+    "names": {
+      "zh-CN": "哥伦比亚大学",
+      "zh-TW": "哥倫比亞大學",
+      "en": "Columbia University",
+      "ja": "コロンビア大学",
+      "de": "Columbia University"
+    },
+    "nameEn": "Columbia University",
+    "nativeName": "Columbia University",
+    "abbreviation": "Columbia",
+    "country": "USA",
+    "aliases": [
+      "Columbia University"
+    ],
+    "rankings": {
+      "qs": "=43",
+      "the": "19",
+      "arwu": "8",
+      "usnews": "10",
+      "cs": "36"
+    },
+    "nationalRank": "=12"
+  },
+  {
+    "id": "usa-cornelluniversity",
+    "wikidata": "Q49115",
+    "names": {
+      "zh-CN": "康奈尔大学",
+      "zh-TW": "康乃爾大學",
+      "en": "Cornell University",
+      "ja": "コーネル大学",
+      "de": "Cornell University"
+    },
+    "nameEn": "Cornell University",
+    "nativeName": "Cornell University",
+    "abbreviation": "Cornell",
+    "country": "USA",
+    "aliases": [
+      "Cornell University"
+    ],
+    "rankings": {
+      "qs": "=16",
+      "the": "21",
+      "arwu": "12",
+      "usnews": "13",
+      "cs": "11"
+    },
+    "nationalRank": "=14"
+  },
+  {
+    "id": "usa-dartmouthcollege",
+    "wikidata": "Q49116",
+    "names": {
+      "zh-CN": "达特茅斯学院",
+      "zh-TW": "達特茅斯學院",
+      "en": "Dartmouth College",
+      "ja": "ダートマス大学",
+      "de": "Dartmouth College"
+    },
+    "nameEn": "Dartmouth College",
+    "nativeName": "Dartmouth College",
+    "abbreviation": "Dartmouth",
+    "country": "USA",
+    "aliases": [
+      "Dartmouth College"
+    ],
+    "rankings": {
+      "qs": "=270",
+      "the": "167",
+      "arwu": "201–300",
+      "usnews": "=331",
+      "cs": "146"
+    },
+    "nationalRank": "=12"
+  },
+  {
+    "id": "usa-dukeuniversity",
+    "wikidata": "Q168751",
+    "names": {
+      "zh-CN": "杜克大学",
+      "zh-TW": "杜克大學",
+      "en": "Duke University",
+      "ja": "デューク大学",
+      "de": "Duke University"
+    },
+    "nameEn": "Duke University",
+    "nativeName": "Duke University",
+    "abbreviation": "Duke",
+    "country": "USA",
+    "aliases": [
+      "Duke University"
+    ],
+    "rankings": {
+      "qs": "70",
+      "the": "32",
+      "arwu": "48",
+      "usnews": "30",
+      "cs": "51"
+    },
+    "nationalRank": "8"
+  },
+  {
+    "id": "usa-emoryuniversity",
+    "wikidata": "Q621043",
+    "names": {
+      "zh-CN": "埃默里大学",
+      "zh-TW": "埃默里大學",
+      "en": "Emory University",
+      "ja": "エモリー大学",
+      "de": "Emory University"
+    },
+    "nameEn": "Emory University",
+    "nativeName": "Emory University",
+    "abbreviation": "Emory",
+    "country": "USA",
+    "aliases": [
+      "Emory University"
+    ],
+    "rankings": {
+      "qs": "183",
+      "the": "108",
+      "arwu": "101–150",
+      "usnews": "=64",
+      "cs": "214"
+    },
+    "nationalRank": "=23"
+  },
+  {
+    "id": "usa-georgetownuniversity",
+    "wikidata": "Q333886",
+    "names": {
+      "zh-CN": "乔治城大学",
+      "zh-TW": "喬治城大學",
+      "en": "Georgetown University",
+      "ja": "ジョージタウン大学",
+      "de": "Georgetown University"
+    },
+    "nameEn": "Georgetown University",
+    "nativeName": "Georgetown University",
+    "abbreviation": "Georgetown",
+    "country": "USA",
+    "aliases": [
+      "Georgetown University"
+    ],
+    "rankings": {
+      "qs": "=289",
+      "the": "=196",
+      "arwu": "601–700",
+      "usnews": "=290",
+      "cs": "242"
+    },
+    "nationalRank": "=23"
+  },
+  {
+    "id": "usa-georgiainstituteoftechnology",
+    "wikidata": "Q864855",
+    "names": {
+      "zh-CN": "佐治亚理工学院",
+      "zh-TW": "喬治亞理工學院",
+      "en": "Georgia Institute of Technology",
+      "ja": "ジョージア工科大学",
+      "de": "Georgia Institute of Technology"
+    },
+    "nameEn": "Georgia Institute of Technology",
+    "nativeName": "Georgia Institute of Technology",
+    "abbreviation": "GT",
+    "country": "USA",
+    "aliases": [
+      "Georgia Institute of Technology",
+      "Georgia Institute of Technology (GT)"
+    ],
+    "rankings": {
+      "qs": "=142",
+      "the": "49",
+      "arwu": "151–200",
+      "usnews": "94",
+      "cs": "6"
+    },
+    "nationalRank": "=29"
+  },
+  {
+    "id": "usa-harvarduniversity",
+    "wikidata": "Q13371",
+    "names": {
+      "zh-CN": "哈佛大学",
+      "zh-TW": "哈佛大學",
+      "en": "Harvard University",
+      "ja": "ハーバード大学",
+      "de": "Harvard University"
+    },
+    "nameEn": "Harvard University",
+    "nativeName": "Harvard University",
+    "abbreviation": "Harvard",
+    "country": "USA",
+    "aliases": [
+      "Harvard University"
+    ],
+    "rankings": {
+      "qs": "5",
+      "the": "6",
+      "arwu": "1",
+      "usnews": "1",
+      "cs": "63"
+    },
+    "nationalRank": "3"
+  },
+  {
+    "id": "usa-icahnschoolofmedicineatmountsinai",
+    "wikidata": "Q1950740",
+    "names": {
+      "zh-CN": "西奈山伊坎医学院",
+      "zh-TW": "西奈山伊坎醫學院",
+      "en": "Icahn School of Medicine at Mount Sinai",
+      "ja": "マウント・サイナイ医科大学",
+      "de": "Icahn School of Medicine at Mount Sinai"
+    },
+    "nameEn": "Icahn School of Medicine at Mount Sinai",
+    "nativeName": "Icahn School of Medicine at Mount Sinai",
+    "abbreviation": "ISMMS",
+    "country": "USA",
+    "aliases": [
+      "Icahn School of Medicine at Mount Sinai"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": "101–150",
+      "usnews": "46",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-indianauniversitybloomington",
+    "wikidata": "Q1079140",
+    "names": {
+      "zh-CN": "印第安纳大学布卢明顿分校",
+      "zh-TW": "印第安納大學布盧明頓分校",
+      "en": "Indiana University Bloomington",
+      "ja": "インディアナ大学ブルーミントン校",
+      "de": "Indiana University Bloomington"
+    },
+    "nameEn": "Indiana University Bloomington",
+    "nativeName": "Indiana University Bloomington",
+    "abbreviation": "IU",
+    "country": "USA",
+    "aliases": [
+      "Indiana University Bloomington",
+      "Indiana University",
+      "Indiana University, Bloomington",
+      "Indiana University Bloomington (IU)"
+    ],
+    "rankings": {
+      "qs": "=360",
+      "the": "=212",
+      "arwu": "151–200",
+      "usnews": "=155",
+      "cs": "111"
+    },
+    "nationalRank": "=73"
+  },
+  {
+    "id": "usa-johnshopkinsuniversity",
+    "wikidata": "Q193727",
+    "names": {
+      "zh-CN": "约翰·霍普金斯大学",
+      "zh-TW": "約翰·霍普金斯大學",
+      "en": "Johns Hopkins University",
+      "ja": "ジョンズ・ホプキンズ大学",
+      "de": "Johns Hopkins University"
+    },
+    "nameEn": "Johns Hopkins University",
+    "nativeName": "Johns Hopkins University",
+    "abbreviation": "JHU",
+    "country": "USA",
+    "aliases": [
+      "Johns Hopkins University",
+      "Johns Hopkins University (JHU)"
+    ],
+    "rankings": {
+      "qs": "=20",
+      "the": "=17",
+      "arwu": "23",
+      "usnews": "=17",
+      "cs": "65"
+    },
+    "nationalRank": "=9"
+  },
+  {
+    "id": "usa-lehighuniversity",
+    "wikidata": "Q622137",
+    "names": {
+      "zh-CN": "利哈伊大学",
+      "zh-TW": "理海大學",
+      "en": "Lehigh University",
+      "ja": "リーハイ大学",
+      "de": "Lehigh University"
+    },
+    "nameEn": "Lehigh University",
+    "nativeName": "Lehigh University",
+    "abbreviation": "Lehigh",
+    "country": "USA",
+    "aliases": [
+      "Lehigh University"
+    ],
+    "rankings": {
+      "qs": "=670",
+      "the": "601–650",
+      "arwu": "901–1000",
+      "usnews": "=1049",
+      "cs": "264"
+    },
+    "nationalRank": "=44"
+  },
+  {
+    "id": "usa-massachusettsinstituteoftechnologymit",
+    "wikidata": "Q49108",
+    "names": {
+      "zh-CN": "麻省理工学院",
+      "zh-TW": "麻省理工學院",
+      "en": "Massachusetts Institute of Technology",
+      "ja": "マサチューセッツ工科大学",
+      "de": "Massachusetts Institute of Technology"
+    },
+    "nameEn": "Massachusetts Institute of Technology",
+    "nativeName": "Massachusetts Institute of Technology",
+    "abbreviation": "MIT",
+    "country": "USA",
+    "aliases": [
+      "Massachusetts Institute of Technology (MIT)",
+      "Massachusetts Institute of Technology",
+      "Massachusetts Inst. of Technology"
+    ],
+    "rankings": {
+      "qs": "1",
+      "the": "2",
+      "arwu": "3",
+      "usnews": "2",
+      "cs": "8"
+    },
+    "nationalRank": "1"
+  },
+  {
+    "id": "usa-mayocliniccollegeofmedicineandscience",
+    "wikidata": "Q6797536",
+    "names": {
+      "zh-CN": "梅奥诊所医学与科学学院",
+      "zh-TW": "梅奧診所醫學與科學學院",
+      "en": "Mayo Clinic College of Medicine and Science",
+      "ja": "メイヨー・クリニック医科学大学",
+      "de": "Mayo Clinic College of Medicine and Science"
+    },
+    "nameEn": "Mayo Clinic College of Medicine and Science",
+    "nativeName": "Mayo Clinic College of Medicine and Science",
+    "abbreviation": "MCCMS",
+    "country": "USA",
+    "aliases": [
+      "Mayo Clinic College of Medicine and Science"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": "101–150",
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-michiganstateuniversity",
+    "wikidata": "Q270222",
+    "names": {
+      "zh-CN": "密歇根州立大学",
+      "zh-TW": "密西根州立大學",
+      "en": "Michigan State University",
+      "ja": "ミシガン州立大学",
+      "de": "Michigan State University"
+    },
+    "nameEn": "Michigan State University",
+    "nativeName": "Michigan State University",
+    "abbreviation": "MSU",
+    "country": "USA",
+    "aliases": [
+      "Michigan State University"
+    ],
+    "rankings": {
+      "qs": "182",
+      "the": "93",
+      "arwu": "151–200",
+      "usnews": "=127",
+      "cs": "154"
+    },
+    "nationalRank": "=69"
+  },
+  {
+    "id": "usa-newyorkuniversitynyu",
+    "wikidata": "Q49210",
+    "names": {
+      "zh-CN": "纽约大学",
+      "zh-TW": "紐約大學",
+      "en": "New York University",
+      "ja": "ニューヨーク大学",
+      "de": "New York University"
+    },
+    "nameEn": "New York University",
+    "nativeName": "New York University",
+    "abbreviation": "NYU",
+    "country": "USA",
+    "aliases": [
+      "New York University (NYU)",
+      "New York University"
+    ],
+    "rankings": {
+      "qs": "58",
+      "the": "=29",
+      "arwu": "26",
+      "usnews": "36",
+      "cs": "24"
+    },
+    "nationalRank": "=31"
+  },
+  {
+    "id": "usa-northeasternuniversity",
+    "wikidata": "Q37548",
+    "names": {
+      "zh-CN": "东北大学",
+      "zh-TW": "東北大學",
+      "en": "Northeastern University",
+      "ja": "ノースイースタン大学",
+      "de": "Northeastern University"
+    },
+    "nameEn": "Northeastern University",
+    "nativeName": "Northeastern University",
+    "abbreviation": "NU",
+    "country": "USA",
+    "aliases": [
+      "Northeastern University",
+      "Northeastern University, US",
+      "Northeastern University (Boston)"
+    ],
+    "rankings": {
+      "qs": "=385",
+      "the": "=254",
+      "arwu": "201–300",
+      "usnews": "232",
+      "cs": "18"
+    },
+    "nationalRank": "=42"
+  },
+  {
+    "id": "usa-northwesternuniversity",
+    "wikidata": "Q309350",
+    "names": {
+      "zh-CN": "西北大学",
+      "zh-TW": "西北大學",
+      "en": "Northwestern University",
+      "ja": "ノースウェスタン大学",
+      "de": "Northwestern University"
+    },
+    "nameEn": "Northwestern University",
+    "nativeName": "Northwestern University",
+    "abbreviation": "NU",
+    "country": "USA",
+    "aliases": [
+      "Northwestern University",
+      "Northwestern University (NU)"
+    ],
+    "rankings": {
+      "qs": "=45",
+      "the": "=29",
+      "arwu": "31",
+      "usnews": "26",
+      "cs": "47"
+    },
+    "nationalRank": "=9"
+  },
+  {
+    "id": "usa-ohiostateuniversitymaincampus",
+    "wikidata": "Q309331",
+    "names": {
+      "zh-CN": "俄亥俄州立大学",
+      "zh-TW": "俄亥俄州立大學",
+      "en": "Ohio State University",
+      "ja": "オハイオ州立大学",
+      "de": "Ohio State University"
+    },
+    "nameEn": "Ohio State University",
+    "nativeName": "Ohio State University",
+    "abbreviation": "Ohio State",
+    "country": "USA",
+    "aliases": [
+      "The Ohio State University",
+      "Ohio State University (Main campus)",
+      "Ohio State University, Columbus",
+      "Ohio State University"
+    ],
+    "rankings": {
+      "qs": "=201",
+      "the": "=97",
+      "arwu": "93",
+      "usnews": "=64",
+      "cs": "81"
+    },
+    "nationalRank": "=44"
+  },
+  {
+    "id": "usa-pennsylvaniastateuniversity",
+    "wikidata": "Q739627",
+    "names": {
+      "zh-CN": "宾夕法尼亚州立大学",
+      "zh-TW": "賓夕法尼亞州立大學",
+      "en": "Pennsylvania State University",
+      "ja": "ペンシルベニア州立大学",
+      "de": "Pennsylvania State University"
+    },
+    "nameEn": "Pennsylvania State University",
+    "nativeName": "Pennsylvania State University",
+    "abbreviation": "Penn State",
+    "country": "USA",
+    "aliases": [
+      "Pennsylvania State University",
+      "Penn State (Main campus)",
+      "Pennsylvania State University, University Park"
+    ],
+    "rankings": {
+      "qs": "=92",
+      "the": "=101",
+      "arwu": "101–150",
+      "usnews": "=92",
+      "cs": "54"
+    },
+    "nationalRank": "=55"
+  },
+  {
+    "id": "usa-princetonuniversity",
+    "wikidata": "Q21578",
+    "names": {
+      "zh-CN": "普林斯顿大学",
+      "zh-TW": "普林斯頓大學",
+      "en": "Princeton University",
+      "ja": "プリンストン大学",
+      "de": "Princeton University"
+    },
+    "nameEn": "Princeton University",
+    "nativeName": "Princeton University",
+    "abbreviation": "Princeton",
+    "country": "USA",
+    "aliases": [
+      "Princeton University"
+    ],
+    "rankings": {
+      "qs": "27",
+      "the": "=3",
+      "arwu": "6",
+      "usnews": "=14",
+      "cs": "30"
+    },
+    "nationalRank": "2"
+  },
+  {
+    "id": "usa-purdueuniversity",
+    "wikidata": "Q217741",
+    "names": {
+      "zh-CN": "普渡大学",
+      "zh-TW": "普渡大學",
+      "en": "Purdue University",
+      "ja": "パデュー大学",
+      "de": "Purdue University"
+    },
+    "nameEn": "Purdue University",
+    "nativeName": "Purdue University",
+    "abbreviation": "Purdue",
+    "country": "USA",
+    "aliases": [
+      "Purdue University",
+      "Purdue University West Lafayette",
+      "Purdue University, West Lafayette"
+    ],
+    "rankings": {
+      "qs": "=100",
+      "the": "84",
+      "arwu": "100",
+      "usnews": "=152",
+      "cs": "22"
+    },
+    "nationalRank": "=55"
+  },
+  {
+    "id": "usa-riceuniversity",
+    "wikidata": "Q842909",
+    "names": {
+      "zh-CN": "莱斯大学",
+      "zh-TW": "萊斯大學",
+      "en": "Rice University",
+      "ja": "ライス大学",
+      "de": "Rice University"
+    },
+    "nameEn": "Rice University",
+    "nativeName": "William Marsh Rice University",
+    "abbreviation": "Rice",
+    "country": "USA",
+    "aliases": [
+      "Rice University"
+    ],
+    "rankings": {
+      "qs": "122",
+      "the": "=101",
+      "arwu": "101–150",
+      "usnews": "201",
+      "cs": "74"
+    },
+    "nationalRank": "=16"
+  },
+  {
+    "id": "usa-rockefelleruniversity",
+    "wikidata": "Q270272",
+    "names": {
+      "zh-CN": "洛克菲勒大学",
+      "zh-TW": "洛克菲勒大學",
+      "en": "The Rockefeller University",
+      "ja": "ロックフェラー大学",
+      "de": "Rockefeller University"
+    },
+    "nameEn": "The Rockefeller University",
+    "nativeName": "Rockefeller University",
+    "abbreviation": "Rockefeller",
+    "country": "USA",
+    "aliases": [
+      "Rockefeller University"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": "32",
+      "usnews": "=125",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-rutgersthestateuniversityofnewjerseynewbrunswick",
+    "wikidata": "Q7382826",
+    "names": {
+      "zh-CN": "罗格斯大学新布朗斯维克分校",
+      "zh-TW": "羅格斯大學新布朗斯維克分校",
+      "en": "Rutgers University–New Brunswick",
+      "ja": "ラトガーズ大学ニューブランズウィック校",
+      "de": "Rutgers University–New Brunswick"
+    },
+    "nameEn": "Rutgers University–New Brunswick",
+    "nativeName": "Rutgers University–New Brunswick",
+    "abbreviation": "Rutgers–NB",
+    "country": "USA",
+    "aliases": [
+      "Rutgers University–New Brunswick",
+      "Rutgers, The State University of New Jersey - New Brunswick",
+      "Rutgers University",
+      "Rutgers, The State University of New Jersey"
+    ],
+    "rankings": {
+      "qs": "=314",
+      "the": "=299",
+      "arwu": "101–150",
+      "usnews": "=155",
+      "cs": "51"
+    },
+    "nationalRank": "=44"
+  },
+  {
+    "id": "usa-stanforduniversity",
+    "wikidata": "Q41506",
+    "names": {
+      "zh-CN": "斯坦福大学",
+      "zh-TW": "史丹佛大學",
+      "en": "Stanford University",
+      "ja": "スタンフォード大学",
+      "de": "Stanford University"
+    },
+    "nameEn": "Stanford University",
+    "nativeName": "Leland Stanford Junior University",
+    "abbreviation": "Stanford",
+    "country": "USA",
+    "aliases": [
+      "Stanford University"
+    ],
+    "rankings": {
+      "qs": "=2",
+      "the": "=3",
+      "arwu": "2",
+      "usnews": "3",
+      "cs": "20"
+    },
+    "nationalRank": "=5"
+  },
+  {
+    "id": "usa-stonybrookuniversity",
+    "wikidata": "Q969850",
+    "names": {
+      "zh-CN": "石溪大学",
+      "zh-TW": "石溪大學",
+      "en": "Stony Brook University",
+      "ja": "ニューヨーク州立大学ストーニーブルック校",
+      "de": "Stony Brook University"
+    },
+    "nameEn": "Stony Brook University",
+    "nativeName": "Stony Brook University",
+    "abbreviation": "SBU",
+    "country": "USA",
+    "aliases": [
+      "Stony Brook University, State University of New York",
+      "Stony Brook University"
+    ],
+    "rankings": {
+      "qs": "=468",
+      "the": "326–350",
+      "arwu": "151–200",
+      "usnews": "236",
+      "cs": "45"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-texasaandmuniversity",
+    "wikidata": "Q49212",
+    "names": {
+      "zh-CN": "得克萨斯农工大学",
+      "zh-TW": "德州農工大學",
+      "en": "Texas A&M University",
+      "ja": "テキサスA&M大学",
+      "de": "Texas A&M University"
+    },
+    "nameEn": "Texas A&M University",
+    "nativeName": "Texas A&M University",
+    "abbreviation": "TAMU",
+    "country": "USA",
+    "aliases": [
+      "Texas A&M University",
+      "Texas A&M University (TAMU)"
+    ],
+    "rankings": {
+      "qs": "169",
+      "the": "153",
+      "arwu": "151–200",
+      "usnews": "=177",
+      "cs": "54"
+    },
+    "nationalRank": "=59"
+  },
+  {
+    "id": "usa-universityoftexasmdandersoncancercenter",
+    "wikidata": "Q1525831",
+    "names": {
+      "zh-CN": "德州大学安德森癌症中心",
+      "zh-TW": "德州大學安德森癌症中心",
+      "en": "The University of Texas MD Anderson Cancer Center",
+      "ja": "テキサス州立大学MDアンダーソンがんセンター",
+      "de": "MD Anderson Cancer Center"
+    },
+    "nameEn": "The University of Texas MD Anderson Cancer Center",
+    "nativeName": "The University of Texas MD Anderson Cancer Center",
+    "abbreviation": "MD Anderson",
+    "country": "USA",
+    "aliases": [
+      "The University of Texas MD Anderson Cancer Center"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": "95",
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-tuftsuniversity",
+    "wikidata": "Q49120",
+    "names": {
+      "zh-CN": "塔夫茨大学",
+      "zh-TW": "塔夫斯大學",
+      "en": "Tufts University",
+      "ja": "タフツ大学",
+      "de": "Tufts University"
+    },
+    "nameEn": "Tufts University",
+    "nativeName": "Tufts University",
+    "abbreviation": "Tufts",
+    "country": "USA",
+    "aliases": [
+      "Tufts University"
+    ],
+    "rankings": {
+      "qs": "=338",
+      "the": "=209",
+      "arwu": "201–300",
+      "usnews": "=275",
+      "cs": "174"
+    },
+    "nationalRank": "=31"
+  },
+  {
+    "id": "usa-universityofalabamaatbirmingham",
+    "wikidata": "Q1472663",
+    "names": {
+      "zh-CN": "阿拉巴马大学伯明翰分校",
+      "zh-TW": "阿拉巴馬大學伯明翰分校",
+      "en": "University of Alabama at Birmingham",
+      "ja": "アラバマ大学バーミンガム校",
+      "de": "University of Alabama at Birmingham"
+    },
+    "nameEn": "University of Alabama at Birmingham",
+    "nativeName": "University of Alabama at Birmingham",
+    "abbreviation": "UAB",
+    "country": "USA",
+    "aliases": [
+      "University of Alabama at Birmingham ",
+      "University of Alabama at Birmingham",
+      "University of Alabama - Birmingham"
+    ],
+    "rankings": {
+      "qs": "951–1000",
+      "the": null,
+      "arwu": "401–500",
+      "usnews": "188",
+      "cs": "615"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-universityofarizona",
+    "wikidata": "Q503419",
+    "names": {
+      "zh-CN": "亚利桑那大学",
+      "zh-TW": "亞利桑那大學",
+      "en": "University of Arizona",
+      "ja": "アリゾナ大学",
+      "de": "University of Arizona"
+    },
+    "nameEn": "University of Arizona",
+    "nativeName": "University of Arizona",
+    "abbreviation": "UArizona",
+    "country": "USA",
+    "aliases": [
+      "The University of Arizona",
+      "University of Arizona"
+    ],
+    "rankings": {
+      "qs": "313",
+      "the": "=139",
+      "arwu": "151–200",
+      "usnews": "102",
+      "cs": "214"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-universityofcaliforniaberkeleyucb",
+    "wikidata": "Q168756",
+    "names": {
+      "zh-CN": "加州大学伯克利分校",
+      "zh-TW": "柏克萊加州大學",
+      "en": "University of California, Berkeley",
+      "ja": "カリフォルニア大学バークレー校",
+      "de": "University of California, Berkeley"
+    },
+    "nameEn": "University of California, Berkeley",
+    "nativeName": "University of California, Berkeley",
+    "abbreviation": "UC Berkeley",
+    "country": "USA",
+    "aliases": [
+      "University of California, Berkeley (UCB)",
+      "University of California, Berkeley",
+      "Univ. of California - Berkeley"
+    ],
+    "rankings": {
+      "qs": "=20",
+      "the": "=9",
+      "arwu": "5",
+      "usnews": "7",
+      "cs": "11"
+    },
+    "nationalRank": "=20"
+  },
+  {
+    "id": "usa-universityofcaliforniadavis",
+    "wikidata": "Q129421",
+    "names": {
+      "zh-CN": "加利福尼亚大学戴维斯分校",
+      "zh-TW": "加利福尼亞大學戴維斯分校",
+      "en": "University of California, Davis",
+      "ja": "カリフォルニア大学デービス校",
+      "de": "University of California in Davis"
+    },
+    "nameEn": "University of California, Davis",
+    "nativeName": "University of California, Davis",
+    "abbreviation": "UC Davis",
+    "country": "USA",
+    "aliases": [
+      "University of California, Davis",
+      "Univ. of California - Davis"
+    ],
+    "rankings": {
+      "qs": "137",
+      "the": "65",
+      "arwu": "101–150",
+      "usnews": "95",
+      "cs": "85"
+    },
+    "nationalRank": "=34"
+  },
+  {
+    "id": "usa-universityofcaliforniairvine",
+    "wikidata": "Q868421",
+    "names": {
+      "zh-CN": "加利福尼亚大学欧文分校",
+      "zh-TW": "加利福尼亞大學爾灣分校",
+      "en": "University of California, Irvine",
+      "ja": "カリフォルニア大学アーバイン校",
+      "de": "University of California, Irvine"
+    },
+    "nameEn": "University of California, Irvine",
+    "nativeName": "University of California, Irvine",
+    "abbreviation": "UCI",
+    "country": "USA",
+    "aliases": [
+      "University of California, Irvine",
+      "Univ. of California - Irvine",
+      "University of California, Irvine (UCI)"
+    ],
+    "rankings": {
+      "qs": "=252",
+      "the": "=97",
+      "arwu": "75",
+      "usnews": "99",
+      "cs": "42"
+    },
+    "nationalRank": "=34"
+  },
+  {
+    "id": "usa-universityofcalifornialosangelesucla",
+    "wikidata": "Q174710",
+    "names": {
+      "zh-CN": "加州大学洛杉矶分校",
+      "zh-TW": "加州大學洛杉磯分校",
+      "en": "University of California, Los Angeles",
+      "ja": "カリフォルニア大学ロサンゼルス校",
+      "de": "University of California, Los Angeles"
+    },
+    "nameEn": "University of California, Los Angeles",
+    "nativeName": "University of California, Los Angeles",
+    "abbreviation": "UCLA",
+    "country": "USA",
+    "aliases": [
+      "University of California, Los Angeles (UCLA)",
+      "University of California, Los Angeles",
+      "Univ. of California - Los Angeles"
+    ],
+    "rankings": {
+      "qs": "49",
+      "the": "20",
+      "arwu": "14",
+      "usnews": "11",
+      "cs": "37"
+    },
+    "nationalRank": "=20"
+  },
+  {
+    "id": "usa-universityofcaliforniasandiegoucsd",
+    "wikidata": "Q622664",
+    "names": {
+      "zh-CN": "加利福尼亚大学圣迭戈分校",
+      "zh-TW": "加利福尼亞大學聖地牙哥分校",
+      "en": "University of California, San Diego",
+      "ja": "カリフォルニア大学サンディエゴ校",
+      "de": "University of California, San Diego"
+    },
+    "nameEn": "University of California, San Diego",
+    "nativeName": "University of California, San Diego",
+    "abbreviation": "UCSD",
+    "country": "USA",
+    "aliases": [
+      "University of California, San Diego (UCSD)",
+      "University of California, San Diego",
+      "Univ. of California - San Diego",
+      "University of California San Diego (UCSD)"
+    ],
+    "rankings": {
+      "qs": "81",
+      "the": "37",
+      "arwu": "20",
+      "usnews": "=23",
+      "cs": "4"
+    },
+    "nationalRank": "=29"
+  },
+  {
+    "id": "usa-universityofcaliforniasanfrancisco",
+    "wikidata": "Q1061104",
+    "names": {
+      "zh-CN": "加利福尼亚大学旧金山分校",
+      "zh-TW": "加利福尼亞大學舊金山分校",
+      "en": "University of California, San Francisco",
+      "ja": "カリフォルニア大学サンフランシスコ校",
+      "de": "University of California, San Francisco"
+    },
+    "nameEn": "University of California, San Francisco",
+    "nativeName": "University of California, San Francisco",
+    "abbreviation": "UCSF",
+    "country": "USA",
+    "aliases": [
+      "University of California, San Francisco",
+      "University of California, San Francisco (UCSF)"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": "21",
+      "usnews": "22",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-universityofcaliforniasantabarbaraucsb",
+    "wikidata": "Q263064",
+    "names": {
+      "zh-CN": "加利福尼亚大学圣巴巴拉分校",
+      "zh-TW": "加利福尼亞大學聖塔芭芭拉分校",
+      "en": "University of California, Santa Barbara",
+      "ja": "カリフォルニア大学サンタバーバラ校",
+      "de": "University of California, Santa Barbara"
+    },
+    "nameEn": "University of California, Santa Barbara",
+    "nativeName": "University of California, Santa Barbara",
+    "abbreviation": "UCSB",
+    "country": "USA",
+    "aliases": [
+      "University of California, Santa Barbara (UCSB)",
+      "University of California, Santa Barbara",
+      "Univ. of California - Santa Barbara"
+    ],
+    "rankings": {
+      "qs": "173",
+      "the": "=71",
+      "arwu": "61",
+      "usnews": "100",
+      "cs": "58"
+    },
+    "nationalRank": "=44"
+  },
+  {
+    "id": "usa-universityofcaliforniasantacruz",
+    "wikidata": "Q1047293",
+    "names": {
+      "zh-CN": "加利福尼亚大学圣克鲁斯分校",
+      "zh-TW": "加州大學聖克魯茲分校",
+      "en": "University of California, Santa Cruz",
+      "ja": "カリフォルニア大学サンタクルーズ校",
+      "de": "University of California, Santa Cruz"
+    },
+    "nameEn": "University of California, Santa Cruz",
+    "nativeName": "University of California, Santa Cruz",
+    "abbreviation": "UCSC",
+    "country": "USA",
+    "aliases": [
+      "University of California, Santa Cruz",
+      "Univ. of California - Santa Cruz"
+    ],
+    "rankings": {
+      "qs": "=458",
+      "the": "=201",
+      "arwu": "151–200",
+      "usnews": "141",
+      "cs": "61"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-universityofchicago",
+    "wikidata": "Q131252",
+    "names": {
+      "zh-CN": "芝加哥大学",
+      "zh-TW": "芝加哥大學",
+      "en": "University of Chicago",
+      "ja": "シカゴ大学",
+      "de": "University of Chicago"
+    },
+    "nameEn": "University of Chicago",
+    "nativeName": "University of Chicago",
+    "abbreviation": "UChicago",
+    "country": "USA",
+    "aliases": [
+      "University of Chicago",
+      "The University of Chicago",
+      "University of Chicago (UChicago)"
+    ],
+    "rankings": {
+      "qs": "24",
+      "the": "16",
+      "arwu": "9",
+      "usnews": "25",
+      "cs": "45"
+    },
+    "nationalRank": "=9"
+  },
+  {
+    "id": "usa-universityofcoloradoanschutzmedicalcampus",
+    "wikidata": "Q4770537",
+    "names": {
+      "zh-CN": "科罗拉多大学安舒茨医学校区",
+      "zh-TW": "科羅拉多大學安舒茨醫學校區",
+      "en": "University of Colorado Anschutz Medical Campus",
+      "ja": "アンシュッツ・メディカル・キャンパス",
+      "de": "Anschutz Medical Campus"
+    },
+    "nameEn": "University of Colorado Anschutz Medical Campus",
+    "nativeName": "University of Colorado Anschutz Medical Campus",
+    "abbreviation": "CU Anschutz",
+    "country": "USA",
+    "aliases": [
+      "University of Colorado Anschutz Medical Campus"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": "=193",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-universityofcoloradoboulder",
+    "wikidata": "Q736674",
+    "names": {
+      "zh-CN": "科罗拉多大学博尔德分校",
+      "zh-TW": "科羅拉多大學波德分校",
+      "en": "University of Colorado Boulder",
+      "ja": "コロラド大学ボルダー校",
+      "de": "University of Colorado Boulder"
+    },
+    "nameEn": "University of Colorado Boulder",
+    "nativeName": "University of Colorado Boulder",
+    "abbreviation": "CU Boulder",
+    "country": "USA",
+    "aliases": [
+      "University of Colorado Boulder"
+    ],
+    "rankings": {
+      "qs": "=320",
+      "the": null,
+      "arwu": "49",
+      "usnews": "=105",
+      "cs": "81"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-universityofflorida",
+    "wikidata": "Q501758",
+    "names": {
+      "zh-CN": "佛罗里达大学",
+      "zh-TW": "佛羅裡達大學",
+      "en": "University of Florida",
+      "ja": "フロリダ大学",
+      "de": "University of Florida"
+    },
+    "nameEn": "University of Florida",
+    "nativeName": "University of Florida",
+    "abbreviation": "UF",
+    "country": "USA",
+    "aliases": [
+      "University of Florida",
+      "University of Florida (UF)"
+    ],
+    "rankings": {
+      "qs": "=228",
+      "the": "138",
+      "arwu": "151–200",
+      "usnews": "=105",
+      "cs": "132"
+    },
+    "nationalRank": "=34"
+  },
+  {
+    "id": "usa-universityofillinoisurbanachampaign",
+    "wikidata": "Q457281",
+    "names": {
+      "zh-CN": "伊利诺伊大学厄巴纳-香槟分校",
+      "zh-TW": "伊利諾大學厄巴納-香檳分校",
+      "en": "University of Illinois Urbana-Champaign",
+      "ja": "イリノイ大学アーバナ・シャンペーン校",
+      "de": "University of Illinois at Urbana-Champaign"
+    },
+    "nameEn": "University of Illinois Urbana-Champaign",
+    "nativeName": "University of Illinois Urbana-Champaign",
+    "abbreviation": "UIUC",
+    "country": "USA",
+    "aliases": [
+      "University of Illinois Urbana-Champaign",
+      "University of Illinois at Urbana-Champaign",
+      "University of Illinois Urbana, Champaign",
+      "Univ. of Illinois at Urbana-Champaign",
+      "University of Illinois Urbana-Champaign (UIUC)"
+    ],
+    "rankings": {
+      "qs": "74",
+      "the": "48",
+      "arwu": "46",
+      "usnews": "98",
+      "cs": "3"
+    },
+    "nationalRank": "=34"
+  },
+  {
+    "id": "usa-universityofmarylandcollegepark",
+    "wikidata": "Q503415",
+    "names": {
+      "zh-CN": "马里兰大学帕克分校",
+      "zh-TW": "馬里蘭大學學院市分校",
+      "en": "University of Maryland, College Park",
+      "ja": "メリーランド大学カレッジパーク校",
+      "de": "University of Maryland, College Park"
+    },
+    "nameEn": "University of Maryland, College Park",
+    "nativeName": "University of Maryland, College Park",
+    "abbreviation": "UMD",
+    "country": "USA",
+    "aliases": [
+      "University of Maryland, College Park",
+      "Univ. of Maryland - College Park",
+      "University of Maryland, College Park (UMD)"
+    ],
+    "rankings": {
+      "qs": "=252",
+      "the": "123",
+      "arwu": "57",
+      "usnews": "=82",
+      "cs": "14"
+    },
+    "nationalRank": "=49"
+  },
+  {
+    "id": "usa-universityofmassachusetts",
+    "wikidata": "Q1061122",
+    "names": {
+      "zh-CN": "马萨诸塞大学系统",
+      "zh-TW": "麻薩諸塞大學系統",
+      "en": "University of Massachusetts System",
+      "ja": "マサチューセッツ大学システム",
+      "de": "University of Massachusetts System"
+    },
+    "nameEn": "University of Massachusetts",
+    "nativeName": "University of Massachusetts",
+    "abbreviation": "UMass System",
+    "country": "USA",
+    "aliases": [
+      "University of Massachusetts"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": "=143",
+      "arwu": null,
+      "usnews": null,
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-universityofmassachusettsamherst",
+    "wikidata": "Q15142",
+    "names": {
+      "zh-CN": "马萨诸塞大学阿默斯特分校",
+      "zh-TW": "麻薩諸塞大學阿默斯特分校",
+      "en": "University of Massachusetts Amherst",
+      "ja": "マサチューセッツ大学アマースト校",
+      "de": "University of Massachusetts Amherst"
+    },
+    "nameEn": "University of Massachusetts Amherst",
+    "nativeName": "University of Massachusetts Amherst",
+    "abbreviation": "UMass Amherst",
+    "country": "USA",
+    "aliases": [
+      "University of Massachusetts Amherst",
+      "University of Massachusetts, Amherst",
+      "Univ. of Massachusetts Amherst"
+    ],
+    "rankings": {
+      "qs": "260",
+      "the": null,
+      "arwu": "201–300",
+      "usnews": "=160",
+      "cs": "43"
+    },
+    "nationalRank": "=59"
+  },
+  {
+    "id": "usa-universityofmichiganannarbor",
+    "wikidata": "Q230492",
+    "names": {
+      "zh-CN": "密歇根大学",
+      "zh-TW": "密西根大學",
+      "en": "University of Michigan",
+      "ja": "ミシガン大学",
+      "de": "University of Michigan"
+    },
+    "nameEn": "University of Michigan",
+    "nativeName": "University of Michigan",
+    "abbreviation": "U-M",
+    "country": "USA",
+    "aliases": [
+      "University of Michigan-Ann Arbor",
+      "University of Michigan, Ann Arbor",
+      "University of Michigan",
+      "University of Michigan (U-M)"
+    ],
+    "rankings": {
+      "qs": "51",
+      "the": "23",
+      "arwu": "35",
+      "usnews": "21",
+      "cs": "15"
+    },
+    "nationalRank": "25"
+  },
+  {
+    "id": "usa-universityofminnesota",
+    "wikidata": "Q238101",
+    "names": {
+      "zh-CN": "明尼苏达大学双城分校",
+      "zh-TW": "明尼蘇達大學雙城分校",
+      "en": "University of Minnesota",
+      "ja": "ミネソタ大学ツインシティー校",
+      "de": "University of Minnesota"
+    },
+    "nameEn": "University of Minnesota",
+    "nativeName": "University of Minnesota",
+    "abbreviation": "UMN",
+    "country": "USA",
+    "aliases": [
+      "University of Minnesota",
+      "University of Minnesota, Twin Cities"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": "88",
+      "arwu": "52",
+      "usnews": "76",
+      "cs": "85"
+    },
+    "nationalRank": "=59"
+  },
+  {
+    "id": "usa-universityofnorthcarolinaatchapelhill",
+    "wikidata": "Q192334",
+    "names": {
+      "zh-CN": "北卡罗来纳大学教堂山分校",
+      "zh-TW": "北卡羅來納大學教堂山分校",
+      "en": "University of North Carolina at Chapel Hill",
+      "ja": "ノース・カロライナ大学チャペル・ヒル校",
+      "de": "University of North Carolina at Chapel Hill"
+    },
+    "nameEn": "University of North Carolina at Chapel Hill",
+    "nativeName": "University of North Carolina at Chapel Hill",
+    "abbreviation": "UNC-Chapel Hill",
+    "country": "USA",
+    "aliases": [
+      "University of North Carolina at Chapel Hill",
+      "University of North Carolina"
+    ],
+    "rankings": {
+      "qs": "=158",
+      "the": "85",
+      "arwu": "40",
+      "usnews": "55",
+      "cs": "74"
+    },
+    "nationalRank": "=27"
+  },
+  {
+    "id": "usa-universityofnotredame",
+    "wikidata": "Q178848",
+    "names": {
+      "zh-CN": "圣母大学",
+      "zh-TW": "聖母大學",
+      "en": "University of Notre Dame",
+      "ja": "ノートルダム大学",
+      "de": "University of Notre Dame"
+    },
+    "nameEn": "University of Notre Dame",
+    "nativeName": "University of Notre Dame du Lac",
+    "abbreviation": "Notre Dame",
+    "country": "USA",
+    "aliases": [
+      "University of Notre Dame"
+    ],
+    "rankings": {
+      "qs": "=300",
+      "the": "=191",
+      "arwu": "301–400",
+      "usnews": "=378",
+      "cs": "138"
+    },
+    "nationalRank": "=20"
+  },
+  {
+    "id": "usa-universityofpennsylvania",
+    "wikidata": "Q49117",
+    "names": {
+      "zh-CN": "宾夕法尼亚大学",
+      "zh-TW": "賓州大學",
+      "en": "University of Pennsylvania",
+      "ja": "ペンシルベニア大学",
+      "de": "Universität von Pennsylvania"
+    },
+    "nameEn": "University of Pennsylvania",
+    "nativeName": "University of Pennsylvania",
+    "abbreviation": "Penn",
+    "country": "USA",
+    "aliases": [
+      "University of Pennsylvania"
+    ],
+    "rankings": {
+      "qs": "15",
+      "the": "14",
+      "arwu": "14",
+      "usnews": "=17",
+      "cs": "34"
+    },
+    "nationalRank": "7"
+  },
+  {
+    "id": "usa-universityofpittsburghpittsburghcampus",
+    "wikidata": "Q235034",
+    "names": {
+      "zh-CN": "匹兹堡大学",
+      "zh-TW": "匹茲堡大學",
+      "en": "University of Pittsburgh",
+      "ja": "ピッツバーグ大学",
+      "de": "University of Pittsburgh"
+    },
+    "nameEn": "University of Pittsburgh",
+    "nativeName": "University of Pittsburgh",
+    "abbreviation": "Pitt",
+    "country": "USA",
+    "aliases": [
+      "University of Pittsburgh",
+      "University of Pittsburgh-Pittsburgh campus"
+    ],
+    "rankings": {
+      "qs": "=279",
+      "the": "166",
+      "arwu": "101–150",
+      "usnews": "=57",
+      "cs": "162"
+    },
+    "nationalRank": "=59"
+  },
+  {
+    "id": "usa-universityofrochester",
+    "wikidata": "Q149990",
+    "names": {
+      "zh-CN": "罗切斯特大学",
+      "zh-TW": "羅徹斯特大學",
+      "en": "University of Rochester",
+      "ja": "ロチェスター大学",
+      "de": "Universität Rochester"
+    },
+    "nameEn": "University of Rochester",
+    "nativeName": "University of Rochester",
+    "abbreviation": "URochester",
+    "country": "USA",
+    "aliases": [
+      "University of Rochester",
+      "University of Rochester (URochester)"
+    ],
+    "rankings": {
+      "qs": "251",
+      "the": "=136",
+      "arwu": "201–300",
+      "usnews": "=208",
+      "cs": "132"
+    },
+    "nationalRank": "=49"
+  },
+  {
+    "id": "usa-universityofsoutherncalifornia",
+    "wikidata": "Q4614",
+    "names": {
+      "zh-CN": "南加州大学",
+      "zh-TW": "南加州大學",
+      "en": "University of Southern California",
+      "ja": "南カリフォルニア大学",
+      "de": "University of Southern California"
+    },
+    "nameEn": "University of Southern California",
+    "nativeName": "University of Southern California",
+    "abbreviation": "USC",
+    "country": "USA",
+    "aliases": [
+      "University of Southern California"
+    ],
+    "rankings": {
+      "qs": "153",
+      "the": "=71",
+      "arwu": "68",
+      "usnews": "=74",
+      "cs": "38"
+    },
+    "nationalRank": "=27"
+  },
+  {
+    "id": "usa-universityoftexasataustin",
+    "wikidata": "Q49213",
+    "names": {
+      "zh-CN": "得克萨斯大学奥斯汀分校",
+      "zh-TW": "德克薩斯州大學奧斯汀分校",
+      "en": "University of Texas at Austin",
+      "ja": "テキサス大学オースティン校",
+      "de": "University of Texas at Austin"
+    },
+    "nameEn": "University of Texas at Austin",
+    "nativeName": "University of Texas at Austin",
+    "abbreviation": "UT Austin",
+    "country": "USA",
+    "aliases": [
+      "University of Texas at Austin",
+      "The University of Texas at Austin"
+    ],
+    "rankings": {
+      "qs": "72",
+      "the": "=53",
+      "arwu": "47",
+      "usnews": "56",
+      "cs": "28"
+    },
+    "nationalRank": "=34"
+  },
+  {
+    "id": "usa-universityoftexassouthwesternmedicalcenter",
+    "wikidata": "Q2725999",
+    "names": {
+      "zh-CN": "德克萨斯大学西南医学中心",
+      "zh-TW": "得克薩斯大學西南醫學中心",
+      "en": "University of Texas Southwestern Medical Center",
+      "ja": "テキサス大学南西部医学センター",
+      "de": "University of Texas Southwestern Medical Center"
+    },
+    "nameEn": "University of Texas Southwestern Medical Center",
+    "nativeName": "University of Texas Southwestern Medical Center",
+    "abbreviation": "UT Southwestern",
+    "country": "USA",
+    "aliases": [
+      "University of Texas Southwestern Medical Center",
+      "The University of Texas Southwestern Medical Center"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": "64",
+      "usnews": "=113",
+      "cs": null
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-universityofutah",
+    "wikidata": "Q168515",
+    "names": {
+      "zh-CN": "犹他大学",
+      "zh-TW": "猶他大學",
+      "en": "University of Utah",
+      "ja": "ユタ大学",
+      "de": "University of Utah"
+    },
+    "nameEn": "University of Utah",
+    "nativeName": "University of Utah",
+    "abbreviation": "Utah",
+    "country": "USA",
+    "aliases": [
+      "University of Utah"
+    ],
+    "rankings": {
+      "qs": "=533",
+      "the": "=242",
+      "arwu": "151–200",
+      "usnews": "=170",
+      "cs": "50"
+    },
+    "nationalRank": null
+  },
+  {
+    "id": "usa-universityofvirginiamaincampus",
+    "wikidata": "Q213439",
+    "names": {
+      "zh-CN": "弗吉尼亚大学",
+      "zh-TW": "維吉尼亞大學",
+      "en": "University of Virginia",
+      "ja": "バージニア大学",
+      "de": "University of Virginia"
+    },
+    "nameEn": "University of Virginia",
+    "nativeName": "University of Virginia",
+    "abbreviation": "UVA",
+    "country": "USA",
+    "aliases": [
+      "University of Virginia",
+      "University of Virginia (Main campus)"
+    ],
+    "rankings": {
+      "qs": "268",
+      "the": "179",
+      "arwu": "201–300",
+      "usnews": "=135",
+      "cs": "48"
+    },
+    "nationalRank": "26"
+  },
+  {
+    "id": "usa-universityofwashington",
+    "wikidata": "Q219563",
+    "names": {
+      "zh-CN": "华盛顿大学",
+      "zh-TW": "華盛頓大學",
+      "en": "University of Washington",
+      "ja": "ワシントン大学",
+      "de": "University of Washington"
+    },
+    "nameEn": "University of Washington",
+    "nativeName": "University of Washington",
+    "abbreviation": "UW",
+    "country": "USA",
+    "aliases": [
+      "University of Washington"
+    ],
+    "rankings": {
+      "qs": "=92",
+      "the": "26",
+      "arwu": "16",
+      "usnews": "12",
+      "cs": "9"
+    },
+    "nationalRank": "=49"
+  },
+  {
+    "id": "usa-universityofwisconsinmadison",
+    "wikidata": "Q838330",
+    "names": {
+      "zh-CN": "威斯康星大学麦迪逊分校",
+      "zh-TW": "威斯康辛大學麥迪遜分校",
+      "en": "University of Wisconsin–Madison",
+      "ja": "ウィスコンシン大学マディソン校",
+      "de": "Universität von Wisconsin-Madison"
+    },
+    "nameEn": "University of Wisconsin–Madison",
+    "nativeName": "University of Wisconsin–Madison",
+    "abbreviation": "UW-Madison",
+    "country": "USA",
+    "aliases": [
+      "University of Wisconsin-Madison",
+      "University of Wisconsin, Madison",
+      "University of Wisconsin - Madison",
+      "University of Wisconsin–Madison"
+    ],
+    "rankings": {
+      "qs": "=131",
+      "the": "=53",
+      "arwu": "35",
+      "usnews": "60",
+      "cs": "26"
+    },
+    "nationalRank": "=34"
+  },
+  {
+    "id": "usa-vanderbiltuniversity",
+    "wikidata": "Q29052",
+    "names": {
+      "zh-CN": "范德比尔特大学",
+      "zh-TW": "範德堡大學",
+      "en": "Vanderbilt University",
+      "ja": "ヴァンダービルト大学",
+      "de": "Universität Vanderbilt"
+    },
+    "nameEn": "Vanderbilt University",
+    "nativeName": "Vanderbilt University",
+    "abbreviation": "Vanderbilt",
+    "country": "USA",
+    "aliases": [
+      "Vanderbilt University"
+    ],
+    "rankings": {
+      "qs": "265",
+      "the": "92",
+      "arwu": "66",
+      "usnews": "=68",
+      "cs": "154"
+    },
+    "nationalRank": "=16"
+  },
+  {
+    "id": "usa-villanovauniversity",
+    "wikidata": "Q1466001",
+    "names": {
+      "zh-CN": "维拉诺瓦大学",
+      "zh-TW": "維拉諾瓦大學",
+      "en": "Villanova University",
+      "ja": "ビラノバ大学",
+      "de": "Villanova University"
+    },
+    "nameEn": "Villanova University",
+    "nativeName": "Villanova University",
+    "abbreviation": "Villanova",
+    "country": "USA",
+    "aliases": [
+      "Villanova University"
+    ],
+    "rankings": {
+      "qs": null,
+      "the": null,
+      "arwu": null,
+      "usnews": "=959",
+      "cs": null
+    },
+    "nationalRank": "=42"
+  },
+  {
+    "id": "usa-wakeforestuniversitywfu",
+    "wikidata": "Q392667",
+    "names": {
+      "zh-CN": "威克森林大学",
+      "zh-TW": "威克森林大學",
+      "en": "Wake Forest University",
+      "ja": "ウェイクフォレスト大学",
+      "de": "Wake Forest University"
+    },
+    "nameEn": "Wake Forest University",
+    "nativeName": "Wake Forest University",
+    "abbreviation": "WFU",
+    "country": "USA",
+    "aliases": [
+      "Wake Forest University",
+      "Wake Forest University (WFU)"
+    ],
+    "rankings": {
+      "qs": "801–850",
+      "the": "451–500",
+      "arwu": "501–600",
+      "usnews": "=514",
+      "cs": null
+    },
+    "nationalRank": "=34"
+  },
+  {
+    "id": "usa-washingtonuniversityinstlouis",
+    "wikidata": "Q777403",
+    "names": {
+      "zh-CN": "圣路易斯华盛顿大学",
+      "zh-TW": "聖路易華盛頓大學",
+      "en": "Washington University in St. Louis",
+      "ja": "ワシントン大学",
+      "de": "Washington University in St. Louis"
+    },
+    "nameEn": "Washington University in St. Louis",
+    "nativeName": "Washington University in St. Louis",
+    "abbreviation": "WUSTL",
+    "country": "USA",
+    "aliases": [
+      "Washington University in St. Louis",
+      "Washington University in St Louis",
+      "Washington University in St. Louis (WUSTL)"
+    ],
+    "rankings": {
+      "qs": "=162",
+      "the": "=66",
+      "arwu": "28",
+      "usnews": "32",
+      "cs": "127"
+    },
+    "nationalRank": "=16"
+  },
+  {
+    "id": "usa-yaleuniversity",
+    "wikidata": "Q49112",
+    "names": {
+      "zh-CN": "耶鲁大学",
+      "zh-TW": "耶魯大學",
+      "en": "Yale University",
+      "ja": "イェール大学",
+      "de": "Yale University"
+    },
+    "nameEn": "Yale University",
+    "nativeName": "Yale University",
+    "abbreviation": "Yale",
+    "country": "USA",
+    "aliases": [
+      "Yale University"
+    ],
+    "rankings": {
+      "qs": "=16",
+      "the": "=9",
+      "arwu": "11",
+      "usnews": "8",
+      "cs": "65"
+    },
+    "nationalRank": "4"
+  }
+]

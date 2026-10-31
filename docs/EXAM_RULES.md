@@ -1,4 +1,4 @@
-# 1.10.0 考试成绩规则与来源
+# 1.10.1 考试成绩规则与来源
 
 核对日期：2026-10-30。仅作成绩记录与有效期提醒，不计算录取资格、跨考试换分或伪造官方总分。实际报告及接收院校要求优先；历史记录按用户选择的考试版本保存，不因当前版本更新擅自换算。
 
@@ -27,3 +27,9 @@
 - 页面只展示静态指南／用户填写记录；不会自动调用考试平台、上传成绩或证件。可点击官方链接自行核对，来源不随业务备份泄露私人信息。
 - 已补核：DALF C2为听说／读写两项各50（[官方示例首页](https://www.france-education-international.fr/document/dalf-c2sujet-demo2candidatcollpe)）；DELE C2三项上限33.33／33.33／33.34（[2024官方指南34–35页](https://examenes.cervantes.es/sites/default/files/Guia_examen_dele_C2_2024_2.pdf)）。法／西考试按报告允许两位小数，不声称固定半分档、不自动求总分。
 - GMAT旧版Q／V现行回顾页称6–51，但[官方CSV规格](https://www.gmac.com/-/media/files/gmac/about-us/2023-score-reporting-portal/gmat-focus/data-file-layout-for-gmat-focus-edition-scores-csv-sep-2023.pdf?la=en)及早期官方材料允许0–60；为历史兼容按0–60校验并提示典型6–51，IR 1–8、AWA 0–6。新版总分尾数5且步长10。不得把典型区间强加给合法历史报告。
+
+## 1.10.1 百分位与直接展示（补核：2026-10-31）
+
+- [GMAC现行成绩解读](https://www.mba.com/exams/gmat-exam/scores/understanding-your-score)明确提供总分及Q／V／DI各科百分位。旧版总分／Q／V／IR／AWA亦允许按原报告记录；所有百分位均可选，0–100%，最多两位小数。百分位随参考人群／发布年份变化，不内置固定换算表，不从分数推算或跨版本换分。
+- [ETS成绩解读](https://www.ets.org/gre/test-takers/general-test/scores/understand-scores.html)及其官方解释资料分别提供V／Q／AWA百分位，并不提供V+Q合计的官方百分位。按用户要求保留“V+Q总分百分位（参考，非官方）”自填项，不平均或相加单科百分位，不冒称官方排名。V+Q分数只在两科均填写时显示参考合计，写作独立。
+- 准备区显示每场版本、日期及已填成绩／百分位，空白不作0、TDN显示等级而非内部索引；仅填百分位不视为已出分。所有摘要及原记录沿用preparation隐藏项，由服务端／本地边界移除，隐藏不会清除原始成绩或隐私选择。

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { STAGES } from '../data/stages'
 import { emptyProgress, progressError } from '../lib/domain'
-import type { Program, Progress, StageKey } from '../types'
+import type { Currency, Program, Progress, StageKey } from '../types'
 import { Modal } from './Modal'
 import { MoneyFields } from './MoneyFields'
 import { Icon } from './Icon'
@@ -11,7 +11,7 @@ import { tr } from '../lib/i18n'
 import { PopupNotice } from './PopupNotice'
 import { useDetailVisibility } from './DetailVisibilityContext'
 
-export function ProgressEditor({ program, stage, onClose, onSave, readOnly = false }: { program: Program; stage: StageKey; onClose: () => void; onSave: (progress: Progress) => boolean | Promise<boolean>; readOnly?: boolean }) {
+export function ProgressEditor({ program, stage, onClose, onSave, readOnly = false, plannedCurrency }: { program: Program; stage: StageKey; onClose: () => void; onSave: (progress: Progress) => boolean | Promise<boolean>; readOnly?: boolean; plannedCurrency?: Currency }) {
   const customization = useCustomization()
   const hiddenMoney = useDetailVisibility().hiddenFields.includes('money')
   const base = STAGES.find(item => item.key === stage)!
@@ -46,7 +46,7 @@ export function ProgressEditor({ program, stage, onClose, onSave, readOnly = fal
           <button className="text-button unset-button" type="button" aria-pressed={draft.status === null} onClick={() => setDraft({ ...draft, status: null })}>{draft.status === null ? '当前：未设置' : '暂不设置状态'}</button>
           {(stage === 'recommendation' && draft.status === '部分提交' || stage === 'ps' && draft.status === '材料欠缺') && <fieldset className="missing-fields"><legend>{stage === 'ps' ? '材料缺少' : '部分提交缺少'}</legend>
             {items.map(item => <label key={item} data-verbatim={!defaults.includes(item)}><input type="checkbox" checked={draft.missing.includes(item)} onChange={event => setDraft({ ...draft, missing: event.target.checked ? [...draft.missing, item] : draft.missing.filter(value => value !== item) })} />{item}</label>)}
-            {!readOnly && <p className="field-hint">{stage === 'ps' ? '可在“高级管理员配置 → 材料多选项”中新增、改名或删除选项。' : '可在“高级管理员配置 → 网推多选项”中新增、改名或删除选项。'}</p>}
+            {!readOnly && <p className="field-hint">{stage === 'ps' ? '可在“管理院校、标签与档位 → 材料多选项”中新增、改名或删除选项。' : '可在“管理院校、标签与档位 → 网推多选项”中新增、改名或删除选项。'}</p>}
           </fieldset>}
           <p className="field-hint picker-hint">只修改当前专业的此环节，不会自动填写其他进度。</p>
         </div>
@@ -59,7 +59,7 @@ export function ProgressEditor({ program, stage, onClose, onSave, readOnly = fal
         </div>
       </div></fieldset>
       {error && <PopupNotice text={error} onClose={() => setError('')} />}
-      {readOnly ? <div className="modal-footer"><span /><button type="button" className="button" onClick={onClose}>关闭</button></div> : <div className="modal-footer"><button type="button" className="button danger-quiet" disabled={saving} onClick={() => { if (window.confirm(tr(`清除「${program.nameZh}」的${tr(config.label)}？将一并清除该环节日期、备注、缺少项目和金额，其他环节不受影响。`))) void save(emptyProgress(stage)) }}><Icon name="trash" size={16} />清除</button>
+      {readOnly ? <div className="modal-footer"><span /><button type="button" className="button" onClick={onClose}>关闭</button></div> : <div className="modal-footer"><button type="button" className="button danger-quiet" disabled={saving} onClick={() => { if (window.confirm(tr(`清除「${program.nameZh}」的${tr(config.label)}？将一并清除该环节日期、备注、缺少项目和金额，其他环节不受影响。`))) void save(emptyProgress(stage, plannedCurrency)) }}><Icon name="trash" size={16} />清除</button>
         <div><button type="button" className="button" disabled={saving} onClick={onClose}>取消</button><button type="submit" className="button primary" disabled={saving}><Icon name="check" size={16} />{saving ? '正在保存…' : '保存'}</button></div>
       </div>}
     </form>

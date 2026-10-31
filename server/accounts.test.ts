@@ -6,6 +6,8 @@ import { createInitialData } from '../src/lib/domain'
 import { createCredential } from '../src/lib/auth'
 import { configureMaterials } from '../src/lib/recommendations'
 import { ANNOUNCEMENTS_KEY } from './announcements'
+import { configureSchool, schoolsFor } from '../src/lib/programConfiguration'
+import { extended } from '../src/lib/customization'
 
 const ownerToken = 'isolated-account-owner-token-not-production-0001'
 const adminPassword = 'isolated-original-mode-password'
@@ -51,7 +53,7 @@ describe('account initialization and isolation', () => {
     const b = await active(), account = await b.login(), admin = await b.mode(account)
     const read = await (await call(b.handler, 'data', 'GET', undefined, admin)).json()
     read.data.programs[0].stages.fee.status = '已缴费'; read.data.programs[0].stages.fee.money.actual = 8765.43
-    read.data.preparation = { items: { passport: { status: 'ready', date: '', note: 'private-preparation-account' } }, selectedExams: ['ielts'], exams: [{ id: 'one', type: 'ielts', variant: 'ielts', date: '2026-01-01', resultDate: '', scores: { total: 7.5 }, note: 'private-exam-account' }] }
+    read.data.preparation = { items: { passport: { status: 'ready', date: '', note: 'private-preparation-account' } }, selectedExams: ['ielts', 'gmat-focus'], exams: [{ id: 'one', type: 'ielts', variant: 'ielts', date: '2026-01-01', resultDate: '', scores: { total: 7.5 }, note: 'private-exam-account' }, { id: 'two', type: 'gmat-focus', variant: 'gmat-focus', date: '2026-01-02', resultDate: '', scores: { total: 705, 'total-percentile': 99.87, 'di-percentile': 98.76 }, note: '' }] }
     expect((await call(b.handler, 'save', 'PUT', read, admin)).status).toBe(200)
     const before = await (await call(b.handler, 'data', 'GET', undefined, admin)).json()
     for (const action of ['data', 'share-data&publicUser=Kiana']) {
@@ -410,6 +412,28 @@ async function sharedReady() {
 }
 
 describe('account-free, viewer-only sharing', () => {
+  it('isolates optional school metadata per account, conceals it from anonymous shares and restores it only to a verified read-only viewer', async () => {
+    const b = await sharedReady(), other = await b.mode(await b.login('test'))
+    const otherBefore = await (await call(b.handler, 'data', 'GET', undefined, other)).json()
+    const snapshot = await (await call(b.handler, 'data', 'GET', undefined, b.admin)).json(), school = schoolsFor(snapshot.data)[0]
+    const metadata = { ...school, nameEn: 'account-private-school-english', otherName: 'account-private-school-native', country: 'DNK', knowledgeId: 'account-private-school-id' }
+    const data = configureSchool(extended(snapshot.data), school.name, metadata)
+    expect((await call(b.handler, 'save', 'PUT', { data, revision: snapshot.revision }, b.admin)).status).toBe(200)
+    const saved = await (await call(b.handler, 'data', 'GET', undefined, b.admin)).json()
+    for (const [action, cookie] of [['data', b.account], ['share-data&publicUser=Kiana', '']]) {
+      const hidden = await (await call(b.handler, action, 'GET', undefined, cookie)).json()
+      expect(hidden.data).not.toHaveProperty('schools')
+      expect(JSON.stringify(hidden)).not.toContain('account-private-school-')
+    }
+    expect(await (await call(b.handler, 'data', 'GET', undefined, other)).json()).toEqual(otherBefore)
+    expect(await (await call(b.handler, 'share-offers&publicUser=Kiana')).text()).not.toContain('account-private-school-')
+    const viewer = await b.shareLogin()
+    const revealed = await (await call(b.handler, 'share-data&publicUser=Kiana', 'GET', undefined, viewer)).json()
+    expect(revealed.authenticated).toBe(false)
+    expect(revealed.data.schools[0]).toEqual(metadata)
+    expect((await call(b.handler, 'save', 'PUT', { data, revision: saved.revision }, viewer)).status).toBe(401)
+    expect(await (await call(b.handler, 'data', 'GET', undefined, b.admin)).json()).toEqual(saved)
+  })
   it('forwards conceal requests for sharing without changing the owner policy or granting account access', async () => {
     const b = await sharedReady(), cookie = await b.shareLogin()
     const before = await (await call(b.handler, 'data', 'GET', undefined, b.admin)).json()

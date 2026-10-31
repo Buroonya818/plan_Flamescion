@@ -62,8 +62,7 @@ async function login(page, username) {
   await expect(page.locator('tbody tr')).toHaveCount(22)
 }
 async function recommendationSettings(page) {
-  if (await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).count()) await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
-  else { page.once('dialog', dialog => dialog.accept()); await page.getByRole('button', { name: '高级管理员模式', exact: true }).click() }
+  await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: '网推多选项', exact: true }).click()
 }
 try {
@@ -146,6 +145,15 @@ try {
   await page.getByRole('dialog').getByLabel('本场备注', { exact: true }).fill('isolated exam original')
   await page.getByRole('dialog').getByRole('button', { name: '保存准备记录', exact: true }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
+  await page.locator('.preparation-card').filter({ hasText: 'GRE/GMAT考试成绩' }).click()
+  await page.getByRole('dialog').getByLabel('GMAT Focus / 现行GMAT', { exact: true }).check()
+  await page.getByRole('dialog').getByRole('button', { name: '添加考试场次', exact: true }).click()
+  await page.getByRole('dialog').getByLabel('考试日期', { exact: true }).fill('2026-10-02')
+  await page.getByRole('dialog').getByLabel('总分', { exact: true }).fill('705')
+  await page.getByRole('dialog').getByLabel('总分百分位排名', { exact: true }).fill('99.87')
+  await page.getByRole('dialog').getByLabel('数据洞察 DI百分位排名', { exact: true }).fill('98.76')
+  await page.getByRole('dialog').getByRole('button', { name: '保存准备记录', exact: true }).click()
+  await expect(page.locator('.exam-result').last()).toContainText('99.87%')
   await browser.close(); browser = null; await stop()
   await start(); page = await open(); await login(page, 'Kiana')
   expect((await (await page.request.get(`http://127.0.0.1:${port}/api/cloud?action=status`)).json()).hiddenFields).toEqual(['school', 'priority', 'money', 'notes', 'preparation'])
@@ -160,6 +168,10 @@ try {
   const persisted = await (await page.request.get(`http://127.0.0.1:${port}/api/cloud?action=data`)).json()
   expect(persisted.data.preparation.items.passport).toEqual({ status: 'ready', date: '', note: 'isolated preparation original' })
   expect(persisted.data.preparation.exams[0]).toMatchObject({ type: 'ielts', date: '2026-10-01', scores: { total: 7.5 }, note: 'isolated exam original' })
+  expect(persisted.data.preparation.exams[1]).toMatchObject({ type: 'gmat-focus', date: '2026-10-02', scores: { total: 705, 'total-percentile': 99.87, 'di-percentile': 98.76 } })
+  await page.getByRole('tab', { name: /申请前/ }).click()
+  await expect(page.locator('.exam-result').last()).toContainText('705 / 805')
+  await expect(page.locator('.exam-result').last()).toContainText('99.87%')
   await expect(page.locator('.expense-totals')).toContainText('282 CNY')
   await expect(page.getByTestId('row-program-001')).toContainText('isolated account persistence marker')
   await expect(page.getByTestId('row-program-001')).toContainText('缺：isolated persistent material')

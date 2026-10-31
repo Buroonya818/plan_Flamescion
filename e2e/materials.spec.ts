@@ -16,11 +16,7 @@ async function progress(page: Page) {
   return page.getByRole('dialog')
 }
 async function advanced(page: Page) {
-  if (await page.locator('.advanced-toolbar .button.primary').count()) await page.locator('.advanced-toolbar .button.primary').click()
-  else {
-    page.once('dialog', d => d.accept())
-    await page.getByRole('button', { name: '高级管理员模式', exact: true }).click()
-  }
+  await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
   const dialog = page.getByRole('dialog')
   await dialog.getByRole('button', { name: '材料多选项', exact: true }).click()
   return dialog

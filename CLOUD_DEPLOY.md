@@ -2,7 +2,9 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-本轮1.10.0已通过276单测、本地103／云端15／账号19（137浏览器）及全部预览／重启验证，完成test→main→Production发布和公网只读核验。没有生产库初始化／批量改写／账号开关变更；不得修改账号、生产数据、密码或开关，不在生产发测试公告。旧存档读边界兼容，不主动重写业务。此前Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制，实际结果见`ACCEPTANCE.md`。
+**2.0.0-pre1完整验收通过，尚未提交／推送／部署**：已纳入未发布的1.10.1，新增19币种、25目的地、院校扩展资料、247所本地院校知识库及直达配置。290单测、本地111／云端15／账号19浏览器、build／typecheck、Function隔离及四套预览／重启全部通过。当前正式站仍为下方1.10.0；完成test→main发布与只读核验后再更新本节实际结果。
+
+1.10.0已通过276单测、本地103／云端15／账号19（137浏览器）及全部预览／重启验证，完成test→main→Production发布和公网只读核验。没有生产库初始化／批量改写／账号开关变更；不得修改账号、生产数据、密码或开关，不在生产发测试公告。旧存档读边界兼容，不主动重写业务。此前Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制，实际结果见`ACCEPTANCE.md`。
 
 当前正式站为1.10.0，published deploy `6ae453b299579eee242c6262`（commit `552046a8c0509f7c3b32a843075f88036b496aa2`）ready。原siteId／main／allowed=[main]保持，未改素材。`node scripts/verify-live.mjs --match-dist --pets`通过新说明／考试有效期／七项隐私／引文／CarlosJoe仅条款后、简中／德语320px手册、公告公开白名单与匿名管理401、两模型／原署名／测试标识及账号保护，错误0、生产写入0。JS `index-B-Rhw_zM.js` SHA256 `430e6c5c0f7859b3270a6e2585d03eb6463ce1ebeb539303734bbc6a05f1fe0d`，CSS `index-CnmIY3dh.css` SHA256 `7bd1f4b3eb1edef4fb6ab5fda00c482a56c89d35ea69c8d999a8c784b7dcc09d`，均匹配已验证dist。没有真实账号操作或测试公告。
 

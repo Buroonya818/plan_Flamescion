@@ -10,6 +10,17 @@ export const emptyPreparationItem = (): PreparationItem => ({ status: 'unset', d
 export const emptyPreparation = (): Preparation => ({ items: {}, selectedExams: [], exams: [] })
 export const examVariant = (id: string) => EXAM_VARIANTS.find(v => v.id === id)
 
+/** Display only recorded fields; never infer missing totals or percentile ranks. */
+export function examScoreEntries(exam: ExamSitting): { id: string; label: string; value: string }[] {
+  const entries = examVariant(exam.variant)!.fields.flatMap(field => {
+    const value = exam.scores[field.id]
+    if (value == null) return []
+    return [{ id: field.id, label: field.label, value: field.choices ? field.choices[value] : field.unit === '%' ? `${value}%` : `${value} / ${field.max}` }]
+  })
+  if (exam.type === 'gre' && exam.scores.verbal != null && exam.scores.quant != null) entries.unshift({ id: 'vq-sum', label: 'V+Q参考合计（写作单列）', value: `${exam.scores.verbal + exam.scores.quant} / 340` })
+  return entries
+}
+
 /** Optional extension: old archives remain unchanged. Rebuild every nested record. */
 export function parsePreparation(input: unknown): Preparation | undefined {
   if (input === undefined) return undefined
@@ -52,7 +63,7 @@ export function addYears(value: string, years: number): string {
 }
 export function examValidity(exam: ExamSitting, today = localDate()): { state: 'pending' | 'scheduled' | 'undated' | 'indefinite' | 'valid' | 'soon' | 'expired'; expires?: string; days?: number } {
   if (exam.date > today) return { state: 'scheduled' }
-  if (!Object.values(exam.scores).some(v => v !== null)) return { state: 'pending' }
+  if (!examVariant(exam.variant)!.fields.some(f => f.unit !== '%' && exam.scores[f.id] != null)) return { state: 'pending' }
   const years = examVariant(exam.variant)!.years
   if (years === null) return { state: 'indefinite' }
   const base = exam.type === 'topik' ? exam.resultDate : exam.date

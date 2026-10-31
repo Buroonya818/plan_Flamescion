@@ -17,8 +17,7 @@ async function seed(page: Page) {
   return data
 }
 async function advanced(page: Page) {
-  page.once('dialog', dialog => dialog.accept())
-  await page.getByRole('button', { name: '高级管理员模式', exact: true }).click()
+  await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
   return page.getByRole('dialog')
 }
 

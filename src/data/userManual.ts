@@ -1,4 +1,5 @@
 import { PREPARATION_GUIDE } from './preparation'
+import { CURRENCY_GUIDE, UNIVERSITY_GUIDE } from './universityGuide'
 /** Public, static help only: no account records, credentials or private source attachments. */
 export const USER_MANUAL = [
   { id: 'start', title: '开始使用与语言', paragraphs: [
@@ -19,6 +20,7 @@ export const USER_MANUAL = [
     '网申“填表完成”替代旧“计划递交”，不等于已经递交。旧记录与自定义配色兼容，保留日期、备注及原修改时间；只有真实编辑并保存才写入业务存档。',
     '本次将报名改为“已缴费”并保存时，未设置、未开始或填表完成的网申推进为已递交，未设置的录取补为紫色等待中；已有面试、WL、Offer、拒信和自定义状态保留，日期备注不变。撤销缴费不倒退，读取或导入旧已缴费记录不触发联动。',
     '大学、优先度、难度、查看顺序的标签统一在控件上方，尺寸一致；查看顺序用淡紫色区分。难度D兼容为D1稳妥，并新增D2稳妥偏保、D3保底，不改原序号或自定义颜色。',
+    ...UNIVERSITY_GUIDE,
   ] },
   { id: 'overview', title: '总览、日历与等待', paragraphs: [
     '总览与阶段汇总统计全部专业；点击汇总状态可筛选列表，清除筛选可恢复全部。筛选和只读排序不改存档，也不改变全量统计。',
@@ -29,7 +31,7 @@ export const USER_MANUAL = [
     ...PREPARATION_GUIDE,
   ] },
   { id: 'money', title: '金额与入学准备', paragraphs: [
-    '币种按代码字母序为AUD、CNY、EUR、GBP、HKD、JPY、KRW、MOP、SGD、USD，代码与符号在名称前。报名与押金分别记录计划和实际金额；人民币使用手动汇率，不是实时报价，缺金额或汇率不猜测。',
+    CURRENCY_GUIDE,
     '宿舍、机票、存款、体检、Uncon/Firm和签证是6项全局任务，不按专业重复计算。详细模式可查看当前状态，需要更新内容时请联系存档所有者。',
     '阶段任务规划下的“实际费用统计”统计全部专业已缴报名费、已缴押金和两者合计，仅用实际金额与已有手动汇率，按每笔四舍五入到人民币分后累计。日期筛选使用现有计划日期，不是实际付款日期；未设日期在全部日期下单列，有日期区间时不计入。缺金额、汇率或超出范围会提示，补全前不是完整支出总额。',
   ] },

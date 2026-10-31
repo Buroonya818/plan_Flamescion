@@ -22,16 +22,13 @@ test('all four added languages survive reload without writing application data',
   await expect(page.getByRole('heading', { name: '選擇查看模式' })).toBeVisible()
   await page.getByLabel('Language / 语言').selectOption('zh-CN')
   await enterAdmin(page)
-  await expect(page.getByRole('button', { name: '高级管理员模式', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: '管理院校、标签与档位', exact: true })).toBeVisible()
 })
 
-test('advanced entry, drafts, additions, deletion cancellation and pin cleanup are safe', async ({ page }) => {
+test('direct configuration entry, drafts, additions, deletion cancellation and pin cleanup are safe', async ({ page }) => {
   await visitAdmin(page)
-  page.once('dialog', dialog => dialog.dismiss())
-  await page.getByRole('button', { name: '高级管理员模式', exact: true }).click()
-  await expect(page.getByRole('dialog')).toHaveCount(0)
-  page.once('dialog', dialog => dialog.accept())
-  await page.getByRole('button', { name: '高级管理员模式', exact: true }).click()
+  await expect(page.getByRole('button', { name: '高级管理员模式', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
   let dialog = page.getByRole('dialog')
   await dialog.getByRole('button', { name: '新增院校', exact: true }).click()
   await dialog.getByLabel('院校名称', { exact: true }).fill('测试大学')
@@ -64,13 +61,12 @@ test('advanced entry, drafts, additions, deletion cancellation and pin cleanup a
   await expect(page.locator('tbody tr')).toHaveCount(22)
   expect(JSON.parse((await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY))!).pinnedIds).toEqual([])
   await page.reload(); await enterAdmin(page)
-  await expect(page.getByRole('button', { name: '高级管理员模式', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: '管理院校、标签与档位', exact: true })).toBeVisible()
 })
 
 test('new labels, status colors, completion semantics and global levels persist in backups', async ({ page }) => {
   await visitAdmin(page)
-  page.once('dialog', d => d.accept())
-  await page.getByRole('button', { name: '高级管理员模式', exact: true }).click()
+  await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
   const dialog = page.getByRole('dialog')
   await dialog.getByRole('button', { name: '难度 / 优先度标签', exact: true }).click()
   await dialog.getByRole('button', { name: '新增标签', exact: true }).first().click()
@@ -137,7 +133,7 @@ test('zero-program v2, custom original text and read-only controls remain correc
   await page.getByLabel('Lesepasswort', { exact: true }).fill(VIEW_PASSWORD)
   await page.getByRole('button', { name: 'Anmelden', exact: true }).click()
   await expect(page.locator('tbody tr')).toHaveCount(1)
-  await expect(page.getByRole('button', { name: /Erweiterter Administratormodus/ })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Hochschulen, Tags und Stufen verwalten', exact: true })).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Unterkunft：Nicht abgeschlossen', exact: true })).toBeDisabled()
 })
 
@@ -146,8 +142,7 @@ test('delete whole university, all programs and clear progress never reintroduce
   data.programs = data.programs.slice(0, 2); data.pinnedIds = ['program-001']
   await page.addInitScript(({ key, raw }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, raw) }, { key: STORAGE_KEY, raw: JSON.stringify(data) })
   await visitAdmin(page)
-  page.once('dialog', d => d.accept())
-  await page.getByRole('button', { name: '高级管理员模式', exact: true }).click()
+  await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
   page.once('dialog', d => d.accept())
   await page.getByRole('dialog').getByRole('button', { name: '删除院校', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: '保存配置', exact: true }).click()
@@ -169,10 +164,9 @@ test('English and German mobile views have no page overflow', async ({ page }) =
   }
 })
 
-test('English editor, validation, advanced confirmation and unchanged settings do not alter original data', async ({ page }) => {
+test('English editor, validation, direct configuration and unchanged settings do not alter original data', async ({ page }) => {
   await visitAdmin(page)
-  page.once('dialog', d => d.accept())
-  await page.getByRole('button', { name: '高级管理员模式', exact: true }).click()
+  await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
   await page.getByRole('dialog').locator('.advanced-school-heading').first().getByRole('button', { name: '编辑院校', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: '保留院校到草稿', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: '保存配置', exact: true }).click()
@@ -197,10 +191,9 @@ test('English editor, validation, advanced confirmation and unchanged settings d
   await dialog.getByRole('button', { name: 'Save', exact: true }).click()
   await expect(dialog.getByRole('alert')).toContainText('actual amount')
   await dialog.getByRole('button', { name: 'Cancel', exact: true }).click()
-  await page.getByRole('button', { name: 'Exit advanced administrator mode', exact: true }).click()
-  page.once('dialog', d => { expect(d.message()).toContain('Enter advanced administrator mode'); return d.accept() })
-  await page.getByRole('button', { name: 'Advanced administrator mode', exact: true }).click()
-  await expect(dialog.getByRole('heading', { name: 'Advanced administrator settings', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Advanced administrator mode', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Manage universities, tags and levels', exact: true }).click()
+  await expect(dialog.getByRole('heading', { name: 'Manage universities, tags and levels', exact: true })).toBeVisible()
   await page.screenshot({ path: 'test-results/phase12-en-advanced.png' })
   await dialog.getByRole('button', { name: 'Cancel', exact: true }).click()
 })

@@ -21,7 +21,7 @@ describe('administrator guide and release metadata', () => {
   it('records unique versions, real dates, review states and feature changes', () => {
     expect(new Set(RELEASE_NOTES.map(r => r.version)).size).toBe(RELEASE_NOTES.length)
     for (const release of RELEASE_NOTES) {
-      expect(release.version).toMatch(/^\d+\.\d+\.\d+(?:-beta\.\d+)?$/)
+      expect(release.version).toMatch(/^\d+\.\d+\.\d+(?:-(?:beta\.\d+|pre\d+))?$/)
       expect(isDate(release.date)).toBe(true)
       expect(release.changes.length).toBeGreaterThan(0)
     }

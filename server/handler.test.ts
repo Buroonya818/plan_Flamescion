@@ -9,6 +9,7 @@ import { selectWaiting } from '../src/lib/waiting'
 import { configureMaterials, configureRecommendations } from '../src/lib/recommendations'
 import { LEGACY_APPLICATION_OPTIONS, LEGACY_PS_OPTIONS } from '../src/data/stages'
 import { SENSITIVE_FIELDS } from '../src/lib/detailAccess'
+import { configureSchool, schoolsFor } from '../src/lib/programConfiguration'
 
 const token = 'test-initialization-token-not-production-00001'
 const password = 'test-shared-password'
@@ -35,6 +36,26 @@ async function initialized() {
 }
 
 describe('云端初始化与公开读取', () => {
+  it('round-trips optional university metadata and new currencies, rejects invalid writes atomically and removes the entire private catalog', async () => {
+    const b = await initialized(), school = schoolsFor(b.snapshot.data)[0]
+    const metadata = { ...school, nameEn: 'private-school-english', otherName: 'private-school-native', country: 'CAN', knowledgeId: 'private-school-identity' }
+    const data = configureSchool(extended(b.snapshot.data), school.name, metadata)
+    data.programs[0].stages.fee.money!.plannedCurrency = 'CAD'
+    expect((await call(b.handler, 'save', 'PUT', { data, revision: b.snapshot.revision }, b.cookie)).status).toBe(200)
+    const saved = await (await call(b.handler, 'data', 'GET', undefined, b.cookie)).json()
+    expect(saved.data.schools[0]).toEqual(metadata)
+    expect(saved.data.programs[0].stages.fee.money.plannedCurrency).toBe('CAD')
+    expect(saved.data.programs.map((p: any) => p.stages.deposit)).toEqual(b.snapshot.data.programs.map((p: any) => p.stages.deposit))
+    const hidden = await (await call(b.handler, 'data')).json()
+    expect(hidden.data).not.toHaveProperty('schools')
+    expect(JSON.stringify(hidden)).not.toContain('private-school-')
+    expect(await (await call(b.handler, 'offers')).text()).not.toContain('private-school-')
+    for (const patch of [{ country: 'XXX' }, { otherName: 123 }, { knowledgeId: '../bad' }]) {
+      const invalid = structuredClone(saved.data); Object.assign(invalid.schools[0], patch)
+      expect((await call(b.handler, 'save', 'PUT', { data: invalid, revision: saved.revision }, b.cookie)).status).toBe(400)
+      expect(await (await call(b.handler, 'data', 'GET', undefined, b.cookie)).json()).toEqual(saved)
+    }
+  })
   it('upgrades legacy privacy once without rewriting archives, revokes old viewing grants and independently protects notes/preparation', async () => {
     const b = await initialized()
     expect((await call(b.handler, 'detail-password', 'POST', { adminPassword: password, newPassword: 'private-view-password' }, b.cookie)).status).toBe(200)
@@ -44,11 +65,12 @@ describe('云端初始化与公开读取', () => {
     const entry = b.repo.entries.get(PLANNER_KEY)!, raw = entry.data as Record<string, unknown>
     delete raw.detailPolicyVersion; raw.hiddenFields = ['program']
     const data = raw.data as ReturnType<typeof createInitialData>
-    data.preparation = { items: { passport: { status: 'ready', date: '', note: 'sensitive-material-note' } }, selectedExams: ['ielts'], exams: [{ id: 'one', type: 'ielts', variant: 'ielts', date: '2026-01-01', resultDate: '', scores: { total: 7.5 }, note: 'sensitive-exam-note' }] }
+    data.preparation = { items: { passport: { status: 'ready', date: '', note: 'sensitive-material-note' } }, selectedExams: ['ielts', 'gmat-focus'], exams: [{ id: 'one', type: 'ielts', variant: 'ielts', date: '2026-01-01', resultDate: '', scores: { total: 7.5 }, note: 'sensitive-exam-note' }, { id: 'two', type: 'gmat-focus', variant: 'gmat-focus', date: '2026-01-02', resultDate: '', scores: { total: 705, 'total-percentile': 99.87, 'di-percentile': 98.76 }, note: '' }] }
     const before = structuredClone(entry)
     const read = await (await call(b.handler, 'data', 'GET', undefined, oldViewer)).json()
     expect(read.detailVisibility).toEqual({ restricted: true, hiddenFields: [...SENSITIVE_FIELDS] })
     expect(read.data).not.toHaveProperty('preparation')
+    expect(JSON.stringify(read)).not.toContain('99.87')
     expect(read.data.programs[21].stages.admission.note).toBe('')
     expect((await (await call(b.handler, 'data', 'GET', undefined, b.cookie)).json()).data).toEqual(data)
     expect(b.repo.entries.get(PLANNER_KEY)).toEqual(before)
@@ -62,6 +84,7 @@ describe('云端初始化与公开读取', () => {
     const after = await (await call(b.handler, 'data')).json()
     expect(after.detailVisibility.hiddenFields).toEqual(['notes'])
     expect(after.data.preparation.exams[0].scores.total).toBe(7.5)
+    expect(after.data.preparation.exams[1].scores).toEqual(data.preparation.exams[1].scores)
     expect(after.data.preparation.exams[0].note).toBe('')
     expect(after.data.preparation.items.passport.note).toBe('')
     expect((await (await call(b.handler, 'offers')).json()).data).not.toHaveProperty('preparation')

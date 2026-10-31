@@ -100,7 +100,7 @@ export function StageSummary({ data, filter, onFilter, readOnly, disabled, onPre
 export function GlobalTasks({ data, onToggle, readOnly = false }: { data: AppData; onToggle: (key: GlobalKey, value: boolean | string) => void; readOnly?: boolean }) {
   const collapse = usePanelCollapse('申请后 · 入学准备')
   const complete = GLOBAL_TASKS.filter(g => globalComplete(data, g.key)).length
-  return <Localized><section className="panel post-panel" id="post-tasks" aria-labelledby="post-heading"><div className="section-heading"><div><span className="eyebrow">开启下一段旅程</span><h2 id="post-heading"><Icon name="plane" />申请后 · 入学准备</h2></div>{collapse.toggle}</div><CollapseBody {...collapse}><span className="global-total">已完成 <strong>{complete}</strong> / 6</span><p className="post-caption">{readOnly ? '详细模式 · 只读查看全局准备清单。' : '你的全局准备清单。无论申请进展如何，都可以从这里开始。'}</p><div className="global-grid">{GLOBAL_TASKS.map((task, index) => {
+  return <Localized><section className="panel post-panel" id="post-tasks" aria-labelledby="post-heading"><div className="section-heading"><div><span className="eyebrow">开启下一段旅程</span><h2 id="post-heading"><Icon name="plane" />申请后 · 入学准备</h2></div>{collapse.toggle}</div><CollapseBody {...collapse}><span className="global-total">已完成 <strong>{complete}</strong> / 6</span><div className="global-grid">{GLOBAL_TASKS.map((task, index) => {
     const current = globalOption(data, task.key)
     const options = configFor(data).globals[task.key]
     return <div key={task.key}>

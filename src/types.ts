@@ -1,7 +1,7 @@
 export const STAGE_KEYS = ['ps', 'application', 'fee', 'recommendation', 'admission', 'decision', 'deposit'] as const
 export type StageKey = typeof STAGE_KEYS[number]
 export type Tone = 'gray' | 'darkgray' | 'orange' | 'purple' | 'green' | 'yellow' | 'blue' | 'red'
-export type Currency = 'AUD' | 'CNY' | 'EUR' | 'GBP' | 'HKD' | 'JPY' | 'KRW' | 'MOP' | 'SGD' | 'USD'
+export type Currency = 'AED' | 'AUD' | 'CAD' | 'CHF' | 'CNY' | 'DKK' | 'EUR' | 'GBP' | 'HKD' | 'JPY' | 'KRW' | 'MOP' | 'MYR' | 'NZD' | 'RUB' | 'SEK' | 'SGD' | 'THB' | 'USD'
 export type SortMode = 'serial' | 'priority' | 'difficulty' | 'progress' | 'custom'
 export type ViewMode = 'detail' | 'large' | 'admin'
 export type Priority = string
@@ -67,7 +67,7 @@ export type ExamType = 'ielts' | 'toefl' | 'det' | 'pte' | 'jlpt' | 'testdaf' | 
 export interface ExamSitting { id: string; type: ExamType; variant: string; date: string; resultDate: string; scores: Record<string, number | null>; note: string }
 export interface Preparation { items: Record<string, PreparationItem>; selectedExams: ExamType[]; exams: ExamSitting[] }
 
-export interface SchoolInfo { name: string; code: string }
+export interface SchoolInfo { name: string; code: string; nameEn?: string; otherName?: string; country?: string; knowledgeId?: string }
 
 export interface StatusOption {
   value: string

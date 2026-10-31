@@ -10,6 +10,7 @@ import { phase20Messages } from './phase20'
 import { phase21Messages } from './phase21'
 import { phase22Messages } from './phase22'
 import { phase23Messages } from './phase23'
+import { phase24Messages } from './phase24'
 
 // UI-only catalog. Stable data values and user text are never translated on save.
 // Columns: Simplified Chinese (aliases separated by ~), English, Japanese, German.
@@ -210,8 +211,6 @@ PS 已完成|PS completed|PS完了|PS abgeschlossen
 申请后 · 入学准备|After applying · Enrollment preparation|出願後 · 入学準備|Nach der Bewerbung · Einschreibung
 已完成|Complete|完了|Abgeschlossen
 未完成|Incomplete|未完了|Nicht abgeschlossen
-详细模式 · 只读查看全局准备清单。|Detailed view · Read-only preparation checklist.|詳細モード · 準備リストの閲覧専用。|Detailansicht · Vorbereitungsliste nur lesen.
-你的全局准备清单。无论申请进展如何，都可以从这里开始。|Your global checklist. Start here at any stage of your applications.|全体の準備リスト。出願の進捗に関係なく始められます。|Deine globale Checkliste. Unabhängig vom Bewerbungsstand nutzbar.
 {0}进度档位|{0} progress level|{0}の進捗段階|{0} – Fortschrittsstufe
 宿舍进度|Housing|宿泊先|Unterkunft
 给新的生活找一个落脚点|Find a home for your new chapter|新生活の住まいを探す|Ein Zuhause für den neuen Lebensabschnitt
@@ -377,6 +376,7 @@ Object.assign(messages, phase20Messages)
 Object.assign(messages, phase21Messages)
 Object.assign(messages, phase22Messages)
 Object.assign(messages, phase23Messages)
+Object.assign(messages, phase24Messages)
 
 // Equivalent failure cases share concise, actionable messages. No original data is changed.
 const errors: [string[], string, string, string][] = [

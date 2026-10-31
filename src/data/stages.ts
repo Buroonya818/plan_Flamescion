@@ -67,11 +67,16 @@ export const SORT_OPTIONS: { value: SortMode; label: string }[] = [
 ]
 
 export const CURRENCIES: { value: Currency; label: string }[] = [
-  { value: 'AUD', label: 'AUD A$ 澳大利亚元' }, { value: 'CNY', label: 'CNY￥人民币' },
+  { value: 'AED', label: 'AED د.إ 阿联酋迪拉姆' }, { value: 'AUD', label: 'AUD A$ 澳大利亚元' },
+  { value: 'CAD', label: 'CAD C$ 加拿大元' }, { value: 'CHF', label: 'CHF Fr 瑞士法郎' },
+  { value: 'CNY', label: 'CNY￥人民币' }, { value: 'DKK', label: 'DKK kr 丹麦克朗' },
   { value: 'EUR', label: 'EUR € 欧元' }, { value: 'GBP', label: 'GBP £ 英镑' },
   { value: 'HKD', label: 'HKD HK$ 港币' }, { value: 'JPY', label: 'JPY ¥ 日元' },
   { value: 'KRW', label: 'KRW ₩ 韩元' }, { value: 'MOP', label: 'MOP MOP$ 澳门元' },
-  { value: 'SGD', label: 'SGD S$ 新加坡元' }, { value: 'USD', label: 'USD US$ 美元' },
+  { value: 'MYR', label: 'MYR RM 马来西亚林吉特' }, { value: 'NZD', label: 'NZD NZ$ 新西兰元' },
+  { value: 'RUB', label: 'RUB ₽ 俄罗斯卢布' }, { value: 'SEK', label: 'SEK kr 瑞典克朗' },
+  { value: 'SGD', label: 'SGD S$ 新加坡元' }, { value: 'THB', label: 'THB ฿ 泰铢' },
+  { value: 'USD', label: 'USD US$ 美元' },
 ]
 
 export const GLOBAL_TASKS: { key: GlobalKey; label: string; hint: string }[] = [

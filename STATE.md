@@ -1,8 +1,93 @@
 # 当前进度与续接断点
 
-更新时间：2026-10-30。
+更新时间：2026-10-31。
 
-## 当前 Phase23 / 1.10.0：已上线并核验
+## 当前 Phase24 / 2.0.0-pre1：Step2–4 院校元数据／目的地UI完成，知识库身份与资料仍在核验，整体未完成
+
+- 用户已授权本轮全部实现、同步两本手册／README，验证后直接main及现有公网，覆盖上轮“未授权发布”；先test隔离验证再main，不动生产业务／账号／密码／开关。无子agent授权。保留并纳入1.10.1本地改动，不单独部署1.10.1。
+- 已重新依序读取PLAN／STATE／AGENT／AGENT_LIMITS，实查Git仍test、上轮22份修改及新增e2e/phase23-1保留，原未跟踪Pets不动。
+- 用户通过question确认：四大全球综合榜与US News National Universities采用各榜最新已发布版；CSRankings采用官网默认年份区间，再改All Areas／World并记录快照。四榜前200为并集，大陆仅指定独立法人中外合办，母校与子校不可合并或继承排名。
+- 已核查types、programConfiguration、AdvancedAdmin、App、ProgressEditor、domain严格备份及币种。院校现只有name／code，额外“高级管理员”是前端开关；管理员真实认证继续保留。计划币种默认需保护已有手动币种与金额，不在读取时改写。
+- 已取得公开原始快照（不在repo／dist，未合并成院校库）：存于经批准的本机临时目录（manifest.json记录来源）。QS2027共1504唯一记录；THE2027共3146记录（含reporter等，必须按真实rank过滤）；ARWU2026 payload.data[0].univList完整1000；CSRankings官网默认2016–2026、All Areas／World共675排名条目（已实测网页，不是默认10个完整年）。尚未身份去重／五语言名／合并与覆盖验证，不可声称完整库。
+- 新scripts/collect-university-sources.mjs手动采集脚本（现有Playwright，非运行时依赖）完成THE／ARWU／CS，后台sh_190de1652001VMWW2Q07n0FPTh已结束；原生Node访问QS首页403，改用webfetch公开endpoint的11页并校验1504唯一ID，已保存qs.json及manifest。公开endpoint：`https://www.topuniversities.com/rankings/endpoint?nid=4153156&page=0&items_per_page=150&tab=indicators`（页0–10）；THE从最新页__NEXT_DATA__.props.pageProps.page.rankingsTableConfig.rankingsData.data提取；ARWU从官方HTML发现payload.js链接；CS页面`https://csrankings.org/#/index?all&world`按.rank-cell取完整表。
+- US News官方全球榜与全美榜webfetch超时，正常Edge访问均ERR_HTTP2_PROTOCOL_ERROR，尚未核实其最新版本／完整名单；内置websearch无结果，Google429，Bing长英文查询只返首词无关结果。后续尝试合法公开转载／排名汇总站与交叉验证，不绕过登录付费或把未知值冒充NA。
+- **上述US News来源问题已有进展（优先此条）**：Bing用无空格中文查询`USNews美国大学排名2027`可搜，发现公开转载选校网。全球最新版2026–2027，2026-06-16发布；全美2027，2026-09-22发布。全球完整2250有排名机构（前45页）已归档同一临时目录`usnews-global.json`并校验2250唯一slug，后354条明确无排名不需逐条复制；全美前两页100条归档`usnews-national.json`，rank<=50实际**51校**（第49名三校并列，下一档52），避免只截前50条漏掉Washington。
+- US News来源：`https://xuanxiao.org/en/rankings/usnews/global-rankings/2027`、`https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027`，显式标注基于官方榜单；交叉参考`https://www.sohu.com/a/1037334345_121123992`（欧美同学会2026-06-16全球前列与版本）、`https://www.puruigroup.com/c-3/l-17/d-9400`（2026-09-22全美2027要点／榜单图）。必须在最终来源文档如实写“官方站本轮不可达，公开转载＋交叉核对”，不冒称直接官方全量下载；后续还要院校身份匹配与抽核。
+- 已改基础源码：types／data/stages增加19币种（10＋9，无遗漏目的地币种）；新data/destinations为25目的地及热门顺序／其余三字码顺序／准确9个EU成员／币种映射；新locales/phase24及messages接入新货币与国家五语言。此时国旗仅emoji helper，**Windows旗帜显示尚需改为自托管SVG＋可访问选择控件**，未接UI。
+- 院校元数据基础：SchoolInfo可选nameEn／otherName／country／knowledgeId，新lib/schools严格白名单／长度／目的地校验，domain备份保留字段、programConfiguration元数据no-op判断／同步校名与简称保持。createProgram／emptyProgress／emptyMoney新增可选计划币种参数，默认CNY兼容；尚未接AdvancedAdmin或ProgressEditor，不会自动改旧币种。新增destinations.test.ts三项，upgrades.test更新19币种完整断言。
+- 验证：最新281/281单测、typecheck通过。首轮因createProgram新增第二参数后PROGRAMS.map(createProgram)误接收index导致150个级联失败，已改显式箭头、原初始化断言全过，没有改测试掩盖。尚未新build／浏览器／Function／预览；上轮1.10.1结果不是本轮最终验证。
+- 尚未完成：四榜身份合并／完整性抽核与五语言院校资料／CS匹配；国旗资源许可／选择控件；编辑院校字段／候选自动填充；计划默认币种UI（保护既有手动币种）；取消高级模式与直达按钮／知识库浏览；两手册／README／版本2.0.0-pre1／所有新旧测试和发布。package目前仍1.10.1，不可提前宣称pre1已完成。
+- 下一步第一个动作：从临时6份快照建立可审计的院校并集及身份映射，排除大陆非指定合办，补11＋HKBU＋澳门两校；解决父校／校区／更名身份，不能直接模糊合并。再补五语言、原名、简称及CS，或并行顺序推进国旗／UI，不委派。整体全过后才test→main→原Netlify发布，用户已授权无需再问是否发布。
+- 活跃后台／子agent：无。阻塞：无新增需用户决定项；数据合并／资料核验尚未完成，不让不完整库上线。
+
+### Step2 续接进展（优先于上方尚未完成描述，未发布）
+
+- 已按顺序重读四份规则并实查Git，仍test全部未提交；原Pets未动。
+- 新`prepare-university-facts.mjs`将六份完整快照规范成`scripts/data/university-ranking-facts.json`（仅支持目的地的事实、原来源ID、原rank、原始文件SHA256及来源信息；无临时路径）。QS880／THE1186／ARWU834／CS528／US全球1415／全美100为支持目的地行数，不是最终收录数。
+- 新`build-university-catalog.mjs`＋`scripts/data/university-identities.json`使用可审计人工别名组，禁止模糊自动匹配；从四榜rank<=200及全美rank<=50（含并列）建立候选，加14所补充。初始350个字符串身份去重为**247个候选身份**，`university-reconciliation.json`含各校原来源ID／rank及未匹配名单；这仍需最终身份核验／元数据／覆盖测试，不是完成的应用库。四榜收录依据数：QS164、THE173、ARWU153、US全球160、全美51（原因可重叠），大陆11校精确保留、不复制母校。
+- 特殊边界已实查THE官网University of Massachusetts为五校区system（THE143），必须与UMass Amherst分列，不能继承给Amherst；QS University of Minnesota (System)也不能静默改为Twin Cities。Charité／法德部分不参加榜单及CS法国研究单位不能强行按母体分摊。后续需写公开来源口径说明。
+- 新`collect-university-metadata.mjs`仅开发时Wikidata身份候选／五语言和原名事实采集，先候选后审阅，不自动进入应用。首次后台`sh_190ec69390014Wgp6xIyPA27pq`收到429已退出，缓存已保留；改为串行1.5秒请求、尊重Retry-After／递增等待后重新后台`sh_190ecaf24001cvIB4B9V8Z032f`运行，等待完成通知、不轮询。原快照可重用，无子agent。
+- 本小步只运行数据脚本，尚未typecheck／单测／新UI测试；未发布。下一步可在Wikidata任务运行时完成国旗SVG＋可访问目的地选择控件，随后审阅247个Wikidata候选，处理缺失／歧义／简称与翻译，生成本地应用库并加覆盖审计测试。
+- 已完成独立UI小步：新增`DestinationSelector.tsx`本地SVG国旗＋EU旗／热门分组／ISO排序，键盘方向／Home／End／代码搜索／Escape不误关主弹窗；`collect-destination-flags.mjs`取得flag-icons v7.5.0的26份SVG及MIT LICENSE到`public/flags/`，无新依赖，新增单测检查素材及主动内容。AdvancedAdmin现有院校表单接可选英文／其它名／国家，新增专业按国家初始化计划币种，旧专业／历史费用不重写；ProgressEditor显式清除后的新空白计划采用目的地币种，手动选择仍可保存。
+- 已移除App额外advanced状态／确认门槛，管理员直接进入“管理院校、标签与档位”，真实管理认证不改，配置弹窗同名；**知识库右侧按钮及浏览尚未实现**。相关旧e2e helper／direct entry／只读无管理按钮断言已更新（未复跑全部）；smoke-accounts去除旧模式回退入口。ProgressEditor旧高级配置指引改直达配置名称，五语言phase24接入。
+- 最新实测：typecheck通过，新增`e2e/phase24.spec.ts`**2/2通过**（旧费用不重写、可选资料／草稿、DKK默认且CHF手动覆盖持久化、真实SVG可加载、EU旗、键盘／Escape、五语言320px无横溢／取消不写档）。新增素材单测尚未执行，旧全套尚未复跑。数据任务`sh_190ecaf24001cvIB4B9V8Z032f`仍等待完成通知，无子agent。新`docs/UNIVERSITY_DATA.md`记录来源、采集／身份规则／系统与校区别名边界／素材许可，明确仍开发核验中，不冒称已发布。
+- 新增知识库独立模块（**尚未接入真实数据或App**）：`lib/universities.ts`定义五语言／原名／简称／5排行资料、CJK及去重音搜索、数字／区间排序、固定CHN独立组、显式院校草稿转换；`UniversityAutocomplete.tsx`为键盘候选框；`UniversityKnowledge.tsx`为国家筛选／排行／分页／来源与NA说明的只读窗口。样例仅用于`universities.test.ts`三项单测，不是上线库，不使用假名次充真实数据。CSS与phase24翻译已加。
+- 最新完整**285/285单测、typecheck通过**（以上模块及旗帜文件）；旧advanced＋phase24共**9/9浏览器通过**，验证取消／无变化不写档、删除确认／只读无配置权限等未削弱。后台`sh_190f20d74002dwGwmxRiaIp3rQ`已结束。其后修改了手册及新翻译，需再验。
+- 两本手册已开始同步：新`data/universityGuide.ts`共享19币种及收录／版本／身份／NA资料段；`information.ts`现行章节去掉高级模式要求，新增元数据／候选／币种边界，`userManual.ts`只补公共参考说明不加管理步骤；phase24补五语言，information e2e目录名同步。注意locales/manual有按段索引旧映射，phase24须覆盖新币种首段；下一步单测＋information／manual浏览器检查翻译覆盖。
+- 数据后台仍`sh_190ecaf24001cvIB4B9V8Z032f`（串行Wikidata，非子agent），不要轮询。曾读部分缓存做实际身份审阅：最早约56条首候选描述符合学校／地区，部分原名含括号缩写导致空候选（ANU、Macquarie、QUT、UNSW、UTS、EPFL、Charité、KIT），完成后需改用审阅过的规范名补查，不能把缺项当NA或随意找首项。尚未生成院校应用JSON／简称／五语言最终覆盖，知识库组件待接入。
+- 后续审阅到约第115条：多数DEU／DNK／ESP／FIN／FRA／GBR候选描述正确，但**Université Paris Cité首项Q130611741是医院组，正确候选为Q55849612（2019起的大学）**；**UCL首项Q378134是比利时UCLouvain，不是伦敦大学学院**，应补查University College London（拟Q193196仍须取实体核对）。Paris-Saclay当前Q109409389为现大学联合体，旧ComUE Q13531686不要误用。所有首候选仍未写入应用。
+- 离线builder新增逐来源行覆盖和复制一致性强校验，已运行成功：QS **164/164**、THE **173/173**、ARWU **153/153**、U.S. News全球 **160/160**、全美 **51/51**全部恰好覆盖一次；大陆仅11补充，sourceId／国家／rank逐条一致。仍247候选身份，THA本版四榜无前200不补造泰国学校。reconciliation新增identityKey／canonicalName，collector后续可用规范名补查括号／缩写查询。
+- 文档后验证：285完整单测再次通过；两手册浏览器 **information5/5、manual-stage4/4**通过（五语言、320px、无写入），相关后台已结束。README已加pre1开发中／19币种25目的地及静态源口径／MIT素材，不把数据候选或旧1.10.1当作已发布，无新增技术栈徽章。
+- 新增2个服务端单测：handler验证学校新资料／CAD回读、非法元数据原子拒绝、匿名与Offer不返schools；accounts验证跨账号隔离、分享隐藏、查看密码只读恢复且不得写入。最新定向4文件**90/90通过**，typecheck／diff --check通过；全单测数量预计287，尚未完整复跑这2项后的全部。未新build／Function／preview／发布。
+- **当前活跃后台**：Wikidata `sh_190ecaf24001cvIB4B9V8Z032f`；旧配置／材料／等待／隐私定向浏览器 `sh_190f8d840001Wus5VYXk2mx1Yt`（单worker，等待通知，不改src/server直到结束）。无子agent。下一步首要：接收结果后完成Wikidata候选的逐项身份审阅、补空及纠错、简称／五语言／原名核验，生成应用catalog；再接App右侧按钮与AdvancedAdmin候选组件、扩展真实数据覆盖与浏览器测试，最后版本及完整验收／发布。当前不能上线。
+- **最新小步**：上述旧配置／材料／等待／隐私浏览器`sh_190f8d840001Wus5VYXk2mx1Yt`已**21/21通过**（包括取消、无变化、只读／保护关闭、五语言320px），已结束；当前只有Wikidata后台仍待通知。新增`generate-university-catalog.mjs`离线提案／最终生成器，`--draft`只输出未审阅提案，最终写应用JSON必须review accepted＋逐个显式QID且无缺项／无重复实体，编辑只能改名称／原名／简称／别名／说明，不能覆盖排名；**尚未执行，因为实体缓存还未完成**。
+- 新`university-metadata-review.json`明确status in-progress，记录Paris Cité／UCL纠错，不代表已接受全部身份；collector后续再运行会用canonicalName补查空项，并按显式choices采集纠错实体（当前运行的旧进程不自动加载新脚本）。已继续实际审阅至约第175条（NLD／NZL／RUS／SGP／SWE／USA开头），多数首候选描述正确；NTU／NUS括号长名为空需补查，BC／BCM等亦待规范名补查。剩余USA主体及后续实体资料还未审阅。
+- **元数据任务已完成／继续补查**：收到`sh_190ecaf24001cvIB4B9V8Z032f`成功通知，247份候选搜索／212个首候选实体缓存已保存；期间严格尊重Wikidata429 Retry-After（约25–39秒），没有绕过限流。重新依序读四份规则、Git仍test未提交；目前运行新的补查后台`sh_1910423d8001ZLRWVQ4q4zhCCw`，只补规范名空项／指定纠错，等待通知不轮询。
+- 已完整审阅候选首项到USA末尾，新增误匹配：Indiana University, Bloomington→Kelley商学院Q6123576（须重查Indiana University Bloomington）；NYU括号查询→美国档案馆条目Q66330355（须重查New York University）；UCSD括号查询→临床试验Q65339576（须重查University of California San Diego）。已在review.queries写入上述及Charité简名，collector支持强制重查指定query并保留query。UCL／Paris Cité显式QID纠错照前。
+- `generate-university-catalog.mjs --draft`首次运行成功，247个提案、**420个缺失字段／身份提示**（多数是35个空实体导致的多语缺失及许多无P1813的简称，不是420所院校）。尚未写src/data/universities.json。读212个提案发现Wikidata别名可能串校（如Seattle Washington的中文别名误含St.Louis），已改生成器仅保留排名来源别名＋人工添加，不自动吸收Wikidata aliases。所有提案仍未接受。
+- Mayo Q6797536虽英文label旧称Mayo Medical School，已核查英文Wikipedia完整MCCMS页面的Wikidata链接确为Q6797536，当前全名Mayo Clinic College of Medicine and Science／MCCMS；应人工修正各语名称和abbr，不误用其下属Alix医学院。Washington Q219563实体中英文／德文label缺失，中文／日文及国家身份吻合，需人工补名；不是新建同名学校。
+- 下一步：补查运行时可编辑`university-editorial.json`，校正名称／原名及通行简称；无统一字母缩写的学校用公认校方品牌短名（如Oxford／Harvard）并公开说明，不能凭首字母造新缩写。完成补查后审阅新候选／实体，再显式固定全部QID、补全420提示，最终生成与接UI。无子agent、未发布。
+- **247院校数据已生成（尚未接UI／未发布）**：补查`sh_1910423d8001ZLRWVQ4q4zhCCw`成功结束，新增38规范名搜索／实体缓存252；已逐个审阅补查首项的名称／国家／机构类型，Paris Cité与UCL纠错实体已取回确认。另核验Rutgers大学系统Q499451不等于New Brunswick，英文Wikipedia明确NB校园实体Q7382826，已显式改为此实体并补全五语言／原名；补取后缓存253个（含6个不采用旧误匹配）。所有实际选用为**247唯一QID**，都有国家／机构类型元数据。
+- 新`scripts/data/university-editorial.json`约160项人工修正：通行简称／品牌短名、若干英文全称、原名大小写、11合办缺失日德名及常见中译名；不允许覆盖名次或国家。Mayo核验实体与MCCMS全名、UMass System明确系统、Rutgers-NB明确校区；保留新Adelaide2026实体，不复制旧母校名次。名称译写不冒称全为官方译名；无公认字母缩写者用校方短名、不编造首字母。
+- 运行`generate-university-catalog.mjs --draft`最终**247提案、缺项0**；完整审阅首候选描述／名称资料及必要纠错后显式运行`--accept-reviewed-identities`冻结247QID（review.status已accepted，不是任意首项自动接受），随后正式生成**`src/data/universities.json`**和`scripts/data/university-coverage.json`。五语言／英文／原名／简称齐全，源排名由离线facts映射不接受人工覆盖，并列统一前置=、区间统一–，原rank和源ID仍审计可查。
+- 当前活跃后台／子agent：**无**。本小步只执行数据脚本与资料核验，尚未跑新真实catalog测试或构建。**下一步第一个动作：添加data/universities.ts类型入口、将247库接AdvancedAdmin候选框及App右侧知识库按钮，添加来源逐行覆盖／真实搜索／NA／系统校区边界单测与浏览器，再完整回归／版本2.0.0-pre1／发布。** README、docs的“候选仍核验”状态需在接入测试后改为实情；原始metadata candidates/entities及reconciliation含未采用项属开发中间产物，提交前精简或移到已批准临时目录，不能删已有用户文件。
+- **真实库已接入UI**：新增data/universities.ts类型入口，App管理员“管理院校、标签与档位”正右侧增加“院校知识库”；AdvancedAdmin院校名称使用UniversityAutocomplete，点击／键盘选择才按当前语言填完整资料，取消不写入。手动改名／换目的地清掉可能过期的knowledgeId。Knowledge组件只读本地247库，不接触用户清单或调用排名服务。
+- 新真实`data/universities.test.ts`3项覆盖：四榜全部门槛源行＋全美51恰好一次、11合办顺序与补校、每校五语言转SchoolInfo严格校验、逐来源ID原rank转并列／区间一致、CS全量匹配、UMass系统／Amherst与Minnesota系统NA边界、纠错QID与真实中文／英文／简称搜索、拒绝错误Wikidata别名污染。最新typecheck及定向10/10单测通过（真实库＋pure helpers＋destinations）；整体单测预计290，完整未跑。
+- `e2e/phase24.spec.ts`扩至5项：在原2项上新增真实HKU候选／原名／HKD与取消、知识库247／CHN11固定／THA空态／排名分页／无外部请求不写档、五语言320px知识库与NYU Shanghai草稿。首轮2处测试问题已修（空库新增专业需先注入空存档；知识库检查限定`.destination-options`，未降低断言），重跑后台`sh_1910ecad3001lt9vQt3IY7rurX`**5/5全部通过**并已结束。
+- JSON import attribute已修：`src/data/universities.ts`使用`with { type: 'json' }`，此前Node ESM直接加载报“needs an import attribute”是真实启动错误。
+- 已精简研究缓存：`compact-university-metadata.mjs`先备份原始4份中间文件到经批准的本机临时目录（`flamescion-university-metadata-mdHwq3`），再将Wikidata实体裁剪到247实际引用实体及所需labels/claims，3.79MB→约1.01MB；reconciliation默认不再写未匹配清单。builder重跑覆盖仍164/173/153/160/51全过；生成器重跑后`src/data/universities.json`逐字节未变，SHA256=`0827ff916b0568059f9b44ee0c4206d9554c09ebd314789a32f18b167aa2563e`。
+- 当前活跃后台／子agent：无。下一步：查看320px知识库截图；更新README／`docs/UNIVERSITY_DATA.md`现状（候选→已生成247库、来源与限制）；版本2.0.0-pre1及release notes；完整单测／build／四套浏览器与预览；最后test→main→原站发布。
+- **版本与文档已升2.0.0-pre1**：package／lock、RELEASE_NOTES新条目（status testing）及五语言、CHANGELOG、README当前版本与数据口径、`docs/UNIVERSITY_DATA.md`已同步；README不冒称已部署。两本手册共用新增数据段，正式版发布后再补实际发布结果。
+- 修正真实翻译集成问题：phase24新段落最初把旧“并列…”译文串到末行，导致空翻译；已恢复各行4字段并保留完整译文；release note版本正则由仅允许-beta扩展为允许-preN（不降低日期／唯一／非空等断言）。完整单测现**290/290通过、typecheck通过**。
+- 已完成构建候选：JS index-JBEq0_zW.js1,120.82kB／gzip360.64kB，CSS index-DaVBOv0N.css59.04kB／gzip13.35kB；`dist/flags`含26 SVG＋LICENSE。Function独立构建／静态隔离通过，launcher13/13、Excel22、npm audit生产依赖0漏洞通过。`scripts/verify-live.mjs`已按2.0更新发布说明断言并语法通过，尚未运行线上。
+- **完整本地111项结果**：完整单worker运行12.1分钟，**110/111通过**，唯一失败为phase23旧断言仍要求币种option数10（实际19），已改19/完整列表后定向通过；另更新knowledge筛选可见标签`筛选目的地`五语言与phase24 320px无障碍断言，使最终源码比该轮更明确。109个不受影响用例保留通过；再次全套尚未重新开始。
+- 已处理云／账号旧高级模式测试：e2e-cloud手册／版本测试改为“院校知识库”、247与2.0版本，跨设备配置直接进入，标题去“高级”；e2e-accounts工具栏改4按钮（管理／知识库／验证码／添加），不再期待高级模式。**这些修改尚未运行cloud/accounts**。
+- 版本／文档：README、CHANGELOG、ACCEPTANCE、CLOUD_DEPLOY、PLAN基础行为（19币种）、docs索引与UNIVERSITY_DATA已转2.0.0-pre1；明确未部署。verify-live新增本地SVG/EU/CN旗与LICENSE匹配dist，发布说明断言改19币种／25目的地／247／知识库／NA；smoke-preview在dist中浏览知识库247与HKU。
+- 最新完整单测仍**290/290通过**、typecheck／build通过；最新候选JS index-o9FnqbBw.js1,120.96kB／gzip360.68kB，CSS index-DaVBOv0N.css59.04kB／gzip13.35kB。Function／launcher／Excel／audit已于本轮先前通过；源码之后只改测试／文案，需最终重建后复核hash。
+- 320px真实UI检查发现德语知识库分页“Vorherige Seite／Nächste Seite”横向溢出（dialog scrollWidth 290 > clientWidth 280）；这是实际布局问题，已让分页可换行并在≤600px居中，未缩短或隐藏标签；调试测量五语言后全部280=280无溢出。另修正测试：繁体“篩選目的地”自动转换及连续模态打开/关闭需等detach。
+- phase24完整5/5通过（含德语分页修复后的320px内部无溢出）；phase23定向3/3通过（19币种断言）；最终typecheck／build通过。**当前候选dist**：JS index-CkKLFMnr.js1,120.96kB／gzip360.68kB，SHA256 `705861A871AD1B686253756AC6C379254D382DB4D6B0DCCD683EBBAF9011CE86`；CSS index-DUzYAEww.css59.10kB／gzip13.36kB，SHA256 `5013475591226417861420C05F17FD19D7F322C6A0870603D9817B591FB5B501`。`dist/flags` 26 SVG＋LICENSE。
+- cloud首次14/15：新增知识库测试从搜索框按Escape只清空search、不会关闭dialog，导致后续点击被拦截；这是测试操作错误，不改应用（Escape在搜索框保留标准清空行为），改为点关闭按钮并等待dialog detach。定向cloud测试通过；完整cloud重跑`sh_1912a242b001XFjjWY4b1g5kaJ`等待通知。
+- 完整cloud重跑**15/15通过**；cloud测试修复仅为等待旧dialog关闭及改用关闭按钮，不降低无写入／权限断言。当前跑accounts 19后台`sh_1912bd88f001Y6Nq6q76vinG0M`，等待通知。
+- accounts完整**19/19通过**；production dist preview通过（含247知识库浏览），pets-preview通过（最终dist／CSP／六素材／跨重启，无生产请求）。当前accounts-preview后台`sh_191300cf1001sPtZ4RbHLbbGqn`运行中；之后cloud-proxy。当前总浏览器：本地111（110首轮＋修复后定向）＋cloud15＋accounts19，均最终源码（除本地109个不受后续CSS/测试影响项）。
+- 最终完整本地浏览器 **111/111通过（10.7分钟）**；accounts-preview与cloud-proxy通过。至此最终源码验证：290单测／typecheck、本地111、cloud15、accounts19（共145浏览器）、build、Function静态隔离、launcher13、Excel22、audit0漏洞、preview／pets／accounts-preview／cloud-proxy全过。最终hash仍JS CkKLFMnr `705861...1CE86`、CSS DUzYAEww `501347...B501`；源码自最终build后未改（仅文档）。无活跃后台／子agent。
+- 下一步发布：明确暂存（排除原Pets）→cached diff／秘密／私人路径扫描→commit／push test→生产只读基线确认仍1.10.0→main快进push→原Netlify构建ready／commit核验→verify-live --match-dist --pets→6份记录补上线结果并以[skip netlify]同步main/test。生产不初始化／清库／改密码／开关／发测试公告。
+
+## Phase23.1 / 1.10.1：本地完成并验收，未发布（已由本轮授权纳入）
+
+- 用户要求删除两句全局清单说明、增加GMAT总分／各科与GRE总分参考百分位、直接显示已填成绩并保持可隐藏。授权本地实现与验证，未授权提交／推送／生产部署，无子agent授权。
+- 已依序读PLAN／STATE／AGENT／AGENT_LIMITS。起点test与origin/test一致，仅原未跟踪Pets素材；现保留本轮本地修改及新增e2e/phase23-1.spec.ts，Pets未动。1.10.0已上线，不重复发布。
+- 已核查PreparationPanel、考试字段及严格解析、七项隐私投影、ViewerPassword、两本手册／词典、现有单测／浏览器。官方GMAC明确提供总分和单科百分位；ETS解释资料只提供V／Q／AWA各科百分位，GRE V+Q百分位将标为非官方参考，不自动推算。
+- 已实现可选GMAT总分／各科百分位、GRE非官方V+Q参考百分位；PreparationPanel直接显示各场已填成绩／TDN与百分位，空白不作0；仅填百分位不冒称已出分。删除Dashboard两句说明及无用CSS／词条。版本package／lock与版本记录已1.10.1，五语言及共享两本手册指南已同步，无新增依赖／素材。
+- 变更主要为data/preparation、lib/preparation及测试、PreparationPanel／Dashboard、styles、locales/phase23与messages、information、package／lock、docs/EXAM_RULES；服务端及账号既有隐私用例加入GMAT百分位，新e2e/phase23-1覆盖实际录入／原子拒绝、持久化、解锁／再次隐藏、独立取消隐藏及五语言320px。
+- 最终278/278单测、build/typecheck、完整本地106/106（单worker8分钟）／云端15/15／账号19/19（共140浏览器）全部通过。Function独立构建／静态隔离、launcher13/13、uv离线Excel22条、npm audit生产依赖零漏洞通过；德语320px编辑截图无横溢。
+- accounts-preview／preview／pets-preview／cloud-proxy全部通过。新增GMAT705、总分99.87%／DI98.76%跨服务和浏览器重启保留、摘要显示及分享隐藏通过；旧账号隔离／凭据／业务／公告继续保持。全程隔离测试，没有操作生产账号／业务／密码／开关／公告。
+- 初轮单测旧永久证书用例为DALF／DELE C2传入不存在的listening，已改合法分项；新浏览器测试首次保存前读空localStorage未处理null，已修测试。原永久有效／越界拒绝／不写入及安全断言未降低，最终全套均通过，应用源码自最终build后未再改。
+- 最终dist：JS index-D3CPmE6S.js935.95kB，SHA256 `957f0b56088e34509e3b072f25274f20d5549958e6b85315c6968ed3cd5e5ac0`；CSS index-7qCDGiwZ.css55.79kB，SHA256 `56e28475031e62b3d181eacd85d0d753681e23b2093f5a0972e1fd92bbe4d935`。
+- README／CHANGELOG／ACCEPTANCE／PLAN／CLOUD_DEPLOY记录本地验收完成、正式站仍1.10.0。verify-live同步未来1.10.1断言且语法检查通过，本轮未运行线上核验（不代表match-dist已通过）；尚未提交／推送／部署。
+- 活跃后台／子agent：无。
+- 阻塞：无。本轮无剩余开发／测试项；下一步等待用户新指令，提交／推送／发布需另行授权，不自动启动或重复部署。恢复时先实查Git，不把下方历史发布流程当作本轮授权。
+
+## Phase23 / 1.10.0：已上线并核验（历史）
 
 ### 最新断点（优先于下方过程记录）
 

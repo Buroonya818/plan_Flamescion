@@ -5,8 +5,8 @@ import { extended, parseCustomization } from './customization'
 import { createInitialData, emptyProgress, parseBackup, progressError, referenceCny, updateProgress } from './domain'
 
 describe('1.10.0 catalog and payment upgrades', () => {
-  it('lists ten coded/symbol currencies alphabetically and accepts each in existing actual-payment arithmetic', () => {
-    expect(CURRENCIES.map(c => c.value)).toEqual(['AUD', 'CNY', 'EUR', 'GBP', 'HKD', 'JPY', 'KRW', 'MOP', 'SGD', 'USD'])
+  it('lists coded/symbol currencies alphabetically and accepts each in existing actual-payment arithmetic', () => {
+    expect(CURRENCIES.map(c => c.value)).toEqual(['AED', 'AUD', 'CAD', 'CHF', 'CNY', 'DKK', 'EUR', 'GBP', 'HKD', 'JPY', 'KRW', 'MOP', 'MYR', 'NZD', 'RUB', 'SEK', 'SGD', 'THB', 'USD'])
     for (const currency of CURRENCIES) {
       expect(currency.label.startsWith(currency.value)).toBe(true)
       const progress = { ...emptyProgress('fee'), status: '已缴费', money: { planned: null, plannedCurrency: currency.value, actual: 100, actualCurrency: currency.value, exchangeRate: .5 } }

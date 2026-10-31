@@ -16,11 +16,7 @@ async function progress(page: Page, stage: string, serial = 1) {
 }
 async function recommendations(page: Page) {
   await expect(page.getByRole('button', { name: '编辑网推选项', exact: true })).toHaveCount(0)
-  if (await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).count()) await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
-  else {
-    page.once('dialog', confirmation => confirmation.accept())
-    await page.getByRole('button', { name: '高级管理员模式', exact: true }).click()
-  }
+  await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
   const dialog = page.getByRole('dialog')
   await dialog.getByRole('button', { name: '网推多选项', exact: true }).click()
   await expect(dialog.getByRole('button', { name: '保存选项', exact: true })).toHaveCount(0)
