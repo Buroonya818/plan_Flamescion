@@ -11,7 +11,8 @@
 - **verify-live --match-dist --pets完整通过**：线上JS BI5fTG0J SHA256 `29b80f07c3dceaead09cc1d7008748674b7c3133aca77e30c0ff14859225f536`，CSS hUQXAP9T SHA256 `86beb275691924f94e370f3a61e9f1eb0505b33d77b2b61243caa24b9ccba9ae`，均匹配最终dist；两QQ图／国旗／许可、2.2说明／13节手册／额外链接／原署名、中德320px、账号与公告保护、两舞台模型均正常。已看公网德语截图，页面错误0／生产写入0，未登录真实账号或操作业务／密码／隐私开关／公告。
 - CPT已按cptmap实际规则采集593线报／335初始校，66USA映射＋9未覆盖，Princeton社区suspend；不浏览院校官网、第三方写入0，未存anon配置。258校除cpt字段外与HEAD逐字段全一致。
 - 原账号、密码、隐私开关、业务与计费未改；原Pets／DOCX／root两QQ原图未提交。索引57文本＋dist35文本高置信凭据／冲突／私人路径扫描零命中、排除项0，不作绝对无秘密保证。source生成coverage文件仅行尾差异，规范Git blob哈希与HEAD相等，无数据变更，不需提交。
-- 功能、验证和上线无待办，不改应用、不重复部署。当前仅6份发布记录文档收尾，以`[skip netlify]`同步main／test并回test；恢复时先实查Git是否已同步。不操作生产业务或计费，无后台／子agent／阻塞。
+- 功能、验证和上线无待办。6份发布记录提交 **`af5e236`** 已用`[skip netlify]`同步本地／远端main与test，已回test；CLI再次确认生产仍为`6ae712f689fa9d7202d7f8c3`／f798ebc ready，文档提交未替换生产。最后一次`verify-live --match-dist --pets`再次完整通过、页面错误0／写入0。原未跟踪素材／DOCX／两原图保持。
+- 本次仅保存已完成结束断点，不改应用、不重复部署。不操作生产业务或计费，无后台／子agent／阻塞；恢复时先实查Git，不把下方历史“待发布／未提交”当成新待办。
 
 ### 发布前核验过程（以下旧待办均已完成）
 - **所有发布前验证完成**：最终307单测／161浏览器及四套preview／跨重启全过（新lilac保存／只读分享／跨重启、冻结不改／业务时间不改已实测）。最终dist JS BI5fTG0J SHA256 `29b80f07c3dceaead09cc1d7008748674b7c3133aca77e30c0ff14859225f536`；CSS hUQXAP9T SHA256 `86beb275691924f94e370f3a61e9f1eb0505b33d77b2b61243caa24b9ccba9ae`，源码之后未改。verify-live --pets原2.1.1基线全过，错误0／写入0；CLI白名单再次确认原站／main／allowed／旧deploy保持。README等已写验收完成待发布。
