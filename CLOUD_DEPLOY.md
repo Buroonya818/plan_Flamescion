@@ -2,7 +2,7 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-**2.2.0完整验收通过，待发布**：307单测／本地126／cloud15／accounts20（161浏览器）／typecheck／build／Function隔离及四套preview／跨重启通过，原2.1.1生产只读基线正常。沿用test→main，不操作生产业务或凭据。等待`color`为8值可选枚举，旧档不补默认字段，服务端严格校验；仅外观变更不更新业务时间，实际起点／进度仍打时间。CPT是开发脚本GET第三方生成的公共静态资料，不新增本站数据库、密钥或运行时Supabase；只读反馈／捐款外链不接支付或收费权限。QQ两图随public/support发布，用户原DOCX／Pets不纳入。
+**2.2.0已发布并核验**：307单测／本地126／cloud15／accounts20（161浏览器）／typecheck／build／Function隔离及四套preview／跨重启通过。应用`f798ebc`正常test→main，Production `6ae712f689fa9d7202d7f8c3` published ready／commit正确；match-dist／pets只读核验通过、错误0／生产写入0，账号／密码／隐私／业务保持。等待`color`为8值可选枚举，旧档不补默认字段，服务端严格校验；仅外观变更不更新业务时间，实际起点／进度仍打时间。CPT是开发脚本GET第三方生成的公共静态资料，不新增本站数据库、密钥或运行时Supabase；只读反馈／捐款外链不接支付或收费权限。QQ两图随public/support发布，用户原DOCX／Pets不纳入。
 
 **2.1.1已发布并核验**：300单测、本地122／cloud15／accounts19、build／Function隔离及四套preview／跨重启全过。应用`d8e6f2a`已正常test→main发布，Production `6ae5f1c1c9f37ef54d1d2f19` published ready／commit正确，原siteId／main／allowed=[main]不变；线上JS／CSS匹配dist、qa旗／说明／手册、账号保护及两模型只读核验通过，错误0／生产写入0。258库／关联五榜、26目的地／QAR、配置草稿保护与文档CPT仅更新代码和公共参考资料；不上传DOCX、不在运行时联网或重建云端申请库，原账号／密码／保护／业务保持。内部授权机制见维护文档，不放公开更新条目。
 
@@ -12,7 +12,7 @@
 
 1.10.0已通过276单测、本地103／云端15／账号19（137浏览器）及全部预览／重启验证，完成test→main→Production发布和公网只读核验。没有生产库初始化／批量改写／账号开关变更；不得修改账号、生产数据、密码或开关，不在生产发测试公告。旧存档读边界兼容，不主动重写业务。此前Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制，实际结果见`ACCEPTANCE.md`。
 
-当前正式站为2.1.1，published deploy `6ae5f1c1c9f37ef54d1d2f19`（commit `d8e6f2a0413a1f21446341018b51f63f3af0b63a`）ready；上一轮已完成match-dist与pets核验，见ACCEPTANCE。SVG只规范Windows CRLF／Netlify LF后比较内容，主动脚本／外部引用检查保留，旧EU素材虽保留但UI不显示。无生产账号／密码／业务／保护开关变更。
+当前正式站为2.2.0，published deploy `6ae712f689fa9d7202d7f8c3`（commit `f798ebc92dd7fc10679c90443f297ea678e6d3e0`）ready；match-dist与pets核验全过。JS BI5fTG0J／CSS hUQXAP9T与ACCEPTANCE最终SHA一致。SVG只规范Windows CRLF／Netlify LF后比较内容，主动脚本／外部引用检查保留，旧EU素材虽保留但UI不显示。无生产账号／密码／业务／保护开关变更。
 
 ## 日常发布（已有云库）
 

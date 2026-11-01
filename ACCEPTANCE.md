@@ -1,6 +1,6 @@
 # 本轮验收与发布
 
-## Phase27 / 2.2.0 轻量引导、等待色彩与反馈充电（2026-11-01，完整验收通过，待发布）
+## Phase27 / 2.2.0 轻量引导、等待色彩与反馈充电（2026-11-01，已发布并核验）
 
 - 已实现手机同滚动体／折叠筛选、一分钟指南与注册本人管理员引导、8种浅色与未设／未来强制灰／独立Offer样式、主动有限无声随机庆祝／减少动态、网申蓝线向右条纹且不改实际宽度。
 - 反馈四入口含授权QQ两图、永久免费非商用与自愿爱发电捐款、未来规划仅文案；两手册／README／五语言、底部额外链接、版权与模型原署名同步。无新运行时依赖或技术栈。
@@ -8,8 +8,10 @@
 - **最终307/307单测、本地126/126／cloud15/15／accounts20/20（161浏览器）全通过**；typecheck／build／Function隔离、launcher13／Excel22／audit生产0漏洞通过。四套preview／跨服务和浏览器重启全部通过，新lilac颜色经UI保存／分享／跨重启保留且业务时间不改，原费用457CNY／推荐人／准备／账号隔离持续正常。
 - 已看德语320px知识库／首登／反馈截图；筛选按钮和反馈tab自然换行，严格文字边距、无横溢。旧固定色／署名位置断言已按本轮调整；两个跨标签页用例改为确认写端提交完成后前台化接收端，再执行原5秒安全断言，不改应用或降低密码／权限要求。最终完整全量均通过，无重试。
 - 最终dist：JS `index-BI5fTG0J.js`1,331.17kB/gzip427.32，SHA256 `29b80f07c3dceaead09cc1d7008748674b7c3133aca77e30c0ff14859225f536`；CSS `index-hUQXAP9T.css`65.33kB/gzip14.79，SHA256 `86beb275691924f94e370f3a61e9f1eb0505b33d77b2b61243caa24b9ccba9ae`。之后不改应用源码。
-- 发布前`verify-live --pets`只读基线通过：原2.1.1资产／账号保护／公告边界／两模型正常，错误0、生产写入0。原siteId／main／allowed=[main]及deploy `6ae5f1c1c9f37ef54d1d2f19` ready／d8e6f2a已GET核实。等待明确暂存扫描及test→main→原Production／match-dist核验。
-- 当前test未commit／push／部署；正式仍下方2.1.1。生产真实业务／账号／密码／开关／公告未操作。
+- 发布前及push test后`verify-live --pets`只读基线通过：原2.1.1资产／账号保护／两模型不变，错误0、生产写入0。原siteId／main／allowed=[main]保持。59明确暂存文件cached diff通过，57文本＋dist35文本高置信凭据／冲突／私人路径扫描零命中、排除路径0（不作绝对无秘密保证）；原Pets／DOCX／root两图／产物不提交。
+- 应用提交 **`f798ebc92dd7fc10679c90443f297ea678e6d3e0`** 先正常push test，再main从f951314快进正常push，无force／重置。Netlify **Production `6ae712f689fa9d7202d7f8c3` published ready**，commit正确，原站与main发布限制保持。
+- `node scripts/verify-live.mjs --match-dist --pets`完整通过：线上JS／CSS原始SHA与上述dist一致，QQ两图逐字节匹配、国旗／MIT许可、2.2说明／13节手册与原署名／额外链接、中德320px、账号true／true、匿名data／反馈／公告管理401、公告公开字段白名单和两模型均正常。已查看公网德语320截图，错误0／生产写入0，没有真实账号登录或生产业务／密码／开关／公告操作。
+- 应用与公网核验均完成，发布记录用`[skip netlify]`同步main／test，避免重复生产构建。
 
 ## Phase26 / 2.1.1 关联排名与海外校区（2026-10-31，已发布并核验）
 

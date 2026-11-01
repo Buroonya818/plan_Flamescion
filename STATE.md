@@ -2,16 +2,18 @@
 
 更新时间：2026-11-01。
 
-## 当前 Phase27 / 2.2.0（进行中，已获开发与发布授权）
+## 当前 Phase27 / 2.2.0（已完成并上线核验）
 
 ### 最新摘要（优先于下方过程记录）
 
-- 八项功能、两本手册、README、五语言和2.2.0源码已实现，尚在验收；无新依赖／技术栈。用户授权验证后test→main→原公网，无子agent授权，不操作生产业务／账号／密码／开关。
-- **最终完整浏览器161/161全通过：本地126/126（12.6分钟）、cloud15/15、accounts20/20（最终CSS后3.5分钟）**。完整307单测、typecheck／build／Function隔离、launcher13／Excel22／audit0亦已通过。最终应用自BI5fTG0J／hUQXAP9T构建后未改，仅改测试接收页前台化；无后台。下一步四preview／跨重启（新颜色）、最终hash／生产基线与秘密扫描，全部通过后直接test→main→原Netlify。
+- 八项功能、两本手册、README、五语言与2.2.0全部完成。**最终307单测、本地126／cloud15／accounts20（161浏览器）以及build／Function隔离、launcher13／Excel22／audit生产0漏洞、四套preview／跨服务浏览器重启全部通过**。无新运行时依赖或技术栈，无子agent。
+- 应用59文件提交 **`f798ebc92dd7fc10679c90443f297ea678e6d3e0`** 已先正常push test；再次核验旧生产未变后main从f951314快进正常push，无force／重置。Netlify **Production `6ae712f689fa9d7202d7f8c3` published ready**，commit正确，原siteId／main／allowed=[main]保持。
+- **verify-live --match-dist --pets完整通过**：线上JS BI5fTG0J SHA256 `29b80f07c3dceaead09cc1d7008748674b7c3133aca77e30c0ff14859225f536`，CSS hUQXAP9T SHA256 `86beb275691924f94e370f3a61e9f1eb0505b33d77b2b61243caa24b9ccba9ae`，均匹配最终dist；两QQ图／国旗／许可、2.2说明／13节手册／额外链接／原署名、中德320px、账号与公告保护、两舞台模型均正常。已看公网德语截图，页面错误0／生产写入0，未登录真实账号或操作业务／密码／隐私开关／公告。
 - CPT已按cptmap实际规则采集593线报／335初始校，66USA映射＋9未覆盖，Princeton社区suspend；不浏览院校官网、第三方写入0，未存anon配置。258校除cpt字段外与HEAD逐字段全一致。
-- quickGuide准备句已准确为“点要填写的材料卡片”，英日德同步；最新build通过，JS `index-CODBSKb0.js`1,331.17kB/gzip427.32，SHA256 `eeeeea43c9aec3ba8a29e1ce20cd8593553f588b380f73b86f2f3314bfbe44d9`，CSS BsK__nbq仍`e45104036b5b185605f2b382d220816714d1d1a9e28bcdf2b948e168d814a7e1`。两QQ原图／public／dist逐字节一致。重跑unit首轮并行负载导致1旧密码超时，此后独立完整307全过；定向9已结束全过，无需再改应用。只有确认真实问题时再改源码并重建。
-- Git仍test，所有本轮改动未commit／push／部署；原未跟踪Pets／DOCX／QQ两原图保留，仅public/support两图将纳入。正式仍d8e6f2a／deploy6ae5f1c1c9f37ef54d1d2f19 ready，原siteId／main／allowed=[main]已GET核实，生产写入0。无子agent、无待用户确认阻塞，不重复初始化或改计费。
-- 看accounts德语320截图后，捐款tab虽未越界但文字挨边；已让四tab与捐款外链自然换行，并加强新账号测试为每个tab文字左右至少7px内边距。此CSS后需最终重build／四入口定向、完整本地126与其它最终验收，之后不再改应用。没有缩字号或隐藏溢出来掩盖问题。
+- 原账号、密码、隐私开关、业务与计费未改；原Pets／DOCX／root两QQ原图未提交。索引57文本＋dist35文本高置信凭据／冲突／私人路径扫描零命中、排除项0，不作绝对无秘密保证。source生成coverage文件仅行尾差异，规范Git blob哈希与HEAD相等，无数据变更，不需提交。
+- 功能、验证和上线无待办，不改应用、不重复部署。当前仅6份发布记录文档收尾，以`[skip netlify]`同步main／test并回test；恢复时先实查Git是否已同步。不操作生产业务或计费，无后台／子agent／阻塞。
+
+### 发布前核验过程（以下旧待办均已完成）
 - **所有发布前验证完成**：最终307单测／161浏览器及四套preview／跨重启全过（新lilac保存／只读分享／跨重启、冻结不改／业务时间不改已实测）。最终dist JS BI5fTG0J SHA256 `29b80f07c3dceaead09cc1d7008748674b7c3133aca77e30c0ff14859225f536`；CSS hUQXAP9T SHA256 `86beb275691924f94e370f3a61e9f1eb0505b33d77b2b61243caa24b9ccba9ae`，源码之后未改。verify-live --pets原2.1.1基线全过，错误0／写入0；CLI白名单再次确认原站／main／allowed／旧deploy保持。README等已写验收完成待发布。
 - **下一步第一个动作**：明确暂存本轮文件（排除原Pets／DOCX／root qq.jpg和group.jpg／产物），cached diff与高置信秘密／私人路径／排除项扫描→正常commit／push test→确认生产仍旧2.1.1→main快进正常push→原Netlify watch／白名单核实本commit ready→verify-live --match-dist --pets→发布记录[skip netlify]同步main/test回test。用户已授权直接执行，无后台／子agent／阻塞；尚未commit／push／部署。
 - 已明确暂存**59文件**，cached diff --check通过；索引57文本＋dist35文本高置信凭据／JWT／私钥／冲突／私人绝对路径扫描零命中，排除路径0（不是绝对无秘密保证）。root两原图、原Pets／DOCX／备份／产物未暂存。下一动作正常commit并push test，再生产基线后main快进；尚未提交或推送。
