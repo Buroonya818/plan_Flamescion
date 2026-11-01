@@ -2,7 +2,7 @@ import { createHash, pbkdf2, randomBytes, randomUUID, timingSafeEqual } from 'no
 import { promisify } from 'node:util'
 import { createInitialData, createProgram, parseBackup } from '../src/lib/domain'
 import { defaultCustomization } from '../src/lib/customization'
-import type { AppData } from '../src/types'
+import type { AppData, Program } from '../src/types'
 import type { Credential } from '../src/lib/auth'
 import type { Entry, Repository } from './repository'
 import { settleWaiting, waitingResult } from '../src/lib/waiting'
@@ -88,7 +88,8 @@ export function serverStamped(previous: AppData, input: AppData, now: number): A
   const programs = input.programs.map(raw => {
     const before = byId.get(raw.id)
     const program = settleWaiting(raw, before, at.slice(0, 10))
-    const stageChanged = !before || JSON.stringify({ ...before, updatedAt: null }) !== JSON.stringify({ ...program, updatedAt: null })
+    const business = (value: Program) => ({ ...value, updatedAt: null, ...(value.waiting ? { waiting: { source: value.waiting.source, ...(value.waiting.frozen ? { frozen: value.waiting.frozen } : {}) } } : {}) })
+    const stageChanged = !before || JSON.stringify(business(before)) !== JSON.stringify(business(program))
     changed ||= stageChanged
     return { ...program, updatedAt: stageChanged ? at : before!.updatedAt }
   })

@@ -5,7 +5,7 @@ import { Modal } from './Modal'
 import { PopupNotice } from './PopupNotice'
 import { PasswordInput } from './PasswordInput'
 
-export function AdminLogin({ cloud, onClose, onSuccess }: { cloud: boolean; onClose: () => void; onSuccess: () => void }) {
+export function AdminLogin({ cloud, onClose, onSuccess, onboarding = false }: { cloud: boolean; onClose: () => void; onSuccess: () => void; onboarding?: boolean }) {
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -24,6 +24,7 @@ export function AdminLogin({ cloud, onClose, onSuccess }: { cloud: boolean; onCl
   }
   return <Modal title="进入管理员模式" onClose={() => { if (!busy) onClose() }}>
     <form className="cloud-tool-form" onSubmit={event => { event.preventDefault(); void login() }}>
+      {onboarding && <p>请输入注册时的登录密码，这是系统已为你设好的初始管理密码；如果后来改过管理密码，请用修改后的密码。</p>}
       <PasswordInput label="管理员密码" autoFocus required minLength={6} maxLength={256} autoComplete="current-password" value={password} disabled={busy} onChange={event => setPassword(event.target.value)} />
       {error && <PopupNotice text={error} onClose={() => setError('')} />}
       <div className="modal-footer"><button type="button" className="button" disabled={busy} onClick={onClose}>取消</button><button className="button primary" disabled={busy}>{busy ? '正在验证…' : '登录'}</button></div>

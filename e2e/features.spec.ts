@@ -279,6 +279,8 @@ test('跨页密码重置强制登出，旧管理员编辑界面立即卸载', as
   const other = await context.newPage()
   await other.goto('/')
   await other.evaluate(key => localStorage.removeItem(key), AUTH_KEY)
+  // Exercise the receiving tab as a user would; hidden Edge tabs can defer work.
+  await page.bringToFront()
   await expect(page.getByRole('heading', { name: '选择查看模式' })).toBeVisible()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(page.locator('tbody tr')).toHaveCount(0)
@@ -298,9 +300,12 @@ test('详细模式已打开的只读弹窗跟随无时间的旧备份更新，�
   data.programs[0].stages.ps.note = '旧备份导入后的新内容'
   other.once('dialog', dialog => dialog.accept())
   await other.locator('input[type=file]').setInputFiles({ name: 'old-timestamp.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(data)) })
+  await expect.poll(() => other.evaluate(key => JSON.parse(localStorage.getItem(key) ?? 'null')?.programs[0].stages.ps.note, STORAGE_KEY)).toBe('旧备份导入后的新内容')
+  await page.bringToFront()
   await expect(page.getByRole('dialog').getByLabel('备注')).toHaveValue('旧备份导入后的新内容')
   await expect(page.getByRole('dialog').getByLabel('备注')).toBeDisabled()
   await other.evaluate(key => localStorage.setItem(key, '{bad-data'), STORAGE_KEY)
+  await page.bringToFront()
   await expect(page.locator('.storage-error')).toContainText('无法读取')
   await expect(page.getByRole('dialog').getByLabel('备注')).toHaveValue('')
   expect(await stored(page)).toBe('{bad-data')

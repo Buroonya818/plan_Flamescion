@@ -1,6 +1,75 @@
 # 当前进度与续接断点
 
-更新时间：2026-10-31。
+更新时间：2026-11-01。
+
+## 当前 Phase27 / 2.2.0（进行中，已获开发与发布授权）
+
+### 最新摘要（优先于下方过程记录）
+
+- 八项功能、两本手册、README、五语言和2.2.0源码已实现，尚在验收；无新依赖／技术栈。用户授权验证后test→main→原公网，无子agent授权，不操作生产业务／账号／密码／开关。
+- **最终完整浏览器161/161全通过：本地126/126（12.6分钟）、cloud15/15、accounts20/20（最终CSS后3.5分钟）**。完整307单测、typecheck／build／Function隔离、launcher13／Excel22／audit0亦已通过。最终应用自BI5fTG0J／hUQXAP9T构建后未改，仅改测试接收页前台化；无后台。下一步四preview／跨重启（新颜色）、最终hash／生产基线与秘密扫描，全部通过后直接test→main→原Netlify。
+- CPT已按cptmap实际规则采集593线报／335初始校，66USA映射＋9未覆盖，Princeton社区suspend；不浏览院校官网、第三方写入0，未存anon配置。258校除cpt字段外与HEAD逐字段全一致。
+- quickGuide准备句已准确为“点要填写的材料卡片”，英日德同步；最新build通过，JS `index-CODBSKb0.js`1,331.17kB/gzip427.32，SHA256 `eeeeea43c9aec3ba8a29e1ce20cd8593553f588b380f73b86f2f3314bfbe44d9`，CSS BsK__nbq仍`e45104036b5b185605f2b382d220816714d1d1a9e28bcdf2b948e168d814a7e1`。两QQ原图／public／dist逐字节一致。重跑unit首轮并行负载导致1旧密码超时，此后独立完整307全过；定向9已结束全过，无需再改应用。只有确认真实问题时再改源码并重建。
+- Git仍test，所有本轮改动未commit／push／部署；原未跟踪Pets／DOCX／QQ两原图保留，仅public/support两图将纳入。正式仍d8e6f2a／deploy6ae5f1c1c9f37ef54d1d2f19 ready，原siteId／main／allowed=[main]已GET核实，生产写入0。无子agent、无待用户确认阻塞，不重复初始化或改计费。
+- 看accounts德语320截图后，捐款tab虽未越界但文字挨边；已让四tab与捐款外链自然换行，并加强新账号测试为每个tab文字左右至少7px内边距。此CSS后需最终重build／四入口定向、完整本地126与其它最终验收，之后不再改应用。没有缩字号或隐藏溢出来掩盖问题。
+- **所有发布前验证完成**：最终307单测／161浏览器及四套preview／跨重启全过（新lilac保存／只读分享／跨重启、冻结不改／业务时间不改已实测）。最终dist JS BI5fTG0J SHA256 `29b80f07c3dceaead09cc1d7008748674b7c3133aca77e30c0ff14859225f536`；CSS hUQXAP9T SHA256 `86beb275691924f94e370f3a61e9f1eb0505b33d77b2b61243caa24b9ccba9ae`，源码之后未改。verify-live --pets原2.1.1基线全过，错误0／写入0；CLI白名单再次确认原站／main／allowed／旧deploy保持。README等已写验收完成待发布。
+- **下一步第一个动作**：明确暂存本轮文件（排除原Pets／DOCX／root qq.jpg和group.jpg／产物），cached diff与高置信秘密／私人路径／排除项扫描→正常commit／push test→确认生产仍旧2.1.1→main快进正常push→原Netlify watch／白名单核实本commit ready→verify-live --match-dist --pets→发布记录[skip netlify]同步main/test回test。用户已授权直接执行，无后台／子agent／阻塞；尚未commit／push／部署。
+- 已明确暂存**59文件**，cached diff --check通过；索引57文本＋dist35文本高置信凭据／JWT／私钥／冲突／私人绝对路径扫描零命中，排除路径0（不是绝对无秘密保证）。root两原图、原Pets／DOCX／备份／产物未暂存。下一动作正常commit并push test，再生产基线后main快进；尚未提交或推送。
+- 最新最终CSS后：build／typecheck通过（JS `index-BI5fTG0J.js`1,331.17kB/gzip427.32，CSS `index-hUQXAP9T.css`65.33kB/gzip14.79）；四入口五语言严格文字边距定向1/1、**完整cloud15/15通过**。下一动作最终本地126独立完整复跑，再accounts20最终复跑与四preview／重启；无后台／子agent。此后无真实问题不再改应用，之前CODBSKb0／BsK__nbq不再是最终资产。
+- 跨标签页接收端前台化后原两项定向2/2通过，仍检查未授权卸载、备注禁用及坏数据不残留；未改应用或放宽断言。下一动作最终本地126完整复跑（dot reporter减少日志）→accounts20完整→四preview及重启→最终hash／生产基线／明确暂存秘密扫描→test→main→原Netlify与match-dist／pets只读核验。无后台，无待用户确认。
+- 最终CSS全本地126首轮124通过，两个旧跨标签页用例（密码移除登出、旧备份弹窗备注同步）失败；先原样定向2项，密码通过、备注仍失败。**截图实际已显示期望备注而轮询最后读空**，指向后台Edge标签调度，应用本轮未改storage／auth。只调整测试为等待写入端确认已实际完成导入，再bringToFront接收端执行原5秒断言；损坏数据与权限卸载断言原样保留，不改应用、密码强度、超时或启用重试。需定向与最终全套复核，尚不能标126全过。
+
+### 过程记录（早期待办由上方最新摘要覆盖）
+
+- 已收到用户八项功能与两手册／README更新，验证后直接main及现有公网；沿用test隔离验证→main，不动生产真实业务／账号／密码／开关。无子agent授权。
+- 已依次实读PLAN／STATE全部、AGENT／AGENT_LIMITS并检查Git：当前test同步origin/test；既有STATE为三次只读调查／赞助方案记录，不覆盖丢弃。原未跟踪Pets／cpt1031.docx保留；新增用户qq.jpg／group.jpg供本轮官方账号图片使用。
+- 实际已完成：规格写入PLAN；尚未修改应用、采集本轮CPT或运行测试／build，未commit／push／部署。公网仍2.1.1应用d8e6f2a。
+- 设计：手机筛选可折叠；注册明确本人管理员及初始密码不重复设置；等待8浅色可选字段（未设／未来强制灰、Offer独立喜庆）＋主动随机无声庆祝；反馈四入口，爱发电仅自愿捐款外链；未来地图／校徽／考研保研仅文案。
+- 下一步第一个动作：核查Knowledge／Waiting／注册引导／Feedback／两手册与CPT采集生成器，按小步实现兼容schema和交互、五语言与测试；本轮CPT仅cptmap及其公开Supabase只读，不浏览院校官网。
+- 活跃后台／子agent：无；阻塞：无。尚未完成其余全部开发／验收／发布。
+- 小步实现（尚未验收）：Knowledge将说明／筛选／结果全部放同一滚动体，手机默认折叠筛选，展开仍随内容滚走。waiting可选8浅色严格字段、未设／未来灰优先、喜庆Offer、管理员独立颜色窗口、有限无声随机庆祝与减少动态；颜色不改业务时间（serverStamped比较排除color，仍对真实起点／冻结变更打时间）。已接网申向右条纹动画，不改宽度。
+- Feedback已改四入口并保留发送接口／切换草稿；自愿捐款爱发电外链、永久免费不商用文案、两QQ官方图与号码（已查看用户图片并只复制到public/support，原件保留）、仅未来规划文案。注册／首登引导明确自己就是管理员、已有初始管理密码只需验证，不重设凭据。主要文件components/{UniversityKnowledge,WaitingPanel,Celebration,AccountFeedback,AccountGateway,AccountOnboarding,AdminLogin}、lib/waiting、types、styles、data/support、server/handler。
+- 已执行typecheck一次通过（等待／知识库小步之后；最新反馈／server变更后尚需复跑）。尚未新增／运行本轮测试、CPT采集、两手册／五语言／版本／README、build或发布。下一步先采集cptmap有效社区状态并显式映射，再同步简洁指南与两手册五语言和自动测试。无后台／子agent。
+- CPT采集与生成小步已完成：只GET cptmap源码及其公开Supabase，复核实际effStatus／voteWeight／回复分组，与页面同最近1000窗口；实际593线报，335初始学校，66显式对应＋9未覆盖，最终normal9／review1／suspend56，Princeton由normal经4suspend/2normal加权为suspend。快照2026-11-01T09:02:02.565Z存scripts/data/cpt-community-reference.json，保存顶层最小id/status/date、聚合与来源哈希、独立AI总结；不存公开anon key、帖子姓名或全文，不执行第三方JS，无院校官网请求、第三方写入0。generator改社区源，258库已生成（其它学校身份／排名未主动改动）。新增lib/cpt纯计算，UI展示社区口径／计票依据／AI独立标签。
+- 两手册已加入共享quickGuide八项简明指南、等待色／手机筛选／反馈说明、版权感谢／底部额外链接；公开说明书引文移到开始段尾，紧接一分钟上手、再查看模式。模型署名直接复用registry两现有作者，原文保留；新phase27英日德译文与繁体自动转换接入。版本package／lock及release已2.2.0（源码版本状态不代表已验收或上线）。尚未更新README／根验收部署／数据说明。
+- 最新typecheck在生成后发现Program缺import、JSON basis宽类型，已修import及显式cptBasis收窄，尚未复跑。接下来优先新增CPT算法与快照、颜色／时间／隐私／严格导入单测；同步旧手册章节和DOCX旧断言，typecheck＋全单测，再浏览器适配与新功能实测。所有改动未commit／push／部署，无后台／子agent。
+- **306/306完整单测与typecheck已通过**（新增CPT3、waiting3，旧手册／版本／社区快照断言已同步）。README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY／UNIVERSITY_DATA已写2.2.0候选状态和社区数据来源，明确尚未发布；未新增依赖／技术徽章。verify-live更新13章节、quick／外链／署名原文豁免和两QQ图片哈希，smoke-accounts已加入第二专业lilac颜色与跨重启／分享／不改业务时间检查，尚未执行。
+- 首轮定向12浏览器8过4失败：手机英文字段收起按钮继承nowrap导致真实横溢（已让toggle自然换行）；新等待测试注入非规范ISO时间被严格拒档（测试已改.000Z并先parseBackup验证，不改校验）；新quick选择器同时命中标题和section（已限定section）。其它8项包括五语言手册／聚焦／社区Princeton／QAT资料／庆祝两随机类型与reduce均过。尚未复跑这4项修正。
+- 新增server/accounts颜色真实保存／400原子拒绝／只读401／账号隔离／分享投影测试，以及accounts第20项五语言四入口／图片加载／外链无请求／切换草稿／未改档浏览器，均尚未运行。下一步第一动作：全单测（预计307）＋typecheck及phase27／phase26定向复跑，之后账号20（含新引导）、所有本地126／cloud15与四preview等完整验收。无后台／子agent，未commit／push／部署。
+- **最新完整307/307单测（含新增账号颜色）及typecheck通过**；diff --check、verify-live与smoke-accounts语法通过。当前定向phase27＋phase26共8浏览器后台`sh_19664a575001PRoxKCyVV0FIBY`等待通知，不轮询，不在运行期间改src/server或并行其它浏览器。
+- 接下来发现需同步的旧断言：e2e/information.spec.ts:44与sensitive-detail.spec.ts:141的英德手册无中文检查须仅移除明确data-verbatim模型作者署名后检查（不豁免UI）；e2e-cloud/cloud.spec.ts:206版本改2.2.0。未改这些3处；收到后台结果后再处理与复跑，若手机toggle仍横溢先定位真实元素。不改变原安全／权限／超时要求。
+- 定向8/8已全部通过（phase26＋phase27），手机英德横溢修复与颜色／冻结／庆祝／quick／QAT／Princeton均过。上述旧手册检查与cloud版本3处已同步；另避免颜色保存失败时显示重复通知（root在颜色Modal期间不重复渲染）。后台已结束，无子agent。下一步最终build／完整本地126与accounts20／cloud15、四preview等；仍未发布。
+- **当前活跃后台**：完整本地126浏览器`sh_196668c25001nozv7JZRBhJCe0`单worker运行，等待自动通知，不轮询、不在运行期间改src/server或跑其它浏览器。已完成build／typecheck，候选JS `index-Z6_R7p6A.js`1,331.05kB/gzip427.29，SHA256 `19772DA6972C03D2F0F2F894F26CBF3DE79F38E6AB2BEBF9008179619417B146`；CSS `index-BsK__nbq.css`65.24kB/gzip14.78，SHA256 `E45104036B5B185605F2B382D220816714D1D1A9E28BCDF2B948E168D814A7E1`。若后续改文案需重建。
+- Function独立构建／静态隔离、launcher13、uv Excel22、audit生产依赖0漏洞通过，git fetch成功。258校除cpt外逐字段与HEAD完全一致（身份／五语／国家／全部排名／关系均未变）；snapshot＋dist JS/CSS无JWT／公开anon key高置信命中，最小报告字段校验通过。已实际查看德语320px展开／滚后截图，筛选按钮自然换行、内容可滚开无横溢。
+- Netlify只读白名单核验仍原siteId／main／allowed=[main]，published `6ae5f1c1c9f37ef54d1d2f19` ready／commit d8e6f2a保持。尚未跑本轮生产浏览器基线或任何部署，生产业务写入0。
+- 待后台结束后的小修：quickGuide准备段“点编辑”应更准确为“点要填写的材料”（组件实际点项目卡片进入，不是单独编辑按钮），英日德对应同步；然后重build／全unit及受影响手册浏览器。e2e/phase23旧署名紧随terms断言已改紧随新增links（仍位于条款后），不会改应用。完成余下accounts20／cloud15／四preview（含新颜色跨重启）与完整验收，才test→main→原站发布。无子agent，未commit或push。
+- 全套运行时另审到configuration-waiting旧固定底色预期仍为排序蓝色，本轮按用户色彩保存应保留sky并用brightness(.96)视觉加深；已只更新旧测试为skyRGB＋拖起filter加深和静态虚线断言，不改应用／交互／取消或权限断言。该文件若已被worker导入，首轮可能仍报告旧色断言失败，待定向复跑。
+
+## 最新内容规划：爱发电赞助档（草案，未实施）
+
+- 用户要求为网站规划六个角色主题的订阅价格与赞助名称，偏好相关事件／纪念数字并拉开档位，不按列举角色排序；本轮仅文案／方案，不授权接入支付、改网站权限、上架爱发电或改Netlify计费。
+- 拟推荐月度自愿赞助阶梯：星光熠熠5.01（S5E01初登场）、炫舞银16（电影大陆2019-08-16上映取日期16）、寻梦者29（2024-02-29第二部上线取29）、芙宁娜50（五百年主题缩放）、林德薇恩·挽昼73（七位初代虚狩＋三大分身的创意组合，不冒称生日／官方编号）、琪亚娜120.70（12月7日生日数字1207）。全部为待用户选定的定价建议，不是已生效套餐。
+- 公开资料核对：电影中文维基确认大陆上映日；Honkai Impact 3rd英文维基确认第二部2024-02-29；BWIKI林德薇恩页确认初代挽昼三大分身之一／空域巡戍局，初代七位资料由公开百科／社区结果交叉参考；星光S5E01及角色生日由公开检索交叉参考。内置websearch无结果，改普通Bing公开页面；官方挽昼WIKI返回验证图、部分百科403，不绕过，不声称全部直接官方核验。
+- 价格区分优先于把10.13／12.07等相近生日金额硬塞进同档区间；数值缩放及73组合明确属于方案创作。建议共同功能／安全保障不按赞助价分层，权益只提可选致谢／开发日志／意见征集，不承诺已实现的付费功能、定制、时限或永久服务。角色名称致敬不等于模型／贴图商业授权。
+- 唯一项目变更仍为STATE记录，应用／配置／生产／真实业务与计费未改。活跃后台／子agent：无；下一步向用户提交方案，等待选定；不自动实施收费或上架。
+
+## 最新只读调查：现有公网可持续使用时间（已完成）
+
+- 用户仅要求检查 `https://kiana-planflamescion-applymaster.netlify.app/` 还可用多久；授权范围为只读可用性／已有Netlify团队套餐与额度核验，不改套餐、支付、自动充值、降级计划、部署或应用。
+- 2026-11-01约07:59 UTC：首页／当前JS CJeXv2SK／CSS BktHte5A均200；account-status为200、enabled／initialized=true、account=null，匿名data为401。原siteId与Production `6ae5f1c1c9f37ef54d1d2f19` ready、commit d8e6f2a保持。
+- 现有CLI只读getAccount核验：Personal，plan_credits=1000，active、未超额、非试用，auto_topup_enabled=false；**已有scheduled_downgrade_date=2026-11-26，目标Free**，并非网站到期日。本轮未设置或更改降级。next_usage／billing周期为2026-11-26（接口给16:00+08；额度块到期给同日00:00UTC，仅报告日期，不将时间差冒充固定关站时刻）。
+- 从Netlify管理前端公开JS发现其真实GET接口 `/{team_slug}/billing/credits`、`/billing/credit_usage`、`/credit_usage_insights`，复用已有CLI认证仅在内存请求，不输出／保存token。余额GET首轮超时，单独重试200：**已用210.5973821061／剩789.4026178939／总1000，额外包0**。套餐capabilities.credits.used=0不是实时余额，不采用。分项195 credits来自13次生产发布，运行相关约16.17；分项合计211.17与余额微差为不同统计快照／结算时差，余额以ledger为准。
+- 以10-26 07:00UTC至11-01 07:58UTC约6.04天粗估：含发布约34.96 credits／天，若完全延续此开发频率当前余额约22.58天、北京时间11-24前后耗尽（不是保证停站日期）；排除发布日常约2.68／天、30天约80，若流量／运行特征不变且减少发布，300／月Free也有余量。官方现行规则Free300／Personal1000、生产发布15／次、额度耗尽可暂停团队站点；流量或其它团队项目变化会改变估计。
+- 唯一项目变更为本STATE调查记录，未改应用／配置／账号业务／密码／生产部署／计费，未提交／推送。活跃后台／子agent：无；阻塞：无。调查完成，下一步向用户说明余额、已有11-26降级与两种消耗情境；任何优化／套餐变更需另行授权。
+
+## 最新只读调查：cptmap 普林斯顿状态接口（已完成）
+
+- 用户本次仅要求定位第三方网站“普林斯顿大学－暂停/收紧”的存储和更新接口；不启动开发，不沿用旧发布授权。已实读四份规则并核对Git，test同步origin/test，原DOCX／Pets未跟踪项保持。
+- 公开首页 `https://cptmap.com/` 的内联 `DATA` 中 Princeton University 初始 `status:"normal"`。实际展示由 `effStatus()` 从 Supabase `https://mzbnareewrxmvmdcwkbl.supabase.co/rest/v1/cpt_posts` 的顶层线报 `school`／`color`／`created_at` 计算：状态票按7天半衰期加权，平票取更严重；无有效状态票才用静态status，点赞up不参与状态计算。
+- 只读GET（使用网页公开anon配置，不保存key）核验：页面同窗口最新1000上限内实际593条；普林斯顿6条全部在窗口，suspend4／normal2／review0，加权结果suspend。最新一条2026-09-09T03:33:46.260341Z；这是社区判断，不等于已核实的官方政策。
+- AI文字另存 `cpt_summaries`（school／summary／updated_at），该校返回“暂停/收紧”总结，updated_at为2026-09-09T07:00:25.101Z。前端注释称每日凌晨生成，未审计服务器定时任务实现。
+- 更新入口已从源码确认：`quickSubmit()`／发布线报表单 POST `/rest/v1/cpt_posts`，写入school／color／detail等，成功后立即重绘；`loadPosts()`初次执行且每60000ms轮询。未发任何POST／PATCH／DELETE，不执行第三方JS／追踪；未改应用、数据源或生产，唯一项目变更为本STATE记录，未提交／推送／部署。
+- 活跃后台／子agent：无；阻塞：无。调查已完成，下一步只向用户说明接口与动态计算规则；后续实现／更新项目数据需用户另行要求。Phase26以下已完成状态保持，不重复部署。
 
 ## 当前 Phase26 / 2.1.1：已完成并上线核验
 

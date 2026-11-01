@@ -44,7 +44,7 @@ test('Qatar campus suggestions save optional metadata and initialize QAR plans w
   await expect(dialog.getByLabel('计划金额币种', { exact: true })).toHaveValue('QAR')
 })
 
-test('all joint partners and overseas campuses have separate reference ranks while CPT uses only the supplied document', async ({ page }) => {
+test('all joint partners and overseas campuses have separate reference ranks while CPT uses community-weighted snapshots', async ({ page }) => {
   const external: string[] = []
   page.on('request', r => { if (!r.url().startsWith('http://127.0.0.1:5173') && !r.url().startsWith('data:')) external.push(r.url()) })
   await visitAdmin(page)
@@ -66,9 +66,11 @@ test('all joint partners and overseas campuses have separate reference ranks whi
   await expect(dialog.locator('.university-card > .university-rankings')).toContainText('615')
   await search.fill('Princeton')
   await expect(dialog.locator('.cpt-status')).toHaveText('暂停收紧')
-  await expect(dialog.locator('.university-cpt')).toContainText('cpt1031.docx')
-  await expect(dialog.locator('.university-cpt a')).toHaveCount(0)
-  await expect(dialog.locator('.university-cpt')).not.toContainText('cptmap')
+  await expect(dialog.locator('.university-cpt')).toContainText('cptmap')
+  await expect(dialog.locator('.university-cpt a')).toHaveAttribute('href', 'https://cptmap.com/')
+  await expect(dialog.locator('.university-cpt')).not.toContainText('cpt1031.docx')
+  await dialog.locator('.cpt-calculation summary').click()
+  await expect(dialog.locator('.cpt-calculation')).toContainText('无变化 2 · 审查加强 0 · 暂停收紧 4')
   await search.fill('Northeastern')
   await expect(dialog.locator('.cpt-status')).toHaveText('审查加强')
   await search.fill('University of Chicago')
@@ -78,7 +80,7 @@ test('all joint partners and overseas campuses have separate reference ranks whi
   expect(external).toEqual([])
 })
 
-test('five-language 320px Qatar reference cards and document notices fit without original-file requests or archive writes', async ({ page }) => {
+test('five-language 320px Qatar reference cards and community notices fit without original-file requests or archive writes', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 }); await visitAdmin(page)
   const before = await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)
   const docRequests: string[] = []
@@ -87,6 +89,7 @@ test('five-language 320px Qatar reference cards and document notices fit without
     await page.getByLabel('Language / 语言').selectOption(locale)
     await page.locator('.advanced-toolbar > .button').nth(2).click()
     const dialog = page.getByRole('dialog')
+    await dialog.locator('.university-filter-toggle').click()
     await dialog.locator('.destination-trigger').click()
     await dialog.getByRole('option', { name: /QAT/ }).click()
     await expect(dialog.locator('.university-card')).toHaveCount(3)

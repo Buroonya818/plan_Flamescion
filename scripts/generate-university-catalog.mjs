@@ -12,7 +12,7 @@ const review = await read('scripts/data/university-metadata-review.json')
 const editorial = await read('scripts/data/university-editorial.json').catch(() => ({ records: {} }))
 const relations = await read('scripts/data/university-relations.json')
 const national = await read('scripts/data/university-national-completion.json')
-const cpt = await read('scripts/data/cpt-document-reference.json')
+const cpt = await read('scripts/data/cpt-community-reference.json')
 const referenceFacts = await read('scripts/data/university-reference-facts.json')
 const toCN = Converter({ from: 'tw', to: 'cn' }), toTW = Converter({ from: 'cn', to: 'tw' })
 const nativeLanguages = { ARE: 'ar', AUS: 'en', AUT: 'de', CAN: 'en', CHE: 'de', CHN: 'zh-cn', DEU: 'de', DNK: 'da', ESP: 'es', FIN: 'fi', FRA: 'fr', GBR: 'en', HKG: 'zh-tw', ITA: 'it', JPN: 'ja', KOR: 'ko', MAC: 'zh-tw', MYS: 'ms', NLD: 'nl', NZL: 'en', QAT: 'ar', RUS: 'ru', SGP: 'en', SWE: 'sv', THA: 'th', USA: 'en' }
@@ -83,8 +83,9 @@ for (const c of catalog) {
   if (c.country === 'CHN' && record.partners) record.relations = record.partners
   if (c.country === 'USA') {
     const row = cpt.records.find(r => r.id === c.id)
-    if (!row && !cpt.uncovered.includes(c.id)) throw new Error(`Missing document CPT identity review: ${c.id}`)
-    record.cpt = { ...(row ?? { status: 'uncovered' }), sourceType: cpt.sourceType, source: cpt.source, sourceSha256: cpt.sha256, sourceUpdated: cpt.sourceUpdated ?? '文档未注明核实日期', collectedAt: cpt.importedAt }
+    if (!row && !cpt.uncovered.includes(c.id)) throw new Error(`Missing community CPT identity review: ${c.id}`)
+    const { reports: _reports, id: _id, weightedVotes: _weights, ...reference } = row ?? { status: 'uncovered' }
+    record.cpt = { ...reference, sourceType: cpt.sourceType, source: cpt.source, sourceSha256: cpt.sha256, sourceUpdated: cpt.sourceUpdated, collectedAt: cpt.collectedAt }
   }
   for (const field of ['nameEn', 'nativeName', 'abbreviation']) if (!record[field]?.trim()) issues.push(`${c.id}: missing ${field}`)
   for (const [locale, name] of Object.entries(record.names)) if (!name.trim()) issues.push(`${c.id}: missing ${locale} name`)
@@ -95,7 +96,7 @@ for (const [id, items] of Object.entries({ ...relations.relations, ...relations.
   if (!records[id]) throw new Error(`Unknown relation origin: ${id}`)
   for (const item of items) if (item.id && !records[item.id] || item.referenceId && !referenceFacts.references[item.referenceId] || !item.id && !item.referenceId && (!item.nameZh || !item.nameEn) || !/^https:\/\//.test(item.source)) throw new Error(`Invalid relation: ${id}`)
 }
-for (const row of cpt.records) if (records[row.id]?.country !== 'USA') throw new Error(`Invalid document CPT destination: ${row.id}`)
+for (const row of cpt.records) if (records[row.id]?.country !== 'USA') throw new Error(`Invalid community CPT destination: ${row.id}`)
 if (process.argv.includes('--accept-reviewed-identities')) {
   if (issues.length) throw new Error('Resolve every missing field before accepting the completed identity review.')
   if (!uniqueQids(Object.values(records))) throw new Error('Resolve duplicate entities before accepting the identity review.')

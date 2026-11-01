@@ -1,12 +1,14 @@
 import { PREPARATION_GUIDE } from './preparation'
 import { CURRENCY_GUIDE, UNIVERSITY_GUIDE } from './universityGuide'
 import { ENGLISH_SCHOOL_GUIDE, EXPENSE_GUIDE, RECOMMENDER_GUIDE, WORKFLOW_PRIVACY_GUIDE } from './workflowGuide'
+import { COPYRIGHT_GUIDE, LINKS_GUIDE, MOBILE_KNOWLEDGE_GUIDE, QUICK_GUIDE, SUPPORT_GUIDE, WAITING_COLOR_GUIDE } from './quickGuide'
 /** Public, static help only: no account records, credentials or private source attachments. */
 export const USER_MANUAL = [
   { id: 'start', title: '开始使用与语言', paragraphs: [
     '这是留学申请规划工作台，不会替你递交申请或生成录取结果。云端使用用户名和登录密码进入；注册需要有效激活码，新账号从空专业清单开始。',
     '页面顶部可切换简体中文、繁体中文、英语、日语和德语。学校、专业、备注及自定义名称保留原文；切换语言不会修改申请数据。',
   ] },
+  QUICK_GUIDE,
   { id: 'views', title: '查看模式与只读分享', paragraphs: [
     '详细模式只读；账号工作台需登录，只读分享无需登录。院校、专业、难度、优先度、费用金额、备注、前期材料与考试成绩可分别隐藏；查看密码只授权完整只读，不授予编辑权限。',
     '完整只读时点击“关闭敏感信息”，确认后隐藏管理员指定字段并撤销本次查看授权。关闭状态记在当前标签页；云端同浏览器共用的查看授权会一并撤销，不改变全局保护设置或存档。已下载的副本无法收回，再次查看遵循当前密码保护规则。',
@@ -23,6 +25,7 @@ export const USER_MANUAL = [
     '大学、优先度、难度、查看顺序的标签统一在控件上方，尺寸一致；查看顺序用淡紫色区分。难度D兼容为D1稳妥，并新增D2稳妥偏保、D3保底，不改原序号或自定义颜色。',
     ...UNIVERSITY_GUIDE,
     ENGLISH_SCHOOL_GUIDE,
+    MOBILE_KNOWLEDGE_GUIDE,
   ] },
   { id: 'overview', title: '总览、日历与等待', paragraphs: [
     '总览与阶段汇总统计全部专业；点击汇总状态可筛选列表，清除筛选可恢复全部。筛选和只读排序不改存档，也不改变全量统计。',
@@ -31,6 +34,7 @@ export const USER_MANUAL = [
     '等待卡片按存档所有者保存的项目顺序展示，与专业表排序独立；只读模式不能拖动或删除计时。删除计时不会删除专业、申请进度或录取日期。',
     '排序编辑时卡片轻微摇摆；按住手柄后浮动卡片跟随鼠标或触控移动，原位保留占位，其他卡片平滑让位。松开保留排序草稿，取消恢复；减少动态时关闭摇摆、缩放和让位过渡，但仍可直接拖动或用键盘排序。Offer卡片以暖色和文字共同提示。',
     ...PREPARATION_GUIDE,
+    WAITING_COLOR_GUIDE,
   ] },
   { id: 'money', title: '金额与入学准备', paragraphs: [
     CURRENCY_GUIDE,
@@ -44,6 +48,7 @@ export const USER_MANUAL = [
   ] },
   { id: 'account', title: '账号、反馈与退出', paragraphs: [
     '账号栏可修改本人的登录密码、发送意见反馈或退出账号。反馈会附发送者用户名和时间，仅供维护者处理，不进入申请备份或只读分享；请勿填写密码、证件或无关私人信息。',
+    SUPPORT_GUIDE,
     '注销账号只需验证本人登录密码，再最终确认；窗口会显示当前账号，无需重复输入用户名或勾选。最终确认前可取消，请先备份；永久删除无法恢复。',
     '注销后本人档案与访问权限失效；已经提交的反馈可能保留，已下载或转发的副本无法远程收回。',
     '网站公告是面向所有访问者的公开消息，登录页、账号工作台和只读分享都可能弹出。在线页面约每30秒或重新聚焦时检查，未在线时下次访问云端再接收；正在编辑时等已有弹窗关闭后显示。纯离线副本不读取公告。',
@@ -57,6 +62,7 @@ export const USER_MANUAL = [
     '感谢OpenAI、DeepSeek、OpenCode与Netlify，以及React、TypeScript、Vite、Three.js、Playwright等技术生态的支持。此为技术致谢，不代表官方赞助或背书；本站没有因这些致谢而自动把申请资料发送给AI平台，云端托管的数据处理与AI开发工具应明确区分。',
     '网页作者CarlosJoe署名位于本说明书使用条款之后；角色模型与贴图仍保留各自原作者署名，不改变素材版权。',
   ] },
+  COPYRIGHT_GUIDE,
   { id: 'terms', title: '使用条款、隐私与版权', paragraphs: [
     '本站的隐私保护与共享约定遵循《喬喀羅法則》的相关原则编撰。以下仅节录适用于本站的规则，不公开原文件或私人附录；这些私人规则不替代所在地适用法律，也不构成法律意见。',
     '《隐私保护法》第7条节录：“蒐集、記錄及使用個人資訊時，應以明確目的與必要範圍為限”。请只记录申请所需内容，不在备注、反馈或分享中放入密码、完整证件扫描件或无关的健康、家庭信息。',
@@ -67,4 +73,5 @@ export const USER_MANUAL = [
     '“小小舞台”的角色、模型、贴图及改模成果的版权与其他权利归各自权利人所有，原作者署名见“关于这位伙伴”。本站展示不构成下载、二次分发、商用、转售或任意改作许可；请勿提取、盗用或侵权传播，其他使用须自行取得权利人授权。',
     '请核对院校官方要求、截止日期、费用和真实录取信息，自行保存重要备份。本站是辅助规划工具，不保证录取、汇率准确性或第三方链接持续有效；任何责任边界均以适用法律为准。',
   ] },
+  LINKS_GUIDE,
 ] as const

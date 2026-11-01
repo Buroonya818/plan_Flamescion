@@ -1,7 +1,7 @@
 import { USER_MANUAL } from '../data/userManual'
 
 type Row = readonly [string, string, string]
-const sections: Record<typeof USER_MANUAL[number]['id'], { title: Row; paragraphs: Row[] }> = {
+const sections: Partial<Record<typeof USER_MANUAL[number]['id'], { title: Row; paragraphs: Row[] }>> = {
   start: { title: ['Getting started and languages', '使い方と言語', 'Einstieg und Sprachen'], paragraphs: [
     ['This planner does not submit applications or generate admission results. Sign in to the cloud with a username and login password. Registration needs a valid activation code; new accounts start with an empty program list.', 'この出願計画ツールは出願の提出や合否の生成を行いません。クラウドはユーザー名とログイン用パスワードで利用します。登録には有効な招待コードが必要で、新規アカウントの専攻一覧は空です。', 'Dieser Planer reicht keine Bewerbungen ein und erzeugt keine Zulassungen. Für die Cloud sind Benutzername und Anmeldepasswort nötig. Die Registrierung erfordert einen gültigen Aktivierungscode; neue Konten beginnen mit einer leeren Studiengangliste.'],
     ['Choose Simplified Chinese, Traditional Chinese, English, Japanese or German at the top. School names, programs, notes and custom names retain their original text. Language changes do not edit application data.', '上部で簡体字・繁体字・英語・日本語・ドイツ語を選べます。大学名、専攻、メモ、独自の名称は原文のままで、言語変更は出願データを書き換えません。', 'Oben stehen vereinfachtes und traditionelles Chinesisch, Englisch, Japanisch und Deutsch zur Auswahl. Hochschulen, Studiengänge, Notizen und eigene Namen bleiben im Original. Ein Sprachwechsel ändert keine Bewerbungsdaten.'],
@@ -52,8 +52,8 @@ const sections: Record<typeof USER_MANUAL[number]['id'], { title: Row; paragraph
 }
 
 export const manualMessages: Record<string, Row> = Object.fromEntries(USER_MANUAL.flatMap(section => [
-  [section.title, sections[section.id].title],
-  ...section.paragraphs.flatMap((text, index) => sections[section.id].paragraphs[index] ? [[text, sections[section.id].paragraphs[index]]] : []),
+  ...(sections[section.id] ? [[section.title, sections[section.id]!.title]] : []),
+  ...section.paragraphs.flatMap((text, index) => sections[section.id]?.paragraphs[index] ? [[text, sections[section.id]!.paragraphs[index]]] : []),
 ]))
 
 const ui = `

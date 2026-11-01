@@ -29,6 +29,10 @@ if (matchDist) {
     assert.equal(sha(Buffer.from(svg.replaceAll('\r\n', '\n'))), sha(Buffer.from(local.replaceAll('\r\n', '\n'))))
   }
   assert.equal((await get('/flags/LICENSE')).status, 200)
+  for (const name of ['qq', 'group']) {
+    const result = await get(`/support/${name}.jpg`); assert.equal(result.status, 200)
+    assert.equal(sha(Buffer.from(await result.arrayBuffer())), sha(await readFile(`dist/support/${name}.jpg`)))
+  }
   console.log('Local flag SVGs match dist with LF/CRLF normalized; MIT license present, no active/external SVG content.')
 }
 const statusResponse = await get('/api/cloud?action=account-status')
@@ -74,7 +78,7 @@ try {
     if (matchDist && locale === 'zh-CN') {
       const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: `v${version}`, exact: true }) })
       const text = await release.innerText()
-      for (const content of ['关联院校', '258所', '卡塔尔', 'QAR', 'cpt1031.docx', '草稿']) assert(text.includes(content), `Missing release text: ${content}`)
+      for (const content of ['默认折叠', '一分钟上手', '8种浅色', '庆祝', '反馈与充电', '自愿捐款', '社区加权', '版权声明']) assert(text.includes(content), `Missing release text: ${content}`)
       assert(!/15\s*分钟|动态验证码|临时协助/.test(text), 'Internal assistance changes must stay out of public release notes')
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -87,17 +91,18 @@ try {
     if (matchDist) {
       await page.getByRole('button', { name: locale === 'de' ? 'Handbuch' : '说明书', exact: true }).click()
       const manual = page.getByRole('dialog')
-      assert.equal(await manual.locator('.guide-section').count(), 10)
+      assert.equal(await manual.locator('.guide-section').count(), 13)
       assert((await manual.innerText()).includes('OpenAI'))
       assert((await manual.innerText()).includes('DeepSeek'))
-      if (locale === 'zh-CN') assert((await manual.locator('.guide-section').last().innerText()).includes('版权'))
+      if (locale === 'zh-CN') assert((await manual.locator('.guide-section').last().innerText()).includes('额外链接'))
       if (locale === 'zh-CN') {
         const text = await manual.innerText()
-        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', 'QAR', '258所', '卡塔尔QAT', 'cpt1031.docx', '院校知识库', 'CSRankings', 'CarlosJoe']) assert(text.includes(content))
+        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', 'QAR', '258所', '卡塔尔QAT', 'cptmap.com', '7天半衰期', '一分钟上手', '反馈与充电', '一直免费', '版权声明', '院校知识库', 'CSRankings', 'CarlosJoe']) assert(text.includes(content), `Missing manual text: ${content}`)
         assert.equal(await manual.locator('.author-footer').textContent(), '作者：CarlosJoe')
         assert((await manual.locator('.manual-quotation').textContent()).includes('当执拗的黑暗填满长夜的时候'))
-      } else assert(!/[\u3400-\u9fff]/.test(await manual.innerText()))
-      assert(await manual.locator('.author-footer').evaluate(el => el.previousElementSibling?.id === 'manual-terms'))
+      } else assert(!/[\u3400-\u9fff]/.test(await manual.evaluate(el => { const copy = el.cloneNode(true); copy.querySelectorAll('[data-verbatim]').forEach(n => n.remove()); return copy.textContent })))
+      assert(await manual.locator('.author-footer').evaluate(el => el.previousElementSibling?.id === 'manual-links'))
+      for (const url of ['https://cptmap.com/', 'https://www.shenmoai.com/', 'https://www.mihoyo.com/', 'https://www.hoyoverse.com/']) assert.equal(await manual.locator('.manual-extra-links').getByRole('link', { name: url, exact: true }).getAttribute('href'), url)
       assert(await manual.evaluate(el => el.scrollWidth <= el.clientWidth))
       await page.keyboard.press('Escape')
     }

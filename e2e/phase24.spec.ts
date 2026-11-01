@@ -181,6 +181,7 @@ test('real knowledge base and name suggestions are localized at 320px without re
     await page.locator('.advanced-toolbar button').nth(2).click()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
+    await dialog.locator('.university-filter-toggle').click()
     await expect(dialog.getByRole('button', { name: /(筛选目的地|篩選目的地|Filter destinations|留学先で絞り込む|Studienziele filtern)/ })).toBeVisible()
     await dialog.locator('input[type=search]').fill('香港大學')
     await expect(dialog.locator('.university-card')).toHaveCount(1)

@@ -1,6 +1,6 @@
 # 院校知识库：来源、身份与更新口径
 
-> 2.1.1 数据说明。本次本地库 **258 所院校**；在2.1.0的248所基础上增加朱拉隆功大学及9所海外校区。最终验证／发布状态以 `STATE.md`／`ACCEPTANCE.md` 为准。
+> 2.2.0 数据说明。本次本地库仍 **258 所院校**；本轮只更新CPT为cptmap社区加权快照，不改排名、身份或收录边界。最终验证／发布状态以 `STATE.md`／`ACCEPTANCE.md` 为准。
 
 ## 收录范围与快照
 
@@ -48,13 +48,23 @@ CSRankings 默认起止年均包含端点，因此本次是 2016–2026，而不
 - Xiamen、Technion与Kean未在可选目录中，使用独立只读reference对象。`prepare-overseas-reference-facts.mjs`只从原五榜完整归档提取，校验各源1504／3146／1000／2250／675行及SHA；事实存`university-reference-facts.json`。Xiamen为=303／=224／176／101–150／138；Technion为334／326–350／=394／101–150／40（QS／THE／USNewsGlobal／ARWU／CS）。Kean未在五榜快照中收录，五NA不代表不存在或排名差。
 - 258个稳定ID使用257个唯一Wikidata实体；Birmingham Dubai未找到独立实体，以[官方Dubai校区页](https://www.birmingham.ac.uk/dubai)及Dubai International Academic City地址显式审核，保存identitySource，不借用英国母校QID。其余新校区以独立实体的名称／国家／官方域名核对；身份页面仅用于非CPT身份资料。
 
-## CPT政策参考（2.1.1：仅用户文档）
+## CPT政策参考（2.2.0：cptmap社区加权快照）
+
+- **当前源**：[美国大学CPT政策追踪地图](https://cptmap.com/)，开发者“下辈子再也不抽签”。只GET首页公开数据和其公开Supabase REST（`cpt_posts`、`cpt_summaries`）；本轮不访问院校官网，不执行第三方JavaScript、广告或追踪，不POST／PATCH／DELETE。网页公开anon key只在内存使用，既不记录，也不加入Git、dist或浏览器配置。
+- 采集时刻 **2026-11-01T09:02:02.565Z**，335初始学校、来源页面最近1000条窗口实际593条线报。严格沿用来源页面窗口而非擅自改为全历史；`window.contentRange`记录接口数量范围。75USA中66一一显式匹配、9未覆盖；名称映射为`scripts/data/university-cpt-mapping.json`，Purdue／Stony Brook显式别名，系统／校区／医学院不串校。
+- **计算**：仅`parent_id`为空且`color`为normal／review／suspend的顶层线报；权重`0.5^(max(0,采集时刻−created_at的天数)/7)`。各状态权重之和最高者胜，平票取suspend＞review＞normal；没有有效票才回退DATA初始状态，回复、点赞和AI总结不计票。脚本检测来源规则变化时失败停止，不用静态值冒充结果。日期或身份缺失亦阻止更新。
+- 当前匹配结果normal9／review1／suspend56；**Princeton初始normal，但6条有效顶层票normal2／suspend4，加权结果suspend**。不是简单多数票；单测包含较新的少数票胜出、7天衰减、同票严重度、回复排除／未来时间等边界。
+- `scripts/data/cpt-community-reference.json`保存初始状态、最终结果、票数、权重、最小顶层id／状态／日期、页面与响应SHA256、映射SHA和未覆盖ID，可离线复算。不保存社区作者、用户帖子全文、图片或追踪。`cpt_summaries`为来源AI文字，独立注明更新时间，作为纯文本展示，**不参与政策状态计算、不自动认可其内容**。
+- `collect-cpt-reference.mjs`仅开发手动运行；`generate-university-catalog.mjs`只读取此快照后生成应用静态JSON，不向运行中的访客请求Supabase、排名站点或校网，不上传申请清单／搜索。更新需重新采集、复核、测试及发布，**不是实时查询或每60秒刷新本站**。
+- 来源DATA证据、范围及校方核对日期属于初始资料，可与新社区票时间不同，不冒称本轮官方核验。展示采集时间、社区／初始依据、顶层计票规则与独立AI标签；未覆盖不等于无变化。社区信息不代表所有项目或全校统一适用，不提供CPT资格／签证／法律保证。
+
+### 历史：2.1.1仅用户文档（不再作为当前源）
 
 - **唯一更新依据：用户提供`cpt1031.docx`**，不查询学校官网或其它网站进行CPT核验，也不使用文档内任何排名。离线标准ZIP/XML提取正文，不执行宏、外部关系或链接；原DOCX不提交／不随站点分发。
 - 文件SHA256：`5b61fa031900f7e38dd43e6bcf5a275d4dd2ad728191ec6d3107d6d62507aee9`。`import-cpt-document.py`严格核验三组335条：无变化177、审查加强20、暂停／收紧138；只导出现有USA的显式匹配，不新增文档中的其它大学。
 - 已有75USA中66明确对应：无变化9、审查加强1、暂停收紧56；9个系统／独立医学科研机构等未覆盖，明确“未覆盖／待核实”，不是“无变化”。Purdue与Stony Brook保留显式身份对应，Baylor医学院不套Baylor University，UMass系统不套Amherst。
 - 文档没有逐校适用范围、证据等级或政策核实日期；不保留旧网站的GSAS／课程型等范围细节冒充此文档的说明。导入日2026-10-31不代表官方政策更新日；来源标签明确是用户文档、未作外部核验，不作签证／CPT资格／法律保证。
-- 应用生成器只读取`cpt-document-reference.json`，旧2.1.0网站快照`cpt-reference.json`仅留历史审计，不再用于当前CPT。只保存匹配身份／状态／原段落位置及文档哈希，不保存文档排名、私人元数据或原件；非USA海外校区不复制母校CPT。
+- 当时生成器读取`cpt-document-reference.json`；它与2.1.0网站静态快照`cpt-reference.json`现仅留历史审计，不用于2.2.0当前CPT。只保存匹配身份／状态／原段落位置及文档哈希，不保存文档排名、私人元数据或原件；非USA海外校区不复制母校CPT。
 
 ## 复核与维护
 

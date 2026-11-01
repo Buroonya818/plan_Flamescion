@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import facts from '../../scripts/data/university-ranking-facts.json'
 import coverage from '../../scripts/data/university-coverage.json'
-import cpt from '../../scripts/data/cpt-document-reference.json'
+import cpt from '../../scripts/data/cpt-community-reference.json'
 import nationalCompletion from '../../scripts/data/university-national-completion.json'
 import { UNIVERSITIES } from './universities'
 import { destinationFor } from './destinations'
@@ -74,17 +74,16 @@ describe('reviewed 2026-10-31 university reference snapshot', () => {
     expect(usa.filter(u => u.cpt?.status !== 'uncovered')).toHaveLength(66)
     expect(usa.filter(u => u.cpt?.status === 'uncovered')).toHaveLength(9)
     for (const u of usa) {
-      expect(u.cpt?.source).toBe('cpt1031.docx')
-      expect(u.cpt?.sourceType).toBe('user-document')
+      expect(u.cpt?.source).toBe('https://cptmap.com/')
+      expect(u.cpt?.sourceType).toBe('cptmap-community')
       expect(u.cpt?.sourceSha256).toBe(cpt.sha256)
       const row = cpt.records.find(r => r.id === u.id)
       if (row) {
         expect(row).toBeDefined()
-        expect(u.cpt).toMatchObject(row)
+        const { reports: _reports, id: _id, weightedVotes: _weights, ...reference } = row
+        expect(u.cpt).toMatchObject(reference)
       } else expect(u.cpt?.status).toBe('uncovered')
       expect(u.cpt?.policySource).toBeUndefined()
-      expect(u.cpt?.scope).toBeUndefined()
-      expect(u.cpt?.evidence).toBeUndefined()
     }
     expect(usa.filter(u => u.cpt?.status === 'normal')).toHaveLength(9)
     expect(usa.filter(u => u.cpt?.status === 'review')).toHaveLength(1)

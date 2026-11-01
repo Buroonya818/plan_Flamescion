@@ -6,25 +6,29 @@ import { tf, tr, useLocale } from '../lib/i18n'
 import { DestinationLabel, DestinationSelector } from './DestinationSelector'
 import { Modal } from './Modal'
 import { UniversityReferenceDetails } from './UniversityReferenceDetails'
+import { useNarrowLayout } from '../hooks/useNarrowLayout'
 
 const RANKING_LABELS = { qs: 'QS 2027', the: 'THE 2027', usnews: 'U.S. News 2026–2027', arwu: 'ARWU 2026', cs: 'CSRankings 2016–2026' }
 const PAGE_SIZE = 24
 
 export function UniversityKnowledge({ universities, onClose }: { universities: readonly University[]; onClose: () => void }) {
   const locale = useLocale()
+  const narrow = useNarrowLayout(), [filtersOpen, setFiltersOpen] = useState(false)
   const [query, setQuery] = useState(''), [country, setCountry] = useState(''), [order, setOrder] = useState<UniversityOrder>('country'), [page, setPage] = useState(0)
   const results = useMemo(() => orderUniversities(searchUniversities(universities, query).filter(u => !country || u.country === country), order, locale), [universities, query, country, order, locale])
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE)), current = Math.min(page, pages - 1)
   return <Modal title="院校知识库" wide className="university-modal" onClose={onClose}>
+    <div className="university-body">
     <p className="readonly-caption">本地参考快照，不读取或修改申请清单。名次保留并列与区间，NA 表示未参与、未收录或无独立适用名次，不代表 0。</p>
-    <div className="university-filters">
+    {narrow && <button type="button" className="button university-filter-toggle" aria-expanded={filtersOpen} aria-controls="university-filter-fields" onClick={() => setFiltersOpen(value => !value)}>{filtersOpen ? '收起搜索与筛选' : '搜索与筛选'}<span>{tf('共 {0} 所院校', [results.length])}</span></button>}
+    <div className="university-filters" id="university-filter-fields" hidden={narrow && !filtersOpen}>
       <label>搜索院校<input type="search" aria-label="搜索院校" value={query} onChange={e => { setQuery(e.target.value); setPage(0) }} maxLength={500} placeholder="名称、英文名或简称" /></label>
       <DestinationSelector value={country} onChange={code => { setCountry(code); setPage(0) }} label="筛选目的地" emptyLabel="全部目的地" />
       <label>院校浏览顺序<select aria-label="院校浏览顺序" value={order} onChange={e => { setOrder(e.target.value as UniversityOrder); setPage(0) }}><option value="country">按目的地三字码</option>{RANKING_KEYS.map(key => <option value={key} key={key}>{RANKING_LABELS[key]}</option>)}</select></label>
     </div>
     <p className="field-hint">排名升序浏览，NA 置后；中外合办院校独立成组，始终保持指定顺序。</p>
     <p className="university-count" role="status">{tf('共 {0} 所院校 · 第 {1} / {2} 页', [results.length, current + 1, pages])}</p>
-    <div className="university-body"><div className="university-results">
+    <div className="university-results">
       {results.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE).map(u => <article className="university-card" key={u.id} data-university-id={u.id}>
         <h3 data-verbatim>{u.names[locale]}</h3><p data-verbatim className="university-english">{u.nameEn}</p>
         <div className="university-country"><DestinationLabel destination={destinationFor(u.country)!} /></div>

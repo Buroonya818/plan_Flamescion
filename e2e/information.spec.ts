@@ -41,7 +41,7 @@ test('five languages translate the guide and records, distinguishing verified re
     await page.getByRole('button', { name: guide, exact: true }).click()
     let dialog = page.getByRole('dialog')
     await expect(dialog.getByRole('heading', { name: modes, exact: true })).toBeAttached()
-    if (locale === 'en' || locale === 'de') expect(await dialog.innerText()).not.toMatch(/[\u3400-\u9fff]/)
+    if (locale === 'en' || locale === 'de') expect(await dialog.evaluate(el => { const copy = el.cloneNode(true) as HTMLElement; copy.querySelectorAll('[data-verbatim]').forEach(n => n.remove()); return copy.textContent })).not.toMatch(/[\u3400-\u9fff]/)
     await page.keyboard.press('Escape')
     await page.getByRole('button', { name: notes, exact: true }).click()
     dialog = page.getByRole('dialog')

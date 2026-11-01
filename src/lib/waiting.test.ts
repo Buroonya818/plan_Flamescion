@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { clearApplicationProgress, createInitialData, parseBackup, updateProgress } from './domain'
 import { dayDifference, isDate, taskUrgency } from './dates'
-import { selectWaiting, settleWaiting, waitingResult } from './waiting'
+import { colorWaiting, selectWaiting, settleWaiting, WAITING_COLORS, waitingAppearance, waitingResult } from './waiting'
 import { serverStamped } from '../../server/handler'
+import { restrictedDetail } from './detailAccess'
 
 const initial = () => {
   const data = createInitialData()
@@ -34,6 +35,46 @@ describe('civil dates and urgency', () => {
 })
 
 describe('per-program waiting and Offer snapshots', () => {
+  it('provides only eight distinct readable pastel colors and preserves old archives without inserting a color', () => {
+    expect(WAITING_COLORS).toHaveLength(8)
+    expect(new Set(WAITING_COLORS.map(c => c.background)).size).toBe(8)
+    const luminance = (hex: string) => {
+      const [r, g, b] = hex.match(/\w\w/g)!.map(channel => { const n = parseInt(channel, 16) / 255; return n <= .04045 ? n / 12.92 : ((n + .055) / 1.055) ** 2.4 })
+      return .2126 * r + .7152 * g + .0722 * b
+    }
+    for (const color of WAITING_COLORS) expect((luminance(color.background) + .05) / (luminance('#24364a') + .05)).toBeGreaterThan(7)
+    const data = selectWaiting(initial(), 'program-001', 'application')
+    expect(parseBackup(data).programs[0].waiting).not.toHaveProperty('color')
+    for (const invalid of ['red', 'gray', '#ffeeee', 'var(--color)', '<script>', 123, null]) {
+      const malformed = structuredClone(data) as any; malformed.programs[0].waiting.color = invalid
+      expect(() => parseBackup(malformed)).toThrow()
+    }
+  })
+  it('round trips colors without changing waiting snapshots, progress or client/server business timestamps', () => {
+    let data = selectWaiting(initial(), 'program-001', 'application')
+    data = updateProgress(data, 'program-001', 'admission', { ...data.programs[0].stages.admission, status: 'Offer', offerDate: '2026-09-30' })
+    const original = JSON.stringify(data), colored = colorWaiting(data, 'program-001', 'lilac')
+    expect(colored.updatedAt).toBe(data.updatedAt)
+    expect(colored.programs[0].updatedAt).toBe(data.programs[0].updatedAt)
+    expect(colored.programs[0].waiting?.frozen).toEqual(data.programs[0].waiting?.frozen)
+    expect(parseBackup(colored)).toEqual(colored)
+    const saved = serverStamped(data, colored, nowForTest())
+    expect(saved).toEqual(colored)
+    expect(JSON.stringify(data)).toBe(original)
+    expect(restrictedDetail(colored, ['school', 'program', 'notes']).programs[0]).toMatchObject({ id: 'visible-1', school: '—', nameZh: '—', waiting: { color: 'lilac' } })
+    expect(selectWaiting(colored, 'program-001', 'fee').programs[0].waiting?.color).toBe('lilac')
+    expect(colorWaiting(colored, 'program-001', 'lilac')).toBe(colored)
+  })
+  it('makes missing and future starts gray before Offer styling while active waits retain their selected pastel', () => {
+    const data = colorWaiting(selectWaiting(initial(), 'program-001', 'application'), 'program-001', 'mint')
+    const program = data.programs[0]
+    expect(waitingAppearance(program, '2026-08-31')).toMatchObject({ inactive: true, offer: false, background: '#edf0f3' })
+    expect(waitingAppearance(program, '2026-09-01')).toMatchObject({ inactive: false, background: WAITING_COLORS[2].background })
+    program.stages.application.date = ''; program.stages.admission.status = 'Offer'
+    expect(waitingAppearance(program)).toMatchObject({ inactive: true, offer: false })
+    program.stages.application.date = '2026-09-01'; program.stages.admission.offerDate = '2026-09-30'
+    expect(waitingAppearance(program)).toMatchObject({ inactive: false, offer: true })
+  })
   it.each(['application', 'fee', 'recommendation'] as const)('selects %s independently and computes daily waits without modifying data', source => {
     const data = selectWaiting(initial(), 'program-001', source)
     const original = JSON.stringify(data)
@@ -107,3 +148,4 @@ describe('per-program waiting and Offer snapshots', () => {
     expect(() => parseBackup(malformed, true)).toThrow()
   })
 })
+function nowForTest() { return Date.parse('2026-11-01T00:00:00Z') }

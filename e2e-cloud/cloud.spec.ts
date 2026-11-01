@@ -203,7 +203,7 @@ test('管理员说明与版本浏览不写云端，录取模式仍只请求公�
   await knowledge.locator('.modal-heading .icon-button').click()
   await expect(knowledge).toHaveCount(0)
   await page.getByRole('button', { name: '版本更新说明', exact: true }).click()
-  await expect(page.getByRole('dialog')).toContainText('2.1.1')
+  await expect(page.getByRole('dialog')).toContainText('2.2.0')
   await page.keyboard.press('Escape')
   const after = await (await page.request.get('/api/cloud?action=data')).json()
   expect(after.revision).toBe(before.revision)

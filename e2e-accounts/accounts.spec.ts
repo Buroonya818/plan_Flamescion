@@ -91,10 +91,10 @@ test('activation registration starts empty and can immediately add a program usi
   await page.getByLabel('登录密码', { exact: true }).fill(LOGIN)
   await page.getByLabel('激活码', { exact: true }).fill(code)
   await page.getByRole('button', { name: '注册并登录', exact: true }).click()
-  await expect(page.getByRole('dialog', { name: '第一步：进入管理员模式设置密码', exact: true })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: '你就是自己档案的管理员', exact: true })).toBeVisible()
   await page.getByRole('dialog').screenshot({ path: 'account-test-results/phase156-first-step-desktop.png' })
   expect((await (await page.request.get('/api/cloud?action=data')).json()).detailVisibility.restricted).toBe(true)
-  await page.getByRole('dialog').getByRole('button', { name: '立即进入管理员模式', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '用现有密码继续', exact: true }).click()
   await page.getByRole('dialog').getByLabel('管理员密码', { exact: true }).fill('wrong-password')
   await page.getByRole('dialog').getByRole('button', { name: '登录', exact: true }).click()
   await expect(page.getByRole('dialog').getByRole('alert')).toContainText('密码不正确')
@@ -493,7 +493,7 @@ test('deleting an explicitly confirmed user invalidates existing sessions withou
 
 test('feedback preserves a failed draft and admin sees the authenticated sender rather than an anonymous message', async ({ page, browser }, info) => {
   await setup(page); await login(page)
-  await page.getByRole('button', { name: '意见反馈', exact: true }).click()
+  await page.getByRole('button', { name: '反馈与充电', exact: true }).click()
   const dialog = page.getByRole('dialog')
   await dialog.getByLabel('反馈内容', { exact: true }).fill('建议增加自己的提醒 <script>not-executable</script>')
   await page.route('**/api/cloud?action=user-feedback', route => route.abort())
@@ -694,7 +694,7 @@ test('self deletion requires password and a final confirmation, supports cancel,
 test('account feedback and deletion dialogs support five languages and narrow screens without persisting passwords', async ({ page }) => {
   await setup(page); await login(page)
   await page.setViewportSize({ width: 320, height: 1000 })
-  for (const [locale, feedback, deletion] of [['zh-CN', '意见反馈', '注销账号'], ['zh-TW', '意見反饋', '註銷賬號'], ['en', 'Feedback', 'Delete account'], ['ja', 'ご意見', 'アカウント削除'], ['de', 'Feedback', 'Konto löschen']]) {
+  for (const [locale, feedback, deletion] of [['zh-CN', '反馈与充电', '注销账号'], ['zh-TW', '反饋與充電', '註銷賬號'], ['en', 'Feedback and donations', 'Delete account'], ['ja', 'ご意見と寄付', 'アカウント削除'], ['de', 'Feedback und Spenden', 'Konto löschen']]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
     for (const name of [feedback, deletion]) {
       await page.getByRole('button', { name, exact: true }).click()
@@ -706,6 +706,45 @@ test('account feedback and deletion dialogs support five languages and narrow sc
   }
   expect(await page.evaluate(() => JSON.stringify({ ...localStorage }))).not.toContain(LOGIN)
   await page.screenshot({ path: 'account-test-results/phase15-account-de-mobile.png' })
+})
+
+test('feedback and voluntary donations keep all four panels local, preserve feedback drafts, load official images and never require payment in five languages', async ({ page }) => {
+  await setup(page); await login(page)
+  await page.setViewportSize({ width: 320, height: 900 })
+  const before = await (await page.request.get('/api/cloud?action=data')).json()
+  const external: string[] = []
+  page.on('request', r => { if (/afdian\.com|cptmap\.com|supabase\.co|shenmoai\.com/.test(r.url())) external.push(r.url()) })
+  for (const [locale, title, donate, roadmap, official] of [
+    ['zh-CN', '反馈与充电', '充电通道', '未来规划', '官方账号'], ['zh-TW', '反饋與充電', '充電通道', '未來規劃', '官方賬號'],
+    ['en', 'Feedback and donations', 'Donation channel', 'Future plans', 'Official contacts'], ['ja', 'ご意見と寄付', '寄付窓口', '今後の計画', '公式連絡先'], ['de', 'Feedback und Spenden', 'Spendenmöglichkeit', 'Zukunftspläne', 'Offizielle Kontakte'],
+  ]) {
+    await page.getByLabel('Language / 语言').selectOption(locale)
+    await page.getByRole('button', { name: title, exact: true }).click()
+    const dialog = page.getByRole('dialog', { name: title, exact: true }), nav = dialog.locator('.support-navigation')
+    await expect(nav.getByRole('button')).toHaveCount(4)
+    for (const button of await nav.getByRole('button').all()) expect(await button.evaluate(el => { const range = document.createRange(); range.selectNodeContents(el); const text = range.getBoundingClientRect(), bounds = el.getBoundingClientRect(); return text.left >= bounds.left + 7 && text.right <= bounds.right - 7 })).toBe(true)
+    await dialog.locator('textarea').fill('Original feedback draft')
+    await nav.getByRole('button', { name: official, exact: true }).click()
+    for (const name of ['qq', 'group']) {
+      const image = dialog.locator(`img[src="/support/${name}.jpg"]`)
+      await image.scrollIntoViewIfNeeded()
+      await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+    }
+    await nav.getByRole('button', { name: donate, exact: true }).click()
+    const link = dialog.locator('a')
+    await expect(link).toHaveAttribute('href', 'https://afdian.com/a/planflamescion?utm_source=copylink&utm_medium=link')
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+    await nav.getByRole('button', { name: roadmap, exact: true }).click()
+    await expect(dialog.locator('.support-warm p')).toHaveCount(3)
+    expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+    if (locale === 'en' || locale === 'de') expect(await dialog.innerText()).not.toMatch(/[\u3400-\u9fff]/)
+    if (locale === 'de') await dialog.screenshot({ path: 'account-test-results/phase27-support-de-320.png' })
+    await nav.getByRole('button').first().click()
+    await expect(dialog.locator('textarea')).toHaveValue('Original feedback draft')
+    await page.keyboard.press('Escape'); await expect(dialog).toHaveCount(0)
+  }
+  expect(external).toEqual([])
+  expect(await (await page.request.get('/api/cloud?action=data')).json()).toEqual(before)
 })
 
 test('first-step welcome is immediate, remains pending after deferral, and returns on refresh or fresh sign-in in five languages', async ({ page }) => {
@@ -720,12 +759,12 @@ test('first-step welcome is immediate, remains pending after deferral, and retur
   await page.getByLabel('登录密码', { exact: true }).fill(LOGIN)
   await page.getByLabel('激活码', { exact: true }).fill(code)
   await page.getByRole('button', { name: '注册并登录', exact: true }).click()
-  await expect(page.getByRole('dialog', { name: '第一步：进入管理员模式设置密码', exact: true })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: '你就是自己档案的管理员', exact: true })).toBeVisible()
   await page.getByRole('dialog').getByRole('button', { name: '稍后设置', exact: true }).click()
-  await expect(page.locator('.setup-callout')).toContainText('第一步：进入管理员模式设置密码')
+  await expect(page.locator('.setup-callout')).toContainText('你就是自己档案的管理员')
   expect((await (await page.request.get('/api/cloud?action=account-status')).json()).account.needsSetup).toBe(true)
   await page.setViewportSize({ width: 320, height: 1000 })
-  for (const [locale, title] of [['zh-CN', '第一步：进入管理员模式设置密码'], ['zh-TW', '第一步：進入管理員模式設置密碼'], ['en', 'Step 1: open Administrator mode to set up passwords'], ['ja', 'ステップ1：管理者モードでパスワードを設定'], ['de', 'Schritt 1: Passwörter im Administratormodus einrichten']]) {
+  for (const [locale, title] of [['zh-CN', '你就是自己档案的管理员'], ['zh-TW', '你就是自己檔案的管理員'], ['en', 'You are your own archive administrator'], ['ja', '自分の記録の管理者はあなたです'], ['de', 'Du verwaltest dein eigenes Archiv']]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
     await page.reload()
     const welcome = page.getByRole('dialog', { name: title, exact: true })
@@ -739,7 +778,7 @@ test('first-step welcome is immediate, remains pending after deferral, and retur
   await page.getByLabel('Language / 语言').selectOption('zh-CN')
   await page.getByRole('button', { name: '退出账号', exact: true }).click()
   await login(page, 'FirstSteps')
-  await expect(page.getByRole('dialog', { name: '第一步：进入管理员模式设置密码', exact: true })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: '你就是自己档案的管理员', exact: true })).toBeVisible()
   expect((await (await page.request.get('/api/cloud?action=data')).json()).detailVisibility.restricted).toBe(true)
   expect(duplicateKeys).toEqual([])
 })

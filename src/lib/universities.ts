@@ -6,7 +6,7 @@ export type RankingKey = typeof RANKING_KEYS[number]
 export type UniversityOrder = 'country' | RankingKey
 export interface UniversityReference { names: Record<Locale, string>; nameEn: string; country: string; rankings: Record<RankingKey, string | null>; nationalRank: string | null }
 export interface UniversityRelation { id?: string; nameZh?: string; nameEn?: string; source: string; reference?: UniversityReference }
-export interface CptReference { status: 'normal' | 'review' | 'suspend' | 'uncovered'; source: string; sourceType?: 'user-document'; sourceSha256?: string; sourceUpdated: string; collectedAt: string; nameEn?: string; policySource?: string; evidence?: string; scope?: string; note?: string; sourceChecked?: string }
+export interface CptReference { status: 'normal' | 'review' | 'suspend' | 'uncovered'; source: string; sourceType?: 'user-document' | 'cptmap-community'; sourceSha256?: string; sourceUpdated: string; collectedAt: string; nameEn?: string; policySource?: string; evidence?: string; scope?: string; note?: string; sourceChecked?: string; basis?: 'community' | 'initial'; votes?: Record<string, number>; latestReport?: string | null; initialStatus?: string; summary?: string; summaryUpdatedAt?: string }
 export interface University {
   id: string
   names: Record<Locale, string>

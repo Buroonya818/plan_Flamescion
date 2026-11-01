@@ -2,6 +2,7 @@ import packageInfo from '../../package.json' with { type: 'json' }
 import { PREPARATION_GUIDE } from './preparation'
 import { CURRENCY_GUIDE, UNIVERSITY_GUIDE } from './universityGuide'
 import { ADMIN_RECOMMENDER_GUIDE, ENGLISH_SCHOOL_GUIDE, EXPENSE_GUIDE, RECOMMENDER_GUIDE, WORKFLOW_PRIVACY_GUIDE } from './workflowGuide'
+import { COPYRIGHT_GUIDE, LINKS_GUIDE, MOBILE_KNOWLEDGE_GUIDE, ONBOARDING_GUIDE, QUICK_GUIDE, SUPPORT_GUIDE, WAITING_COLOR_GUIDE } from './quickGuide'
 
 export const APP_VERSION = packageInfo.version
 export interface ReleaseNote {
@@ -13,6 +14,12 @@ export interface ReleaseNote {
 }
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  { version: '2.2.0', date: '2026-11-01', status: 'accepted', title: '轻量引导、等待色彩与反馈充电', changes: [
+    '手机知识库筛选默认折叠并随内容滚动；说明书增加一分钟上手，注册引导明确自己就是管理员、管理密码已设好。',
+    '等待未设或未到起点自动变灰，提供8种浅色、独立Offer喜庆色和主动随机庆祝；网申递交蓝线增加向右动态，尊重减少动态偏好。',
+    '意见反馈改为反馈与充电，加入官方QQ、爱发电自愿捐款和仅文案的未来规划；项目永久免费、不商用，支持用于维护和长期更新。',
+    '美国CPT逐校对应cptmap社区加权状态，明确快照、回复不计票与来源边界；两本手册增加额外链接、版权声明与感谢，README及五语言同步。',
+  ] },
   { version: '2.1.1', date: '2026-10-31', status: 'accepted', title: '关联排名、海外校区与卡塔尔', changes: [
     '11所大陆合办增加关联院校五榜参考，明确非本校排名；新增朱拉隆功大学及9所海外校区，院校库增至258所，独立名次与母校参考分开。',
     '新增卡塔尔QAT与QAR卡塔尔里亚尔，位于其它地区；院校配置、知识库筛选、国旗及默认计划币种同步，历史金额与币种不改写。',
@@ -183,8 +190,9 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
 ]
 
 export const ADMIN_GUIDE = [
+  QUICK_GUIDE,
   { id: 'manual', title: '说明书与舞台入口', paragraphs: [
-    '所有模式均可打开“说明书”；登录账号后入口紧邻“只读分享”，其余页面在顶部。说明书不包含本管理员说明的配置与编辑操作；阅读不修改数据或权限。',
+    '所有模式均可打开“说明书”；登录账号后入口紧邻“只读分享”，其余页面在顶部。先读“一分钟上手”了解基本操作，需要时再查本管理员说明的详细配置；阅读不修改数据或权限。',
     '等待卡片和专业长名称持续向左循环；小小舞台收起入口可沿右侧上下拖动并记在本机，拖动不误打开。隐私与模型版权边界见说明书末尾，分享前请检查备注、金额与备份。',
     '网页作者CarlosJoe署名位于本说明书使用条款之后；角色模型与贴图仍保留各自原作者署名，不改变素材版权。',
   ] },
@@ -215,6 +223,7 @@ export const ADMIN_GUIDE = [
     '本次将报名改为“已缴费”并保存时，未设置、未开始或填表完成的网申推进为已递交，未设置的录取补为紫色等待中；已有面试、WL、Offer、拒信和自定义状态保留，日期备注不变。撤销缴费不倒退，读取或导入旧已缴费记录不触发联动。',
     CURRENCY_GUIDE,
     ...PREPARATION_GUIDE,
+    WAITING_COLOR_GUIDE,
     '准备清单和考试在对应窗口统一保存，取消不修改；失败保留草稿。清空7环节和6项全局任务不会清除前期材料／成绩，需在对应记录中明确编辑或删除；完整备份包含准备记录。',
   ] },
   { id: 'announcements', title: '网站公告与再次提醒', paragraphs: [
@@ -243,7 +252,8 @@ export const ADMIN_GUIDE = [
     '清空进度需确认，会重置7类申请进度和6项全局任务，但保留当前专业、标签／档位、排序和置顶。删除专业或院校则连同其进度移除，请先备份。',
   ] },
   { id: 'security', title: '密码、云端与离线副本', paragraphs: [
-    '首次注册并登录时会立即弹出“第一步：进入管理员模式设置密码”。点击立即进入并验证管理密码后设置查看密码；稍后设置或刷新不会清除尚未完成的引导。',
+    ONBOARDING_GUIDE,
+    SUPPORT_GUIDE,
     '注销账号只需验证本人登录密码，再最终确认；窗口会显示当前账号，无需重复输入用户名或勾选。最终确认前可取消，请先备份；永久删除无法恢复。',
     '管理员可设置／重置独立查看密码，不能与管理密码相同。云端可修改管理密码；修改对应密码会使该角色旧会话失效。',
     '隐私升级会一次性勾选全部七项：院校、专业、难度、优先度、费用金额、备注、前期材料与考试。原保护开关、查看密码不变，已关闭保护不会自动开启。之后可自行调整并保存；旧查看授权需重新验证，管理权限不变。',
@@ -262,6 +272,7 @@ export const ADMIN_GUIDE = [
     '院校编辑可填英文名称、其它名称和所属国家地区。输入中文、英文、本国名或简称可显示候选的完整名称、英文名与简称；点击候选才填入当前语言的院校名称及其它资料，不自动保存，不修改知识库。',
     '院校编辑的热门目的地按USA、GBR、AUS、HKG、SGP、CAN、CHN、JPN排列，其它目的地按三字码。新增专业按目的地预选计划币种，仍可手动切换；修改院校目的地不改写已有专业的历史费用或手动币种。旧存档缺少元数据不会自动猜测，备份保留已填资料。',
     ...UNIVERSITY_GUIDE,
+    MOBILE_KNOWLEDGE_GUIDE,
   ] },
   { id: 'labels', title: '标签与进度档位配置', paragraphs: [
     '难度和优先度可添加标签、编辑名称和颜色，再绑定到专业；默认标签不主动修改，改名不会改变稳定绑定，不提供删除内置标签。',
@@ -269,4 +280,6 @@ export const ADMIN_GUIDE = [
     '内置状态含义不变。自定义档位即使取名Offer或已缴费，也不会自动获得公开录取或付款校验等内置特殊逻辑。',
     '保存高级修改使用v2存档，兼容旧v1读取；早于高级功能的代码不能读取v2。更新或回退前保留备份，分支本身不隔离生产数据库。',
   ] },
+  COPYRIGHT_GUIDE,
+  LINKS_GUIDE,
 ] as const

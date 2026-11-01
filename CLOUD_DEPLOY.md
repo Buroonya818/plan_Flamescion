@@ -2,6 +2,8 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
+**2.2.0完整验收通过，待发布**：307单测／本地126／cloud15／accounts20（161浏览器）／typecheck／build／Function隔离及四套preview／跨重启通过，原2.1.1生产只读基线正常。沿用test→main，不操作生产业务或凭据。等待`color`为8值可选枚举，旧档不补默认字段，服务端严格校验；仅外观变更不更新业务时间，实际起点／进度仍打时间。CPT是开发脚本GET第三方生成的公共静态资料，不新增本站数据库、密钥或运行时Supabase；只读反馈／捐款外链不接支付或收费权限。QQ两图随public/support发布，用户原DOCX／Pets不纳入。
+
 **2.1.1已发布并核验**：300单测、本地122／cloud15／accounts19、build／Function隔离及四套preview／跨重启全过。应用`d8e6f2a`已正常test→main发布，Production `6ae5f1c1c9f37ef54d1d2f19` published ready／commit正确，原siteId／main／allowed=[main]不变；线上JS／CSS匹配dist、qa旗／说明／手册、账号保护及两模型只读核验通过，错误0／生产写入0。258库／关联五榜、26目的地／QAR、配置草稿保护与文档CPT仅更新代码和公共参考资料；不上传DOCX、不在运行时联网或重建云端申请库，原账号／密码／保护／业务保持。内部授权机制见维护文档，不放公开更新条目。
 
 **2.1.0已发布并核验**：297单测、本地118／云端15／账号19浏览器、build／Function隔离及四套预览／跨重启通过。应用`07d61df`已按test→main正常push，Production `6ae5cfa9b77db1ed705c01ec` ready；线上JS/CSS原始SHA匹配dist、两手册／说明／账号保护及两模型只读核验通过，错误0、写入0。新materialFees（<=50笔）与recommenders（<=50人）为可选字段，旧档兼容；money／notes边界分别移除费用／推荐人记录，不重置开关、密码或账号，不猜历史付款／提交状态。
@@ -10,7 +12,7 @@
 
 1.10.0已通过276单测、本地103／云端15／账号19（137浏览器）及全部预览／重启验证，完成test→main→Production发布和公网只读核验。没有生产库初始化／批量改写／账号开关变更；不得修改账号、生产数据、密码或开关，不在生产发测试公告。旧存档读边界兼容，不主动重写业务。此前Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制，实际结果见`ACCEPTANCE.md`。
 
-当前正式站为2.1.0，published deploy `6ae5cfa9b77db1ed705c01ec`（commit `07d61df6aadd84684f0222788820c22247d4136e`）ready。原siteId／main／allowed=[main]保持。`node scripts/verify-live.mjs --match-dist --pets`通过，JS `index-BA22FNfG.js` SHA256 `6cf9f0bff5409072e46ce18bfafda32fb59838766b69938fdc9e034fe9cb4bd6`，CSS `index-BktHte5A.css` SHA256 `67643a7cf054ad9c577bdb8e4920f2ef1f2ef818078421c5ac4ef30f93d99b69`。SVG只规范Windows CRLF／Netlify LF后比较内容，主动脚本／外部引用检查保留，旧EU素材虽保留但UI不显示。无生产账号／密码／业务／保护开关变更。
+当前正式站为2.1.1，published deploy `6ae5f1c1c9f37ef54d1d2f19`（commit `d8e6f2a0413a1f21446341018b51f63f3af0b63a`）ready；上一轮已完成match-dist与pets核验，见ACCEPTANCE。SVG只规范Windows CRLF／Netlify LF后比较内容，主动脚本／外部引用检查保留，旧EU素材虽保留但UI不显示。无生产账号／密码／业务／保护开关变更。
 
 ## 日常发布（已有云库）
 
@@ -18,7 +20,7 @@
 
 费用受限响应的fee／deposit.money为null，仅受限解析接受；notes移除环节及材料／考试备注，preparation移除整个准备扩展，私人原文保留，客户端也拒绝含受保护字段的受限响应。准备为可选业务字段，旧v1／v2无需填补，用户明确保存才新增；考试范围／版本／日期严格校验、原子导入、服务端计时。旧D→D1及网申“计划递交”兼容读取不改业务时间，缴费联动仅真实编辑发生，不在读取补历史；不新增在线汇率或考试平台连接。
 
-院校目录schools及等待顺序waitingOrder继续可选；2.0的英文名／其它名／国家／knowledgeId也是可选字段，旧存档不补猜，目录校验大学名称／简称／元数据及引用一致性，顺序严格校验稳定ID；受限投影移除隐藏大学目录并重映射排序引用。258所知识库及文档CPT事实为静态公共JSON，不进入用户云端存档，也不随申请备份导出。隐藏偏好仅当前标签页，云端关闭敏感信息撤销共用查看会话并按指定字段投影，不改变全局密码配置。七项配置按账号私存，不进入业务备份。舞台偏好只存本机，原Pets DOCX、cpt1031.docx和私人附录不得进入Git、dist或部署包。
+院校目录schools及等待顺序waitingOrder继续可选；2.0的英文名／其它名／国家／knowledgeId也是可选字段，旧存档不补猜，目录校验大学名称／简称／元数据及引用一致性，顺序严格校验稳定ID；受限投影移除隐藏大学目录并重映射排序引用。258所知识库及CPT社区事实为静态公共JSON，不进入用户云端存档，也不随申请备份导出。隐藏偏好仅当前标签页，云端关闭敏感信息撤销共用查看会话并按指定字段投影，不改变全局密码配置。七项配置按账号私存，不进入业务备份。舞台偏好只存本机，原Pets DOCX、cpt1031.docx和私人附录不得进入Git、dist或部署包。
 
 1. 在 `test` 开发、隔离验证、推送test；核验生产部署／资产未变，再按授权合并／推送main。
 2. 保留备份与当前库；**不初始化、不清空、不改密码、不改账号开关**。

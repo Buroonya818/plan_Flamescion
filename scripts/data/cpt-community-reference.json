@@ -1,0 +1,3217 @@
+{
+  "source": "https://cptmap.com/",
+  "sourceType": "cptmap-community",
+  "collectedAt": "2026-11-01T09:02:02.565Z",
+  "sourceUpdated": "上次更新：2026年8月22日",
+  "sha256": "52c8b7b3e06d87173d1b90ae9f1c9788cb0f4754633039d261c421fb1adf7193",
+  "postsSha256": "4c8d546d5b5da15172710b66b4fe1022b5a5466e450f7d650b165ec154ca9f08",
+  "summariesSha256": "4087c5cfe32a137e639551a6ee38f5ab494c8697427c5740eb94c0471fafc85d",
+  "algorithm": "cptmap effStatus: top-level status reports only; weight=0.5^(max(0,ageDays)/7); ties favor severity suspend>review>normal; initial DATA only if no valid reports; likes and AI summaries never vote.",
+  "window": {
+    "limit": 1000,
+    "loaded": 593,
+    "contentRange": "0-592/593",
+    "summariesLoaded": 180
+  },
+  "identityMappingSha256": "308c69d40d00fe49db58b7dfc83419d2ae1f9479dd7efb23b102cdb46ca5b32b",
+  "records": [
+    {
+      "id": "usa-arizonastateuniversity",
+      "nameEn": "Arizona State University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 1,
+        "suspend": 2
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0.01811115803292531,
+        "suspend": 0.030413784058416063
+      },
+      "latestReport": "2026-09-22T23:20:38.439129+00:00",
+      "reports": [
+        {
+          "id": "41ad2ae0-7953-4ec8-86e9-3007ded997d3",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-22T23:20:38.439129+00:00"
+        },
+        {
+          "id": "aa8be972-e6ff-4c8e-97cf-10c6cea5fef1",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-21T20:49:18.637983+00:00"
+        },
+        {
+          "id": "8b92dad3-a0ce-4c43-88c1-68d3e7a926b2",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-16T01:51:44.38257+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22",
+      "summary": "亚利桑那州立大学CPT政策目前处于**暂停/收紧状态**，自9月中旬开始实施限制措施。该校暂停向本科生发放CPT（9月16日），仅在学位要求强制发放时才审批，硕士项目亦受限制（等待名单状态）。学校正在审查新指导政策（9月21日），但未见政策放松的迹象，当前措施维持紧缩态势。",
+      "summaryUpdatedAt": "2026-09-24T07:00:24.035+00:00"
+    },
+    {
+      "id": "usa-bostoncollegebc",
+      "nameEn": "Boston College",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 1
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.011400073918134886
+      },
+      "latestReport": "2026-09-17T04:37:31.65642+00:00",
+      "reports": [
+        {
+          "id": "a230f423-4084-446a-823e-94dd30aaa832",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-17T04:37:31.65642+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "Boston College 的 CPT 政策于 2026 年 9 月 17 日出现暂停状态。由于目前仅有一条线报且信息有限，无法判断这是临时性暂停还是长期收紧政策。建议申请者及时联系学校国际学生办公室获取最新的 CPT 执行细则和恢复时间表。",
+      "summaryUpdatedAt": "2026-09-17T07:00:25.594+00:00"
+    },
+    {
+      "id": "usa-bostonuniversity",
+      "nameEn": "Boston University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 1
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.0014020222805052299
+      },
+      "latestReport": "2026-08-27T00:41:01.840596+00:00",
+      "reports": [
+        {
+          "id": "08b74146-1618-4ffd-86a8-1ff695feb108",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-27T00:41:01.840596+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "波士顿大学ISSO（国际学生服务办公室）于2026年8月27日宣布暂停CPT，这是该校CPT政策的重大收紧措施。由于线报数量有限且仅有一条信息，暂时无法判断此次暂停是否为临时性措施或长期政策调整，建议申请人直接联系ISSO获取最新情况。",
+      "summaryUpdatedAt": "2026-09-08T22:23:27.75+00:00"
+    },
+    {
+      "id": "usa-brownuniversity",
+      "nameEn": "Brown University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 3,
+        "review": 0,
+        "suspend": 3
+      },
+      "weightedVotes": {
+        "normal": 0.01765090225891724,
+        "review": 0,
+        "suspend": 0.049806027756782355
+      },
+      "latestReport": "2026-10-01T01:56:17.143342+00:00",
+      "reports": [
+        {
+          "id": "84ce414d-1a97-44fe-9b76-1450f0f79f8e",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-10-01T01:56:17.143342+00:00"
+        },
+        {
+          "id": "8aeb5720-46d7-476a-8a42-972415856475",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-14T04:37:27.825007+00:00"
+        },
+        {
+          "id": "3988d624-90a9-4902-9dcb-cd120c1bf79a",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-11T01:18:22.503777+00:00"
+        },
+        {
+          "id": "f2c70a02-026d-4fab-9145-d66e52b403a0",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-03T14:51:42.498145+00:00"
+        },
+        {
+          "id": "632bdb4a-8a07-49b9-911c-13c8b2bf4be7",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-03T00:01:29.91021+00:00"
+        },
+        {
+          "id": "63eb44d5-cf0c-4b8c-93ca-c828dcc80f52",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-30T03:53:24.79105+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "Brown University 的 CPT 政策目前处于**暂停状态**。学校在 2026 年 9 月 2 日发布官方通知宣布暂停 CPT 并审查现有政策，10 月 1 日与 ISSS 确认了这一决定，现阶段仅对课程要求必须的实习项目批准 CPT，其他申请暂时不予审批。信息存在明显矛盾：虽然官方政策暂停，但部分系所（如 MSCS）仍在 9 月中旬承诺为有实习的学生批准 CPT，这表明实际执行因项目而异，学生应向所在系所直接确认。",
+      "summaryUpdatedAt": "2026-10-28T07:00:26.87+00:00"
+    },
+    {
+      "id": "usa-californiainstituteoftechnologycaltech",
+      "nameEn": "California Institute of Technology (Caltech)",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 1
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.0008722819604639717
+      },
+      "latestReport": "2026-08-22T05:39:49.864516+00:00",
+      "reports": [
+        {
+          "id": "74890973-5cdf-4ea5-b4e7-42c5cf9de1ca",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-22T05:39:49.864516+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "根据社区线报，Caltech 的 CPT 政策自 2026 年 8 月 22 日起处于**暂停或收紧状态**。由于仅有一条线报且缺少具体细节描述，无法判断收紧的具体原因或执行力度。建议持续关注该校的官方政策更新，以获取更详细的执行标准和影响范围。",
+      "summaryUpdatedAt": "2026-09-08T22:20:57.189+00:00"
+    },
+    {
+      "id": "usa-carnegiemellonuniversity",
+      "nameEn": "Carnegie Mellon University",
+      "initialStatus": "review",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 1,
+        "review": 2,
+        "suspend": 6
+      },
+      "weightedVotes": {
+        "normal": 0.002801290129441621,
+        "review": 0.0018305110387293673,
+        "suspend": 0.053356181687666294
+      },
+      "latestReport": "2026-09-30T02:09:11.988382+00:00",
+      "reports": [
+        {
+          "id": "50736e14-21b1-412d-a0f2-d00a5835cb2e",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-30T02:09:11.988382+00:00"
+        },
+        {
+          "id": "b8d1ab1e-2a4d-444d-a6e2-fc75b11a619a",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-03T00:31:23.039773+00:00"
+        },
+        {
+          "id": "fa5807cf-f6f5-44de-acc2-1b7100d54294",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-03T00:26:44.315452+00:00"
+        },
+        {
+          "id": "f8320c0e-efbc-4335-ad71-2871f231259a",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-02T02:29:28.775603+00:00"
+        },
+        {
+          "id": "e6753c8a-06d5-482a-b80b-150bb7d3d176",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-01T22:26:31.674317+00:00"
+        },
+        {
+          "id": "d286b976-215c-4303-8031-cbc5fe8713b7",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-01T01:21:30.502319+00:00"
+        },
+        {
+          "id": "134b3462-f8a6-4208-92ec-b0bca17d6420",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-31T23:37:08.273475+00:00"
+        },
+        {
+          "id": "69312566-0711-44d6-8ea4-ec13adf04c30",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-08-23T07:40:38.71167+00:00"
+        },
+        {
+          "id": "ac5ac3d7-b923-4433-acbe-7e9808646050",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-08-22T02:03:27.31266+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "审查加强",
+      "summary": "Carnegie Mellon University 的 CPT 政策自 2026 年 8 月末起**明显收紧**，8 月 31 日的 OIE 会议后正式暂停，9 月 30 日的线报确认了当前执行标准：**仅有毕业必修实习的项目（如 MCDS）继续批准 CPT，非必修实习项目（如 INI、ECE、MSR）全面停止 CPT，改为 pre-completion OPT**。虽然 9 月 3 日曾有高赞线报称部分项目仍可获得 CPT，但最新的 9 月 30 日官方实施细则表明这只适用于必修项目，存在认知差异。",
+      "summaryUpdatedAt": "2026-09-30T07:00:23.949+00:00"
+    },
+    {
+      "id": "usa-casewesternreserveuniversity",
+      "nameEn": "Case Western Reserve University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 1,
+        "suspend": 3
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0.009364794932123135,
+        "suspend": 0.019238869832172087
+      },
+      "latestReport": "2026-09-15T04:57:35.459365+00:00",
+      "reports": [
+        {
+          "id": "312fbd6b-ac8b-4454-b198-71c9e24d9791",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-15T04:57:35.459365+00:00"
+        },
+        {
+          "id": "a11ace33-9f62-42c5-9d11-14b033670ed4",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-13T00:08:46.504873+00:00"
+        },
+        {
+          "id": "b896b917-b159-4317-8231-f5703ccfab55",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-10T19:56:53.384139+00:00"
+        },
+        {
+          "id": "ed12442f-7742-4efe-a212-1bbd77e80eb6",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-10T01:52:17.768849+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18",
+      "summary": "Case Western Reserve University 的 CPT 政策自 2026 年 9 月中旬起进入**暂停状态**，学校已撤销部分已批准的秋季学期 CPT。根据 9 月 15 日的最新官方通知，校方正在完成对美国移民海关执法部门(ICE)最近指示的审查，CPT 政策的具体变化仍在确认中，预计近期将有进一步通知。整个过程显示从直接暂停到逐步审查的演进，反映出学校在应对政策变化时存在一定的信息滞后和政策调整。",
+      "summaryUpdatedAt": "2026-09-15T07:00:35.962+00:00"
+    },
+    {
+      "id": "usa-columbiauniversity",
+      "nameEn": "Columbia University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 1,
+        "review": 2,
+        "suspend": 8
+      },
+      "weightedVotes": {
+        "normal": 0.0015210687017591488,
+        "review": 0.0031358329489380135,
+        "suspend": 0.18857261897544494
+      },
+      "latestReport": "2026-10-07T17:14:29.529256+00:00",
+      "reports": [
+        {
+          "id": "ad0f7809-7bb5-45c2-a3b0-2dd395f49a13",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-10-07T17:14:29.529256+00:00"
+        },
+        {
+          "id": "a748a0d6-1998-448e-860e-5970be8d5219",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-10-07T17:14:15.063045+00:00"
+        },
+        {
+          "id": "65670493-62bb-4100-acdc-81a0b62dc477",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-03T23:34:44.752828+00:00"
+        },
+        {
+          "id": "f455bb57-f277-4fc2-bc63-613166d17e19",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-03T17:18:57.430736+00:00"
+        },
+        {
+          "id": "a0152a37-68b7-428a-8066-c18eb85cd52c",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-31T17:11:10.861054+00:00"
+        },
+        {
+          "id": "e9308ddc-5474-4383-89ac-137b4bbf1d26",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-31T15:49:12.699055+00:00"
+        },
+        {
+          "id": "43784925-ed73-4a60-8dc1-c5e38ff73933",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-31T13:59:13.777031+00:00"
+        },
+        {
+          "id": "3a4c11b0-8dd5-4c7c-83e8-aaba5dd53572",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-29T14:19:56.912713+00:00"
+        },
+        {
+          "id": "292a13ee-0c0a-463b-aaad-266ff2d99dc6",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-08-28T17:15:53.013659+00:00"
+        },
+        {
+          "id": "6aca27e1-fd2c-4a85-800d-14add993dc58",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-27T20:26:11.829655+00:00"
+        },
+        {
+          "id": "7833e045-cb08-4b1a-8930-f44f589a347c",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-08-27T13:31:09.904461+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "哥伦比亚大学CPT政策已全面暂停。学校从8月27日开始审查SEVP沟通，随后于8月29日启动全面暂停，部分学生的已批准CPT也在8月31日被撤回，校报在同日进行了报道。截至10月中旬，暂停状态仍在持续，虽然8月27日有用户报告申请仍在进行中，但后续的高赞线报（6赞、3赞）均确认批准后被撤回或直接暂停，说明政策在短时间内经历了从\"审查加强\"到\"全面暂停\"的明显收紧。",
+      "summaryUpdatedAt": "2026-10-08T07:00:23.539+00:00"
+    },
+    {
+      "id": "usa-cornelluniversity",
+      "nameEn": "Cornell University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 4
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.006257337326606658
+      },
+      "latestReport": "2026-08-31T21:56:31.78205+00:00",
+      "reports": [
+        {
+          "id": "7f86b2d5-a5ec-41d1-a04f-a88956943abe",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-31T21:56:31.78205+00:00"
+        },
+        {
+          "id": "cac3b72b-6b5b-4798-ab1a-458028af406c",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-28T14:17:54.058041+00:00"
+        },
+        {
+          "id": "5ce120a1-9c32-40cd-9297-b39bc217754c",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-25T20:26:41.344742+00:00"
+        },
+        {
+          "id": "98ca2f7c-ecaf-4d3c-8d1e-5c6c091a27dc",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-24T13:22:53.67018+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "康奈尔大学CPT政策自2026年8月24日起进入**暂停/收紧阶段**，官方于8月25日基于SEVP最新指导意见正式声明，暂停审批所有非学位必需的CPT申请。8月28日晨间邮件进一步确认了该暂停措施的实施。多条线报方向一致，无矛盾或反转迹象，目前该政策仍处于执行中。",
+      "summaryUpdatedAt": "2026-09-08T22:21:38.849+00:00"
+    },
+    {
+      "id": "usa-dartmouthcollege",
+      "nameEn": "Dartmouth College",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 2,
+        "review": 1,
+        "suspend": 3
+      },
+      "weightedVotes": {
+        "normal": 0.024112964548439468,
+        "review": 0.0025031467374508655,
+        "suspend": 0.031298616781743775
+      },
+      "latestReport": "2026-09-24T02:54:13.082194+00:00",
+      "reports": [
+        {
+          "id": "f292996c-13b9-4793-a24c-6164dfcf8f52",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-24T02:54:13.082194+00:00"
+        },
+        {
+          "id": "0b45eefc-3297-4f95-88c9-13abe874ccd3",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-23T15:53:04.167911+00:00"
+        },
+        {
+          "id": "ddf2e9ac-90df-4404-a23a-cc0208adcf7f",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-10T15:46:23.694366+00:00"
+        },
+        {
+          "id": "b9c3d951-4eb4-4ec6-9377-0a98cf143e83",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-02T14:45:31.428755+00:00"
+        },
+        {
+          "id": "b5d58094-c091-4032-a7b9-cc6337b163c8",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-01T21:10:15.915872+00:00"
+        },
+        {
+          "id": "55d038fd-76f1-4b3b-9fc1-0d7a9995cbf3",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-01T18:57:33.98322+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "Dartmouth College 的 CPT 政策自 2026 年 9 月初开始进入**审查加强阶段**，学校 OVIS 官方表示在重新评估 CPT 资格标准，但未完全暂停授权。随后从 9 月中旬起出现多条线报反映**实际执行趋于收紧**，包括部分学生 CPT 申请被驳回或暂停，尤其对非学位要求的 CPT 项目限制更严。官方态度（审查加强）与实际执行情况（暂停/收紧）之间存在明显落差，目前学校处于政策调整的过渡期，新申请获批困难加大。",
+      "summaryUpdatedAt": "2026-09-28T07:00:20.765+00:00"
+    },
+    {
+      "id": "usa-dukeuniversity",
+      "nameEn": "Duke University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 2,
+        "review": 0,
+        "suspend": 5
+      },
+      "weightedVotes": {
+        "normal": 0.0039054620761757855,
+        "review": 0,
+        "suspend": 0.015445453276083756
+      },
+      "latestReport": "2026-09-11T15:49:54.870786+00:00",
+      "reports": [
+        {
+          "id": "fe317b66-950a-4cb7-9b3e-46c38e158cc8",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-11T15:49:54.870786+00:00"
+        },
+        {
+          "id": "ac318fab-7c75-43a1-9be6-1cacc42f2470",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-03T21:17:28.174015+00:00"
+        },
+        {
+          "id": "ca7b17b6-6981-4dea-87f0-57c077b3f692",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-01T00:29:34.791996+00:00"
+        },
+        {
+          "id": "fc042190-e5de-4151-b629-acebd23daee7",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-31T15:16:41.16295+00:00"
+        },
+        {
+          "id": "bca2f00e-cc3a-4fe8-aae1-1a361f2a5617",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-30T13:40:00.607572+00:00"
+        },
+        {
+          "id": "1379a9ea-c8ea-414b-9a1b-e65fd209fe03",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-28T22:21:28.336897+00:00"
+        },
+        {
+          "id": "6246d738-fe02-47b0-ab92-3c2ec96967d7",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-27T19:00:36.74955+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "Duke University 自 2026 年 8 月 27 日起实施 CPT 暂停政策，官方在 8 月 31 日宣布恢复但随后被证实为虚假信息，9 月 1 日确认仍处于暂停状态。9 月 11 日学校发布官方指导，明确 CPT 必须满足三个严格条件（课程必需、全体学生必修、通过校企合作），实质上是从暂停转为大幅收紧审批标准。社区内存在明显信息混乱，官方沟通不透明导致学生困惑，建议以最新官方通知为准。",
+      "summaryUpdatedAt": "2026-09-12T07:00:37.207+00:00"
+    },
+    {
+      "id": "usa-emoryuniversity",
+      "nameEn": "Emory University",
+      "initialStatus": "normal",
+      "status": "normal",
+      "basis": "community",
+      "votes": {
+        "normal": 1,
+        "review": 0,
+        "suspend": 0
+      },
+      "weightedVotes": {
+        "normal": 0.010194180614494829,
+        "review": 0,
+        "suspend": 0
+      },
+      "latestReport": "2026-09-16T01:31:39.013989+00:00",
+      "reports": [
+        {
+          "id": "721282ea-0251-47ef-bea9-2b7ceadbfb0e",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-16T01:31:39.013989+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "根据现有线报，Emory University的CPT政策呈现**无变化**状态。最新信息显示一名学生的CPT申请于2026年9月15日获批，说明该校CPT审批流程正常运行。由于目前仅有单条线报且权重不高（1赞），建议持续关注后续更新以确认政策稳定性。",
+      "summaryUpdatedAt": "2026-09-16T07:00:52.092+00:00"
+    },
+    {
+      "id": "usa-georgetownuniversity",
+      "nameEn": "Georgetown University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 3
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.006075944665072963
+      },
+      "latestReport": "2026-09-01T17:33:48.453257+00:00",
+      "reports": [
+        {
+          "id": "88ab7b46-d5d2-4fc5-adcc-7c372f1adbb3",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-01T17:33:48.453257+00:00"
+        },
+        {
+          "id": "82936166-6c37-41a1-9e59-54b84d52a624",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-01T16:05:13.781124+00:00"
+        },
+        {
+          "id": "c5c5d120-f7f3-4dca-bfbf-7ccf7b65989a",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-25T02:27:39.162868+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "Georgetown University 的 CPT 政策自 2026 年 8 月末出现明显收紧，主要表现为审批标准提高（要求课程与实习关联性更强）和事后审查加强（已批准的 CPT 在实施中被要求补充材料）。该校虽表示不会撤销已发放的 CPT，但明确指出此举将影响后续 OPT 和 H1B 申请，USCIS 可能介入要求提供课程与岗位相关性证明。综合来看，Georgetown 正处于 CPT 政策的主动收紧阶段，从前置审批到事后监督均趋严。",
+      "summaryUpdatedAt": "2026-09-08T22:22:17.94+00:00"
+    },
+    {
+      "id": "usa-georgiainstituteoftechnology",
+      "nameEn": "Georgia Institute of Technology",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 3,
+        "review": 0,
+        "suspend": 6
+      },
+      "weightedVotes": {
+        "normal": 0.004847547872799994,
+        "review": 0,
+        "suspend": 1.029254148515146
+      },
+      "latestReport": "2026-10-28T19:19:10.465854+00:00",
+      "reports": [
+        {
+          "id": "bec3a6d5-d2c8-4df5-bcb6-49618a077b36",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-10-28T19:19:10.465854+00:00"
+        },
+        {
+          "id": "c82ecf64-13b0-408c-9d75-667a6d868fe6",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-10-20T02:12:29.608441+00:00"
+        },
+        {
+          "id": "de00d5c8-0dc9-40f8-acec-1f8a7c0bd54f",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-21T19:33:26.241699+00:00"
+        },
+        {
+          "id": "a8a3e41b-9121-4ebe-8b8b-cee805614c07",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-09T14:02:02.268593+00:00"
+        },
+        {
+          "id": "73534154-f0b4-413c-aab8-400c9928fdbf",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-08T18:42:38.761307+00:00"
+        },
+        {
+          "id": "5b5c8009-675e-4ae2-b5d3-736bcac26acd",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-01T21:00:09.242364+00:00"
+        },
+        {
+          "id": "3d8ecfd7-b08e-49cb-83b8-6ca431922d0e",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-01T18:53:25.961295+00:00"
+        },
+        {
+          "id": "edfe0e0e-f881-48b2-ac98-7124d9fa5bc9",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-25T19:33:48.257038+00:00"
+        },
+        {
+          "id": "dabb22f8-08da-446f-a00e-0ae2e1e6df46",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-24T19:13:53.397844+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "Georgia Tech 的 CPT 政策已从**无变化状态转为明确收紧**。8月24-25日学校仍正常批准CPT，但9月1日起出现拒批情况，与同日webinar上DSO声称\"CPT仍可用\"产生直接矛盾；9月8日OIE正式确认**仅degree-required和博士论文必需的CPT才可申请**，较之前的通用政策大幅收紧。10月20日OIE发布的最新规定进一步明确了严格的eligibility标准，反映该校已完成从政策审查到具体执行的转变。",
+      "summaryUpdatedAt": "2026-10-29T07:00:26.73+00:00"
+    },
+    {
+      "id": "usa-harvarduniversity",
+      "nameEn": "Harvard University",
+      "initialStatus": "suspend",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 1,
+        "review": 0,
+        "suspend": 4
+      },
+      "weightedVotes": {
+        "normal": 0.08547423775938953,
+        "review": 0,
+        "suspend": 0.1682025789610072
+      },
+      "latestReport": "2026-10-14T03:09:51.626705+00:00",
+      "reports": [
+        {
+          "id": "b0cc6426-90f5-493b-902f-0b5280dd9ec9",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-10-14T03:09:51.626705+00:00"
+        },
+        {
+          "id": "fc8f04e4-de14-421f-97c5-94487bb0cb2b",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-10-07T12:54:30.483951+00:00"
+        },
+        {
+          "id": "e091c3df-8d83-4afa-84ab-ef5942ec7a71",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-27T17:01:54.059621+00:00"
+        },
+        {
+          "id": "829595a9-883e-45f7-922b-949bde20ba1f",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-26T20:28:55.496123+00:00"
+        },
+        {
+          "id": "b12038f6-c40d-4f51-bfe4-1ab9b826c761",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-24T16:39:24.295038+00:00"
+        }
+      ],
+      "evidence": "二手（GSAS 暂停部分）",
+      "scope": "暂停申请（GSAS 博士生群体）",
+      "note": "暂停消息来源为 GSAS 发给博士生的内部邮件（经小红书流出），HIO 官网暂无公告，请以官方后续通知为准。",
+      "summary": "哈佛大学CPT政策自2026年8月起严格收紧，医学院无限期暂停处理，其他学院则限制申请仅限于毕业学位要求且需企业与学校建立合作协议。根据10月14日的官方链接确认，学校要求课程必须属于项目必修内容才可申请实习，相比之前的无限制政策发生了明显转变。多条线报指向同一收紧方向，无明显矛盾。",
+      "summaryUpdatedAt": "2026-10-14T07:00:28.24+00:00"
+    },
+    {
+      "id": "usa-indianauniversitybloomington",
+      "nameEn": "Indiana University, Bloomington",
+      "initialStatus": "review",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 1,
+        "suspend": 2
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0.00116535276459028,
+        "suspend": 0.008217061372251542
+      },
+      "latestReport": "2026-09-11T20:45:14.484754+00:00",
+      "reports": [
+        {
+          "id": "99ffb143-35d2-41c7-be3d-983337251a52",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-11T20:45:14.484754+00:00"
+        },
+        {
+          "id": "ba6291a0-e1da-45d0-926e-a1a6858d0e8c",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-27T15:32:39.994922+00:00"
+        },
+        {
+          "id": "2ebc1404-907b-4752-9de0-55e57342368a",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-08-25T03:52:15.954889+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "审查加强 / 政策监控更新",
+      "sourceChecked": "2026-08-18",
+      "summary": "印第安纳大学布鲁明顿分校的CPT政策目前处于**暂停/收紧状态**。学校OIS办公室自8月下旬开始暂停CPT申请处理，原因是SEVP在8月12日和8月24日相继发布了新的CPT指导意见，虽然F-1法规本身未变，但学校采取了谨慎态度。与此同时，学校加强了审查，要求顾问必须证明CPT是学位完成的必要条件，这些措施表明政策在趋严而非放松。",
+      "summaryUpdatedAt": "2026-09-12T07:00:29.494+00:00"
+    },
+    {
+      "id": "usa-johnshopkinsuniversity",
+      "nameEn": "Johns Hopkins University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 1,
+        "review": 0,
+        "suspend": 4
+      },
+      "weightedVotes": {
+        "normal": 0.0015439716426134747,
+        "review": 0,
+        "suspend": 0.01233357528284755
+      },
+      "latestReport": "2026-09-04T13:55:43.268734+00:00",
+      "reports": [
+        {
+          "id": "8926767d-01f5-41aa-ad86-943f67d4a3ec",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-04T13:55:43.268734+00:00"
+        },
+        {
+          "id": "a11103a8-cb5f-4d0d-ab9e-3d5e21ea634d",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-03T19:24:29.425178+00:00"
+        },
+        {
+          "id": "72ba8442-94a1-4f7c-a396-0857e4918a75",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-03T19:09:04.760471+00:00"
+        },
+        {
+          "id": "9bac7d70-559a-49ad-b3a4-c1b7c0b3e024",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-03T17:44:20.386281+00:00"
+        },
+        {
+          "id": "e076108b-e367-4c63-ba10-7871059cd9f5",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-28T00:03:31.885922+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "Johns Hopkins University 的 CPT 政策在 2026 年 8 月下旬经历了明显变化。8 月 28 日官方 OIS 还声称无政策变化继续按原政策审核，但仅五天后（9 月 3-4 日）多条线报显示学校已正式暂停非必要 CPT 审批，存在明显的政策\"翻车\"反转。根据最新线报权重，当前执行状态已从\"无变化\"转为**暂停/收紧**，且学校态度已从官方辟谣滑落至实际执行层面的政策收紧。",
+      "summaryUpdatedAt": "2026-09-08T22:24:00.922+00:00"
+    },
+    {
+      "id": "usa-lehighuniversity",
+      "nameEn": "Lehigh University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 1,
+        "review": 1,
+        "suspend": 2
+      },
+      "weightedVotes": {
+        "normal": 0.0010293339220292111,
+        "review": 0.0027221467051720483,
+        "suspend": 0.005642158605951832
+      },
+      "latestReport": "2026-09-03T04:33:25.052762+00:00",
+      "reports": [
+        {
+          "id": "4933daf8-d2a0-41d6-b1a6-2e93e80f5193",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-03T04:33:25.052762+00:00"
+        },
+        {
+          "id": "d9522cab-8b2d-4e24-8b02-9a709144533f",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-02T23:43:21.264603+00:00"
+        },
+        {
+          "id": "9f93f86e-1fd8-4b3e-bc36-4e41fdaaddff",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-02T17:29:57.89754+00:00"
+        },
+        {
+          "id": "b4748962-b7d2-4b71-814a-89285daecac4",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-23T21:47:23.08977+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "莱海大学CPT政策在2026年9月初发生明显转变，从8月底的全部通过、无拒签情况转为9月2日学校官方邮件宣布暂停CPT，随后审查标准进一步收紧。目前仅Rossin工学院ISE专业通过ISE100课程仍能获批CPT，其他项目和专业面临实质性限制，这表明该校从\"无变化\"状态快速进入\"暂停/收紧\"阶段。",
+      "summaryUpdatedAt": "2026-09-08T22:21:29.29+00:00"
+    },
+    {
+      "id": "usa-massachusettsinstituteoftechnologymit",
+      "nameEn": "Massachusetts Institute of Technology (MIT)",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 1,
+        "suspend": 2
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0.0012826400036064604,
+        "suspend": 0.004535630924539907
+      },
+      "latestReport": "2026-08-31T22:03:00.10255+00:00",
+      "reports": [
+        {
+          "id": "b3252934-8a5c-4650-a5c8-e3b1cbe61a69",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-31T22:03:00.10255+00:00"
+        },
+        {
+          "id": "c90849f9-70a1-4535-8491-d2658abd96ea",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-31T20:25:47.019804+00:00"
+        },
+        {
+          "id": "aeee0b71-9c25-44c9-a0a7-eef72431e15f",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-08-26T03:06:49.773968+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "MIT的CPT政策在2026年8月底出现明显收紧，从8月26日开始审查加强（每个学位仅允许申请两次），随后在8月31日升级为全面暂停审批，学校并将主动联系已授权的秋季CPT学生。目前各条线报信息一致，均指向暂停/收紧状态，无矛盾反转，最新状态为暂停审批。",
+      "summaryUpdatedAt": "2026-09-08T22:22:58.517+00:00"
+    },
+    {
+      "id": "usa-michiganstateuniversity",
+      "nameEn": "Michigan State University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 1,
+        "suspend": 3
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0.0015676100746564727,
+        "suspend": 0.006253962229303317
+      },
+      "latestReport": "2026-09-04T17:26:34.676279+00:00",
+      "reports": [
+        {
+          "id": "fdf32dd4-3642-4671-a17a-1a7111544c26",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-04T17:26:34.676279+00:00"
+        },
+        {
+          "id": "88158451-94fb-413c-8412-5470a369783a",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-28T18:33:13.533951+00:00"
+        },
+        {
+          "id": "59c67e2f-4d81-4c02-9f3a-407bf3ce9368",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-08-28T03:44:29.400247+00:00"
+        },
+        {
+          "id": "a0c6067a-09b0-495f-97a3-d92ec72cfa99",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-26T00:42:49.021314+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18",
+      "summary": "密歇根州立大学CPT政策已进入严格收紧阶段，自8月26日起暂停非必需CPT申请的处理，8月28日进一步限定仅学位要求的CPT项目可获批。各条线报逻辑一致，递进式强化了CPT资格限制，未发现矛盾反转，最新的9月4日秋季CPT全面拒批信息表明收紧措施已正式执行。",
+      "summaryUpdatedAt": "2026-09-08T22:22:48.553+00:00"
+    },
+    {
+      "id": "usa-newyorkuniversitynyu",
+      "nameEn": "New York University (NYU)",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 3,
+        "review": 1,
+        "suspend": 3
+      },
+      "weightedVotes": {
+        "normal": 0.009550994959603555,
+        "review": 0.0077627744756076774,
+        "suspend": 0.017892350822725462
+      },
+      "latestReport": "2026-09-18T18:35:31.665266+00:00",
+      "reports": [
+        {
+          "id": "4dc0b60a-c728-48e5-b394-530ec32c1e5b",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-18T18:35:31.665266+00:00"
+        },
+        {
+          "id": "e3462baa-4713-4fd6-91a8-6bc84a6afed2",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-13T07:29:11.202382+00:00"
+        },
+        {
+          "id": "a0c91923-49f1-4472-ad29-e0b4ffddb6c6",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-11T17:00:29.424743+00:00"
+        },
+        {
+          "id": "8f9c62f2-15a0-45c6-a0b6-11fcd8e132c2",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-31T22:32:25.27788+00:00"
+        },
+        {
+          "id": "762e94ca-a34c-453a-b5a7-f6376da266c5",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-31T22:26:14.347005+00:00"
+        },
+        {
+          "id": "70b0435b-7621-4830-a6cf-065125f2a652",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-27T22:01:33.933115+00:00"
+        },
+        {
+          "id": "06385759-067a-4033-9173-332f8affb4e7",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-26T23:45:35.722793+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "NYU的CPT政策自8月31日起执行暂停/收紧措施，ICE通过SEVP下达了新指导。截至9月18日，商学院已正式暂停CPT申请，但其他学院存在差异化执行——thesis-based的CPT仍在逐案审批，credit-based的CPT申请则因学院而异。整体呈现由\"无变化\"→\"暂停/收紧\"→\"部分恢复但审查加强\"的反转态势，说明政策在实施过程中不断调整优化。",
+      "summaryUpdatedAt": "2026-09-19T07:00:19.32+00:00"
+    },
+    {
+      "id": "usa-northeasternuniversity",
+      "nameEn": "Northeastern University",
+      "initialStatus": "normal",
+      "status": "review",
+      "basis": "community",
+      "votes": {
+        "normal": 6,
+        "review": 11,
+        "suspend": 5
+      },
+      "weightedVotes": {
+        "normal": 0.015336723859782285,
+        "review": 0.2080365437764011,
+        "suspend": 0.043535436988489024
+      },
+      "latestReport": "2026-10-14T03:21:40.955764+00:00",
+      "reports": [
+        {
+          "id": "51290aa0-35b3-448a-a2f2-c8dd486e385a",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-10-14T03:21:40.955764+00:00"
+        },
+        {
+          "id": "23d97bfa-340f-49d7-a5fc-350050a77196",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-24T13:18:57.77778+00:00"
+        },
+        {
+          "id": "f733b0ef-c60b-49c6-819a-27ece3e57c70",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-09T15:35:48.040137+00:00"
+        },
+        {
+          "id": "74aea971-b2fc-4d97-9d2a-fe439013aa21",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-09T05:36:27.222728+00:00"
+        },
+        {
+          "id": "4ad5af28-e01b-4b6b-bdcd-987651dc3d67",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-09T03:03:52.803655+00:00"
+        },
+        {
+          "id": "27cce480-cb8d-44df-ad15-7ae1706acbb3",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-09T03:01:00.572245+00:00"
+        },
+        {
+          "id": "f6ab9b4f-1339-42a2-9aac-e639b0865b30",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-08T21:55:23.696733+00:00"
+        },
+        {
+          "id": "0c1ec6fa-bf4f-403d-9e5a-c2e33c320169",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-08T21:41:20.071738+00:00"
+        },
+        {
+          "id": "75dfea23-fe84-4ef9-8777-e45f95b7da74",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-08T21:37:55.463763+00:00"
+        },
+        {
+          "id": "bdb568e5-0c73-445c-8406-344adfaa5b34",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-08T20:36:23.28212+00:00"
+        },
+        {
+          "id": "5c7a1325-396a-489b-a497-051fd6e628ee",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-08T17:56:09.555546+00:00"
+        },
+        {
+          "id": "6dfd81df-9a03-49ce-a935-4bacadb55ce2",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-08T17:09:41.699284+00:00"
+        },
+        {
+          "id": "869906ab-d46c-46ce-9f97-0b9e2535aa97",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-08T16:17:17.150171+00:00"
+        },
+        {
+          "id": "178881df-2cb5-4f8f-8de2-b10ed9cbeb3b",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-07T09:09:01.519353+00:00"
+        },
+        {
+          "id": "5766a94c-12fe-4cee-9b35-5f888b813e2a",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-05T04:05:00.890999+00:00"
+        },
+        {
+          "id": "9f53815a-b137-44db-8e1b-aed61fd98354",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-04T18:21:09.996309+00:00"
+        },
+        {
+          "id": "4eb4eb63-460c-41dc-8d34-1a5d15224761",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-03T18:52:31.585731+00:00"
+        },
+        {
+          "id": "301344fd-19de-4685-bf9c-a1d05f878fef",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-02T19:31:40.420566+00:00"
+        },
+        {
+          "id": "39f1eb7f-1e23-41f1-9277-6301c7f690b6",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-01T19:50:39.301665+00:00"
+        },
+        {
+          "id": "303358ce-b24b-4dfb-b7cc-4ffb0ac59e25",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-27T21:10:18.225832+00:00"
+        },
+        {
+          "id": "fb0b60f6-d9ce-4327-81e2-4c072ba9c14a",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-25T18:43:28.005592+00:00"
+        },
+        {
+          "id": "be1b1241-e84e-4c67-a343-590518129246",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-08-24T21:16:43.049715+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "**东北大学CPT政策执行状态总结：**\n\n**当前状态：暂停/收紧**（PhD完全暂停，Master和本科严格限制）\n\n**关键时间线与事件：** 8月中旬联邦指导意见发布后，9月8日起东北大学OGS开始执行新规，PhD项目CPT全部暂停，Master学生仅可进行一次CPT（需与毕业必修实习挂钩），本科生若已完成毕业必修实验学习课程则难以获批第二次CPT。\n\n**信息反转：** 8月底-9月初，OGS多次向学生表示\"正常批复，无变化\"，但9月8日突然执行严格新规，存在明显信息滞后；同时对Master项目相对宽松（保留必修实习资格）被解读为\"好消息\"，但实质上仍是大幅收紧。\n\n**核心限制逻辑：** CPT必须与学位项目的正式课程要求直接绑定，不再允许灵活的可选实习。",
+      "summaryUpdatedAt": "2026-10-14T07:00:33.09+00:00"
+    },
+    {
+      "id": "usa-northwesternuniversity",
+      "nameEn": "Northwestern University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 5
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.009580036668197798
+      },
+      "latestReport": "2026-09-03T17:14:51.286468+00:00",
+      "reports": [
+        {
+          "id": "7d1abaae-321a-4573-8c5e-3258151ae4cd",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-03T17:14:51.286468+00:00"
+        },
+        {
+          "id": "16ba719d-c64f-42ba-8825-f6cecc7fc1bb",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-03T02:37:22.289905+00:00"
+        },
+        {
+          "id": "177fcf85-6de5-4644-9f40-a95e5eee0721",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-26T02:00:22.813593+00:00"
+        },
+        {
+          "id": "7fa8e6cb-d2b3-473f-ad14-087e3781d1b4",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-25T21:04:59.028188+00:00"
+        },
+        {
+          "id": "c0bff8f0-6b83-4ef5-9b1e-2b7cb5d76063",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-25T15:36:37.293192+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "**Northwestern University CPT 政策总结**\n\n该校CPT政策自2026年8月中旬起实施**暂停/收紧**，对所有学生的非必修工作经验类CPT申请进行hold。根据9月3日学校官方通知，CPT限制针对\"非学位项目必需的工作经验\"，意味着仅保留学术项目强制性实习。多条线报指向同一结论且无矛盾反转，确认这是学校主动实施的政策调整而非临时措施。",
+      "summaryUpdatedAt": "2026-09-08T22:22:29.49+00:00"
+    },
+    {
+      "id": "usa-ohiostateuniversitymaincampus",
+      "nameEn": "The Ohio State University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 1,
+        "review": 0,
+        "suspend": 2
+      },
+      "weightedVotes": {
+        "normal": 0.0010266456598364093,
+        "review": 0,
+        "suspend": 0.004636205431333576
+      },
+      "latestReport": "2026-09-03T14:36:10.552623+00:00",
+      "reports": [
+        {
+          "id": "2b12e3c7-2abb-4ce7-afe3-14abcf4f1da1",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-03T14:36:10.552623+00:00"
+        },
+        {
+          "id": "fcc66af0-8a2b-4a07-ac5e-24bb835fdf4e",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-28T18:33:21.414107+00:00"
+        },
+        {
+          "id": "d4cd3547-3cd2-40d5-94dc-7ecb7ae99343",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-23T21:09:21.332922+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "俄亥俄州立大学CPT政策已于2026年8月底收紧，官方明确表示仅批准学位要求中强制性实习的CPT申请，非课程必修的实习申请被取消。该政策变化在8月28日和9月3日的两条线报中保持一致，说明收紧措施相对稳定且明确。此前8月23日关于博士半时实习可正常办理的线报可能已被新政覆盖。",
+      "summaryUpdatedAt": "2026-09-08T22:21:26.555+00:00"
+    },
+    {
+      "id": "usa-pennsylvaniastateuniversity",
+      "nameEn": "The Pennsylvania State University, University Park",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 3
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.004624438404120677
+      },
+      "latestReport": "2026-08-31T03:18:18.603836+00:00",
+      "reports": [
+        {
+          "id": "c1332624-f286-4bc5-9b65-3b5edcbdb584",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-31T03:18:18.603836+00:00"
+        },
+        {
+          "id": "db80b10b-a85a-4344-a762-064e295de4fd",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-26T19:10:07.137401+00:00"
+        },
+        {
+          "id": "631b7358-414e-4894-9fa7-29ab3c0f57bf",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-25T00:12:54.961458+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18",
+      "summary": "宾州州立大学帕克校区自2026年8月中旬起收紧CPT政策，仅批准学位项目明确要求所有学生必须完成实习才能毕业的情况，其他CPT申请均被拒绝。该政策变化源于美国联邦政府最近发布的新指导意见，多条线报在时间上保持一致且逻辑统一，无矛盾或反转迹象。",
+      "summaryUpdatedAt": "2026-09-08T22:22:14.573+00:00"
+    },
+    {
+      "id": "usa-princetonuniversity",
+      "nameEn": "Princeton University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 2,
+        "review": 0,
+        "suspend": 4
+      },
+      "weightedVotes": {
+        "normal": 0.0037147115024802418,
+        "review": 0,
+        "suspend": 0.010668099776163599
+      },
+      "latestReport": "2026-09-09T03:33:46.260341+00:00",
+      "reports": [
+        {
+          "id": "f0c6ec50-b4a9-4964-8dad-61f8c9886a37",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-09T03:33:46.260341+00:00"
+        },
+        {
+          "id": "59a1a2b0-107f-4cd3-b03f-f82fbaf9a439",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-02T04:12:20.415732+00:00"
+        },
+        {
+          "id": "f5450aad-a80e-44a1-aa49-2c30ab6fa76a",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-01T20:07:03.599446+00:00"
+        },
+        {
+          "id": "bdaa404c-32ad-4b81-a0c6-4ab0f992d4aa",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-28T18:40:45.182139+00:00"
+        },
+        {
+          "id": "cfb7e7dd-17ce-4dfe-ac1b-f261f0195a5a",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-26T18:48:48.087785+00:00"
+        },
+        {
+          "id": "8ca25621-a10b-4797-939e-80e67b30380c",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-24T22:04:56.220429+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "普林斯顿大学CPT政策自8月26日起进入**暂停/收紧状态**。关键转折点是9月1日，美国国土安全部发布新指导意见，大幅限制CPT授权条件——要求实习机会必须是该学术项目所有学生的必修要求（不分国籍），这实际上使大多数选修性质的CPT不再符合要求。此前8月24日校方还建议正常申请的态度与后续的政策收紧形成鲜明对比，反映出政策在短期内发生了显著变化。",
+      "summaryUpdatedAt": "2026-09-09T07:00:25.101+00:00"
+    },
+    {
+      "id": "usa-purdueuniversity",
+      "nameEn": "Purdue University, Main Campus",
+      "initialStatus": "review",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 1,
+        "suspend": 2
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0.0008574187839352629,
+        "suspend": 0.00518959369945661
+      },
+      "latestReport": "2026-09-07T09:18:54.084153+00:00",
+      "reports": [
+        {
+          "id": "2b32e334-5b04-4629-aabe-abda24daa99e",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-07T09:18:54.084153+00:00"
+        },
+        {
+          "id": "441f00e0-2cc8-41d7-b879-3c9b945b83cb",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-22T05:30:48.919345+00:00"
+        },
+        {
+          "id": "542b0e1c-6df6-4ec4-93cc-2becd1e5104d",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-08-22T01:29:54.132275+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "审批范围收紧（仅限主修学位必修）",
+      "sourceChecked": "2026-08-22",
+      "summary": "普渡大学主校区的CPT政策已从审查加强升级至暂停状态。根据社区线报，该校最晚于2026年9月7日暂停了CPT项目，此前8月22日已有用户报告政策收紧。多条线报指向同一方向（暂停/收紧），信息间无矛盾，但缺乏官方文件确认，建议直接向学校国际学生办公室核实最新政策。",
+      "summaryUpdatedAt": "2026-09-08T22:20:32.321+00:00"
+    },
+    {
+      "id": "usa-riceuniversity",
+      "nameEn": "Rice University",
+      "initialStatus": "normal",
+      "status": "normal",
+      "basis": "initial",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0
+      },
+      "latestReport": null,
+      "reports": [],
+      "evidence": "一手",
+      "scope": "无"
+    },
+    {
+      "id": "usa-rutgersthestateuniversityofnewjerseynewbrunswick",
+      "nameEn": "Rutgers University, New Brunswick",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 5,
+        "review": 2,
+        "suspend": 8
+      },
+      "weightedVotes": {
+        "normal": 0.007557167710523819,
+        "review": 0.004672898449069085,
+        "suspend": 0.03119616900078497
+      },
+      "latestReport": "2026-09-15T16:51:54.71449+00:00",
+      "reports": [
+        {
+          "id": "fb921aca-e624-48f3-8810-efe2a013fd0d",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-15T16:51:54.71449+00:00"
+        },
+        {
+          "id": "4c8262ae-1bfe-449e-a716-2c5579275100",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-12T05:55:40.845881+00:00"
+        },
+        {
+          "id": "1985796b-1491-4542-bba6-d96d4bb02f0c",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-03T20:13:46.162396+00:00"
+        },
+        {
+          "id": "1c5efbf1-78d2-4565-8202-f83fd22f37f3",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-03T13:51:51.624705+00:00"
+        },
+        {
+          "id": "dcea025a-9b36-495c-9e5e-fe45a720cc9c",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-01T00:49:12.716936+00:00"
+        },
+        {
+          "id": "ffbb3e98-2ece-4835-9010-d79f808d66d7",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-01T00:00:40.08342+00:00"
+        },
+        {
+          "id": "e5544ad7-e99b-449a-9ee7-11950f558fb0",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-31T21:52:42.915347+00:00"
+        },
+        {
+          "id": "99ba6b20-2dd3-498c-b5bb-e07a7ae38652",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-31T21:45:14.683048+00:00"
+        },
+        {
+          "id": "5da05c16-4bac-470d-80c7-08fdc8925111",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-31T21:37:38.997841+00:00"
+        },
+        {
+          "id": "1fc13ca7-cdc6-4a7b-985f-7fface658c55",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-31T19:48:46.866777+00:00"
+        },
+        {
+          "id": "aef8f326-e3e3-457f-8105-63a9a6e1f894",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-31T17:37:22.215522+00:00"
+        },
+        {
+          "id": "44f2aa0a-6bb7-4b18-986d-1fffd3b7074b",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-08-28T13:41:59.407482+00:00"
+        },
+        {
+          "id": "ecffb9fd-71e8-485c-a2ef-05e04d3e8138",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-24T15:15:33.611994+00:00"
+        },
+        {
+          "id": "4d5c4374-81e5-42a4-9c4a-629588db9ba4",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-23T16:46:30.424759+00:00"
+        },
+        {
+          "id": "e552cadd-ab0e-42d4-adad-694b81fb1b08",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-23T03:21:16.427151+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "**Rutgers University, New Brunswick CPT执行状态总结：**\n\n该校CPT目前处于**暂停状态**。自8月24日SEVP发布指导意见后，学校于8月31日正式宣布暂停所有非必修的课程实习CPT申请，仅保留学位要求中不可替代的必修实习项目，但即使是必修实习也因存在替代选项而面临严格审查甚至拒批。多条9月中旬线报确认该政策仍在执行，且学生提议将实习改为必修课的方案也未能突破限制，预计短期内（约两个月）可能有调整。",
+      "summaryUpdatedAt": "2026-09-16T07:00:20.806+00:00"
+    },
+    {
+      "id": "usa-stanforduniversity",
+      "nameEn": "Stanford University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 3,
+        "review": 1,
+        "suspend": 5
+      },
+      "weightedVotes": {
+        "normal": 0.021700788880561473,
+        "review": 0.0020626819861817407,
+        "suspend": 0.026188667915974427
+      },
+      "latestReport": "2026-09-22T00:44:47.528144+00:00",
+      "reports": [
+        {
+          "id": "e9e1ec66-3201-42f5-9d11-08454f845fd2",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-22T00:44:47.528144+00:00"
+        },
+        {
+          "id": "609486b0-d5d8-42f4-8d0a-d045cf2850f9",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-21T02:07:06.518985+00:00"
+        },
+        {
+          "id": "2afe5f00-de6d-4a05-a2cb-f893ee7a9d21",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-02T19:45:47.357278+00:00"
+        },
+        {
+          "id": "fad133f4-ad1d-4987-b266-743349fdf8cf",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-01T22:52:16.624726+00:00"
+        },
+        {
+          "id": "613b8cdd-7ab8-40e7-b1ec-f98d57780d1e",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-01T17:33:12.6601+00:00"
+        },
+        {
+          "id": "3c884abb-251a-4163-a10f-073aa8ad6f22",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-01T05:38:52.445261+00:00"
+        },
+        {
+          "id": "ec55b0d8-452a-4c2c-9de7-0b007b012b8b",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-08-30T22:15:42.779441+00:00"
+        },
+        {
+          "id": "fd236517-c99b-4c08-8acf-f21b3551ba44",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-28T21:40:42.336034+00:00"
+        },
+        {
+          "id": "b43f4975-b3a7-4520-a3c1-6f912fc6fd28",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-23T01:21:28.734397+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "Stanford University 的 CPT 政策从 8 月下旬开始逐步收紧，于 9 月 1-2 日正式暂停非必修类 CPT（Non-Required CPT），仅保留学位项目明确要求的必修 CPT。政策变化源于美国国土安全部 SEVP 的新指导，要求 CPT 仅在对所有学生强制且不可或缺时才能授权。9 月下旬虽有线报称\"Stanford can still approve CPT\"，但根据官方公告和高赞评论，这仅指必修 CPT 仍可获批，与暂停非必修 CPT 的政策并无矛盾。",
+      "summaryUpdatedAt": "2026-09-23T07:00:20.193+00:00"
+    },
+    {
+      "id": "usa-stonybrookuniversity",
+      "nameEn": "Stony Brook University (SUNY)",
+      "initialStatus": "review",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 1,
+        "suspend": 1
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0.004977992202560801,
+        "suspend": 0.005123864033959705
+      },
+      "latestReport": "2026-09-09T02:47:50.260664+00:00",
+      "reports": [
+        {
+          "id": "aefa8e85-7afd-47e2-9531-7d11f504bc69",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-09T02:47:50.260664+00:00"
+        },
+        {
+          "id": "5fa0b410-0736-4da6-8ffb-845b1fc319f2",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-08T19:47:49.319173+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "审查加强 / 举办专项信息说明会",
+      "sourceChecked": "2026-08-18",
+      "summary": "石溪大学（SUNY）自2026年9月起大幅收紧CPT政策，根据SEVP最新指导要求CPT必须为学位完成的必需项目而非可选课程，仅注册实习课程或获得学分不再符合资格。学校正在全面审查各项目的CPT资格标准，待审/即将提交的申请需补充额外材料，现有政策执行力度明显加强，未见放松迹象。",
+      "summaryUpdatedAt": "2026-09-09T07:00:33.425+00:00"
+    },
+    {
+      "id": "usa-texasaandmuniversity",
+      "nameEn": "Texas A&M University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 3
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.004150181783763228
+      },
+      "latestReport": "2026-08-28T14:48:01.471486+00:00",
+      "reports": [
+        {
+          "id": "7169ec83-4ae6-409f-bf53-367e04de9a89",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-28T14:48:01.471486+00:00"
+        },
+        {
+          "id": "ecac3ce7-cabf-4721-b01f-6341bdf9206c",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-25T21:47:09.028758+00:00"
+        },
+        {
+          "id": "7101a3ae-ca6b-483b-946f-a736e35d2b66",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-25T21:45:48.791393+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18",
+      "summary": "德州农工大学自2026年8月12日SEVP发布新规后立即暂停CPT申请，并于8月24日进一步明确了CPT作为课程必修部分的规定。学校于8月28日正式要求撤销8月12日后批准的所有CPT授权，各院系也停止对后续CPT的重新批准。目前政策执行方向一致，呈现从暂停到收紧的明确态势，暂无反转迹象。",
+      "summaryUpdatedAt": "2026-09-08T22:22:45.822+00:00"
+    },
+    {
+      "id": "usa-tuftsuniversity",
+      "nameEn": "Tufts University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 1
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.0016386159149458781
+      },
+      "latestReport": "2026-08-28T14:28:42.762793+00:00",
+      "reports": [
+        {
+          "id": "976c9540-1183-47bb-90e7-639f9dd70a56",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-28T14:28:42.762793+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "Tufts University 的 CPT 政策自 2026 年 8 月 28 日起处于**无期限暂停**状态。该校未提供明确的恢复时间表，学生应立即向国际学生办公室确认具体影响范围和替代方案。现有线报数量有限，暂无后续更新或政策反转的迹象。",
+      "summaryUpdatedAt": "2026-09-08T22:24:05.831+00:00"
+    },
+    {
+      "id": "usa-universityofalabamaatbirmingham",
+      "nameEn": "University of Alabama at Birmingham",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 1
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.008925968800332107
+      },
+      "latestReport": "2026-09-14T17:19:39.93033+00:00",
+      "reports": [
+        {
+          "id": "98746512-f714-47e9-9e33-4940842a608a",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-14T17:19:39.93033+00:00"
+        }
+      ],
+      "evidence": "待核实",
+      "scope": "无",
+      "sourceChecked": "2026-08-22",
+      "summary": "根据社区线报，University of Alabama at Birmingham 的 CPT 政策自 2026 年 9 月起出现**收紧**，要求 CPT 必须与学位要求直接相关，非必修课程相关的 CPT 申请已无法获批。该校此前 CPT 政策的具体执行情况未见报告，无法判断是否存在政策反转，建议申请者在规划 CPT 时严格对标学位课程要求。",
+      "summaryUpdatedAt": "2026-09-15T07:00:38.279+00:00"
+    },
+    {
+      "id": "usa-universityofarizona",
+      "nameEn": "University of Arizona",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 1
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.0013832893968939051
+      },
+      "latestReport": "2026-08-26T21:25:24.932907+00:00",
+      "reports": [
+        {
+          "id": "54f2c6db-5e95-44e2-8b02-a618f1d7c225",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-26T21:25:24.932907+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22",
+      "summary": "亚利桑那大学已暂停非课程要求的CPT申请，学校于2026年8月28日早晨发送邮件确认此政策调整。线报中存在时间标注疑虑（邮件日期为8月28日但发布日期为8月26日），但不影响暂停政策本身的确定性。建议申请者暂时避免提交相关CPT申请，并关注学校后续通知。",
+      "summaryUpdatedAt": "2026-09-08T22:23:19.98+00:00"
+    },
+    {
+      "id": "usa-universityofcaliforniaberkeleyucb",
+      "nameEn": "University of California, Berkeley",
+      "initialStatus": "suspend",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 5
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.19154312127264148
+      },
+      "latestReport": "2026-10-15T08:16:27.206365+00:00",
+      "reports": [
+        {
+          "id": "b2331863-cff4-43a1-8c08-2cf399a1ae1e",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-10-15T08:16:27.206365+00:00"
+        },
+        {
+          "id": "fcda9211-62d9-4862-bc50-4291c606fe2e",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-02T20:35:14.73791+00:00"
+        },
+        {
+          "id": "8848dfdf-794d-4132-ae1c-ec23c91897a4",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-27T00:16:22.506342+00:00"
+        },
+        {
+          "id": "1186f109-32a4-4d49-bb92-def7b973feaf",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-26T22:10:01.283217+00:00"
+        },
+        {
+          "id": "373bde5f-806f-4004-a249-98380598b075",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-21T17:54:43.997291+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "暂停 Course Credit CPT（官网公告）",
+      "sourceChecked": "2026-08-22",
+      "summary": "伯克利自2026年8月中旬因ICE指导备忘录影响，**无限期暂停了Course-based CPT**的处理，这一收紧政策从8月21日至10月中旬保持一致。与此同时，**PhD Dissertation CPT存在政策分化**，官方10月确认博士候选人可申请此类CPT，与8月底的部分讨论中关于研究类CPT可能开放的传言相符，但整体CPT环境仍处于严格审查阶段。",
+      "summaryUpdatedAt": "2026-10-16T07:00:26.209+00:00"
+    },
+    {
+      "id": "usa-universityofcaliforniadavis",
+      "nameEn": "University of California, Davis",
+      "initialStatus": "suspend",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 2
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.004380594057172064
+      },
+      "latestReport": "2026-09-02T17:46:39.310392+00:00",
+      "reports": [
+        {
+          "id": "a6991657-c396-406d-8122-0f2d398821d4",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-02T17:46:39.310392+00:00"
+        },
+        {
+          "id": "8ebce4ba-e0ff-4557-8cf8-2496e682cbed",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-28T16:56:13.160679+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "暂停（Course Credit CPT）",
+      "summary": "UC Davis 目前 CPT 政策处于**暂停/收紧状态**。自9月初起，该校正等待法律部门指导，仅处理毕业必需实习的项目 CPT，其他秋季 CPT 申请将被搁置；此前8月已有学生因荣誉学位非必需 CPT 被拒的案例，两则线报逻辑一致，反映出学校在整体收紧 CPT 授权范围。",
+      "summaryUpdatedAt": "2026-09-08T22:24:13.741+00:00"
+    },
+    {
+      "id": "usa-universityofcaliforniairvine",
+      "nameEn": "University of California, Irvine",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 1
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.000856832363404753
+      },
+      "latestReport": "2026-08-22T01:19:57.164239+00:00",
+      "reports": [
+        {
+          "id": "5e9940c4-8db0-40f8-a1ed-4a39c625bcf8",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-22T01:19:57.164239+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "UCI于2026年8月12日收到SEVP新指导，CPT政策出现明显收紧，现要求CPT必须是所有项目学生的强制性学位要求且对学位完成必不可少才能获批。该变化由联邦ICE新规驱动，目的是加强合规性监管。根据社区反馈（标注为暂停/收紧状态），这一政策调整对国际学生的CPT机会产生了实质性限制。",
+      "summaryUpdatedAt": "2026-09-08T22:20:29.607+00:00"
+    },
+    {
+      "id": "usa-universityofcalifornialosangelesucla",
+      "nameEn": "University of California, Los Angeles (UCLA)",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 3
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.008262417517079814
+      },
+      "latestReport": "2026-09-09T00:33:56.344042+00:00",
+      "reports": [
+        {
+          "id": "943596ac-d1c3-49cc-9952-5bd2ce022fab",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-09T00:33:56.344042+00:00"
+        },
+        {
+          "id": "e5193d81-da5a-45ec-8720-38b57085e381",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-01T01:51:39.696203+00:00"
+        },
+        {
+          "id": "fc08c249-2582-471e-816b-dbe566ec3e96",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-22T06:09:25.270582+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "UCLA的CPT申请自2026年8月中旬起处于暂停状态，学校正在等待UC法务部门和外部律师的指导意见。截至9月初，暂停状态仍在继续，官方建议学生非必要情况下不要提交申请。整个报告周期内信息保持一致，均指向CPT政策的严格管制，未见反转迹象。",
+      "summaryUpdatedAt": "2026-09-09T07:00:18.883+00:00"
+    },
+    {
+      "id": "usa-universityofcaliforniasandiegoucsd",
+      "nameEn": "University of California, San Diego",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 4
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.051802767801209224
+      },
+      "latestReport": "2026-09-30T02:35:41.996767+00:00",
+      "reports": [
+        {
+          "id": "773a6154-5a60-4d2b-b5d0-9b6beb8aa639",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-30T02:35:41.996767+00:00"
+        },
+        {
+          "id": "00a353fd-6516-4054-9985-aac55f606bf1",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-14T21:51:22.153064+00:00"
+        },
+        {
+          "id": "fca73bd8-2c09-4a56-a1a2-955cc8b98d7b",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-22T13:16:20.757464+00:00"
+        },
+        {
+          "id": "2eb1691e-dde4-40f0-b2bb-1ea781b3a0de",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-21T23:51:43.212889+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "UC San Diego 自 2026 年 8 月 12 日起暂停 CPT 审批，并于 9 月中旬出台新政策：仅当实习是该项目**所有学生**（包括国际生和本国学生）的毕业必修要求时才能获批，其他情况均被拒绝。这相当于从完全暂停转向有限制的有条件审批，实质上大幅收紧了 CPT 授权的范围。目前学校已建立 CPT 白名单机制，学生需确认自己的项目是否在获批清单上。",
+      "summaryUpdatedAt": "2026-09-30T07:00:20.081+00:00"
+    },
+    {
+      "id": "usa-universityofcaliforniasantabarbaraucsb",
+      "nameEn": "University of California, Santa Barbara",
+      "initialStatus": "normal",
+      "status": "normal",
+      "basis": "community",
+      "votes": {
+        "normal": 3,
+        "review": 0,
+        "suspend": 2
+      },
+      "weightedVotes": {
+        "normal": 0.1115025520841296,
+        "review": 0,
+        "suspend": 0.0019157856454802124
+      },
+      "latestReport": "2026-09-30T18:16:24.589816+00:00",
+      "reports": [
+        {
+          "id": "2228df4d-1425-4f61-beb1-f7df6bfb4680",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-30T18:16:24.589816+00:00"
+        },
+        {
+          "id": "5197ef7a-89c7-4f9e-96df-0fd39fbe1b32",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-30T02:44:58.545818+00:00"
+        },
+        {
+          "id": "c045f150-c646-42b6-95cb-81743ca8758c",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-25T20:02:12.054974+00:00"
+        },
+        {
+          "id": "d50562a2-7d26-46f1-8de1-798433852605",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-24T02:27:08.909644+00:00"
+        },
+        {
+          "id": "6d5f41a8-52c9-4fe5-9783-15b957e0e873",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-22T04:02:24.494808+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "UCSB的CPT政策在2026年8月中旬因ICE新指导而面临收紧压力，学校曾因担忧移民福利而发出警告邮件，但随后找到了政策的宽松解读空间。截至9月底，学校通过要求学生选修实习必修课、增加系校企协议等变通方式，实质上恢复了接近原有的CPT申请便利度，呈现从初期收紧到最终无变化的反转态势。",
+      "summaryUpdatedAt": "2026-10-01T07:00:18.987+00:00"
+    },
+    {
+      "id": "usa-universityofcaliforniasantacruz",
+      "nameEn": "University of California, Santa Cruz",
+      "initialStatus": "normal",
+      "status": "normal",
+      "basis": "initial",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0
+      },
+      "latestReport": null,
+      "reports": [],
+      "evidence": "一手",
+      "scope": "无",
+      "note": "UC 系统成员，官网已发布 DoS 新规公告；需关注 Berkeley/Davis 收紧的系统传导影响。",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "id": "usa-universityofchicago",
+      "nameEn": "University of Chicago",
+      "initialStatus": "normal",
+      "status": "normal",
+      "basis": "community",
+      "votes": {
+        "normal": 2,
+        "review": 0,
+        "suspend": 0
+      },
+      "weightedVotes": {
+        "normal": 0.005239174154023768,
+        "review": 0,
+        "suspend": 0
+      },
+      "latestReport": "2026-09-04T13:19:58.201892+00:00",
+      "reports": [
+        {
+          "id": "85442304-7486-4264-91cd-1802d9c7368a",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-04T13:19:58.201892+00:00"
+        },
+        {
+          "id": "ab4624b0-e409-4212-8e41-c79df9aa4ff6",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-30T12:01:39.249931+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "芝加哥大学CPT政策在8月25日官方声明\"暂不预期调整现有CPT程序\"后，于9月4日社区出现\"芝大不跪了\"的表述，暗示学校可能做出了积极改变，但官方信息与社区解读存在时间差和表述矛盾。由于最新的9月4-5日线报（7赞）显示更乐观的态度，且较新信息权重更高，当前倾向认为芝加哥大学CPT政策可能已从\"无变化\"转向某种程度的改善或重新审视，但缺乏官方正式确认的细节。",
+      "summaryUpdatedAt": "2026-09-08T22:24:41.373+00:00"
+    },
+    {
+      "id": "usa-universityofcoloradoboulder",
+      "nameEn": "University of Colorado Boulder",
+      "initialStatus": "suspend",
+      "status": "suspend",
+      "basis": "initial",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0
+      },
+      "latestReport": null,
+      "reports": [],
+      "evidence": "一手",
+      "scope": "暂停非必修专业的 CPT 审批",
+      "sourceChecked": "2026-08-22"
+    },
+    {
+      "id": "usa-universityofflorida",
+      "nameEn": "University of Florida",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 3
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.00653295953755634
+      },
+      "latestReport": "2026-09-02T13:02:08.434625+00:00",
+      "reports": [
+        {
+          "id": "ee5e6191-c250-4245-9e2e-2bf2abb06bc8",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-02T13:02:08.434625+00:00"
+        },
+        {
+          "id": "7fc75e64-b023-4cbd-870b-aefb35ca2a01",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-01T20:38:18.777013+00:00"
+        },
+        {
+          "id": "d618aaa0-f53d-4607-b761-567a1704e85b",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-26T17:48:46.148156+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "佛罗里达大学CPT政策自2026年8月底起收紧实施，根据SEVP指导要求，CPT培训必须是完成学位的必修要求且通过正式雇主合作协议方可批准，标准明显提高。从8月26日至9月2日的三条线报显示政策执行一致，包括因学分不符合学位要求、缺乏正式合作协议等原因拒绝CPT申请，未见矛盾或反转，收紧态势明确。",
+      "summaryUpdatedAt": "2026-09-08T22:23:06.343+00:00"
+    },
+    {
+      "id": "usa-universityofillinoisurbanachampaign",
+      "nameEn": "University of Illinois at Urbana-Champaign",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 3
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.32100161732783866
+      },
+      "latestReport": "2026-10-20T19:54:36.293089+00:00",
+      "reports": [
+        {
+          "id": "c6adccd1-cccf-4b4f-b441-23b676de3c4b",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-10-20T19:54:36.293089+00:00"
+        },
+        {
+          "id": "039ff6e3-89d1-4a70-86e1-affe8b46a83c",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-24T20:39:34.447168+00:00"
+        },
+        {
+          "id": "8f24d820-3fb4-4aef-84ef-521714623b17",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-24T20:28:02.770429+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "根据线报，伊利诺伊大学厄巴纳香槟分校CPT政策呈现**收紧态势**。从8月末开始，学校国际学生学者服务部门明确表示CPT为\"非必要不给\"，强调其为毕业前可选福利而非必要要求；到10月中旬，Siebel学院反馈暂不批准CPT申请，政策未见改善迹象。线报中未出现矛盾反转，整体指向政策持续收紧的一致趋势。",
+      "summaryUpdatedAt": "2026-10-21T07:00:26.024+00:00"
+    },
+    {
+      "id": "usa-universityofmarylandcollegepark",
+      "nameEn": "University of Maryland, College Park",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 3
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.026357828027959065
+      },
+      "latestReport": "2026-09-23T03:16:31.106176+00:00",
+      "reports": [
+        {
+          "id": "c5ca00a2-1837-4633-8146-9f54a4c0c44e",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-23T03:16:31.106176+00:00"
+        },
+        {
+          "id": "2e723685-86c5-4573-934a-d9e099890d42",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-03T16:39:11.263607+00:00"
+        },
+        {
+          "id": "6efc4e7c-5340-4c41-8279-50e8381770fe",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-03T02:39:02.748169+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "马里兰大学帕克分校自9月2日起暂停新CPT申请，已批准的CPT保持不变。学校采取严格审查政策，非必要申请无法获批，仅允许学生改用Pre-OPT替代。截至9月23日，仅论文阶段硕士和已通过资格考试的博士可能保留CPT申请路径，其他项目全面收紧。",
+      "summaryUpdatedAt": "2026-09-23T07:00:25.274+00:00"
+    },
+    {
+      "id": "usa-universityofmassachusettsamherst",
+      "nameEn": "University of Massachusetts, Amherst",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 3,
+        "review": 0,
+        "suspend": 6
+      },
+      "weightedVotes": {
+        "normal": 0.013159305044044407,
+        "review": 0,
+        "suspend": 0.061045720573965775
+      },
+      "latestReport": "2026-09-21T04:20:48.261594+00:00",
+      "reports": [
+        {
+          "id": "2aeabb92-5a77-49e3-9b1d-7e6719836a0e",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-21T04:20:48.261594+00:00"
+        },
+        {
+          "id": "1f9a4f76-ffc9-4a2b-bbff-034b9cdba4b2",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-17T19:34:02.546927+00:00"
+        },
+        {
+          "id": "98117dba-71b7-4918-8833-9aa44f6d8847",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-17T05:18:29.350045+00:00"
+        },
+        {
+          "id": "b56081a5-8350-43cc-972d-23ae30f27d4b",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-13T22:15:56.912994+00:00"
+        },
+        {
+          "id": "328d09ed-4dff-4930-acbc-d3ea194f5101",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-12T13:34:34.943922+00:00"
+        },
+        {
+          "id": "4addb9b6-75b0-47a3-bd83-4d9bd24e3b68",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-11T19:31:53.978852+00:00"
+        },
+        {
+          "id": "0022875a-ab91-4e87-acc7-cbfa3f2ab3b1",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-09T01:59:26.38985+00:00"
+        },
+        {
+          "id": "c6ae0b01-516c-40bf-98c3-c43278e313ba",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-08T18:38:37.013427+00:00"
+        },
+        {
+          "id": "d96f1a0e-f16b-4a57-b306-9ff7fad45ecb",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-27T19:03:03.250595+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18",
+      "summary": "麻州大学阿姆赫斯特分校的CPT政策自9月起出现明显**收紧**。学校于9月7日发送群邮件宣布暂停不符合最新要求的CPT授权，随后9月中旬出现学生CPT被撤销的情况（已获批的授权也被取消），表明这不仅是审查加强而是实际执行的政策收缩。信息基本一致，虽然部分学生未收到邮件导致信息传达有滞后，但多个高赞线报都反映了同一个趋势——从8月底的\"无变化\"快速转向9月中旬的实质性收紧。",
+      "summaryUpdatedAt": "2026-09-21T07:00:28.54+00:00"
+    },
+    {
+      "id": "usa-universityofmichiganannarbor",
+      "nameEn": "University of Michigan",
+      "initialStatus": "review",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 3
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.004332288690321444
+      },
+      "latestReport": "2026-08-29T04:52:32.677121+00:00",
+      "reports": [
+        {
+          "id": "80d30e8a-b04f-4527-8ca8-bea26546d660",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-29T04:52:32.677121+00:00"
+        },
+        {
+          "id": "891b7ff3-aae4-4672-adad-944fe8f3bd77",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-29T04:10:25.243685+00:00"
+        },
+        {
+          "id": "5b60130f-7091-47c6-83c8-6804586a5ab0",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-22T02:05:27.213825+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "内部复核加强（未发专项公告）",
+      "note": "追踪表「具体措施」栏为无，但其政策页已明示加强审核，故本图标记为审查加强。",
+      "summary": "密歇根大学CPT政策已全面暂停，根据8月22日的高赞线报（6赞）确认学校暂停了CPT TAT处理。之后8月29日的多条线报进一步验证了这一状态，用户评价为\"彻底滑跪\"并\"已确认\"，表明暂停政策是确定的。整体信息指向一致，无明显矛盾或反转，当前该校CPT处于严重收紧/暂停阶段。",
+      "summaryUpdatedAt": "2026-09-08T22:20:39.665+00:00"
+    },
+    {
+      "id": "usa-universityofminnesota",
+      "nameEn": "University of Minnesota, Twin Cities",
+      "initialStatus": "review",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 2
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.003010000166135759
+      },
+      "latestReport": "2026-08-27T20:43:57.150466+00:00",
+      "reports": [
+        {
+          "id": "a9df5031-3302-4f45-9f53-bfd4cd4921a2",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-27T20:43:57.150466+00:00"
+        },
+        {
+          "id": "92420482-5b82-430b-82c4-8348d972cbec",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-27T14:57:29.510977+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "审查加强 / 全站更新说明",
+      "sourceChecked": "2026-08-18",
+      "summary": "明尼苏达大学双城分校CPT政策当前处于**暂停/收紧**状态。根据2026年8月27日的最新线报，该校CPT已实施强制性要求限制，同日有用户报告申请被拒。两条线报时间相同但细节不足，无法判断是否存在政策反转，建议关注后续更新以确认具体限制内容。",
+      "summaryUpdatedAt": "2026-09-08T22:23:35.979+00:00"
+    },
+    {
+      "id": "usa-universityofnorthcarolinaatchapelhill",
+      "nameEn": "University of North Carolina at Chapel Hill",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 1
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.000862367557983082
+      },
+      "latestReport": "2026-08-22T02:53:35.715592+00:00",
+      "reports": [
+        {
+          "id": "2e8d3715-eef4-41c7-b03a-06b64724e6d6",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-22T02:53:35.715592+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "根据最新的社区线报，北卡罗来纳大学教堂山分校（UNC Chapel Hill）的 CPT 政策目前处于**暂停状态**，截至 2026 年 8 月 22 日已经停止实施。由于现有数据仅包含一条线报且信息有限，暂无法判断是否存在政策反转或矛盾之处，建议持续关注后续更新以了解具体的停用原因和预期恢复时间。",
+      "summaryUpdatedAt": "2026-09-08T22:20:45.035+00:00"
+    },
+    {
+      "id": "usa-universityofnotredame",
+      "nameEn": "University of Notre Dame",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 1
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.005539087640777542
+      },
+      "latestReport": "2026-09-09T21:40:59.561867+00:00",
+      "reports": [
+        {
+          "id": "7e254bcc-0055-49ee-b245-fd5b9c78ddf3",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-09T21:40:59.561867+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "圣母大学（Notre Dame）CPT 政策自 2026 年 9 月 9 日起处于**暂停状态**，该校 ISSA 召开城镇大会宣布暂时停止 CPT 申请，原因是等待法律顾问办公室（General Counsel）的最终决议。目前仅有一条高赞线报确认此信息，后续跟帖均为感谢回复，暂未发现信息反转或矛盾。",
+      "summaryUpdatedAt": "2026-09-11T07:00:34.277+00:00"
+    },
+    {
+      "id": "usa-universityofpennsylvania",
+      "nameEn": "University of Pennsylvania",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 1,
+        "review": 2,
+        "suspend": 4
+      },
+      "weightedVotes": {
+        "normal": 0.0011475762418472703,
+        "review": 0.008231424673686712,
+        "suspend": 0.012985008002245524
+      },
+      "latestReport": "2026-09-12T09:26:48.775722+00:00",
+      "reports": [
+        {
+          "id": "6af64fc6-9ad3-406d-bc14-7b8df9ab26e8",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-12T09:26:48.775722+00:00"
+        },
+        {
+          "id": "1a5f4ba7-2af7-4a04-8ae3-d43de9f2a2d5",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-11T23:55:26.563871+00:00"
+        },
+        {
+          "id": "a4135e68-e10e-46f5-9876-cbd72667349d",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-02T06:26:54.683951+00:00"
+        },
+        {
+          "id": "895015a3-4ecc-44e8-85ae-cd970a8564dc",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-28T17:33:11.710519+00:00"
+        },
+        {
+          "id": "aefeca17-2cf8-4421-9738-4919f327a419",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-28T14:11:01.981265+00:00"
+        },
+        {
+          "id": "0d56579d-5064-47b5-8ced-5f1b35b5720f",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-08-27T03:10:16.358573+00:00"
+        },
+        {
+          "id": "4105b982-5d20-4220-b686-95a10656d77e",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-25T00:08:43.465505+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "宾夕法尼亚大学CPT政策自8月下旬以来处于**收紧状态**，8月28日开始暂停审批，9月11日虽然出现\"恢复\"信号但随即被社区质疑（9月12日有用户明确指出\"本质上相当于还是批不了\"），表明实际并未真正恢复。最新的明确信息（9月14日）指出申请必须满足\"课程内必修训练+企业签合作协议\"的双重条件，这是政策收紧的具体体现。",
+      "summaryUpdatedAt": "2026-09-14T07:00:19.716+00:00"
+    },
+    {
+      "id": "usa-universityofpittsburghpittsburghcampus",
+      "nameEn": "University of Pittsburgh",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 2,
+        "review": 1,
+        "suspend": 3
+      },
+      "weightedVotes": {
+        "normal": 0.005224915915354153,
+        "review": 0.002983074477189162,
+        "suspend": 0.014428808849200324
+      },
+      "latestReport": "2026-09-15T17:07:38.914419+00:00",
+      "reports": [
+        {
+          "id": "5b8339fb-c4e1-4c19-8ad6-bf9447a51c44",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-15T17:07:38.914419+00:00"
+        },
+        {
+          "id": "7a821293-115c-4542-9b3e-b99dc0f271e6",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-03T15:41:04.868796+00:00"
+        },
+        {
+          "id": "f23aed37-f886-4119-9612-26e1129f306d",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-02T15:17:54.82073+00:00"
+        },
+        {
+          "id": "34c894c3-5c32-4af3-9faf-e77130b4face",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-02T12:44:29.890956+00:00"
+        },
+        {
+          "id": "9b11d9c0-50a6-4317-b925-c0accd3c5494",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-01T23:30:20.969758+00:00"
+        },
+        {
+          "id": "021007fb-eda8-4ba8-80c8-dd48cda7adc0",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-30T03:57:30.065378+00:00"
+        }
+      ],
+      "evidence": "二手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18",
+      "summary": "匹兹堡大学CPT政策自2026年8月26日起实施**收紧审查**，而非完全暂停：OIS发布新公告明确了三类仍可申请的情况（项目必修、计学分的选修、博士学位论文需求），但审核标准更严格且措辞模糊，导致学生对实际可行性存在理解偏差。线报中存在\"暂停\"与\"有机会\"的表述矛盾，但高赞内容和最新反馈（9月15日）更准确地反映了这是**有限制的审查加强而非全面暂停**。",
+      "summaryUpdatedAt": "2026-09-16T07:00:27.067+00:00"
+    },
+    {
+      "id": "usa-universityofrochester",
+      "nameEn": "University of Rochester",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 2
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.003324143365331716
+      },
+      "latestReport": "2026-08-28T19:39:53.83784+00:00",
+      "reports": [
+        {
+          "id": "5be1b8f0-33a2-4e1e-affd-084fcd927110",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-28T19:39:53.83784+00:00"
+        },
+        {
+          "id": "d29326cf-23c7-4854-894c-65d865c5149a",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-28T16:10:09.00354+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "罗切斯特大学自2026年8月28日起暂停所有非毕业要求的CPT申请，已获CPT批准的学生不受影响，但新申请和新实习课程注册均被冻结。该决定出其不意地发生，连校内工作人员事先也未获通知，且已确认没有例外情况。两条线报信息一致，均指向全面暂停状态。",
+      "summaryUpdatedAt": "2026-09-08T22:24:08.384+00:00"
+    },
+    {
+      "id": "usa-universityofsoutherncalifornia",
+      "nameEn": "University of Southern California (USC)",
+      "initialStatus": "normal",
+      "status": "normal",
+      "basis": "community",
+      "votes": {
+        "normal": 3,
+        "review": 0,
+        "suspend": 5
+      },
+      "weightedVotes": {
+        "normal": 1.104768435333885,
+        "review": 0,
+        "suspend": 0.021464988664536118
+      },
+      "latestReport": "2026-10-31T17:57:06.895903+00:00",
+      "reports": [
+        {
+          "id": "e66b0cfd-c947-49ad-babb-cae59dae57c9",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-10-31T17:57:06.895903+00:00"
+        },
+        {
+          "id": "251e3387-4701-445c-a05f-91f33a68b173",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-10-14T03:11:41.696467+00:00"
+        },
+        {
+          "id": "d52182a3-9a9c-4d9f-ab89-bc97bddf84ca",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-11T21:47:17.070362+00:00"
+        },
+        {
+          "id": "c4cbd22a-322f-4ff3-a6d4-7073301137cf",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-11T16:24:05.718524+00:00"
+        },
+        {
+          "id": "0aa2cd4f-a375-41d8-8eed-570f78345f16",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-09T17:53:08.813416+00:00"
+        },
+        {
+          "id": "a44f773a-b18d-4325-b0b2-884e3b2f27ed",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-27T16:46:22.873341+00:00"
+        },
+        {
+          "id": "5e8dc461-79d1-416e-8e0b-9a2600fb3004",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-25T01:03:54.435835+00:00"
+        },
+        {
+          "id": "ec8829fa-40c7-40bd-b3cb-c19ecb8ae307",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-22T03:55:04.692957+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "USC的CPT政策目前处于**分学院差异化状态**。8月末开始全校暂停/收紧CPT申请，9月中旬后逐步恢复：Viterbi工程学院和Marshall商学院已恢复政策（要求课程必修才可申请），传媒学院于10月底恢复；但Dornsife文理学院在今年内暂无CPT政策更新。整个过程存在明显的政策反转——从统一收紧到分学院差异化恢复——信息更新不对称导致学生困惑。",
+      "summaryUpdatedAt": "2026-11-01T07:00:26.305+00:00"
+    },
+    {
+      "id": "usa-universityoftexasataustin",
+      "nameEn": "University of Texas at Austin",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 1,
+        "review": 0,
+        "suspend": 4
+      },
+      "weightedVotes": {
+        "normal": 0.001032530780880179,
+        "review": 0,
+        "suspend": 0.12080420142455657
+      },
+      "latestReport": "2026-10-08T05:38:25.888956+00:00",
+      "reports": [
+        {
+          "id": "8eb55d33-4bc1-4bf8-a0c1-8fde24dfe535",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-10-08T05:38:25.888956+00:00"
+        },
+        {
+          "id": "cce91db9-2d6c-40c4-98fb-dd076baa6fa4",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-25T19:15:40.171288+00:00"
+        },
+        {
+          "id": "b65cb6a2-bd76-44d4-a0ea-44eda05ad4d1",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-25T22:54:55.36415+00:00"
+        },
+        {
+          "id": "5b152877-e3b1-4fad-a97c-68bc9c4cd4a8",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-25T14:57:37.270992+00:00"
+        },
+        {
+          "id": "7adf8a9d-b9d0-472e-90ff-3adf17803738",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-23T22:32:28.791355+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "德克萨斯大学奥斯汀分校自8月24日起暂停CPT审批，当前状态持续收紧，批准率极低（截至10月仍\"啥都不给批\"）。信息一致性强，无明显反转，从8月中旬的\"无变化\"快速演变为月末暂停，之后保持严格状态至少持续到10月。该校属于明确收紧CPT政策的高风险学校。",
+      "summaryUpdatedAt": "2026-10-10T07:00:26.782+00:00"
+    },
+    {
+      "id": "usa-universityofutah",
+      "nameEn": "University of Utah",
+      "initialStatus": "normal",
+      "status": "normal",
+      "basis": "community",
+      "votes": {
+        "normal": 3,
+        "review": 0,
+        "suspend": 2
+      },
+      "weightedVotes": {
+        "normal": 0.11082437415645924,
+        "review": 0,
+        "suspend": 0.04734141783222146
+      },
+      "latestReport": "2026-10-01T07:02:41.739812+00:00",
+      "reports": [
+        {
+          "id": "68f56b96-d22d-4368-9003-6fa60e33c260",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-10-01T07:02:41.739812+00:00"
+        },
+        {
+          "id": "234121f8-de8f-4076-a7a8-cf6f57423d7a",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-10-01T07:00:55.25023+00:00"
+        },
+        {
+          "id": "15ab0dd2-388d-4c71-9975-a6cb5e8114c5",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-30T19:30:56.566136+00:00"
+        },
+        {
+          "id": "713cc28b-1246-4fe9-98b6-8750c1f6d065",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-09-22T04:45:49.468053+00:00"
+        },
+        {
+          "id": "8757956b-ce35-4810-a06b-b12fed9ee9ee",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-05T01:02:33.14688+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-22",
+      "summary": "犹他大学CPT政策在2026年9月初出现暂停，但随后CS系通过将实习改为博士项目必修课的方式恢复CPT审批，目前处于**无变化/正常发放**状态。9月30日至10月1日间出现政策反转，从\"不符合条件拒批\"变为\"实习必修照常发CPT\"，此后多条高赞线报确认CS系CPT已恢复正常流程，但对不想实习的学生如何处理仍存在不确定性。",
+      "summaryUpdatedAt": "2026-10-02T07:00:22.352+00:00"
+    },
+    {
+      "id": "usa-universityofvirginiamaincampus",
+      "nameEn": "University of Virginia",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 1
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.0008637869878912597
+      },
+      "latestReport": "2026-08-22T03:17:30.711438+00:00",
+      "reports": [
+        {
+          "id": "1b36570d-642a-4820-be98-c929834b0dea",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-22T03:17:30.711438+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "弗吉尼亚大学自2026年8月起对CPT政策进行了收紧，暂停了非必需CPT请求的授权。该政策变动较为明确，目前暂无信息矛盾或反转迹象。",
+      "summaryUpdatedAt": "2026-09-08T22:20:46.968+00:00"
+    },
+    {
+      "id": "usa-universityofwashington",
+      "nameEn": "University of Washington",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 1,
+        "suspend": 2
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0.0064962278929216076,
+        "suspend": 0.04256846060024625
+      },
+      "latestReport": "2026-09-30T04:00:54.193585+00:00",
+      "reports": [
+        {
+          "id": "a8238040-a725-4dc5-a6c0-e8f5a6465006",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-30T04:00:54.193585+00:00"
+        },
+        {
+          "id": "92afab7c-8f5c-446c-8ccc-04b271d83935",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-11T12:18:55.667587+00:00"
+        },
+        {
+          "id": "ac22772c-7376-49ed-8cfd-771e60bdc2f6",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-26T19:16:28.413232+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "华盛顿大学CPT政策自2026年8月26日起进入**暂停/收紧状态**，官方政策调整于9月2日正式公布。9月11日起部分项目开始推出解决方案，但截至9月30日仍有学生CPT申请被拒，表明政策调整尚未完全落地，各系执行标准存在差异。整体趋势从紧急暂停逐步向有条件恢复过渡，但现实执行仍存滞后。",
+      "summaryUpdatedAt": "2026-09-30T07:00:32.899+00:00"
+    },
+    {
+      "id": "usa-universityofwisconsinmadison",
+      "nameEn": "University of Wisconsin, Madison",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 1,
+        "suspend": 2
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0.001216944831645993,
+        "suspend": 0.007988266516876756
+      },
+      "latestReport": "2026-09-12T01:45:34.531359+00:00",
+      "reports": [
+        {
+          "id": "58c2201a-24bc-42ce-b73d-6a972680b844",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-12T01:45:34.531359+00:00"
+        },
+        {
+          "id": "0f802694-0c05-4632-a72d-8ec64b56ee5f",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-08-25T14:22:14.156807+00:00"
+        },
+        {
+          "id": "7ad595c3-6442-4440-8f71-eb3d26833977",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-24T18:34:43.206421+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "威斯康星大学麦迪逊分校自2026年8月24日起实施CPT政策重大收紧，国际学生服务部（ISS）仅批准学术项目明确要求的CPT，且必须是所有该项目学生的统一要求，该日期前已授权的CPT仍保留至原截止日期。社区认可度较高的线报确认这是实质性的暂停/收紧措施，而非无变化或政策反转。",
+      "summaryUpdatedAt": "2026-09-12T07:00:24.67+00:00"
+    },
+    {
+      "id": "usa-vanderbiltuniversity",
+      "nameEn": "Vanderbilt University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 1,
+        "suspend": 2
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0.005649359843913788,
+        "suspend": 0.012464573834629542
+      },
+      "latestReport": "2026-09-15T21:18:36.479217+00:00",
+      "reports": [
+        {
+          "id": "8df5d944-f56e-4629-997e-22490c416f23",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-15T21:18:36.479217+00:00"
+        },
+        {
+          "id": "86281516-0ec0-49aa-a134-e90d7d3b79b4",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-09-10T02:27:39.488398+00:00"
+        },
+        {
+          "id": "e6b753f2-59f4-484f-9f37-ef5e28aac2a3",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-01T15:35:50.935341+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "根据最新线报，范德堡大学已于9月15日正式暂停课程学分类CPT申请。从9月1日起学校开始收紧政策进行审查，期间曾在9月10日前后短暂通过少量申请（可能因提交时间早而沿用旧规则），但最终确认为政策调整阶段。目前该校CPT处于明确的暂停状态，建议申请者暂缓递交相关材料。",
+      "summaryUpdatedAt": "2026-09-16T07:00:29.796+00:00"
+    },
+    {
+      "id": "usa-villanovauniversity",
+      "nameEn": "Villanova University",
+      "initialStatus": "normal",
+      "status": "normal",
+      "basis": "initial",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0
+      },
+      "latestReport": null,
+      "reports": [],
+      "evidence": "二手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "id": "usa-wakeforestuniversitywfu",
+      "nameEn": "Wake Forest University",
+      "initialStatus": "normal",
+      "status": "normal",
+      "basis": "initial",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0
+      },
+      "latestReport": null,
+      "reports": [],
+      "evidence": "一手",
+      "scope": "无",
+      "sourceChecked": "2026-08-18"
+    },
+    {
+      "id": "usa-washingtonuniversityinstlouis",
+      "nameEn": "Washington University in St. Louis",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 2
+      },
+      "weightedVotes": {
+        "normal": 0,
+        "review": 0,
+        "suspend": 0.007456851626402434
+      },
+      "latestReport": "2026-09-11T01:40:28.494449+00:00",
+      "reports": [
+        {
+          "id": "b5fbfdfd-255a-4e82-ad84-46f97d03f36b",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-11T01:40:28.494449+00:00"
+        },
+        {
+          "id": "1a412681-26cc-4567-aed7-81a887df15cd",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-08-25T18:51:08.781812+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "Washington University in St. Louis 自2026年8月下旬起对CPT申请实施暂停审查，原因是SEVP于8月12日和24日发布新指导意见，要求CPT必须是既定课程的必需组成部分，且仅限于所有学位项目学生都必须完成的实践培训。目前该校CPT政策处于收紧阶段，尚未见到政策反转的迹象。",
+      "summaryUpdatedAt": "2026-09-11T07:00:21.724+00:00"
+    },
+    {
+      "id": "usa-yaleuniversity",
+      "nameEn": "Yale University",
+      "initialStatus": "normal",
+      "status": "suspend",
+      "basis": "community",
+      "votes": {
+        "normal": 1,
+        "review": 1,
+        "suspend": 1
+      },
+      "weightedVotes": {
+        "normal": 0.0017387751187439688,
+        "review": 0.0011379801980989106,
+        "suspend": 0.0033095506861384343
+      },
+      "latestReport": "2026-09-04T16:51:25.299061+00:00",
+      "reports": [
+        {
+          "id": "fc5dd154-17f9-404e-9da3-97fc894748fe",
+          "parent_id": null,
+          "color": "suspend",
+          "created_at": "2026-09-04T16:51:25.299061+00:00"
+        },
+        {
+          "id": "766c064d-f909-43f1-8d59-c7bdac9111f4",
+          "parent_id": null,
+          "color": "normal",
+          "created_at": "2026-08-29T04:51:29.786986+00:00"
+        },
+        {
+          "id": "a1b088f5-8bfe-4b3d-b60a-2c5296fba3b7",
+          "parent_id": null,
+          "color": "review",
+          "created_at": "2026-08-24T22:06:36.584733+00:00"
+        }
+      ],
+      "evidence": "一手",
+      "scope": "无",
+      "summary": "Yale University 的 CPT 政策目前处于**暂停状态**。根据 9 月 4 日的线报，CS 项目因 program structure update 已暂停 CPT 审批，而 8 月 29 日曾有批准记录，说明政策在近期发生了明显收紧。PhD 项目已确认暂停，MS 项目状态不明确，建议直接咨询 OISS 以获取最新信息。",
+      "summaryUpdatedAt": "2026-09-30T07:00:29.57+00:00"
+    }
+  ],
+  "uncovered": [
+    "usa-baylorcollegeofmedicinebcm",
+    "usa-icahnschoolofmedicineatmountsinai",
+    "usa-mayocliniccollegeofmedicineandscience",
+    "usa-rockefelleruniversity",
+    "usa-universityoftexasmdandersoncancercenter",
+    "usa-universityofcaliforniasanfrancisco",
+    "usa-universityofcoloradoanschutzmedicalcampus",
+    "usa-universityofmassachusetts",
+    "usa-universityoftexassouthwesternmedicalcenter"
+  ]
+}

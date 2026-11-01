@@ -8,6 +8,7 @@ import { configureMaterials } from '../src/lib/recommendations'
 import { ANNOUNCEMENTS_KEY } from './announcements'
 import { configureSchool, schoolsFor } from '../src/lib/programConfiguration'
 import { extended } from '../src/lib/customization'
+import { colorWaiting, selectWaiting } from '../src/lib/waiting'
 
 const ownerToken = 'isolated-account-owner-token-not-production-0001'
 const adminPassword = 'isolated-original-mode-password'
@@ -49,6 +50,33 @@ async function invite(base: Awaited<ReturnType<typeof active>>, operator: string
 }
 
 describe('account initialization and isolation', () => {
+  it('keeps waiting colors across account/share boundaries, excludes Offer-only fields and rejects invalid color saves atomically', async () => {
+    const b = await active(), account = await b.login(), admin = await b.mode(account), other = await b.mode(await b.login('test'))
+    const otherBefore = await (await call(b.handler, 'data', 'GET', undefined, other)).json()
+    let snapshot = await (await call(b.handler, 'data', 'GET', undefined, admin)).json()
+    snapshot.data.programs[0].stages.application.date = '2026-10-01'
+    snapshot.data.programs[0].stages.admission.offerDate = '2026-10-20'
+    snapshot.data = selectWaiting(snapshot.data, 'program-001', 'application')
+    expect((await call(b.handler, 'save', 'PUT', snapshot, admin)).status).toBe(200)
+    snapshot = await (await call(b.handler, 'data', 'GET', undefined, admin)).json()
+    const before = structuredClone(snapshot.data)
+    b.setNow(b.clock() + 120000)
+    snapshot.data = colorWaiting(snapshot.data, 'program-001', 'mint')
+    expect((await call(b.handler, 'save', 'PUT', snapshot, admin)).status).toBe(200)
+    const saved = await (await call(b.handler, 'data', 'GET', undefined, admin)).json()
+    expect(saved.data.updatedAt).toBe(before.updatedAt)
+    expect(saved.data.programs[0].updatedAt).toBe(before.programs[0].updatedAt)
+    expect(saved.data.programs[0].waiting).toEqual({ ...before.programs[0].waiting, color: 'mint' })
+    const share = await (await call(b.handler, 'share-data&publicUser=Kiana')).json()
+    expect(share.data.programs[0]).toMatchObject({ school: '—', nameZh: '—', waiting: { color: 'mint' } })
+    const offers = await (await call(b.handler, 'share-offers&publicUser=Kiana')).json()
+    for (const program of offers.data.programs) expect(program).not.toHaveProperty('waiting')
+    const malformed = structuredClone(saved); malformed.data.programs[0].waiting.color = '#ff0000'
+    expect((await call(b.handler, 'save', 'PUT', malformed, admin)).status).toBe(400)
+    expect(await (await call(b.handler, 'data', 'GET', undefined, admin)).json()).toEqual(saved)
+    expect((await call(b.handler, 'save', 'PUT', saved, account)).status).toBe(401)
+    expect(await (await call(b.handler, 'data', 'GET', undefined, other)).json()).toEqual(otherBefore)
+  })
   it('keeps selected cost amounts out of account/share responses and preserves legacy explicit visibility settings without rewriting archives', async () => {
     const b = await active(), account = await b.login(), admin = await b.mode(account)
     const read = await (await call(b.handler, 'data', 'GET', undefined, admin)).json()

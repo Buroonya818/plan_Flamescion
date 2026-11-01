@@ -118,7 +118,7 @@ test('five-language 320px preparation, equal filters, quotation and manual-only 
     const manual = page.getByRole('dialog')
     await expect(manual.locator('.manual-quotation cite')).toBeVisible()
     await expect(manual.locator('.author-footer')).toContainText('CarlosJoe')
-    expect(await manual.locator('.author-footer').evaluate(el => !!el.previousElementSibling?.id.includes('terms'))).toBe(true)
+    expect(await manual.locator('.author-footer').evaluate(el => !!el.previousElementSibling?.id.includes('links'))).toBe(true)
     expect(await manual.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
     if (locale === 'de') await page.screenshot({ path: 'test-results/phase23-manual-de-320.png' })
     await page.keyboard.press('Escape')

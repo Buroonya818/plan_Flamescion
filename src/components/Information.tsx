@@ -5,6 +5,12 @@ import { LanguageSelector, Localized } from '../lib/i18n'
 import { Modal } from './Modal'
 import { USER_MANUAL } from '../data/userManual'
 import { AuthorFooter } from './AuthorFooter'
+import { EXTRA_LINKS } from '../data/quickGuide'
+import { PETS } from '../pets/registry'
+
+function ManualExtras({ id }: { id: string }) {
+  return <Localized>{id === 'links' && <ul className="manual-extra-links">{EXTRA_LINKS.map(link => <li key={link.label}><strong>{link.label}</strong>{link.urls.map(url => <a key={url} href={url} target="_blank" rel="noopener noreferrer" data-verbatim>{url}</a>)}</li>)}</ul>}{id === 'copyright' && <ul className="manual-model-credits">{PETS.map(pet => <li key={pet.id}><strong>{pet.name}</strong>{pet.credits.map(credit => <p data-verbatim key={credit}>{credit}</p>)}</li>)}</ul>}</Localized>
+}
 
 const ManualContext = createContext<{ open: () => void; inline: number; register: () => () => void } | null>(null)
 
@@ -25,10 +31,10 @@ export function UserManualButton({ inline = false }: { inline?: boolean }) {
 export function UserManual({ onClose }: { onClose: () => void }) {
   return <Modal title="说明书" wide onClose={onClose}>
     <div className="information-body user-manual-body">
-      <p className="information-intro">这份说明书介绍查看、分享与日常功能；编辑管理操作请由存档所有者参阅独立说明。阅读不会修改存档或授予访问权限。</p>
+      <p className="information-intro">先看“一分钟上手”就能开始，后面是按需查阅的详细说明。编辑步骤仅供存档所有者使用；阅读不会修改存档或授予访问权限。</p>
       <nav className="guide-navigation" aria-label="说明书目录">{USER_MANUAL.map(section => <button type="button" className="button small" key={section.id} onClick={() => document.getElementById(`manual-${section.id}`)?.scrollIntoView({ block: 'start' })}>{section.title}</button>)}</nav>
       {USER_MANUAL.map(section => <section className="guide-section" id={`manual-${section.id}`} key={section.id} aria-labelledby={`manual-heading-${section.id}`}>
-        <h3 id={`manual-heading-${section.id}`}>{section.title}</h3>{section.id === 'start' && <blockquote className="manual-quotation"><p>当执拗的黑暗填满长夜的时候，它或许是在等待一颗划破自己的流星。</p><cite>——琪亚娜·卡斯兰娜</cite></blockquote>}<ul>{section.paragraphs.map(text => <li key={text}>{text}</li>)}</ul>
+        <h3 id={`manual-heading-${section.id}`}>{section.title}</h3><ul>{section.paragraphs.map(text => <li key={text}>{text}</li>)}</ul>{section.id === 'start' && <blockquote className="manual-quotation"><p>当执拗的黑暗填满长夜的时候，它或许是在等待一颗划破自己的流星。</p><cite>——琪亚娜·卡斯兰娜</cite></blockquote>}<ManualExtras id={section.id} />
       </section>)}
       <AuthorFooter />
     </div>
@@ -42,7 +48,7 @@ export function AdminGuide({ onClose }: { onClose: () => void }) {
       <p className="information-intro">本说明为只读帮助，不会修改进度或配置。涉及替换、清空或删除时请先导出备份。</p>
       <nav className="guide-navigation" aria-label="使用说明目录">{ADMIN_GUIDE.map(section => <button className="button small" key={section.id} onClick={() => document.getElementById(`guide-${section.id}`)?.scrollIntoView({ block: 'start' })}>{section.title}</button>)}</nav>
       {ADMIN_GUIDE.map(section => <section className="guide-section" id={`guide-${section.id}`} key={section.id} aria-labelledby={`guide-heading-${section.id}`}>
-        <h3 id={`guide-heading-${section.id}`}>{section.title}</h3><ul>{section.paragraphs.map(text => <li key={text}>{text}</li>)}</ul>
+        <h3 id={`guide-heading-${section.id}`}>{section.title}</h3><ul>{section.paragraphs.map(text => <li key={text}>{text}</li>)}</ul><ManualExtras id={section.id} />
       </section>)}
     </div>
     <div className="modal-footer"><span /><button className="button" onClick={onClose}>关闭</button></div>
