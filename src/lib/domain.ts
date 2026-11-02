@@ -41,7 +41,7 @@ const bottomRank = (program: Program) => program.stages.admission.status === '�
 // 等权状态放在同一档；未设置永远为 0。与待办结束判定、最远阶段判定互相独立。
 export const STATUS_RANKS: Record<StageKey, readonly (readonly string[])[]> = {
   ps: [['材料未准备'], ['材料欠缺'], ['材料已备全']],
-  application: [['未开始'], ['填表完成'], ['已递交']],
+  application: [['未开始'], ['部分填表'], ['填表完成'], ['已递交']],
   fee: [['待缴费'], ['已缴费']],
   recommendation: [['未开始'], ['计划推荐人中'], ['部分提交'], ['不需要·需二次确认'], ['全部提交']],
   admission: [['拒信'], ['等待中'], ['补充材料'], ['笔试', '面试'], ['WL'], ['Offer']],
@@ -125,7 +125,7 @@ export function updateProgress(data: AppData, id: string, stage: StageKey, progr
     if (program.id !== id) return program
     const stages = { ...program.stages, [stage]: structuredClone(progress) }
     if (stage === 'fee' && progress.status === '已缴费' && program.stages.fee.status !== '已缴费') {
-      if ([null, '未开始', '填表完成'].includes(stages.application.status)) stages.application = { ...stages.application, status: '已递交' }
+      if ([null, '未开始', '部分填表', '填表完成'].includes(stages.application.status)) stages.application = { ...stages.application, status: '已递交' }
       if (stages.admission.status === null) stages.admission = { ...stages.admission, status: '等待中' }
     }
     return settleWaiting({ ...program, updatedAt, stages }, program)
@@ -198,6 +198,7 @@ export function progressError(stage: StageKey, progress: Progress, customization
   if (stage !== 'recommendation' && stage !== 'ps' && progress.missing.length > 0) return '该环节不支持缺少项目。'
   if (progress.recommenders !== undefined) {
     if (stage !== 'recommendation' || !Array.isArray(progress.recommenders) || progress.recommenders.length > 50 || progress.recommenders.some(r => !r || typeof r.name !== 'string' || !r.name.trim() || r.name !== r.name.trim() || r.name.length > 60 || typeof r.communicated !== 'boolean' || typeof r.submitted !== 'boolean') || new Set(progress.recommenders.map(r => r.name)).size !== progress.recommenders.length) return '推荐人信息无效，名称需唯一且为1–60字，最多50人。'
+    if (progress.recommenders.some(r => r.pending !== undefined && typeof r.pending !== 'boolean' || r.pending === true && r.submitted || r.emailDate !== undefined && (typeof r.emailDate !== 'string' || r.emailDate !== '' && !isDate(r.emailDate)))) return '推荐人提交状态或邮件日期无效。'
   }
   if (progress.materialFees !== undefined) {
     if (stage !== 'ps' || !Array.isArray(progress.materialFees) || progress.materialFees.length > 50 || new Set(progress.materialFees.map(f => f?.id)).size !== progress.materialFees.length) return '材料费用列表无效，最多50笔。'
@@ -256,7 +257,7 @@ export function parseBackup(input: unknown, publicProjection = false, hiddenMone
       const progress = { status: key === 'ps' ? materialStatus(value.status as string | null) : key === 'application' ? applicationStatus(value.status as string | null) : value.status, date: value.date, note: value.note, missing: [...value.missing], money, ...(key === 'admission' ? { offerDate: value.offerDate === undefined ? '' : value.offerDate } : value.offerDate === undefined ? {} : { offerDate: value.offerDate }) } as Progress
       if (value.recommenders !== undefined) {
         if (!Array.isArray(value.recommenders) || value.recommenders.some(r => !isObject(r))) throw new Error('推荐人信息无效，名称需唯一且为1–60字，最多50人。')
-        progress.recommenders = value.recommenders.map(r => ({ name: r.name, communicated: r.communicated, submitted: r.submitted })) as Progress['recommenders']
+        progress.recommenders = value.recommenders.map(r => ({ name: r.name, communicated: r.communicated, submitted: r.submitted, ...(r.pending !== undefined ? { pending: r.pending } : {}), ...(r.emailDate !== undefined ? { emailDate: r.emailDate } : {}) })) as Progress['recommenders']
       }
       if (value.materialFees !== undefined) {
         if (!Array.isArray(value.materialFees) || value.materialFees.some(f => !isObject(f) || !isObject(f.money))) throw new Error('材料费用列表无效，最多50笔。')

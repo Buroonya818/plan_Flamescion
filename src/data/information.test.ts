@@ -16,7 +16,7 @@ describe('administrator guide and release metadata', () => {
     expect(RELEASE_NOTES[0].status).toBe(APP_VERSION.includes('-') ? 'testing' : 'accepted')
   })
   it('keeps platform administration and consent internals out of public release notes', () => {
-    expect(JSON.stringify(RELEASE_NOTES)).not.toMatch(/大管理员|平台管理|operator-|动态验证码|六位|60秒/)
+    expect(JSON.stringify(RELEASE_NOTES)).not.toMatch(/大管理员|平台管理|operator-|动态验证码|六位|60秒|账号备注|备注查询/)
   })
   it('records unique versions, real dates, review states and feature changes', () => {
     expect(new Set(RELEASE_NOTES.map(r => r.version)).size).toBe(RELEASE_NOTES.length)
@@ -36,8 +36,8 @@ describe('administrator guide and release metadata', () => {
       expect(messages[text].every(v => v.length > 0 && v !== text), text).toBe(true)
     }
   })
-  it.each([['zh-CN', '录取模式'], ['zh-TW', '錄取模式'], ['en', 'Admission view'], ['ja', '合格モード'], ['de', 'Zulassungsansicht']] as const)('renames the presentation in %s', (locale, name) => {
-    setLocale(locale)
+  it.each([['zh-CN', '录取模式'], ['zh-TW', '錄取模式'], ['en', 'Admission view'], ['ja', '合格モード'], ['de', 'Zulassungsansicht']] as const)('renames the presentation in %s', async (locale, name) => {
+    await setLocale(locale)
     expect(tr('录取模式')).toBe(name)
   })
 })

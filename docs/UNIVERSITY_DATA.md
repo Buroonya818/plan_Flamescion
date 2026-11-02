@@ -1,6 +1,6 @@
 # 院校知识库：来源、身份与更新口径
 
-> 2.2.0 数据说明。本次本地库仍 **258 所院校**；本轮只更新CPT为cptmap社区加权快照，不改排名、身份或收录边界。最终验证／发布状态以 `STATE.md`／`ACCEPTANCE.md` 为准。
+> 2.3.0 数据说明。本地库仍 **258 所院校**，排名、身份和收录边界不变；CPT改为cptmap社区每日自动缓存，保留注明日期的内置回退。最终验证／发布状态以 `STATE.md`／`ACCEPTANCE.md` 为准。
 
 ## 收录范围与快照
 
@@ -48,7 +48,16 @@ CSRankings 默认起止年均包含端点，因此本次是 2016–2026，而不
 - Xiamen、Technion与Kean未在可选目录中，使用独立只读reference对象。`prepare-overseas-reference-facts.mjs`只从原五榜完整归档提取，校验各源1504／3146／1000／2250／675行及SHA；事实存`university-reference-facts.json`。Xiamen为=303／=224／176／101–150／138；Technion为334／326–350／=394／101–150／40（QS／THE／USNewsGlobal／ARWU／CS）。Kean未在五榜快照中收录，五NA不代表不存在或排名差。
 - 258个稳定ID使用257个唯一Wikidata实体；Birmingham Dubai未找到独立实体，以[官方Dubai校区页](https://www.birmingham.ac.uk/dubai)及Dubai International Academic City地址显式审核，保存identitySource，不借用英国母校QID。其余新校区以独立实体的名称／国家／官方域名核对；身份页面仅用于非CPT身份资料。
 
-## CPT政策参考（2.2.0：cptmap社区加权快照）
+## CPT政策参考（2.3.0：每日自动缓存）
+
+- 用户指定**每24小时1次**，新`netlify/functions/cpt-refresh.ts`按UTC每日00:00执行，23小时防重复、120秒CAS锁；共享缓存独立于申请档案。48小时过期或本次失败即提示旧数据，失败不清空上次成功记录／采集时间，损坏存储不自动覆盖。
+- `server/cptSource.ts`只GET固定`https://cptmap.com/`与它当前公开的Supabase接口`cpt_posts`／`cpt_summaries`。只词法解析DATA字面量，不执行来源JS／追踪，不请求校网，不向来源发送学校搜索或申请资料。每请求8秒／2MB限制，重定向失败停止，来源规则变动／已审66身份缺失／坏日期拒绝更新；公开anon配置仅内存使用，不保存或下发给浏览器。
+- 沿用下方社区算法：最新1000窗口、顶层有效状态票、7天半衰期、平票更严重，无票用初始状态，AI总结独立不计票；AI接口失败不阻断有效状态更新。只覆盖既有66显式身份，不自动模糊合并、不把9未覆盖当normal、不变更任何排名。
+- 知识库打开后只请求本站只读`cpt-reference`共享缓存；初次加载不依赖CPT网络，慢或失败时仍可浏览内置资料。本机5分钟缓存／在途去重，显示最近成功时间与过期／失败。未覆盖不等于无变化；原DATA证据日期与社区线报日期分开，仍非官方政策核验。
+- 原内置快照仍为2026-11-01、66映射normal9／review1／suspend56；2026-11-02T10:50:48.960Z真实只读采集干跑再次获得相同比例，Princeton suspend。该干跑未写生产缓存或保存上游配置，线上实际时间以公共缓存响应为准。
+- CPT下侧声明：**仅为学子反馈，仅供参考，实际操作详见各校官网，本站对结果概不负责。** UI不再贴学校政策链接。离线副本不联网更新；没有承诺实时、全校适用或CPT／签证／法律资格保证。
+
+### 历史与内置回退：2.2.0社区快照
 
 - **当前源**：[美国大学CPT政策追踪地图](https://cptmap.com/)，开发者“下辈子再也不抽签”。只GET首页公开数据和其公开Supabase REST（`cpt_posts`、`cpt_summaries`）；本轮不访问院校官网，不执行第三方JavaScript、广告或追踪，不POST／PATCH／DELETE。网页公开anon key只在内存使用，既不记录，也不加入Git、dist或浏览器配置。
 - 采集时刻 **2026-11-01T09:02:02.565Z**，335初始学校、来源页面最近1000条窗口实际593条线报。严格沿用来源页面窗口而非擅自改为全历史；`window.contentRange`记录接口数量范围。75USA中66一一显式匹配、9未覆盖；名称映射为`scripts/data/university-cpt-mapping.json`，Purdue／Stony Brook显式别名，系统／校区／医学院不串校。

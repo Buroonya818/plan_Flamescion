@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 import type { BrowserContext, Page } from '@playwright/test'
+import { baselineCpt } from '../server/cptCache'
+import { returningVisitor } from '../scripts/playwright-storage'
 
 // Isolated test-only inputs; no default production passwords or source archives.
 const OWNER = 'isolated-account-owner-token-not-production-0001'
@@ -49,6 +51,166 @@ test('owner setup binds Kiana, test changes remain independent and switching cle
   expect((await (await page.request.get('/api/cloud?action=data')).json()).data).toEqual(before.data)
   await expect(page.locator('tbody')).not.toContainText('test独立备注')
   await page.screenshot({ path: 'account-test-results/kiana-workspace.png' })
+})
+
+test('platform account cards are dense, searchable by private note, and notes never enter ordinary profiles or archives', async ({ page }) => {
+  await setup(page); await login(page, 'admin')
+  const cards = page.locator('.account-user-list > .account-user-row')
+  await expect(cards).toHaveCount(2)
+  const first = await cards.first().boundingBox(), second = await cards.nth(1).boundingBox()
+  expect(Math.abs(first!.y - second!.y)).toBeLessThan(2)
+  expect(second!.x).toBeGreaterThan(first!.x)
+  await cards.first().getByRole('button', { name: '账号备注', exact: true }).click()
+  const modal = page.getByRole('dialog', { name: '账号备注', exact: true })
+  await modal.getByLabel('账号备注', { exact: true }).fill('内部备注 student-alpha')
+  await modal.getByRole('button', { name: '保存', exact: true }).click(); await expect(modal).toHaveCount(0)
+  await page.getByLabel('搜索用户名或备注', { exact: true }).fill('STUDENT-ALPHA')
+  await expect(cards).toHaveCount(1); await expect(cards).toContainText('Kiana')
+  await page.getByLabel('搜索用户名或备注', { exact: true }).fill('TEST')
+  await expect(cards).toHaveCount(1); await expect(cards).not.toContainText('student-alpha')
+  await page.getByLabel('搜索用户名或备注', { exact: true }).fill('')
+  await page.reload(); await expect(cards.first()).toContainText('内部备注 student-alpha')
+  await page.setViewportSize({ width: 320, height: 740 })
+  expect(await page.locator('.account-console').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+  await cards.first().getByRole('button', { name: '账号备注', exact: true }).click()
+  await modal.getByLabel('账号备注', { exact: true }).fill('cancelled-note')
+  await modal.getByRole('button', { name: '取消', exact: true }).click()
+  await expect(cards.first()).toContainText('内部备注 student-alpha')
+  await page.getByRole('button', { name: '退出账号', exact: true }).click(); await login(page)
+  const status = await (await page.request.get('/api/cloud?action=account-status')).text()
+  expect(status).not.toContain('operatorNote'); expect(status).not.toContain('student-alpha')
+  expect((await page.request.get('/api/cloud?action=operator-users')).status()).toBe(403)
+  await page.setViewportSize({ width: 1440, height: 900 }); await admin(page)
+  const snapshot = await (await page.request.get('/api/cloud?action=data')).text()
+  expect(snapshot).not.toContain('operatorNote'); expect(snapshot).not.toContain('student-alpha')
+})
+
+test('news submissions stay private until platform review; edited publication lights a red dot and renders text without HTML or identity', async ({ page }) => {
+  await setup(page); await login(page); await admin(page)
+  const before = await (await page.request.get('/api/cloud?action=data')).json()
+  const knowledge = page.getByRole('button', { name: '院校知识库', exact: true })
+  expect(await knowledge.evaluate(el => el.nextElementSibling?.textContent)).toBe('启航地图')
+  await page.getByRole('button', { name: '最新动向', exact: true }).click()
+  let dialog = page.getByRole('dialog', { name: '最新动向', exact: true })
+  await dialog.getByRole('checkbox', { name: 'USA · 美国', exact: true }).check()
+  await dialog.getByRole('checkbox', { name: 'GBR · 英国', exact: true }).check()
+  await dialog.getByLabel('动向倾向', { exact: true }).selectOption('positive')
+  await dialog.getByLabel('动向正文', { exact: true }).fill('尚未公开的学生投稿')
+  await dialog.getByRole('button', { name: '提交审核', exact: true }).click()
+  await expect(page.getByRole('status')).toContainText('投稿已送审')
+  expect(await (await page.request.get('/api/cloud?action=news')).json()).toEqual({ articles: [] })
+  await dialog.locator('.modal-heading .icon-button').click()
+  await page.getByRole('button', { name: '退出账号', exact: true }).click(); await login(page, 'admin')
+  const manager = page.locator('.news-manager')
+  await expect(manager.locator('.news-article')).toHaveCount(1); await expect(manager).toContainText('Kiana')
+  await manager.getByRole('button', { name: '编辑与审核', exact: true }).click()
+  dialog = page.getByRole('dialog', { name: '编辑与审核', exact: true })
+  await dialog.getByLabel('动向正文', { exact: true }).fill('管理员审核后的正文 <img onerror="window.badNews=true">')
+  await dialog.getByLabel('动向倾向', { exact: true }).selectOption('negative')
+  await dialog.getByRole('button', { name: '确认发布', exact: true }).click(); await expect(dialog).toHaveCount(0)
+  await page.getByRole('button', { name: '退出账号', exact: true }).click(); await login(page); await admin(page)
+  const button = page.getByRole('button', { name: /^最新动向/ })
+  await expect(button.locator('.news-dot')).toBeVisible()
+  await button.click(); dialog = page.getByRole('dialog', { name: '最新动向', exact: true })
+  await expect(dialog.locator('.news-article')).toContainText('管理员审核后的正文')
+  await expect(dialog.locator('.news-article')).toContainText('<img onerror=')
+  await expect(dialog.locator('.news-article img')).toHaveCount(0)
+  await expect(dialog.locator('.news-article')).not.toContainText('Kiana')
+  await expect(button.locator('.news-dot')).toHaveCount(0)
+  expect(await page.evaluate(() => (window as any).badNews)).toBeUndefined()
+  await dialog.locator('.modal-heading .icon-button').click()
+  expect((await (await page.request.get('/api/cloud?action=data')).json()).data).toEqual(before.data)
+  await page.reload(); await admin(page); await expect(button.locator('.news-dot')).toHaveCount(0)
+})
+
+test('news moderation preserves drafts on CAS conflict, supports rejection and confirmed deletion, and fits 320px in five languages', async ({ page }) => {
+  await setup(page); await login(page, 'admin')
+  const manager = page.locator('.news-manager')
+  await manager.getByRole('button', { name: '新增动向', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: '编辑与审核', exact: true })
+  await dialog.getByRole('checkbox', { name: 'QAT · 卡塔尔', exact: true }).check()
+  await dialog.getByLabel('动向正文', { exact: true }).fill('保留草稿 draft')
+  const latest = await (await page.request.get('/api/cloud?action=operator-news')).json()
+  expect((await page.request.post('/api/cloud?action=operator-news-save', { headers: { origin: new URL(page.url()).origin }, data: { revision: latest.revision, countries: ['USA'], sentiment: 'neutral', content: '并发新动向', state: 'pending' } })).status()).toBe(200)
+  await dialog.getByRole('button', { name: '确认发布', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('列表已变化')
+  await expect(dialog.getByLabel('动向正文', { exact: true })).toHaveValue('保留草稿 draft')
+  await dialog.getByRole('button', { name: '刷新动向', exact: true }).click()
+  await expect(page.getByRole('alert')).toHaveCount(0)
+  await dialog.getByRole('button', { name: '拒绝投稿', exact: true }).click(); await expect(dialog).toHaveCount(0)
+  await manager.getByLabel('审核状态', { exact: true }).selectOption('rejected')
+  await expect(manager.locator('.news-article')).toHaveCount(1)
+  expect(await (await page.request.get('/api/cloud?action=news')).json()).toEqual({ articles: [] })
+  await page.setViewportSize({ width: 320, height: 740 })
+  for (const locale of ['zh-CN', 'zh-TW', 'en', 'ja', 'de']) {
+    await page.getByLabel('Language / 语言').selectOption(locale)
+    await manager.locator('.news-article .button').first().click()
+    const modal = page.getByRole('dialog'), fields = modal.locator('.news-fields')
+    await expect(fields.getByRole('checkbox')).toHaveCount(26)
+    await expect(fields.locator('textarea')).toHaveValue('保留草稿 draft')
+    expect(await modal.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+    for (const control of await modal.locator('input, select, textarea, button').all()) {
+      const box = await control.boundingBox(), bounds = await modal.boundingBox()
+      expect(box!.x).toBeGreaterThanOrEqual(bounds!.x - 1); expect(box!.x + box!.width).toBeLessThanOrEqual(bounds!.x + bounds!.width + 1)
+    }
+    if (locale === 'de') { expect(await fields.textContent()).not.toMatch(/涉及国家|动向倾向|动向正文/); await modal.screenshot({ path: 'account-test-results/phase28-news-review-de-320.png' }) }
+    await modal.locator('.news-editor-actions .button').first().click()
+  }
+  await page.getByLabel('Language / 语言').selectOption('zh-CN')
+  page.once('dialog', d => d.dismiss())
+  await manager.getByRole('button', { name: '删除动向', exact: true }).click(); await expect(manager.locator('.news-article')).toHaveCount(1)
+  page.once('dialog', d => d.accept())
+  await manager.getByRole('button', { name: '删除动向', exact: true }).click(); await expect(manager.locator('.news-article')).toHaveCount(0)
+})
+
+test('CPT cache is requested only after opening knowledge, updates reference without blocking browsing or sending application data', async ({ page }) => {
+  await setup(page); await login(page); await admin(page)
+  const before = await (await page.request.get('/api/cloud?action=data')).json(), cptRequests: string[] = []
+  let release!: () => void
+  const gate = new Promise<void>(r => { release = r })
+  const feed = baselineCpt(), date = new Date().toISOString()
+  feed.collectedAt = feed.attemptedAt = date; feed.stale = false
+  feed.records = feed.records.map(r => r.nameEn === 'Princeton University' ? { ...r, status: 'normal', votes: { normal: 1, review: 0, suspend: 0 } } : r)
+  await page.route('**/api/cloud?action=cpt-reference', async route => {
+    cptRequests.push(route.request().url()); expect(route.request().method()).toBe('GET'); expect(route.request().postData()).toBeNull()
+    await gate; await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ feed }) })
+  })
+  expect(cptRequests).toEqual([])
+  await page.getByRole('button', { name: '院校知识库', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: '院校知识库', exact: true })
+  await dialog.getByRole('searchbox').fill('Princeton')
+  await expect(dialog.locator('.cpt-status')).toHaveText('暂停收紧')
+  await expect(dialog.locator('.cpt-freshness')).toContainText('仍可浏览')
+  release()
+  await expect(dialog.locator('.cpt-status')).toHaveText('无变化')
+  await expect(dialog.locator('.cpt-freshness')).toContainText(date)
+  await expect(dialog.locator('.cpt-disclaimer')).toHaveText('仅为学子反馈，仅供参考，实际操作详见各校官网，本站对结果概不负责。')
+  expect(cptRequests).toHaveLength(1); expect(cptRequests[0]).not.toContain('Kiana')
+  await dialog.locator('.modal-heading .icon-button').click()
+  await page.getByRole('button', { name: '院校知识库', exact: true }).click()
+  await dialog.getByRole('searchbox').fill('Princeton'); await expect(dialog.locator('.cpt-status')).toHaveText('无变化')
+  expect(cptRequests).toHaveLength(1) // browser reference cache; no repeated upstream/config requests
+  await dialog.locator('.modal-heading .icon-button').click()
+  expect((await (await page.request.get('/api/cloud?action=data')).json()).data).toEqual(before.data)
+})
+
+test('CPT failed refresh keeps reference and explicit freshness, and an unavailable cache keeps the bundled snapshot usable', async ({ page }) => {
+  await setup(page); await login(page); await admin(page)
+  const feed = baselineCpt(); feed.refreshFailed = true; feed.stale = true
+  let fail = true
+  await page.route('**/api/cloud?action=cpt-reference', route => fail ? route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"unavailable"}' }) : route.fulfill({ contentType: 'application/json', body: JSON.stringify({ feed }) }))
+  await page.getByRole('button', { name: '院校知识库', exact: true }).click()
+  const dialog = page.getByRole('dialog', { name: '院校知识库', exact: true })
+  await dialog.getByRole('searchbox').fill('Princeton')
+  await expect(dialog.locator('.cpt-freshness')).toContainText('继续显示上次参考')
+  await expect(dialog.locator('.cpt-status')).toHaveText('暂停收紧')
+  await dialog.locator('.modal-heading .icon-button').click(); fail = false
+  await page.getByRole('button', { name: '院校知识库', exact: true }).click()
+  await dialog.getByRole('searchbox').fill('Princeton')
+  await expect(dialog.locator('.cpt-freshness')).toContainText('缓存已过期或最近更新失败')
+  await expect(dialog.locator('.cpt-status')).toHaveText('暂停收紧')
+  await expect(dialog.locator('.university-cpt a')).toHaveCount(1)
+  await expect(dialog.locator('.university-cpt a')).toHaveAttribute('href', 'https://cptmap.com/')
 })
 
 test('public manual sits immediately right of sharing when signed in and survives account, mode and share entry changes without writes', async ({ page }) => {
@@ -228,7 +390,7 @@ test('four sensitive settings persist independently per account and sharing revo
   const status = await (await page.request.get('/api/cloud?action=status')).json()
   expect(status.hiddenFields).toEqual(['school', 'priority', 'money', 'notes', 'preparation'])
   expect((await (await page.request.get('/api/cloud?action=data')).json()).data).toEqual(before.data)
-  const visitorContext = await browser.newContext({ extraHTTPHeaders: { 'x-flamescion-test-id': info.testId } })
+  const visitorContext = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5176'), extraHTTPHeaders: { 'x-flamescion-test-id': info.testId } })
   try {
     const visitor = await visitorContext.newPage(); await visitor.goto('/?view=Kiana')
     await visitor.getByRole('button', { name: '详细模式', exact: false }).click()
@@ -284,7 +446,7 @@ test('cost privacy hides server amounts and mobile details, viewing unlock resto
   await expect(page.locator('.expense-totals')).toContainText('282 CNY')
   await setViewingPassword(page)
   const before = await (await page.request.get('/api/cloud?action=data')).json()
-  const context = await browser.newContext({ viewport: { width: 320, height: 900 }, extraHTTPHeaders: { 'x-flamescion-test-id': info.testId } })
+  const context = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5176'), viewport: { width: 320, height: 900 }, extraHTTPHeaders: { 'x-flamescion-test-id': info.testId } })
   try {
     const visitor = await context.newPage(); await visitor.goto('/?view=Kiana')
     await visitor.getByRole('button', { name: '详细模式', exact: false }).click()
@@ -323,7 +485,7 @@ test('new sharing link provides only two read-only modes without account login a
   expect((await page.request.put('/api/cloud?action=save', { data: before, headers: { origin: 'http://127.0.0.1:5176' } })).status()).toBe(200)
   const link = await page.getByRole('link', { name: '只读分享', exact: true }).getAttribute('href')
   expect(link).toBe('?view=Kiana')
-  const context = await browser.newContext({ extraHTTPHeaders: { 'x-flamescion-test-id': info.testId } })
+  const context = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5176'), extraHTTPHeaders: { 'x-flamescion-test-id': info.testId } })
   try {
     const visitor = await context.newPage(); await visitor.goto(`/${link}`)
     await expect(visitor.locator('.mode-card')).toHaveCount(2)
@@ -413,7 +575,7 @@ test('platform is read only until user consent, renewal revokes edit and expiry 
   await page.getByRole('button', { name: '动态验证码', exact: true }).click()
   await expect(page.locator('.dynamic-code strong')).toHaveText(/^\d{6}$/)
   const code = await page.locator('.dynamic-code strong').innerText()
-  const context = await browser.newContext()
+  const context = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5176') })
   try {
     const operator = await otherDevice(context, info.testId)
     await login(operator, 'admin')
@@ -422,9 +584,18 @@ test('platform is read only until user consent, renewal revokes edit and expiry 
     await expect(operator.getByRole('button', { name: '编辑院校与配置', exact: true })).toHaveCount(0)
     await operator.getByLabel('用户动态验证码', { exact: true }).fill(code)
     const authorization = operator.waitForResponse(r => r.url().includes('action=operator-authorize') && r.request().method() === 'POST')
+    const requestedAt = Date.now()
     await operator.getByRole('button', { name: '验证临时授权', exact: true }).click()
     const grant = await (await authorization).json()
-    expect(grant.expires - grant.serverNow).toBe(15 * 60_000)
+    const receivedAt = Date.now()
+    // The server stamps expiry at issuance and serverNow after its CAS write, so real I/O may consume milliseconds.
+    // Bound issuance to this actual request window; mocked-clock unit tests still enforce the exact 15-minute cutoff.
+    expect(Number.isSafeInteger(grant.expires)).toBe(true)
+    expect(grant.serverNow).toBeGreaterThanOrEqual(requestedAt)
+    expect(grant.serverNow).toBeLessThanOrEqual(receivedAt)
+    expect(grant.expires).toBeGreaterThanOrEqual(requestedAt + 15 * 60_000)
+    expect(grant.expires).toBeLessThanOrEqual(receivedAt + 15 * 60_000)
+    expect(grant.expires - grant.serverNow).toBeLessThanOrEqual(15 * 60_000)
     await expect(operator.getByRole('button', { name: '编辑院校与配置', exact: true })).toBeVisible()
     await operator.getByTestId('row-program-001').getByRole('button', { name: /^材料进度/ }).click()
     await operator.getByRole('dialog').getByLabel('备注', { exact: false }).fill('已授权保存的备注')
@@ -477,7 +648,7 @@ test('client code countdown expires without persisting its plaintext', async ({ 
 
 test('deleting an explicitly confirmed user invalidates existing sessions without deleting another account', async ({ page, browser }, info) => {
   await setup(page); await login(page); await admin(page)
-  const context = await browser.newContext()
+  const context = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5176') })
   try {
     const operator = await otherDevice(context, info.testId); await login(operator, 'admin')
     operator.on('dialog', dialog => dialog.accept(dialog.type() === 'prompt' ? 'Kiana' : undefined))
@@ -504,7 +675,7 @@ test('feedback preserves a failed draft and admin sees the authenticated sender 
   await dialog.getByRole('button', { name: '发送反馈', exact: true }).click()
   await expect(dialog.getByRole('status')).toContainText('反馈已发送')
   await dialog.getByRole('button', { name: '关闭', exact: true }).click()
-  const context = await browser.newContext()
+  const context = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5176') })
   try {
     const operator = await otherDevice(context, info.testId); await login(operator, 'admin')
     await expect(operator.locator('.feedback-message')).toContainText('Kiana')
@@ -548,7 +719,7 @@ test('announcements reach account, login and share visitors, defer editors, reme
   const before = await (await page.request.get('/api/cloud?action=data')).json()
   await page.getByTestId('row-program-001').getByRole('button', { name: /^材料进度/ }).click()
   await page.getByRole('dialog').getByLabel('备注', { exact: false }).fill('公告不得打断的未保存草稿')
-  const operatorContext = await browser.newContext(), visitorContext = await browser.newContext()
+  const operatorContext = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5176') }), visitorContext = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5176') })
   try {
     const operator = await otherDevice(operatorContext, info.testId); await login(operator, 'admin')
     const visitor = await otherDevice(visitorContext, info.testId)
@@ -633,7 +804,7 @@ test('announcement failures preserve drafts, five-language controls fit 320px an
 
 test('announcement timer polling recovers network failures, synchronizes same-identity tabs and leaves the offline archive network-free', async ({ page, browser }, info) => {
   await setup(page); await login(page, 'admin')
-  const context = await browser.newContext({ extraHTTPHeaders: { 'x-flamescion-test-id': info.testId } })
+  const context = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5176'), extraHTTPHeaders: { 'x-flamescion-test-id': info.testId } })
   try {
     const visitor = await otherDevice(context, info.testId)
     await visitor.clock.install()
@@ -766,6 +937,8 @@ test('first-step welcome is immediate, remains pending after deferral, and retur
   await page.setViewportSize({ width: 320, height: 1000 })
   for (const [locale, title] of [['zh-CN', '你就是自己档案的管理员'], ['zh-TW', '你就是自己檔案的管理員'], ['en', 'You are your own archive administrator'], ['ja', '自分の記録の管理者はあなたです'], ['de', 'Du verwaltest dein eigenes Archiv']]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
+    await expect(page.getByLabel('Language / 语言')).toBeEnabled()
+    await expect(page.getByLabel('Language / 语言')).toHaveValue(locale)
     await page.reload()
     const welcome = page.getByRole('dialog', { name: title, exact: true })
     await expect(welcome).toBeVisible()

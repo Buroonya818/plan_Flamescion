@@ -2,11 +2,13 @@ import { PREPARATION_GUIDE } from './preparation'
 import { CURRENCY_GUIDE, UNIVERSITY_GUIDE } from './universityGuide'
 import { ENGLISH_SCHOOL_GUIDE, EXPENSE_GUIDE, RECOMMENDER_GUIDE, WORKFLOW_PRIVACY_GUIDE } from './workflowGuide'
 import { COPYRIGHT_GUIDE, LINKS_GUIDE, MOBILE_KNOWLEDGE_GUIDE, QUICK_GUIDE, SUPPORT_GUIDE, WAITING_COLOR_GUIDE } from './quickGuide'
+import { APPLICATION_GUIDE, NEWS_GUIDE, PERFORMANCE_GUIDE, RECOMMENDATION_BOARD_GUIDE, RELEASE_POPUP_GUIDE } from './release230Guide'
 /** Public, static help only: no account records, credentials or private source attachments. */
 export const USER_MANUAL = [
   { id: 'start', title: '开始使用与语言', paragraphs: [
     '这是留学申请规划工作台，不会替你递交申请或生成录取结果。云端使用用户名和登录密码进入；注册需要有效激活码，新账号从空专业清单开始。',
     '页面顶部可切换简体中文、繁体中文、英语、日语和德语。学校、专业、备注及自定义名称保留原文；切换语言不会修改申请数据。',
+    PERFORMANCE_GUIDE,
   ] },
   QUICK_GUIDE,
   { id: 'views', title: '查看模式与只读分享', paragraphs: [
@@ -21,11 +23,12 @@ export const USER_MANUAL = [
     '查看顺序左侧可组合筛选单一大学、优先度和难度；只改变专业列表，不修改存档、日历、总览或费用汇总。隐藏的指标不能用于筛选，清除筛选恢复全部列表；从日历定位任务会清除列表条件。',
     '手机端“美好即将抵达......”收为按钮，点开后在独立滚动窗口查看等待项目；阶段任务规划改为专业按钮，下方显示最远有效阶段及其状态。点开专业可查看7环节，再点对应环节查看或编辑；详细模式始终只读，桌面仍保留表格。',
     '网申“填表完成”替代旧“计划递交”，不等于已经递交。旧记录与自定义配色兼容，保留日期、备注及原修改时间；只有真实编辑并保存才写入业务存档。',
-    '本次将报名改为“已缴费”并保存时，未设置、未开始或填表完成的网申推进为已递交，未设置的录取补为紫色等待中；已有面试、WL、Offer、拒信和自定义状态保留，日期备注不变。撤销缴费不倒退，读取或导入旧已缴费记录不触发联动。',
+    APPLICATION_GUIDE,
     '大学、优先度、难度、查看顺序的标签统一在控件上方，尺寸一致；查看顺序用淡紫色区分。难度D兼容为D1稳妥，并新增D2稳妥偏保、D3保底，不改原序号或自定义颜色。',
     ...UNIVERSITY_GUIDE,
     ENGLISH_SCHOOL_GUIDE,
     MOBILE_KNOWLEDGE_GUIDE,
+    NEWS_GUIDE,
   ] },
   { id: 'overview', title: '总览、日历与等待', paragraphs: [
     '总览与阶段汇总统计全部专业；点击汇总状态可筛选列表，清除筛选可恢复全部。筛选和只读排序不改存档，也不改变全量统计。',
@@ -40,6 +43,7 @@ export const USER_MANUAL = [
     CURRENCY_GUIDE,
     '宿舍、机票、存款、体检、Uncon/Firm和签证是6项全局任务，不按专业重复计算。详细模式可查看当前状态，需要更新内容时请联系存档所有者。',
     EXPENSE_GUIDE,
+    RECOMMENDATION_BOARD_GUIDE,
     WORKFLOW_PRIVACY_GUIDE,
   ] },
   { id: 'archives', title: '备份、同步与安全', paragraphs: [
@@ -53,6 +57,7 @@ export const USER_MANUAL = [
     '注销后本人档案与访问权限失效；已经提交的反馈可能保留，已下载或转发的副本无法远程收回。',
     '网站公告是面向所有访问者的公开消息，登录页、账号工作台和只读分享都可能弹出。在线页面约每30秒或重新聚焦时检查，未在线时下次访问云端再接收；正在编辑时等已有弹窗关闭后显示。纯离线副本不读取公告。',
     '点击“我知道了”、关闭或Esc会确认本次公告提醒；本浏览器按账号与公共访问身份记忆，换设备或清除存储可能再次提示。维护者主动再次提醒时仍会重新弹出；删除的公告在下次联网检查移除，已保存副本不能远程收回。公告与确认记录不进入申请备份。',
+    RELEASE_POPUP_GUIDE,
   ] },
   { id: 'stage', title: '小小舞台与无障碍', paragraphs: [
     '右侧“小小舞台”是可关闭的测试功能。收起入口可沿右侧上下拖动，也可聚焦后用上下键或Home／End移动；拖动不会自动展开，点击或Enter才打开。展开后可拖动角色或标题，方向键移动标题，Esc或关闭按钮收起。',

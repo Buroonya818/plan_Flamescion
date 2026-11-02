@@ -1,6 +1,40 @@
-import type { AppData } from '../types'
+import type { AppData, Program, Progress, Recommender } from '../types'
 import { extended, materialItems, recommendationItems } from './customization'
-import { parseBackup } from './domain'
+import { parseBackup, updateProgress } from './domain'
+import { isDate } from './dates'
+
+/** Legacy selections are outstanding, never assumed submitted or contacted. */
+export function selectedRecommenders(progress: Progress): Recommender[] {
+  return progress.recommenders ?? progress.missing.map(name => ({ name, communicated: false, submitted: false }))
+}
+
+export function setRecommenderStatus(row: Recommender, key: 'communicated' | 'pending' | 'submitted', checked: boolean): Recommender {
+  return { ...row, [key]: checked, ...(checked && key === 'pending' ? { submitted: false } : checked && key === 'submitted' ? { pending: false } : {}) }
+}
+
+export const recommenderStatus = (row: Recommender) => row.submitted ? '已提交' : row.pending ? '暂未提交' : row.communicated ? '已沟通递交' : '暂未联系'
+
+export interface RecommendationGroup { name: string; outstanding: { program: Program; recommender: Recommender }[] }
+export function recommendationBoard(programs: readonly Program[]): RecommendationGroup[] {
+  const groups = new Map<string, RecommendationGroup>()
+  for (const program of programs) for (const recommender of selectedRecommenders(program.stages.recommendation)) {
+    if (recommender.submitted) continue
+    const name = recommender.name.trim()
+    const group = groups.get(name) ?? { name, outstanding: [] }
+    group.outstanding.push({ program, recommender }); groups.set(name, group)
+  }
+  return [...groups.values()]
+}
+
+export function updateRecommenderEmail(data: AppData, programId: string, name: string, emailDate: string): AppData {
+  if (emailDate !== '' && !isDate(emailDate)) throw new Error('推荐人提交状态或邮件日期无效。')
+  const progress = data.programs.find(p => p.id === programId)?.stages.recommendation
+  const selected = progress && selectedRecommenders(progress)
+  const row = selected?.find(r => r.name === name)
+  if (!progress || !selected || !row) throw new Error('推荐人选择已变化，请关闭窗口后重试。')
+  if ((row.emailDate ?? '') === emailDate) return data
+  return updateProgress(data, programId, 'recommendation', { ...progress, missing: [], recommenders: selected.map(r => r.name === name ? { ...r, emailDate } : r) })
+}
 
 export interface RecommendationEdit { previous: string | null; value: string }
 

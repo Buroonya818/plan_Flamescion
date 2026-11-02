@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { returningVisitor } from '../scripts/playwright-storage'
 import type { BrowserContext, Page } from '@playwright/test'
 import { createInitialData, STORAGE_KEY } from '../src/lib/domain'
 import { AUTH_KEY } from '../src/lib/auth'
@@ -84,7 +85,7 @@ test('waiting settings survive cloud reload and conflict drafts, and only aggreg
   await dialog.getByLabel('录取日期', { exact: false }).fill('2026-09-30')
   await dialog.getByRole('button', { name: '保存', exact: true }).click()
   await expect(page.getByTestId('waiting-program-001')).toContainText('Offer 用时 20 天')
-  const context = await browser.newContext()
+  const context = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5174') })
   try {
     const visitor = await device(context, info.testId)
     await visitor.getByRole('button', { name: '录取模式', exact: false }).click()
@@ -139,7 +140,7 @@ test('可选查看密码跨设备生效，恢复保护撤销匿名查看且保�
   page.once('dialog', d => d.accept())
   await dialog.getByRole('button', { name: '保存设置', exact: true }).click()
   await expect(dialog).toHaveCount(0)
-  const otherContext = await browser.newContext()
+  const otherContext = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5174') })
   try {
     const other = await device(otherContext, info.testId)
     await other.getByRole('button', { name: '详细模式' }).click()
@@ -203,7 +204,7 @@ test('管理员说明与版本浏览不写云端，录取模式仍只请求公�
   await knowledge.locator('.modal-heading .icon-button').click()
   await expect(knowledge).toHaveCount(0)
   await page.getByRole('button', { name: '版本更新说明', exact: true }).click()
-  await expect(page.getByRole('dialog')).toContainText('2.2.0')
+  await expect(page.getByRole('dialog')).toContainText('2.3.0')
   await page.keyboard.press('Escape')
   const after = await (await page.request.get('/api/cloud?action=data')).json()
   expect(after.revision).toBe(before.revision)
@@ -222,7 +223,7 @@ test('管理员说明与版本浏览不写云端，录取模式仍只请求公�
 
 test('院校配置云端跨设备共享，冲突保留配置草稿，动态 Offer 安全公开', async ({ page, browser }, info) => {
   await bootstrap(page)
-  const otherContext = await browser.newContext()
+  const otherContext = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5174') })
   try {
     const other = await device(otherContext, info.testId)
     await cloudLogin(other)
@@ -288,7 +289,7 @@ test('首次迁移完整本地存档及原密码，不改原文；新设备同�
   await cloudLogin(page)
   await expect(page.locator('tbody tr').first()).toHaveAttribute('data-testid', 'row-program-022')
   await expect(row(page).getByRole('button', { name: /^材料进度/ })).toContainText('从原本地无损迁移的备注')
-  const otherContext = await browser.newContext()
+  const otherContext = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5174') })
   try {
     const other = await device(otherContext, info.testId)
     expect(await other.evaluate(key => localStorage.getItem(key), AUTH_KEY)).toBeNull()
@@ -306,7 +307,7 @@ test('首次迁移完整本地存档及原密码，不改原文；新设备同�
 
 test('详细 API 匿名脱敏，查看密码不能管理，重置后旧查看页面隐藏敏感内容', async ({ page, browser }, info) => {
   await bootstrap(page)
-  const otherContext = await browser.newContext()
+  const otherContext = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5174') })
   try {
     const other = await device(otherContext, info.testId)
     expect((await (await other.request.get('/api/cloud?action=data')).json()).detailVisibility.restricted).toBe(true)
@@ -348,7 +349,7 @@ test('云端保存后跨设备读取；只读刷新和导出恢复不泄露密�
   await page.getByRole('dialog').getByRole('button', { name: '材料已备全', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: '保存', exact: true }).click()
   await expect(row(page).getByRole('button', { name: /^材料进度/ })).toContainText('材料已备全')
-  const otherContext = await browser.newContext()
+  const otherContext = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5174') })
   try {
     const other = await device(otherContext, info.testId)
     await enterDetail(other)
@@ -375,7 +376,7 @@ test('云端保存后跨设备读取；只读刷新和导出恢复不泄露密�
 
 test('两设备冲突保留草稿，导入清空也无法绕过版本保护', async ({ page, browser }, info) => {
   await bootstrap(page)
-  const otherContext = await browser.newContext()
+  const otherContext = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5174') })
   try {
     const other = await device(otherContext, info.testId)
     await cloudLogin(other)
@@ -421,7 +422,7 @@ test('网络失败不显示假保存，不覆盖离线存档；请求处理中�
 
 test('云端密码修改全站生效，旧会话失效，登出使旧 Cookie 失效', async ({ page, browser }, info) => {
   await bootstrap(page)
-  const otherContext = await browser.newContext()
+  const otherContext = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5174') })
   try {
     const other = await device(otherContext, info.testId)
     await cloudLogin(other)

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { returningVisitor } from '../scripts/playwright-storage'
 import type { Page } from '@playwright/test'
 import { STORAGE_KEY } from '../src/lib/domain'
 import { PET_KEY } from '../src/pets/preferences'
@@ -121,7 +122,7 @@ test('the complete rendered waltz turns, bows and returns to idle; loss of WebGL
 })
 
 test('touch dragging moves the character without petting; tap and keyboard still interact', async ({ browser }) => {
-  const context = await browser.newContext({ viewport: { width: 320, height: 900 }, hasTouch: true })
+  const context = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5173'), viewport: { width: 320, height: 900 }, hasTouch: true })
   try {
     const page = await context.newPage(); await page.goto('/'); await openPet(page)
     const panel = page.locator('.pet-companion'), stage = page.locator('.pet-stage'), before = (await panel.boundingBox())!, box = (await stage.boundingBox())!

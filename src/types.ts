@@ -43,7 +43,7 @@ export interface Progress {
   materialFees?: MaterialFee[]
 }
 
-export interface Recommender { name: string; communicated: boolean; submitted: boolean }
+export interface Recommender { name: string; communicated: boolean; submitted: boolean; pending?: boolean; emailDate?: string }
 export const MATERIAL_FEE_KINDS = ['toefl', 'gre', 'gmat', 'other'] as const
 export interface MaterialFee { id: string; kind: typeof MATERIAL_FEE_KINDS[number]; paid: boolean; money: Money }
 

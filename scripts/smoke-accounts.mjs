@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { createServer } from 'node:net'
 import { chromium, expect } from '@playwright/test'
+import { returningVisitor } from './returning-visitor.mjs'
 
 const root = process.platform === 'win32' && process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, 'Temp', 'opencode') : tmpdir()
 await mkdir(root, { recursive: true })
@@ -44,6 +45,7 @@ async function stop() {
 async function open() {
   browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge', headless: true })
   const page = await browser.newPage()
+  await returningVisitor(page)
   await page.goto(`http://127.0.0.1:${port}`)
   await page.getByRole('button', { name: '使用云端共享存档', exact: true }).click()
   return page
@@ -162,6 +164,10 @@ try {
   await page.getByRole('dialog').getByLabel('新增推荐人', { exact: true }).fill('isolated persistent recommender')
   await page.getByRole('dialog').getByRole('button', { name: '添加推荐人', exact: true }).click()
   await page.getByRole('dialog').locator('.recommender-row').filter({ hasText: 'isolated persistent recommender' }).getByLabel('已沟通递交', { exact: true }).check()
+  await page.getByRole('dialog').locator('.recommender-row').filter({ hasText: 'isolated persistent recommender' }).getByLabel('暂未提交', { exact: true }).check()
+  await page.getByRole('dialog').getByRole('button', { name: '保存', exact: true }).click()
+  await page.locator('.recommendation-group').filter({ hasText: 'isolated persistent recommender' }).getByRole('button', { name: '设置邮件日期', exact: true }).click()
+  await page.getByRole('dialog').getByLabel('邮件日期', { exact: true }).fill('2026-11-02')
   await page.getByRole('dialog').getByRole('button', { name: '保存', exact: true }).click()
   await page.getByRole('tab', { name: /申请前/ }).click()
   await page.locator('.preparation-card').filter({ hasText: '护照办理' }).click()
@@ -202,7 +208,9 @@ try {
   expect(persisted.data.programs[0].stages.ps.materialFees).toHaveLength(2)
   expect(persisted.data.programs[0].stages.ps.materialFees[0]).toMatchObject({ paid: true, kind: 'toefl', money: { actual: 25, actualCurrency: 'USD', exchangeRate: 7 } })
   expect(persisted.data.programs[0].stages.ps.materialFees[1]).toMatchObject({ paid: false, kind: 'gmat', money: { planned: 999, actual: null } })
-  expect(persisted.data.programs[0].stages.recommendation.recommenders).toEqual([{ name: 'isolated persistent recommender', communicated: true, submitted: false }])
+  expect(persisted.data.programs[0].stages.recommendation.recommenders).toEqual([{ name: 'isolated persistent recommender', communicated: true, submitted: false, pending: true, emailDate: '2026-11-02' }])
+  await expect(page.locator('.recommendation-board')).toContainText('2026-11-02')
+  await expect(page.locator('.recommendation-board')).toContainText('暂未提交')
   expect(persisted.data.programs[1].waiting.color).toBe('lilac')
   expect(shared.data.programs[1].waiting.color).toBe('lilac')
   await expect(page.getByTestId('waiting-program-002')).toHaveCSS('background-color', 'rgb(238, 221, 249)')
@@ -255,6 +263,14 @@ try {
   await start(); page = await open(); await loginAccount(page, 'admin')
   await expect(page.locator('.feedback-inbox')).toContainText('暂无用户反馈')
   await expect(page.locator('.feedback-message')).toHaveCount(0)
+  await page.locator('.account-user-list > .account-user-row').filter({ has: page.getByText('Kiana', { exact: true }) }).getByRole('button', { name: '账号备注', exact: true }).click()
+  await page.getByRole('dialog').getByLabel('账号备注', { exact: true }).fill('isolated persistent account note')
+  await page.getByRole('dialog').getByRole('button', { name: '保存', exact: true }).click()
+  await page.locator('.news-manager').getByRole('button', { name: '新增动向', exact: true }).click()
+  await page.getByRole('dialog').getByRole('checkbox', { name: 'USA · 美国', exact: true }).check()
+  await page.getByRole('dialog').getByLabel('动向正文', { exact: true }).fill('isolated persistent published news')
+  await page.getByRole('dialog').getByRole('button', { name: '确认发布', exact: true }).click()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
   await page.getByRole('button', { name: '发送公告', exact: true }).click()
   await page.getByRole('dialog').getByLabel('公告内容', { exact: true }).fill('isolated persistent announcement')
   await page.getByRole('dialog').getByRole('button', { name: '预览并发送', exact: true }).click()
@@ -262,6 +278,7 @@ try {
   await expect(page.locator('.announcement-record')).toContainText('isolated persistent announcement')
   const openReceipts = async () => {
     receiptBrowser = await chromium.launchPersistentContext(join(directory, 'announcement-browser'), { channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge', headless: true })
+    await returningVisitor(receiptBrowser)
     const visitor = receiptBrowser.pages()[0] ?? await receiptBrowser.newPage()
     await visitor.goto(`http://127.0.0.1:${port}/?view=Kiana`)
     return visitor
@@ -274,6 +291,12 @@ try {
   await page.getByRole('dialog', { name: '网站公告', exact: true }).getByRole('button', { name: '我知道了', exact: true }).click()
   await loginAccount(page, 'admin')
   await expect(page.locator('.announcement-record')).toContainText('isolated persistent announcement')
+  await expect(page.locator('.account-user-list')).toContainText('isolated persistent account note')
+  await page.locator('.news-manager').getByLabel('审核状态', { exact: true }).selectOption('published')
+  await expect(page.locator('.news-manager')).toContainText('isolated persistent published news')
+  const publicNews = await (await page.request.get(`http://127.0.0.1:${port}/api/cloud?action=news`)).json()
+  expect(publicNews.articles[0].content).toBe('isolated persistent published news')
+  expect(JSON.stringify(publicNews)).not.toMatch(/submitter|accountId|isolated persistent account note/)
   visitor = await openReceipts()
   await expect(visitor.locator('.mode-card')).toHaveCount(2)
   await expect(visitor.getByRole('dialog', { name: '网站公告', exact: true })).toHaveCount(0)

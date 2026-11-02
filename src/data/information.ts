@@ -3,6 +3,7 @@ import { PREPARATION_GUIDE } from './preparation'
 import { CURRENCY_GUIDE, UNIVERSITY_GUIDE } from './universityGuide'
 import { ADMIN_RECOMMENDER_GUIDE, ENGLISH_SCHOOL_GUIDE, EXPENSE_GUIDE, RECOMMENDER_GUIDE, WORKFLOW_PRIVACY_GUIDE } from './workflowGuide'
 import { COPYRIGHT_GUIDE, LINKS_GUIDE, MOBILE_KNOWLEDGE_GUIDE, ONBOARDING_GUIDE, QUICK_GUIDE, SUPPORT_GUIDE, WAITING_COLOR_GUIDE } from './quickGuide'
+import { APPLICATION_GUIDE, NEWS_ADMIN_GUIDE, NEWS_GUIDE, PERFORMANCE_GUIDE, RECOMMENDATION_BOARD_GUIDE, RELEASE_POPUP_GUIDE } from './release230Guide'
 
 export const APP_VERSION = packageInfo.version
 export interface ReleaseNote {
@@ -14,6 +15,13 @@ export interface ReleaseNote {
 }
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  { version: '2.3.0', date: '2026-11-02', status: 'accepted', title: '推荐人看板、每日CPT与最新动向', changes: [
+    '推荐人增加暂未提交，与已提交即时互斥；姓名右侧显示三状态，新增推荐人看板与按专业手动邮件日期，沿用只读和隐私保护。',
+    '网申新增部分填表；庆祝移至新建等待记录表右侧，礼炮替换为星光，保留烟花与减少动态适配。',
+    'CPT仅从cptmap接口每24小时自动更新共享缓存，失败保留旧数据并提示时间；加入学子反馈与结果责任声明，不浏览院校官网。',
+    '新增最新动向：多国家地区、利好／正常／不利、用户私密投稿与管理员审核编辑发布，更新红点提示；启航地图只预留入口。',
+    '院校库、配置、平台界面和语言字典按需加载，小国旗随界面打包；新版本自动弹窗仅展示最新一版，两本手册与README同步。',
+  ] },
   { version: '2.2.0', date: '2026-11-01', status: 'accepted', title: '轻量引导、等待色彩与反馈充电', changes: [
     '手机知识库筛选默认折叠并随内容滚动；说明书增加一分钟上手，注册引导明确自己就是管理员、管理密码已设好。',
     '等待未设或未到起点自动变灰，提供8种浅色、独立Offer喜庆色和主动随机庆祝；网申递交蓝线增加向右动态，尊重减少动态偏好。',
@@ -195,6 +203,7 @@ export const ADMIN_GUIDE = [
     '所有模式均可打开“说明书”；登录账号后入口紧邻“只读分享”，其余页面在顶部。先读“一分钟上手”了解基本操作，需要时再查本管理员说明的详细配置；阅读不修改数据或权限。',
     '等待卡片和专业长名称持续向左循环；小小舞台收起入口可沿右侧上下拖动并记在本机，拖动不误打开。隐私与模型版权边界见说明书末尾，分享前请检查备注、金额与备份。',
     '网页作者CarlosJoe署名位于本说明书使用条款之后；角色模型与贴图仍保留各自原作者署名，不改变素材版权。',
+    PERFORMANCE_GUIDE,
   ] },
   { id: 'modes', title: '模式与权限', paragraphs: [
     '详细模式免密进入且只读，账号登录隔离保持；查看密码仅解锁敏感信息。管理员编辑仍需管理密码，录取模式继续公开当前Offer的安全字段。',
@@ -218,9 +227,10 @@ export const ADMIN_GUIDE = [
     '报名和押金分别记录计划／实际金额及币种。已缴费或已缴纳须填写实际金额；非人民币汇率由管理员手动填写，不获取在线汇率。',
     '网申“填表完成”替代旧“计划递交”，不等于已经递交。旧记录与自定义配色兼容，保留日期、备注及原修改时间；只有真实编辑并保存才写入业务存档。',
     EXPENSE_GUIDE,
+    RECOMMENDATION_BOARD_GUIDE,
     WORKFLOW_PRIVACY_GUIDE,
     ENGLISH_SCHOOL_GUIDE,
-    '本次将报名改为“已缴费”并保存时，未设置、未开始或填表完成的网申推进为已递交，未设置的录取补为紫色等待中；已有面试、WL、Offer、拒信和自定义状态保留，日期备注不变。撤销缴费不倒退，读取或导入旧已缴费记录不触发联动。',
+    APPLICATION_GUIDE,
     CURRENCY_GUIDE,
     ...PREPARATION_GUIDE,
     WAITING_COLOR_GUIDE,
@@ -231,6 +241,9 @@ export const ADMIN_GUIDE = [
     '公告可供所有网站访问者阅读，包括登录页、账号工作台和只读分享。在线页面约每30秒或重新聚焦时检查；未在线用户下次访问云端时提示，已有编辑弹窗关闭后再显示公告。纯离线副本不读取公告。',
     '每条公告提供“再次提醒”和“删除公告”，均需确认。再次提醒产生新的提醒版本，已确认的用户也会再看到；删除后联网页面下次检查移除，无法收回已保存副本。公告操作不改变申请数据、密码或业务修改时间。',
     '确认记录只保存在当前浏览器，按账号与公共访问身份区分，不跨设备同步；清除浏览器存储后可能再次提示。公告和确认记录不进入申请JSON备份。发送失败或版本冲突时保留草稿，刷新公告后核对是否已发送，再决定重试，避免重复发布。',
+    RELEASE_POPUP_GUIDE,
+    NEWS_GUIDE,
+    NEWS_ADMIN_GUIDE,
   ] },
   { id: 'calendar', title: '总览、日历与筛选', paragraphs: [
     '日历仅有待办的日期显示紧张度：逾期／今天红色，随距今时间渐变，14天及以后绿色；颜色不改变任务或计数。',

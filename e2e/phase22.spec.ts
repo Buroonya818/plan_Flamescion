@@ -29,7 +29,7 @@ test('actual costs sit below planning, use planned-date ranges, omit missing rat
   const summary = page.locator('.expense-panel'), totals = summary.locator('.expense-totals')
   await expect(totals).toContainText('150 CNY'); await expect(totals).toContainText('182 CNY'); await expect(totals).toContainText('332 CNY')
   await expect(summary).toContainText('1 条已付款记录缺少')
-  expect(await summary.evaluate(el => !!el.previousElementSibling?.classList.contains('table-panel'))).toBe(true)
+  expect(await summary.evaluate(el => !!el.parentElement?.classList.contains('supporting-grid') && !!el.parentElement.previousElementSibling?.classList.contains('table-panel') && !!el.previousElementSibling?.classList.contains('recommendation-board'))).toBe(true)
   await summary.getByLabel('起始计划日期', { exact: true }).fill('2026-10-02')
   await summary.getByLabel('结束计划日期', { exact: true }).fill('2026-10-02')
   await expect(totals).toContainText('182 CNY'); await expect(totals).not.toContainText('332 CNY')
@@ -124,6 +124,7 @@ test('five-language mobile cost controls, filters, stage details and waiting ent
   const before = await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)
   for (const locale of ['zh-CN', 'zh-TW', 'en', 'ja', 'de']) {
     await page.getByLabel('Language / 语言').selectOption(locale)
+    await expect(page.getByLabel('Language / 语言')).toBeEnabled() // The selected dictionary must finish before synchronous text inspection.
     if (locale === 'en' || locale === 'de') {
       expect(await page.locator('.expense-panel').innerText()).not.toMatch(/[\u3400-\u9fff]/)
       expect(await page.locator('.live-progress').first().innerText()).not.toMatch(/[\u3400-\u9fff]/)

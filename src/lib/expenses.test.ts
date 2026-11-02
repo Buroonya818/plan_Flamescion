@@ -64,7 +64,7 @@ describe('expense boundary and historical application status', () => {
     data.updatedAt = p.updatedAt = '2026-10-01T00:00:00.000Z'
     const before = structuredClone(data), next = parseBackup(data)
     expect(next.programs[0].stages.application).toEqual({ ...p.stages.application, status: '填表完成' })
-    expect(next.customization!.stages.application[1]).toEqual({ ...data.customization!.stages.application[1], value: '填表完成' })
+    expect(next.customization!.stages.application.find(o => o.value === '填表完成')).toEqual({ ...data.customization!.stages.application[1], value: '填表完成' })
     expect(next.updatedAt).toBe(data.updatedAt); expect(next.programs[0].updatedAt).toBe(p.updatedAt)
     expect(data).toEqual(before)
   })

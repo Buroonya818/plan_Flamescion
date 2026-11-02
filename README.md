@@ -6,7 +6,7 @@
   <a href="https://www.typescriptlang.org"><img alt="TypeScript 7" src="https://img.shields.io/badge/TypeScript-7.0-3178C6?logo=typescript&logoColor=white"></a>
   <a href="https://vite.dev"><img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white"></a>
   <a href="https://nodejs.org"><img alt="Node.js 24" src="https://img.shields.io/badge/Node.js-24-339933?logo=node.js&logoColor=white"></a>
-  <a href="https://www.netlify.com/platform/"><img alt="Netlify Functions and Blobs" src="https://img.shields.io/badge/Netlify-Functions%20%2B%20Blobs-00C7B7?logo=netlify&logoColor=white"></a>
+  <a href="https://www.netlify.com/platform/"><img alt="Netlify Functions, Scheduled Functions and Blobs" src="https://img.shields.io/badge/Netlify-Functions%20%2B%20Schedules%20%2B%20Blobs-00C7B7?logo=netlify&logoColor=white"></a>
   <a href="https://vitest.dev"><img alt="Vitest 5" src="https://img.shields.io/badge/Vitest-5-6E9F18?logo=vitest&logoColor=white"></a>
   <a href="https://playwright.dev"><img alt="Playwright end-to-end tests" src="https://img.shields.io/badge/Playwright-E2E-2EAD33?logo=playwright&logoColor=white"></a>
   <a href="https://www.npmjs.com"><img alt="npm with package-lock" src="https://img.shields.io/badge/npm-package--lock-CB3837?logo=npm&logoColor=white"></a>
@@ -30,24 +30,23 @@
 五语言申请工作台：7类申请进度、任务日历、阶段汇总、前期材料与多场成绩、金额管理、Offer展示、可配置院校与专业、JSON备份。支持云端共享及明确分离的离线副本，不生成演示进度。
 
 - [正式网站](https://kiana-planflamescion-applymaster.netlify.app/) · [版本记录](CHANGELOG.md) · [当前验证／发布状态](ACCEPTANCE.md)
-- **当前版本：2.2.0**（2026-11-01，已部署并核验）：轻量手机知识库、简洁引导、等待8浅色与庆祝、反馈与自愿捐款、社区加权CPT、两本手册及五语言；307单测、161浏览器及四套预览／跨重启全部通过。没有新运行时依赖或技术栈，不增加技术徽章。实际状态见[验收文档](ACCEPTANCE.md)。
-- **已按test→main发布原站**：应用`f798ebc`／Production `6ae712f689fa9d7202d7f8c3` published ready，线上JS/CSS匹配验收dist，说明／额外链接／QQ图片、账号保护、公告边界与两模型只读核验通过，错误0、生产写入0；账号、密码、隐私开关和业务数据保持。
+- **当前候选版本：2.3.0**（2026-11-02，完整验收通过，待发布）：推荐人看板、每日自动CPT、最新动向、性能与最新版本提醒；两本手册及五语言同步。328单测、174浏览器及四套预览／跨重启全通过。无新增运行时依赖；Netlify徽章补充已有平台的定时Function能力。实际状态见[验收文档](ACCEPTANCE.md)。
+- **公网发布基线仍为2.2.0**：应用`f798ebc`／Production `6ae712f689fa9d7202d7f8c3`，发布前只读核验通过。2.3.0按test→main发布原站，保留账号、密码、隐私开关和业务数据，不重新初始化。
 
 ## 本轮新增
 
-- **手机知识库**：搜索／目的地／院校浏览顺序默认收起，点击“搜索与筛选”展开；整个筛选区随院校卡片滚走，不固定挤占阅读空间，收起保留条件。
-- **一分钟上手**：琪亚娜引文后提供添加院校专业、前期准备、缺材料勾选、网推、费用、等待和推荐人改删的简明指南。注册明确“你就是自己档案的管理员”，管理密码已自动设为注册登录密码，不重复创建；只验证现有密码，再决定查看与分享保护。
-- **等待颜色与庆祝**：未设或未到起点自动灰色；其它非Offer卡片可从8种浅色选色，红与灰不在选项内。独立喜庆Offer样式；主动“庆祝”有限时、无声、随机烟花／礼炮，减少动态时静态祝福。颜色只是外观偏好，随账号／严格备份保存，不改进度、冻结日期或业务时间。网申蓝线条纹向右移动，但实际进度宽度不变。
-- **反馈与充电**：反馈内容、官方账号（个人QQ／官方群两图）、充电通道、未来规划四入口。**充电就是自愿捐款**，外链[爱发电](https://afdian.com/a/planflamescion?utm_source=copylink&utm_medium=link)；项目将一直免费运营、不商用，支持用于维护与长期更新，不捐款不影响功能，不接支付SDK或收费权限。
-- **未来规划仅文案**：近期完善从自选城市向院校动态延展的立体地图连线、校徽、UI体验；远期大陆考研／保研自主规划。**本轮不实现这些功能，不承诺上线日期**。
-- **CPT社区快照**：只读cptmap公开DATA及Supabase线报，按来源最近1000条窗口内顶层状态线报7天半衰期加权，平票更严重，无有效票才用初始状态；回复、点赞、AI总结不参与。2026-11-01实际593条线报；75USA逐校66明确映射＋9未覆盖，normal9／review1／suspend56，Princeton不是静态normal而是社区suspend。只在开发时采集、不运行时直连、不保存anon配置、不浏览院校官网；社区信息不是官方政策或法律保证。[完整来源与复核](docs/UNIVERSITY_DATA.md)。
-- **说明书与版权**：两本手册同步指南、功能、外链与特别感谢；模型署名保留原文，背景图归米哈游《崩坏3》制作组。感谢cptmap开发者“下辈子再也不抽签”和部分任务设计灵感来源申墨AI。
+- **推荐人看板**：位于实际费用统计左侧，手机在其上方。按精确同名推荐人汇总全部尚未勾“已提交”的专业，显示当前状态；邮件日期按推荐人／专业手动填写，不猜测旧记录，不随专业筛选改变。姓名右侧三个勾选为已沟通递交／暂未提交／已提交，后两项即时互斥，无需二次确认；沿用备注与院校／专业隐私边界。
+- **网申与庆祝**：未开始下方加入“部分填表”，兼容旧档位、排序与配色，安全缴费推进覆盖该档；“庆祝”移到新建等待记录表右侧，删除礼炮、加入星光，保留烟花／无声有限／减少动态。删除颜色窗口多余说明，原8浅色／灰起点／喜庆Offer规则保持。
+- **每日自动CPT**：仅从[cptmap.com](https://cptmap.com/)公开接口每24小时更新一次（UTC每日00:00），服务端共享缓存、知识库按需读取；失败保留上次结果，显示成功时间／过期状态，离线保留内置快照。66显式映射＋9未覆盖，不浏览院校官网、不把申请数据或上游anon配置交给浏览器。顶层1000窗口、7天衰减与平票更严重规则保持；AI总结不计票。**仅为学子反馈，仅供参考，实际操作详见各校官网，本站对结果概不负责。** [来源与维护](docs/UNIVERSITY_DATA.md)。
+- **最新动向与地图预留**：知识库右侧增加两入口；地图没有实际地图功能。动向可选多个既有国家地区、利好／正常／不利及纯文本。登录用户可投稿，审核前私存；管理员二次编辑发布／拒绝／确认删除，公开数据不含投稿人或未上架内容。新发布或修改有红点，阅读版本只记本机。
+- **按需加载**：院校库／配置／平台界面和当前语言字典按需读取；25张小国旗编译内联、大旗保留独立资源与MIT许可。首次切语失败保留旧语言，不降低密码、授权或备份校验。候选首屏脚本gzip约减60%、国旗请求26→1；本机CPU减速测量的毫秒结果存在明显波动，不承诺所有设备或网络下的固定提速。最终体积与验证见验收。
+- **仅最新版本自动提醒**：部署新版本后自动弹窗只含最新一版，编辑中延后；确认后记本浏览器，下次更新替换旧提示。完整历史记录和独立站点公告保留。两本手册、README及五语言同步，不改账号密码或原申请记录。
 
 ## 保留的核心功能
 
-- **推荐人信息表**：网推新增“计划推荐人中”，与部分／全部提交共用单列推荐人表，可就地添加并逐人独立记录“已沟通递交”“已提交”；旧缺少项保留为待确认，不猜历史。事件编辑点窗口外不再关闭，保存才写入；取消／关闭主动放弃本次草稿。
+- **推荐人信息表**：计划推荐人中、部分／全部提交共用推荐人表，可就地添加与选择，逐人记录独立沟通、互斥待交／已交及邮件日期；旧缺少项保留为待确认，不猜历史。事件编辑点窗口外不再关闭，保存才写入；取消／关闭主动放弃本次草稿。
 - **多笔材料费用**：材料阶段可添加托福／GRE／GMAT成绩递交费与其它费用，每笔独立计划、实际、币种、汇率与已缴费标记。已付实际金额进入材料小计、费用总计和按材料计划日期明细，计划／未付不计入；money保护移除所有费用，notes保护移除新推荐人姓名及状态，原数据不删。
-- **CPT参考边界**：当前以本轮cptmap社区快照为准，2.1.1文档快照仅留历史审计；不上传用户原DOCX，不把未覆盖当无变化，校区／系统不套用相似大学状态。
+- **CPT参考边界**：当前以每日cptmap共享缓存为准，缺省／离线使用注明日期的内置快照；2.1.1文档仅留历史审计。不上传原DOCX，不把未覆盖当无变化，校区／系统不套相似大学状态。
 - **院校知识库258所**：保留原收录边界，额外增加朱拉隆功及厦门马来西亚、诺丁汉马来西亚、南安普顿马来西亚、莫纳什马来西亚、TUM Asia、伯明翰迪拜、Georgetown Qatar、CMU Qatar、Northwestern Qatar。Chula五榜为212／501–550／=491／601–700／615（QS／THE／U.S. News全球／ARWU／CS）；Monash Malaysia独立CS521，其它缺少独立名次保留NA。
 - **关联排名不是本校排名**：11所大陆合办及9新海外校区均另列母校／合作方五榜；NYUAD独立CS214仍保留，不能用NYU名次代替。Xiamen、Technion和Kean可只作参考，不新增普通大陆父校到可选目录；Kean在五榜完整快照未收录，保留NA。系统／校区身份分开，完整来源与限制见[院校数据说明](docs/UNIVERSITY_DATA.md)。
 - **候选与浏览修复**：目的地列表覆盖展示不挤正文，真实滚动条可拖动、滚动时不关闭；知识库和编辑均热门优先、其余按三字码，不显示EU旗。知识库高度不因少量搜索结果缩短；手机候选支持真实触控，工具栏按钮统一尺寸。英文等待／阶段规划使用已填英文校名或精确本地参考，切换不改存档；GMAT百分位标签缩为总分%、数学Q%、语文V%、数据洞察DI%等，值和范围不变。
@@ -56,7 +55,7 @@
 - **前期材料准备**：选择阶段汇总“申请前”后显示全账号一份清单，包括护照、成绩单、WES、CV、工作／实习、奖项、论文、学历证明、翻译公证、推荐人、作品集、研究计划及资金规划。分别保存状态、计划日期、备注，不上传证件原件；手机使用独立滚动窗口。
 - **多类多场成绩**：IELTS、TOEFL新旧版、DET、PTE、JLPT、TestDaF、DELF-DALF、DELE、TOPIK与GRE／旧GMAT／GMAT Focus，按版本／等级填写考试日期、总分与分项，支持空成绩、取消与失败草稿。GRE仅显示V+Q参考和、写作单列，纸考TestDaF使用TDN。有效期2／5年或永久证书分别处理，TOPIK从**成绩公布日**计时；90天内与过期提醒不删历史、不换分、不判断录取资格，院校要求优先。官方依据见[考试规则](docs/EXAM_RULES.md)。
 - **平滑折叠与一致筛选**：主要面板可用键盘折叠／展开，保留内容，减少动态时关闭过渡；定位任务自动展开。大学／优先度／难度／查看顺序的标签上置，控件同尺寸，查看顺序淡紫色区分，手机两列排列。
-- **安全缴费联动／新目录**：本次报名改为已缴费时，未设置／未开始／填表完成的网申补为已递交，录取仅未设置补为紫色等待中；保留已有Offer／面试等、日期和备注，撤销不倒退，读档不补造历史。D→D1稳妥兼容，新增D2稳妥偏保、D3保底，原始Excel不改。AUD／CNY／EUR／GBP／HKD／JPY／KRW／MOP／SGD／USD按代码字母序，代码与符号在前，沿用手动汇率。
+- **安全缴费联动／新目录**：本次报名改为已缴费时，未设置／未开始／部分填表／填表完成的网申补为已递交，录取仅未设置补为紫色等待中；保留已有Offer／面试等、日期和备注，撤销不倒退，读档不补造历史。D→D1稳妥兼容，新增D2稳妥偏保、D3保底，原始Excel不改。所有币种按代码字母序，代码与符号在前，沿用手动汇率。
 - **七项隐私一次性升级**：院校、专业、难度、优先度、费用、备注、准备／考试全部勾选，沿用原保护开关与查看密码，已关闭保护不会自动开启；之后可自行取消选择。旧查看授权需重新验证，管理权限不变。备注与准备在本地／服务端边界隐藏，原文保留，请在进度／材料编辑中逐项检查不必要的敏感内容；不自动删真实备注。
 - **说明书与作者**：两本手册同步材料、计分有效期、隐私和折叠规则；使用说明开始处加入琪亚娜引文，CarlosJoe移至说明书条款之后，不再全站底部重复。无新增依赖／技术栈，无需新增徽章。
 - **实际费用统计**：位于阶段任务规划下方，分别显示材料费用、报名费、押金和费用总计，只统计已缴费／已缴纳的实际人民币金额；外币沿用已有手动汇率，每笔四舍五入到分后累计。日期区间与逐日明细使用**现有计划日期，不是实际付款日期**；未设日期在“全部日期”下单列，缺金额／汇率与溢出明确提示，未确认的金额不计入。统计始终覆盖全部专业，不随列表筛选改变。
@@ -114,13 +113,13 @@ npm run dev
 | 层面 | 技术 |
 |---|---|
 | 前端 | React 19、TypeScript 7、Vite 8、原生CSS／dialog、SVG图标 |
-| 后端与存储 | Node.js、Netlify Functions＋站点级Blobs、strong consistency＋ETag/CAS；离线localStorage |
+| 后端与存储 | Node.js、Netlify Functions／Scheduled Functions＋站点级Blobs、strong consistency＋ETag/CAS；离线localStorage |
 | 安全 | PBKDF2-SHA256随机盐、HttpOnly/Secure会话、角色／epoch隔离、同源JSON／限速／预览禁写 |
-| 国际化 | 简／繁／英／日／德词典、Intl、构建期opencc-js；保留用户原文 |
+| 国际化 | 简／繁／英／日／德词典按语言加载、Intl、构建期opencc-js；保留用户原文 |
 | 验证 | Vitest 5、Playwright＋Edge/Chrome、Node test、esbuild、uv＋Python标准库核对Excel |
 | 工具 | npm＋package-lock、Windows启动器；依赖确切版本见锁文件 |
 
-本轮未增加运行时依赖或技术栈；浅色／烟花／礼炮／进度条使用原生React与CSS，反馈捐款只用外链。CPT公开Supabase REST仅由开发采集脚本GET，不是本站在线数据库、没有新增SDK或技术徽章。目的地国旗沿用flag-icons v7.5.0 MIT素材，许可在`public/flags/LICENSE`；名称参考Wikidata CC0，脚本不上传申请资料。服务端沿用Functions／Blobs及ETag/CAS，不接在线翻译、榜单或汇率API。私人JSON、秘密、浏览器资料与构建产物不得提交仓库。
+本轮未增加运行时依赖；新增的是既有Netlify Functions的定时能力，原徽章已同步标明，不引入另一套数据库或Supabase SDK。CPT公开REST仅由服务端定时GET，浏览器只读本站共享缓存；上游公开配置不保存或下发。浅色／烟花／星光／进度条仍用原生React与CSS。国旗沿用flag-icons v7.5.0 MIT，原SVG与`public/flags/LICENSE`保留；名称参考Wikidata CC0。不接在线翻译、排名或汇率API，不向第三方发送申请资料。私人JSON、秘密、浏览器资料与构建产物不得提交仓库。
 
 ### 隐私、版权与技术致谢
 
@@ -145,6 +144,7 @@ npm run test:cloud-build
 npm run test:cloud-proxy
 npm run test:preview
 npm run test:launcher
+node scripts/measure-performance.mjs
 uv run --no-project --no-config --offline --python 3.12 python scripts/verify-excel.py
 ```
 

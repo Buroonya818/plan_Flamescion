@@ -9,6 +9,7 @@ import { ANNOUNCEMENTS_KEY } from './announcements'
 import { configureSchool, schoolsFor } from '../src/lib/programConfiguration'
 import { extended } from '../src/lib/customization'
 import { colorWaiting, selectWaiting } from '../src/lib/waiting'
+import { NEWS_KEY } from './news'
 
 const ownerToken = 'isolated-account-owner-token-not-production-0001'
 const adminPassword = 'isolated-original-mode-password'
@@ -50,6 +51,64 @@ async function invite(base: Awaited<ReturnType<typeof active>>, operator: string
 }
 
 describe('account initialization and isolation', () => {
+  it('enforces authenticated private news submission, platform-only review, same-origin/preview protections and public whitelist without archive changes', async () => {
+    const b = await active(), operator = await b.login('admin'), account = await b.login(), mode = await b.mode(account)
+    const before = structuredClone(b.repo.entries.get(PLANNER_KEY)), value = { countries: ['USA', 'GBR'], sentiment: 'positive', content: 'pending user original', state: 'published', submitter: { username: 'forged' } }
+    expect((await call(b.handler, 'user-news-submit', 'POST', value)).status).toBe(401)
+    expect((await call(b.handler, 'user-news-submit', 'POST', value, operator)).status).toBe(403)
+    expect((await call(b.handler, 'user-news-submit', 'POST', value, mode, { ...context, production: false })).status).toBe(403)
+    expect((await call(b.handler, 'user-news-submit', 'POST', value, mode, context, 'https://foreign.invalid')).status).toBe(403)
+    expect((await call(b.handler, 'user-news-submit', 'POST', { ...value, countries: ['XXX'] }, mode)).status).toBe(400)
+    expect((await call(b.handler, 'user-news-submit', 'POST', value, mode)).status).toBe(201)
+    expect(await (await call(b.handler, 'news')).json()).toEqual({ articles: [] })
+    expect((await call(b.handler, 'operator-news', 'GET', undefined, mode)).status).toBe(403)
+    const inbox = await (await call(b.handler, 'operator-news', 'GET', undefined, operator)).json(), a = inbox.articles[0]
+    expect(a.submitter.username).toBe('Kiana'); expect(a.state).toBe('pending')
+    const publish = { id: a.id, countries: a.countries, sentiment: 'negative', content: 'reviewed <img onerror=evil()> text', revision: inbox.revision, state: 'published', confirmed: true }
+    expect((await call(b.handler, 'operator-news-save', 'POST', publish, mode)).status).toBe(403)
+    expect((await call(b.handler, 'operator-news-save', 'POST', publish, operator)).status).toBe(200)
+    expect((await call(b.handler, 'operator-news-save', 'POST', publish, operator)).status).toBe(409)
+    const publicResult = await (await call(b.handler, 'news')).json()
+    expect(Object.keys(publicResult.articles[0]).sort()).toEqual(['id', 'version', 'countries', 'sentiment', 'content', 'publishedAt', 'updatedAt'].sort())
+    expect(JSON.stringify(publicResult)).not.toContain('Kiana'); expect(JSON.stringify(publicResult)).not.toContain('pending user original')
+    expect(await (await call(b.handler, 'news-status')).json()).toEqual({ updates: [{ id: a.id, version: 2 }] })
+    expect((await call(b.handler, 'news', 'POST', {}, mode)).status).toBe(405)
+    const stored = structuredClone(b.repo.entries.get(NEWS_KEY)), latest = await (await call(b.handler, 'operator-news', 'GET', undefined, operator)).json()
+    expect((await call(b.handler, 'operator-news-delete', 'POST', { id: a.id, revision: latest.revision, confirmed: false }, operator)).status).toBe(400)
+    expect(b.repo.entries.get(NEWS_KEY)).toEqual(stored)
+    expect((await call(b.handler, 'operator-news-delete', 'POST', { id: a.id, revision: latest.revision, confirmed: true }, operator)).status).toBe(200)
+    expect(await (await call(b.handler, 'news-status')).json()).toEqual({ updates: [] })
+    expect(b.repo.entries.get(PLANNER_KEY)).toEqual(before)
+  })
+  it('keeps account notes inside platform control with strict validation/CAS, never changes archive credentials or grants editing', async () => {
+    const b = await active(), operator = await b.login('admin'), user = await b.login(), mode = await b.mode(user)
+    const original = structuredClone(b.repo.entries.get(PLANNER_KEY))
+    const list = await (await call(b.handler, 'operator-users', 'GET', undefined, operator)).json(), id = list.users[0].id
+    const body = { accountId: id, note: '  私有管理备注 Student A  ', revision: list.revision }
+    expect((await call(b.handler, 'operator-user-note', 'POST', body)).status).toBe(401)
+    expect((await call(b.handler, 'operator-user-note', 'POST', body, mode)).status).toBe(403)
+    expect((await call(b.handler, 'operator-user-note', 'GET', undefined, operator)).status).toBe(405)
+    expect((await call(b.handler, 'operator-user-note', 'POST', body, operator, { ...context, production: false })).status).toBe(403)
+    expect((await call(b.handler, 'operator-user-note', 'POST', body, operator, context, 'https://foreign.invalid')).status).toBe(403)
+    expect((await call(b.handler, 'operator-user-note', 'POST', { ...body, note: 'x'.repeat(201) }, operator)).status).toBe(400)
+    expect((await call(b.handler, 'operator-user-note', 'POST', { ...body, note: false }, operator)).status).toBe(400)
+    expect((await call(b.handler, 'operator-user-note', 'POST', body, operator)).status).toBe(200)
+    const saved = await (await call(b.handler, 'operator-users', 'GET', undefined, operator)).json()
+    expect(saved.users[0]).toEqual({ id, username: 'Kiana', operatorNote: '私有管理备注 Student A' })
+    expect((await call(b.handler, 'operator-user-note', 'POST', body, operator)).status).toBe(409)
+    const control = structuredClone(b.repo.entries.get(ACCOUNTS_KEY))
+    expect((await call(b.handler, 'operator-user-note', 'POST', { ...body, note: saved.users[0].operatorNote, revision: saved.revision }, operator)).status).toBe(200)
+    expect(b.repo.entries.get(ACCOUNTS_KEY)).toEqual(control)
+    for (const [action, cookie] of [['account-status', user], ['data', mode], ['share-data&publicUser=Kiana', ''], ['share-offers&publicUser=Kiana', ''], [`operator-data&accountId=${id}`, operator]]) {
+      const result = await call(b.handler, action, 'GET', undefined, cookie)
+      expect(result.status).toBe(200)
+      const text = await result.text(); expect(text).not.toContain('私有管理备注'); expect(text).not.toContain('operatorNote')
+      if (action.startsWith('operator-data')) expect(JSON.parse(text).editable).toBe(false)
+    }
+    expect(b.repo.entries.get(PLANNER_KEY)).toEqual(original)
+    expect((await call(b.handler, 'operator-user-note', 'POST', { ...body, note: '', revision: saved.revision }, operator)).status).toBe(200)
+    expect((await (await call(b.handler, 'operator-users', 'GET', undefined, operator)).json()).users[0].operatorNote).toBe('')
+  })
   it('keeps waiting colors across account/share boundaries, excludes Offer-only fields and rejects invalid color saves atomically', async () => {
     const b = await active(), account = await b.login(), admin = await b.mode(account), other = await b.mode(await b.login('test'))
     const otherBefore = await (await call(b.handler, 'data', 'GET', undefined, other)).json()

@@ -3,10 +3,11 @@ import type { KeyboardEvent } from 'react'
 import { DESTINATIONS, destinationFor, OTHER_DESTINATIONS, POPULAR_DESTINATIONS } from '../data/destinations'
 import type { Destination } from '../data/destinations'
 import { tr, useLocale } from '../lib/i18n'
+import flagAssets from 'virtual:destination-flags'
 
 /** Self-hosted SVGs also work on Windows where emoji flags are often letters. */
 export function DestinationLabel({ destination }: { destination: Destination }) {
-  return <span className="destination-label"><img className="destination-flag" src={`/flags/${destination.alpha2.toLowerCase()}.svg`} alt="" /><span><b>{destination.code}</b> · {tr(destination.name)}</span></span>
+  return <span className="destination-label"><img className="destination-flag" src={flagAssets[destination.alpha2.toLowerCase()]} alt="" width={22} height={16} decoding="async" /><span><b>{destination.code}</b> · {tr(destination.name)}</span></span>
 }
 
 export function DestinationSelector({ value, onChange, alphabetical = false, label = '所属国家地区', emptyLabel = '未选择' }: { value: string; onChange: (value: string) => void; alphabetical?: boolean; label?: string; emptyLabel?: string }) {

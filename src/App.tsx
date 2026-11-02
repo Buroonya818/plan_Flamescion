@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import type { ComponentProps } from 'react'
 import { useApplicationData } from './hooks/useApplicationData'
 import { useCloudData } from './hooks/useCloudData'
 import { clearApplicationProgress, formatUpdatedAt, localDate, parseBackup, tasksFor, updateProgress } from './lib/domain'
@@ -15,7 +16,6 @@ import { ModeSelector } from './components/ModeSelector'
 import { OfferView } from './components/OfferView'
 import { CloudMigration, CloudPassword } from './components/CloudTools'
 import { ViewerPassword } from './components/ViewerPassword'
-import { AdvancedAdmin } from './components/AdvancedAdmin'
 import { CustomizationContext } from './components/CustomizationContext'
 import { currentLocale, Localized, tr, useLocale } from './lib/i18n'
 import { AdminGuide } from './components/Information'
@@ -32,10 +32,15 @@ import { PopupNotice } from './components/PopupNotice'
 import { detailConcealed, rememberConcealed } from './lib/detailPreference'
 import { AnnouncementNotifications } from './components/Announcements'
 import { ExpenseSummary } from './components/ExpenseSummary'
+import { RecommendationBoard } from './components/RecommendationBoard'
 import { updatePreparation } from './lib/preparation'
 import { destinationFor } from './data/destinations'
-import { UNIVERSITIES } from './data/universities'
-import { UniversityKnowledge } from './components/UniversityKnowledge'
+import { LatestNews } from './components/LatestNews'
+import { useNewsUpdates } from './hooks/useNewsUpdates'
+import { deferred } from './components/Deferred'
+
+const AdvancedAdmin = deferred<ComponentProps<typeof import('./components/AdvancedAdmin').AdvancedAdmin>>(() => import('./components/AdvancedAdmin').then(m => ({ default: m.AdvancedAdmin })), '管理院校、标签与档位')
+const UniversityKnowledge = deferred<ComponentProps<typeof import('./components/UniversityKnowledge').UniversityKnowledge>>(() => import('./components/UniversityKnowledge').then(m => ({ default: m.UniversityKnowledge })), '院校知识库')
 
 function download(text: string, filename: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }))
@@ -103,7 +108,8 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
   const editable = !shared && mode === 'admin'
   const account = useAccount()
   const { data, commit, error, raw, savedAt, busy = false, ready = true, reload, detailVisibility = FULL_DETAIL, hideSensitive, revealSensitive } = store
-  const [tool, setTool] = useState<'migration' | 'password' | 'viewer' | 'advanced' | 'knowledge' | 'guide' | 'login' | 'logout' | 'code' | 'unlock' | 'conceal' | null>(null)
+  const [tool, setTool] = useState<'migration' | 'password' | 'viewer' | 'advanced' | 'knowledge' | 'map' | 'news' | 'guide' | 'login' | 'logout' | 'code' | 'unlock' | 'conceal' | null>(null)
+  const news = useNewsUpdates(cloud && mode !== 'large')
   const [switching, setSwitching] = useState(false)
   const [switchError, setSwitchError] = useState('')
   const [viewSort, setViewSort] = useState<SortMode | null>(null)
@@ -176,7 +182,7 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
       </div></div>
       {editable && <input ref={fileInput} type="file" accept=".json,application/json" hidden aria-label="选择备份 JSON 文件" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file) }} />}
     </header>
-    {editable && <div className="advanced-toolbar"><button className="button small" disabled={busy} onClick={() => setTool('guide')}>管理员使用说明</button><button className="button small primary" disabled={busy} onClick={() => setTool('advanced')}>管理院校、标签与档位</button><button className="button small" disabled={busy} onClick={() => setTool('knowledge')}>院校知识库</button>{cloud && account?.role === 'user' && <><button className="button small" disabled={busy} onClick={() => setTool('code')}>动态验证码</button>{!data.programs.length && <button className="button small primary" disabled={busy} onClick={() => setTool('advanced')}>添加第一个院校 / 专业</button>}</>}</div>}
+    <div className="advanced-toolbar">{editable && <><button className="button small" disabled={busy} onClick={() => setTool('guide')}>管理员使用说明</button><button className="button small primary" disabled={busy} onClick={() => setTool('advanced')}>管理院校、标签与档位</button></>}<button className="button small" disabled={busy} onClick={() => setTool('knowledge')}>院校知识库</button><button className="button small" disabled={busy} onClick={() => setTool('map')}>启航地图</button><button className="button small news-button" disabled={busy} onClick={() => setTool('news')}>最新动向{news.unread && <span className="news-dot" role="img" aria-label="有新动向" />}</button>{editable && cloud && account?.role === 'user' && <><button className="button small" disabled={busy} onClick={() => setTool('code')}>动态验证码</button>{!data.programs.length && <button className="button small primary" disabled={busy} onClick={() => setTool('advanced')}>添加第一个院校 / 专业</button>}</>}</div>
     <main>
       {!editable && detailVisibility.restricted && <p className="readonly-caption">当前为公开只读内容，部分信息由管理员隐藏。输入查看密码可显示完整内容。</p>}
       <div className="page-intro"><p>把复杂的申请，变成清晰的下一步。</p><span><i className="live-dot" />{data.programs.length} 个目标专业 · {cloud ? '云端共享管理' : '全程本地管理'}</span></div>
@@ -186,7 +192,7 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
       <WaitingPanel data={data} readOnly={!editable} disabled={busy} onSave={(next, businessChange = true) => commit(next, false, businessChange)} />
       <StageSummary data={data} filter={filter} readOnly={!editable} disabled={busy} onPreparation={async preparation => { if (!editable) return false; return await commit(updatePreparation(data, preparation)) }} onFilter={value => { setFilter(value); setFilterResetToken(v => v + 1); document.getElementById('programs')?.scrollIntoView({ block: 'start', behavior: 'smooth' }) }} />
       <ProgramTable key={JSON.stringify(detailVisibility)} schools={data.schools} filterResetToken={filterResetToken} programs={data.programs} sortMode={sortMode} pinnedIds={data.pinnedIds} readOnly={!editable} onPins={async pinnedIds => { if (await commit({ ...data, pinnedIds })) notify('自定义置顶顺序已保存。') }} filter={filter} highlighted={highlighted} onSort={async sortMode => { if (editable) await commit({ ...data, sortMode }, false, false); else setViewSort(sortMode) }} onClearFilter={() => setFilter(null)} onEdit={(id, stage) => setEditor({ id, stage })} />
-      <ExpenseSummary key={`expenses-${JSON.stringify(detailVisibility)}`} programs={data.programs} />
+      <div className="supporting-grid" key={`summaries-${JSON.stringify(detailVisibility)}`}><RecommendationBoard data={data} readOnly={!editable} disabled={busy} onSave={next => commit(next)} /><ExpenseSummary programs={data.programs} /></div>
       <GlobalTasks data={data} readOnly={!editable} onToggle={async (key, value) => { if (await commit({ ...data, globals: { ...data.globals, [key]: value } })) notify('入学准备清单已更新。') }} />
     </main>
     <footer className="app-footer"><span><Icon name="shield" size={15} />{cloud ? '只有管理员可修改数据或访问设置。' : '你的进度、备注和金额只保存在此浏览器，不上传服务器。'}</span><span>{cloud ? '约每 30 秒检查更新；离线不会自动保存。' : '记得定期导出备份，为每一步留一份底。'}</span></footer>
@@ -196,7 +202,9 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
     {tool === 'password' && cloud && <CloudPassword onClose={() => setTool(null)} onChanged={() => { setTool(null); void reload?.(); notify('云端管理员密码已修改，其他设备的旧会话已失效。') }} />}
     {tool === 'viewer' && editable && <ViewerPassword cloud={cloud} onClose={() => setTool(null)} onChanged={async () => { await reload?.(); window.dispatchEvent(new Event('flamescion-security-changed')); setTool(null); notify('查看密码或访问设置已保存，管理员密码与申请数据不变。') }} />}
     {tool === 'advanced' && editable && <AdvancedAdmin data={data} onClose={() => setTool(null)} onSave={async next => { const ok = await commit(next); if (ok) { setFilter(null); setEditor(null); setHighlighted(null); notify('院校、标签与档位配置已保存。') } return ok }} />}
-    {tool === 'knowledge' && editable && <UniversityKnowledge universities={UNIVERSITIES} onClose={() => setTool(null)} />}
+    {tool === 'knowledge' && <UniversityKnowledge cloud={cloud} onClose={() => setTool(null)} />}
+    {tool === 'map' && <Modal title="启航地图" onClose={() => setTool(null)}><p>启航地图正在规划中，敬请期待后续版本。</p></Modal>}
+    {tool === 'news' && <LatestNews cloud={cloud} canSubmit={!shared && account?.role === 'user'} onClose={() => setTool(null)} onRead={news.markSeen} />}
     {tool === 'guide' && editable && <AdminGuide onClose={() => setTool(null)} />}
     {tool === 'code' && editable && cloud && account?.role === 'user' && <UserCode onClose={() => setTool(null)} />}
     {tool === 'login' && !editable && !shared && <AdminLogin cloud={cloud} onClose={() => setTool(null)} onSuccess={() => onMode('admin')} />}

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { returningVisitor } from '../scripts/playwright-storage'
 import type { Page } from '@playwright/test'
 import { USER_MANUAL } from '../src/data/userManual'
 import { STORAGE_KEY } from '../src/lib/domain'
@@ -92,7 +93,7 @@ test('closed stage drags only vertically without loading models or opening, supp
 })
 
 test('touch drag and canceled gestures never open the closed stage, while an actual tap opens it', async ({ browser }) => {
-  const context = await browser.newContext({ hasTouch: true, viewport: { width: 320, height: 900 } })
+  const context = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5173'), hasTouch: true, viewport: { width: 320, height: 900 } })
   try {
     const page = await context.newPage(); await page.goto('/')
     const tab = page.locator('.pet-opener'), first = (await tab.boundingBox())!, client = await context.newCDPSession(page)

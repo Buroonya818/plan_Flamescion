@@ -8,6 +8,8 @@ import type { CloudContext, Document, Options } from './handler'
 import { DETAIL_POLICY_VERSION, upgradeHiddenFields } from '../src/lib/detailAccess'
 import type { FeedbackMessage } from '../src/types'
 import { changeAnnouncement, readAnnouncements } from './announcements'
+import { changeNews, publicNews, readNews, submitNews } from './news'
+import { readCptFeed } from './cptCache'
 
 export const ACCOUNTS_KEY = 'accounts-control-v1'
 export const ACCOUNT_COOKIE = 'flamescion_account'
@@ -21,7 +23,7 @@ const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v ===
 const hex = (v: unknown, size: number): v is string => typeof v === 'string' && new RegExp(`^[a-f0-9]{${size}}$`).test(v)
 const uuid = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9-]{36}$/.test(v)
 interface Consent { nonce: string; hash: string; expires: number; attempts: number; redeemedBy?: string }
-interface User { id: string; username: string; normalized: string; credential: Credential; epoch: string; archiveKey: string; deleted: boolean; consent?: Consent; newRegistration?: boolean; cleanupPending?: boolean }
+interface User { id: string; username: string; normalized: string; credential: Credential; epoch: string; archiveKey: string; deleted: boolean; consent?: Consent; newRegistration?: boolean; cleanupPending?: boolean; operatorNote?: string }
 interface Invitation { id: string; hash: string; expires: number; maxUses: number; used: number; revoked: boolean }
 interface Control { version: 1; operator: { credential: Credential; epoch: string }; users: User[]; invitations: Invitation[] }
 interface AccountSession { role: 'user' | 'operator'; accountId?: string; epoch: string; expires: number }
@@ -55,7 +57,8 @@ function parseControl(raw: unknown): Control {
       consent = { nonce: c.nonce, hash: c.hash, expires: c.expires, attempts: Number(c.attempts), ...(c.redeemedBy ? { redeemedBy: c.redeemedBy } : {}) }
     }
     if (value.newRegistration !== undefined && typeof value.newRegistration !== 'boolean' || value.cleanupPending !== undefined && typeof value.cleanupPending !== 'boolean') throw new Error('user flags')
-    return { id: value.id, ...name, epoch: value.epoch, archiveKey: String(value.archiveKey), deleted: value.deleted, credential: credentialFrom(value.credential), ...(consent ? { consent } : {}), ...(value.newRegistration === true ? { newRegistration: true } : {}), ...(value.cleanupPending === true ? { cleanupPending: true } : {}) }
+    if (value.operatorNote !== undefined && (typeof value.operatorNote !== 'string' || value.operatorNote.length > 200)) throw new Error('operator note')
+    return { id: value.id, ...name, epoch: value.epoch, archiveKey: String(value.archiveKey), deleted: value.deleted, credential: credentialFrom(value.credential), ...(consent ? { consent } : {}), ...(value.newRegistration === true ? { newRegistration: true } : {}), ...(value.cleanupPending === true ? { cleanupPending: true } : {}), ...(value.operatorNote !== undefined ? { operatorNote: value.operatorNote as string } : {}) }
   })
   const invitationIds = new Set<string>()
   const invitations = raw.invitations.map(v => {
@@ -143,16 +146,28 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
 
   return async (request: Request, context: CloudContext): Promise<Response> => {
     const url = new URL(request.url), action = url.searchParams.get('action') ?? 'status'
+    if (action === 'cpt-reference') {
+      if (request.method !== 'GET') return response({ error: '请求方法不受支持。' }, 405)
+      try { return response({ feed: await readCptFeed(repo, now()) }) }
+      catch { return response({ error: 'CPT自动更新暂不可用，保留内置参考。' }, 503) }
+    }
     if (action === 'announcements') {
       if (request.method !== 'GET') return response({ error: '请求方法不受支持。' }, 405)
       try { return response({ messages: options.enabled ? (await readAnnouncements(repo)).messages : [] }) }
       catch (failure) { return response({ error: failure instanceof HttpError ? failure.message : '公告读取失败，请稍后重试。' }, 503) }
+    }
+    if (action === 'news' || action === 'news-status') {
+      if (request.method !== 'GET') return response({ error: '请求方法不受支持。' }, 405)
+      try { return response(options.enabled ? await publicNews(repo, action === 'news-status') : action === 'news-status' ? { updates: [] } : { articles: [] }) }
+      catch (failure) { return response({ error: failure instanceof HttpError ? failure.message : '最新动向暂不可用。' }, 503) }
     }
     if (!options.enabled) return action === 'account-status' ? response({ enabled: false }) : legacy(request, context)
     try {
       const shareActions: Record<string, string> = { 'share-status': 'status', 'share-login': 'detail-login', 'share-logout': 'detail-logout', 'share-data': 'data', 'share-offers': 'offers' }
       const methods: Record<string, string> = { 'share-status': 'GET', 'share-login': 'POST', 'share-logout': 'POST', 'share-data': 'GET', 'share-offers': 'GET', 'account-status': 'GET', 'account-setup': 'POST', 'account-login': 'POST', 'account-register': 'POST', 'account-logout': 'POST', 'account-password': 'POST', 'account-delete-intent': 'POST', 'account-delete': 'POST', 'user-feedback': 'POST', 'operator-feedback': 'GET', 'operator-feedback-resolve': 'POST', 'operator-feedback-delete': 'POST', 'user-code': 'POST', 'operator-users': 'GET', 'operator-invites': 'GET', 'operator-invite': 'POST', 'operator-revoke': 'POST', 'operator-delete': 'POST', 'operator-data': 'GET', 'operator-authorize': 'POST', 'operator-save': 'PUT' }
       Object.assign(methods, { 'operator-announcements': 'GET', 'operator-announcement-send': 'POST', 'operator-announcement-remind': 'POST', 'operator-announcement-delete': 'POST' })
+      Object.assign(methods, { 'operator-user-note': 'POST' })
+      Object.assign(methods, { 'user-news-submit': 'POST', 'operator-news': 'GET', 'operator-news-save': 'POST', 'operator-news-delete': 'POST' })
       const method = methods[action]
       if (method && request.method !== method) throw new HttpError(405, '请求方法不受支持。')
       if (request.method !== 'GET') {
@@ -274,6 +289,19 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         return createHandler(accountRepository(repo, user), options)(request, context)
       }
       if (!auth) throw new HttpError(401, '账号会话已失效，请重新登录。')
+      if (['user-news-submit', 'operator-news', 'operator-news-save', 'operator-news-delete'].includes(action)) {
+        const submitting = action === 'user-news-submit'
+        if (submitting ? !auth.user : auth.session.role !== 'operator') throw new HttpError(403, submitting ? '仅登录用户可以投稿。' : '此操作需要平台管理账号。')
+        if (action === 'operator-news') return response(await readNews(repo))
+        const body = await readBody(request)
+        await rateLimit(`news:${auth.user?.id ?? auth.tokenHash}`)
+        const authorize = async () => {
+          const latest = await control(), still = latest ? await actor(request, latest.doc) : null
+          if (submitting ? !still?.user || still.user.id !== auth.user!.id : still?.session.role !== 'operator') throw new HttpError(401, '账号会话已失效，请重新登录。')
+        }
+        await authorize()
+        return submitting ? await submitNews(repo, body, auth.user!, now(), authorize) : await changeNews(repo, action, body, now(), authorize)
+      }
       if (['operator-announcements', 'operator-announcement-send', 'operator-announcement-remind', 'operator-announcement-delete'].includes(action)) {
         requireOperator(auth)
         if (action === 'operator-announcements') return response(await readAnnouncements(repo))
@@ -370,9 +398,20 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
       }
       if (action.startsWith('operator-')) {
         requireOperator(auth)
-        if (action === 'operator-users') return response({ users: current.doc.users.filter(u => !u.deleted || u.cleanupPending).map(u => ({ ...profile(u), ...(u.deleted ? { cleanupPending: true } : {}) })), revision: current.entry.etag })
+        if (action === 'operator-users') return response({ users: current.doc.users.filter(u => !u.deleted || u.cleanupPending).map(u => ({ ...profile(u), operatorNote: u.operatorNote ?? '', ...(u.deleted ? { cleanupPending: true } : {}) })), revision: current.entry.etag })
         if (action === 'operator-invites') return response({ invitations: current.doc.invitations.map(({ hash: _hash, ...safe }) => safe), revision: current.entry.etag })
         const body = request.method === 'GET' ? {} : await readBody(request)
+        if (action === 'operator-user-note') {
+          if (typeof body.note !== 'string' || body.note.length > 200) throw new HttpError(400, '账号备注最多200字。')
+          await rateLimit(`user-note:${auth.tokenHash}`)
+          const latest = await control()
+          requireOperator(latest ? await actor(request, latest.doc) : null)
+          if (!latest || body.revision !== latest.entry.etag) throw new HttpError(409, '账号状态已变化，请重新读取后重试；未覆盖其他操作。')
+          const user = target(latest.doc, body.accountId), note = body.note.trim()
+          if ((user.operatorNote ?? '') === note) return response({ ok: true, revision: latest.entry.etag })
+          const revision = await storeControl({ ...latest.doc, users: latest.doc.users.map(u => u.id === user.id ? { ...u, operatorNote: note } : u) }, latest.entry.etag)
+          return response({ ok: true, revision })
+        }
         if (action === 'operator-invite') {
           if (current.doc.invitations.length >= 1000 || body.revision !== current.entry.etag) throw new HttpError(409, '请刷新激活码列表后重试。')
           const maxUses = body.maxUses ?? 1, hours = body.hours ?? 24

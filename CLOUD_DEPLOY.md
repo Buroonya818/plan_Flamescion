@@ -2,6 +2,13 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
+**2.3.0完整验收通过，尚未发布**：328单测／174浏览器、两Function隔离、四preview／跨重启及其余验证全部通过，原2.2.0只读基线通过。按test→main流程，原账号／密码／隐私／业务不重新初始化。部署必须同时包含planner与新`cpt-refresh`定时Function，不能只上传dist；原Functions／Blobs环境保持，不添加VITE_密钥或新增数据库。
+
+- `cpt-refresh`配置`0 0 * * *`，按UTC每日00:00每24小时一次；仅production运行。Netlify Scheduled Functions仅published deploy自动执行、不能直接URL调用，本轮不改套餐或计费。源GET限8秒／2MB，不执行第三方JS；公开anon配置只在内存，规则或身份变动失败保旧，不自动退回官方校网。
+- 共享`cpt-reference-cache-v1`与120秒CAS刷新锁，23小时防重复；48小时过期或失败提示，缺省用内置快照。公共`cpt-reference`GET仅投影读取，不触发刷新或业务写入。核验应查看定时任务配置／下次执行和公共响应，不以真实账号或测试公告／投稿验证。
+- 动向使用独立`latest-news-v1`，公开`news`／`news-status`只返回已发布字段／版本，未审、拒稿、投稿人均私存；管理写入保持角色／同源JSON／限速／CAS／预览禁写，不进申请备份。最新版本通知只记浏览器当前版本键，不写公告或业务库。
+- 推荐人pending／emailDate为可选严格字段，旧档不猜测；notes保护移除完整推荐人记录。新增部分填表兼容补内置档，不改读取历史时间。分语言字典／功能chunk及内联小旗必须随完整dist一起发布，原SVG与许可保留。
+
 **2.2.0已发布并核验**：307单测／本地126／cloud15／accounts20（161浏览器）／typecheck／build／Function隔离及四套preview／跨重启通过。应用`f798ebc`正常test→main，Production `6ae712f689fa9d7202d7f8c3` published ready／commit正确；match-dist／pets只读核验通过、错误0／生产写入0，账号／密码／隐私／业务保持。等待`color`为8值可选枚举，旧档不补默认字段，服务端严格校验；仅外观变更不更新业务时间，实际起点／进度仍打时间。CPT是开发脚本GET第三方生成的公共静态资料，不新增本站数据库、密钥或运行时Supabase；只读反馈／捐款外链不接支付或收费权限。QQ两图随public/support发布，用户原DOCX／Pets不纳入。
 
 **2.1.1已发布并核验**：300单测、本地122／cloud15／accounts19、build／Function隔离及四套preview／跨重启全过。应用`d8e6f2a`已正常test→main发布，Production `6ae5f1c1c9f37ef54d1d2f19` published ready／commit正确，原siteId／main／allowed=[main]不变；线上JS／CSS匹配dist、qa旗／说明／手册、账号保护及两模型只读核验通过，错误0／生产写入0。258库／关联五榜、26目的地／QAR、配置草稿保护与文档CPT仅更新代码和公共参考资料；不上传DOCX、不在运行时联网或重建云端申请库，原账号／密码／保护／业务保持。内部授权机制见维护文档，不放公开更新条目。
@@ -20,7 +27,7 @@
 
 费用受限响应的fee／deposit.money为null，仅受限解析接受；notes移除环节及材料／考试备注，preparation移除整个准备扩展，私人原文保留，客户端也拒绝含受保护字段的受限响应。准备为可选业务字段，旧v1／v2无需填补，用户明确保存才新增；考试范围／版本／日期严格校验、原子导入、服务端计时。旧D→D1及网申“计划递交”兼容读取不改业务时间，缴费联动仅真实编辑发生，不在读取补历史；不新增在线汇率或考试平台连接。
 
-院校目录schools及等待顺序waitingOrder继续可选；2.0的英文名／其它名／国家／knowledgeId也是可选字段，旧存档不补猜，目录校验大学名称／简称／元数据及引用一致性，顺序严格校验稳定ID；受限投影移除隐藏大学目录并重映射排序引用。258所知识库及CPT社区事实为静态公共JSON，不进入用户云端存档，也不随申请备份导出。隐藏偏好仅当前标签页，云端关闭敏感信息撤销共用查看会话并按指定字段投影，不改变全局密码配置。七项配置按账号私存，不进入业务备份。舞台偏好只存本机，原Pets DOCX、cpt1031.docx和私人附录不得进入Git、dist或部署包。
+院校目录schools及等待顺序waitingOrder继续可选；2.0的英文名／其它名／国家／knowledgeId也是可选字段，旧存档不补猜，目录校验大学名称／简称／元数据及引用一致性，顺序严格校验稳定ID；受限投影移除隐藏大学目录并重映射排序引用。258所知识库的身份／排名为静态公共JSON，CPT为每日独立公共缓存及离线内置回退，均不进入用户档案或申请备份。隐藏偏好仅当前标签页，云端关闭敏感信息撤销共用查看会话并按指定字段投影，不改变全局密码配置。七项配置按账号私存，不进入业务备份。舞台偏好只存本机，原Pets DOCX、cpt1031.docx和私人附录不得进入Git、dist或部署包。
 
 1. 在 `test` 开发、隔离验证、推送test；核验生产部署／资产未变，再按授权合并／推送main。
 2. 保留备份与当前库；**不初始化、不清空、不改密码、不改账号开关**。
@@ -38,7 +45,7 @@ npx netlify-cli@latest status
 npx netlify-cli@latest deploy --prod --context production
 ```
 
-命令按`netlify.toml`构建dist并打包planner Function；不能只拖dist。Node24、npm＋package-lock。Git自动构建若报“Unrecognized Git contributor”，需验证提交邮箱／团队成员；可用已授权CLI部署，不是通过改应用绕过平台要求。
+命令按`netlify.toml`构建dist并打包planner与cpt-refresh Functions；不能只拖dist。Node24、npm＋package-lock。Git自动构建若报“Unrecognized Git contributor”，需验证提交邮箱／团队成员；可用已授权CLI部署，不是通过改应用绕过平台要求。
 
 5. 只读核验首页200、入口JS与本地SHA256一致、原账号初始化／保护保持。账号开启时未登录`data`仍401；`share-data`未验证时返回按配置脱敏的只读内容而非401，不要求生产真实账号读取以测试。记录deployId与结果，不在生产写进度、改设置或测试注销。
 

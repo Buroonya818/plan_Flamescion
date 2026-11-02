@@ -121,7 +121,7 @@ describe('云端初始化与公开读取', () => {
     const read = await (await call(b.handler, 'data', 'GET', undefined, b.cookie)).json()
     expect(read.data.programs[0].stages.ps.status).toBe('材料欠缺')
     expect(read.data.programs[0].stages.application.status).toBe('填表完成')
-    expect(read.data.customization.stages.application[1]).toMatchObject({ value: '填表完成', color: '#654321', advances: true, complete: false })
+    expect(read.data.customization.stages.application.find((o: { value: string }) => o.value === '填表完成')).toMatchObject({ value: '填表完成', color: '#654321', advances: true, complete: false })
     expect(read.data.customization.stages.ps[0]).toMatchObject({ value: '材料未准备', color: '#123456', advances: false })
     expect(read.data.updatedAt).toBe(document.data.updatedAt)
     expect(b.repo.entries.get(PLANNER_KEY)).toEqual(original)

@@ -25,6 +25,7 @@ export const STAGES: readonly StageConfig[] = [
   ] },
   { key: 'application', label: '网申进度', options: [
     { value: '未开始', tone: 'darkgray', advances: false, complete: false },
+    { value: '部分填表', tone: 'blue', advances: true, complete: false },
     { value: '填表完成', tone: 'purple', advances: true, complete: false },
     { value: '已递交', tone: 'green', advances: true, complete: true },
   ] },

@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { chromium, expect } from '@playwright/test'
+import { returningVisitor } from './returning-visitor.mjs'
 
 // 独立的临时浏览器 profile，绝不接触日常浏览器数据。
 const tempRoot = process.platform === 'win32' && process.env.LOCALAPPDATA
@@ -35,6 +36,7 @@ try {
     await expect(page.getByRole('button', { name: '管理员登出', exact: true })).toBeVisible()
   }
   context = await chromium.launchPersistentContext(profile, options)
+  await returningVisitor(context)
   let page = context.pages()[0]
   const errors = []
   page.on('pageerror', error => errors.push(error.message))

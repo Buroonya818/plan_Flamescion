@@ -52,6 +52,37 @@ if (matchDist) {
     assert(Number.isSafeInteger(message.reminder) && message.reminder >= 1)
   }
   console.log('Announcement public-field whitelist valid; anonymous management 401. GET-only, no test announcement sent.')
+  for (const action of ['operator-users', 'operator-news']) assert.equal((await get(`/api/cloud?action=${action}`)).status, 401)
+  const newsResponse = await get('/api/cloud?action=news'); assert.equal(newsResponse.status, 200)
+  const news = await newsResponse.json(); assert.deepEqual(Object.keys(news), ['articles']); assert(Array.isArray(news.articles) && news.articles.length <= 200)
+  for (const article of news.articles) {
+    assert.deepEqual(Object.keys(article).sort(), ['content', 'countries', 'id', 'publishedAt', 'sentiment', 'updatedAt', 'version'])
+    assert(Array.isArray(article.countries) && article.countries.length > 0)
+    assert(['positive', 'neutral', 'negative'].includes(article.sentiment))
+    assert.equal(typeof article.content, 'string'); assert(article.content.length <= 4000)
+    assert(Number.isSafeInteger(article.version) && article.version >= 1)
+  }
+  const updatesResponse = await get('/api/cloud?action=news-status'); assert.equal(updatesResponse.status, 200)
+  const newsStatus = await updatesResponse.json(); assert.deepEqual(Object.keys(newsStatus), ['updates']); assert(Array.isArray(newsStatus.updates) && newsStatus.updates.length <= 200)
+  for (const update of newsStatus.updates) {
+    assert.deepEqual(Object.keys(update).sort(), ['id', 'version'])
+    assert(Number.isSafeInteger(update.version) && update.version >= 1)
+  }
+  const cptResponse = await get('/api/cloud?action=cpt-reference'); assert.equal(cptResponse.status, 200)
+  const cptResult = await cptResponse.json(); assert.deepEqual(Object.keys(cptResult), ['feed'])
+  const cpt = cptResult.feed
+  assert.deepEqual(Object.keys(cpt).sort(), ['attemptedAt', 'collectedAt', 'records', 'refreshFailed', 'sourceUpdated', 'stale'])
+  assert(Number.isFinite(Date.parse(cpt.collectedAt)) && Number.isFinite(Date.parse(cpt.attemptedAt)))
+  assert.equal(typeof cpt.stale, 'boolean'); assert.equal(typeof cpt.refreshFailed, 'boolean')
+  const mapping = JSON.parse(await readFile('scripts/data/university-cpt-mapping.json', 'utf8')).matches
+  assert.equal(cpt.records.length, Object.keys(mapping).length)
+  assert.equal(new Set(cpt.records.map(record => record.id)).size, cpt.records.length)
+  for (const record of cpt.records) {
+    assert.equal(record.nameEn, mapping[record.id])
+    assert(['normal', 'review', 'suspend'].includes(record.status))
+    assert(Object.keys(record).every(key => ['id', 'nameEn', 'status', 'initialStatus', 'basis', 'votes', 'latestReport', 'evidence', 'scope', 'note', 'sourceChecked', 'summary', 'summaryUpdatedAt'].includes(key)))
+  }
+  console.log(`News public whitelists valid; private management 401. CPT ${cpt.records.length} reviewed mappings, collected ${cpt.collectedAt}, stale=${cpt.stale}, refreshFailed=${cpt.refreshFailed}. GET-only; scheduler not invoked.`)
 }
 
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge' })
@@ -69,6 +100,17 @@ try {
   const announcement = page.getByRole('dialog', { name: '网站公告', exact: true })
   if (await announcement.count()) await announcement.getByRole('button', { name: '我知道了', exact: true }).click()
   const { version } = JSON.parse(await readFile('package.json', 'utf8'))
+  if (matchDist) {
+    const latest = page.getByTestId('latest-release-notice')
+    // If an independent announcement arrived first, acknowledging it locally lets the deferred release appear.
+    await page.waitForFunction(() => !!document.querySelector('dialog[open]'))
+    if (await announcement.count()) await announcement.getByRole('button', { name: '我知道了', exact: true }).click()
+    await latest.waitFor()
+    assert.equal(await latest.locator('.release-note').count(), 1)
+    await latest.getByRole('heading', { name: `v${version}`, exact: true }).waitFor()
+    await page.getByRole('dialog', { name: '本次版本更新', exact: true }).getByRole('button', { name: '我知道了', exact: true }).click()
+    assert.equal(await page.evaluate(() => localStorage.getItem('flamescion.release.seen.v1')), version)
+  }
   if (matchDist) await page.getByRole('button', { name: '版本更新说明', exact: true }).filter({ hasText: `v${version}` }).waitFor()
   if (matchDist) assert.equal(await page.locator('.author-footer').count(), 0)
   for (const [locale, notes] of [['zh-CN', '版本更新说明'], ['de', 'Versionshinweise']]) {
@@ -78,8 +120,8 @@ try {
     if (matchDist && locale === 'zh-CN') {
       const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: `v${version}`, exact: true }) })
       const text = await release.innerText()
-      for (const content of ['默认折叠', '一分钟上手', '8种浅色', '庆祝', '反馈与充电', '自愿捐款', '社区加权', '版权声明']) assert(text.includes(content), `Missing release text: ${content}`)
-      assert(!/15\s*分钟|动态验证码|临时协助/.test(text), 'Internal assistance changes must stay out of public release notes')
+      for (const content of ['暂未提交', '推荐人看板', '部分填表', '星光', '24小时', '最新动向', '启航地图', '按需加载']) assert(text.includes(content), `Missing release text: ${content}`)
+      assert(!/15\s*分钟|动态验证码|临时协助|账号备注|operator-user-note/.test(text), 'Internal maintenance changes must stay out of public release notes')
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     assert(await page.getByRole('dialog').evaluate(el => el.scrollWidth <= el.clientWidth))
@@ -97,7 +139,7 @@ try {
       if (locale === 'zh-CN') assert((await manual.locator('.guide-section').last().innerText()).includes('额外链接'))
       if (locale === 'zh-CN') {
         const text = await manual.innerText()
-        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', 'QAR', '258所', '卡塔尔QAT', 'cptmap.com', '7天半衰期', '一分钟上手', '反馈与充电', '一直免费', '版权声明', '院校知识库', 'CSRankings', 'CarlosJoe']) assert(text.includes(content), `Missing manual text: ${content}`)
+        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', 'QAR', '258所', '卡塔尔QAT', 'cptmap.com', '7天半衰期', '一分钟上手', '推荐人看板', '邮件日期', '部分填表', '每天更新一次', '最新动向', '启航地图', '最新一版', '一直免费', '版权声明', '院校知识库', 'CSRankings', 'CarlosJoe']) assert(text.includes(content), `Missing manual text: ${content}`)
         assert.equal(await manual.locator('.author-footer').textContent(), '作者：CarlosJoe')
         assert((await manual.locator('.manual-quotation').textContent()).includes('当执拗的黑暗填满长夜的时候'))
       } else assert(!/[\u3400-\u9fff]/.test(await manual.evaluate(el => { const copy = el.cloneNode(true); copy.querySelectorAll('[data-verbatim]').forEach(n => n.remove()); return copy.textContent })))

@@ -36,9 +36,9 @@ describe('local detail protection and password controls', () => {
       grantLocalDetail(); revokeLocalDetail(); expect(localDetailGranted()).toBe(false)
     } finally { revokeLocalDetail(); vi.unstubAllGlobals() }
   })
-  it.each([['zh-CN', '显示密码'], ['zh-TW', '顯示密碼'], ['en', 'Show password'], ['ja', 'パスワードを表示'], ['de', 'Passwort anzeigen']] as const)('starts masked with a non-submit accessible toggle in %s', (locale, label) => {
+  it.each([['zh-CN', '显示密码'], ['zh-TW', '顯示密碼'], ['en', 'Show password'], ['ja', 'パスワードを表示'], ['de', 'Passwort anzeigen']] as const)('starts masked with a non-submit accessible toggle in %s', async (locale, label) => {
     try {
-      setLocale(locale)
+      await setLocale(locale)
       const html = renderToStaticMarkup(createElement(PasswordInput, { label: '管理员密码', required: true, minLength: 6, maxLength: 256, autoComplete: 'current-password', disabled: true }))
       expect(html).toContain('type="password"')
       expect(html).toContain('type="button"')
@@ -47,6 +47,6 @@ describe('local detail protection and password controls', () => {
       expect(html).toContain('aria-controls=')
       expect(html).toContain('disabled=""')
       expect(html).toContain('minLength="6"')
-    } finally { setLocale('zh-CN') }
+    } finally { await setLocale('zh-CN') }
   })
 })

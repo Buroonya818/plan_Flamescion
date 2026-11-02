@@ -7,6 +7,7 @@ import { USER_MANUAL } from '../data/userManual'
 import { AuthorFooter } from './AuthorFooter'
 import { EXTRA_LINKS } from '../data/quickGuide'
 import { PETS } from '../pets/registry'
+import { LatestReleaseNotice } from './LatestReleaseNotice'
 
 function ManualExtras({ id }: { id: string }) {
   return <Localized>{id === 'links' && <ul className="manual-extra-links">{EXTRA_LINKS.map(link => <li key={link.label}><strong>{link.label}</strong>{link.urls.map(url => <a key={url} href={url} target="_blank" rel="noopener noreferrer" data-verbatim>{url}</a>)}</li>)}</ul>}{id === 'copyright' && <ul className="manual-model-credits">{PETS.map(pet => <li key={pet.id}><strong>{pet.name}</strong>{pet.credits.map(credit => <p data-verbatim key={credit}>{credit}</p>)}</li>)}</ul>}</Localized>
@@ -76,5 +77,6 @@ export function ProductInfoBar() {
     <UserManualButton />
     <LanguageSelector />
     {notes && <ReleaseNotes onClose={() => setNotes(false)} />}
+    <LatestReleaseNotice />
   </div></Localized>
 }

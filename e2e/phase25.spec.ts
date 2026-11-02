@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { returningVisitor } from '../scripts/playwright-storage'
 import { enterAdmin, visitAdmin } from './helpers'
 import { createInitialData, STORAGE_KEY } from '../src/lib/domain'
 import { extended } from '../src/lib/customization'
@@ -72,6 +73,7 @@ test('knowledge keeps its height for small searches, uses popular destinations a
   await visitAdmin(page)
   await page.getByRole('button', { name: '院校知识库', exact: true }).click()
   const dialog = page.getByRole('dialog'), trigger = dialog.locator('.destination-trigger')
+  await expect(dialog.locator('.university-body')).toBeVisible() // Measure the loaded feature, not its immediate loading placeholder.
   const initial = await dialog.boundingBox()
   await dialog.getByLabel('搜索院校', { exact: true }).fill('not-a-real-school-no-results')
   expect((await dialog.boundingBox())!.height).toBe(initial!.height)
@@ -92,7 +94,7 @@ test('knowledge keeps its height for small searches, uses popular destinations a
 })
 
 test('real mobile touch can select NUS and all toolbar buttons use matching metrics', async ({ browser }) => {
-  const context = await browser.newContext({ viewport: { width: 320, height: 900 }, isMobile: true, hasTouch: true })
+  const context = await browser.newContext({ storageState: returningVisitor('http://127.0.0.1:5173'), viewport: { width: 320, height: 900 }, isMobile: true, hasTouch: true })
   try {
     const page = await context.newPage(); await visitAdmin(page)
     const metrics = await page.locator('.advanced-toolbar .button').evaluateAll(nodes => nodes.map(n => { const s = getComputedStyle(n); return [s.fontSize, s.padding, n.getBoundingClientRect().height] }))

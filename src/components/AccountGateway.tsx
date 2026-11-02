@@ -4,12 +4,14 @@ import type { ReactNode } from 'react'
 import { cloudRequest, refreshCloudSecurity } from '../lib/cloud'
 import { Localized } from '../lib/i18n'
 import { PasswordInput } from './PasswordInput'
-import { OperatorConsole } from './OperatorConsole'
+import { deferred } from './Deferred'
 import { AccountDelete, AccountPassword } from './AccountTools'
 import { UserFeedback } from './AccountFeedback'
 import { AccountOnboarding } from './AccountOnboarding'
 import { UserManualButton } from './Information'
 import { AnnouncementNotifications } from './Announcements'
+
+const OperatorConsole = deferred<Record<string, never>>(() => import('./OperatorConsole').then(m => ({ default: m.OperatorConsole })), '平台管理', true)
 
 interface Account { id?: string; username: string; role: 'user' | 'operator'; needsSetup?: boolean }
 interface Status { enabled: boolean; initialized?: boolean; setupAvailable?: boolean; account?: Account | null }

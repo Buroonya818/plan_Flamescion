@@ -14,6 +14,7 @@ import { useDetailVisibility } from './DetailVisibilityContext'
 import { useNarrowLayout } from '../hooks/useNarrowLayout'
 import { CollapseBody, usePanelCollapse } from './PanelCollapse'
 import { schoolDisplay } from '../lib/schoolDisplay'
+import { recommenderStatus } from '../lib/recommendations'
 
 function liveProgress(program: Program, customization: ReturnType<typeof useCustomization>) {
   const index = furthestStage(program, customization)
@@ -70,7 +71,7 @@ export function ProgramTable({ programs: storedPrograms, schools: schoolMetadata
               <span className={`cell-date ${progress.date ? '' : 'no-date'}`}>{progress.date || (readOnly ? '未设置日期' : '点击设置')}</span>
               {stage.key === 'admission' && progress.status === 'Offer' && progress.offerDate && <span className="cell-extra">录取 {progress.offerDate}</span>}
               {(stage.key === 'recommendation' && progress.status === '部分提交' || stage.key === 'ps' && progress.status === '材料欠缺') && progress.missing.length > 0 && <span className="cell-extra">缺：<span data-verbatim>{progress.missing.map(item => (stage.key === 'ps' ? DEFAULT_MATERIAL_ITEMS : DEFAULT_RECOMMENDATION_ITEMS).includes(item) ? tr(item) : item).join(currentLocale().startsWith('zh') ? '、' : ', ')}</span></span>}
-              {stage.key === 'recommendation' && progress.recommenders?.map(r => <span className="cell-extra" key={r.name}><span data-verbatim>{r.name}</span> · {r.submitted ? '已提交' : r.communicated ? '已沟通递交' : '待确认'}</span>)}
+              {stage.key === 'recommendation' && progress.recommenders?.map(r => <span className="cell-extra" key={r.name}><span data-verbatim>{r.name}</span> · {tr(recommenderStatus(r))}</span>)}
               {stage.key === 'ps' && !hiddenMoney && progress.materialFees?.length ? <span className="cell-extra">{tf('材料费用：{0} 笔', [progress.materialFees.length])}</span> : null}
               {!hiddenMoney && progress.money && <>
                 {progress.money.planned !== null && <span className="cell-extra">计划 {formatAmount(progress.money.planned)} {progress.money.plannedCurrency}</span>}

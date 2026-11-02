@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
 import { join } from 'node:path'
 import { chromium, expect } from '@playwright/test'
+import { returningVisitor } from './returning-visitor.mjs'
 
 const root = process.env.LOCALAPPDATA ? join(process.env.LOCALAPPDATA, 'Temp', 'opencode') : process.env.TMPDIR
 if (!root) throw new Error('Set TMPDIR to an approved temporary directory.')
@@ -29,6 +30,7 @@ async function stop() {
 const errors = [], assets = [], network = []
 async function openBrowser() {
   context = await chromium.launchPersistentContext(profile, { channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge', headless: true, viewport: { width: 1000, height: 900 } })
+  await returningVisitor(context)
   const page = context.pages()[0]
   page.on('pageerror', error => errors.push(error.message))
   page.on('request', request => {

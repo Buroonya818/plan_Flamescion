@@ -64,7 +64,7 @@ export function parseCustomization(raw: unknown): Customization {
   if (raw.recommendationItems !== undefined && (!Array.isArray(raw.recommendationItems) || raw.recommendationItems.length > 50 || raw.recommendationItems.some(v => !text(v, 60) || String(v).trim() !== v) || new Set(raw.recommendationItems).size !== raw.recommendationItems.length)) throw new Error('网推选项需唯一且为1–60字，最多50项。')
   if (raw.materialItems !== undefined && (!Array.isArray(raw.materialItems) || raw.materialItems.length > 50 || raw.materialItems.some(v => !text(v, 60) || String(v).trim() !== v) || new Set(raw.materialItems).size !== raw.materialItems.length)) throw new Error('材料选项需唯一且为1–60字，最多50项。')
   function stageOptions(key: keyof Customization['stages'], base: readonly StatusOption[]) {
-    const value = (raw as { stages: Record<string, unknown> }).stages[key]
+    let value = (raw as { stages: Record<string, unknown> }).stages[key]
     if (key === 'recommendation' && Array.isArray(value) && !value.some(v => object(v) && v.value === '计划推荐人中')) {
       // Validate the complete previous catalog before adding the new built-in.
       const previous = options(value, base.filter(o => o.value !== '计划推荐人中'))
@@ -72,7 +72,13 @@ export function parseCustomization(raw: unknown): Customization {
       return [...previous.slice(0, at), { ...base.find(o => o.value === '计划推荐人中')! }, ...previous.slice(at)]
     }
     if (key === 'application' && Array.isArray(value) && value.some(v => object(v) && v.value === '计划递交')) {
-      return options(options(value, LEGACY_APPLICATION_OPTIONS).map(option => ({ ...option, value: applicationStatus(option.value)! })), base)
+      value = options(value, LEGACY_APPLICATION_OPTIONS).map(option => ({ ...option, value: applicationStatus(option.value)! }))
+    }
+    if (key === 'application' && Array.isArray(value) && !value.some(v => object(v) && v.value === '部分填表')) {
+      // Only a fully valid previous catalog can acquire the new built-in.
+      const previous = options(value, base.filter(o => o.value !== '部分填表'))
+      const at = previous.findIndex(o => o.value === '未开始') + 1
+      return [...previous.slice(0, at), { ...base.find(o => o.value === '部分填表')! }, ...previous.slice(at)]
     }
     if (key === 'ps' && Array.isArray(value) && value.some(v => object(v) && LEGACY_PS_OPTIONS.some(o => o.value === v.value))) {
       // Validate the complete legacy catalog first: migration must not bypass semantic checks.

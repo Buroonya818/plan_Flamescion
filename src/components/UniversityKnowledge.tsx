@@ -7,19 +7,33 @@ import { DestinationLabel, DestinationSelector } from './DestinationSelector'
 import { Modal } from './Modal'
 import { UniversityReferenceDetails } from './UniversityReferenceDetails'
 import { useNarrowLayout } from '../hooks/useNarrowLayout'
+import { useCptReference } from '../hooks/useCptReference'
+import { UNIVERSITIES } from '../data/universities'
 
 const RANKING_LABELS = { qs: 'QS 2027', the: 'THE 2027', usnews: 'U.S. News 2026–2027', arwu: 'ARWU 2026', cs: 'CSRankings 2016–2026' }
 const PAGE_SIZE = 24
 
-export function UniversityKnowledge({ universities, onClose }: { universities: readonly University[]; onClose: () => void }) {
+export function UniversityKnowledge({ universities = UNIVERSITIES, onClose, cloud = false }: { universities?: readonly University[]; onClose: () => void; cloud?: boolean }) {
   const locale = useLocale()
+  const live = useCptReference(cloud)
+  const catalog = useMemo(() => {
+    if (!live.feed) return universities
+    const feed = live.feed, records = new Map(feed.records.map(r => [r.id, r]))
+    return universities.map(u => {
+      const record = records.get(u.id)
+      if (u.country !== 'USA' || !record || record.nameEn !== u.cpt?.nameEn) return u
+      const { id: _id, ...reference } = record
+      return { ...u, cpt: { ...reference, source: 'https://cptmap.com/', sourceType: 'cptmap-community' as const, collectedAt: feed.collectedAt, sourceUpdated: feed.sourceUpdated } }
+    })
+  }, [universities, live.feed])
   const narrow = useNarrowLayout(), [filtersOpen, setFiltersOpen] = useState(false)
   const [query, setQuery] = useState(''), [country, setCountry] = useState(''), [order, setOrder] = useState<UniversityOrder>('country'), [page, setPage] = useState(0)
-  const results = useMemo(() => orderUniversities(searchUniversities(universities, query).filter(u => !country || u.country === country), order, locale), [universities, query, country, order, locale])
+  const results = useMemo(() => orderUniversities(searchUniversities(catalog, query).filter(u => !country || u.country === country), order, locale), [catalog, query, country, order, locale])
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE)), current = Math.min(page, pages - 1)
   return <Modal title="院校知识库" wide className="university-modal" onClose={onClose}>
     <div className="university-body">
     <p className="readonly-caption">本地参考快照，不读取或修改申请清单。名次保留并列与区间，NA 表示未参与、未收录或无独立适用名次，不代表 0。</p>
+    {cloud && <div className="cpt-freshness" role="status"><p>CPT由服务端每24小时仅从cptmap接口自动更新；打开知识库读取共享缓存，不向来源发送申请数据。</p>{live.loading && <p>正在读取CPT共享缓存，内置参考仍可浏览。</p>}{live.failed ? <p className="cloud-warning">CPT自动更新暂不可用，继续显示上次参考，请留意采集时间。</p> : live.feed && <><p>{tr('CPT最近成功更新')}：<time data-verbatim>{live.feed.collectedAt}</time></p>{live.stale && <p className="cloud-warning">CPT缓存已过期或最近更新失败；保留上次成功结果，不代表政策已核实。</p>}</>}</div>}
     {narrow && <button type="button" className="button university-filter-toggle" aria-expanded={filtersOpen} aria-controls="university-filter-fields" onClick={() => setFiltersOpen(value => !value)}>{filtersOpen ? '收起搜索与筛选' : '搜索与筛选'}<span>{tf('共 {0} 所院校', [results.length])}</span></button>}
     <div className="university-filters" id="university-filter-fields" hidden={narrow && !filtersOpen}>
       <label>搜索院校<input type="search" aria-label="搜索院校" value={query} onChange={e => { setQuery(e.target.value); setPage(0) }} maxLength={500} placeholder="名称、英文名或简称" /></label>
@@ -34,7 +48,7 @@ export function UniversityKnowledge({ universities, onClose }: { universities: r
         <div className="university-country"><DestinationLabel destination={destinationFor(u.country)!} /></div>
         <dl className="university-names"><div><dt>本国语言名称</dt><dd data-verbatim>{u.nativeName}</dd></div><div><dt>院校简称</dt><dd data-verbatim>{u.abbreviation}</dd></div></dl>
         <dl className="university-rankings">{RANKING_KEYS.map(key => <div key={key}><dt>{RANKING_LABELS[key]}</dt><dd data-verbatim>{u.rankings[key] ?? 'NA'}</dd></div>)}</dl>
-        <UniversityReferenceDetails university={u} universities={universities} />
+        <UniversityReferenceDetails university={u} universities={universities} automatic={cloud} />
         {u.note && <p className="field-hint">{tr(u.note)}</p>}
         {u.wikidata && <a className="university-source" href={`https://www.wikidata.org/wiki/${u.wikidata}`} target="_blank" rel="noreferrer">名称资料来源</a>}
         {!u.wikidata && u.identitySource && <a className="university-source" href={u.identitySource} target="_blank" rel="noreferrer">名称资料来源</a>}
