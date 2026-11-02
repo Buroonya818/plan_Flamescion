@@ -2,7 +2,7 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-**2.3.1完整验收通过，待发布**：331单测／179浏览器、两Function隔离、四preview／校徽跨重启及其余验证全过，生产2.3.0只读基线通过。新增校徽是自托管静态PNG与逐图署名许可文件，不需要环境变量、数据库初始化或新服务。完整dist须含`university-logos/`176图及ATTRIBUTION.md、轻量品牌索引和原资源；浏览器不向Wikimedia发申请数据或实时查图。严格`waiting.color='university'`兼容读取旧档，外观保存仍不改业务时间；旧版本可能不认识新枚举，不能用旧客户端覆盖新备份。院校隐藏时不得恢复校徽／身份色。planner与每日cpt-refresh、原账号／密码／隐私／业务／计费均保持。
+**2.3.1已发布并核验**：331单测／179浏览器、两Function隔离、四preview／校徽跨重启及其余验证全过；应用`a399e9a`正常test→main，Production `6ae8c6abb87ac50e3bf84983` published ready／commit正确。全部14个JS／CSS精确匹配本地最终dist，校徽样本／许可、match-dist／pets与隐私API只读核验通过，错误0／写入0，每日cpt-refresh计划保持。新增校徽是自托管静态PNG与逐图署名许可文件，不需要环境变量、数据库初始化或新服务。完整dist含`university-logos/`176图及ATTRIBUTION.md、轻量品牌索引和原资源；浏览器不向Wikimedia发申请数据或实时查图。严格`waiting.color='university'`兼容读取旧档，外观保存仍不改业务时间；旧版本可能不认识新枚举，不能用旧客户端覆盖新备份。院校隐藏时不恢复校徽／身份色。原账号／密码／隐私／业务／计费均保持。
 
 **2.3.0已发布并核验**：328单测／174浏览器、两Function隔离、四preview／跨重启及其余验证全过；应用`4d4d854`正常test→main，Production `6ae89b41c7c4ec4a01ab05ac` published ready／commit正确。全部14个JS／CSS精确匹配同提交Git LF构建，match-dist／pets及公开／私有API只读核验通过，错误0／写入0；原账号／密码／隐私／业务保持，不改计费。部署同时含planner和cpt-refresh，平台确认日程`0 0 * * *`，未强制调用任务。
 
@@ -21,7 +21,7 @@
 
 1.10.0已通过276单测、本地103／云端15／账号19（137浏览器）及全部预览／重启验证，完成test→main→Production发布和公网只读核验。没有生产库初始化／批量改写／账号开关变更；不得修改账号、生产数据、密码或开关，不在生产发测试公告。旧存档读边界兼容，不主动重写业务。此前Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制，实际结果见`ACCEPTANCE.md`。
 
-当前正式站仍为2.3.0，published deploy `6ae89b41c7c4ec4a01ab05ac`（commit `4d4d854eb05871804f670d98cd8dac780378ba65`）ready；match-dist与pets核验全过。JS JtZlrf37／CSS z4FjNPSw与ACCEPTANCE生产SHA一致。2.3.0小旗内联会受Windows CRLF与Git LF影响，需同提交Git LF构建核验；**2.3.1已在编译插件中规范LF**，保留原SVG／MIT，以后正常本地build即可逐字节比较JS，不能模糊匹配掩盖其它差异。独立SVG文本仍只规范CRLF／LF。未操作生产账号／密码／业务／保护开关；真实CPT成功时间以公共feed为准。
+当前正式站为2.3.1，published deploy `6ae8c6abb87ac50e3bf84983`（commit `a399e9a3d73ae52571d30fff306358f8b00a7690`）ready；match-dist与pets核验全过。JS BkXIrKMM／CSS GbUeJqL5及全部14个JS／CSS与本地dist精确一致，SHA见ACCEPTANCE。**2.3.1编译插件规范国旗LF**，原SVG／MIT保持，不再需要2.3.0的Git LF临时重构建；不能模糊匹配掩盖其它差异。独立SVG文本仍只规范CRLF／LF。未操作生产账号／密码／业务／保护开关；每日计划存在不等于首轮已经成功执行，真实CPT成功时间以公共feed为准。
 
 ## 日常发布（已有云库）
 

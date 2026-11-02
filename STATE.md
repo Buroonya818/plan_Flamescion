@@ -2,10 +2,19 @@
 
 更新时间：2026-11-03。
 
-## 当前 Phase29 / 2.3.1（已获开发及验证后上线授权）
+## Phase29 / 2.3.1（已完成并上线核验）
 
 ### 当前有效摘要
 
+- **2.3.1功能、验收与上线全部完成**：331/331单测、本地138／cloud15／accounts26（179浏览器）、最终build／typecheck、两Function隔离、四preview／校徽跨服务浏览器重启／proxy、launcher13／Excel22／audit0全通过。四项功能、176已审校徽（82暂无适合素材）、两手册／README／五语完整同步，无新技术栈或运行时依赖。
+- 应用 **`a399e9a3d73ae52571d30fff306358f8b00a7690`** 先正常push test，旧生产只读基线确认未变后main从3912877快进正常push，无force／reset。原站Production **`6ae8c6abb87ac50e3bf84983` published ready**，publishedAt2026-11-02T17:22:10.553Z（北京时间11-03），commit正确，原siteId／main／allowed=[main]保持，平台确认cpt-refresh=`0 0 * * *`，未强制调用。
+- **线上最终全部通过**：verify-live --match-dist --pets完整成功，全部14个JS／CSS另外逐件SHA核验均精确匹配本地dist。JS BkXIrKMM SHA `f212a38b009ec04261964b49bd0004a263d4d5337f58056eaec50fc66a719fe3`；CSS GbUeJqL5 SHA `4fe159a8f490aa5fcf3e8cb1672947b33bec860051188673136ffb259888fb75`。校徽三样本／逐图许可、原旗／MIT／QQ、仅当前2.3.1弹窗、历史／13节手册／中德320px／原署名、账号初始化保护／匿名管理401、公告和动向公开白名单、CPT66映射及两模型均正常，页面错误0／写入0；已看公网德语截图。CPTfeed仍内置2026-11-01成功时间，不能声称首轮每日采集已经执行。
+- 索引224文件（48文本含CSS＋176PNG）／dist16文本高置信凭据／冲突／私人路径扫描0命中、排除0；原Pets／DOCX／root原图／凭据／浏览器资料／产物未提交。未登录真实账号或改密码／业务／隐私／计费，不发测试公告／投稿；无后台／子agent／阻塞。
+- 当前main仅7份发布记录文档收尾，尚待docs-only `[skip netlify]`提交并同步main/test后回test；不修改应用、不重复部署2.3.0或2.3.1。下方旧未完成描述为历史过程，已由本完成摘要覆盖。
+
+### 发布与验证过程记录（下方旧断点均已完成）
+
+- **已推main，正在等待原站部署**：224文件应用提交 **`a399e9a3d73ae52571d30fff306358f8b00a7690`** 已正常push test；随后CLI与`verify-live --pets`再次确认旧生产仍2.3.0／4d4d854／6ae89b41 ready、原资产／账号保护／两模型未变，页面错误0／写入0。main从3912877快进到a399e9a并正常push origin main，无force／reset。当前main，唯一后台Netlify watch **`sh_19d4837da001Ehcn9HrrSOua5L`**，等待自动完成通知、不轮询。**尚未确认新deploy ready或执行match-dist，不能标线上核验完成**。下一步CLI getSite白名单核对原站／a399e9a／published ready／每日cpt-refresh日程，再`node scripts/verify-live.mjs --match-dist --pets`与14个JS/CSS逐字节检查；全过后6份发布记录docs-only [skip netlify]同步main/test并回test。索引48文本＋dist16文本扫描0命中、排除0，原素材未提交。无子agent／生产业务写入，未改计费。
 - 已明确暂存**224文件（48文本含CSS＋176PNG）**，cached diff --check通过、未暂存追踪diff为空；索引图片逐一SHA／PNG魔数匹配采集记录，排除路径0，原Pets／DOCX／root两原图与产物未暂存。此前凭据扫描47文本未包括源CSS，提交前补含CSS的48文本完整重扫。下一动作正常commit／push test，再确认原生产未变后main快进push；尚未提交推送，无后台／子agent。
 - 生产2.3.0 `verify-live --pets`只读基线完整通过：原JS／CSS SHA与已发布记录一致、账号保护及两模型正常，页面错误0／写入0；Git fetch成功。README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY已标完整验收通过待发布。现在明确暂存本轮文件，保留原Pets／DOCX／root两QQ原图及产物不提交；尚未commit／push／部署，无后台／子agent。
 - **最终流水线全部通过，准备发布**：`sh_19d2db250001AzRpizV09uVZ5B`已自动结束，unit331/331、cloud15/15、accounts26/26、本地138/138，共**179浏览器**；四套preview／校徽跨服务与浏览器重启／proxy全部通过。WebGL错误为故障恢复用例预期路径，测试通过。最终窄屏CSS与全部应用此后未改；两Function／launcher13／Excel22／audit0及静态扫描也过。无活跃后台／子agent，当前test，尚未暂存／commit／push／部署。下一步运行生产2.3.0 `verify-live --pets`只读基线，更新候选验收状态，明确暂存本轮47文本＋176PNG并扫描排除项，正常commit／push test→确认生产未变→main快进push→原站ready／commit／cron核验→match-dist／pets线上只读核验→文档[skip netlify]收尾并回test。
