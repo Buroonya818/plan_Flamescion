@@ -10,7 +10,7 @@
 - 应用 **`a399e9a3d73ae52571d30fff306358f8b00a7690`** 先正常push test，旧生产只读基线确认未变后main从3912877快进正常push，无force／reset。原站Production **`6ae8c6abb87ac50e3bf84983` published ready**，publishedAt2026-11-02T17:22:10.553Z（北京时间11-03），commit正确，原siteId／main／allowed=[main]保持，平台确认cpt-refresh=`0 0 * * *`，未强制调用。
 - **线上最终全部通过**：verify-live --match-dist --pets完整成功，全部14个JS／CSS另外逐件SHA核验均精确匹配本地dist。JS BkXIrKMM SHA `f212a38b009ec04261964b49bd0004a263d4d5337f58056eaec50fc66a719fe3`；CSS GbUeJqL5 SHA `4fe159a8f490aa5fcf3e8cb1672947b33bec860051188673136ffb259888fb75`。校徽三样本／逐图许可、原旗／MIT／QQ、仅当前2.3.1弹窗、历史／13节手册／中德320px／原署名、账号初始化保护／匿名管理401、公告和动向公开白名单、CPT66映射及两模型均正常，页面错误0／写入0；已看公网德语截图。CPTfeed仍内置2026-11-01成功时间，不能声称首轮每日采集已经执行。
 - 索引224文件（48文本含CSS＋176PNG）／dist16文本高置信凭据／冲突／私人路径扫描0命中、排除0；原Pets／DOCX／root原图／凭据／浏览器资料／产物未提交。未登录真实账号或改密码／业务／隐私／计费，不发测试公告／投稿；无后台／子agent／阻塞。
-- 当前main仅7份发布记录文档收尾，尚待docs-only `[skip netlify]`提交并同步main/test后回test；不修改应用、不重复部署2.3.0或2.3.1。下方旧未完成描述为历史过程，已由本完成摘要覆盖。
+- 7份最终发布记录提交 **`bdd6521`** 已用`[skip netlify]`正常push main并同步test，已回test；Git实查本地／远端main与test均一致。CLI再次确认Production仍为`6ae8c6abb87ac50e3bf84983`／应用a399e9a ready、每日cron保持，文档提交没有替换生产。功能、验收、发布与收尾均无待办；本次只保存结束断点，不改应用、不重复部署2.3.0或2.3.1。下方旧未完成描述为历史过程，已由本完成摘要覆盖。
 
 ### 发布与验证过程记录（下方旧断点均已完成）
 
