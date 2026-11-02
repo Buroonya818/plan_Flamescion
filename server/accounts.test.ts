@@ -120,14 +120,17 @@ describe('account initialization and isolation', () => {
     snapshot = await (await call(b.handler, 'data', 'GET', undefined, admin)).json()
     const before = structuredClone(snapshot.data)
     b.setNow(b.clock() + 120000)
-    snapshot.data = colorWaiting(snapshot.data, 'program-001', 'mint')
-    expect((await call(b.handler, 'save', 'PUT', snapshot, admin)).status).toBe(200)
-    const saved = await (await call(b.handler, 'data', 'GET', undefined, admin)).json()
-    expect(saved.data.updatedAt).toBe(before.updatedAt)
-    expect(saved.data.programs[0].updatedAt).toBe(before.programs[0].updatedAt)
-    expect(saved.data.programs[0].waiting).toEqual({ ...before.programs[0].waiting, color: 'mint' })
+    for (const color of ['mint', 'university'] as const) {
+      snapshot.data = colorWaiting(snapshot.data, 'program-001', color)
+      expect((await call(b.handler, 'save', 'PUT', snapshot, admin)).status).toBe(200)
+      snapshot = await (await call(b.handler, 'data', 'GET', undefined, admin)).json()
+      expect(snapshot.data.updatedAt).toBe(before.updatedAt)
+      expect(snapshot.data.programs[0].updatedAt).toBe(before.programs[0].updatedAt)
+      expect(snapshot.data.programs[0].waiting).toEqual({ ...before.programs[0].waiting, color })
+    }
+    const saved = snapshot
     const share = await (await call(b.handler, 'share-data&publicUser=Kiana')).json()
-    expect(share.data.programs[0]).toMatchObject({ school: '—', nameZh: '—', waiting: { color: 'mint' } })
+    expect(share.data.programs[0]).toMatchObject({ school: '—', nameZh: '—', waiting: { color: 'university' } })
     const offers = await (await call(b.handler, 'share-offers&publicUser=Kiana')).json()
     for (const program of offers.data.programs) expect(program).not.toHaveProperty('waiting')
     const malformed = structuredClone(saved); malformed.data.programs[0].waiting.color = '#ff0000'

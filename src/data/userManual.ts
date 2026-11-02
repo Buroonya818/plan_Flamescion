@@ -3,6 +3,7 @@ import { CURRENCY_GUIDE, UNIVERSITY_GUIDE } from './universityGuide'
 import { ENGLISH_SCHOOL_GUIDE, EXPENSE_GUIDE, RECOMMENDER_GUIDE, WORKFLOW_PRIVACY_GUIDE } from './workflowGuide'
 import { COPYRIGHT_GUIDE, LINKS_GUIDE, MOBILE_KNOWLEDGE_GUIDE, QUICK_GUIDE, SUPPORT_GUIDE, WAITING_COLOR_GUIDE } from './quickGuide'
 import { APPLICATION_GUIDE, NEWS_GUIDE, PERFORMANCE_GUIDE, RECOMMENDATION_BOARD_GUIDE, RELEASE_POPUP_GUIDE } from './release230Guide'
+import { CREST231_GUIDE, CREST_PRIVACY_GUIDE, NEWS231_GUIDE, VISUAL_RECOMMENDATION_GUIDE } from './release231Guide'
 /** Public, static help only: no account records, credentials or private source attachments. */
 export const USER_MANUAL = [
   { id: 'start', title: '开始使用与语言', paragraphs: [
@@ -29,6 +30,7 @@ export const USER_MANUAL = [
     ENGLISH_SCHOOL_GUIDE,
     MOBILE_KNOWLEDGE_GUIDE,
     NEWS_GUIDE,
+    NEWS231_GUIDE,
   ] },
   { id: 'overview', title: '总览、日历与等待', paragraphs: [
     '总览与阶段汇总统计全部专业；点击汇总状态可筛选列表，清除筛选可恢复全部。筛选和只读排序不改存档，也不改变全量统计。',
@@ -38,12 +40,15 @@ export const USER_MANUAL = [
     '排序编辑时卡片轻微摇摆；按住手柄后浮动卡片跟随鼠标或触控移动，原位保留占位，其他卡片平滑让位。松开保留排序草稿，取消恢复；减少动态时关闭摇摆、缩放和让位过渡，但仍可直接拖动或用键盘排序。Offer卡片以暖色和文字共同提示。',
     ...PREPARATION_GUIDE,
     WAITING_COLOR_GUIDE,
+    CREST231_GUIDE,
+    CREST_PRIVACY_GUIDE,
   ] },
   { id: 'money', title: '金额与入学准备', paragraphs: [
     CURRENCY_GUIDE,
     '宿舍、机票、存款、体检、Uncon/Firm和签证是6项全局任务，不按专业重复计算。详细模式可查看当前状态，需要更新内容时请联系存档所有者。',
     EXPENSE_GUIDE,
     RECOMMENDATION_BOARD_GUIDE,
+    VISUAL_RECOMMENDATION_GUIDE,
     WORKFLOW_PRIVACY_GUIDE,
   ] },
   { id: 'archives', title: '备份、同步与安全', paragraphs: [

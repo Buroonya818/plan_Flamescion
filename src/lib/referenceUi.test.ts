@@ -18,7 +18,7 @@ describe('compiled lightweight display references', () => {
     expect(schoolDisplay('constructor', undefined, 'en')).toBe('constructor')
     expect(schoolDisplay('—', [{ name: '—', code: 'x', nameEn: 'Never restore hidden' }], 'en')).toBe('—')
   })
-  it('inlines 25 small self-hosted SVG flags byte-for-byte, keeps large artwork separate and never adds an external image or EU flag', () => {
+  it('inlines 25 small self-hosted SVG flags with canonical LF bytes, keeps artwork intact and never adds an external image or EU flag', () => {
     expect(Object.keys(flagAssets)).toHaveLength(26)
     expect(flagAssets.es).toBe('/flags/es.svg')
     expect(flagAssets.eu).toBeUndefined()
@@ -28,7 +28,7 @@ describe('compiled lightweight display references', () => {
       if (!value.startsWith('data:')) continue
       inline++
       const bytes = Buffer.from(value.slice('data:image/svg+xml;base64,'.length), 'base64')
-      expect(bytes.equals(readFileSync(`public/flags/${code}.svg`))).toBe(true)
+      expect(bytes.equals(Buffer.from(readFileSync(`public/flags/${code}.svg`, 'utf8').replaceAll('\r\n', '\n')))).toBe(true)
       expect(bytes.toString('utf8')).not.toMatch(/<script|<foreignObject|https?:\/\/(?!www.w3.org)/i)
     }
     expect(inline).toBe(25)

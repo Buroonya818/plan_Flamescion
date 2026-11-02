@@ -1,0 +1,39 @@
+{
+  "reviewedAt": "2026-11-02",
+  "policy": "Existing catalog identities only. A Wikidata claim is a candidate, not approval. Reject branch, athletics, student-publication and unofficial substitutions; preserve original artwork and source licensing. Final raster contact-sheet inspection remains required.",
+  "excluded": {
+    "aus-universityofnewsouthwalesunswsydney": "The candidate identifies UNSW Canberra, not the catalog's UNSW Sydney identity.",
+    "gbr-universityofexeter": "Exeposé is the student newspaper, not the university's mark.",
+    "gbr-ucl": "The candidate description explicitly calls this an unofficial coat of arms; do not present it as an official university mark.",
+    "usa-purdueuniversity": "The candidate is labeled as the university system; no reviewed campus-specific substitution.",
+    "usa-rutgersthestateuniversityofnewjerseynewbrunswick": "The candidate identifies the Scarlet Knights athletics team, not the university mark.",
+    "gbr-universityofedinburgh": "Visual review: this is a photograph of a carved crest, not a clean standalone mark suitable for the requested watermark.",
+    "nzl-universityofotago": "Visual review: building/sign photograph rather than clean standalone artwork.",
+    "swe-chalmersuniversityoftechnology": "Visual review: the source is a facade photograph with a large brick background.",
+    "swe-kthroyalinstituteoftechnology": "Visual review: the source is an exterior sign/landscape photograph, not standalone artwork."
+  },
+  "preferred": {
+    "can-mcgilluniversity": "Mcgill university coa.png",
+    "can-universityofbritishcolumbia": "British columbia univ coat arms.svg",
+    "che-universityoflausanne": "Logo-université-lausanne-2025.jpg",
+    "deu-technischeuniversitatberlintuberlin": "LogoDerTechnischenUniversitätBerlin2020.svg",
+    "deu-technischeuniversitatdresden": "Logo TU Dresden 2025.svg",
+    "deu-universityofwurzburg": "Logo-Universitaet-Wuerzburg-2026.svg",
+    "fra-universiteparissaclay": "Logo Université Paris-Saclay (externe).svg",
+    "fra-universitepsl": "LOGO-PSL-juin-2026.svg",
+    "gbr-cardiffuniversity": "Shield of the University of Cardiff.svg",
+    "gbr-imperialcollegelondon": "Shield of Imperial College London.svg",
+    "gbr-kingscollegelondon": "King's College, London full achievement.svg",
+    "gbr-queensuniversitybelfast": "Queen's University Belfast arms.svg",
+    "gbr-londonschoolofeconomicsandpoliticalsciencelse": "London School of Economics Coat of Arms.svg",
+    "gbr-universityofcambridge": "Coat of Arms of the University of Cambridge.svg",
+    "gbr-universityofoxford": "Arms of University of Oxford.svg",
+    "gbr-universityofsouthampton": "Shield of the University of Southampton.svg",
+    "macau": "University of Macau logo.svg",
+    "nld-eindhovenuniversityoftechnology": "Eindhoven University of Technology logo new.svg",
+    "usa-brownuniversity": "Brown Coat of Arms.svg",
+    "usa-casewesternreserveuniversity": "CWRU Two-line horizontal logo Blue.svg",
+    "usa-cornelluniversity": "Cornell Shield Heraldic.svg",
+    "usa-harvarduniversity": "Harvard University coat of arms.svg"
+  }
+}

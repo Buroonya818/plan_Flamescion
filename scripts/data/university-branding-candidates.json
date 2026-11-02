@@ -1,0 +1,2611 @@
+{
+  "collectedAt": "2026-11-02T15:33:58.869Z",
+  "source": "https://www.wikidata.org/",
+  "rows": [
+    {
+      "id": "are-khalifauniversity",
+      "nameEn": "Khalifa University",
+      "wikidata": "Q6399651",
+      "files": []
+    },
+    {
+      "id": "nyu-abudhabi",
+      "nameEn": "New York University Abu Dhabi",
+      "wikidata": "Q566189",
+      "files": []
+    },
+    {
+      "id": "birmingham-dubai",
+      "nameEn": "University of Birmingham Dubai",
+      "files": []
+    },
+    {
+      "id": "aus-adelaideuniversity",
+      "nameEn": "Adelaide University",
+      "wikidata": "Q123125135",
+      "files": []
+    },
+    {
+      "id": "aus-australiannationaluniversityanu",
+      "nameEn": "Australian National University",
+      "wikidata": "Q127990",
+      "files": [
+        {
+          "property": "P94",
+          "file": "Arms of the Australian National University.svg"
+        }
+      ]
+    },
+    {
+      "id": "aus-curtinuniversity",
+      "nameEn": "Curtin University",
+      "wikidata": "Q1145497",
+      "files": [
+        {
+          "property": "P154",
+          "file": "CurtinUni Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "aus-deakinuniversity",
+      "nameEn": "Deakin University",
+      "wikidata": "Q1180978",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Deakin Worldly Strip Logo.jpg"
+        }
+      ]
+    },
+    {
+      "id": "aus-macquarieuniversitysydneyaustralia",
+      "nameEn": "Macquarie University",
+      "wikidata": "Q741082",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Macquarie University International brandmark – Horizontal configuration.svg"
+        }
+      ]
+    },
+    {
+      "id": "aus-monashuniversity",
+      "nameEn": "Monash University",
+      "wikidata": "Q598841",
+      "files": [
+        {
+          "property": "P94",
+          "file": "Arms of Monash University.svg"
+        }
+      ]
+    },
+    {
+      "id": "aus-queenslanduniversityoftechnologyqut",
+      "nameEn": "Queensland University of Technology",
+      "wikidata": "Q1144750",
+      "files": []
+    },
+    {
+      "id": "aus-rmituniversity",
+      "nameEn": "RMIT University",
+      "wikidata": "Q1057890",
+      "files": [
+        {
+          "property": "P154",
+          "file": "RMIT University Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "aus-swinburneuniversityoftechnology",
+      "nameEn": "Swinburne University of Technology",
+      "wikidata": "Q787234",
+      "files": []
+    },
+    {
+      "id": "aus-universityofmelbourne",
+      "nameEn": "University of Melbourne",
+      "wikidata": "Q319078",
+      "files": [
+        {
+          "property": "P94",
+          "file": "Arms of the University of Melbourne.svg"
+        }
+      ]
+    },
+    {
+      "id": "aus-universityofnewsouthwalesunswsydney",
+      "nameEn": "University of New South Wales",
+      "wikidata": "Q734764",
+      "files": [
+        {
+          "property": "P154",
+          "file": "UNSW Canberra Logo - Lanscape.jpg"
+        }
+      ]
+    },
+    {
+      "id": "aus-universityofqueensland",
+      "nameEn": "University of Queensland",
+      "wikidata": "Q866012",
+      "files": []
+    },
+    {
+      "id": "aus-universityofsydney",
+      "nameEn": "University of Sydney",
+      "wikidata": "Q487556",
+      "files": []
+    },
+    {
+      "id": "aus-universityoftechnologysydneyuts",
+      "nameEn": "University of Technology Sydney",
+      "wikidata": "Q1145731",
+      "files": []
+    },
+    {
+      "id": "aus-universityofwesternaustralia",
+      "nameEn": "University of Western Australia",
+      "wikidata": "Q1517021",
+      "files": []
+    },
+    {
+      "id": "aus-universityofwollongong",
+      "nameEn": "University of Wollongong",
+      "wikidata": "Q1350021",
+      "files": []
+    },
+    {
+      "id": "aut-medicaluniversityofvienna",
+      "nameEn": "Medical University of Vienna",
+      "wikidata": "Q700731",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Meduni-wien.svg"
+        }
+      ]
+    },
+    {
+      "id": "aut-technischeuniversitatwien",
+      "nameEn": "Vienna University of Technology",
+      "wikidata": "Q689400",
+      "files": [
+        {
+          "property": "P154",
+          "file": "TU-Logo-Austria CMYK.png"
+        }
+      ]
+    },
+    {
+      "id": "aut-universityofvienna",
+      "nameEn": "University of Vienna",
+      "wikidata": "Q165980",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Universität Wien.svg"
+        },
+        {
+          "property": "P154",
+          "file": "Logo of the University of Vienna.svg"
+        }
+      ]
+    },
+    {
+      "id": "can-mcgilluniversity",
+      "nameEn": "McGill University",
+      "wikidata": "Q201492",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Mcgill univ ca logo.png"
+        },
+        {
+          "property": "P94",
+          "file": "Mcgill university coa.png"
+        }
+      ]
+    },
+    {
+      "id": "can-mcmasteruniversity",
+      "nameEn": "McMaster University",
+      "wikidata": "Q632891",
+      "files": []
+    },
+    {
+      "id": "can-queensuniversityatkingston",
+      "nameEn": "Queen's University",
+      "wikidata": "Q1420038",
+      "files": [
+        {
+          "property": "P154",
+          "file": "QueensU Wordmark.svg"
+        }
+      ]
+    },
+    {
+      "id": "can-universitedemontreal",
+      "nameEn": "University of Montreal",
+      "wikidata": "Q392189",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Universität Montreal Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "can-universityofalberta",
+      "nameEn": "University of Alberta",
+      "wikidata": "Q640694",
+      "files": []
+    },
+    {
+      "id": "can-universityofbritishcolumbia",
+      "nameEn": "University of British Columbia",
+      "wikidata": "Q391028",
+      "files": [
+        {
+          "property": "P154",
+          "file": "British columbia ca univ logo.svg"
+        },
+        {
+          "property": "P94",
+          "file": "British columbia univ coat arms.svg"
+        }
+      ]
+    },
+    {
+      "id": "can-universityofcalgary",
+      "nameEn": "University of Calgary",
+      "wikidata": "Q1067471",
+      "files": [
+        {
+          "property": "P94",
+          "file": "Calgary univ full coat arms.svg"
+        }
+      ]
+    },
+    {
+      "id": "can-universityofottawa",
+      "nameEn": "University of Ottawa",
+      "wikidata": "Q627969",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Univ ottawa red textlogo.png"
+        }
+      ]
+    },
+    {
+      "id": "can-universityoftoronto",
+      "nameEn": "University of Toronto",
+      "wikidata": "Q180865",
+      "files": []
+    },
+    {
+      "id": "can-universityofwaterloo",
+      "nameEn": "University of Waterloo",
+      "wikidata": "Q1049470",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Uwaterloo wordmark.svg"
+        }
+      ]
+    },
+    {
+      "id": "can-westernuniversity",
+      "nameEn": "Western University",
+      "wikidata": "Q1144262",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Western ontario univ textlogo.svg"
+        }
+      ]
+    },
+    {
+      "id": "che-epflecolepolytechniquefederaledelausanne",
+      "nameEn": "Swiss Federal Institute of Technology Lausanne",
+      "wikidata": "Q262760",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logo EPFL 2019.svg"
+        },
+        {
+          "property": "P94",
+          "file": "Logo EPFL 2019.svg"
+        }
+      ]
+    },
+    {
+      "id": "che-ethzurich",
+      "nameEn": "ETH Zurich",
+      "wikidata": "Q11942",
+      "files": [
+        {
+          "property": "P154",
+          "file": "ETH Zürich Logo black.svg"
+        },
+        {
+          "property": "P94",
+          "file": "ETH Zürich wordmark.svg"
+        }
+      ]
+    },
+    {
+      "id": "che-universityofbasel",
+      "nameEn": "University of Basel",
+      "wikidata": "Q372608",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Basel Logo.png"
+        }
+      ]
+    },
+    {
+      "id": "che-universityofbern",
+      "nameEn": "University of Bern",
+      "wikidata": "Q659080",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logo Universität Bern.svg"
+        }
+      ]
+    },
+    {
+      "id": "che-universityofgeneva",
+      "nameEn": "University of Geneva",
+      "wikidata": "Q503473",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Uni GE logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "che-universityoflausanne",
+      "nameEn": "University of Lausanne",
+      "wikidata": "Q658975",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logo Université de Lausanne.svg"
+        },
+        {
+          "property": "P154",
+          "file": "Logo-université-lausanne-2025.jpg"
+        }
+      ]
+    },
+    {
+      "id": "che-universityofzurich",
+      "nameEn": "University of Zurich",
+      "wikidata": "Q206702",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Universität Zürich logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "bn-bu",
+      "nameEn": "Beijing Normal-Hong Kong Baptist University",
+      "wikidata": "Q16242349",
+      "files": []
+    },
+    {
+      "id": "cityu-dongguan",
+      "nameEn": "City University of Hong Kong (Dongguan)",
+      "wikidata": "Q109260019",
+      "files": []
+    },
+    {
+      "id": "duke-kunshan",
+      "nameEn": "Duke Kunshan University",
+      "wikidata": "Q1391751",
+      "files": []
+    },
+    {
+      "id": "gtiit",
+      "nameEn": "Guangdong Technion-Israel Institute of Technology",
+      "wikidata": "Q22079915",
+      "files": []
+    },
+    {
+      "id": "nyu-shanghai",
+      "nameEn": "New York University Shanghai",
+      "wikidata": "Q13652966",
+      "files": []
+    },
+    {
+      "id": "smbu",
+      "nameEn": "Shenzhen MSU-BIT University",
+      "wikidata": "Q48896669",
+      "files": []
+    },
+    {
+      "id": "cuhk-shenzhen",
+      "nameEn": "The Chinese University of Hong Kong, Shenzhen",
+      "wikidata": "Q15934902",
+      "files": []
+    },
+    {
+      "id": "hkust-guangzhou",
+      "nameEn": "The Hong Kong University of Science and Technology (Guangzhou)",
+      "wikidata": "Q99229082",
+      "files": []
+    },
+    {
+      "id": "nottingham-ningbo",
+      "nameEn": "University of Nottingham Ningbo China",
+      "wikidata": "Q1075625",
+      "files": []
+    },
+    {
+      "id": "wenzhou-kean",
+      "nameEn": "Wenzhou-Kean University",
+      "wikidata": "Q6382152",
+      "files": []
+    },
+    {
+      "id": "xjtlu",
+      "nameEn": "Xi'an Jiaotong-Liverpool University",
+      "wikidata": "Q13562485",
+      "files": []
+    },
+    {
+      "id": "deu-chariteuniversitatsmedizinberlin",
+      "nameEn": "Charité – University Medicine Berlin",
+      "wikidata": "Q162684",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logo Charite.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-freieuniversitaetberlin",
+      "nameEn": "Freie Universität Berlin",
+      "wikidata": "Q153006",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Freie Universität Berlin Logo 05.2024.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-goetheuniversityfrankfurt",
+      "nameEn": "Goethe University Frankfurt",
+      "wikidata": "Q50662",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logo-Goethe-University-Frankfurt-am-Main.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-humboldtuniversitatzuberlin",
+      "nameEn": "Humboldt-Universität zu Berlin",
+      "wikidata": "Q152087",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Huberlin-logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-kitkarlsruheinstituteoftechnology",
+      "nameEn": "Karlsruhe Institute of Technology",
+      "wikidata": "Q309988",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logo KIT.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-ludwigmaximiliansuniversitatmunchen",
+      "nameEn": "Ludwig Maximilian University of Munich",
+      "wikidata": "Q55044",
+      "files": [
+        {
+          "property": "P154",
+          "file": "LMU Muenchen Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-rwthaachenuniversity",
+      "nameEn": "RWTH Aachen University",
+      "wikidata": "Q273263",
+      "files": [
+        {
+          "property": "P154",
+          "file": "RWTH Logo 3.svg"
+        },
+        {
+          "property": "P154",
+          "file": "RWTH Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-technicaluniversityofmunich",
+      "nameEn": "Technical University of Munich",
+      "wikidata": "Q157808",
+      "files": [
+        {
+          "property": "P154",
+          "file": "TU Muenchen Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-technischeuniversitatberlintuberlin",
+      "nameEn": "Technische Universität Berlin",
+      "wikidata": "Q51985",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logo der Technischen Universität Berlin.svg"
+        },
+        {
+          "property": "P154",
+          "file": "LogoDerTechnischenUniversitätBerlin2020.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-technischeuniversitatdresden",
+      "nameEn": "Dresden University of Technology",
+      "wikidata": "Q158158",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logo TU Dresden.svg"
+        },
+        {
+          "property": "P154",
+          "file": "Logo TU Dresden 2025.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-universitatheidelberg",
+      "nameEn": "Heidelberg University",
+      "wikidata": "Q151510",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Ruprecht-Karls-Universität Heidelberg Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-universityofbonn",
+      "nameEn": "University of Bonn",
+      "wikidata": "Q152171",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Universität Bonn.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-universityofcologne",
+      "nameEn": "University of Cologne",
+      "wikidata": "Q54096",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Siegel Uni Köln (grau).svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-universityoffreiburg",
+      "nameEn": "University of Freiburg",
+      "wikidata": "Q153987",
+      "files": [
+        {
+          "property": "P94",
+          "file": "Wortmarke-grundform-universitaet freiburg blau rgb.png"
+        }
+      ]
+    },
+    {
+      "id": "deu-universityofgottingen",
+      "nameEn": "University of Göttingen",
+      "wikidata": "Q152838",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Georg-August-Universität Göttingen Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-universityofhamburg",
+      "nameEn": "University of Hamburg",
+      "wikidata": "Q156725",
+      "files": [
+        {
+          "property": "P154",
+          "file": "UHH Universität Hamburg Logo mit Schrift 2010 Farbe CMYK.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-universityofmunster",
+      "nameEn": "University of Münster",
+      "wikidata": "Q168426",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logo Universität Münster.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-universityoftubingen",
+      "nameEn": "University of Tübingen",
+      "wikidata": "Q153978",
+      "files": []
+    },
+    {
+      "id": "deu-universityofwurzburg",
+      "nameEn": "University of Würzburg",
+      "wikidata": "Q161976",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Universität Würzburg Logo.svg"
+        },
+        {
+          "property": "P154",
+          "file": "Logo-Universitaet-Wuerzburg-2026.svg"
+        }
+      ]
+    },
+    {
+      "id": "dnk-aarhusuniversity",
+      "nameEn": "Aarhus University",
+      "wikidata": "Q924265",
+      "files": []
+    },
+    {
+      "id": "dnk-technicaluniversityofdenmark",
+      "nameEn": "Technical University of Denmark",
+      "wikidata": "Q1269766",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Danmarks Tekniske Universitet (logo).svg"
+        }
+      ]
+    },
+    {
+      "id": "dnk-universityofcopenhagen",
+      "nameEn": "University of Copenhagen",
+      "wikidata": "Q186285",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Ku-ucph-logo-svg.svg"
+        }
+      ]
+    },
+    {
+      "id": "esp-complutenseuniversityofmadrid",
+      "nameEn": "Complutense University of Madrid",
+      "wikidata": "Q219694",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Escudo de la Universidad Complutense de Madrid.svg"
+        }
+      ]
+    },
+    {
+      "id": "esp-universitatautonomadebarcelonauab",
+      "nameEn": "Autonomous University of Barcelona",
+      "wikidata": "Q43452",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Autonome Universität Barcelona Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "esp-universitatdebarcelona",
+      "nameEn": "University of Barcelona",
+      "wikidata": "Q219615",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Universität Barcelona.svg"
+        }
+      ]
+    },
+    {
+      "id": "fin-aaltouniversity",
+      "nameEn": "Aalto University",
+      "wikidata": "Q300980",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Aalto-yliopiston logo.svg"
+        },
+        {
+          "property": "P154",
+          "file": "Aalto University logo tri-lingual version.png"
+        }
+      ]
+    },
+    {
+      "id": "fin-universityofhelsinki",
+      "nameEn": "University of Helsinki",
+      "wikidata": "Q28695",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logo University of Helsinki fi.svg"
+        }
+      ]
+    },
+    {
+      "id": "fra-aixmarseilleuniversity",
+      "nameEn": "Aix-Marseille University",
+      "wikidata": "Q2302586",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Aix Marseille Université logo 2024.png"
+        }
+      ]
+    },
+    {
+      "id": "fra-institutpolytechniquedeparis",
+      "nameEn": "Polytechnic Institute of Paris",
+      "wikidata": "Q48759778",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Institut polytechnique de Paris logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "fra-sorbonneuniversity",
+      "nameEn": "Sorbonne University",
+      "wikidata": "Q41497113",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logo of Sorbonne University.svg"
+        }
+      ]
+    },
+    {
+      "id": "fra-universitegrenoblealpes",
+      "nameEn": "Grenoble Alpes University",
+      "wikidata": "Q945876",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logo Université Grenoble-Alpes (2020).jpg"
+        }
+      ]
+    },
+    {
+      "id": "fra-universitepariscite",
+      "nameEn": "Paris Cité University",
+      "wikidata": "Q55849612",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logo Université Paris-Cité (partenariat Wikimédia).svg"
+        }
+      ]
+    },
+    {
+      "id": "fra-universiteparissaclay",
+      "nameEn": "Paris-Saclay University",
+      "wikidata": "Q109409389",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logo Université Paris-Saclay (ComUE).svg"
+        },
+        {
+          "property": "P154",
+          "file": "Logo Université Paris-Saclay (externe).svg"
+        }
+      ]
+    },
+    {
+      "id": "fra-universitepsl",
+      "nameEn": "Paris Sciences et Lettres University",
+      "wikidata": "Q1163431",
+      "files": [
+        {
+          "property": "P154",
+          "file": "LOGO-PSL-juin-2026.svg"
+        },
+        {
+          "property": "P154",
+          "file": "LOGO-PSL-nov-2017.png"
+        }
+      ]
+    },
+    {
+      "id": "fra-universityofmontpellier",
+      "nameEn": "University of Montpellier",
+      "wikidata": "Q776223",
+      "files": []
+    },
+    {
+      "id": "fra-universityofstrasbourg",
+      "nameEn": "University of Strasbourg",
+      "wikidata": "Q157575",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Université de Strasbourg.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-cardiffuniversity",
+      "nameEn": "Cardiff University",
+      "wikidata": "Q1035745",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Cardiff University (logo).svg"
+        },
+        {
+          "property": "P94",
+          "file": "Shield of the University of Cardiff.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-durhamuniversity",
+      "nameEn": "Durham University",
+      "wikidata": "Q458393",
+      "files": [
+        {
+          "property": "P94",
+          "file": "University of Durham arms.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-imperialcollegelondon",
+      "nameEn": "Imperial College London",
+      "wikidata": "Q189022",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Imperial College London new logo.png"
+        },
+        {
+          "property": "P94",
+          "file": "Shield of Imperial College London.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-kingscollegelondon",
+      "nameEn": "King's College London",
+      "wikidata": "Q245247",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Kcl-logo.svg"
+        },
+        {
+          "property": "P94",
+          "file": "King's College, London full achievement.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-lancasteruniversity",
+      "nameEn": "Lancaster University",
+      "wikidata": "Q262854",
+      "files": [
+        {
+          "property": "P94",
+          "file": "University of Lancaster shield.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-londonschoolofhygieneandtropicalmedicinelshtm",
+      "nameEn": "London School of Hygiene and Tropical Medicine",
+      "wikidata": "Q1126189",
+      "files": []
+    },
+    {
+      "id": "gbr-newcastleuniversity",
+      "nameEn": "Newcastle University",
+      "wikidata": "Q837164",
+      "files": [
+        {
+          "property": "P94",
+          "file": "University of Newcastle Coat of Arms.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-queenmaryuniversityoflondon",
+      "nameEn": "Queen Mary University of London",
+      "wikidata": "Q195668",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Queen Mary University of London coat of arms.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-queensuniversitybelfast",
+      "nameEn": "Queen's University Belfast",
+      "wikidata": "Q877925",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Queen's University Belfast arms.svg"
+        },
+        {
+          "property": "P154",
+          "file": "Queen’s Red Log.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-londonschoolofeconomicsandpoliticalsciencelse",
+      "nameEn": "London School of Economics and Political Science",
+      "wikidata": "Q174570",
+      "files": [
+        {
+          "property": "P154",
+          "file": "London school of economics logo with name.svg"
+        },
+        {
+          "property": "P94",
+          "file": "London School of Economics Coat of Arms.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofedinburgh",
+      "nameEn": "University of Edinburgh",
+      "wikidata": "Q160302",
+      "files": [
+        {
+          "property": "P94",
+          "file": "University of Edinburgh coat of arms.JPG"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofmanchester",
+      "nameEn": "University of Manchester",
+      "wikidata": "Q230899",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Manchester University Logo (2).png"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofsheffield",
+      "nameEn": "University of Sheffield",
+      "wikidata": "Q823917",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Shield of the University of Sheffield.svg"
+        },
+        {
+          "property": "P94",
+          "file": "Shield of the University of Sheffield.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-ucl",
+      "nameEn": "University College London",
+      "wikidata": "Q193196",
+      "files": [
+        {
+          "property": "P154",
+          "file": "UCL Crest.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofbath",
+      "nameEn": "University of Bath",
+      "wikidata": "Q1422458",
+      "files": [
+        {
+          "property": "P94",
+          "file": "University of Bath arms.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofbirmingham",
+      "nameEn": "University of Birmingham",
+      "wikidata": "Q223429",
+      "files": [
+        {
+          "property": "P94",
+          "file": "Shield of the University of Birmingham.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofbristol",
+      "nameEn": "University of Bristol",
+      "wikidata": "Q459506",
+      "files": [
+        {
+          "property": "P94",
+          "file": "University of Bristol shield.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofcambridge",
+      "nameEn": "University of Cambridge",
+      "wikidata": "Q35794",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Cambridge logo.png"
+        },
+        {
+          "property": "P94",
+          "file": "Coat of Arms of the University of Cambridge.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofexeter",
+      "nameEn": "University of Exeter",
+      "wikidata": "Q1414861",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Exeposé Logo 2012 - present (cropped).jpg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofglasgow",
+      "nameEn": "University of Glasgow",
+      "wikidata": "Q192775",
+      "files": [
+        {
+          "property": "P94",
+          "file": "Arms of the University of Glasgow.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofleeds",
+      "nameEn": "University of Leeds",
+      "wikidata": "Q503424",
+      "files": [
+        {
+          "property": "P94",
+          "file": "Coat of Arms of the University of Leeds.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofleicester",
+      "nameEn": "University of Leicester",
+      "wikidata": "Q1333399",
+      "files": [
+        {
+          "property": "P94",
+          "file": "Coat of arms of the University of Leicester.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofliverpool",
+      "nameEn": "University of Liverpool",
+      "wikidata": "Q499510",
+      "files": []
+    },
+    {
+      "id": "gbr-universityofnottingham",
+      "nameEn": "University of Nottingham",
+      "wikidata": "Q472316",
+      "files": [
+        {
+          "property": "P94",
+          "file": "Shield of the University of Nottingham.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofoxford",
+      "nameEn": "University of Oxford",
+      "wikidata": "Q34433",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Oxford.svg"
+        },
+        {
+          "property": "P94",
+          "file": "Arms of University of Oxford.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofreading",
+      "nameEn": "University of Reading",
+      "wikidata": "Q1432632",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Reading arms.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofsouthampton",
+      "nameEn": "University of Southampton",
+      "wikidata": "Q76473",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Southampton Logo.svg"
+        },
+        {
+          "property": "P94",
+          "file": "Shield of the University of Southampton.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofstandrews",
+      "nameEn": "University of St Andrews",
+      "wikidata": "Q216273",
+      "files": [
+        {
+          "property": "P94",
+          "file": "University of St Andrews arms.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofwarwick",
+      "nameEn": "University of Warwick",
+      "wikidata": "Q865528",
+      "files": [
+        {
+          "property": "P94",
+          "file": "Shield of the University of Warwick.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofyork",
+      "nameEn": "University of York",
+      "wikidata": "Q967165",
+      "files": [
+        {
+          "property": "P94",
+          "file": "University of York coat of arms.svg"
+        }
+      ]
+    },
+    {
+      "id": "hkg-cityuniversityofhongkongcityuhk",
+      "nameEn": "City University of Hong Kong",
+      "wikidata": "Q787360",
+      "files": []
+    },
+    {
+      "id": "hkbu",
+      "nameEn": "Hong Kong Baptist University",
+      "wikidata": "Q603686",
+      "files": []
+    },
+    {
+      "id": "hkg-chineseuniversityofhongkongcuhk",
+      "nameEn": "The Chinese University of Hong Kong",
+      "wikidata": "Q15570",
+      "files": []
+    },
+    {
+      "id": "hkg-hongkongpolytechnicuniversity",
+      "nameEn": "Hong Kong Polytechnic University",
+      "wikidata": "Q1187271",
+      "files": []
+    },
+    {
+      "id": "hkg-hongkonguniversityofscienceandtechnology",
+      "nameEn": "Hong Kong University of Science and Technology",
+      "wikidata": "Q1333303",
+      "files": []
+    },
+    {
+      "id": "hkg-universityofhongkong",
+      "nameEn": "University of Hong Kong",
+      "wikidata": "Q15568",
+      "files": []
+    },
+    {
+      "id": "ita-almamaterstudiorumuniversitadibologna",
+      "nameEn": "University of Bologna",
+      "wikidata": "Q131262",
+      "files": []
+    },
+    {
+      "id": "ita-politecnicodimilano",
+      "nameEn": "Polytechnic University of Milan",
+      "wikidata": "Q392904",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Politecnicomilano-logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "ita-sapienzauniversityofrome",
+      "nameEn": "Sapienza University of Rome",
+      "wikidata": "Q209344",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Uniroma1.svg"
+        }
+      ]
+    },
+    {
+      "id": "ita-scuolanormalesuperioredipisa",
+      "nameEn": "Scuola Normale Superiore",
+      "wikidata": "Q672416",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Official logo SNS.svg"
+        }
+      ]
+    },
+    {
+      "id": "ita-universityofmilanunimi",
+      "nameEn": "University of Milan",
+      "wikidata": "Q46210",
+      "files": []
+    },
+    {
+      "id": "ita-universityofpadua",
+      "nameEn": "University of Padua",
+      "wikidata": "Q193510",
+      "files": []
+    },
+    {
+      "id": "jpn-hokkaidouniversity",
+      "nameEn": "Hokkaido University",
+      "wikidata": "Q1057199",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Hokkaido University logo, 2.svg"
+        }
+      ]
+    },
+    {
+      "id": "jpn-instituteofsciencetokyo",
+      "nameEn": "Institute of Science Tokyo",
+      "wikidata": "Q116264906",
+      "files": [
+        {
+          "property": "P154",
+          "file": "東京科学大学2024.jpg"
+        }
+      ]
+    },
+    {
+      "id": "jpn-kyotouniversity",
+      "nameEn": "Kyoto University",
+      "wikidata": "Q336264",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Kyoto University emblem.svg"
+        }
+      ]
+    },
+    {
+      "id": "jpn-kyushuuniversity",
+      "nameEn": "Kyushu University",
+      "wikidata": "Q1188786",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Kyushu University logo, type D.svg"
+        }
+      ]
+    },
+    {
+      "id": "jpn-nagoyauniversity",
+      "nameEn": "Nagoya University",
+      "wikidata": "Q1191132",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Nagoya University logo, type 1.svg"
+        }
+      ]
+    },
+    {
+      "id": "jpn-universityofosaka",
+      "nameEn": "University of Osaka",
+      "wikidata": "Q651233",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Osaka logo, A.svg"
+        }
+      ]
+    },
+    {
+      "id": "jpn-universityoftokyo",
+      "nameEn": "University of Tokyo",
+      "wikidata": "Q7842",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Tokyo logo (2024).svg"
+        }
+      ]
+    },
+    {
+      "id": "jpn-tohokuuniversity",
+      "nameEn": "Tohoku University",
+      "wikidata": "Q1062129",
+      "files": []
+    },
+    {
+      "id": "kor-hanyanguniversity",
+      "nameEn": "Hanyang University",
+      "wikidata": "Q40006",
+      "files": []
+    },
+    {
+      "id": "kor-kaist",
+      "nameEn": "Korea Advanced Institute of Science and Technology",
+      "wikidata": "Q39949",
+      "files": [
+        {
+          "property": "P154",
+          "file": "KAIST logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "kor-koreauniversity",
+      "nameEn": "Korea University",
+      "wikidata": "Q39997",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Korea University logotype (English version).svg"
+        },
+        {
+          "property": "P94",
+          "file": "Korea University logotype (English version).svg"
+        }
+      ]
+    },
+    {
+      "id": "kor-pohanguniversityofscienceandtechnologypostech",
+      "nameEn": "Pohang University of Science and Technology",
+      "wikidata": "Q40018",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Postech Logotype.svg"
+        }
+      ]
+    },
+    {
+      "id": "kor-seoulnationaluniversity",
+      "nameEn": "Seoul National University",
+      "wikidata": "Q39913",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Seoul national university logotype.svg"
+        }
+      ]
+    },
+    {
+      "id": "kor-sungkyunkwanuniversityskku",
+      "nameEn": "Sungkyunkwan University",
+      "wikidata": "Q41085",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Sungkyunkwan University - logotype (ko+en).svg"
+        }
+      ]
+    },
+    {
+      "id": "kor-yonseiuniversity",
+      "nameEn": "Yonsei University",
+      "wikidata": "Q39988",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Yonsei University logotype(ko).png"
+        }
+      ]
+    },
+    {
+      "id": "must",
+      "nameEn": "Macau University of Science and Technology",
+      "wikidata": "Q847993",
+      "files": []
+    },
+    {
+      "id": "macau",
+      "nameEn": "University of Macau",
+      "wikidata": "Q1563050",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Macau logo.svg"
+        },
+        {
+          "property": "P154",
+          "file": "University of East Asia, Macau logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "monash-malaysia",
+      "nameEn": "Monash University Malaysia",
+      "wikidata": "Q16934243",
+      "files": []
+    },
+    {
+      "id": "mys-universitikebangsaanmalaysiaukm",
+      "nameEn": "National University of Malaysia",
+      "wikidata": "Q1444125",
+      "files": []
+    },
+    {
+      "id": "mys-universitimalayaum",
+      "nameEn": "Universiti Malaya",
+      "wikidata": "Q1142924",
+      "files": []
+    },
+    {
+      "id": "mys-universitiputramalaysiaupm",
+      "nameEn": "University of Putra Malaysia",
+      "wikidata": "Q1458579",
+      "files": []
+    },
+    {
+      "id": "mys-universitisainsmalaysiausm",
+      "nameEn": "Universiti Sains Malaysia",
+      "wikidata": "Q1973130",
+      "files": []
+    },
+    {
+      "id": "mys-universititeknologimalaysiautm",
+      "nameEn": "University of Technology Malaysia",
+      "wikidata": "Q24401",
+      "files": []
+    },
+    {
+      "id": "nottingham-malaysia",
+      "nameEn": "University of Nottingham Malaysia",
+      "wikidata": "Q4327703",
+      "files": []
+    },
+    {
+      "id": "southampton-malaysia",
+      "nameEn": "University of Southampton Malaysia",
+      "wikidata": "Q83371852",
+      "files": []
+    },
+    {
+      "id": "xiamen-malaysia",
+      "nameEn": "Xiamen University Malaysia",
+      "wikidata": "Q55637988",
+      "files": []
+    },
+    {
+      "id": "nld-delftuniversityoftechnology",
+      "nameEn": "Delft University of Technology",
+      "wikidata": "Q752663",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Zegel Technische Universiteit Delft.svg"
+        }
+      ]
+    },
+    {
+      "id": "nld-eindhovenuniversityoftechnology",
+      "nameEn": "Eindhoven University of Technology",
+      "wikidata": "Q280824",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Eindhoven University of Technology logo.svg"
+        },
+        {
+          "property": "P154",
+          "file": "Eindhoven University of Technology logo new.svg"
+        }
+      ]
+    },
+    {
+      "id": "nld-erasmusuniversityrotterdam",
+      "nameEn": "Erasmus University Rotterdam",
+      "wikidata": "Q633529",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logo Erasmus Universiteit Rotterdam.svg"
+        }
+      ]
+    },
+    {
+      "id": "nld-leidenuniversity",
+      "nameEn": "Leiden University",
+      "wikidata": "Q156598",
+      "files": [
+        {
+          "property": "P154",
+          "file": "UniversiteitLeidenLogo.svg"
+        }
+      ]
+    },
+    {
+      "id": "nld-maastrichtuniversity",
+      "nameEn": "Maastricht University",
+      "wikidata": "Q1137652",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Maastricht University logo (2017 new version).svg"
+        }
+      ]
+    },
+    {
+      "id": "nld-radbouduniversitynijmegen",
+      "nameEn": "Radboud University",
+      "wikidata": "Q632004",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Radboudwapen.gif"
+        }
+      ]
+    },
+    {
+      "id": "nld-universityofamsterdam",
+      "nameEn": "University of Amsterdam",
+      "wikidata": "Q214341",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Amsterdam logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "nld-universityofgroningen",
+      "nameEn": "University of Groningen",
+      "wikidata": "Q850730",
+      "files": [
+        {
+          "property": "P94",
+          "file": "RUG Armoiries.jpg"
+        }
+      ]
+    },
+    {
+      "id": "nld-utrechtuniversity",
+      "nameEn": "Utrecht University",
+      "wikidata": "Q221653",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Utrecht-univesrsity-logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "nld-vrijeuniversiteitamsterdam",
+      "nameEn": "Vrije Universiteit Amsterdam",
+      "wikidata": "Q1065414",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Maagd in de tuin.gif"
+        }
+      ]
+    },
+    {
+      "id": "nld-wageningenuniversityandresearch",
+      "nameEn": "Wageningen University & Research",
+      "wikidata": "Q422208",
+      "files": []
+    },
+    {
+      "id": "nzl-universityofauckland",
+      "nameEn": "University of Auckland",
+      "wikidata": "Q492467",
+      "files": []
+    },
+    {
+      "id": "nzl-universityofotago",
+      "nameEn": "University of Otago",
+      "wikidata": "Q1201513",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Otago Logo.jpg"
+        }
+      ]
+    },
+    {
+      "id": "cmu-qatar",
+      "nameEn": "Carnegie Mellon University in Qatar",
+      "wikidata": "Q890704",
+      "files": []
+    },
+    {
+      "id": "georgetown-qatar",
+      "nameEn": "Georgetown University in Qatar",
+      "wikidata": "Q5547063",
+      "files": []
+    },
+    {
+      "id": "northwestern-qatar",
+      "nameEn": "Northwestern University in Qatar",
+      "wikidata": "Q890759",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Northwestern-university-qatar.png"
+        }
+      ]
+    },
+    {
+      "id": "rus-lomonosovmoscowstateuniversity",
+      "nameEn": "Lomonosov Moscow State University",
+      "wikidata": "Q13164",
+      "files": []
+    },
+    {
+      "id": "sgp-nanyangtechnologicaluniversitysingaporentusingapore",
+      "nameEn": "Nanyang Technological University",
+      "wikidata": "Q721064",
+      "files": []
+    },
+    {
+      "id": "sgp-nationaluniversityofsingaporenus",
+      "nameEn": "National University of Singapore",
+      "wikidata": "Q738236",
+      "files": []
+    },
+    {
+      "id": "tum-asia",
+      "nameEn": "Technical University of Munich Asia",
+      "wikidata": "Q5551132",
+      "files": []
+    },
+    {
+      "id": "swe-chalmersuniversityoftechnology",
+      "nameEn": "Chalmers University of Technology",
+      "wikidata": "Q836805",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Avancez - 1829.JPG"
+        }
+      ]
+    },
+    {
+      "id": "swe-karolinskainstitute",
+      "nameEn": "Karolinska Institutet",
+      "wikidata": "Q219564",
+      "files": []
+    },
+    {
+      "id": "swe-kthroyalinstituteoftechnology",
+      "nameEn": "KTH Royal Institute of Technology",
+      "wikidata": "Q854280",
+      "files": [
+        {
+          "property": "P154",
+          "file": "KTH logotype.jpg"
+        }
+      ]
+    },
+    {
+      "id": "swe-lunduniversity",
+      "nameEn": "Lund University",
+      "wikidata": "Q218506",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Logotyp Lunds universitet (vit).png"
+        }
+      ]
+    },
+    {
+      "id": "swe-stockholmuniversity",
+      "nameEn": "Stockholm University",
+      "wikidata": "Q221645",
+      "files": []
+    },
+    {
+      "id": "swe-universityofgothenburg",
+      "nameEn": "University of Gothenburg",
+      "wikidata": "Q371522",
+      "files": []
+    },
+    {
+      "id": "swe-uppsalauniversity",
+      "nameEn": "Uppsala University",
+      "wikidata": "Q185246",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Uppsala universitet logo.jpg"
+        }
+      ]
+    },
+    {
+      "id": "chulalongkorn",
+      "nameEn": "Chulalongkorn University",
+      "wikidata": "Q855730",
+      "files": [
+        {
+          "property": "P154",
+          "file": "CU sub-logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-arizonastateuniversity",
+      "nameEn": "Arizona State University",
+      "wikidata": "Q670897",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Arizona State University logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-baylorcollegeofmedicinebcm",
+      "nameEn": "Baylor College of Medicine",
+      "wikidata": "Q2892284",
+      "files": []
+    },
+    {
+      "id": "usa-bostoncollegebc",
+      "nameEn": "Boston College",
+      "wikidata": "Q49118",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Boston College Logotype.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-bostonuniversity",
+      "nameEn": "Boston University",
+      "wikidata": "Q49110",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Boston University wordmark.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-brownuniversity",
+      "nameEn": "Brown University",
+      "wikidata": "Q49114",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Brown University logo.svg"
+        },
+        {
+          "property": "P94",
+          "file": "Brown Coat of Arms.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-californiainstituteoftechnologycaltech",
+      "nameEn": "California Institute of Technology",
+      "wikidata": "Q161562",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Caltech Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-carnegiemellonuniversity",
+      "nameEn": "Carnegie Mellon University",
+      "wikidata": "Q190080",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Carnegie Mellon University wordmark.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-casewesternreserveuniversity",
+      "nameEn": "Case Western Reserve University",
+      "wikidata": "Q1047060",
+      "files": [
+        {
+          "property": "P154",
+          "file": "CWRU Two-line horizontal logo Blue.svg"
+        },
+        {
+          "property": "P154",
+          "file": "CWRU Two-line horizontal logo White.svg"
+        },
+        {
+          "property": "P154",
+          "file": "Case Western Reserve wordmark notag blue.svg"
+        },
+        {
+          "property": "P154",
+          "file": "Case Western Reserve wordmark notag white.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-columbiauniversity",
+      "nameEn": "Columbia University",
+      "wikidata": "Q49088",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Coat of Arms of Columbia University.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-cornelluniversity",
+      "nameEn": "Cornell University",
+      "wikidata": "Q49115",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Cornell University Sign 20240525.jpg"
+        },
+        {
+          "property": "P94",
+          "file": "Cornell Shield Heraldic.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-dartmouthcollege",
+      "nameEn": "Dartmouth College",
+      "wikidata": "Q49116",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Dartmouth College logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-dukeuniversity",
+      "nameEn": "Duke University",
+      "wikidata": "Q168751",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Duke University logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-emoryuniversity",
+      "nameEn": "Emory University",
+      "wikidata": "Q621043",
+      "files": []
+    },
+    {
+      "id": "usa-georgetownuniversity",
+      "nameEn": "Georgetown University",
+      "wikidata": "Q333886",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Georgetown University Logotype.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-georgiainstituteoftechnology",
+      "nameEn": "Georgia Institute of Technology",
+      "wikidata": "Q864855",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Georgia Tech seal.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-harvarduniversity",
+      "nameEn": "Harvard University",
+      "wikidata": "Q13371",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Harvard University logo.svg"
+        },
+        {
+          "property": "P94",
+          "file": "Harvard University coat of arms.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-icahnschoolofmedicineatmountsinai",
+      "nameEn": "Icahn School of Medicine at Mount Sinai",
+      "wikidata": "Q1950740",
+      "files": [
+        {
+          "property": "P154",
+          "file": "MSMC Icahn.jpg"
+        }
+      ]
+    },
+    {
+      "id": "usa-indianauniversitybloomington",
+      "nameEn": "Indiana University Bloomington",
+      "wikidata": "Q1079140",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Indiana University logotype.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-johnshopkinsuniversity",
+      "nameEn": "Johns Hopkins University",
+      "wikidata": "Q193727",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Johns Hopkins University logo.png"
+        },
+        {
+          "property": "P154",
+          "file": "Hopkinslogo2.jpeg"
+        }
+      ]
+    },
+    {
+      "id": "usa-lehighuniversity",
+      "nameEn": "Lehigh University",
+      "wikidata": "Q622137",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Lehigh University text.png"
+        }
+      ]
+    },
+    {
+      "id": "usa-massachusettsinstituteoftechnologymit",
+      "nameEn": "Massachusetts Institute of Technology",
+      "wikidata": "Q49108",
+      "files": [
+        {
+          "property": "P154",
+          "file": "MIT 2023 red logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-mayocliniccollegeofmedicineandscience",
+      "nameEn": "Mayo Clinic College of Medicine and Science",
+      "wikidata": "Q6797536",
+      "files": []
+    },
+    {
+      "id": "usa-michiganstateuniversity",
+      "nameEn": "Michigan State University",
+      "wikidata": "Q270222",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Michigan State University wordmark.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-newyorkuniversitynyu",
+      "nameEn": "New York University",
+      "wikidata": "Q49210",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Nyu short color.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-northeasternuniversity",
+      "nameEn": "Northeastern University",
+      "wikidata": "Q37548",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Northeastern Wordmark.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-northwesternuniversity",
+      "nameEn": "Northwestern University",
+      "wikidata": "Q309350",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Northwestern University.png"
+        }
+      ]
+    },
+    {
+      "id": "usa-ohiostateuniversitymaincampus",
+      "nameEn": "Ohio State University",
+      "wikidata": "Q309331",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Ohio State University horizontal logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-pennsylvaniastateuniversity",
+      "nameEn": "Pennsylvania State University",
+      "wikidata": "Q739627",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Penn state university textlogo.png"
+        }
+      ]
+    },
+    {
+      "id": "usa-princetonuniversity",
+      "nameEn": "Princeton University",
+      "wikidata": "Q21578",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Princeton text logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-purdueuniversity",
+      "nameEn": "Purdue University",
+      "wikidata": "Q217741",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Purdue University system logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-riceuniversity",
+      "nameEn": "Rice University",
+      "wikidata": "Q842909",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Rice University Logo.png"
+        }
+      ]
+    },
+    {
+      "id": "usa-rockefelleruniversity",
+      "nameEn": "The Rockefeller University",
+      "wikidata": "Q270272",
+      "files": []
+    },
+    {
+      "id": "usa-rutgersthestateuniversityofnewjerseynewbrunswick",
+      "nameEn": "Rutgers University–New Brunswick",
+      "wikidata": "Q7382826",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Rutgers Scarlet Knights logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-stanforduniversity",
+      "nameEn": "Stanford University",
+      "wikidata": "Q41506",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Stanford wordmark (2012).svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-stonybrookuniversity",
+      "nameEn": "Stony Brook University",
+      "wikidata": "Q969850",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Stony Brook University logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-texasaandmuniversity",
+      "nameEn": "Texas A&M University",
+      "wikidata": "Q49212",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Texas A&M University logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityoftexasmdandersoncancercenter",
+      "nameEn": "The University of Texas MD Anderson Cancer Center",
+      "wikidata": "Q1525831",
+      "files": []
+    },
+    {
+      "id": "usa-tuftsuniversity",
+      "nameEn": "Tufts University",
+      "wikidata": "Q49120",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Tufts University wordmark.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofalabamaatbirmingham",
+      "nameEn": "University of Alabama at Birmingham",
+      "wikidata": "Q1472663",
+      "files": [
+        {
+          "property": "P154",
+          "file": "UABirmingham logo.png"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofarizona",
+      "nameEn": "University of Arizona",
+      "wikidata": "Q503419",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Arizona logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofcaliforniaberkeleyucb",
+      "nameEn": "University of California, Berkeley",
+      "wikidata": "Q168756",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of California, Berkeley logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofcaliforniadavis",
+      "nameEn": "University of California, Davis",
+      "wikidata": "Q129421",
+      "files": [
+        {
+          "property": "P154",
+          "file": "The University of California Davis.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofcaliforniairvine",
+      "nameEn": "University of California, Irvine",
+      "wikidata": "Q868421",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of California, Irvine logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofcalifornialosangelesucla",
+      "nameEn": "University of California, Los Angeles",
+      "wikidata": "Q174710",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of California, Los Angeles logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofcaliforniasandiegoucsd",
+      "nameEn": "University of California, San Diego",
+      "wikidata": "Q622664",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of California, San Diego logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofcaliforniasanfrancisco",
+      "nameEn": "University of California, San Francisco",
+      "wikidata": "Q1061104",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of California, San Francisco logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofcaliforniasantabarbaraucsb",
+      "nameEn": "University of California, Santa Barbara",
+      "wikidata": "Q263064",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of California, Santa Barbara logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofcaliforniasantacruz",
+      "nameEn": "University of California, Santa Cruz",
+      "wikidata": "Q1047293",
+      "files": [
+        {
+          "property": "P154",
+          "file": "The University of California 1868 UCSC.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofchicago",
+      "nameEn": "University of Chicago",
+      "wikidata": "Q131252",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Chicago wordmark.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofcoloradoanschutzmedicalcampus",
+      "nameEn": "University of Colorado Anschutz Medical Campus",
+      "wikidata": "Q4770537",
+      "files": []
+    },
+    {
+      "id": "usa-universityofcoloradoboulder",
+      "nameEn": "University of Colorado Boulder",
+      "wikidata": "Q736674",
+      "files": [
+        {
+          "property": "P154",
+          "file": "UC Boulder logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofflorida",
+      "nameEn": "University of Florida",
+      "wikidata": "Q501758",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Florida logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofillinoisurbanachampaign",
+      "nameEn": "University of Illinois Urbana-Champaign",
+      "wikidata": "Q457281",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Illinois at Urbana–Champaign logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofmarylandcollegepark",
+      "nameEn": "University of Maryland, College Park",
+      "wikidata": "Q503415",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Maryland wordmark.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofmassachusetts",
+      "nameEn": "University of Massachusetts",
+      "wikidata": "Q1061122",
+      "files": [
+        {
+          "property": "P154",
+          "file": "UMassHorizColorWeb.png"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofmassachusettsamherst",
+      "nameEn": "University of Massachusetts Amherst",
+      "wikidata": "Q15142",
+      "files": [
+        {
+          "property": "P154",
+          "file": "UMassAmherst logo.png"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofmichiganannarbor",
+      "nameEn": "University of Michigan",
+      "wikidata": "Q230492",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Michigan logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofminnesota",
+      "nameEn": "University of Minnesota",
+      "wikidata": "Q238101",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Minnesota wordmark.png"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofnorthcarolinaatchapelhill",
+      "nameEn": "University of North Carolina at Chapel Hill",
+      "wikidata": "Q192334",
+      "files": []
+    },
+    {
+      "id": "usa-universityofnotredame",
+      "nameEn": "University of Notre Dame",
+      "wikidata": "Q178848",
+      "files": []
+    },
+    {
+      "id": "usa-universityofpennsylvania",
+      "nameEn": "University of Pennsylvania",
+      "wikidata": "Q49117",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Shield of the University of Pennsylvania.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofpittsburghpittsburghcampus",
+      "nameEn": "University of Pittsburgh",
+      "wikidata": "Q235034",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Pittsburgh wordmark.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofrochester",
+      "nameEn": "University of Rochester",
+      "wikidata": "Q149990",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Rochester 2025 logo text-only center.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofsoutherncalifornia",
+      "nameEn": "University of Southern California",
+      "wikidata": "Q4614",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Southern California logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityoftexasataustin",
+      "nameEn": "University of Texas at Austin",
+      "wikidata": "Q49213",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Texas at Austin logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityoftexassouthwesternmedicalcenter",
+      "nameEn": "University of Texas Southwestern Medical Center",
+      "wikidata": "Q2725999",
+      "files": [
+        {
+          "property": "P154",
+          "file": "UT Southwestern Medical Center logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofutah",
+      "nameEn": "University of Utah",
+      "wikidata": "Q168515",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Utah horizontal logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofvirginiamaincampus",
+      "nameEn": "University of Virginia",
+      "wikidata": "Q213439",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Virginia Rotunda logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofwashington",
+      "nameEn": "University of Washington",
+      "wikidata": "Q219563",
+      "files": [
+        {
+          "property": "P154",
+          "file": "University of Washington signature.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofwisconsinmadison",
+      "nameEn": "University of Wisconsin–Madison",
+      "wikidata": "Q838330",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Seal of the University of Wisconsin.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-vanderbiltuniversity",
+      "nameEn": "Vanderbilt University",
+      "wikidata": "Q29052",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Vanderbilt University logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-villanovauniversity",
+      "nameEn": "Villanova University",
+      "wikidata": "Q1466001",
+      "files": []
+    },
+    {
+      "id": "usa-wakeforestuniversitywfu",
+      "nameEn": "Wake Forest University",
+      "wikidata": "Q392667",
+      "files": []
+    },
+    {
+      "id": "usa-washingtonuniversityinstlouis",
+      "nameEn": "Washington University in St. Louis",
+      "wikidata": "Q777403",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Washu textlogo.png"
+        }
+      ]
+    },
+    {
+      "id": "usa-yaleuniversity",
+      "nameEn": "Yale University",
+      "wikidata": "Q49112",
+      "files": [
+        {
+          "property": "P154",
+          "file": "Yale University Shield 1.svg"
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,8 @@ import { UniversityReferenceDetails } from './UniversityReferenceDetails'
 import { useNarrowLayout } from '../hooks/useNarrowLayout'
 import { useCptReference } from '../hooks/useCptReference'
 import { UNIVERSITIES } from '../data/universities'
+import { UNIVERSITY_BRANDING_COUNT, universityBrandingById } from '../lib/universityBranding'
+import { UniversityMark } from './UniversityMark'
 
 const RANKING_LABELS = { qs: 'QS 2027', the: 'THE 2027', usnews: 'U.S. News 2026–2027', arwu: 'ARWU 2026', cs: 'CSRankings 2016–2026' }
 const PAGE_SIZE = 24
@@ -33,6 +35,7 @@ export function UniversityKnowledge({ universities = UNIVERSITIES, onClose, clou
   return <Modal title="院校知识库" wide className="university-modal" onClose={onClose}>
     <div className="university-body">
     <p className="readonly-caption">本地参考快照，不读取或修改申请清单。名次保留并列与区间，NA 表示未参与、未收录或无独立适用名次，不代表 0。</p>
+    <p className="field-hint">{tf('已支持 {0} 所院校校徽／校标；其余保留文字资料。', [UNIVERSITY_BRANDING_COUNT])} <a href="/university-logos/ATTRIBUTION.md" target="_blank" rel="noreferrer">{tr('校徽来源与许可')}</a></p>
     {cloud && <div className="cpt-freshness" role="status"><p>CPT由服务端每24小时仅从cptmap接口自动更新；打开知识库读取共享缓存，不向来源发送申请数据。</p>{live.loading && <p>正在读取CPT共享缓存，内置参考仍可浏览。</p>}{live.failed ? <p className="cloud-warning">CPT自动更新暂不可用，继续显示上次参考，请留意采集时间。</p> : live.feed && <><p>{tr('CPT最近成功更新')}：<time data-verbatim>{live.feed.collectedAt}</time></p>{live.stale && <p className="cloud-warning">CPT缓存已过期或最近更新失败；保留上次成功结果，不代表政策已核实。</p>}</>}</div>}
     {narrow && <button type="button" className="button university-filter-toggle" aria-expanded={filtersOpen} aria-controls="university-filter-fields" onClick={() => setFiltersOpen(value => !value)}>{filtersOpen ? '收起搜索与筛选' : '搜索与筛选'}<span>{tf('共 {0} 所院校', [results.length])}</span></button>}
     <div className="university-filters" id="university-filter-fields" hidden={narrow && !filtersOpen}>
@@ -43,8 +46,8 @@ export function UniversityKnowledge({ universities = UNIVERSITIES, onClose, clou
     <p className="field-hint">排名升序浏览，NA 置后；中外合办院校独立成组，始终保持指定顺序。</p>
     <p className="university-count" role="status">{tf('共 {0} 所院校 · 第 {1} / {2} 页', [results.length, current + 1, pages])}</p>
     <div className="university-results">
-      {results.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE).map(u => <article className="university-card" key={u.id} data-university-id={u.id}>
-        <h3 data-verbatim>{u.names[locale]}</h3><p data-verbatim className="university-english">{u.nameEn}</p>
+      {results.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE).map(u => { const branding = universityBrandingById(u.id); return <article className="university-card" key={u.id} data-university-id={u.id}>
+        <div className="university-heading">{branding && <UniversityMark key={branding.path} branding={branding} />}<h3 data-verbatim>{u.names[locale]}</h3></div><p data-verbatim className="university-english">{u.nameEn}</p>
         <div className="university-country"><DestinationLabel destination={destinationFor(u.country)!} /></div>
         <dl className="university-names"><div><dt>本国语言名称</dt><dd data-verbatim>{u.nativeName}</dd></div><div><dt>院校简称</dt><dd data-verbatim>{u.abbreviation}</dd></div></dl>
         <dl className="university-rankings">{RANKING_KEYS.map(key => <div key={key}><dt>{RANKING_LABELS[key]}</dt><dd data-verbatim>{u.rankings[key] ?? 'NA'}</dd></div>)}</dl>
@@ -52,7 +55,7 @@ export function UniversityKnowledge({ universities = UNIVERSITIES, onClose, clou
         {u.note && <p className="field-hint">{tr(u.note)}</p>}
         {u.wikidata && <a className="university-source" href={`https://www.wikidata.org/wiki/${u.wikidata}`} target="_blank" rel="noreferrer">名称资料来源</a>}
         {!u.wikidata && u.identitySource && <a className="university-source" href={u.identitySource} target="_blank" rel="noreferrer">名称资料来源</a>}
-      </article>)}
+      </article> })}
       {!results.length && <p>没有匹配的院校；可改用英文名或简称搜索。</p>}
     </div>
     <nav className="university-pagination" aria-label={tr('院校知识库分页')}><button type="button" className="button" disabled={current === 0} onClick={() => setPage(current - 1)}>上一页</button><span>{current + 1} / {pages}</span><button type="button" className="button" disabled={current + 1 >= pages} onClick={() => setPage(current + 1)}>下一页</button></nav>

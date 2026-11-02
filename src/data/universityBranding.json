@@ -1,0 +1,1414 @@
+{
+  "version": 1,
+  "reviewedAt": "2026-11-02",
+  "records": [
+    {
+      "id": "aus-australiannationaluniversityanu",
+      "path": "/university-logos/aus-australiannationaluniversityanu.png",
+      "width": 184,
+      "height": 192,
+      "accent": "#3060a8",
+      "background": "#eaeff6"
+    },
+    {
+      "id": "aus-curtinuniversity",
+      "path": "/university-logos/aus-curtinuniversity.png",
+      "width": 192,
+      "height": 67,
+      "accent": "#c09000",
+      "background": "#f9f4e6"
+    },
+    {
+      "id": "aus-deakinuniversity",
+      "path": "/university-logos/aus-deakinuniversity.png",
+      "width": 192,
+      "height": 32,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "aus-macquarieuniversitysydneyaustralia",
+      "path": "/university-logos/aus-macquarieuniversitysydneyaustralia.png",
+      "width": 192,
+      "height": 58,
+      "accent": "#f03018",
+      "background": "#feeae8"
+    },
+    {
+      "id": "aus-monashuniversity",
+      "path": "/university-logos/aus-monashuniversity.png",
+      "width": 177,
+      "height": 192,
+      "accent": "#003090",
+      "background": "#e6eaf4"
+    },
+    {
+      "id": "aus-rmituniversity",
+      "path": "/university-logos/aus-rmituniversity.png",
+      "width": 192,
+      "height": 68,
+      "accent": "#f03018",
+      "background": "#feeae8"
+    },
+    {
+      "id": "aus-universityofmelbourne",
+      "path": "/university-logos/aus-universityofmelbourne.png",
+      "width": 192,
+      "height": 160,
+      "accent": "#003078",
+      "background": "#e6eaf2"
+    },
+    {
+      "id": "aut-medicaluniversityofvienna",
+      "path": "/university-logos/aut-medicaluniversityofvienna.png",
+      "width": 192,
+      "height": 54,
+      "accent": "#001848",
+      "background": "#e6e8ed"
+    },
+    {
+      "id": "aut-technischeuniversitatwien",
+      "path": "/university-logos/aut-technischeuniversitatwien.png",
+      "width": 192,
+      "height": 84,
+      "accent": "#006090",
+      "background": "#e6eff4"
+    },
+    {
+      "id": "aut-universityofvienna",
+      "path": "/university-logos/aut-universityofvienna.png",
+      "width": 192,
+      "height": 60,
+      "accent": "#0060a8",
+      "background": "#e6eff6"
+    },
+    {
+      "id": "can-mcgilluniversity",
+      "path": "/university-logos/can-mcgilluniversity.png",
+      "width": 143,
+      "height": 192,
+      "accent": "#c00000",
+      "background": "#f9e6e6"
+    },
+    {
+      "id": "can-queensuniversityatkingston",
+      "path": "/university-logos/can-queensuniversityatkingston.png",
+      "width": 192,
+      "height": 56,
+      "accent": "#c00030",
+      "background": "#f9e6ea"
+    },
+    {
+      "id": "can-universitedemontreal",
+      "path": "/university-logos/can-universitedemontreal.png",
+      "width": 192,
+      "height": 74,
+      "accent": "#1860a8",
+      "background": "#e8eff6"
+    },
+    {
+      "id": "can-universityofbritishcolumbia",
+      "path": "/university-logos/can-universityofbritishcolumbia.png",
+      "width": 140,
+      "height": 192,
+      "accent": "#004890",
+      "background": "#e6edf4"
+    },
+    {
+      "id": "can-universityofcalgary",
+      "path": "/university-logos/can-universityofcalgary.png",
+      "width": 182,
+      "height": 192,
+      "accent": "#ffd800",
+      "background": "#fffbe6"
+    },
+    {
+      "id": "can-universityofottawa",
+      "path": "/university-logos/can-universityofottawa.png",
+      "width": 192,
+      "height": 39,
+      "accent": "#900018",
+      "background": "#f4e6e8"
+    },
+    {
+      "id": "can-universityofwaterloo",
+      "path": "/university-logos/can-universityofwaterloo.png",
+      "width": 192,
+      "height": 24,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "can-westernuniversity",
+      "path": "/university-logos/can-westernuniversity.png",
+      "width": 192,
+      "height": 58,
+      "accent": "#483078",
+      "background": "#edeaf2"
+    },
+    {
+      "id": "che-epflecolepolytechniquefederaledelausanne",
+      "path": "/university-logos/che-epflecolepolytechniquefederaledelausanne.png",
+      "width": 192,
+      "height": 56,
+      "accent": "#ff0000",
+      "background": "#ffe6e6"
+    },
+    {
+      "id": "che-ethzurich",
+      "path": "/university-logos/che-ethzurich.png",
+      "width": 192,
+      "height": 49,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "che-universityofbasel",
+      "path": "/university-logos/che-universityofbasel.png",
+      "width": 192,
+      "height": 61,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "che-universityofbern",
+      "path": "/university-logos/che-universityofbern.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#f00030",
+      "background": "#fee6ea"
+    },
+    {
+      "id": "che-universityofgeneva",
+      "path": "/university-logos/che-universityofgeneva.png",
+      "width": 192,
+      "height": 56,
+      "accent": "#d80060",
+      "background": "#fbe6ef"
+    },
+    {
+      "id": "che-universityoflausanne",
+      "path": "/university-logos/che-universityoflausanne.png",
+      "width": 192,
+      "height": 144,
+      "accent": "#0030ff",
+      "background": "#e6eaff"
+    },
+    {
+      "id": "che-universityofzurich",
+      "path": "/university-logos/che-universityofzurich.png",
+      "width": 192,
+      "height": 87,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "deu-chariteuniversitatsmedizinberlin",
+      "path": "/university-logos/deu-chariteuniversitatsmedizinberlin.png",
+      "width": 192,
+      "height": 71,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "deu-freieuniversitaetberlin",
+      "path": "/university-logos/deu-freieuniversitaetberlin.png",
+      "width": 192,
+      "height": 65,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "deu-goetheuniversityfrankfurt",
+      "path": "/university-logos/deu-goetheuniversityfrankfurt.png",
+      "width": 192,
+      "height": 105,
+      "accent": "#0060a8",
+      "background": "#e6eff6"
+    },
+    {
+      "id": "deu-humboldtuniversitatzuberlin",
+      "path": "/university-logos/deu-humboldtuniversitatzuberlin.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#184890",
+      "background": "#e8edf4"
+    },
+    {
+      "id": "deu-kitkarlsruheinstituteoftechnology",
+      "path": "/university-logos/deu-kitkarlsruheinstituteoftechnology.png",
+      "width": 192,
+      "height": 96,
+      "accent": "#30a890",
+      "background": "#eaf6f4"
+    },
+    {
+      "id": "deu-ludwigmaximiliansuniversitatmunchen",
+      "path": "/university-logos/deu-ludwigmaximiliansuniversitatmunchen.png",
+      "width": 192,
+      "height": 101,
+      "accent": "#309048",
+      "background": "#eaf4ed"
+    },
+    {
+      "id": "deu-rwthaachenuniversity",
+      "path": "/university-logos/deu-rwthaachenuniversity.png",
+      "width": 192,
+      "height": 52,
+      "accent": "#90c0f0",
+      "background": "#f4f9fe"
+    },
+    {
+      "id": "deu-technicaluniversityofmunich",
+      "path": "/university-logos/deu-technicaluniversityofmunich.png",
+      "width": 192,
+      "height": 63,
+      "accent": "#0060c0",
+      "background": "#e6eff9"
+    },
+    {
+      "id": "deu-technischeuniversitatberlintuberlin",
+      "path": "/university-logos/deu-technischeuniversitatberlintuberlin.png",
+      "width": 192,
+      "height": 66,
+      "accent": "#c01818",
+      "background": "#f9e8e8"
+    },
+    {
+      "id": "deu-technischeuniversitatdresden",
+      "path": "/university-logos/deu-technischeuniversitatdresden.png",
+      "width": 192,
+      "height": 65,
+      "accent": "#000090",
+      "background": "#e6e6f4"
+    },
+    {
+      "id": "deu-universitatheidelberg",
+      "path": "/university-logos/deu-universitatheidelberg.png",
+      "width": 192,
+      "height": 101,
+      "accent": "#c00030",
+      "background": "#f9e6ea"
+    },
+    {
+      "id": "deu-universityofbonn",
+      "path": "/university-logos/deu-universityofbonn.png",
+      "width": 192,
+      "height": 74,
+      "accent": "#f0c000",
+      "background": "#fef9e6"
+    },
+    {
+      "id": "deu-universityofcologne",
+      "path": "/university-logos/deu-universityofcologne.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "deu-universityoffreiburg",
+      "path": "/university-logos/deu-universityoffreiburg.png",
+      "width": 192,
+      "height": 48,
+      "accent": "#304890",
+      "background": "#eaedf4"
+    },
+    {
+      "id": "deu-universityofgottingen",
+      "path": "/university-logos/deu-universityofgottingen.png",
+      "width": 192,
+      "height": 38,
+      "accent": "#004878",
+      "background": "#e6edf2"
+    },
+    {
+      "id": "deu-universityofhamburg",
+      "path": "/university-logos/deu-universityofhamburg.png",
+      "width": 192,
+      "height": 62,
+      "accent": "#d80018",
+      "background": "#fbe6e8"
+    },
+    {
+      "id": "deu-universityofmunster",
+      "path": "/university-logos/deu-universityofmunster.png",
+      "width": 192,
+      "height": 52,
+      "accent": "#304848",
+      "background": "#eaeded"
+    },
+    {
+      "id": "deu-universityofwurzburg",
+      "path": "/university-logos/deu-universityofwurzburg.png",
+      "width": 192,
+      "height": 57,
+      "accent": "#183060",
+      "background": "#e8eaef"
+    },
+    {
+      "id": "dnk-technicaluniversityofdenmark",
+      "path": "/university-logos/dnk-technicaluniversityofdenmark.png",
+      "width": 131,
+      "height": 192,
+      "accent": "#c01830",
+      "background": "#f9e8ea"
+    },
+    {
+      "id": "dnk-universityofcopenhagen",
+      "path": "/university-logos/dnk-universityofcopenhagen.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#900000",
+      "background": "#f4e6e6"
+    },
+    {
+      "id": "esp-complutenseuniversityofmadrid",
+      "path": "/university-logos/esp-complutenseuniversityofmadrid.png",
+      "width": 168,
+      "height": 192,
+      "accent": "#f03060",
+      "background": "#feeaef"
+    },
+    {
+      "id": "esp-universitatautonomadebarcelonauab",
+      "path": "/university-logos/esp-universitatautonomadebarcelonauab.png",
+      "width": 192,
+      "height": 72,
+      "accent": "#009030",
+      "background": "#e6f4ea"
+    },
+    {
+      "id": "esp-universitatdebarcelona",
+      "path": "/university-logos/esp-universitatdebarcelona.png",
+      "width": 192,
+      "height": 92,
+      "accent": "#1878c0",
+      "background": "#e8f2f9"
+    },
+    {
+      "id": "fin-aaltouniversity",
+      "path": "/university-logos/fin-aaltouniversity.png",
+      "width": 192,
+      "height": 168,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "fin-universityofhelsinki",
+      "path": "/university-logos/fin-universityofhelsinki.png",
+      "width": 192,
+      "height": 187,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "fra-aixmarseilleuniversity",
+      "path": "/university-logos/fra-aixmarseilleuniversity.png",
+      "width": 192,
+      "height": 83,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "fra-institutpolytechniquedeparis",
+      "path": "/university-logos/fra-institutpolytechniquedeparis.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "fra-sorbonneuniversity",
+      "path": "/university-logos/fra-sorbonneuniversity.png",
+      "width": 192,
+      "height": 78,
+      "accent": "#f03030",
+      "background": "#feeaea"
+    },
+    {
+      "id": "fra-universitegrenoblealpes",
+      "path": "/university-logos/fra-universitegrenoblealpes.png",
+      "width": 192,
+      "height": 118,
+      "accent": "#303048",
+      "background": "#eaeaed"
+    },
+    {
+      "id": "fra-universitepariscite",
+      "path": "/university-logos/fra-universitepariscite.png",
+      "width": 192,
+      "height": 73,
+      "accent": "#901830",
+      "background": "#f4e8ea"
+    },
+    {
+      "id": "fra-universiteparissaclay",
+      "path": "/university-logos/fra-universiteparissaclay.png",
+      "width": 192,
+      "height": 87,
+      "accent": "#600030",
+      "background": "#efe6ea"
+    },
+    {
+      "id": "fra-universitepsl",
+      "path": "/university-logos/fra-universitepsl.png",
+      "width": 192,
+      "height": 79,
+      "accent": "#1818a8",
+      "background": "#e8e8f6"
+    },
+    {
+      "id": "fra-universityofstrasbourg",
+      "path": "/university-logos/fra-universityofstrasbourg.png",
+      "width": 192,
+      "height": 73,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "gbr-cardiffuniversity",
+      "path": "/university-logos/gbr-cardiffuniversity.png",
+      "width": 164,
+      "height": 192,
+      "accent": "#d80000",
+      "background": "#fbe6e6"
+    },
+    {
+      "id": "gbr-durhamuniversity",
+      "path": "/university-logos/gbr-durhamuniversity.png",
+      "width": 164,
+      "height": 192,
+      "accent": "#d80000",
+      "background": "#fbe6e6"
+    },
+    {
+      "id": "gbr-imperialcollegelondon",
+      "path": "/university-logos/gbr-imperialcollegelondon.png",
+      "width": 157,
+      "height": 192,
+      "accent": "#f0a830",
+      "background": "#fef6ea"
+    },
+    {
+      "id": "gbr-kingscollegelondon",
+      "path": "/university-logos/gbr-kingscollegelondon.png",
+      "width": 152,
+      "height": 192,
+      "accent": "#ffd800",
+      "background": "#fffbe6"
+    },
+    {
+      "id": "gbr-lancasteruniversity",
+      "path": "/university-logos/gbr-lancasteruniversity.png",
+      "width": 153,
+      "height": 192,
+      "accent": "#f0d818",
+      "background": "#fefbe8"
+    },
+    {
+      "id": "gbr-newcastleuniversity",
+      "path": "/university-logos/gbr-newcastleuniversity.png",
+      "width": 163,
+      "height": 192,
+      "accent": "#003060",
+      "background": "#e6eaef"
+    },
+    {
+      "id": "gbr-queenmaryuniversityoflondon",
+      "path": "/university-logos/gbr-queenmaryuniversityoflondon.png",
+      "width": 192,
+      "height": 161,
+      "accent": "#ffff00",
+      "background": "#ffffe6"
+    },
+    {
+      "id": "gbr-queensuniversitybelfast",
+      "path": "/university-logos/gbr-queensuniversitybelfast.png",
+      "width": 149,
+      "height": 192,
+      "accent": "#a80018",
+      "background": "#f6e6e8"
+    },
+    {
+      "id": "gbr-londonschoolofeconomicsandpoliticalsciencelse",
+      "path": "/university-logos/gbr-londonschoolofeconomicsandpoliticalsciencelse.png",
+      "width": 169,
+      "height": 192,
+      "accent": "#d89048",
+      "background": "#fbf4ed"
+    },
+    {
+      "id": "gbr-universityofmanchester",
+      "path": "/university-logos/gbr-universityofmanchester.png",
+      "width": 192,
+      "height": 60,
+      "accent": "#480078",
+      "background": "#ede6f2"
+    },
+    {
+      "id": "gbr-universityofsheffield",
+      "path": "/university-logos/gbr-universityofsheffield.png",
+      "width": 158,
+      "height": 192,
+      "accent": "#00a8d8",
+      "background": "#e6f6fb"
+    },
+    {
+      "id": "gbr-universityofbath",
+      "path": "/university-logos/gbr-universityofbath.png",
+      "width": 165,
+      "height": 192,
+      "accent": "#000060",
+      "background": "#e6e6ef"
+    },
+    {
+      "id": "gbr-universityofbirmingham",
+      "path": "/university-logos/gbr-universityofbirmingham.png",
+      "width": 164,
+      "height": 192,
+      "accent": "#1860d8",
+      "background": "#e8effb"
+    },
+    {
+      "id": "gbr-universityofbristol",
+      "path": "/university-logos/gbr-universityofbristol.png",
+      "width": 173,
+      "height": 192,
+      "accent": "#d80000",
+      "background": "#fbe6e6"
+    },
+    {
+      "id": "gbr-universityofcambridge",
+      "path": "/university-logos/gbr-universityofcambridge.png",
+      "width": 164,
+      "height": 192,
+      "accent": "#d80000",
+      "background": "#fbe6e6"
+    },
+    {
+      "id": "gbr-universityofglasgow",
+      "path": "/university-logos/gbr-universityofglasgow.png",
+      "width": 139,
+      "height": 192,
+      "accent": "#003060",
+      "background": "#e6eaef"
+    },
+    {
+      "id": "gbr-universityofleeds",
+      "path": "/university-logos/gbr-universityofleeds.png",
+      "width": 146,
+      "height": 192,
+      "accent": "#189048",
+      "background": "#e8f4ed"
+    },
+    {
+      "id": "gbr-universityofleicester",
+      "path": "/university-logos/gbr-universityofleicester.png",
+      "width": 127,
+      "height": 192,
+      "accent": "#d80000",
+      "background": "#fbe6e6"
+    },
+    {
+      "id": "gbr-universityofnottingham",
+      "path": "/university-logos/gbr-universityofnottingham.png",
+      "width": 158,
+      "height": 192,
+      "accent": "#d80018",
+      "background": "#fbe6e8"
+    },
+    {
+      "id": "gbr-universityofoxford",
+      "path": "/university-logos/gbr-universityofoxford.png",
+      "width": 159,
+      "height": 192,
+      "accent": "#001848",
+      "background": "#e6e8ed"
+    },
+    {
+      "id": "gbr-universityofreading",
+      "path": "/university-logos/gbr-universityofreading.png",
+      "width": 158,
+      "height": 192,
+      "accent": "#ff0000",
+      "background": "#ffe6e6"
+    },
+    {
+      "id": "gbr-universityofsouthampton",
+      "path": "/university-logos/gbr-universityofsouthampton.png",
+      "width": 164,
+      "height": 192,
+      "accent": "#006078",
+      "background": "#e6eff2"
+    },
+    {
+      "id": "gbr-universityofstandrews",
+      "path": "/university-logos/gbr-universityofstandrews.png",
+      "width": 164,
+      "height": 192,
+      "accent": "#1830a8",
+      "background": "#e8eaf6"
+    },
+    {
+      "id": "gbr-universityofwarwick",
+      "path": "/university-logos/gbr-universityofwarwick.png",
+      "width": 158,
+      "height": 192,
+      "accent": "#f00000",
+      "background": "#fee6e6"
+    },
+    {
+      "id": "gbr-universityofyork",
+      "path": "/university-logos/gbr-universityofyork.png",
+      "width": 120,
+      "height": 192,
+      "accent": "#48a8c0",
+      "background": "#edf6f9"
+    },
+    {
+      "id": "ita-politecnicodimilano",
+      "path": "/university-logos/ita-politecnicodimilano.png",
+      "width": 192,
+      "height": 190,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "ita-sapienzauniversityofrome",
+      "path": "/university-logos/ita-sapienzauniversityofrome.png",
+      "width": 192,
+      "height": 58,
+      "accent": "#783030",
+      "background": "#f2eaea"
+    },
+    {
+      "id": "ita-scuolanormalesuperioredipisa",
+      "path": "/university-logos/ita-scuolanormalesuperioredipisa.png",
+      "width": 192,
+      "height": 116,
+      "accent": "#006078",
+      "background": "#e6eff2"
+    },
+    {
+      "id": "jpn-hokkaidouniversity",
+      "path": "/university-logos/jpn-hokkaidouniversity.png",
+      "width": 192,
+      "height": 53,
+      "accent": "#307818",
+      "background": "#eaf2e8"
+    },
+    {
+      "id": "jpn-instituteofsciencetokyo",
+      "path": "/university-logos/jpn-instituteofsciencetokyo.png",
+      "width": 192,
+      "height": 45,
+      "accent": "#183078",
+      "background": "#e8eaf2"
+    },
+    {
+      "id": "jpn-kyotouniversity",
+      "path": "/university-logos/jpn-kyotouniversity.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#183078",
+      "background": "#e8eaf2"
+    },
+    {
+      "id": "jpn-kyushuuniversity",
+      "path": "/university-logos/jpn-kyushuuniversity.png",
+      "width": 192,
+      "height": 52,
+      "accent": "#781848",
+      "background": "#f2e8ed"
+    },
+    {
+      "id": "jpn-nagoyauniversity",
+      "path": "/university-logos/jpn-nagoyauniversity.png",
+      "width": 192,
+      "height": 43,
+      "accent": "#006048",
+      "background": "#e6efed"
+    },
+    {
+      "id": "jpn-universityofosaka",
+      "path": "/university-logos/jpn-universityofosaka.png",
+      "width": 192,
+      "height": 48,
+      "accent": "#3048a8",
+      "background": "#eaedf6"
+    },
+    {
+      "id": "jpn-universityoftokyo",
+      "path": "/university-logos/jpn-universityoftokyo.png",
+      "width": 192,
+      "height": 47,
+      "accent": "#0090f0",
+      "background": "#e6f4fe"
+    },
+    {
+      "id": "kor-kaist",
+      "path": "/university-logos/kor-kaist.png",
+      "width": 191,
+      "height": 192,
+      "accent": "#184890",
+      "background": "#e8edf4"
+    },
+    {
+      "id": "kor-koreauniversity",
+      "path": "/university-logos/kor-koreauniversity.png",
+      "width": 192,
+      "height": 87,
+      "accent": "#900030",
+      "background": "#f4e6ea"
+    },
+    {
+      "id": "kor-pohanguniversityofscienceandtechnologypostech",
+      "path": "/university-logos/kor-pohanguniversityofscienceandtechnologypostech.png",
+      "width": 192,
+      "height": 16,
+      "accent": "#c00048",
+      "background": "#f9e6ed"
+    },
+    {
+      "id": "kor-seoulnationaluniversity",
+      "path": "/university-logos/kor-seoulnationaluniversity.png",
+      "width": 192,
+      "height": 49,
+      "accent": "#003078",
+      "background": "#e6eaf2"
+    },
+    {
+      "id": "kor-sungkyunkwanuniversityskku",
+      "path": "/university-logos/kor-sungkyunkwanuniversityskku.png",
+      "width": 192,
+      "height": 42,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "kor-yonseiuniversity",
+      "path": "/university-logos/kor-yonseiuniversity.png",
+      "width": 192,
+      "height": 72,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "macau",
+      "path": "/university-logos/macau.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#f00000",
+      "background": "#fee6e6"
+    },
+    {
+      "id": "nld-delftuniversityoftechnology",
+      "path": "/university-logos/nld-delftuniversityoftechnology.png",
+      "width": 190,
+      "height": 192,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "nld-eindhovenuniversityoftechnology",
+      "path": "/university-logos/nld-eindhovenuniversityoftechnology.png",
+      "width": 192,
+      "height": 53,
+      "accent": "#c01818",
+      "background": "#f9e8e8"
+    },
+    {
+      "id": "nld-leidenuniversity",
+      "path": "/university-logos/nld-leidenuniversity.png",
+      "width": 192,
+      "height": 85,
+      "accent": "#004890",
+      "background": "#e6edf4"
+    },
+    {
+      "id": "nld-maastrichtuniversity",
+      "path": "/university-logos/nld-maastrichtuniversity.png",
+      "width": 192,
+      "height": 61,
+      "accent": "#001848",
+      "background": "#e6e8ed"
+    },
+    {
+      "id": "nld-radbouduniversitynijmegen",
+      "path": "/university-logos/nld-radbouduniversitynijmegen.png",
+      "width": 112,
+      "height": 144,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "nld-universityofamsterdam",
+      "path": "/university-logos/nld-universityofamsterdam.png",
+      "width": 192,
+      "height": 22,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "nld-universityofgroningen",
+      "path": "/university-logos/nld-universityofgroningen.png",
+      "width": 126,
+      "height": 192,
+      "accent": "#f0c030",
+      "background": "#fef9ea"
+    },
+    {
+      "id": "nld-utrechtuniversity",
+      "path": "/university-logos/nld-utrechtuniversity.png",
+      "width": 192,
+      "height": 52,
+      "accent": "#ffd800",
+      "background": "#fffbe6"
+    },
+    {
+      "id": "nld-vrijeuniversiteitamsterdam",
+      "path": "/university-logos/nld-vrijeuniversiteitamsterdam.png",
+      "width": 191,
+      "height": 192,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "northwestern-qatar",
+      "path": "/university-logos/northwestern-qatar.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#483090",
+      "background": "#edeaf4"
+    },
+    {
+      "id": "swe-lunduniversity",
+      "path": "/university-logos/swe-lunduniversity.png",
+      "width": 157,
+      "height": 192,
+      "accent": "#004890",
+      "background": "#e6edf4"
+    },
+    {
+      "id": "swe-uppsalauniversity",
+      "path": "/university-logos/swe-uppsalauniversity.png",
+      "width": 192,
+      "height": 183,
+      "accent": "#901818",
+      "background": "#f4e8e8"
+    },
+    {
+      "id": "chulalongkorn",
+      "path": "/university-logos/chulalongkorn.png",
+      "width": 192,
+      "height": 97,
+      "accent": "#d86090",
+      "background": "#fbeff4"
+    },
+    {
+      "id": "usa-arizonastateuniversity",
+      "path": "/university-logos/usa-arizonastateuniversity.png",
+      "width": 192,
+      "height": 37,
+      "accent": "#a80048",
+      "background": "#f6e6ed"
+    },
+    {
+      "id": "usa-bostoncollegebc",
+      "path": "/university-logos/usa-bostoncollegebc.png",
+      "width": 192,
+      "height": 73,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "usa-bostonuniversity",
+      "path": "/university-logos/usa-bostonuniversity.png",
+      "width": 192,
+      "height": 86,
+      "accent": "#d80000",
+      "background": "#fbe6e6"
+    },
+    {
+      "id": "usa-brownuniversity",
+      "path": "/university-logos/usa-brownuniversity.png",
+      "width": 133,
+      "height": 192,
+      "accent": "#c01830",
+      "background": "#f9e8ea"
+    },
+    {
+      "id": "usa-californiainstituteoftechnologycaltech",
+      "path": "/university-logos/usa-californiainstituteoftechnologycaltech.png",
+      "width": 192,
+      "height": 47,
+      "accent": "#f09018",
+      "background": "#fef4e8"
+    },
+    {
+      "id": "usa-carnegiemellonuniversity",
+      "path": "/university-logos/usa-carnegiemellonuniversity.png",
+      "width": 192,
+      "height": 17,
+      "accent": "#a81830",
+      "background": "#f6e8ea"
+    },
+    {
+      "id": "usa-casewesternreserveuniversity",
+      "path": "/university-logos/usa-casewesternreserveuniversity.png",
+      "width": 192,
+      "height": 19,
+      "accent": "#003078",
+      "background": "#e6eaf2"
+    },
+    {
+      "id": "usa-columbiauniversity",
+      "path": "/university-logos/usa-columbiauniversity.png",
+      "width": 147,
+      "height": 192,
+      "accent": "#3078c0",
+      "background": "#eaf2f9"
+    },
+    {
+      "id": "usa-cornelluniversity",
+      "path": "/university-logos/usa-cornelluniversity.png",
+      "width": 149,
+      "height": 192,
+      "accent": "#a81818",
+      "background": "#f6e8e8"
+    },
+    {
+      "id": "usa-dartmouthcollege",
+      "path": "/university-logos/usa-dartmouthcollege.png",
+      "width": 192,
+      "height": 20,
+      "accent": "#006048",
+      "background": "#e6efed"
+    },
+    {
+      "id": "usa-dukeuniversity",
+      "path": "/university-logos/usa-dukeuniversity.png",
+      "width": 192,
+      "height": 84,
+      "accent": "#001860",
+      "background": "#e6e8ef"
+    },
+    {
+      "id": "usa-georgetownuniversity",
+      "path": "/university-logos/usa-georgetownuniversity.png",
+      "width": 192,
+      "height": 41,
+      "accent": "#183060",
+      "background": "#e8eaef"
+    },
+    {
+      "id": "usa-georgiainstituteoftechnology",
+      "path": "/university-logos/usa-georgiainstituteoftechnology.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#003060",
+      "background": "#e6eaef"
+    },
+    {
+      "id": "usa-harvarduniversity",
+      "path": "/university-logos/usa-harvarduniversity.png",
+      "width": 192,
+      "height": 187,
+      "accent": "#a81830",
+      "background": "#f6e8ea"
+    },
+    {
+      "id": "usa-icahnschoolofmedicineatmountsinai",
+      "path": "/university-logos/usa-icahnschoolofmedicineatmountsinai.png",
+      "width": 139,
+      "height": 192,
+      "accent": "#00a8f0",
+      "background": "#e6f6fe"
+    },
+    {
+      "id": "usa-indianauniversitybloomington",
+      "path": "/university-logos/usa-indianauniversitybloomington.png",
+      "width": 192,
+      "height": 29,
+      "accent": "#900000",
+      "background": "#f4e6e6"
+    },
+    {
+      "id": "usa-johnshopkinsuniversity",
+      "path": "/university-logos/usa-johnshopkinsuniversity.png",
+      "width": 192,
+      "height": 47,
+      "accent": "#78a8c0",
+      "background": "#f2f6f9"
+    },
+    {
+      "id": "usa-lehighuniversity",
+      "path": "/university-logos/usa-lehighuniversity.png",
+      "width": 192,
+      "height": 22,
+      "accent": "#483000",
+      "background": "#edeae6"
+    },
+    {
+      "id": "usa-massachusettsinstituteoftechnologymit",
+      "path": "/university-logos/usa-massachusettsinstituteoftechnologymit.png",
+      "width": 192,
+      "height": 108,
+      "accent": "#780018",
+      "background": "#f2e6e8"
+    },
+    {
+      "id": "usa-michiganstateuniversity",
+      "path": "/university-logos/usa-michiganstateuniversity.png",
+      "width": 192,
+      "height": 45,
+      "accent": "#184830",
+      "background": "#e8edea"
+    },
+    {
+      "id": "usa-newyorkuniversitynyu",
+      "path": "/university-logos/usa-newyorkuniversitynyu.png",
+      "width": 192,
+      "height": 66,
+      "accent": "#483090",
+      "background": "#edeaf4"
+    },
+    {
+      "id": "usa-northeasternuniversity",
+      "path": "/university-logos/usa-northeasternuniversity.png",
+      "width": 192,
+      "height": 62,
+      "accent": "#c00030",
+      "background": "#f9e6ea"
+    },
+    {
+      "id": "usa-northwesternuniversity",
+      "path": "/university-logos/usa-northwesternuniversity.png",
+      "width": 170,
+      "height": 169,
+      "accent": "#483090",
+      "background": "#edeaf4"
+    },
+    {
+      "id": "usa-ohiostateuniversitymaincampus",
+      "path": "/university-logos/usa-ohiostateuniversitymaincampus.png",
+      "width": 192,
+      "height": 29,
+      "accent": "#c00030",
+      "background": "#f9e6ea"
+    },
+    {
+      "id": "usa-pennsylvaniastateuniversity",
+      "path": "/university-logos/usa-pennsylvaniastateuniversity.png",
+      "width": 192,
+      "height": 29,
+      "accent": "#184878",
+      "background": "#e8edf2"
+    },
+    {
+      "id": "usa-princetonuniversity",
+      "path": "/university-logos/usa-princetonuniversity.png",
+      "width": 192,
+      "height": 50,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "usa-riceuniversity",
+      "path": "/university-logos/usa-riceuniversity.png",
+      "width": 192,
+      "height": 75,
+      "accent": "#183078",
+      "background": "#e8eaf2"
+    },
+    {
+      "id": "usa-stanforduniversity",
+      "path": "/university-logos/usa-stanforduniversity.png",
+      "width": 192,
+      "height": 41,
+      "accent": "#901818",
+      "background": "#f4e8e8"
+    },
+    {
+      "id": "usa-stonybrookuniversity",
+      "path": "/university-logos/usa-stonybrookuniversity.png",
+      "width": 192,
+      "height": 148,
+      "accent": "#c03030",
+      "background": "#f9eaea"
+    },
+    {
+      "id": "usa-texasaandmuniversity",
+      "path": "/university-logos/usa-texasaandmuniversity.png",
+      "width": 192,
+      "height": 158,
+      "accent": "#480000",
+      "background": "#ede6e6"
+    },
+    {
+      "id": "usa-tuftsuniversity",
+      "path": "/university-logos/usa-tuftsuniversity.png",
+      "width": 192,
+      "height": 83,
+      "accent": "#4890d8",
+      "background": "#edf4fb"
+    },
+    {
+      "id": "usa-universityofalabamaatbirmingham",
+      "path": "/university-logos/usa-universityofalabamaatbirmingham.png",
+      "width": 192,
+      "height": 18,
+      "accent": "#186048",
+      "background": "#e8efed"
+    },
+    {
+      "id": "usa-universityofarizona",
+      "path": "/university-logos/usa-universityofarizona.png",
+      "width": 192,
+      "height": 47,
+      "accent": "#181848",
+      "background": "#e8e8ed"
+    },
+    {
+      "id": "usa-universityofcaliforniaberkeleyucb",
+      "path": "/university-logos/usa-universityofcaliforniaberkeleyucb.png",
+      "width": 192,
+      "height": 61,
+      "accent": "#003078",
+      "background": "#e6eaf2"
+    },
+    {
+      "id": "usa-universityofcaliforniadavis",
+      "path": "/university-logos/usa-universityofcaliforniadavis.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#d8a800",
+      "background": "#fbf6e6"
+    },
+    {
+      "id": "usa-universityofcaliforniairvine",
+      "path": "/university-logos/usa-universityofcaliforniairvine.png",
+      "width": 192,
+      "height": 83,
+      "accent": "#0060a8",
+      "background": "#e6eff6"
+    },
+    {
+      "id": "usa-universityofcalifornialosangelesucla",
+      "path": "/university-logos/usa-universityofcalifornialosangelesucla.png",
+      "width": 192,
+      "height": 63,
+      "accent": "#3078a8",
+      "background": "#eaf2f6"
+    },
+    {
+      "id": "usa-universityofcaliforniasandiegoucsd",
+      "path": "/university-logos/usa-universityofcaliforniasandiegoucsd.png",
+      "width": 192,
+      "height": 38,
+      "accent": "#183048",
+      "background": "#e8eaed"
+    },
+    {
+      "id": "usa-universityofcaliforniasanfrancisco",
+      "path": "/university-logos/usa-universityofcaliforniasanfrancisco.png",
+      "width": 192,
+      "height": 94,
+      "accent": "#001848",
+      "background": "#e6e8ed"
+    },
+    {
+      "id": "usa-universityofcaliforniasantabarbaraucsb",
+      "path": "/university-logos/usa-universityofcaliforniasantabarbaraucsb.png",
+      "width": 192,
+      "height": 15,
+      "accent": "#003060",
+      "background": "#e6eaef"
+    },
+    {
+      "id": "usa-universityofcaliforniasantacruz",
+      "path": "/university-logos/usa-universityofcaliforniasantacruz.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#003078",
+      "background": "#e6eaf2"
+    },
+    {
+      "id": "usa-universityofchicago",
+      "path": "/university-logos/usa-universityofchicago.png",
+      "width": 192,
+      "height": 48,
+      "accent": "#780000",
+      "background": "#f2e6e6"
+    },
+    {
+      "id": "usa-universityofcoloradoboulder",
+      "path": "/university-logos/usa-universityofcoloradoboulder.png",
+      "width": 192,
+      "height": 29,
+      "accent": "#d8c078",
+      "background": "#fbf9f2"
+    },
+    {
+      "id": "usa-universityofflorida",
+      "path": "/university-logos/usa-universityofflorida.png",
+      "width": 192,
+      "height": 37,
+      "accent": "#0018a8",
+      "background": "#e6e8f6"
+    },
+    {
+      "id": "usa-universityofillinoisurbanachampaign",
+      "path": "/university-logos/usa-universityofillinoisurbanachampaign.png",
+      "width": 192,
+      "height": 35,
+      "accent": "#183048",
+      "background": "#e8eaed"
+    },
+    {
+      "id": "usa-universityofmarylandcollegepark",
+      "path": "/university-logos/usa-universityofmarylandcollegepark.png",
+      "width": 192,
+      "height": 38,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "usa-universityofmassachusetts",
+      "path": "/university-logos/usa-universityofmassachusetts.png",
+      "width": 192,
+      "height": 22,
+      "accent": "#004878",
+      "background": "#e6edf2"
+    },
+    {
+      "id": "usa-universityofmassachusettsamherst",
+      "path": "/university-logos/usa-universityofmassachusettsamherst.png",
+      "width": 192,
+      "height": 24,
+      "accent": "#901818",
+      "background": "#f4e8e8"
+    },
+    {
+      "id": "usa-universityofmichiganannarbor",
+      "path": "/university-logos/usa-universityofmichiganannarbor.png",
+      "width": 192,
+      "height": 38,
+      "accent": "#ffc000",
+      "background": "#fff9e6"
+    },
+    {
+      "id": "usa-universityofminnesota",
+      "path": "/university-logos/usa-universityofminnesota.png",
+      "width": 192,
+      "height": 49,
+      "accent": "#780018",
+      "background": "#f2e6e8"
+    },
+    {
+      "id": "usa-universityofpennsylvania",
+      "path": "/university-logos/usa-universityofpennsylvania.png",
+      "width": 171,
+      "height": 192,
+      "accent": "#a80030",
+      "background": "#f6e6ea"
+    },
+    {
+      "id": "usa-universityofpittsburghpittsburghcampus",
+      "path": "/university-logos/usa-universityofpittsburghpittsburghcampus.png",
+      "width": 192,
+      "height": 87,
+      "accent": "#183060",
+      "background": "#e8eaef"
+    },
+    {
+      "id": "usa-universityofrochester",
+      "path": "/university-logos/usa-universityofrochester.png",
+      "width": 192,
+      "height": 59,
+      "accent": "#001860",
+      "background": "#e6e8ef"
+    },
+    {
+      "id": "usa-universityofsoutherncalifornia",
+      "path": "/university-logos/usa-universityofsoutherncalifornia.png",
+      "width": 192,
+      "height": 34,
+      "accent": "#900000",
+      "background": "#f4e6e6"
+    },
+    {
+      "id": "usa-universityoftexasataustin",
+      "path": "/university-logos/usa-universityoftexasataustin.png",
+      "width": 192,
+      "height": 55,
+      "accent": "#c06000",
+      "background": "#f9efe6"
+    },
+    {
+      "id": "usa-universityoftexassouthwesternmedicalcenter",
+      "path": "/university-logos/usa-universityoftexassouthwesternmedicalcenter.png",
+      "width": 192,
+      "height": 39,
+      "accent": "#0060a8",
+      "background": "#e6eff6"
+    },
+    {
+      "id": "usa-universityofutah",
+      "path": "/university-logos/usa-universityofutah.png",
+      "width": 192,
+      "height": 51,
+      "accent": "#d80000",
+      "background": "#fbe6e6"
+    },
+    {
+      "id": "usa-universityofvirginiamaincampus",
+      "path": "/university-logos/usa-universityofvirginiamaincampus.png",
+      "width": 189,
+      "height": 192,
+      "accent": "#f07800",
+      "background": "#fef2e6"
+    },
+    {
+      "id": "usa-universityofwashington",
+      "path": "/university-logos/usa-universityofwashington.png",
+      "width": 192,
+      "height": 42,
+      "accent": "#483090",
+      "background": "#edeaf4"
+    },
+    {
+      "id": "usa-universityofwisconsinmadison",
+      "path": "/university-logos/usa-universityofwisconsinmadison.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "usa-vanderbiltuniversity",
+      "path": "/university-logos/usa-vanderbiltuniversity.png",
+      "width": 192,
+      "height": 42,
+      "accent": "#c0a860",
+      "background": "#f9f6ef"
+    },
+    {
+      "id": "usa-washingtonuniversityinstlouis",
+      "path": "/university-logos/usa-washingtonuniversityinstlouis.png",
+      "width": 192,
+      "height": 47,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "usa-yaleuniversity",
+      "path": "/university-logos/usa-yaleuniversity.png",
+      "width": 183,
+      "height": 192,
+      "accent": "#003060",
+      "background": "#e6eaef"
+    }
+  ]
+}

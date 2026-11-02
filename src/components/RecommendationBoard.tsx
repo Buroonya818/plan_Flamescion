@@ -28,7 +28,7 @@ export function RecommendationBoard({ data, readOnly, disabled = false, onSave }
       <p className="information-intro">按同名推荐人汇总全部专业；已选择但未勾选“已提交”的项目均列在这里。邮件日期由你手动填写，不等于网推计划日期。</p>
       {groups.length ? <div className="recommendation-groups">{groups.map(group => <article key={group.name} className="recommendation-group"><h3 data-verbatim>{group.name}</h3><ul>{group.outstanding.map(({ program, recommender }) => <li key={program.id}>
         <strong data-verbatim>{schoolDisplay(program.school, data.schools, currentLocale())} · {currentLocale().startsWith('zh') || !program.nameEn ? program.nameZh : program.nameEn}</strong>
-        <span className="recommendation-state">{tr(recommenderStatus(recommender))}</span><span>{tr('邮件日期')}：<time>{recommender.emailDate || tr('未填写')}</time></span>
+        <span className="recommendation-state" data-status={recommender.pending ? 'pending' : recommender.communicated ? 'communicated' : 'uncontacted'}>{tr(recommenderStatus(recommender))}</span><span>{tr('邮件日期')}：<time>{recommender.emailDate || tr('未填写')}</time></span>
         {!readOnly && <button className="button small" disabled={disabled || saving} onClick={() => { setEditor({ programId: program.id, name: recommender.name, emailDate: recommender.emailDate ?? '' }); setError('') }}>设置邮件日期</button>}
       </li>)}</ul></article>)}</div> : <p>暂无待提交的推荐信。</p>}
     </>}

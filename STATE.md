@@ -1,6 +1,37 @@
 # 当前进度与续接断点
 
-更新时间：2026-11-02。
+更新时间：2026-11-03。
+
+## 当前 Phase29 / 2.3.1（已获开发及验证后上线授权）
+
+### 当前有效摘要
+
+- 已明确暂存**224文件（48文本含CSS＋176PNG）**，cached diff --check通过、未暂存追踪diff为空；索引图片逐一SHA／PNG魔数匹配采集记录，排除路径0，原Pets／DOCX／root两原图与产物未暂存。此前凭据扫描47文本未包括源CSS，提交前补含CSS的48文本完整重扫。下一动作正常commit／push test，再确认原生产未变后main快进push；尚未提交推送，无后台／子agent。
+- 生产2.3.0 `verify-live --pets`只读基线完整通过：原JS／CSS SHA与已发布记录一致、账号保护及两模型正常，页面错误0／写入0；Git fetch成功。README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY已标完整验收通过待发布。现在明确暂存本轮文件，保留原Pets／DOCX／root两QQ原图及产物不提交；尚未commit／push／部署，无后台／子agent。
+- **最终流水线全部通过，准备发布**：`sh_19d2db250001AzRpizV09uVZ5B`已自动结束，unit331/331、cloud15/15、accounts26/26、本地138/138，共**179浏览器**；四套preview／校徽跨服务与浏览器重启／proxy全部通过。WebGL错误为故障恢复用例预期路径，测试通过。最终窄屏CSS与全部应用此后未改；两Function／launcher13／Excel22／audit0及静态扫描也过。无活跃后台／子agent，当前test，尚未暂存／commit／push／部署。下一步运行生产2.3.0 `verify-live --pets`只读基线，更新候选验收状态，明确暂存本轮47文本＋176PNG并扫描排除项，正常commit／push test→确认生产未变→main快进push→原站ready／commit／cron核验→match-dist／pets线上只读核验→文档[skip netlify]收尾并回test。
+
+### 先前过程记录（以下待验证描述已由上方最终结果覆盖）
+
+- 最终产物已重新计算：JS `index-BkXIrKMM.js`655,088bytes／Nodegzip192,865bytes，SHA256 `f212a38b009ec04261964b49bd0004a263d4d5337f58056eaec50fc66a719fe3`；CSS `index-GbUeJqL5.css`70,380bytes，SHA256 `4fe159a8f490aa5fcf3e8cb1672947b33bec860051188673136ffb259888fb75`。14个JS/CSS，176PNG全部dist与public逐图SHA匹配。两Function隔离以该最终dist再次通过；ACCEPTANCE现已替换旧候选SHA。仍等待下条最终流水线自动结果，未改应用／测试。
+- 最终静态复核已刷新：47候选文本＋16dist文本高置信凭据／冲突／私人路径0命中，diff --check通过；大学JSON／CPT映射／原旗／QQ及服务端账号认证代码均diff0。CLI只读再次确认原站仍2.3.0／4d4d854／6ae89b41 ready、main／allowed=[main]及cpt-refresh每日cron未变。尚未做最终生产浏览器基线或暂存；等待本轮后台自动结束，禁止为查看进度轮询。
+- **当前唯一后台**：局部窄屏修正后build／typecheck通过，最终index-BkXIrKMM.js／CSSindex-GbUeJqL5.css已生成。串行最终流水线 **`sh_19d2db250001AzRpizV09uVZ5B`** 运行：unit331→cloud15→accounts26→本地138→四preview（含校徽跨服务浏览器重启）→proxy，任一失败即停。等自动通知、不轮询，不在运行期改应用／测试或并行浏览器。尚未提交／暂存／push／部署，当前test；原校徽覆盖176／331单测／上一轮178浏览器gates和原2.3.0线上状态保持。下一步以本后台实际结果为准，再只读生产基线／最终扫描／test→main发布，勿重复做已修的窄屏问题。
+- 原完整流水线已过178浏览器及四preview；**补查发现并修复真实窄屏问题**：新增账号用例`public news reader submission controls...`先原样复现英文320px蓝按钮／刷新右侧被裁切（reader.scrollWidth超宽），未改断言。只在CSS局部news-reader header/actions允许换行并约束宽度，权限／内容／时间／数据不改。新用例＋原动向私审／管理五语共**3/3复跑通过**，已实际看德语320px展开表单截图：按钮完整、26旗选择可滚、草稿保留、无横溢。accounts现26用例，本地138／cloud15不变，最终合计应179浏览器。无后台／子agent，尚未提交／暂存／push／部署。
+- **最新首要断点**：四项功能、176张已审资源、两手册／完整五语／README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY／新docs/UNIVERSITY_BRANDING及索引都已同步候选，package／lock／RELEASE_NOTES为**2.3.1（2026-11-03）**。最新typecheck／331完整单测通过；手册information＋release＋phase29 **10/10浏览器通过**；补五语320px／灰与Offer后phase29＋phase27 **8/8通过**、扩展真实账号mint与university保存／分享／原子坏档拒绝／身份隔离等 **accounts42/42单测通过**。verify-live新版校徽资源／许可／新说明关键词断言及生产2.3.0自动弹窗基线兼容已改、node --check通过；smoke-accounts已补Imperial主题保存／业务时间不改／跨重启和保护分享，**尚未执行最新smoke**。尚未最终build／完整三浏览器／四preview／其它gates，未提交推送。无后台／子agent；当前test，dist仍2.3.0。下一步先最终build＋完整331单测＋Function／launcher／Excel／audit，再完整本地预计138／cloud15／accounts25与四preview，全部过才test→main→原站只读核验。
+- **候选最终build／typecheck已过，准备全量流水线**：初构建发现手册为读取count引入完整品牌JSON、以及重复五语言名称→ID索引使index724KB；已生成独立UNIVERSITY_BRANDING_COUNT常量，并复用原English精确索引＋额外歧义拒绝表，保留完整身份边界，unit已逐校逐精确名称／alias核对，phase29＋reference5/5过。最终index-BE_irpYG.js **655,088bytes／Nodegzip192,859bytes**，SHA `0b10ff6148c266813af3f041038911cdd8550f811ca60bbf07c5cd45c2c681a7`；CSSindex-DIvlou_S.css70,153bytes，SHA `1c93d6f53e2704f38414e979c3c997fa85bb576d7799a34d77f83937b9f10041`。dist中176PNG齐全，首屏不预取图片。源码此后冻结，下一动作完整unit331→cloud15→accounts25→本地138→四preview串行；旧724／698KB包不是最终。
+- 并行非浏览器gates已过：两Function独立打包／静态隔离、launcher13/13、uv离线Excel原22完整一致、npm audit生产依赖0漏洞、diff --check、7个新／改维护脚本node --check通过。大学JSON／CPT显式映射／原public flags／QQ资源diff0。当前只剩全浏览器／四preview流水线、生产只读基线、最终扫描暂存／test→main发布及公网核验；源代码／最终dist哈希未改。
+- 并行静态核查：47候选文本＋dist16文本高置信JWT／token／私钥／冲突／私人路径扫描零命中；Git fetch成功，CLI只读确认原站仍2.3.0／4d4d854／Production6ae89b41 ready、main／allowed=[main]与每日cron保持，未部署本轮。README等未更改应用产物；新增176PNG单元已逐件验证SHA／魔数／尺寸。
+- 上述news-reader补查现已完成并修复，不是放宽溢出断言。**下一步重build得到新的最终JS/CSS，旧BE_irpYG／DIvlou_S仅为上一候选；再unit331→cloud15→accounts26→本地138→四preview串行最终复跑**，全部过后生产2.3.0只读基线、暂存扫描、test→main→原站match-dist／校徽／每日CPT只读核验。不要把旧build的178浏览器结果冒称最终新CSS的179全量结果；源码完成这4个局部CSS规则后继续冻结。
+- 用户新增四项：推荐人状态橙／紫／黄，动向CHN短名＋每目的地国旗＋蓝按钮展开投稿，桌面两看板等高，258院校可靠校徽与等待“校徽特色方案”；两手册／README／五语言同步，验证后test→main→原站。无子agent授权，不改生产账号／业务／隐私／计费。
+- 2.3.0已经完整上线核验；6份发布记录提交`3912877`已用[skip netlify]正常push main并同步test，已回test。文档push首次TLS握手失败，原命令重试成功。CLI确认正式站仍应用4d4d854／Production6ae89b41 ready、每日cron正确，没有重复生产构建。
+- **前三项小步已实现并定向验证**：RecommendationBoard三类badge橙／紫／黄且保留文本；supporting-grid桌面stretch等高、手机自然堆叠；LatestNews公开／管理／投稿复用现本地flag，仅动向CHN简为中国大陆，蓝色投稿按钮位于刷新左侧，默认无表单，展开／收起保留草稿，送审成功才清空收起。phase29译文接入（繁体构建）。typecheck、phase29新浏览器1/1、accounts动向2/2通过，覆盖色值／等高／320px／投稿按钮位置／26旗／短名／保留草稿／私审／CAS／XSS原文／五语；无服务端权限或数据语义修改。
+- **校徽来源调查已实际执行**：新scripts/collect-university-branding.mjs只向Wikidata GET已有257唯一QID的P154标志／P94纹章候选，不发送申请信息；scripts/data/university-branding-candidates.json记录258校，其中186有候选、72暂无。此为**未审候选，不是已支持校徽**；还需Commons逐文件URL／许可／尺寸和身份／品牌核对，缺少的校园独立学校绝不能套母校。尚未下载校徽或改等待schema／版本／手册。
+- **Commons元数据收集已完成**：`scripts/collect-branding-files.mjs`后台`sh_19ce8651b001dmOwEhYhBvvT0E`自动结束，215唯一文件全部解析成功、missing0；Public domain167／CC BY-SA3.0 11／4.0 28／CC0 4／CC BY3.0 2／BY-SA2.5 1／BY-SA3.0nl1／Copyrighted free use1。详情在scripts/data/university-branding-files.json，含原图／缩略图／Commons URL、作者／许可／信用说明／限制；未执行上游HTML。**候选审查发现真实错配**：UNSW的Canberra分校标志、Exeter的学生报Exeposé、Rutgers的体育队标、Purdue系统标不能直接套本校；UCL Crest描述明确unofficial，不能冒称官方校徽。须显式剔除／替代，不能把Wikidata claim当最终审核。Imperial可用shield（CC BY3.0需完整来源署名）；NUS／NTU／香港多校无现成P154/P94，不可用同名社团logo／旧CUHK版本／校园照片凑齐。测试下载UCL候选PNG103KB成功但未保存／未采用。
+- 设计简化：可将新方案作为严格枚举`waiting.color='university'`（原8项数组仍保持8色，新增独立radio），无需新字段，现有settleWaiting／selectWaiting已保留color、serverStamped已忽略color作为外观；parseWaiting／colorWaiting需明确允许新值。品牌索引只含支持学校ID／精确名称／资源／淡色，不加载全库；院校隐藏为—时不解析身份／取色，仍灰／Offer优先，缺资源回退普通色。尚未实施这些schema或校徽UI。
+- **当前活跃后台**：`sh_19cee151a0019HFOx135sLd69N`运行新download-university-branding.mjs，3个独立无外网页面仅从固定Commons缩略图主机下载已解析位图，再离线canvas缩放成≤192px PNG、从图案提取柔和背景色并记录SHA／来源／作者／许可；不执行原SVG／HTML。scripts/data/university-branding-review.json明确排除5个身份错配／unofficial候选，另优先指定准确盾徽或已知新版本，未知自由使用许可不自动采用。**这些仍为待视觉审核资源，不是已支持列表**；输出public/university-logos/与scripts/data/university-branding-downloads.json，脚本finally保存下载／失败记录，无自动重试。等自动通知，不轮询；运行期间不并行其它浏览器或修改下载脚本。完成后须逐批联系表实际查看、剔除不适合素材、生成公开署名许可页与轻量catalog，再实现schema／卡片／知识库／测试。
+- **下载与视觉审查已完成**：后台自动结束，180/180下载无失败；用review-university-branding.mjs生成8张24格联系表，已实际逐张查看1–8。再剔除Edinburgh／Otago／Chalmers／KTH的实拍雕刻／招牌／砖墙背景4件（移到批准temp `flamescion-branding-rejected-eyNXup`保存，用户原件未动），现公共资源**176张／2,951,349bytes**，82校仍无经审适用素材。review JSON记录全部9项拒用及精选版本；generate-university-branding.mjs校验身份／白名单路径／PNG魔数／尺寸≤192／SHA／浅底／许可，生成src/data/universityBranding.json及public/university-logos/ATTRIBUTION.md，逐图作者／信用／原文件／许可／商标限制／处理／SHA可追溯。不得宣称258全部覆盖；NUS／NTU／香港及11合办等当前多未支持，不借母校或旧logo凑齐。首次生成遇Commons许可URL为http，已仅对Commons／CC已知域升级https后通过。
+- **校徽功能首步已写，部分验证**：WaitingColor增加严格`university`枚举，原8色数组不变；parseWaiting／colorWaiting允许新值，其余既有color继承／服务端外观时间逻辑复用。构建虚拟轻量品牌索引（176校、精确名称／唯一alias，歧义不回退）；schoolBranding先拒隐藏—，明确knowledgeId不因不支持而借别校。WaitingPanel明确选择才显示浅底＋右侧16%透明度校徽，放在标题走马灯下方details区，不拦点击；普通色不请求图，灰起点不显示，Offer专属渐变保留，浮动拖卡同步。知识库已加本地lazy校徽与覆盖数／署名许可链接，丢图不白屏，浏览器不访问外站。完整英日德＋繁体构建接入。
+- **验证情况**：typecheck通过；新phase29资源／精确身份／严格存档／隐藏／灰与外观时间豁免3项单测，连referenceUi与phase28共11/11通过。修复2.3.0已确认的构建复现问题：仅编译期把旗CRLF规范LF，不改原SVG；referenceUi2/2通过。e2e/phase29已增加校徽显式保存／不改时间／走马灯无重叠／右侧／刷新／隐藏，以及图片失败保留知识库参考／无外站请求两项，**尚未执行这两项**；本轮完整单测／全浏览器／四preview等也未跑。尚未更新两手册／README／版本或新增发布记录，package仍2.3.0、dist仍旧包。
+- 下一步：等待上述下载完成并审查真实资源，仍需优先核查原22专业及11合办等已有选择，逐步核实未覆盖，不用旧／同名／社团logo凑齐。然后严格校徽偏好schema／时间豁免／隐藏投影、等待特色卡与知识库展示、五语／两手册／README／2.3.1完整验收。无子agent；当前test，仅本轮未提交改动，dist仍2.3.0。上下文恢复优先依次实读PLAN／STATE／AGENT／AGENT_LIMITS，勿把2.3.0已上线误当本轮待发。
 
 ## Phase28 / 2.3.0（已完成并上线核验）
 

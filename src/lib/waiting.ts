@@ -15,15 +15,15 @@ export const WAITING_COLORS: { value: WaitingColor; label: string; background: s
   { value: 'periwinkle', label: '长春花蓝', background: '#e0e1fc' },
 ]
 
-export function waitingAppearance(program: Program, today = localDate()) {
+export function waitingAppearance(program: Program, today = localDate(), branding?: { background: string }) {
   const result = waitingResult(program, today)
   const inactive = result?.issue === '起点日期未设置' || result?.issue === '起点日期尚未到达'
-  return { inactive, offer: !inactive && !!result?.offer, background: inactive ? '#edf0f3' : (WAITING_COLORS.find(c => c.value === program.waiting?.color) ?? WAITING_COLORS[0]).background }
+  return { inactive, offer: !inactive && !!result?.offer, background: inactive ? '#edf0f3' : program.waiting?.color === 'university' && branding ? branding.background : (WAITING_COLORS.find(c => c.value === program.waiting?.color) ?? WAITING_COLORS[0]).background }
 }
 
 /** A presentation preference only; never changes progress or business timestamps. */
 export function colorWaiting(data: AppData, id: string, color: WaitingColor): AppData {
-  if (!WAITING_COLORS.some(c => c.value === color)) throw new Error('等待颜色无效。')
+  if (color !== 'university' && !WAITING_COLORS.some(c => c.value === color)) throw new Error('等待颜色无效。')
   const program = data.programs.find(p => p.id === id)
   if (!program?.waiting) throw new Error('等待设置无效。')
   if (program.waiting.color === color) return data
@@ -46,7 +46,7 @@ export function parseWaiting(raw: unknown, status: string | null): Waiting | und
   if (raw === undefined) return undefined
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('等待设置无效。')
   const value = raw as Record<string, unknown>
-  if (Object.keys(value).some(key => !['source', 'frozen', 'color'].includes(key)) || value.color !== undefined && !WAITING_COLORS.some(c => c.value === value.color)) throw new Error('等待颜色或字段无效。')
+  if (Object.keys(value).some(key => !['source', 'frozen', 'color'].includes(key)) || value.color !== undefined && value.color !== 'university' && !WAITING_COLORS.some(c => c.value === value.color)) throw new Error('等待颜色或字段无效。')
   const color = value.color === undefined ? {} : { color: value.color as WaitingColor }
   if (!WAITING_SOURCES.some(s => s.value === value.source) || status === '拒信') throw new Error('等待起点无效，拒信不能保留等待设置。')
   if (value.frozen === undefined) return { source: value.source as WaitingSource, ...color }

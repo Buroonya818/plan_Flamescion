@@ -7,7 +7,7 @@ export type ViewMode = 'detail' | 'large' | 'admin'
 export type Priority = string
 export type MissingItem = string
 export type WaitingSource = 'application' | 'fee' | 'recommendation'
-export type WaitingColor = 'sky' | 'aqua' | 'mint' | 'lemon' | 'peach' | 'lilac' | 'rose' | 'periwinkle'
+export type WaitingColor = 'sky' | 'aqua' | 'mint' | 'lemon' | 'peach' | 'lilac' | 'rose' | 'periwinkle' | 'university'
 export interface Waiting { source: WaitingSource; color?: WaitingColor; frozen?: { start: string; end: string; recorded: boolean } }
 export type GlobalKey = 'housing' | 'flight' | 'savings' | 'medical' | 'uncon' | 'visa'
 

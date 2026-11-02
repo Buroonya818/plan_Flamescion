@@ -34,6 +34,20 @@ if (matchDist) {
     assert.equal(sha(Buffer.from(await result.arrayBuffer())), sha(await readFile(`dist/support/${name}.jpg`)))
   }
   console.log('Local flag SVGs match dist with LF/CRLF normalized; MIT license present, no active/external SVG content.')
+  const branding = JSON.parse(await readFile('src/data/universityBranding.json', 'utf8'))
+  assert.equal(branding.records.length, 176)
+  for (const id of ['aus-australiannationaluniversityanu', 'gbr-imperialcollegelondon', 'usa-harvarduniversity']) {
+    const mark = branding.records.find(row => row.id === id); assert(mark)
+    const response = await get(mark.path); assert.equal(response.status, 200)
+    const bytes = Buffer.from(await response.arrayBuffer())
+    assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+    assert.equal(sha(bytes), sha(await readFile(`dist${mark.path}`)))
+  }
+  const attributionResponse = await get('/university-logos/ATTRIBUTION.md'); assert.equal(attributionResponse.status, 200)
+  const attribution = await attributionResponse.text()
+  assert(attribution.includes('176所') && attribution.includes('CC BY-SA') && attribution.includes('Imperial College London'))
+  assert.equal(attribution.replaceAll('\r\n', '\n'), (await readFile('dist/university-logos/ATTRIBUTION.md', 'utf8')).replaceAll('\r\n', '\n'))
+  console.log('Reviewed local crest samples match dist; complete per-file attribution and license notice present.')
 }
 const statusResponse = await get('/api/cloud?action=account-status')
 assert.equal(statusResponse.status, 200)
@@ -100,16 +114,19 @@ try {
   const announcement = page.getByRole('dialog', { name: '网站公告', exact: true })
   if (await announcement.count()) await announcement.getByRole('button', { name: '我知道了', exact: true }).click()
   const { version } = JSON.parse(await readFile('package.json', 'utf8'))
-  if (matchDist) {
+  const displayedVersion = (await page.getByRole('button', { name: '版本更新说明', exact: true }).textContent()).match(/v(\d+)\.(\d+)\.(\d+)/)
+  const hasAutomaticNotice = displayedVersion && (Number(displayedVersion[1]) > 2 || Number(displayedVersion[1]) === 2 && Number(displayedVersion[2]) >= 3)
+  if (matchDist || hasAutomaticNotice) {
     const latest = page.getByTestId('latest-release-notice')
     // If an independent announcement arrived first, acknowledging it locally lets the deferred release appear.
     await page.waitForFunction(() => !!document.querySelector('dialog[open]'))
     if (await announcement.count()) await announcement.getByRole('button', { name: '我知道了', exact: true }).click()
     await latest.waitFor()
     assert.equal(await latest.locator('.release-note').count(), 1)
-    await latest.getByRole('heading', { name: `v${version}`, exact: true }).waitFor()
+    const expectedVersion = matchDist ? version : displayedVersion[0].slice(1)
+    await latest.getByRole('heading', { name: `v${expectedVersion}`, exact: true }).waitFor()
     await page.getByRole('dialog', { name: '本次版本更新', exact: true }).getByRole('button', { name: '我知道了', exact: true }).click()
-    assert.equal(await page.evaluate(() => localStorage.getItem('flamescion.release.seen.v1')), version)
+    assert.equal(await page.evaluate(() => localStorage.getItem('flamescion.release.seen.v1')), expectedVersion)
   }
   if (matchDist) await page.getByRole('button', { name: '版本更新说明', exact: true }).filter({ hasText: `v${version}` }).waitFor()
   if (matchDist) assert.equal(await page.locator('.author-footer').count(), 0)
@@ -120,7 +137,7 @@ try {
     if (matchDist && locale === 'zh-CN') {
       const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: `v${version}`, exact: true }) })
       const text = await release.innerText()
-      for (const content of ['暂未提交', '推荐人看板', '部分填表', '星光', '24小时', '最新动向', '启航地图', '按需加载']) assert(text.includes(content), `Missing release text: ${content}`)
+      for (const content of ['橙色', '紫色', '黄色', '等高', '国旗', '蓝色按钮', '176所', '校徽特色方案', '按需加载']) assert(text.includes(content), `Missing release text: ${content}`)
       assert(!/15\s*分钟|动态验证码|临时协助|账号备注|operator-user-note/.test(text), 'Internal maintenance changes must stay out of public release notes')
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -139,7 +156,7 @@ try {
       if (locale === 'zh-CN') assert((await manual.locator('.guide-section').last().innerText()).includes('额外链接'))
       if (locale === 'zh-CN') {
         const text = await manual.innerText()
-        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', 'QAR', '258所', '卡塔尔QAT', 'cptmap.com', '7天半衰期', '一分钟上手', '推荐人看板', '邮件日期', '部分填表', '每天更新一次', '最新动向', '启航地图', '最新一版', '一直免费', '版权声明', '院校知识库', 'CSRankings', 'CarlosJoe']) assert(text.includes(content), `Missing manual text: ${content}`)
+        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', 'QAR', '258所', '卡塔尔QAT', 'cptmap.com', '7天半衰期', '一分钟上手', '推荐人看板', '邮件日期', '部分填表', '每天更新一次', '最新动向', '启航地图', '最新一版', '一直免费', '版权声明', '院校知识库', 'CSRankings', 'CarlosJoe', '校徽特色方案', '176所', '刷新动向左侧', '低透明度', '不改变申请进度']) assert(text.includes(content), `Missing manual text: ${content}`)
         assert.equal(await manual.locator('.author-footer').textContent(), '作者：CarlosJoe')
         assert((await manual.locator('.manual-quotation').textContent()).includes('当执拗的黑暗填满长夜的时候'))
       } else assert(!/[\u3400-\u9fff]/.test(await manual.evaluate(el => { const copy = el.cloneNode(true); copy.querySelectorAll('[data-verbatim]').forEach(n => n.remove()); return copy.textContent })))

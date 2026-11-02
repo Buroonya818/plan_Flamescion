@@ -5,11 +5,25 @@ import { DESTINATIONS } from '../src/data/destinations'
 
 /** Compile display-only references instead of loading the ranking/CPT catalog on startup. */
 export function referenceUiPlugin(): Plugin {
-  const names = 'virtual:school-english', flags = 'virtual:destination-flags'
+  const names = 'virtual:school-english', flags = 'virtual:destination-flags', branding = 'virtual:university-branding'
   return {
     name: 'flamescion-reference-ui',
-    resolveId(id) { if (id === names || id === flags) return '\0' + id },
+    resolveId(id) { if (id === names || id === flags || id === branding) return '\0' + id },
     load(id) {
+      if (id === '\0' + branding) {
+        const catalog = JSON.parse(readFileSync(resolve('src/data/universities.json'), 'utf8')) as { id: string; nameEn: string; names: Record<string, string>; aliases: string[] }[]
+        const source = JSON.parse(readFileSync(resolve('src/data/universityBranding.json'), 'utf8')) as { version: number; records: { id: string; path: string; width: number; height: number; accent: string; background: string }[] }
+        if (source.version !== 1) throw new Error('Unsupported branding catalog')
+        const matches = new Map<string, string | null>()
+        // Ambiguous exact aliases must never silently borrow another institution's identity.
+        for (const university of catalog) for (const name of [university.nameEn, ...Object.values(university.names), ...university.aliases]) {
+          if (!matches.has(name)) matches.set(name, university.id)
+          else if (matches.get(name) !== university.id) matches.set(name, null)
+        }
+        const byId = Object.fromEntries(source.records.map(row => [row.id, row]))
+        const byEnglish = Object.fromEntries(source.records.map(row => [catalog.find(university => university.id === row.id)!.nameEn, row.id]))
+        return `export default ${JSON.stringify({ byId, byEnglish, ambiguousNames: [...matches].filter(([, id]) => id === null).map(([name]) => name) })}`
+      }
       if (id === '\0' + names) {
         const entries = JSON.parse(readFileSync(resolve('src/data/universities.json'), 'utf8')) as { nameEn: string; names: Record<string, string>; aliases: string[] }[]
         const map = new Map<string, string>()
@@ -19,7 +33,7 @@ export function referenceUiPlugin(): Plugin {
       }
       if (id === '\0' + flags) {
         const entries = DESTINATIONS.map(d => {
-          const code = d.alpha2.toLowerCase(), bytes = readFileSync(resolve(`public/flags/${code}.svg`)), svg = bytes.toString('utf8')
+          const code = d.alpha2.toLowerCase(), svg = readFileSync(resolve(`public/flags/${code}.svg`), 'utf8').replaceAll('\r\n', '\n'), bytes = Buffer.from(svg)
           if (!svg.includes('<svg') || /<script|<foreignObject|\b(?:href|src)\s*=\s*["'](?:https?:|data:|\/\/)/i.test(svg)) throw new Error('Unsafe flag source')
           // Tiny flags arrive with their UI chunk instead of 25 image round-trips; large artwork stays separate.
           return [code, bytes.length <= 4096 ? `data:image/svg+xml;base64,${bytes.toString('base64')}` : `/flags/${code}.svg`]

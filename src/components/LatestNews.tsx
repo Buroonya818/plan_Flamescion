@@ -6,23 +6,30 @@ import { cloudRequest } from '../lib/cloud'
 import { currentLocale, Localized, tr } from '../lib/i18n'
 import { Modal } from './Modal'
 import { PopupNotice } from './PopupNotice'
+import { DestinationLabel } from './DestinationSelector'
 
 const emptyDraft = (): NewsDraft => ({ countries: [], sentiment: 'neutral', content: '' })
+/** News covers regions generally; this label does not change the university catalog's CHN inclusion rules. */
+function NewsDestination({ code }: { code: string }) {
+  const destination = destinationFor(code)
+  return destination ? <DestinationLabel destination={destination.code === 'CHN' ? { ...destination, name: '中国大陆' } : destination} /> : <span data-verbatim>{code}</span>
+}
 function NewsFields({ draft, onChange, disabled }: { draft: NewsDraft; onChange: (value: NewsDraft) => void; disabled: boolean }) {
-  return <Localized><fieldset className="news-fields editor-fieldset" disabled={disabled}><fieldset className="news-countries"><legend>涉及国家／地区（可多选）</legend>{DESTINATIONS.map(d => <label key={d.code}><input type="checkbox" checked={draft.countries.includes(d.code)} onChange={e => onChange({ ...draft, countries: e.target.checked ? [...draft.countries, d.code] : draft.countries.filter(c => c !== d.code) })} /><span>{d.code} · {tr(d.name)}</span></label>)}</fieldset>
+  return <Localized><fieldset className="news-fields editor-fieldset" disabled={disabled}><fieldset className="news-countries"><legend>涉及国家／地区（可多选）</legend>{DESTINATIONS.map(d => <label key={d.code}><input type="checkbox" checked={draft.countries.includes(d.code)} onChange={e => onChange({ ...draft, countries: e.target.checked ? [...draft.countries, d.code] : draft.countries.filter(c => c !== d.code) })} /><NewsDestination code={d.code} /></label>)}</fieldset>
     <label>动向倾向<select aria-label="动向倾向" value={draft.sentiment} onChange={e => onChange({ ...draft, sentiment: e.target.value as NewsDraft['sentiment'] })}>{NEWS_SENTIMENTS.map(value => <option key={value} value={value}>{newsSentimentLabel(value)}</option>)}</select></label>
     <label>动向正文<textarea aria-label="动向正文" maxLength={NEWS_LENGTH} rows={5} value={draft.content} onChange={e => onChange({ ...draft, content: e.target.value })} /></label>
   </fieldset></Localized>
 }
 
 function NewsText({ article }: { article: NewsDraft }) {
-  return <Localized><div className="news-meta"><span className={`news-sentiment news-${article.sentiment}`}>{tr(newsSentimentLabel(article.sentiment))}</span><span>{article.countries.map(c => `${c} · ${tr(destinationFor(c)?.name ?? c)}`).join(' / ')}</span></div><p className="news-content" data-verbatim>{article.content}</p></Localized>
+  return <Localized><div className="news-meta"><span className={`news-sentiment news-${article.sentiment}`}>{tr(newsSentimentLabel(article.sentiment))}</span><span className="news-destinations">{article.countries.map(code => <NewsDestination key={code} code={code} />)}</span></div><p className="news-content" data-verbatim>{article.content}</p></Localized>
 }
 
 export function LatestNews({ cloud, canSubmit, onClose, onRead }: { cloud: boolean; canSubmit: boolean; onClose: () => void; onRead: (articles: NewsUpdate[]) => void }) {
   const [articles, setArticles] = useState<NewsArticle[]>([]), [loading, setLoading] = useState(cloud)
   const [draft, setDraft] = useState(emptyDraft), [error, setError] = useState(''), [message, setMessage] = useState(''), [sending, setSending] = useState(false)
   const [loaded, setLoaded] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
   const mounted = useRef(true)
   async function reload() {
     if (!cloud) return
@@ -41,14 +48,16 @@ export function LatestNews({ cloud, canSubmit, onClose, onRead }: { cloud: boole
     let value: NewsDraft
     try { value = parseNewsDraft(draft) } catch (e) { setError((e as Error).message); return }
     setSending(true)
-    try { await cloudRequest('user-news-submit', 'POST', value); setDraft(emptyDraft()); setMessage('投稿已送审，审核发布前仅平台管理员可见。') }
+    try { await cloudRequest('user-news-submit', 'POST', value); setDraft(emptyDraft()); setSubmitting(false); setMessage('投稿已送审，审核发布前仅平台管理员可见。') }
     catch (e) { setError(e instanceof Error ? e.message : '投稿失败，请保留草稿。') }
     finally { setSending(false) }
   }
   return <Modal title="最新动向" wide closeOnBackdrop={false} onClose={() => { if (!sending) onClose() }}><Localized><div className="news-reader">
-    <section className="news-submission"><h3>向管理员投稿</h3>{cloud && canSubmit ? <form onSubmit={e => { e.preventDefault(); void submit() }}><p className="field-hint">投稿不会直接公开；管理员可以二次编辑、发布或拒绝。请勿填写个人隐私。</p><NewsFields draft={draft} onChange={setDraft} disabled={sending} /><button className="button primary" disabled={sending}>{sending ? '正在提交…' : '提交审核'}</button></form> : <p>{cloud ? '登录自己的账号后可以投稿。' : '最新动向在云端提供；离线副本不联网读取或投稿。'}</p>}</section>
+    {!cloud && <p>最新动向在云端提供；离线副本不联网读取或投稿。</p>}
     {error && <PopupNotice text={error} onClose={() => setError('')} />}{message && <PopupNotice text={message} error={false} onClose={() => setMessage('')} />}
-    {cloud && <><div className="section-heading"><h3>已发布动向</h3><button className="button small" disabled={loading || sending} onClick={() => void reload()}>刷新动向</button></div>{loading && <p role="status">正在读取最新动向…</p>}{loaded && !articles.length && <p>暂无已发布动向。</p>}<div className="news-list">{articles.map(a => <article className="news-article" key={a.id}><NewsText article={a} /><time dateTime={a.updatedAt}>{new Date(a.updatedAt).toLocaleString(currentLocale(), { hour12: false })}</time></article>)}</div></>}
+    {cloud && <><div className="section-heading"><h3>已发布动向</h3><div className="news-reader-actions">{canSubmit && <button className="button small primary" disabled={sending} aria-expanded={submitting} aria-controls="news-submission-form" onClick={() => setSubmitting(value => !value)}>向管理员投稿</button>}<button className="button small" disabled={loading || sending} onClick={() => void reload()}>刷新动向</button></div></div>
+      {canSubmit && submitting && <section className="news-submission" id="news-submission-form"><form onSubmit={e => { e.preventDefault(); void submit() }}><p className="field-hint">投稿不会直接公开；管理员可以二次编辑、发布或拒绝。请勿填写个人隐私。</p><NewsFields draft={draft} onChange={setDraft} disabled={sending} /><button className="button primary" disabled={sending}>{sending ? '正在提交…' : '提交审核'}</button></form></section>}
+      {!canSubmit && <p className="field-hint">登录自己的账号后可以投稿。</p>}{loading && <p role="status">正在读取最新动向…</p>}{loaded && !articles.length && <p>暂无已发布动向。</p>}<div className="news-list">{articles.map(a => <article className="news-article" key={a.id}><NewsText article={a} /><time dateTime={a.updatedAt}>{new Date(a.updatedAt).toLocaleString(currentLocale(), { hour12: false })}</time></article>)}</div></>}
   </div></Localized></Modal>
 }
 

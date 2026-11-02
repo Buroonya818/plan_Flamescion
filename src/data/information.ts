@@ -4,6 +4,7 @@ import { CURRENCY_GUIDE, UNIVERSITY_GUIDE } from './universityGuide'
 import { ADMIN_RECOMMENDER_GUIDE, ENGLISH_SCHOOL_GUIDE, EXPENSE_GUIDE, RECOMMENDER_GUIDE, WORKFLOW_PRIVACY_GUIDE } from './workflowGuide'
 import { COPYRIGHT_GUIDE, LINKS_GUIDE, MOBILE_KNOWLEDGE_GUIDE, ONBOARDING_GUIDE, QUICK_GUIDE, SUPPORT_GUIDE, WAITING_COLOR_GUIDE } from './quickGuide'
 import { APPLICATION_GUIDE, NEWS_ADMIN_GUIDE, NEWS_GUIDE, PERFORMANCE_GUIDE, RECOMMENDATION_BOARD_GUIDE, RELEASE_POPUP_GUIDE } from './release230Guide'
+import { CREST231_GUIDE, CREST_PRIVACY_GUIDE, NEWS231_GUIDE, VISUAL_RECOMMENDATION_GUIDE } from './release231Guide'
 
 export const APP_VERSION = packageInfo.version
 export interface ReleaseNote {
@@ -15,6 +16,12 @@ export interface ReleaseNote {
 }
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  { version: '2.3.1', date: '2026-11-03', status: 'accepted', title: '校徽特色方案与看板视觉完善', changes: [
+    '推荐人看板以橙色、紫色、黄色区分暂未联系、已沟通递交和暂未提交；电脑上与实际费用统计等高，手机保持上下排列。',
+    '最新动向的中国大陆显示名简化，各目的地三字码前增加国旗；向管理员投稿改为刷新动向左侧的蓝色按钮，点击后才展开表单，审核权限与私密投稿不变。',
+    '院校知识库加入176所已核对的校徽／校标与逐图来源许可；等待卡片新增校徽特色方案，右侧淡徽避开走马灯，按图案取浅色，其余院校保留原8色。',
+    '校徽方案保留隐藏院校、灰色起点、Offer庆祝及外观不改业务时间的边界；本地按需加载，原文与旧存档保留，两本手册和README同步。',
+  ] },
   { version: '2.3.0', date: '2026-11-02', status: 'accepted', title: '推荐人看板、每日CPT与最新动向', changes: [
     '推荐人增加暂未提交，与已提交即时互斥；姓名右侧显示三状态，新增推荐人看板与按专业手动邮件日期，沿用只读和隐私保护。',
     '网申新增部分填表；庆祝移至新建等待记录表右侧，礼炮替换为星光，保留烟花与减少动态适配。',
@@ -228,12 +235,15 @@ export const ADMIN_GUIDE = [
     '网申“填表完成”替代旧“计划递交”，不等于已经递交。旧记录与自定义配色兼容，保留日期、备注及原修改时间；只有真实编辑并保存才写入业务存档。',
     EXPENSE_GUIDE,
     RECOMMENDATION_BOARD_GUIDE,
+    VISUAL_RECOMMENDATION_GUIDE,
     WORKFLOW_PRIVACY_GUIDE,
     ENGLISH_SCHOOL_GUIDE,
     APPLICATION_GUIDE,
     CURRENCY_GUIDE,
     ...PREPARATION_GUIDE,
     WAITING_COLOR_GUIDE,
+    CREST231_GUIDE,
+    CREST_PRIVACY_GUIDE,
     '准备清单和考试在对应窗口统一保存，取消不修改；失败保留草稿。清空7环节和6项全局任务不会清除前期材料／成绩，需在对应记录中明确编辑或删除；完整备份包含准备记录。',
   ] },
   { id: 'announcements', title: '网站公告与再次提醒', paragraphs: [
@@ -243,6 +253,7 @@ export const ADMIN_GUIDE = [
     '确认记录只保存在当前浏览器，按账号与公共访问身份区分，不跨设备同步；清除浏览器存储后可能再次提示。公告和确认记录不进入申请JSON备份。发送失败或版本冲突时保留草稿，刷新公告后核对是否已发送，再决定重试，避免重复发布。',
     RELEASE_POPUP_GUIDE,
     NEWS_GUIDE,
+    NEWS231_GUIDE,
     NEWS_ADMIN_GUIDE,
   ] },
   { id: 'calendar', title: '总览、日历与筛选', paragraphs: [

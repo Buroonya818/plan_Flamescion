@@ -22,3 +22,11 @@ declare module 'virtual:destination-flags' {
   const flags: Record<string, string>
   export default flags
 }
+declare module 'virtual:university-branding' {
+  const reference: {
+    byId: Record<string, { id: string; path: string; width: number; height: number; accent: string; background: string }>
+    byEnglish: Record<string, string>
+    ambiguousNames: string[]
+  }
+  export default reference
+}
