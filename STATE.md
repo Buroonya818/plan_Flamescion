@@ -2,18 +2,30 @@
 
 更新时间：2026-11-02。
 
-## 当前 Phase28 / 2.3.0（开发进行中，已获发布授权）
+## Phase28 / 2.3.0（已完成并上线核验）
 
 ### 当前有效摘要（优先于下方按时间追加的过程记录）
 
+- **2.3.0已完成并上线核验**：328单测、完整本地134／cloud15／accounts25（174浏览器）、typecheck／build／两Function隔离／四preview重启／launcher13／Excel22／audit生产0漏洞全通过。应用`4d4d854eb05871804f670d98cd8dac780378ba65`正常test→main，Production `6ae89b41c7c4ec4a01ab05ac` published ready／commit正确，原站／main／allowed=[main]保持。
+- **线上最终全过**：同提交Git LF快照`flamescion-release-230-NeMAa8`独立构建精确复现Linux生产，全部14个JS／CSS原始SHA逐字节匹配；index-JtZlrf37 SHA `d82f896b6ecebe0de855cb7b99f0fd8b22a7d93afe420c239ea1b317718366cd`，CSS z4FjNPSw SHA `b8d491be17b67f39d6b1cd382146b4e69ef2a34ee3f6a7dbde30032def4237a2`。verify-live --match-dist --pets完整成功，最新弹窗／历史／两语手册／320px／隐私API／CPT66映射／两模型均正常，错误0／写入0。首次公网TLS波动在保持原超时的复核中通过，非应用改动。
+- 每24小时任务已被Netlify元数据确认：cpt-refresh=`0 0 * * *`，未强制调用，首次每日任务前feed仍保留内置2026-11-01成功时间；不能声称首轮自动采集已执行。原账号／密码／业务／隐私／计费未改；用户原素材未纳入本次提交。
+- 当前main正在保存6份最终发布记录，尚待docs-only `[skip netlify]`提交并同步main/test后回test；无后台／子agent。**用户已另授权2.3.1四项更新与验证后main上线**（三状态色／动向短名＋国旗＋按钮投稿／双面板桌面等高／现有院校校徽和等待特色配色），待本次发布记录同步后在test开始，不重复发布2.3.0。
+
+### 发布核验过程（以下旧断点已由上方完成摘要覆盖）
+
+- **最新发布断点**：应用`4d4d854`已test→main正常push，Production `6ae89b41c7c4ec4a01ab05ac` published ready、commit与原站正确，日程cpt-refresh=`0 0 * * *`已获平台确认。canonical Git LF快照构建精确复现线上JS/CSS；线上弹窗／两语手册／隐私API等通过，但最后模型请求20秒超时且单GET出现TLS ECONNRESET，待相同命令复核两模型，不能标全部完成。无后台／子agent；当前main仅STATE未提交。下一动作在批准temp的`flamescion-release-230-NeMAa8`运行verify-live --match-dist --pets（原工作区dist是Windows旗CRLF版本，hash不同详见本节末）；成功后发布记录[skip netlify]同步main/test回test。
 - **用户最新修正已实施并验证**：CPT每24小时1次，不再6小时。cron改UTC每日00:00 `0 0 * * *`、23小时防重复、48小时过期或失败立即标旧；UI／五语／PLAN／定时Function构建断言及CPT测试时间已同步，完整测试已过。其余原任务继续、发布授权不变。
-- 已实现并完整验收：庆祝位置与星光替代礼炮／删除颜色说明、部分填表兼容迁移、推荐人互斥与手动邮件日期＋看板、admin私有备注密集查询、动向投稿／审核发布／拒绝删除／红点与地图预留、CPT每日自动缓存和免责声明、按需性能拆包及最新版本自动弹窗。package／lock／最新RELEASE_NOTES均2.3.0；尚未发布，未commit／push／部署。
+- 已实现并完整验收：庆祝位置与星光替代礼炮／删除颜色说明、部分填表兼容迁移、推荐人互斥与手动邮件日期＋看板、admin私有备注密集查询、动向投稿／审核发布／拒绝删除／红点与地图预留、CPT每日自动缓存和免责声明、按需性能拆包及最新版本自动弹窗。package／lock／最新RELEASE_NOTES均2.3.0；应用提交`4d4d854`已先test再main正常push，等待新生产部署核验。
 - **最终已过**：328单测／typecheck／build／两Function独立隔离；完整本地134／cloud15／accounts25，共174浏览器，四preview／跨服务浏览器重启、launcher13／uv Excel22／生产依赖audit0漏洞。实际cptmap只读干跑66映射成功，无校网请求；生产2.2.0基线`verify-live --pets`刚已通过，错误0／写入0。后台全部结束，无子agent／阻塞。
-- 性能拆包确定降低主包raw约57%／gzip60%，旗26请求→1；CPU4x时间波动，最终中位1041／3017／2617ms，不能宣称稳定毫秒提速。最新版本自动弹窗、两手册／README／2.3.0／公开日志及五语均完成且通过全套。**当前验收完成，待发布**：README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY已记录174浏览器等最终gates与固定dist哈希。下一步明确暂存／cached审查扫描→正常提交push test→确认生产未变→main快进push→原Netlify ready及cron→公网match-dist／pets核验。尚未暂存／commit／push／部署，下方旧待办由本摘要覆盖。
+- 性能拆包确定降低主包raw约57%／gzip60%，旗26请求→1；CPU4x时间波动，最终中位1041／3017／2617ms，不能宣称稳定毫秒提速。**当前已推main，等待部署结果**：91文件扫描审查通过、应用`4d4d854`先test后main正常push，test后生产基线再次只读通过。当前main，Netlify watch后台`sh_19c9ea47e001gMt9HEh38QgSdy`运行中，等待自动通知、不轮询。下一步确认原站published commit正确且daily cron→verify-live --match-dist --pets→文档[skip netlify]同步main/test后回test；不能提前宣称生产核验完成。下方旧待办由本摘要覆盖。
 - 已修正并最终全量通过的两项账号断言：CAS实际耗时下，以真实请求窗口验证发放时间＋15min、serverNow及剩余不得超15min，保留mock时钟精确截止测试，**服务端授权代码和时长未改**；切语先等控件enabled及值正确再刷新，不放宽5秒可见断言。原本地5处旧文案／双栏／异步加载断言也已定向＋134全套通过。
-- **最终完整回归已通过**：后台`sh_19c884748001u2y4ghf3KHHQwF`自动完成：accounts25/25、本地134/134、smoke-preview／smoke-pets／smoke-accounts跨服务浏览器重启／cloud-proxy全部通过；此前cloud15/15，合计174浏览器。新pending／邮件日期、私备注／已发布动向的重启保留与公共去私有字段断言已实际执行通过。WebGL错误为既有故障恢复用例的预期路径，不是失败。无活跃后台／子agent；仍未commit／暂存／push／部署。下一步生产2.2.0只读基线→验收文档与最终暂存扫描→commit/push test→核实生产未变→main快进push→原Netlify ready／每日cron元数据→verify-live --match-dist --pets。
+- **最终完整回归已通过**：后台`sh_19c884748001u2y4ghf3KHHQwF`自动完成：accounts25/25、本地134/134、smoke-preview／smoke-pets／smoke-accounts跨服务浏览器重启／cloud-proxy全部通过；此前cloud15/15，合计174浏览器。新pending／邮件日期、私备注／已发布动向的重启保留与公共去私有字段断言已实际执行通过。WebGL错误为既有故障恢复用例的预期路径，不是失败。该测试流水线已结束；当前仅部署watch后台，无子agent。
 - 并行审查已核对后端CPT固定源／缓存、news公开白名单／写前授权、账号备注边界、推荐人及异步字典；未改应用。仅增强`scripts/verify-live.mjs`的match-dist只读检查：news／news-status字段白名单、匿名operator-users／operator-news为401、CPT feed包装与66显式映射／时间字段；node --check通过，线上执行待发布。npx临时下载CLI超时后已定位现有27.16.2缓存，可直接运行`node <npm-cache>/_npx/b3ca12a867cd0704/node_modules/netlify-cli/bin/run.js`（缓存根由npm config get cache获取，不记录私人绝对路径），只读getSite再次成功：原2.2.0 ready、main／allowed=[main]未变，旧生产schedules=[]（符合尚未发布每日任务）。官方OpenAPI确认published_deploy.function_schedules可读验证name／cron；上线后检查包含cpt-refresh／`0 0 * * *`，不强制调用任务。
 - **发布前准备完成**：生产2.2.0 `verify-live --pets`只读基线通过，原资产／账号保护／两模型不变，错误0／写入0；已明确暂存91个本轮文件，cached diff --check与未暂存diff均通过，Git fetch成功。索引91＋dist15文本高置信凭据／冲突／私人路径扫描零命中、排除路径0；首次命中仅为本次STATE记录的CLI个人缓存绝对路径，已改为`<npm-cache>`说明后重扫通过，无秘密外发（扫描不是绝对无秘密保证）。原Pets／DOCX／root两原图／产物未暂存。下一动作commit并push test，再确认生产仍旧2.2.0，main快进push。无后台／子agent，尚未commit／push／部署。
+- **已提交推送应用**：91文件提交`4d4d854`已正常push test；之后CLI与`verify-live --pets`再次确认原生产仍2.2.0／6ae712f ready、原JS/CSS／账号保护／两模型不变，错误0／写入0。main从57fa030快进到4d4d854，已正常push origin main，无force／reset。当前在main，Netlify watch后台`sh_19c9ea47e001gMt9HEh38QgSdy`等待自动完成通知，不轮询；尚未确认新deploy ready或执行match-dist，不能标上线核验完成。下一步CLI getSite白名单核实commit／cron→verify-live --match-dist --pets→发布记录docs-only [skip netlify]同步main/test并回test。无子agent、未改计费或生产账号／业务。
+- **生产已ready，最终核验未完全结束**：watch完成；CLI确认Production `6ae89b41c7c4ec4a01ab05ac` published ready／完整commit `4d4d854eb05871804f670d98cd8dac780378ba65`，publishedAt2026-11-02T14:16:54.913Z，原site／main／allowed=[main]保持，function_schedules含cpt-refresh／`0 0 * * *`。未强制调用任务，公共CPT仍内置2026-11-01时间，等待每日首次执行。
+- 首次match-dist发现Windows CRLF国旗被base64原字节内联，与Linux Git LF不同导致universities chunk及循环import哈希联动变化，非应用逻辑差异。已在批准temp下建立4d4d854干净Git快照`flamescion-release-230-NeMAa8`（node_modules junction复用，git archive需`-c core.autocrlf=false`，tar的两Unicode文件名损坏已从相同Git blob补正，用户原件未动），独立构建**精确复现线上index-JtZlrf37.js**584,667bytes、SHA `d82f896b6ecebe0de855cb7b99f0fd8b22a7d93afe420c239ea1b317718366cd`，CSS原SHA不变。主工作区Windows dist未覆盖，源码未改／未重部署。
+- 在该canonical快照运行`node scripts/verify-live.mjs --match-dist --pets`：JS/CSS原始SHA全匹配、flags／QQ／license、匿名账号保护／news与公告公开白名单／CPT66映射、仅当前2.3.0自动弹窗、中文／德语320px和完整手册检查均通过；最后芙卡洛斯20秒加载超时，单独GET原模型又出现TLS ECONNRESET，指向公网传输波动。**尚不能标两模型最终过**；下一动作仍用相同超时原命令复核，必要时只读记录浏览器网络失败，不改测试超时／认证／生产数据。已实际查看公网德语截图。无后台／子agent，当前main仅STATE未提交。
 
 ### 开发过程记录（后面的验证结果覆盖前面的待验证描述）
 

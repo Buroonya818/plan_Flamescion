@@ -2,7 +2,7 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-**2.3.0完整验收通过，尚未发布**：328单测／174浏览器、两Function隔离、四preview／跨重启及其余验证全部通过，原2.2.0只读基线通过。按test→main流程，原账号／密码／隐私／业务不重新初始化。部署必须同时包含planner与新`cpt-refresh`定时Function，不能只上传dist；原Functions／Blobs环境保持，不添加VITE_密钥或新增数据库。
+**2.3.0已发布并核验**：328单测／174浏览器、两Function隔离、四preview／跨重启及其余验证全过；应用`4d4d854`正常test→main，Production `6ae89b41c7c4ec4a01ab05ac` published ready／commit正确。全部14个JS／CSS精确匹配同提交Git LF构建，match-dist／pets及公开／私有API只读核验通过，错误0／写入0；原账号／密码／隐私／业务保持，不改计费。部署同时含planner和cpt-refresh，平台确认日程`0 0 * * *`，未强制调用任务。
 
 - `cpt-refresh`配置`0 0 * * *`，按UTC每日00:00每24小时一次；仅production运行。Netlify Scheduled Functions仅published deploy自动执行、不能直接URL调用，本轮不改套餐或计费。源GET限8秒／2MB，不执行第三方JS；公开anon配置只在内存，规则或身份变动失败保旧，不自动退回官方校网。
 - 共享`cpt-reference-cache-v1`与120秒CAS刷新锁，23小时防重复；48小时过期或失败提示，缺省用内置快照。公共`cpt-reference`GET仅投影读取，不触发刷新或业务写入。核验应查看定时任务配置／下次执行和公共响应，不以真实账号或测试公告／投稿验证。
@@ -19,7 +19,7 @@
 
 1.10.0已通过276单测、本地103／云端15／账号19（137浏览器）及全部预览／重启验证，完成test→main→Production发布和公网只读核验。没有生产库初始化／批量改写／账号开关变更；不得修改账号、生产数据、密码或开关，不在生产发测试公告。旧存档读边界兼容，不主动重写业务。此前Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制，实际结果见`ACCEPTANCE.md`。
 
-当前正式站为2.2.0，published deploy `6ae712f689fa9d7202d7f8c3`（commit `f798ebc92dd7fc10679c90443f297ea678e6d3e0`）ready；match-dist与pets核验全过。JS BI5fTG0J／CSS hUQXAP9T与ACCEPTANCE最终SHA一致。SVG只规范Windows CRLF／Netlify LF后比较内容，主动脚本／外部引用检查保留，旧EU素材虽保留但UI不显示。无生产账号／密码／业务／保护开关变更。
+当前正式站为2.3.0，published deploy `6ae89b41c7c4ec4a01ab05ac`（commit `4d4d854eb05871804f670d98cd8dac780378ba65`）ready；match-dist与pets核验全过。JS JtZlrf37／CSS z4FjNPSw与ACCEPTANCE生产SHA一致。**小旗已编译内联，Windows CRLF与Git LF会联动影响chunk哈希**；线上逐字节核验请使用同提交Git LF干净构建（`git -c core.autocrlf=false archive`），不要通过模糊比较JS绕过。独立SVG文本仍只规范CRLF／LF，主动脚本／外部引用检查保留，原SVG／MIT不改。未操作生产账号／密码／业务／保护开关；每日首次任务前缓存仍为内置快照，真实成功时间以公共feed为准。
 
 ## 日常发布（已有云库）
 
