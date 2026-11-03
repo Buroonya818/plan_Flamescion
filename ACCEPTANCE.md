@@ -1,12 +1,15 @@
 # 本轮验收与发布
 
-## Phase31 / 2.4.1 共用校徽、知识库放大与地图精细度（隔离验收通过，待发布）
+## Phase31 / 2.4.1 共用校徽、知识库放大与地图精细度（已发布并核验）
 
 - 用户提供`Schools/`素材已逐图核验身份；采用25个目标ID（24个新增＋Nottingham替换），覆盖215／258所，43所仍缺图。共用组：Nottingham／Ningbo／Malaysia，CUHK／CUHKSZ，HKUST／HKUST GZ，CityU／CityU DG；素材按用户提供、许可未独立核验记录，不伪造Commons来源。
 - 知识库校徽扩大为60×40、独立68px右槽，单行标题不增行不遮字；同一资源用于知识库、地图和等待卡。地图陆地升级为1:50m（1421多边形）、3072×1536纹理和128×96球体；本机静态、无在线地图或申请数据外发。
-- 版本2.4.1、双手册、README、候选记录与五语言已同步；完整单测／build／三套浏览器／四preview／Function／launcher／Excel／audit须实际通过后发布。当前生产仍2.4.0-pre1，不提前标已发布。
+- 版本2.4.1、双手册、README、发布记录与五语言已同步；完整隔离gates通过后已按test→main发布现有站点，原账号／密码／隐私／业务／计费与用户素材保持。
 - 最终候选验证：38文件347/347单测、**本地147／cloud15／accounts26共188/188浏览器**、typecheck／build、两Function隔离、launcher13、uv离线Excel22、生产依赖audit0，以及preview／pets-preview／accounts-preview跨服务和浏览器重启／cloud-proxy全部通过。215PNG与dist一致、21JS／CSS齐全；覆盖全部9校共用组的知识库／等待／地图、真实v2缺徽配色与隐私、五语言320px单行标题／地图，已看截图。原30秒超时／安全断言未放宽；仅修旧异步切语等待、批量布局读取和按两宽度分开五语用例。
 - 当前候选入口`index-Db5LjZpL.js`660,600bytes／gzip191,212／SHA256 `100ba95858b87f10616ed8b8cfe78f617ffc300d9c6728dce88eaaa50fb80ba0`；CSS `index-D3y5Vnbw.css`74,934bytes／SHA256 `df78080719ade3e67b41e3aa0268e111137043b4b9cc8256d683fd19126e8b71`。高精地形使SailingGlobe约1.052MB／gzip366KB，另有SailingMap城市数据约1.685MB／gzip646KB；均按需加载，不称轻量或承诺公网毫秒性能。
+- **实际发布**：应用`f395355b96bb7d9c11f0afe756f8abad971fb990`先正常push test，旧生产资产／账号保护与原deploy确认不变后，main从1ba8830快进正常push，无force／reset。原站Production **`6ae9e817e3971eaec8366b1d` published ready**，publishedAt `2026-11-03T13:57:00.482Z`，commit正确、main／allowed=[main]与每日cpt-refresh／`0 0 * * *`保持。
+- **公网只读核验**：`verify-live --match-dist`完整通过，全21JS／CSS、215PNG逐字节匹配dist；来源／许可、最新2.4.1单条弹窗、历史与两语320px手册、国旗／QQ、匿名账号保护及公告／动向公开字段白名单通过，错误0／写入0。首次TLS断链复核通过；脚本一处旧手册“低透明度”关键字按新版“不遮挡文字或拦截点击”校正，真实16%透明度仍由本地浏览器检查，未修改应用或安全断言。
+- `--pets`旧20秒公网冷启动超时仍如实保留；未修改该超时，另用独立120秒只读检查确认Focalors与琪亚娜均真实渲染、测试标识／原作者／HI可用，错误0／写入0。已实际查看公网德语320px与琪亚娜截图，不把旧超时冒称通过。最终收尾仅文档和只读核验脚本，以`[skip netlify]`避免重复生产构建。
 
 ## Phase30 / 2.4.0-pre1 逐校配色与启航地图（已发布并核验）
 

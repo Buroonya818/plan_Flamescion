@@ -2,7 +2,7 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-**2.4.1隔离验收通过，尚未发布**：347单测／188浏览器及四preview／跨重启、build／两Function和其它gates全部通过。新增用户提供校徽／共用关系、知识库60×40校徽与Natural Earth 1:50m地图；即将按test→main→现有Production发布，当前生产仍2.4.0-pre1，无需初始化或迁移云库。
+**2.4.1已发布并核验**：347单测／188浏览器及四preview／跨重启、build／两Function和其它gates全过。应用`f395355`正常test→main，Production `6ae9e817e3971eaec8366b1d` published ready／commit正确；21JS／CSS及215PNG全部匹配dist，最新弹窗／手册／账号保护和独立120秒两模型只读核验通过，错误0／生产写入0。新增用户提供校徽／共用关系、知识库60×40校徽与Natural Earth 1:50m地图；无新服务或依赖，无需初始化／迁移云库，不改账号／密码／隐私／业务／计费。旧20秒模型检查冷启动超时仍保留，不冒称已过。
 
 **2.4.0-pre1已发布并核验**：345单测／184浏览器、两Function隔离、四preview／跨重启及其余隔离gates全过；应用`60c46f9`正常test→main，Production `6ae997a4350d9af90342bd99` published ready／commit正确。全部21个JS／CSS、191张校徽与258主题来源逐项匹配最终dist；2.4.0-pre1弹窗／手册／账号保护／公开接口边界通过，错误0／写入0，平台确认每日`cpt-refresh`／`0 0 * * *`保持。`--pets`的20秒旧超时在冷启动公网下不足，另以120秒只读检查确认两名角色均渲染，未修改超时或将超时当通过。部署内容含独立258校配色、191已审校徽及本地启航地图，不需要环境变量、数据库初始化、定位权限或外部地图服务。出发cityId只在`flamescion.sailing.origin.v1`本机键，不迁移账号资料或云端档案。原账号／密码／隐私／业务／计费及用户素材保持。
 
@@ -25,7 +25,7 @@
 
 1.10.0已通过276单测、本地103／云端15／账号19（137浏览器）及全部预览／重启验证，完成test→main→Production发布和公网只读核验。没有生产库初始化／批量改写／账号开关变更；不得修改账号、生产数据、密码或开关，不在生产发测试公告。旧存档读边界兼容，不主动重写业务。此前Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制，实际结果见`ACCEPTANCE.md`。
 
-当前正式站为2.4.0-pre1，published deploy `6ae997a4350d9af90342bd99`（commit `60c46f9c496f6b376c1f7411eeef7ae14a71c82d`）ready；match-dist、191图／258主题来源及独立双模型检查通过。入口JS `index-vhP6F8D6.js`／CSS `index-BywOV4da.css`及全部21个JS／CSS与本地dist精确一致，SHA见ACCEPTANCE。此前2.3.1部署`6ae8c6abb87ac50e3bf84983`（commit `a399e9a`）保留为历史记录；不能模糊匹配掩盖差异。独立SVG文本仍只规范CRLF／LF。未操作生产账号／密码／业务／保护开关；每日CPT已按计划采集，最近成功时间以公共feed为准。
+当前正式站为2.4.1，published deploy `6ae9e817e3971eaec8366b1d`（commit `f395355b96bb7d9c11f0afe756f8abad971fb990`）ready；全部21JS／CSS、215图和258主题来源核验通过。入口JS `index-Db5LjZpL.js`／CSS `index-D3y5Vnbw.css`与本地dist精确一致，SHA见ACCEPTANCE。此前2.4.0-pre1部署`6ae997a4350d9af90342bd99`（commit `60c46f9`）保留为历史；不能模糊匹配掩盖差异。独立SVG文本仍只规范CRLF／LF。未操作生产账号／密码／业务／保护开关；每日CPT日程保持，最近成功时间以公共feed为准。
 
 ## 日常发布（已有云库）
 

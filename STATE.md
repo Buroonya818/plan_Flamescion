@@ -2,7 +2,20 @@
 
 更新时间：2026-11-03。
 
-## Phase31 / 2.4.1（开发中，优先于以下历史阶段）
+## Phase31 / 2.4.1（已发布并核验）
+
+### 当前有效摘要（下方过程记录的旧待办已被本摘要覆盖）
+
+- 215校徽／25用户提供assignment／43缺图、4组明确共用、知识库60×40独立右槽及单行标题、1:50m地图／1421多边形／3072×1536纹理／128×96细分、两手册／README／五语全部完成。原学校／排名／258色／城市和坐标不变，无新依赖／技术栈。
+- 最终**347单测、local147＋cloud15＋accounts26共188浏览器、build／typecheck、两Function隔离、四preview／跨服务浏览器重启／proxy、launcher13／uv Excel22／生产audit0**全部通过。JS index-Db5LjZpL.js SHA100ba95858b87f10616ed8b8cfe78f617ffc300d9c6728dce88eaaa50fb80ba0，CSS index-D3y5Vnbw.css SHAdf78080719ade3e67b41e3aa0268e111137043b4b9cc8256d683fd19126e8b71；应用自此冻结。
+- 明确暂存67个现存文件（42文本＋25PNG，另删除旧release240测试，commit统计68项）；索引／21dist文本高置信凭据／冲突／私人路径0命中、排除路径0、25PNG SHA全匹配，原Schools／Pets／root QQ与产物未提交。不作绝对无秘密保证。
+- 应用提交**f395355**已正常push test；随后CLI及HTTP SHA再次确认旧生产6ae997／60c46f9 ready、原JS／CSS与匿名data401未变，main从1ba8830正常快进并push到f395355，无force／reset。当前分支main。
+- **Production `6ae9e817e3971eaec8366b1d` published ready**，完整commit `f395355b96bb7d9c11f0afe756f8abad971fb990`，publishedAt `2026-11-03T13:57:00.482Z`；原site／main／allowed=[main]保持，平台确认cpt-refresh每日`0 0 * * *`，未强制调用。
+- **`verify-live --match-dist`完整通过**：全部21JS／CSS和215PNG逐字节匹配dist；来源许可、国旗／QQ、仅当前2.4.1通知、历史与中德320px手册、账号初始化保护和匿名管理401／公告动向公开白名单／CPT66映射正常，页面错误0／写入0。首次TLS断链原命令复核通过；只读脚本旧手册关键字按新版“不遮挡文字或拦截点击”更新（保留真实16%透明度本地浏览器断言），不改应用或生产。
+- 原`--pets`20秒在公网冷启动仍超时，未改超时或冒称其通过；独立120秒只读检查确认Focalors与琪亚娜均渲染、署名／测试标识／HI可用，错误0／写入0。已实看公网德语320和琪亚娜截图。生产账号／密码／隐私／业务／计费和用户原素材保持。
+- 功能、隔离验收和上线核验已完成，无待开发／部署项；本次最后收尾仅8份文档与只读verify脚本，用`[skip netlify]`同步main／test并回test，避免重复生产构建。恢复先实查Git及Production，不据下方历史断点重启开发或重复发布。所有后台均结束、无子agent／外部阻塞。
+
+### 开发与验收过程记录
 
 - 当前授权：用户新增三项2.4.1更新（Schools素材校徽及共用关系、知识库校徽放大、地图精细度），允许在test开发、隔离验证后直接push main并上公网；无子agent授权，原账号、密码、隐私、业务、计费与用户素材保持。
 - 本次续接已重新实读PLAN／STATE全文及AGENT／AGENT_LIMITS；Git仍test，HEAD与origin/test同步，本轮修改未提交（release240.test→release241.test的重命名已部分暂存）。原Pets、root QQ图和`Schools/`保持，不纳入提交。
