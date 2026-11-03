@@ -1,10 +1,26 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Locator } from '@playwright/test'
 import { enterAdmin, setViewerPassword, visitAdmin } from './helpers'
 import { createInitialData, STORAGE_KEY } from '../src/lib/domain'
 import { SAILING_ORIGIN_KEY } from '../src/lib/sailing'
 import themes from '../src/data/universityThemes.json' with { type: 'json' }
 
-test('verified school colours work without crests, save only on confirmation, persist after reload and remain absent when school identity is hidden', async ({ page }) => {
+async function expectControlsInside(dialog: Locator, selector: string) {
+  // One layout snapshot avoids hundreds of browser round trips across five locales.
+  const layout = await dialog.evaluate((element, selector) => {
+    const bounds = element.getBoundingClientRect()
+    return { left: bounds.left, right: bounds.right, controls: [...element.querySelectorAll(selector)].map(control => {
+      const box = control.getBoundingClientRect()
+      return { left: box.left, right: box.right, width: box.width, height: box.height }
+    }) }
+  }, selector)
+  expect(layout.controls.length).toBeGreaterThan(0)
+  for (const box of layout.controls) {
+    expect(box.width).toBeGreaterThan(0); expect(box.height).toBeGreaterThan(0)
+    expect(box.left).toBeGreaterThanOrEqual(layout.left - 1); expect(box.right).toBeLessThanOrEqual(layout.right + 1)
+  }
+}
+
+test('verified school colours save only on confirmation, persist after reload and remain absent when school identity is hidden', async ({ page }) => {
   const data = createInitialData(), program = data.programs[0]
   program.stages.application.date = '2026-10-01'; program.waiting = { source: 'application' }
   await page.addInitScript(({ key, data }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(data)) }, { key: STORAGE_KEY, data })
@@ -20,12 +36,11 @@ test('verified school colours work without crests, save only on confirmation, pe
   await expect(card).not.toHaveClass(/is-university/)
   await card.getByRole('button', { name: '卡片颜色 1', exact: true }).click()
   await dialog.getByRole('radio', { name: '校徽特色方案（实验）', exact: true }).check()
-  await expect(dialog).toContainText('此院校暂无可用校徽，仍可使用已核实的学校特色配色。')
   await dialog.getByRole('button', { name: '保存颜色', exact: true }).click(); await expect(dialog).toHaveCount(0)
   const theme = themes.records.find(row => row.id === 'sgp-nationaluniversityofsingaporenus')!
   const background = `rgb(${theme.background.slice(1).match(/../g)!.map(value => parseInt(value, 16)).join(', ')})`
   await expect(card).toHaveClass(/is-university/); await expect(card).toHaveCSS('background-color', background)
-  await expect(card.locator('.waiting-school-mark')).toHaveCount(0)
+  await expect(card.locator('.waiting-school-mark')).toHaveAttribute('src', '/university-logos/sgp-nationaluniversityofsingaporenus.png')
   await expect(card.locator('.text-button:not(.danger-quiet)').first()).toHaveCSS('color', 'rgb(35, 79, 141)')
   const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY), original = JSON.parse(before!)
   expect(saved.updatedAt).toBe(original.updatedAt); expect(saved.programs[0].updatedAt).toBe(original.programs[0].updatedAt)
@@ -44,10 +59,9 @@ test('verified school colours work without crests, save only on confirmation, pe
   await expect(hidden).not.toContainText('新加坡国立大学'); expect(external).toEqual([])
 })
 
-test('knowledge puts the mark right of a single-line complete name without increasing heading height or covering text in five languages', async ({ page }) => {
+for (const width of [1440, 320]) test(`knowledge puts the enlarged mark right of a single-line complete name without increasing heading height or covering text in five languages at ${width}px`, async ({ page }) => {
   await visitAdmin(page)
   const before = await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)
-  for (const width of [1440, 320]) {
     await page.setViewportSize({ width, height: 960 })
     for (const locale of ['zh-CN', 'zh-TW', 'en', 'ja', 'de']) {
       await page.getByLabel('Language / 语言').selectOption(locale)
@@ -57,26 +71,34 @@ test('knowledge puts the mark right of a single-line complete name without incre
       if (width === 320) await dialog.locator('.university-filter-toggle').click()
       await dialog.locator('input[type="search"]').fill('Imperial College London')
       const card = dialog.locator('[data-university-id="gbr-imperialcollegelondon"]')
-      const mark = card.locator('.university-mark'), title = card.locator('.university-heading h3'), viewport = title.locator('.marquee')
+      const mark = card.locator('.university-mark'), title = card.locator('.university-heading h3'), viewport = title.locator('.marquee'), english = card.locator('.university-english')
       await expect(mark).toBeVisible()
       await expect.poll(() => mark.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
       const a = await mark.boundingBox(), b = await viewport.boundingBox(), heading = await card.locator('.university-heading').boundingBox()
       expect(a!.x).toBeGreaterThanOrEqual(b!.x + b!.width)
       expect(a!.y).toBeGreaterThanOrEqual(heading!.y)
-      expect(a!.y + a!.height).toBeLessThanOrEqual(heading!.y + heading!.height + 1)
+      const subtitle = await english.boundingBox()
+      expect(a!.y + a!.height).toBeLessThanOrEqual(subtitle!.y + subtitle!.height + 1)
+      const subtitleRight = await english.evaluate(el => el.getBoundingClientRect().right - parseFloat(getComputedStyle(el).paddingRight))
+      expect(subtitleRight).toBeLessThanOrEqual(a!.x)
+      expect(a!.width).toBeGreaterThanOrEqual(56)
+      expect(a!.height).toBeGreaterThanOrEqual(36)
       const line = await title.evaluate(el => parseFloat(getComputedStyle(el).lineHeight))
       expect(b!.height).toBeLessThanOrEqual(line + 1)
+      expect(heading!.height).toBeLessThanOrEqual(line + 1)
       expect(await title.locator('.marquee-text').innerText()).not.toBe('')
       const height = heading!.height
       await mark.evaluate(el => { (el as HTMLElement).style.display = 'none' })
       expect((await card.locator('.university-heading').boundingBox())!.height).toBe(height)
       await mark.evaluate(el => { (el as HTMLElement).style.display = '' })
+      await card.locator('.university-heading').evaluate(el => el.classList.remove('has-mark'))
+      expect((await card.locator('.university-heading').boundingBox())!.height).toBe(height)
+      await card.locator('.university-heading').evaluate(el => el.classList.add('has-mark'))
       expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
       if (width === 320 && locale === 'de') await card.screenshot({ path: 'test-results/phase30-knowledge-de-320.png' })
       await dialog.locator('.modal-footer .button').click()
       await expect(dialog).toHaveCount(0)
     }
-  }
   expect(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)).toBe(before)
 })
 
@@ -111,6 +133,7 @@ test('sailing selects among exactly thirteen flagged departures, remembers a cit
   expect(Number(await globe.getAttribute('data-route-count'))).toBeGreaterThan(1)
   const canvas = globe.locator('canvas')
   await globe.focus(); await page.keyboard.press('ArrowRight'); await page.keyboard.press('+'); await page.keyboard.press('Home')
+  await expect(dialog.locator('.sailing-route-list img[src="/university-logos/sgp-nationaluniversityofsingaporenus.png"]')).toHaveCount(1)
   await dialog.locator('.sailing-route-focus').first().click()
   await dialog.getByRole('button', { name: '关闭路线动画', exact: true }).click()
   await expect(globe).toHaveAttribute('data-progress', '1.000')
@@ -178,10 +201,7 @@ test('sailing city selection and globe controls fit 320px in five languages, ret
       expect(text).not.toMatch(/[\u3400-\u9fff]/)
     }
     expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
-    for (const control of await dialog.locator('input, select, button').all()) {
-      const box = await control.boundingBox(), bounds = await dialog.boundingBox()
-      expect(box!.x).toBeGreaterThanOrEqual(bounds!.x - 1); expect(box!.x + box!.width).toBeLessThanOrEqual(bounds!.x + bounds!.width + 1)
-    }
+    await expectControlsInside(dialog, 'input, select, button')
     if (locale === 'de') await dialog.screenshot({ path: 'test-results/phase30-cities-de-320.png' })
     await dialog.locator('.sailing-form-actions .primary').click()
     await expect(dialog.locator('.sailing-globe canvas')).toBeVisible()
@@ -190,10 +210,7 @@ test('sailing city selection and globe controls fit 320px in five languages, ret
     expect(Number(await dialog.locator('.sailing-globe').getAttribute('data-fit-distance'))).toBeGreaterThan(4.1)
     expect((await dialog.locator('.sailing-globe-shell').boundingBox())!.height).toBeLessThanOrEqual(341)
     expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
-    for (const control of await dialog.locator('.sailing-globe-controls button, .sailing-toolbar button, .sailing-modes label').all()) {
-      const box = await control.boundingBox(), bounds = await dialog.boundingBox()
-      expect(box!.x).toBeGreaterThanOrEqual(bounds!.x - 1); expect(box!.x + box!.width).toBeLessThanOrEqual(bounds!.x + bounds!.width + 1)
-    }
+    await expectControlsInside(dialog, '.sailing-globe-controls button, .sailing-toolbar button, .sailing-modes label')
     if (locale === 'de') await dialog.screenshot({ path: 'test-results/phase30-map-de-320.png' })
     await dialog.locator('.modal-footer .button').click(); await expect(dialog).toHaveCount(0)
   }

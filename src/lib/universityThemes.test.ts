@@ -4,7 +4,7 @@ import catalog from '../data/universityThemes.json'
 import review from '../../scripts/data/university-theme-review.json'
 import { UNIVERSITIES } from '../data/universities'
 import { schoolTheme, universityThemeById, UNIVERSITY_THEME_COUNT } from './universityThemes'
-import { schoolBranding } from './universityBranding'
+import { schoolBranding, universityBrandingById } from './universityBranding'
 import { createInitialData, parseBackup } from './domain'
 import { colorWaiting, waitingAppearance } from './waiting'
 import { restrictedDetail } from './detailAccess'
@@ -46,12 +46,19 @@ describe('independent reviewed university colour themes', () => {
     expect(schoolTheme('哈佛大学', [{ name: '哈佛大学', code: 'x', knowledgeId: 'unknown-campus' }])).toBeUndefined()
     for (const name of ['—', ' — ', '', '  ', 'constructor', '__proto__', 'Definitely not Harvard']) expect(schoolTheme(name)).toBeUndefined()
     expect(schoolTheme('—', [{ name: '—', code: 'x', knowledgeId: 'usa-harvarduniversity' }])).toBeUndefined()
+    for (const ids of [['gbr-universityofnottingham', 'nottingham-ningbo', 'nottingham-malaysia'], ['hkg-chineseuniversityofhongkongcuhk', 'cuhk-shenzhen'], ['hkg-hongkonguniversityofscienceandtechnology', 'hkust-guangzhou'], ['hkg-cityuniversityofhongkongcityuhk', 'cityu-dongguan']]) {
+      const paths = ids.map(id => universityBrandingById(id)?.path)
+      expect(paths.every(Boolean)).toBe(true)
+      const first = readFileSync(`public${paths[0]}`)
+      for (const path of paths.slice(1)) expect(readFileSync(`public${path}`).equals(first)).toBe(true)
+    }
   })
   it('keeps explicit saving, old backups, inactive grey, Offer celebrations, frozen dates and hidden-school identity boundaries intact', () => {
     const data = createInitialData(), program = data.programs[0]
     program.waiting = { source: 'application' }; program.stages.application.date = '2026-10-01'
     const before = structuredClone(data), themed = colorWaiting(data, program.id, 'university')
-    expect(schoolBranding(program.school, data.schools)).toBeUndefined() // NUS is still missing licensed artwork.
+    expect(schoolBranding('维拉诺瓦大学')).toBeUndefined()
+    expect(schoolTheme('维拉诺瓦大学')?.id).toBe('usa-villanovauniversity')
     const theme = schoolTheme(program.school, data.schools)!
     expect(theme).toBeDefined(); expect(waitingAppearance(themed.programs[0], '2026-11-03', theme).background).toBe(theme.background)
     expect(data).toEqual(before); expect(before.programs[0].waiting).not.toHaveProperty('color')

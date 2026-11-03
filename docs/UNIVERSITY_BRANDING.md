@@ -1,19 +1,20 @@
 # 院校校徽／校标与等待特色方案
 
-2.4.0-pre1已发布并核验；正式站已更新至该预发布版本。既有院校目录仍258所，身份、排名和CPT边界不变。候选中191所支持已审校徽／校标，其余67所暂无经审适合素材；全部258所另有独立特色配色，缺图不再禁用已核实的配色。实际验证与发布授权见STATE／ACCEPTANCE。
+2.4.1开发候选，尚未发布；正式站仍为2.4.0-pre1。既有院校目录仍258所，身份、排名和CPT边界不变。候选支持215所校徽／校标，其余43所暂无经审适合素材；全部258所另有独立特色配色，缺图不再禁用已核实的配色。实际验证与发布授权见STATE／ACCEPTANCE。
 
 ## 来源、选择与权利
 
 - 从既有257唯一Wikidata QID获取P154标志／P94纹章候选，186校有候选、共215文件；逐文件查询Commons元数据、作者、许可、尺寸和来源，不执行来源HTML或SVG脚本。
-- 拒用UNSW Canberra分校替代Sydney、Exeter学生报、Rutgers体育队、Purdue系统、UCL明确unofficial徽章；另拒用Edinburgh／Otago／Chalmers／KTH的立面或招牌实拍。独立学校／海外校区不自动借母校。Exeter／Otago／Chalmers本轮找到另外的适合图案，旧拒用记录保留在retiredExclusions。NUS、NTU、部分香港及大陆合办院校仍未找到适合的自由素材，不用同名社团或旧标志凑齐。
-- 2.3.1的176张已审图案保留；本轮再从准确百科条目的100个追加候选核对Commons许可，实际看图后采用15张。现191张均≤192px、总3,360,856bytes，逐图SHA和来源可复查；无图案重绘。只是识别性标志，有的为校徽，有的为官方文字校标，不能把全体统称为官方盾徽。百科本地非自由文件不冒充Commons自由素材。
-- 采用Public domain、CC0、CC BY或CC BY-SA的明确版本，保留逐图作者／信用说明／原文件／许可。无法确定条件的“Copyrighted free use”不自动采用。开放著作权许可不等于商标授权，不代表学校背书或合作。
+- 拒用UNSW Canberra分校替代Sydney、Exeter学生报、Rutgers体育队、Purdue系统、UCL明确unofficial徽章；另拒用Edinburgh／Otago／Chalmers／KTH的立面或招牌实拍。独立学校／海外校区不自动借母校。Exeter／Otago／Chalmers此前找到另外的适合Commons图案；2.4.1用户提供UCL／Edinburgh／Purdue／UNSW当前标志后，将旧拒用原因保留在retiredExclusions并显式替换，不把旧候选当已支持。仍有43所没有可靠素材，不用同名社团、旧标志或母校凑齐。
+- 2.3.1的176张已审图案保留；2.4.0-pre1再从准确百科条目追加15张Commons素材。2.4.1按用户`Schools/`素材再采用25个目标ID（24个新增＋Nottingham替换），现215张均≤192px、总约3.64MB，逐图SHA和来源可复查；无图案重绘。只是识别性标志，有的为校徽，有的为官方文字校标，不能把全体统称为官方盾徽。用户提供素材按“许可未独立核验”记录，不冒充Commons或开放许可，也不把本仓库代码许可覆盖这些商标／图案。
+- 共用关系按用户明确要求：Nottingham／宁波诺丁汉／马来西亚诺丁汉共用，CUHK／CUHKSZ共用，HKUST／HKUST GZ共用，CityU／CityU DG共用。每校保留独立本地PNG路径，但图像字节相同；知识库、地图与等待卡按各自学校ID查找同一图像内容。NUS／NTU／HKU／HKBU／PolyU等本轮用户素材已纳入，不借母校或社团。
+- Commons素材采用Public domain、CC0、CC BY或CC BY-SA的明确版本，保留逐图作者／信用说明／原文件／许可；无法确定条件的“Copyrighted free use”不自动采用。用户提供素材单独标记为“许可未独立核验”，不声称开放许可。所有来源都不等于商标授权，也不代表学校背书或合作。
 - 公共完整署名：[逐图来源与许可](../public/university-logos/ATTRIBUTION.md)，随站点在`/university-logos/ATTRIBUTION.md`提供；CC BY／BY-SA PNG衍生版继续适用其各自许可，不能以代码许可覆盖第三方标志。
 
 ## 显示与兼容
 
-- `src/data/universityBranding.json`包含191校ID、相对图片路径与尺寸，保留旧图案取色作审计兼容，但等待卡片不再使用它决定配色。`src/data/universityThemes.json`独立包含258校代表色和应用浅底；图案是否可公开再分发不影响颜色事实。构建时共用轻量精确身份索引，不把全排名库拉回首屏。只接受已绑定knowledgeId或唯一精确名称／alias，不模糊猜测，不靠相似简称套校区。
-- 知识库图片放在大学名右侧的独立预留空间，标题保持完整单行走马灯，不增行高或盖字。等待卡片只有明确选“校徽特色方案（实验）”才加载可用图案，原8色保留；缺图仍可选已核实配色。图像在走马灯下方details区偏右，16%透明度、pointer-events:none，不遮标题或拦交互。
+- `src/data/universityBranding.json`包含215校ID、相对图片路径与尺寸，保留旧图案取色作审计兼容，但等待卡片不再使用它决定配色。`src/data/universityThemes.json`独立包含258校代表色和应用浅底；图案是否可公开再分发不影响颜色事实。构建时共用轻量精确身份索引，不把全排名库拉回首屏。只接受已绑定knowledgeId或唯一精确名称／alias，不模糊猜测，不靠相似简称套校区。
+- 知识库图片放在大学名右侧的独立68px预留槽、60×40显示区，标题保持完整单行走马灯，不增行高或盖字。等待卡片只有明确选“校徽特色方案（实验）”才加载可用图案，原8色保留；缺图仍可选已核实配色。图像在走马灯下方details区偏右，16%透明度、pointer-events:none，不遮标题或拦交互；地图标记使用同一目录。
 - 缺日期／未来仍灰，Offer保留专属渐变和冻结；隐藏院校不解析标志或身份色，丢图不影响文本，浏览器不向第三方发学校搜索或申请数据。所有图片均为固定本地PNG，不保存用户图片URL、不开放上传。
 - 新方案为严格`waiting.color='university'`，原存档不自动启用，服务端按既有color外观偏好处理，不改业务修改时间。当前版本备份保留；较旧版本可能不识别，新版导入仍整份验证、失败保留原档。
 
@@ -23,6 +24,7 @@
 - `node scripts/collect-university-branding.mjs`、`node scripts/collect-branding-files.mjs`仅开发采集公开元数据；后者可续跑已保存批次。
 - `node scripts/download-university-branding.mjs`下载并离线转位图；`node scripts/review-university-branding.mjs`生成独立截图联系表，必须实际检查后更新review。勿自动把每个Wikidata claim当作批准。
 - `node scripts/generate-university-branding.mjs`校验ID／许可／路径／PNG魔数／尺寸／SHA、拒用及多余图片，输出轻量catalog与署名文件。新增或替换后同步覆盖数、说明、测试与五语言；不要改原用户素材或实时调用生产写接口。
+- `node scripts/adopt-user-branding.mjs --accept-reviewed`只接入用户在`Schools/`明确提供的素材：离线解码／裁边／缩放为PNG，记录原文件SHA、共用组和“许可未独立核验”，不保存或提交原图。该目录不是公开资源，也不得把原图加入部署包。
 
 ## 独立特色配色
 

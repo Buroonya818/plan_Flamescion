@@ -27,23 +27,18 @@ test('recommendation states have distinct orange, purple and yellow badges and d
 })
 
 test('the optional crest theme keeps eight colors, stays below the marquee, persists without business timestamps and does not restore a hidden school', async ({ page }) => {
-  const data = createInitialData(), program = data.programs[16], unsupported = data.programs[0]
-  for (const p of [program, unsupported]) { p.stages.application.date = '2026-10-01'; p.waiting = { source: 'application' } }
+  const data = createInitialData(), program = data.programs[16]
+  program.stages.application.date = '2026-10-01'; program.waiting = { source: 'application' }
   const logoRequests: string[] = []
   page.on('request', request => { if (/\/university-logos\/.*\.png/.test(request.url())) logoRequests.push(request.url()) })
   await page.addInitScript(({ key, data }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(data)) }, { key: STORAGE_KEY, data })
   await visitAdmin(page)
   expect(logoRequests).toEqual([])
-  const card = page.getByTestId(`waiting-${program.id}`), other = page.getByTestId(`waiting-${unsupported.id}`)
-  await other.getByRole('button', { name: '卡片颜色 1', exact: true }).click()
-  let dialog = page.getByRole('dialog', { name: '卡片颜色', exact: true })
-  await expect(dialog.getByRole('radio')).toHaveCount(9)
-  await expect(dialog.getByRole('radio', { name: '校徽特色方案（实验）', exact: true })).toBeEnabled()
-  await expect(dialog).toContainText('此院校暂无可用校徽，仍可使用已核实的学校特色配色。')
-  await dialog.getByRole('button', { name: '取消', exact: true }).click()
+  const card = page.getByTestId(`waiting-${program.id}`)
   const before = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY)
   await card.getByRole('button', { name: '卡片颜色 17', exact: true }).click()
-  dialog = page.getByRole('dialog', { name: '卡片颜色', exact: true })
+  const dialog = page.getByRole('dialog', { name: '卡片颜色', exact: true })
+  await expect(dialog.getByRole('radio')).toHaveCount(9)
   await dialog.getByRole('radio', { name: '校徽特色方案（实验）', exact: true }).check()
   await dialog.getByRole('button', { name: '保存颜色', exact: true }).click(); await expect(dialog).toHaveCount(0)
   const mark = card.locator('.waiting-school-mark')

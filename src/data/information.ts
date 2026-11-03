@@ -5,7 +5,8 @@ import { ADMIN_RECOMMENDER_GUIDE, ENGLISH_SCHOOL_GUIDE, EXPENSE_GUIDE, RECOMMEND
 import { COPYRIGHT_GUIDE, LINKS_GUIDE, MOBILE_KNOWLEDGE_GUIDE, ONBOARDING_GUIDE, QUICK_GUIDE, SUPPORT_GUIDE, WAITING_COLOR_GUIDE } from './quickGuide'
 import { APPLICATION_GUIDE, NEWS_ADMIN_GUIDE, PERFORMANCE_GUIDE, RECOMMENDATION_BOARD_GUIDE, RELEASE_POPUP_GUIDE } from './release230Guide'
 import { CREST_PRIVACY_GUIDE, NEWS231_GUIDE, VISUAL_RECOMMENDATION_GUIDE } from './release231Guide'
-import { CREST240_GUIDE, NEWS240_GUIDE, SAILING_GUIDE } from './release240Guide'
+import { NEWS240_GUIDE, SAILING_GUIDE } from './release240Guide'
+import { CREST241_GUIDE, SAILING241_GUIDE } from './release241Guide'
 
 export const APP_VERSION = packageInfo.version
 export interface ReleaseNote {
@@ -17,6 +18,12 @@ export interface ReleaseNote {
 }
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  { version: '2.4.1', date: '2026-11-03', status: 'accepted', title: '校徽共用、知识库放大与地图精细度', changes: [
+    '按用户提供素材新增或替换校徽，覆盖215所院校；诺丁汉与宁波诺丁汉／马来西亚诺丁汉共用，CUHK／CUHKSZ、HKUST／HKUST GZ、CityU／CityU DG共用，其余43所仍不借用相近学校或母校图案。',
+    '知识库校名右侧校徽放大到60×40独立空间，不增加标题行、不遮挡校名；启航地图与等待卡自动使用同一准确校徽。',
+    '启航地图升级为Natural Earth 1:50m陆地（1421个多边形）与3072×1536本地地球纹理，海岸线和岛屿更清晰；仍无在线地图、定位权限或申请数据外发。',
+    '用户提供素材按“许可未独立核验”记录，不冒充开放许可；两本手册、README与五语言同步，无新增运行时依赖或技术栈。',
+  ] },
   { version: '2.4.0-pre1', date: '2026-11-03', status: 'testing', title: '逐校特色配色与启航地图', changes: [
     '校徽特色方案更名为校徽特色方案（实验），258所院校独立核实代表色并设计柔和浅底，缺少校徽仍可使用特色配色；左侧文字保持清楚，灰色起点、Offer庆祝、隐私和显式保存不变。',
     '继续从第三方公开来源补充15张已审校徽／校标，现支持191所；知识库校徽移到大学名右侧独立空白处，不遮文字或增加标题行高，其余67所不借用相近学校或母校图案。',
@@ -249,9 +256,10 @@ export const ADMIN_GUIDE = [
     CURRENCY_GUIDE,
     ...PREPARATION_GUIDE,
     WAITING_COLOR_GUIDE,
-    CREST240_GUIDE,
+    CREST241_GUIDE,
     CREST_PRIVACY_GUIDE,
     ...SAILING_GUIDE,
+    SAILING241_GUIDE,
     '准备清单和考试在对应窗口统一保存，取消不修改；失败保留草稿。清空7环节和6项全局任务不会清除前期材料／成绩，需在对应记录中明确编辑或删除；完整备份包含准备记录。',
   ] },
   { id: 'announcements', title: '网站公告与再次提醒', paragraphs: [

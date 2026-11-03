@@ -18,7 +18,7 @@ def download(url, name):
     if '--reuse' in sys.argv and (CACHE / name).is_file():
         data = (CACHE / name).read_bytes()
     else:
-        request = urllib.request.Request(url, headers={'User-Agent': 'PlanFlamescion/2.4.0 public geography reference'})
+        request = urllib.request.Request(url, headers={'User-Agent': 'PlanFlamescion/2.4.1 public geography reference'})
         with urllib.request.urlopen(request, timeout=90) as response:
             data = response.read(40 * 1024 * 1024)
     if len(data) >= 40 * 1024 * 1024:
@@ -70,8 +70,8 @@ used = {r[2] for r in records}
 output = {'version': 1, 'source': 'https://www.geonames.org/', 'license': 'CC BY 4.0', 'regions': {k: v for k, v in sorted(regions.items()) if k in used}, 'cities': sorted(records, key=lambda r: (r[2], r[1], r[0]))}
 (ROOT / 'src/data/sailingCities.json').write_text(json.dumps(output, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
 
-land_url = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson'
-land = json.loads(download(land_url, 'land.geojson'))
+land_url = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson'
+land = json.loads(download(land_url, 'land-50m.geojson'))
 polygons = []
 for feature in land['features']:
     geometry = feature['geometry']

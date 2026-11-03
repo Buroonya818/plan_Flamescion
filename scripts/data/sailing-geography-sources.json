@@ -16,9 +16,9 @@
       "bytes": 5725078
     },
     {
-      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson",
-      "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
-      "bytes": 138160
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson",
+      "sha256": "e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b",
+      "bytes": 1636166
     }
   ],
   "cities": 27063,
@@ -39,8 +39,8 @@
     "US": 7557
   },
   "land": {
-    "polygons": 127,
-    "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson",
+    "polygons": 1421,
+    "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson",
     "license": "Public domain",
     "terms": "https://www.naturalearthdata.com/about/terms-of-use/"
   },

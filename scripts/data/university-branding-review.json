@@ -2,11 +2,7 @@
   "reviewedAt": "2026-11-03",
   "policy": "Existing catalog identities only. A Wikidata claim is a candidate, not approval. Reject branch, athletics, student-publication and unofficial substitutions; preserve original artwork and source licensing. Final raster contact-sheet inspection remains required.",
   "excluded": {
-    "aus-universityofnewsouthwalesunswsydney": "The candidate identifies UNSW Canberra, not the catalog's UNSW Sydney identity.",
-    "gbr-ucl": "The candidate description explicitly calls this an unofficial coat of arms; do not present it as an official university mark.",
-    "usa-purdueuniversity": "The candidate is labeled as the university system; no reviewed campus-specific substitution.",
     "usa-rutgersthestateuniversityofnewjerseynewbrunswick": "The candidate identifies the Scarlet Knights athletics team, not the university mark.",
-    "gbr-universityofedinburgh": "Visual review: this is a photograph of a carved crest, not a clean standalone mark suitable for the requested watermark.",
     "swe-kthroyalinstituteoftechnology": "Visual review: the source is an exterior sign/landscape photograph, not standalone artwork."
   },
   "preferred": {
@@ -51,7 +47,224 @@
   "retiredExclusions": {
     "gbr-universityofexeter": "Exeposé is the student newspaper, not the university's mark.",
     "nzl-universityofotago": "Visual review: building/sign photograph rather than clean standalone artwork.",
-    "swe-chalmersuniversityoftechnology": "Visual review: the source is a facade photograph with a large brick background."
+    "swe-chalmersuniversityoftechnology": "Visual review: the source is a facade photograph with a large brick background.",
+    "gbr-ucl": {
+      "supersededAt": "2026-11-03",
+      "supersededBy": "Owner-supplied reviewed identity mark",
+      "reason": "The candidate description explicitly calls this an unofficial coat of arms; do not present it as an official university mark."
+    },
+    "gbr-universityofedinburgh": {
+      "supersededAt": "2026-11-03",
+      "supersededBy": "Owner-supplied reviewed identity mark",
+      "reason": "Visual review: this is a photograph of a carved crest, not a clean standalone mark suitable for the requested watermark."
+    },
+    "usa-purdueuniversity": {
+      "supersededAt": "2026-11-03",
+      "supersededBy": "Owner-supplied reviewed identity mark",
+      "reason": "The candidate is labeled as the university system; no reviewed campus-specific substitution."
+    },
+    "aus-universityofnewsouthwalesunswsydney": {
+      "supersededAt": "2026-11-03",
+      "supersededBy": "Owner-supplied reviewed identity mark",
+      "reason": "The candidate identifies UNSW Canberra, not the catalog's UNSW Sydney identity."
+    }
   },
-  "additionalReview": "university-branding-additional-review.json"
+  "additionalReview": "university-branding-additional-review.json",
+  "replaced": {
+    "gbr-universityofnottingham": {
+      "previousSource": "https://commons.wikimedia.org/wiki/File:Shield_of_the_University_of_Nottingham.svg",
+      "previousSha256": "5f6e9b473c5e45e8af5197f3c153d3c9237088563fd49449b985d727838cff4b",
+      "replacedAt": "2026-11-03",
+      "reason": "Owner-supplied current mark explicitly requested as replacement."
+    },
+    "gbr-universityofedinburgh": {
+      "previousSource": "https://commons.wikimedia.org/wiki/File:University_of_Edinburgh_coat_of_arms.JPG",
+      "previousSha256": "5366523225a656269014e4c9f6d752b55c80127bc6f5b6aec78b69fde0733573",
+      "replacedAt": "2026-11-03",
+      "reason": "Owner-supplied current mark explicitly requested as replacement."
+    }
+  },
+  "userProvided": {
+    "reviewedAt": "2026-11-03",
+    "policy": "Owner-supplied institutional artwork, identity reviewed; licensing not independently verified. Raster derivatives only; source files are not committed.",
+    "groups": {
+      "hkg-chineseuniversityofhongkongcuhk": {
+        "file": "CUHK.svg",
+        "group": "CUHK / CUHKSZ",
+        "sharedWith": [
+          "cuhk-shenzhen"
+        ],
+        "originalSha256": "2a301c2c16053006f753737e4e41038deda4f357db522f47c39481c4de648bf8"
+      },
+      "cuhk-shenzhen": {
+        "file": "CUHK.svg",
+        "group": "CUHK / CUHKSZ",
+        "sharedWith": [
+          "hkg-chineseuniversityofhongkongcuhk"
+        ],
+        "originalSha256": "2a301c2c16053006f753737e4e41038deda4f357db522f47c39481c4de648bf8"
+      },
+      "duke-kunshan": {
+        "file": "DKU.png",
+        "group": "Duke Kunshan University",
+        "sharedWith": [],
+        "originalSha256": "b7a283c1e862e499978d96b76b77dc255f65f78cba2a942e4c0aaad8ff729008"
+      },
+      "hkbu": {
+        "file": "HKBU.webp",
+        "group": "Hong Kong Baptist University",
+        "sharedWith": [],
+        "originalSha256": "74f892d32a6e24051762fb680309da660b0f06ebc27bb6679478caa557b68ee6"
+      },
+      "hkg-universityofhongkong": {
+        "file": "HKU.webp",
+        "group": "University of Hong Kong",
+        "sharedWith": [],
+        "originalSha256": "c678311ee6632d811ce5241fa4f2e838e71871b0d33b8936f9c3d222566b4ccc"
+      },
+      "hkg-hongkonguniversityofscienceandtechnology": {
+        "file": "HKUST.webp",
+        "group": "HKUST / HKUST(GZ)",
+        "sharedWith": [
+          "hkust-guangzhou"
+        ],
+        "originalSha256": "0ba35c181b537daf02b56227b0e23c6e262075b9baafbea72e45dbbee154243c"
+      },
+      "hkust-guangzhou": {
+        "file": "HKUST.webp",
+        "group": "HKUST / HKUST(GZ)",
+        "sharedWith": [
+          "hkg-hongkonguniversityofscienceandtechnology"
+        ],
+        "originalSha256": "0ba35c181b537daf02b56227b0e23c6e262075b9baafbea72e45dbbee154243c"
+      },
+      "sgp-nanyangtechnologicaluniversitysingaporentusingapore": {
+        "file": "NTU.png",
+        "group": "Nanyang Technological University",
+        "sharedWith": [],
+        "originalSha256": "45535780334a04c2384d82468ab49c2c8f6d5a77f717246dc42f0c6ff6451503"
+      },
+      "sgp-nationaluniversityofsingaporenus": {
+        "file": "NUS.png",
+        "group": "National University of Singapore",
+        "sharedWith": [],
+        "originalSha256": "0d07b9d91b8d0cdd3515464c20e8295c3d2af7ea1760139b03eb6ff6e55e10cb"
+      },
+      "nyu-shanghai": {
+        "file": "NYU Shanghai.webp",
+        "group": "NYU Shanghai",
+        "sharedWith": [],
+        "originalSha256": "72ffaad830adf4f13a10994096b7c6330ddecacf6e1169a4e87b1af2bd2d7060"
+      },
+      "nyu-abudhabi": {
+        "file": "NYUAB.png",
+        "group": "NYU Abu Dhabi",
+        "sharedWith": [],
+        "originalSha256": "22ec9e0ae1222c855ed75ed9c636a07d8bc372f4b9fec1aa271194cb7416b7f4"
+      },
+      "gbr-universityofnottingham": {
+        "file": "Nottingham.png",
+        "group": "Nottingham / Ningbo / Malaysia",
+        "sharedWith": [
+          "nottingham-ningbo",
+          "nottingham-malaysia"
+        ],
+        "originalSha256": "d670ece2cfe03fd8903bf4e45569d09069917b2e91a0fbca9f57555fef743d1c"
+      },
+      "nottingham-ningbo": {
+        "file": "Nottingham.png",
+        "group": "Nottingham / Ningbo / Malaysia",
+        "sharedWith": [
+          "gbr-universityofnottingham",
+          "nottingham-malaysia"
+        ],
+        "originalSha256": "d670ece2cfe03fd8903bf4e45569d09069917b2e91a0fbca9f57555fef743d1c"
+      },
+      "nottingham-malaysia": {
+        "file": "Nottingham.png",
+        "group": "Nottingham / Ningbo / Malaysia",
+        "sharedWith": [
+          "gbr-universityofnottingham",
+          "nottingham-ningbo"
+        ],
+        "originalSha256": "d670ece2cfe03fd8903bf4e45569d09069917b2e91a0fbca9f57555fef743d1c"
+      },
+      "can-universityoftoronto": {
+        "file": "U of T.webp",
+        "group": "University of Toronto",
+        "sharedWith": [],
+        "originalSha256": "dd0d816134d37f7c760249edfb1b1f44ea43913c02eb8c21d3ef4b9170439714"
+      },
+      "gbr-ucl": {
+        "file": "UCL.svg",
+        "group": "University College London",
+        "sharedWith": [],
+        "originalSha256": "eb4e7b0044f5fa30e7d1cfb3bc1301c6f68103c1b79a916eb0d2ca9d97ec85d8"
+      },
+      "aus-universityofnewsouthwalesunswsydney": {
+        "file": "UNSW.png",
+        "group": "UNSW Sydney",
+        "sharedWith": [],
+        "originalSha256": "a3cf1dd748bf49a2897aed27a11d18fd490aa141700826845f02d580a884c7cb"
+      },
+      "aus-universityoftechnologysydneyuts": {
+        "file": "UTS.webp",
+        "group": "University of Technology Sydney",
+        "sharedWith": [],
+        "originalSha256": "9b861c4704290bb97cb825074fd90f490175d83683f0258e4a3eb866ce626d6b"
+      },
+      "gbr-universityofedinburgh": {
+        "file": "University_of_Edinburgh.svg",
+        "group": "University of Edinburgh",
+        "sharedWith": [],
+        "originalSha256": "4e536d77423e4f3642997371a8031542d2b94bb65c0577f381381c24054be9f6"
+      },
+      "xjtlu": {
+        "file": "XJTLU.webp",
+        "group": "Xi'an Jiaotong-Liverpool University",
+        "sharedWith": [],
+        "originalSha256": "9d7dea3edc10489be49946a4417017a2d3da3724a3142a882ce2508e0ae07edf"
+      },
+      "hkg-cityuniversityofhongkongcityuhk": {
+        "file": "cityU.webp",
+        "group": "CityU / CityU(DG)",
+        "sharedWith": [
+          "cityu-dongguan"
+        ],
+        "originalSha256": "b77a7cb97a9908effe5b0522d8f20c94baafba10480fa9decee5149b916d45e8"
+      },
+      "cityu-dongguan": {
+        "file": "cityU.webp",
+        "group": "CityU / CityU(DG)",
+        "sharedWith": [
+          "hkg-cityuniversityofhongkongcityuhk"
+        ],
+        "originalSha256": "b77a7cb97a9908effe5b0522d8f20c94baafba10480fa9decee5149b916d45e8"
+      },
+      "hkg-hongkongpolytechnicuniversity": {
+        "file": "polyU.webp",
+        "group": "Hong Kong Polytechnic University",
+        "sharedWith": [],
+        "originalSha256": "1cf788c410cbfec515f498d76e111ef63f48a71ec5d3681fb6919dd86a3dedfe"
+      },
+      "usa-purdueuniversity": {
+        "file": "purdue.webp",
+        "group": "Purdue University",
+        "sharedWith": [],
+        "originalSha256": "df0a4bab14cccae86c2db90c0f38cbe510744a884e25c95cdc0794f6152e95e4"
+      },
+      "aus-universityofsydney": {
+        "file": "usyd.svg",
+        "group": "University of Sydney",
+        "sharedWith": [],
+        "originalSha256": "88183bedaffd6d4f5c594e421578830b47518818c13968dd2d562607e8fb1f80"
+      }
+    },
+    "ignored": [
+      {
+        "file": "hku.svg.webp",
+        "reason": "Duplicate horizontal HKU lockup; the full HKU crest HKU.webp is selected for the compact mark slot."
+      }
+    ]
+  }
 }

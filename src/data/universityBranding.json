@@ -539,6 +539,14 @@
       "background": "#fbf4ed"
     },
     {
+      "id": "gbr-universityofedinburgh",
+      "path": "/university-logos/gbr-universityofedinburgh.png",
+      "width": 191,
+      "height": 192,
+      "accent": "#f03048",
+      "background": "#feeaed"
+    },
+    {
       "id": "gbr-universityofmanchester",
       "path": "/university-logos/gbr-universityofmanchester.png",
       "width": 192,
@@ -613,10 +621,10 @@
     {
       "id": "gbr-universityofnottingham",
       "path": "/university-logos/gbr-universityofnottingham.png",
-      "width": 158,
-      "height": 192,
-      "accent": "#d80018",
-      "background": "#fbe6e8"
+      "width": 192,
+      "height": 75,
+      "accent": "#183030",
+      "background": "#e8eaea"
     },
     {
       "id": "gbr-universityofoxford",
@@ -1529,6 +1537,190 @@
       "height": 192,
       "accent": "#181848",
       "background": "#e8e8ed"
+    },
+    {
+      "id": "hkg-chineseuniversityofhongkongcuhk",
+      "path": "/university-logos/hkg-chineseuniversityofhongkongcuhk.png",
+      "width": 192,
+      "height": 129,
+      "accent": "#d8a830",
+      "background": "#fbf6ea"
+    },
+    {
+      "id": "cuhk-shenzhen",
+      "path": "/university-logos/cuhk-shenzhen.png",
+      "width": 192,
+      "height": 129,
+      "accent": "#d8a830",
+      "background": "#fbf6ea"
+    },
+    {
+      "id": "duke-kunshan",
+      "path": "/university-logos/duke-kunshan.png",
+      "width": 192,
+      "height": 61,
+      "accent": "#004878",
+      "background": "#e6edf2"
+    },
+    {
+      "id": "hkbu",
+      "path": "/university-logos/hkbu.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#004890",
+      "background": "#e6edf4"
+    },
+    {
+      "id": "hkg-universityofhongkong",
+      "path": "/university-logos/hkg-universityofhongkong.png",
+      "width": 171,
+      "height": 192,
+      "accent": "#f04818",
+      "background": "#feede8"
+    },
+    {
+      "id": "hkg-hongkonguniversityofscienceandtechnology",
+      "path": "/university-logos/hkg-hongkonguniversityofscienceandtechnology.png",
+      "width": 125,
+      "height": 192,
+      "accent": "#003078",
+      "background": "#e6eaf2"
+    },
+    {
+      "id": "hkust-guangzhou",
+      "path": "/university-logos/hkust-guangzhou.png",
+      "width": 125,
+      "height": 192,
+      "accent": "#003078",
+      "background": "#e6eaf2"
+    },
+    {
+      "id": "sgp-nanyangtechnologicaluniversitysingaporentusingapore",
+      "path": "/university-logos/sgp-nanyangtechnologicaluniversitysingaporentusingapore.png",
+      "width": 192,
+      "height": 69,
+      "accent": "#d81848",
+      "background": "#fbe8ed"
+    },
+    {
+      "id": "sgp-nationaluniversityofsingaporenus",
+      "path": "/university-logos/sgp-nationaluniversityofsingaporenus.png",
+      "width": 192,
+      "height": 88,
+      "accent": "#004878",
+      "background": "#e6edf2"
+    },
+    {
+      "id": "nyu-shanghai",
+      "path": "/university-logos/nyu-shanghai.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#601890",
+      "background": "#efe8f4"
+    },
+    {
+      "id": "nyu-abudhabi",
+      "path": "/university-logos/nyu-abudhabi.png",
+      "width": 160,
+      "height": 192,
+      "accent": "#600090",
+      "background": "#efe6f4"
+    },
+    {
+      "id": "nottingham-ningbo",
+      "path": "/university-logos/nottingham-ningbo.png",
+      "width": 192,
+      "height": 75,
+      "accent": "#183030",
+      "background": "#e8eaea"
+    },
+    {
+      "id": "nottingham-malaysia",
+      "path": "/university-logos/nottingham-malaysia.png",
+      "width": 192,
+      "height": 75,
+      "accent": "#183030",
+      "background": "#e8eaea"
+    },
+    {
+      "id": "can-universityoftoronto",
+      "path": "/university-logos/can-universityoftoronto.png",
+      "width": 85,
+      "height": 192,
+      "accent": "#003060",
+      "background": "#e6eaef"
+    },
+    {
+      "id": "gbr-ucl",
+      "path": "/university-logos/gbr-ucl.png",
+      "width": 192,
+      "height": 54,
+      "accent": "#9030ff",
+      "background": "#f4eaff"
+    },
+    {
+      "id": "aus-universityofnewsouthwalesunswsydney",
+      "path": "/university-logos/aus-universityofnewsouthwalesunswsydney.png",
+      "width": 121,
+      "height": 192,
+      "accent": "#d84818",
+      "background": "#fbede8"
+    },
+    {
+      "id": "aus-universityoftechnologysydneyuts",
+      "path": "/university-logos/aus-universityoftechnologysydneyuts.png",
+      "width": 119,
+      "height": 192,
+      "accent": "#475569",
+      "background": "#edeef0"
+    },
+    {
+      "id": "xjtlu",
+      "path": "/university-logos/xjtlu.png",
+      "width": 192,
+      "height": 35,
+      "accent": "#000048",
+      "background": "#e6e6ed"
+    },
+    {
+      "id": "hkg-cityuniversityofhongkongcityuhk",
+      "path": "/university-logos/hkg-cityuniversityofhongkongcityuhk.png",
+      "width": 192,
+      "height": 108,
+      "accent": "#c01848",
+      "background": "#f9e8ed"
+    },
+    {
+      "id": "cityu-dongguan",
+      "path": "/university-logos/cityu-dongguan.png",
+      "width": 192,
+      "height": 108,
+      "accent": "#c01848",
+      "background": "#f9e8ed"
+    },
+    {
+      "id": "hkg-hongkongpolytechnicuniversity",
+      "path": "/university-logos/hkg-hongkongpolytechnicuniversity.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#901830",
+      "background": "#f4e8ea"
+    },
+    {
+      "id": "usa-purdueuniversity",
+      "path": "/university-logos/usa-purdueuniversity.png",
+      "width": 192,
+      "height": 34,
+      "accent": "#d8c090",
+      "background": "#fbf9f4"
+    },
+    {
+      "id": "aus-universityofsydney",
+      "path": "/university-logos/aus-universityofsydney.png",
+      "width": 192,
+      "height": 66,
+      "accent": "#475569",
+      "background": "#edeef0"
     }
   ]
 }

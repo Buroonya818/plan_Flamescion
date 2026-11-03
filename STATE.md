@@ -2,6 +2,33 @@
 
 更新时间：2026-11-03。
 
+## Phase31 / 2.4.1（开发中，优先于以下历史阶段）
+
+- 当前授权：用户新增三项2.4.1更新（Schools素材校徽及共用关系、知识库校徽放大、地图精细度），允许在test开发、隔离验证后直接push main并上公网；无子agent授权，原账号、密码、隐私、业务、计费与用户素材保持。
+- 本次续接已重新实读PLAN／STATE全文及AGENT／AGENT_LIMITS；Git仍test，HEAD与origin/test同步，本轮修改未提交（release240.test→release241.test的重命名已部分暂存）。原Pets、root QQ图和`Schools/`保持，不纳入提交。
+- 目标共享：Nottingham／Ningbo／Malaysia共用；CUHK／CUHKSZ、HKUST／HKUST GZ、CityU／CityU DG共用。用户提供素材不等于独立免费许可，来源记录必须如实标注“用户提供／未独立核验”，不得伪造Commons许可或把用户素材纳入代码许可。
+- 已实际逐图查看21份Schools图像；选择20文件对应25个目标ID（24新增＋Nottingham替换），HKU采用完整盾徽，不采用重复横版。已执行adopt-user-branding --accept-reviewed和generate-university-branding，现215校支持／43缺图，其中25份用户提供、190份Commons，215PNG总3,643,750bytes。共用组独立路径而字节相同；生成联系表已实看。原图不提交，逐图原SHA和未核验许可如实记录。
+- 地图已生成Natural Earth 1:50m陆地1421多边形／1,024,665bytes，原27063城市／270地区不变；renderer现3072×1536纹理、128×96细分。知识库校徽现60×40显示区／68px右预留；`.has-mark`的40px min-height仍需结合“不增标题行高”要求复核，不把测试通过等同人工视觉完成。
+- 版本package／lock／APP_VERSION现2.4.1；release241Guide、两手册、phase31译文已接入，release241.test已重写；README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY与品牌／地图来源文档已写候选状态。RELEASE_NOTES accepted是候选版本类别，不是已完成验收或发布证据。verify-live与check-release240-assets已改215／2.4.1断言，线上尚未执行新版检查。
+- 上一轮实际验证：typecheck通过；完整37文件345/345单测通过；phase29＋30＋31＋information＋manual-stage共19/19定向浏览器通过；build和check-release240-assets通过，21JS／CSS、215PNG与dist一致。该build入口index-BbrJ6K4e.js660,600bytes／gzip191,210，CSS index-Brhm6kBh.css74,911bytes；后续若改应用须重新构建。
+- 尚未完成：检查adopt脚本旧拒用字符串展开问题及可重跑安全；补全部共用组／三显示面／Nottingham替换和地图细节专测；恢复真正缺徽但有配色的有效v2 fixture覆盖；实际查看新五语言320px截图并核对标题行高；完整local／cloud／accounts三套浏览器、四preview／跨重启、Function／launcher／Excel／audit／最终扫描均未跑。
+- 下一步第一动作：核查adopt-user-branding、phase29／30／31测试与标题CSS，修复真实问题并补缺图v2 fixture；定向验证后冻结应用做完整gates，最后明确暂存排除Schools／原Pets／root QQ及产物→test→main→现有公网只读核验→发布记录同步。正式站仍2.4.0-pre1应用60c46f9／Production6ae997a4350d9af90342bd99；无活跃后台／子agent／外部阻塞，无本轮push或部署。
+- **续接小步已完成**：adopt脚本现在同源同SHA重跑不改首次时间／Nottingham旧来源，整批验证后才写PNG；已实际重跑25项，215PNG／总字节不变。旧retiredExclusions字符键已无损还原reason。新增phase31单测2项覆盖共用字节而身份／位置／主题分离、Nottingham替换和许可历史，连phase29／sailingData／release241共12/12定向通过。
+- 标题修复：移除40px min-height，60×40徽跨标题及英文名右侧的68px独立槽，英文行也留右空；强化浏览器比较有／无has-mark时实际单行高度与不遮字。新增phase31浏览器覆盖9校全部共享组的三处实际资源、有效v2 Villanova缺徽配色／显式保存／刷新与隐私。
+- **最后build／typecheck／两Function隔离／资源一致性已过**：index-BR-JqF0y.js660,600bytes／gzip191,207／SHA ca3a8f1af0516649e228338773ca01de8a6d154b82f19cbfca5b6faf4644a9fc；CSS index-D3y5Vnbw.css74,934／gzip16,530／SHA df78080719ade3e67b41e3aa0268e111137043b4b9cc8256d683fd19126e8b71。SailingGlobe约1.051MB／gzip366KB，SailingMap约1.685MB／gzip646KB（地理精细度确实增加体积，不称轻量）。launcher13／uv离线Excel22／生产audit0通过，diff检查通过。
+- 上述完整unit后台已结束：**38文件347/347通过**。phase30＋31实际8项首轮6过／2失败：五语言地图测试总30秒在德语末轮耗尽；9校密集点位中HKUST GZ虽点击定位仍被碰撞规则隐藏。未放宽超时或可见断言。已实看新知识库德语320截图（标题单行、60×40右徽无遮挡）与高精地图desktop；定位失败截图证明真实标记排序问题。
+- 最新源码修复：SailingGlobe复用仅静态地形的CPU画布，每个renderer仍独立释放GPU纹理；每个ring独立闭合，聚焦学校的标记优先避让，不再被前几个邻近点遮掉。旧BR-JqF0y build不再最终，须重新构建与全量验证。
+- 当前唯一后台：**`sh_1a163d74d001Y3yxkqZZkrhN4d`**独立复跑phase30＋31全8项，等待自动通知、不轮询，不改被测源码／不并行其它浏览器。通过后看共享地图／德语320截图、重新build＋unit／Function→完整146 local＋15 cloud＋26 accounts（187浏览器）与四preview串行。launcher13／Excel22／audit0已过；41候选文本＋21dist初扫0高置信命中；CLI只读确认原生产6ae997／60c46f9 ready、main／allowed=[main]和每日cron保持，学校／排名／258色／城市／位置／原22种子与HEAD逐字一致。尚未暂存本轮最终文件、commit／push／部署，无子agent。
+- 上述8项复跑7通过／1总时限：共享9校逐个定位可见已过，缺徽v2／单行五语布局均过。trace显示五语地图全部断言完成、清理时累计30秒耗尽，主要有数百次逐控件RPC；已将布局读取批量化，保留每控件边界并新增非零尺寸检查，不加超时／重试。原失败项独立复跑**1/1通过**，全8项已分别复过，完整回归仍待。已实际看共享9校地图和德语320地图截图，图案／完整球体／按钮／来源正常。
+- **最新最终候选重新build／typecheck、347/347完整unit和两Function隔离再次全过**：JS index-Db5LjZpL.js660,600bytes／gzip191,212／SHA 100ba95858b87f10616ed8b8cfe78f617ffc300d9c6728dce88eaaa50fb80ba0；CSS仍index-D3y5Vnbw.css74,934bytes／SHA df78080719ade3e67b41e3aa0268e111137043b4b9cc8256d683fd19126e8b71；21JS／CSS与215PNG静态一致性通过。应用源码自此冻结，只修真实回归失败。下一动作启动完整三浏览器187项→四preview串行，任何失败即停；未提交／push／部署。
+- **当前唯一后台`sh_1a1691a900010U3O0y2muHcHmg`**：cloud15→accounts26→local146→preview→pets-preview→accounts-preview跨服务／浏览器重启→cloud-proxy，全部串行、任一失败即停。等待自动完成通知，禁止轮询或并行其它浏览器；运行期不改应用／测试。此任务结束前不得标完整验收完成或推main。下一步收实际结果，若全过则只读旧生产基线／明确暂存41文本＋25PNG（以Git实数为准，排除原Schools／Pets／root QQ及产物）／索引最终扫描→正常test push→确认旧生产不变→main快进push→原站ready／commit／cron核验→verify-live --match-dist及两模型只读检查→文档收尾。若失败先读具体trace／截图，不放宽断言。无子agent、外部阻塞或额外授权需求。
+- 上述流水线已结束：**cloud15/15、accounts26/26通过；local145/146**，唯一phase28旧五语测试在异步en字典未完时仍读取繁体进度，截图随后已英文，非缺译；新增phase30／31及其它145项均过。四preview因任一失败即停尚未执行。只改e2e/phase28加入既有语言控件enabled和html.lang完成检查，不改应用／字典／超时或断言；该失败项定向**1/1复跑通过**。最终dist仍Db5LjZpL／D3y5Vnbw，应用自上次build未变；下一步独立完整local146再跑→四preview，其余gates已通过不重复。当前无后台／子agent，尚未提交／push／部署。
+- 当前唯一后台已启动 **`sh_1a186dee8001ojMWLhexZRrSJL`**：local146→preview→pets-preview→accounts-preview→cloud-proxy串行，任一失败即停，等待自动通知不轮询。期间仅可只读审查／更新状态文档，不改被测应用或并行浏览器。结束后按上条发布流程续接，不重复cloud／accounts已通过部分。无外部阻塞／子agent，未commit／push／部署。
+- 上述第二轮完整local已结束：145/146，phase28修正通过；唯一phase30知识库10组（2宽×5语言）累计30秒，在最后德语320搜索前耗尽，trace此前各步均无断言失败，未见应用故障。将该测试按1440／320拆为两个独立用例，每个仍保留全部五语言、不遮字／行高／无has-mark基线／图片尺寸／不写档／不横溢断言，未加超时／重试。当前local147，最终总188（cloud15＋accounts26均已过且应用未变）。四preview尚未跑；下一动作先四preview串行，再独立完整local147；最后正常发布。最终dist和347unit／Function等证据未变，无后台／子agent，未push／部署。
+- **当前唯一活跃后台`sh_1a19a91c40011Pu6Gs1NC10kXr`**：preview→pets-preview→accounts-preview→cloud-proxy→完整local147，任一失败即停；等待自动完成通知，不轮询／不并行浏览器／不改被测源码。后台完成前不标验收完成。下一步接实际结果，成功后旧生产只读基线、明确暂存本轮文件（需加e2e/phase28，Git实数为准）／最终扫描→test→main→既有Netlify部署与全21JS/CSS／215PNG／版本手册／账号保护／两模型只读核验→7份左右发布记录[skip netlify]收尾并回test。无子agent或外部阻塞。
+- **最终隔离验收全部完成**：上述后台自动成功结束，四preview／pets／accounts跨服务浏览器重启／proxy全过，完整local**147/147**；连此前cloud15＋accounts26共**188浏览器**，347unit／build／typecheck／两Function隔离／launcher13／uv Excel22／audit0均过。应用自Db5LjZpL最终构建后未改。生产2.4.0-pre1 `verify-live --pets`基线刚完整通过，原JS／CSS SHA不变，账号保护、两模型及中德320px正常，页面错误0／写入0。Git fetch／diff检查通过。
+- 当前正在明确暂存本轮应用与候选记录（排除Schools、原Pets、root QQ及产物）、索引和dist最终扫描；随后正常commit／push test→CLI核旧生产未变→main快进push→原站ready／本commit／cron核验→verify-live --match-dist --pets→发布记录[skip netlify]同步并回test。尚未commit／push／部署，无后台／子agent／阻塞。
+
 ## Phase30 / 2.4.0-pre1（已发布并核验）
 
 - **最终候选隔离验收完成（2026-11-03，v2.4.0-pre1）**：345/345单测（37文件）、本地143／cloud15／accounts26共**184浏览器**、两Function独立隔离、launcher13、uv离线Excel22、生产依赖audit0漏洞、最终build、preview／pets／accounts跨重启／cloud-proxy四套预览与静态检查全部通过。最终Windows dist入口JS `index-vhP6F8D6.js`655,077bytes／gzip190,047／SHA `210852884dd879b3b3d576aebd844591336d4f0ca2be27fcc556105d158f5ec6`，CSS `index-BywOV4da.css`74,866／gzip16,522／SHA `df1bf98929851f4ec5d0435b9dd90ef1bff7c5d26960c1eea97ef87bbf993de9`；191PNG public=dist逐图一致，258主题、地图chunk、TPE／ID／IN旗及三份署名在dist。地图lazy约1.685MB／gzip646KB，不称轻量。

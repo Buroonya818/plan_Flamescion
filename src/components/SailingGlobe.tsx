@@ -10,6 +10,34 @@ import { UniversityMark } from './UniversityMark'
 
 interface GlobeProps { origin: GeoPoint; routes: readonly SailingRoute[]; color: string; animate: boolean; focus: GeoPoint | null }
 
+// Coastlines contain no user data. Reuse the CPU canvas across reopened maps;
+// each renderer still owns and disposes its own GPU texture.
+let landCanvas: HTMLCanvasElement | null = null
+function localLandCanvas() {
+  if (landCanvas) return landCanvas
+  const canvas = document.createElement('canvas'); canvas.width = 3072; canvas.height = 1536
+  const context = canvas.getContext('2d')
+  if (!context) return null
+  context.fillStyle = '#dcebf8'; context.fillRect(0, 0, 3072, 1536)
+  context.fillStyle = '#d4e7da'; context.strokeStyle = '#9fbcae'; context.lineWidth = 1.4
+  for (const polygon of land) {
+    context.beginPath()
+    for (const ring of polygon) {
+      ring.forEach(([longitude, latitude], index) => {
+        const x = (longitude + 180) / 360 * 3072, y = (90 - latitude) / 180 * 1536
+        if (index === 0) context.moveTo(x, y); else context.lineTo(x, y)
+      })
+      context.closePath()
+    }
+    context.fill('evenodd'); context.stroke()
+  }
+  context.strokeStyle = '#9fb6ce55'; context.lineWidth = .8
+  for (let x = 0; x < 3072; x += 3072 / 24) { context.beginPath(); context.moveTo(x, 0); context.lineTo(x, 1536); context.stroke() }
+  for (let y = 0; y < 1536; y += 1536 / 12) { context.beginPath(); context.moveTo(0, y); context.lineTo(3072, y); context.stroke() }
+  landCanvas = canvas
+  return canvas
+}
+
 /** Entirely local 3D globe: no tile servers, online geocoding, external textures or telemetry. */
 export function SailingGlobe({ origin, routes, color, animate, focus }: GlobeProps) {
   const host = useRef<HTMLDivElement>(null), labels = useRef(new Map<string, HTMLButtonElement>())
@@ -30,24 +58,10 @@ export function SailingGlobe({ origin, routes, color, animate, focus }: GlobePro
     const geometries = new Set<THREE.BufferGeometry>(), materials = new Set<THREE.Material>(), textures = new Set<THREE.Texture>()
     const geometry = <T extends THREE.BufferGeometry>(item: T): T => { geometries.add(item); return item }
     const material = <T extends THREE.Material>(item: T): T => { materials.add(item); return item }
-    const textureCanvas = document.createElement('canvas'); textureCanvas.width = 2048; textureCanvas.height = 1024
-    const context = textureCanvas.getContext('2d')
-    if (!context) { controls.dispose(); renderer.dispose(); renderer.domElement.remove(); setFailed(true); return }
-    context.fillStyle = '#dcebf8'; context.fillRect(0, 0, 2048, 1024)
-    context.fillStyle = '#d4e7da'; context.strokeStyle = '#9fbcae'; context.lineWidth = 1.1
-    for (const polygon of land) {
-      context.beginPath()
-      for (const ring of polygon) ring.forEach(([longitude, latitude], index) => {
-        const x = (longitude + 180) / 360 * 2048, y = (90 - latitude) / 180 * 1024
-        if (index === 0) context.moveTo(x, y); else context.lineTo(x, y)
-      })
-      context.closePath(); context.fill('evenodd'); context.stroke()
-    }
-    context.strokeStyle = '#9fb6ce55'; context.lineWidth = .65
-    for (let x = 0; x < 2048; x += 2048 / 24) { context.beginPath(); context.moveTo(x, 0); context.lineTo(x, 1024); context.stroke() }
-    for (let y = 0; y < 1024; y += 1024 / 12) { context.beginPath(); context.moveTo(0, y); context.lineTo(2048, y); context.stroke() }
+    const textureCanvas = localLandCanvas()
+    if (!textureCanvas) { controls.dispose(); renderer.dispose(); renderer.domElement.remove(); setFailed(true); return }
     const texture = new THREE.CanvasTexture(textureCanvas); texture.colorSpace = THREE.SRGBColorSpace; textures.add(texture)
-    scene.add(new THREE.Mesh(geometry(new THREE.SphereGeometry(1, 96, 64)), material(new THREE.MeshBasicMaterial({ map: texture }))))
+    scene.add(new THREE.Mesh(geometry(new THREE.SphereGeometry(1, 128, 96)), material(new THREE.MeshBasicMaterial({ map: texture }))))
     const pointGeometry = geometry(new THREE.SphereGeometry(.009, 10, 8)), pointMaterial = material(new THREE.MeshBasicMaterial({ color }))
     const originMark = new THREE.Mesh(geometry(new THREE.SphereGeometry(.015, 14, 10)), material(new THREE.MeshBasicMaterial({ color: '#ae5b19' })))
     originMark.position.fromArray(globePoint(origin, 1.012)); scene.add(originMark)
@@ -58,14 +72,14 @@ export function SailingGlobe({ origin, routes, color, animate, focus }: GlobePro
       const line = new THREE.Mesh(tube, material(new THREE.MeshBasicMaterial({ color, transparent: true, opacity: .82 })))
       const arrow = new THREE.Mesh(cone, arrowMaterial), dot = new THREE.Mesh(pointGeometry, pointMaterial)
       dot.position.fromArray(globePoint(route.location, 1.01)); scene.add(line, arrow, dot)
-      return { id: route.id, curve, tube, arrow, point: dot.position.clone() }
+      return { id: route.id, location: route.location, curve, tube, arrow, point: dot.position.clone() }
     })
-    let frame = 0, elapsed = 0, previous = 0, disposed = false, onscreen = true, fitDistance = 4.1
+    let frame = 0, elapsed = 0, previous = 0, disposed = false, onscreen = true, fitDistance = 4.1, labelPaths = paths
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     const animated = () => animation.current && !reduce.matches
     const placeLabels = () => {
       const occupied: { x: number; y: number }[] = [], direction = camera.position.clone().normalize()
-      for (const path of paths) {
+      for (const path of labelPaths) {
         const element = labels.current.get(path.id)
         if (!element) continue
         const projected = path.point.clone().project(camera), front = path.point.clone().normalize().dot(direction) > .1
@@ -98,7 +112,11 @@ export function SailingGlobe({ origin, routes, color, animate, focus }: GlobePro
       previous = now; render(); frame = requestAnimationFrame(tick)
     }
     const wake = () => { render(); if (!frame && animated() && !document.hidden && onscreen) frame = requestAnimationFrame(tick) }
-    const focusPoint = (point: GeoPoint) => { camera.position.fromArray(globePoint(point, fitDistance)); camera.lookAt(0, 0, 0); controls.update(); wake() }
+    const focusPoint = (point: GeoPoint) => {
+      const selected = paths.find(path => path.location.latitude === point.latitude && path.location.longitude === point.longitude)
+      labelPaths = selected ? [selected, ...paths.filter(path => path !== selected)] : paths
+      camera.position.fromArray(globePoint(point, fitDistance)); camera.lookAt(0, 0, 0); controls.update(); wake()
+    }
     actions.current = {
       focus: focusPoint,
       refresh: wake,

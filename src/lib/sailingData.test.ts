@@ -20,7 +20,7 @@ describe('local sailing geographic references', () => {
       expect(svg).toContain('<svg')
       expect(svg).not.toMatch(/<script|<foreignObject|<!ENTITY|\bon\w+\s*=|\b(?:href|src)\s*=\s*["'](?:https?:|data:|\/\/)/i)
     }
-    for (const source of flagSources.records) expect(createHash('sha256').update(readFileSync(`public${source.path}`)).digest('hex')).toBe(source.sha256)
+    for (const source of flagSources.records) expect(createHash('sha256').update(readFileSync(`public${source.path}`, 'utf8').replaceAll('\r\n', '\n')).digest('hex')).toBe(source.sha256)
     expect(readFileSync('public/sailing-flags/ATTRIBUTION.md', 'utf8')).toContain('商标')
   })
   it('has unique bounded city IDs and valid country/region references, supports Chinese aliases and avoids historical Taiwan admin1 names', () => {
@@ -70,11 +70,15 @@ describe('local sailing geographic references', () => {
     expect(locations.records.find(row => row.id === 'usa-carnegiemellonuniversity')?.longitude).toBeLessThan(-70)
   })
   it('uses bounded static land geometry and retains geography licenses without external runtime services', () => {
-    expect(land).toHaveLength(127)
+    expect(land).toHaveLength(1421)
     for (const polygon of land) for (const ring of polygon) for (const point of ring) expect(validGeoPoint({ latitude: point[1], longitude: point[0] })).toBe(true)
+    const geography = JSON.parse(readFileSync('scripts/data/sailing-geography-sources.json', 'utf8'))
+    expect(geography.land.source).toContain('ne_50m_land.geojson')
+    expect(geography.land.polygons).toBe(1421)
     const attribution = readFileSync('public/sailing/ATTRIBUTION.md', 'utf8')
-    expect(attribution).toContain('Natural Earth'); expect(attribution).toContain('GeoNames'); expect(attribution).toContain('CC BY 4.0')
+    expect(attribution).toContain('Natural Earth'); expect(attribution).toContain('1:50m'); expect(attribution).toContain('GeoNames'); expect(attribution).toContain('CC BY 4.0')
     const renderer = readFileSync('src/components/SailingGlobe.tsx', 'utf8')
+    expect(renderer).toContain('3072'); expect(renderer).toContain('SphereGeometry(1, 128, 96)')
     expect(renderer).not.toMatch(/fetch\(|https?:\/\/|new\s+THREE\.TextureLoader/)
   })
 })

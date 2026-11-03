@@ -2,6 +2,8 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
+**2.4.1隔离验收通过，尚未发布**：347单测／188浏览器及四preview／跨重启、build／两Function和其它gates全部通过。新增用户提供校徽／共用关系、知识库60×40校徽与Natural Earth 1:50m地图；即将按test→main→现有Production发布，当前生产仍2.4.0-pre1，无需初始化或迁移云库。
+
 **2.4.0-pre1已发布并核验**：345单测／184浏览器、两Function隔离、四preview／跨重启及其余隔离gates全过；应用`60c46f9`正常test→main，Production `6ae997a4350d9af90342bd99` published ready／commit正确。全部21个JS／CSS、191张校徽与258主题来源逐项匹配最终dist；2.4.0-pre1弹窗／手册／账号保护／公开接口边界通过，错误0／写入0，平台确认每日`cpt-refresh`／`0 0 * * *`保持。`--pets`的20秒旧超时在冷启动公网下不足，另以120秒只读检查确认两名角色均渲染，未修改超时或将超时当通过。部署内容含独立258校配色、191已审校徽及本地启航地图，不需要环境变量、数据库初始化、定位权限或外部地图服务。出发cityId只在`flamescion.sailing.origin.v1`本机键，不迁移账号资料或云端档案。原账号／密码／隐私／业务／计费及用户素材保持。
 
 **2.3.1已发布并核验**：331单测／179浏览器、两Function隔离、四preview／校徽跨重启及其余验证全过；应用`a399e9a`正常test→main，Production `6ae8c6abb87ac50e3bf84983` published ready／commit正确。全部14个JS／CSS精确匹配本地最终dist，校徽样本／许可、match-dist／pets与隐私API只读核验通过，错误0／写入0，每日cpt-refresh计划保持。新增校徽是自托管静态PNG与逐图署名许可文件，不需要环境变量、数据库初始化或新服务。完整dist含`university-logos/`176图及ATTRIBUTION.md、轻量品牌索引和原资源；浏览器不向Wikimedia发申请数据或实时查图。严格`waiting.color='university'`兼容读取旧档，外观保存仍不改业务时间；旧版本可能不认识新枚举，不能用旧客户端覆盖新备份。院校隐藏时不恢复校徽／身份色。原账号／密码／隐私／业务／计费均保持。

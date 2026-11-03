@@ -70,6 +70,8 @@ test('partial application is below not started and persists; supporting panels s
   const before = await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)
   for (const locale of ['zh-CN', 'zh-TW', 'en', 'ja', 'de']) {
     await page.getByLabel('Language / 语言').selectOption(locale)
+    await expect(page.getByLabel('Language / 语言')).toBeEnabled()
+    await expect(page.locator('html')).toHaveAttribute('lang', locale)
     const board = page.locator('.recommendation-board'), expenses = page.locator('.expense-panel')
     await expect(board).toContainText('Professor 自填')
     if (['en', 'ja', 'de'].includes(locale)) {

@@ -12,7 +12,7 @@ test('administrator guide covers advanced features and navigation without changi
   for (const section of ADMIN_GUIDE) await expect(dialog.getByRole('heading', { name: section.title, exact: true })).toBeAttached()
   await expect(dialog).toContainText('默认未完成')
   await expect(dialog).toContainText('分支本身不隔离生产数据库')
-  for (const text of ['校徽特色方案（实验）', '258所', '191所', '省份／州／地区', '中华台北奥运旗', '仅已录取', '全部计划', 'GeoNames', '不进入申请备份']) await expect(dialog).toContainText(text)
+  for (const text of ['校徽特色方案（实验）', '258所', '215所', '1:50m', '省份／州／地区', '中华台北奥运旗', '仅已录取', '全部计划', 'GeoNames', '不进入申请备份']) await expect(dialog).toContainText(text)
   await dialog.getByRole('button', { name: '标签与进度档位配置', exact: true }).click()
   await expect(dialog.getByRole('heading', { name: '标签与进度档位配置', exact: true })).toBeInViewport()
   await page.screenshot({ path: 'test-results/phase14-guide-desktop.png' })

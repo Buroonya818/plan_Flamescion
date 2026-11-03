@@ -1,6 +1,6 @@
 # 启航地图：本地地理参考与隐私边界
 
-2.4.0-pre1已发布并核验。复用现有React／Three.js，无新增运行时依赖、在线地图服务、定位权限或账号字段。实际验收进度见STATE／ACCEPTANCE。
+2.4.1候选已提高本地地形精细度，尚待完整验收与发布；正式站仍为2.4.0-pre1。复用现有React／Three.js，无新增运行时依赖、在线地图服务、定位权限或账号字段。实际验收进度见STATE／ACCEPTANCE。
 
 ## 出发地与本机记忆
 
@@ -20,7 +20,8 @@
 ## 数据与许可
 
 - **GeoNames cities5000／admin1／admin2**：CC BY 4.0，下载／来源SHA与派生说明见`scripts/data/sailing-geography-sources.json`；并非世界全部城市或法定行政区保证。
-- **Natural Earth陆地**：公有领域，本地127个多边形，不加载在线瓦片／字体／地理编码；地图仅在本机绘制，不向第三方发送出发地、院校、录取状态或账号资料。
+- **Natural Earth陆地**：公有领域，升级为1:50m本地1421个多边形（原1:110m为127个），并提高本地地球纹理至3072×1536／球体细分至128×96；不加载在线瓦片／字体／地理编码，地图仅在本机绘制，不向第三方发送出发地、院校、录取状态或账号资料。
+- 陆地JSON为1,024,665bytes；地图和城市数据仍按需分包，不称为轻量在线地图。3072×1536 RGBA画布原像素约18MiB，只缓存无用户数据的静态地形，避免重开时反复描画；各地图的GPU纹理独立释放，球体细分仍增加渲染成本；低性能／WebGL失败仍提供路线清单。
 - **院校位置**：精确QID的Wikidata P625与逐校人工覆盖／城市依据见`sailing-location-review.json`、`sailing-location-sources.json`；不得把最近城市参考误称校园入口。
 - **旗帜**：`scripts/data/sailing-flags-sources.json`与`public/sailing-flags/ATTRIBUTION.md`；地图公开署名在`/sailing/ATTRIBUTION.md`，校徽仍按各图独立许可。
 - 生成资源为`src/data/sailingCities.json`、`sailingLand.json`、`sailingLocations.json`。采集脚本是开发期公开GET，不在运行时查询第三方，不执行来源网页脚本，不读取申请资料。

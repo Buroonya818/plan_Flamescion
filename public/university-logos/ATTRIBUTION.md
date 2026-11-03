@@ -1,8 +1,8 @@
 # 院校校徽／校标来源与许可
 
-核对日期：2026-11-03。覆盖现有258所院校中的191所，其余未采用不明、错配、非正式或不适合的素材。原目录与排名不因有无校徽改变。
+核对日期：2026-11-03。覆盖现有258所院校中的215所，其余未采用不明、错配、非正式或不适合的素材；其中25所为项目所有者提供，按明确指示纳入，身份已核对但未独立核验著作权许可。原目录与排名不因有无校徽改变。
 
-仅用于识别院校，不代表学校认可、合作或背书；开放著作权许可不等于放弃商标／徽章等权利。每个图像分别保留其原许可，CC BY／CC BY-SA作品的PNG衍生版本继续按该许可提供，并链接原作者与原文件。不得把本站开源代码的许可理解为统一覆盖这些第三方图案。
+仅用于识别院校，不代表学校认可、合作或背书；开放著作权许可不等于放弃商标／徽章等权利。Commons素材分别保留其原许可，CC BY／CC BY-SA作品的PNG衍生版本继续按该许可提供，并链接原作者与原文件。用户提供素材不作开放许可声明，商标／徽章权利仍归各权利人。不得把本站开源代码的许可理解为统一覆盖这些第三方图案。
 
 等待卡片配色已与校徽图案分开，按逐校已核实的代表色生成柔和浅底，见 /university-themes/SOURCES.md；不是官方品牌色值或官方视觉规范。校徽图像仍按各自许可提供。
 
@@ -609,6 +609,15 @@
 - 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
 - 本地文件：/university-logos/gbr-londonschoolofeconomicsandpoliticalsciencelse.png · SHA256 dd1422da47d1693301560e486cab6d847f1016edaa4b11d7b69a2fddc31b6cd8
 
+## 爱丁堡大学 / University of Edinburgh
+
+- 文件：用户提供的 Schools/University_of_Edinburgh.svg（原文件 SHA256 4e536d77423e4f3642997371a8031542d2b94bb65c0577f381381c24054be9f6）。
+- 来源说明：Provided by the project owner for display on this site; University of Edinburgh trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/gbr-universityofedinburgh.png · SHA256 097f675aaada010d63202400ac96b0d0e6963cb32ef581fed27c10802a50a75a
+
 ## 曼彻斯特大学 / University of Manchester
 
 - 文件：File:Manchester University Logo (2).png · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Manchester_University_Logo_%282%29.png)
@@ -692,12 +701,12 @@
 
 ## 诺丁汉大学 / University of Nottingham
 
-- 文件：File:Shield of the University of Nottingham.svg · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Shield_of_the_University_of_Nottingham.svg)
-- 作者：来源API未给出作者姓名，请以来源文件页为准。
-- 来源说明：This vector image includes elements that have been taken or adapted from this file:
-- 许可：[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)；标识限制：trademarked
-- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
-- 本地文件：/university-logos/gbr-universityofnottingham.png · SHA256 5f6e9b473c5e45e8af5197f3c153d3c9237088563fd49449b985d727838cff4b
+- 文件：用户提供的 Schools/Nottingham.png（原文件 SHA256 d670ece2cfe03fd8903bf4e45569d09069917b2e91a0fbca9f57555fef743d1c）。
+- 来源说明：Provided by the project owner for display on this site; Nottingham / Ningbo / Malaysia trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：nottingham-ningbo、nottingham-malaysia
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/gbr-universityofnottingham.png · SHA256 44762bdec013fe198b1cf4ce9f71e1696a694be129983024ff43cfa342c3d927
 
 ## 牛津大学 / University of Oxford
 
@@ -1724,3 +1733,210 @@
 - 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：trademarked
 - 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
 - 本地文件：/university-logos/usa-universityofnotredame.png · SHA256 5079efbc42bd4cb6914d79a8ae48fbef284afb75a406d444709bffa549a9b689
+
+## 香港中文大学 / The Chinese University of Hong Kong
+
+- 文件：用户提供的 Schools/CUHK.svg（原文件 SHA256 2a301c2c16053006f753737e4e41038deda4f357db522f47c39481c4de648bf8）。
+- 来源说明：Provided by the project owner for display on this site; CUHK / CUHKSZ trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：cuhk-shenzhen
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/hkg-chineseuniversityofhongkongcuhk.png · SHA256 247d01996c504cdb965b1dad913e1fab0bf44599a58e045fe4f50941047b8305
+
+## 香港中文大学（深圳） / The Chinese University of Hong Kong, Shenzhen
+
+- 文件：用户提供的 Schools/CUHK.svg（原文件 SHA256 2a301c2c16053006f753737e4e41038deda4f357db522f47c39481c4de648bf8）。
+- 来源说明：Provided by the project owner for display on this site; CUHK / CUHKSZ trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：hkg-chineseuniversityofhongkongcuhk
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/cuhk-shenzhen.png · SHA256 247d01996c504cdb965b1dad913e1fab0bf44599a58e045fe4f50941047b8305
+
+## 昆山杜克大学 / Duke Kunshan University
+
+- 文件：用户提供的 Schools/DKU.png（原文件 SHA256 b7a283c1e862e499978d96b76b77dc255f65f78cba2a942e4c0aaad8ff729008）。
+- 来源说明：Provided by the project owner for display on this site; Duke Kunshan University trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/duke-kunshan.png · SHA256 f974b743beea37067b77e6a9e57a97f7fdbc780008fff2c16dc87be841003ac6
+
+## 香港浸会大学 / Hong Kong Baptist University
+
+- 文件：用户提供的 Schools/HKBU.webp（原文件 SHA256 74f892d32a6e24051762fb680309da660b0f06ebc27bb6679478caa557b68ee6）。
+- 来源说明：Provided by the project owner for display on this site; Hong Kong Baptist University trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/hkbu.png · SHA256 94d8f3d9d9dcdb192d6e086026db06e10f265cab56b0aded3768a3d794bad5b6
+
+## 香港大学 / University of Hong Kong
+
+- 文件：用户提供的 Schools/HKU.webp（原文件 SHA256 c678311ee6632d811ce5241fa4f2e838e71871b0d33b8936f9c3d222566b4ccc）。
+- 来源说明：Provided by the project owner for display on this site; University of Hong Kong trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/hkg-universityofhongkong.png · SHA256 fee2273478d2f24f8eab7b6d60191b224204d99a50aac72ab61d4b52844a8ce3
+
+## 香港科技大学 / Hong Kong University of Science and Technology
+
+- 文件：用户提供的 Schools/HKUST.webp（原文件 SHA256 0ba35c181b537daf02b56227b0e23c6e262075b9baafbea72e45dbbee154243c）。
+- 来源说明：Provided by the project owner for display on this site; HKUST / HKUST(GZ) trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：hkust-guangzhou
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/hkg-hongkonguniversityofscienceandtechnology.png · SHA256 5cdd4100e734a379a7a3766560dec3343d66d848af5bdfeee73de71eb26ef55b
+
+## 香港科技大学（广州） / The Hong Kong University of Science and Technology (Guangzhou)
+
+- 文件：用户提供的 Schools/HKUST.webp（原文件 SHA256 0ba35c181b537daf02b56227b0e23c6e262075b9baafbea72e45dbbee154243c）。
+- 来源说明：Provided by the project owner for display on this site; HKUST / HKUST(GZ) trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：hkg-hongkonguniversityofscienceandtechnology
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/hkust-guangzhou.png · SHA256 5cdd4100e734a379a7a3766560dec3343d66d848af5bdfeee73de71eb26ef55b
+
+## 南洋理工大学 / Nanyang Technological University
+
+- 文件：用户提供的 Schools/NTU.png（原文件 SHA256 45535780334a04c2384d82468ab49c2c8f6d5a77f717246dc42f0c6ff6451503）。
+- 来源说明：Provided by the project owner for display on this site; Nanyang Technological University trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/sgp-nanyangtechnologicaluniversitysingaporentusingapore.png · SHA256 e785db2fff74a72f0b3fc6095fb8629cb2325007d8ff024d0af288b5fc9233e7
+
+## 新加坡国立大学 / National University of Singapore
+
+- 文件：用户提供的 Schools/NUS.png（原文件 SHA256 0d07b9d91b8d0cdd3515464c20e8295c3d2af7ea1760139b03eb6ff6e55e10cb）。
+- 来源说明：Provided by the project owner for display on this site; National University of Singapore trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/sgp-nationaluniversityofsingaporenus.png · SHA256 2501e99e1a94267af05b05594b93bcd9caa6a36107c3cae244065bbd77a08323
+
+## 上海纽约大学 / New York University Shanghai
+
+- 文件：用户提供的 Schools/NYU Shanghai.webp（原文件 SHA256 72ffaad830adf4f13a10994096b7c6330ddecacf6e1169a4e87b1af2bd2d7060）。
+- 来源说明：Provided by the project owner for display on this site; NYU Shanghai trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/nyu-shanghai.png · SHA256 74f7632246bb79ce6b64d1f9035550e3ea491c7267875da0a7b3f50c1ef33e8f
+
+## 纽约大学（阿布扎比分校） / New York University Abu Dhabi
+
+- 文件：用户提供的 Schools/NYUAB.png（原文件 SHA256 22ec9e0ae1222c855ed75ed9c636a07d8bc372f4b9fec1aa271194cb7416b7f4）。
+- 来源说明：Provided by the project owner for display on this site; NYU Abu Dhabi trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/nyu-abudhabi.png · SHA256 e2840b2998bdf629788908aae1a4db0115fb5f6e5b49cfe128e3a2ca7aa8b557
+
+## 宁波诺丁汉大学 / University of Nottingham Ningbo China
+
+- 文件：用户提供的 Schools/Nottingham.png（原文件 SHA256 d670ece2cfe03fd8903bf4e45569d09069917b2e91a0fbca9f57555fef743d1c）。
+- 来源说明：Provided by the project owner for display on this site; Nottingham / Ningbo / Malaysia trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：gbr-universityofnottingham、nottingham-malaysia
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/nottingham-ningbo.png · SHA256 44762bdec013fe198b1cf4ce9f71e1696a694be129983024ff43cfa342c3d927
+
+## 诺丁汉大学马来西亚分校 / University of Nottingham Malaysia
+
+- 文件：用户提供的 Schools/Nottingham.png（原文件 SHA256 d670ece2cfe03fd8903bf4e45569d09069917b2e91a0fbca9f57555fef743d1c）。
+- 来源说明：Provided by the project owner for display on this site; Nottingham / Ningbo / Malaysia trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：gbr-universityofnottingham、nottingham-ningbo
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/nottingham-malaysia.png · SHA256 44762bdec013fe198b1cf4ce9f71e1696a694be129983024ff43cfa342c3d927
+
+## 多伦多大学 / University of Toronto
+
+- 文件：用户提供的 Schools/U of T.webp（原文件 SHA256 dd0d816134d37f7c760249edfb1b1f44ea43913c02eb8c21d3ef4b9170439714）。
+- 来源说明：Provided by the project owner for display on this site; University of Toronto trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/can-universityoftoronto.png · SHA256 109ec0fb63dafcdfbe52965067d7db49317a994a6d0753e607e468ea6a8ae81a
+
+## 伦敦大学学院 / University College London
+
+- 文件：用户提供的 Schools/UCL.svg（原文件 SHA256 eb4e7b0044f5fa30e7d1cfb3bc1301c6f68103c1b79a916eb0d2ca9d97ec85d8）。
+- 来源说明：Provided by the project owner for display on this site; University College London trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/gbr-ucl.png · SHA256 37d8d1a3c4fa908e3aa2dcb0f99feeaeb8872d00dc71570d9de1828fb113f4e9
+
+## 新南威尔士大学 / University of New South Wales
+
+- 文件：用户提供的 Schools/UNSW.png（原文件 SHA256 a3cf1dd748bf49a2897aed27a11d18fd490aa141700826845f02d580a884c7cb）。
+- 来源说明：Provided by the project owner for display on this site; UNSW Sydney trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/aus-universityofnewsouthwalesunswsydney.png · SHA256 af469bbee5dce43276fc8438df2a884f0f96a316f2ca288971be7eb204585ec3
+
+## 悉尼科技大学 / University of Technology Sydney
+
+- 文件：用户提供的 Schools/UTS.webp（原文件 SHA256 9b861c4704290bb97cb825074fd90f490175d83683f0258e4a3eb866ce626d6b）。
+- 来源说明：Provided by the project owner for display on this site; University of Technology Sydney trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/aus-universityoftechnologysydneyuts.png · SHA256 1601ec91114a0469f709d48575e39a557b8a82a01ea3907477bfefcad3e4b281
+
+## 西交利物浦大学 / Xi'an Jiaotong-Liverpool University
+
+- 文件：用户提供的 Schools/XJTLU.webp（原文件 SHA256 9d7dea3edc10489be49946a4417017a2d3da3724a3142a882ce2508e0ae07edf）。
+- 来源说明：Provided by the project owner for display on this site; Xi'an Jiaotong-Liverpool University trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/xjtlu.png · SHA256 a8f151e0a8554efc11a255709a4bdd8f58f4efd65ff1c5aa8d6f28a2164aa6f5
+
+## 香港城市大学 / City University of Hong Kong
+
+- 文件：用户提供的 Schools/cityU.webp（原文件 SHA256 b77a7cb97a9908effe5b0522d8f20c94baafba10480fa9decee5149b916d45e8）。
+- 来源说明：Provided by the project owner for display on this site; CityU / CityU(DG) trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：cityu-dongguan
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/hkg-cityuniversityofhongkongcityuhk.png · SHA256 3b15df443f285edcbdf6bb2559f0d68810d5c2caa07d23b6e33914f3b789616c
+
+## 香港城市大学（东莞） / City University of Hong Kong (Dongguan)
+
+- 文件：用户提供的 Schools/cityU.webp（原文件 SHA256 b77a7cb97a9908effe5b0522d8f20c94baafba10480fa9decee5149b916d45e8）。
+- 来源说明：Provided by the project owner for display on this site; CityU / CityU(DG) trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：hkg-cityuniversityofhongkongcityuhk
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/cityu-dongguan.png · SHA256 3b15df443f285edcbdf6bb2559f0d68810d5c2caa07d23b6e33914f3b789616c
+
+## 香港理工大学 / Hong Kong Polytechnic University
+
+- 文件：用户提供的 Schools/polyU.webp（原文件 SHA256 1cf788c410cbfec515f498d76e111ef63f48a71ec5d3681fb6919dd86a3dedfe）。
+- 来源说明：Provided by the project owner for display on this site; Hong Kong Polytechnic University trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/hkg-hongkongpolytechnicuniversity.png · SHA256 7ca6cc8898e5e49a3e119753a28beea8bcccad89754362239b4e85b2f33c1f8e
+
+## 普渡大学 / Purdue University
+
+- 文件：用户提供的 Schools/purdue.webp（原文件 SHA256 df0a4bab14cccae86c2db90c0f38cbe510744a884e25c95cdc0794f6152e95e4）。
+- 来源说明：Provided by the project owner for display on this site; Purdue University trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/usa-purdueuniversity.png · SHA256 ae8540dd9cdba0f2ca8c1455d47c52bb091e2aba390003d01053d9384a742853
+
+## 悉尼大学 / University of Sydney
+
+- 文件：用户提供的 Schools/usyd.svg（原文件 SHA256 88183bedaffd6d4f5c594e421578830b47518818c13968dd2d562607e8fb1f80）。
+- 来源说明：Provided by the project owner for display on this site; University of Sydney trademarks and logo rights remain with their owners.
+- 许可：未独立核验，不作开放许可声明；No open-license claim. Trademark and logo rights remain with the institution; use is at the project owner’s direction and does not imply endorsement.
+- 共用关系：仅本校
+- 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
+- 本地文件：/university-logos/aus-universityofsydney.png · SHA256 e5744c7c8e636c94551f0d09b2577f1de8eaf4a90e8e4d1c239ff879c5a5f645

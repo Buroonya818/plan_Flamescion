@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib'
 
 const branding = JSON.parse(readFileSync('src/data/universityBranding.json', 'utf8'))
 const themes = JSON.parse(readFileSync('src/data/universityThemes.json', 'utf8'))
-if (branding.records.length !== 191 || themes.records.length !== 258) throw new Error('Unexpected reviewed catalog sizes')
+if (branding.records.length !== 215 || themes.records.length !== 258) throw new Error('Unexpected reviewed catalog sizes')
 for (const record of branding.records) {
   if (!readFileSync(`public${record.path}`).equals(readFileSync(`dist${record.path}`))) throw new Error(`Crest differs in dist: ${record.id}`)
 }

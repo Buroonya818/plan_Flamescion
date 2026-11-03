@@ -14,7 +14,7 @@ import { UNIVERSITIES } from '../data/universities'
 
 describe('reviewed university marks and waiting appearance', () => {
   it('publishes only reviewed raster files with intact source hashes and pale readable colors', () => {
-    expect(branding.records).toHaveLength(191)
+    expect(branding.records).toHaveLength(215)
     expect(UNIVERSITY_BRANDING_COUNT).toBe(branding.records.length)
     expect(readdirSync('public/university-logos').filter(file => file.endsWith('.png')).sort()).toEqual(branding.records.map(row => `${row.id}.png`).sort())
     const sourceById = new Map(downloads.records.map(row => [row.id, row]))
@@ -26,10 +26,19 @@ describe('reviewed university marks and waiting appearance', () => {
       expect(Math.max(row.width, row.height)).toBeLessThanOrEqual(192)
       expect(row.background).toMatch(/^#[0-9a-f]{6}$/)
       expect(row.background.match(/[0-9a-f]{2}/g)!.every(channel => parseInt(channel, 16) >= 229)).toBe(true)
-      expect(source.source).toMatch(/^https:\/\/commons\.wikimedia\.org\//)
-      expect(source.license).toMatch(/Public domain|CC0|CC BY/)
+      if (source.sourceType === 'user-provided') {
+        expect(source.source).toBe('user-provided')
+        expect(source.sourceFile).toMatch(/^Schools\//)
+        expect(source.license).toBe('User-provided; licensing not independently verified')
+        expect(source.originalSha256).toMatch(/^[a-f0-9]{64}$/)
+      } else {
+        expect(source.source).toMatch(/^https:\/\/commons\.wikimedia\.org\//)
+        expect(source.license).toMatch(/Public domain|CC0|CC BY/)
+      }
     }
+    expect(branding.records.filter(row => sourceById.get(row.id)?.sourceType === 'user-provided')).toHaveLength(25)
     expect(readFileSync('public/university-logos/ATTRIBUTION.md', 'utf8')).toContain('CC BY-SA')
+    expect(readFileSync('public/university-logos/ATTRIBUTION.md', 'utf8')).toContain('用户提供')
   })
 
   it('uses explicit IDs or unambiguous exact aliases without restoring a hidden school or borrowing a different campus', () => {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFile, mkdir } from 'node:fs/promises'
+import { readFile, readdir, mkdir } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 
 // Deliberately read-only: no real account, cookies, credentials or business record is used.
@@ -19,6 +19,12 @@ for (const path of assets) {
   console.log(`${path} SHA256 ${sha(bytes)}${matchDist ? ' MATCHES DIST' : ''}`)
 }
 if (matchDist) {
+  const chunks = (await readdir('dist/assets')).filter(file => /\.(js|css)$/.test(file))
+  for (const file of chunks) {
+    const response = await get(`/assets/${file}`); assert.equal(response.status, 200)
+    assert.equal(sha(Buffer.from(await response.arrayBuffer())), sha(await readFile(`dist/assets/${file}`)), `Asset mismatch: ${file}`)
+  }
+  console.log(`All ${chunks.length} JS/CSS assets match dist byte-for-byte.`)
   for (const code of ['hk', 'cn', 'eu', 'qa']) {
     const response = await get(`/flags/${code}.svg`); assert.equal(response.status, 200)
     const svg = await response.text()
@@ -35,24 +41,25 @@ if (matchDist) {
   }
   console.log('Local flag SVGs match dist with LF/CRLF normalized; MIT license present, no active/external SVG content.')
   const branding = JSON.parse(await readFile('src/data/universityBranding.json', 'utf8'))
-  assert.equal(branding.records.length, 191)
-  for (const id of ['aus-australiannationaluniversityanu', 'gbr-imperialcollegelondon', 'usa-harvarduniversity']) {
-    const mark = branding.records.find(row => row.id === id); assert(mark)
-    const response = await get(mark.path); assert.equal(response.status, 200)
-    const bytes = Buffer.from(await response.arrayBuffer())
-    assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
-    assert.equal(sha(bytes), sha(await readFile(`dist${mark.path}`)))
+  assert.equal(branding.records.length, 215)
+  for (let offset = 0; offset < branding.records.length; offset += 4) {
+    await Promise.all(branding.records.slice(offset, offset + 4).map(async mark => {
+      const response = await get(mark.path); assert.equal(response.status, 200)
+      const bytes = Buffer.from(await response.arrayBuffer())
+      assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+      assert.equal(sha(bytes), sha(await readFile(`dist${mark.path}`)), `Crest mismatch: ${mark.id}`)
+    }))
   }
   const attributionResponse = await get('/university-logos/ATTRIBUTION.md'); assert.equal(attributionResponse.status, 200)
   const attribution = await attributionResponse.text()
-  assert(attribution.includes('191所') && attribution.includes('CC BY-SA') && attribution.includes('Imperial College London'))
+  assert(attribution.includes('215所') && attribution.includes('CC BY-SA') && attribution.includes('Imperial College London') && attribution.includes('用户提供'))
   assert.equal(attribution.replaceAll('\r\n', '\n'), (await readFile('dist/university-logos/ATTRIBUTION.md', 'utf8')).replaceAll('\r\n', '\n'))
   const themes = JSON.parse(await readFile('src/data/universityThemes.json', 'utf8'))
   assert.equal(themes.records.length, 258)
   assert.equal((await get('/university-themes/SOURCES.md')).status, 200)
   assert.equal((await get('/sailing/ATTRIBUTION.md')).status, 200)
   for (const path of ['/sailing-flags/tpe.svg', '/sailing-flags/id.svg', '/sailing-flags/in.svg']) assert.equal((await get(path)).status, 200)
-  console.log('Reviewed local crest samples and 258-theme sources match dist; map attributions and local departure flags present.')
+  console.log('All 215 local crests match dist; 258-theme sources, map attributions and departure flags present.')
 }
 const statusResponse = await get('/api/cloud?action=account-status')
 assert.equal(statusResponse.status, 200)
@@ -119,7 +126,7 @@ try {
   const announcement = page.getByRole('dialog', { name: '网站公告', exact: true })
   if (await announcement.count()) await announcement.getByRole('button', { name: '我知道了', exact: true }).click()
   const { version } = JSON.parse(await readFile('package.json', 'utf8'))
-  const displayedVersion = (await page.getByRole('button', { name: '版本更新说明', exact: true }).textContent()).match(/v(\d+)\.(\d+)\.(\d+)/)
+  const displayedVersion = (await page.getByRole('button', { name: '版本更新说明', exact: true }).textContent()).match(/v(\d+)\.(\d+)\.(\d+)(?:-[\w.-]+)?/)
   const hasAutomaticNotice = displayedVersion && (Number(displayedVersion[1]) > 2 || Number(displayedVersion[1]) === 2 && Number(displayedVersion[2]) >= 3)
   if (matchDist || hasAutomaticNotice) {
     const latest = page.getByTestId('latest-release-notice')
@@ -142,7 +149,7 @@ try {
     if (matchDist && locale === 'zh-CN') {
       const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: `v${version}`, exact: true }) })
       const text = await release.innerText()
-      for (const content of ['258所', '191所', '校徽特色方案（实验）', '启航地图', '中华台北奥运旗', '真实已录取', '全部计划', '本地静态地理数据', '按需加载']) assert(text.includes(content), `Missing release text: ${content}`)
+      for (const content of ['215所', '共用', '60×40', '1:50m', '1421', '用户提供', '许可未独立核验', '43所']) assert(text.includes(content), `Missing release text: ${content}`)
       assert(!/15\s*分钟|动态验证码|临时协助|账号备注|operator-user-note/.test(text), 'Internal maintenance changes must stay out of public release notes')
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -161,7 +168,7 @@ try {
       if (locale === 'zh-CN') assert((await manual.locator('.guide-section').last().innerText()).includes('额外链接'))
       if (locale === 'zh-CN') {
         const text = await manual.innerText()
-        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', 'QAR', '258所', '卡塔尔QAT', 'cptmap.com', '7天半衰期', '一分钟上手', '推荐人看板', '邮件日期', '部分填表', '每天更新一次', '最新动向', '启航地图', '最新一版', '一直免费', '版权声明', '院校知识库', 'CSRankings', 'CarlosJoe', '校徽特色方案（实验）', '191所', '刷新动向左侧', '低透明度', '不改变申请进度', '中华台北奥运旗', '省份／州／地区', '仅已录取', '全部计划', 'GeoNames', '不进入申请备份']) assert(text.includes(content), `Missing manual text: ${content}`)
+        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', 'QAR', '258所', '卡塔尔QAT', 'cptmap.com', '7天半衰期', '一分钟上手', '推荐人看板', '邮件日期', '部分填表', '每天更新一次', '最新动向', '启航地图', '最新一版', '一直免费', '版权声明', '院校知识库', 'CSRankings', 'CarlosJoe', '校徽特色方案（实验）', '215所', '1:50m', '用户提供', '刷新动向左侧', '低透明度', '不改变申请进度', '中华台北奥运旗', '省份／州／地区', '仅已录取', '全部计划', 'GeoNames', '不进入申请备份']) assert(text.includes(content), `Missing manual text: ${content}`)
         assert.equal(await manual.locator('.author-footer').textContent(), '作者：CarlosJoe')
         assert((await manual.locator('.manual-quotation').textContent()).includes('当执拗的黑暗填满长夜的时候'))
       } else assert(!/[\u3400-\u9fff]/.test(await manual.evaluate(el => { const copy = el.cloneNode(true); copy.querySelectorAll('[data-verbatim]').forEach(n => n.remove()); return copy.textContent })))

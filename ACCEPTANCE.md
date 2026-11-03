@@ -1,5 +1,13 @@
 # 本轮验收与发布
 
+## Phase31 / 2.4.1 共用校徽、知识库放大与地图精细度（隔离验收通过，待发布）
+
+- 用户提供`Schools/`素材已逐图核验身份；采用25个目标ID（24个新增＋Nottingham替换），覆盖215／258所，43所仍缺图。共用组：Nottingham／Ningbo／Malaysia，CUHK／CUHKSZ，HKUST／HKUST GZ，CityU／CityU DG；素材按用户提供、许可未独立核验记录，不伪造Commons来源。
+- 知识库校徽扩大为60×40、独立68px右槽，单行标题不增行不遮字；同一资源用于知识库、地图和等待卡。地图陆地升级为1:50m（1421多边形）、3072×1536纹理和128×96球体；本机静态、无在线地图或申请数据外发。
+- 版本2.4.1、双手册、README、候选记录与五语言已同步；完整单测／build／三套浏览器／四preview／Function／launcher／Excel／audit须实际通过后发布。当前生产仍2.4.0-pre1，不提前标已发布。
+- 最终候选验证：38文件347/347单测、**本地147／cloud15／accounts26共188/188浏览器**、typecheck／build、两Function隔离、launcher13、uv离线Excel22、生产依赖audit0，以及preview／pets-preview／accounts-preview跨服务和浏览器重启／cloud-proxy全部通过。215PNG与dist一致、21JS／CSS齐全；覆盖全部9校共用组的知识库／等待／地图、真实v2缺徽配色与隐私、五语言320px单行标题／地图，已看截图。原30秒超时／安全断言未放宽；仅修旧异步切语等待、批量布局读取和按两宽度分开五语用例。
+- 当前候选入口`index-Db5LjZpL.js`660,600bytes／gzip191,212／SHA256 `100ba95858b87f10616ed8b8cfe78f617ffc300d9c6728dce88eaaa50fb80ba0`；CSS `index-D3y5Vnbw.css`74,934bytes／SHA256 `df78080719ade3e67b41e3aa0268e111137043b4b9cc8256d683fd19126e8b71`。高精地形使SailingGlobe约1.052MB／gzip366KB，另有SailingMap城市数据约1.685MB／gzip646KB；均按需加载，不称轻量或承诺公网毫秒性能。
+
 ## Phase30 / 2.4.0-pre1 逐校配色与启航地图（已发布并核验）
 
 - 已实现258校独立代表色／柔底与“实验”改名、缺徽仍可用、191已审校徽／67缺图、知识库右侧独立校徽、本地启航地图及13出发地／TPE旗／城市本机偏好。代表色有逐校证据，私有非自由参考图片未进入public；258张浅底样张已实际查看，五种左侧文字最小对比度4.5056:1。
