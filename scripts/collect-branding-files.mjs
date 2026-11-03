@@ -1,9 +1,10 @@
 import { readFile, writeFile } from 'node:fs/promises'
 
 // Resolve public Commons metadata only. Downloading/display approval is a separate, reviewed step.
-const candidates = JSON.parse(await readFile('scripts/data/university-branding-candidates.json', 'utf8'))
+const additional = process.argv.includes('--additional')
+const candidates = JSON.parse(await readFile(`scripts/data/university-branding-${additional ? 'additional-' : ''}candidates.json`, 'utf8'))
 const names = [...new Set(candidates.rows.flatMap(row => row.files.map(file => file.file)))]
-const path = 'scripts/data/university-branding-files.json'
+const path = `scripts/data/university-branding-${additional ? 'additional-' : ''}files.json`
 let previous
 try { previous = JSON.parse(await readFile(path, 'utf8')) } catch { previous = { files: [], aliases: [] } }
 const files = new Map(previous.files.map(file => [file.title, file])), aliases = new Map(previous.aliases)

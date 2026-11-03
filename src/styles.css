@@ -487,14 +487,64 @@ html:not([lang^="zh"]) .status-badge, html:not([lang^="zh"]) .status-option { wh
 .waiting-details > :not(.waiting-school-mark) { position: relative; z-index: 1; }
 .university-mark { object-fit: contain; }
 .waiting-school-mark { position: absolute; top: 0; right: 0; width: min(36%, 120px); height: 100%; opacity: .16; mix-blend-mode: multiply; pointer-events: none; user-select: none; object-position: right center; }
-.university-heading .university-mark { width: 48px; height: 48px; flex-shrink: 0; }
-.university-heading { display: flex; align-items: center; gap: .65rem; }
-.university-heading h3 { min-width: 0; }
+.university-heading { position: relative; min-width: 0; }
+.university-heading.has-mark { padding-right: 44px; }
+.university-heading .university-mark { position: absolute; right: 0; top: 0; width: 34px; height: 100%; max-height: 28px; pointer-events: none; }
+.university-heading h3 { min-width: 0; margin: 0; line-height: 1.6; }
+.sailing-modal { width: min(1120px, calc(100vw - 32px)); }
+.sailing-body { max-height: 74dvh; overflow-y: auto; overscroll-behavior: contain; padding: 2px 4px 12px; min-width: 0; }
+.sailing-body p { line-height: 1.7; }
+.sailing-countries { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; border: 1px solid #d5e0ed; border-radius: 10px; padding: 12px; min-width: 0; }
+.sailing-countries label, .sailing-modes label { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid #d7e2ed; border-radius: 8px; font-size: 13px; min-width: 0; overflow-wrap: anywhere; cursor: pointer; background: #f9fbff; }
+.sailing-countries label:has(:checked) { border-color: #3d78c9; background: #e9f2ff; }
+.sailing-countries input, .sailing-modes input { width: auto; flex-shrink: 0; margin: 0; }
+.sailing-countries img, .sailing-origin-label img { flex-shrink: 0; object-fit: contain; }
+.sailing-city-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 18px 0; }
+.sailing-city-fields label { display: flex; flex-direction: column; gap: 8px; font-size: 13px; min-width: 0; }
+.sailing-city-fields input, .sailing-city-fields select { min-width: 0; width: 100%; }
+.sailing-form-actions, .sailing-toolbar, .sailing-origin-label { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-width: 0; }
+.sailing-form-actions { justify-content: flex-end; }
+.sailing-origin-label strong { overflow-wrap: anywhere; }
+.sailing-modes { display: flex; flex-wrap: wrap; gap: 8px; border: none; padding: 0; margin: 0; min-width: 0; }
+.sailing-modes legend { font-size: 12px; color: #526277; margin-bottom: 6px; }
+.sailing-mode-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.sailing-route-count { font-size: 13px; font-weight: 600; color: #334968; }
+.sailing-globe-shell { position: relative; isolation: isolate; background: radial-gradient(ellipse at 50% 42%, #f8fbff, #e6edf7); border: 1px solid #cddbe9; border-radius: 14px; height: clamp(340px, 54dvh, 580px); overflow: hidden; }
+.sailing-globe { position: absolute; inset: 0; touch-action: none; outline-offset: -4px; }
+.sailing-globe canvas { display: block; width: 100%; height: 100%; }
+.sailing-globe-controls { position: absolute; right: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 24px); z-index: 2; }
+.sailing-globe-controls .button { background: #ffffffed; }
+.sailing-label-layer { position: absolute; inset: 0; pointer-events: none; }
+.sailing-map-mark { position: absolute; left: 0; top: 0; width: 28px; height: 28px; display: grid; place-items: center; padding: 3px; background: #fffffff2; color: #293d5b; border: 1px solid #b6c9dc; border-radius: 7px; box-shadow: 0 2px 5px #294c7024; pointer-events: auto; cursor: pointer; }
+.sailing-map-mark[hidden] { display: none; }
+.sailing-map-mark .university-mark { width: 100%; height: 100%; }
+.sailing-globe-fallback { display: grid; place-content: center; gap: 12px; height: 100%; padding: 24px; text-align: center; }
+.sailing-route-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0; list-style: none; }
+.sailing-route-list li { min-width: 0; padding: 10px; border: 1px solid #dbe5ef; border-radius: 9px; background: #f9fbfe; }
+.sailing-route-focus { display: flex; align-items: center; gap: 10px; min-width: 0; width: 100%; border: none; padding: 0; text-align: left; background: none; color: #253968; cursor: pointer; }
+.sailing-route-focus .university-mark { width: 30px; height: 30px; flex-shrink: 0; }
+.sailing-route-focus > span:nth-last-child(2) { flex: 1; min-width: 0; }
+.sailing-route-focus strong, .sailing-route-focus small { display: block; overflow-wrap: anywhere; line-height: 1.6; }
+.sailing-route-focus strong { font-size: 13px; }
+.sailing-route-focus small, .sailing-route-list li > a { font-size: 11px; color: #526277; }
+.sailing-unavailable { font-size: 12px; line-height: 1.7; }
+.sailing-unavailable summary { cursor: pointer; }
+.sailing-attribution { font-size: 11px; border-top: 1px solid #dbe5ef; padding-top: 12px; }
+@media (max-width: 700px) {
+  .sailing-countries { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px; }
+  .sailing-city-fields, .sailing-route-list { grid-template-columns: minmax(0, 1fr); }
+  .sailing-toolbar { align-items: flex-start; }
+  .sailing-countries label { padding: 8px 4px; gap: 5px; font-size: 12px; }
+  .sailing-origin-label { width: 100%; }
+  .sailing-globe-shell { height: 340px; }
+}
+@media (max-width: 400px) { .sailing-countries { grid-template-columns: minmax(0, 1fr); } }
 .waiting-card small { color: #526277; }
 .waiting-label { display: inline-block; color: #225ea4; font-size: 18px; font-weight: 700; }
 .waiting-label.waiting-offer { color: #16733b; }
 .waiting-empty { color: #526277; }
 .waiting-card .text-button { align-self: flex-start; }
+.waiting-card.is-university .text-button:not(.danger-quiet) { color: #234f8d; }
 .waiting-card .text-button.danger-quiet { color: #b42318; }
 .waiting-card .text-button.danger-quiet:hover:not(:disabled) { color: #8f1c13; }
 .waiting-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
@@ -698,6 +748,9 @@ html:not([lang^="zh"]) .status-badge, html:not([lang^="zh"]) .status-option { wh
 @media (max-width: 600px) { .official-accounts { grid-template-columns: minmax(0,1fr); } }
 .waiting-palette label { display: flex; align-items: center; gap: .45rem; padding: .7rem; border: 1px solid #bac5d3; border-radius: 9px; color: #24364a; overflow-wrap: anywhere; }
 .waiting-palette input { width: auto; flex-shrink: 0; }
+.waiting-palette label:last-of-type { grid-column: 1 / -1; }
+.waiting-palette-sources { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 10px; line-height: 1.6; }
+@media (max-width: 400px) { .waiting-palette { grid-template-columns: minmax(0, 1fr); } }
 .celebrate-button { border-color: #dc969e; color: #92273d; background: #fff0e8; }
 .celebration { position: absolute; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; border-radius: 12px; }
 .waiting-panel { position: relative; }

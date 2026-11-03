@@ -3,8 +3,9 @@ import { PREPARATION_GUIDE } from './preparation'
 import { CURRENCY_GUIDE, UNIVERSITY_GUIDE } from './universityGuide'
 import { ADMIN_RECOMMENDER_GUIDE, ENGLISH_SCHOOL_GUIDE, EXPENSE_GUIDE, RECOMMENDER_GUIDE, WORKFLOW_PRIVACY_GUIDE } from './workflowGuide'
 import { COPYRIGHT_GUIDE, LINKS_GUIDE, MOBILE_KNOWLEDGE_GUIDE, ONBOARDING_GUIDE, QUICK_GUIDE, SUPPORT_GUIDE, WAITING_COLOR_GUIDE } from './quickGuide'
-import { APPLICATION_GUIDE, NEWS_ADMIN_GUIDE, NEWS_GUIDE, PERFORMANCE_GUIDE, RECOMMENDATION_BOARD_GUIDE, RELEASE_POPUP_GUIDE } from './release230Guide'
-import { CREST231_GUIDE, CREST_PRIVACY_GUIDE, NEWS231_GUIDE, VISUAL_RECOMMENDATION_GUIDE } from './release231Guide'
+import { APPLICATION_GUIDE, NEWS_ADMIN_GUIDE, PERFORMANCE_GUIDE, RECOMMENDATION_BOARD_GUIDE, RELEASE_POPUP_GUIDE } from './release230Guide'
+import { CREST_PRIVACY_GUIDE, NEWS231_GUIDE, VISUAL_RECOMMENDATION_GUIDE } from './release231Guide'
+import { CREST240_GUIDE, NEWS240_GUIDE, SAILING_GUIDE } from './release240Guide'
 
 export const APP_VERSION = packageInfo.version
 export interface ReleaseNote {
@@ -16,6 +17,12 @@ export interface ReleaseNote {
 }
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  { version: '2.4.0-pre1', date: '2026-11-03', status: 'testing', title: '逐校特色配色与启航地图', changes: [
+    '校徽特色方案更名为校徽特色方案（实验），258所院校独立核实代表色并设计柔和浅底，缺少校徽仍可使用特色配色；左侧文字保持清楚，灰色起点、Offer庆祝、隐私和显式保存不变。',
+    '继续从第三方公开来源补充15张已审校徽／校标，现支持191所；知识库校徽移到大学名右侧独立空白处，不遮文字或增加标题行高，其余67所不借用相近学校或母校图案。',
+    '启航地图可选择13个国家地区的省州和城市并在本机记住；台湾使用中华台北奥运旗。真实已录取为绿色、全部计划为蓝色，立体路线从城市延伸到院校，带方向箭头及可用校徽。',
+    '地图使用本地静态地理数据并按需加载，隐藏院校不恢复身份，未知位置不猜测；支持触控、键盘、减少动态与失败重试，不向地图服务发送申请信息。两本手册、README与五语言同步。',
+  ] },
   { version: '2.3.1', date: '2026-11-03', status: 'accepted', title: '校徽特色方案与看板视觉完善', changes: [
     '推荐人看板以橙色、紫色、黄色区分暂未联系、已沟通递交和暂未提交；电脑上与实际费用统计等高，手机保持上下排列。',
     '最新动向的中国大陆显示名简化，各目的地三字码前增加国旗；向管理员投稿改为刷新动向左侧的蓝色按钮，点击后才展开表单，审核权限与私密投稿不变。',
@@ -242,8 +249,9 @@ export const ADMIN_GUIDE = [
     CURRENCY_GUIDE,
     ...PREPARATION_GUIDE,
     WAITING_COLOR_GUIDE,
-    CREST231_GUIDE,
+    CREST240_GUIDE,
     CREST_PRIVACY_GUIDE,
+    ...SAILING_GUIDE,
     '准备清单和考试在对应窗口统一保存，取消不修改；失败保留草稿。清空7环节和6项全局任务不会清除前期材料／成绩，需在对应记录中明确编辑或删除；完整备份包含准备记录。',
   ] },
   { id: 'announcements', title: '网站公告与再次提醒', paragraphs: [
@@ -252,7 +260,7 @@ export const ADMIN_GUIDE = [
     '每条公告提供“再次提醒”和“删除公告”，均需确认。再次提醒产生新的提醒版本，已确认的用户也会再看到；删除后联网页面下次检查移除，无法收回已保存副本。公告操作不改变申请数据、密码或业务修改时间。',
     '确认记录只保存在当前浏览器，按账号与公共访问身份区分，不跨设备同步；清除浏览器存储后可能再次提示。公告和确认记录不进入申请JSON备份。发送失败或版本冲突时保留草稿，刷新公告后核对是否已发送，再决定重试，避免重复发布。',
     RELEASE_POPUP_GUIDE,
-    NEWS_GUIDE,
+    NEWS240_GUIDE,
     NEWS231_GUIDE,
     NEWS_ADMIN_GUIDE,
   ] },

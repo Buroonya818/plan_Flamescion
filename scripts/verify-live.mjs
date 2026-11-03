@@ -35,7 +35,7 @@ if (matchDist) {
   }
   console.log('Local flag SVGs match dist with LF/CRLF normalized; MIT license present, no active/external SVG content.')
   const branding = JSON.parse(await readFile('src/data/universityBranding.json', 'utf8'))
-  assert.equal(branding.records.length, 176)
+  assert.equal(branding.records.length, 191)
   for (const id of ['aus-australiannationaluniversityanu', 'gbr-imperialcollegelondon', 'usa-harvarduniversity']) {
     const mark = branding.records.find(row => row.id === id); assert(mark)
     const response = await get(mark.path); assert.equal(response.status, 200)
@@ -45,9 +45,14 @@ if (matchDist) {
   }
   const attributionResponse = await get('/university-logos/ATTRIBUTION.md'); assert.equal(attributionResponse.status, 200)
   const attribution = await attributionResponse.text()
-  assert(attribution.includes('176所') && attribution.includes('CC BY-SA') && attribution.includes('Imperial College London'))
+  assert(attribution.includes('191所') && attribution.includes('CC BY-SA') && attribution.includes('Imperial College London'))
   assert.equal(attribution.replaceAll('\r\n', '\n'), (await readFile('dist/university-logos/ATTRIBUTION.md', 'utf8')).replaceAll('\r\n', '\n'))
-  console.log('Reviewed local crest samples match dist; complete per-file attribution and license notice present.')
+  const themes = JSON.parse(await readFile('src/data/universityThemes.json', 'utf8'))
+  assert.equal(themes.records.length, 258)
+  assert.equal((await get('/university-themes/SOURCES.md')).status, 200)
+  assert.equal((await get('/sailing/ATTRIBUTION.md')).status, 200)
+  for (const path of ['/sailing-flags/tpe.svg', '/sailing-flags/id.svg', '/sailing-flags/in.svg']) assert.equal((await get(path)).status, 200)
+  console.log('Reviewed local crest samples and 258-theme sources match dist; map attributions and local departure flags present.')
 }
 const statusResponse = await get('/api/cloud?action=account-status')
 assert.equal(statusResponse.status, 200)
@@ -137,7 +142,7 @@ try {
     if (matchDist && locale === 'zh-CN') {
       const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: `v${version}`, exact: true }) })
       const text = await release.innerText()
-      for (const content of ['橙色', '紫色', '黄色', '等高', '国旗', '蓝色按钮', '176所', '校徽特色方案', '按需加载']) assert(text.includes(content), `Missing release text: ${content}`)
+      for (const content of ['258所', '191所', '校徽特色方案（实验）', '启航地图', '中华台北奥运旗', '真实已录取', '全部计划', '本地静态地理数据', '按需加载']) assert(text.includes(content), `Missing release text: ${content}`)
       assert(!/15\s*分钟|动态验证码|临时协助|账号备注|operator-user-note/.test(text), 'Internal maintenance changes must stay out of public release notes')
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -156,7 +161,7 @@ try {
       if (locale === 'zh-CN') assert((await manual.locator('.guide-section').last().innerText()).includes('额外链接'))
       if (locale === 'zh-CN') {
         const text = await manual.innerText()
-        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', 'QAR', '258所', '卡塔尔QAT', 'cptmap.com', '7天半衰期', '一分钟上手', '推荐人看板', '邮件日期', '部分填表', '每天更新一次', '最新动向', '启航地图', '最新一版', '一直免费', '版权声明', '院校知识库', 'CSRankings', 'CarlosJoe', '校徽特色方案', '176所', '刷新动向左侧', '低透明度', '不改变申请进度']) assert(text.includes(content), `Missing manual text: ${content}`)
+        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', 'QAR', '258所', '卡塔尔QAT', 'cptmap.com', '7天半衰期', '一分钟上手', '推荐人看板', '邮件日期', '部分填表', '每天更新一次', '最新动向', '启航地图', '最新一版', '一直免费', '版权声明', '院校知识库', 'CSRankings', 'CarlosJoe', '校徽特色方案（实验）', '191所', '刷新动向左侧', '低透明度', '不改变申请进度', '中华台北奥运旗', '省份／州／地区', '仅已录取', '全部计划', 'GeoNames', '不进入申请备份']) assert(text.includes(content), `Missing manual text: ${content}`)
         assert.equal(await manual.locator('.author-footer').textContent(), '作者：CarlosJoe')
         assert((await manual.locator('.manual-quotation').textContent()).includes('当执拗的黑暗填满长夜的时候'))
       } else assert(!/[\u3400-\u9fff]/.test(await manual.evaluate(el => { const copy = el.cloneNode(true); copy.querySelectorAll('[data-verbatim]').forEach(n => n.remove()); return copy.textContent })))

@@ -1,5 +1,14 @@
 # 本轮验收与发布
 
+## Phase30 / 2.4.0-pre1 逐校配色与启航地图（隔离验收通过，用户已授权发布）
+
+- 已实现258校独立代表色／柔底与“实验”改名、缺徽仍可用、191已审校徽／67缺图、知识库右侧独立校徽、本地启航地图及13出发地／TPE旗／城市本机偏好。代表色有逐校证据，私有非自由参考图片未进入public；258张浅底样张已实际查看，五种左侧文字最小对比度4.5056:1。
+- **最终候选验证已通过**：typecheck／build、**345/345单测（37文件）**、本地**143/143**、cloud**15/15**、accounts**26/26**，共**184浏览器**；两Function独立打包、launcher13、uv离线Excel22、生产依赖audit0漏洞、Git diff检查通过。accounts隔离smoke另实测本机city偏好跨服务和持久浏览器重启保留、未进入云档／分享，原有跨重启凭据／敏感设置／材料／Offer冻结／反馈／公告通过。
+- 主体功能验证包含真实缺徽NUS保存／取消／刷新、业务时间不改、脱敏ID及无身份色、灰／Offer、五语言320px、知识库行高／不重叠、真实WebGL延展／方向／模式、本机城市记忆、无外站申请请求、减少动态、context loss／重试。实际查看NUS／Imperial卡、手机德语地图／选城／选色截图；发现的横向裁球、碎断国名与色板、来源链接贴合均已按真实布局修复后复跑通过。两手册／版本弹窗相关11/11浏览器通过，完整本地143项包含其最终版本。
+- **最终Windows候选dist**：入口JS `index-vhP6F8D6.js`655,077bytes／gzip190,047bytes／SHA256 `210852884dd879b3b3d576aebd844591336d4f0ca2be27fcc556105d158f5ec6`；CSS `index-BywOV4da.css`74,866bytes／gzip16,522／SHA256 `df1bf98929851f4ec5d0435b9dd90ef1bff7c5d26960c1eea97ef87bbf993de9`。地图为按需chunk（SailingMap约1,685KB／gzip646KB、SailingGlobe约113KB／gzip43KB），未进首屏但体积较大，不宣称轻量。check-release240-assets确认191PNG public=dist逐图一致、258主题及三份署名／TPE等资源齐全。
+- 新两手册／ROADMAP／2.4.0-pre1候选日志与五语言已同步，package／lock2.4.0-pre1；RELEASE_NOTES保持`testing`，发布前生产版本仍2.3.1。preview／pets／accounts跨重启／cloud-proxy四套预览、两Function独立隔离、launcher13、Excel22、audit0及diff／私有路径扫描均通过。最终源码与dist冻结在本提交；用户已授权test→main→现有Production，部署后补写deployId和公网只读核验结果。
+- 本轮无子agent，不操作生产账号、密码、隐私、申请业务或计费，不在生产发测试数据；发布前后只进行上述授权流程和只读核验。
+
 ## Phase29 / 2.3.1 校徽与视觉完善（2026-11-03，已发布并核验）
 
 - 四项功能与两手册／五语／2.3.1完整验收通过并已发布。最终typecheck／build、**331/331单测、本地138/138／cloud15/15／accounts26/26（179浏览器）**、四preview／校徽跨服务及浏览器重启／proxy全通过；两Function独立隔离、launcher13／uv离线Excel22／生产依赖audit0漏洞、脚本语法和diff通过。生产基线、暂存审查与发布后公网只读核验均完成。

@@ -1,0 +1,147 @@
+{
+  "policy": "Private reference images only. Use factual representative colours after visual inspection; do not publish the image assets.",
+  "records": [
+    {
+      "id": "che-ethzurich",
+      "image": "https://ethz.ch/staffnet/en/service/communication/corporate-design/colours/_jcr_content/par/image_175356943/image.imageformat.1286.936248541.png",
+      "source": "https://ethz.ch/staffnet/en/service/communication/corporate-design/colours.html",
+      "filename": "che-ethzurich.png",
+      "type": "image/png",
+      "bytes": 12224,
+      "sha256": "f7e2e621e2d6c80e8510b9387bb6e6918d0d41af779bb62629a20b70740f967d",
+      "candidateColors": [
+        "#b83830",
+        "#2060b0",
+        "#007898",
+        "#a00878",
+        "#906810",
+        "#607010",
+        "#687820",
+        "#e8c0c0",
+        "#e0b0d0",
+        "#f0c8c8"
+      ]
+    },
+    {
+      "id": "birmingham-dubai",
+      "image": "https://www.birmingham.ac.uk/Images/logos/uob/uob-dubai-logo-dark.svg",
+      "source": "https://www.birmingham.ac.uk/dubai",
+      "filename": "birmingham-dubai.svg",
+      "type": "image/svg+xml",
+      "bytes": 138268,
+      "sha256": "3c5bbb4c4be9f834caf4077221c1c519e6bf7cab9c1b8759a2f89c9c9758079a",
+      "declaredFills": [
+        "#c59a00",
+        "#fff",
+        "#000",
+        "#2581c4",
+        "#e30613",
+        "#fcc200",
+        "#74490c"
+      ],
+      "candidateColors": [
+        "#e00810",
+        "#2880c8",
+        "#ffc000",
+        "#e0a800",
+        "#d8a000",
+        "#c89800",
+        "#e8b000",
+        "#e81018",
+        "#78b0d8",
+        "#b88808"
+      ]
+    },
+    {
+      "id": "gtiit",
+      "image": "https://www.gtiit.edu.cn/images/aboutlogo.png",
+      "source": "https://www.gtiit.edu.cn/en/about-us.aspx",
+      "filename": "gtiit.png",
+      "type": "image/png",
+      "bytes": 84401,
+      "sha256": "da4ecfe6078f74e8df26177e3b3a04e23bc1879d318b6d1d05e00a2292e14697",
+      "candidateColors": [
+        "#887850",
+        "#102040",
+        "#081838",
+        "#c03018",
+        "#081840",
+        "#101840",
+        "#887048",
+        "#807048",
+        "#182848",
+        "#001038"
+      ]
+    },
+    {
+      "id": "wenzhou-kean",
+      "image": "https://www.wku.edu.cn/sites/main.prod.dpmgr.wku.edu.cn/files/2023-05/wku_brand-2018_2.png",
+      "source": "https://www.wku.edu.cn/en/",
+      "filename": "wenzhou-kean.png",
+      "type": "image/png",
+      "bytes": 46639,
+      "sha256": "0062a7ba25f73edad5e54400b106a8745a476f0ea485aae5d45c7a4e441d0a71",
+      "candidateColors": [
+        "#6898d0",
+        "#6098d0",
+        "#68a0d0",
+        "#68a0d8",
+        "#60a0d0",
+        "#60a0d8",
+        "#6898d8"
+      ]
+    },
+    {
+      "id": "fra-universityofmontpellier",
+      "image": "https://www.umontpellier.fr/wp-content/uploads/2025/12/logo_um_2022_rouge_h73.png",
+      "source": "https://www.umontpellier.fr/en/",
+      "filename": "fra-universityofmontpellier.png",
+      "type": "image/png",
+      "bytes": 11280,
+      "sha256": "0b1466430d9b6ad31f17d6f5ee89c893adc038afa0e3b0eece223af542981c1d",
+      "candidateColors": [
+        "#e83048",
+        "#e83050",
+        "#e81838",
+        "#e81030",
+        "#e82040",
+        "#e82848",
+        "#e80828",
+        "#f898a8",
+        "#f08898",
+        "#f090a0"
+      ]
+    },
+    {
+      "id": "southampton-malaysia",
+      "image": "https://www.southamptonmalaysia.edu.my/sites/default/files/UoSM_logo_v2.png",
+      "source": "https://www.southamptonmalaysia.edu.my/",
+      "filename": "southampton-malaysia.png",
+      "type": "image/png",
+      "bytes": 156085,
+      "sha256": "a8ad217c883ce6e2f7e28ef54f179079fe828a1fb207ddd7c08646974c126ee0",
+      "candidateColors": []
+    },
+    {
+      "id": "cmu-qatar",
+      "image": "https://www.qatar.cmu.edu/wp-content/uploads/2025/12/cropped-site-logo.png",
+      "source": "https://www.qatar.cmu.edu/",
+      "filename": "cmu-qatar.png",
+      "type": "image/png",
+      "bytes": 65231,
+      "sha256": "856f1f798319067e481c2c83e198884233d43223b4576bed4eef9da61bfd398e",
+      "candidateColors": [
+        "#c81030",
+        "#c82038",
+        "#c81838",
+        "#c82840",
+        "#c81830",
+        "#c83048",
+        "#d04058",
+        "#c82040",
+        "#c01030",
+        "#d03850"
+      ]
+    }
+  ]
+}

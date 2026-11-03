@@ -101,7 +101,13 @@
       "id": "aus-swinburneuniversityoftechnology",
       "nameEn": "Swinburne University of Technology",
       "wikidata": "Q787234",
-      "files": []
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Logo of Swinburne University of Technology.svg"
+        }
+      ],
+      "additionalSource": "https://en.wikipedia.org/wiki/Swinburne_University_of_Technology"
     },
     {
       "id": "aus-universityofmelbourne",
@@ -685,7 +691,13 @@
       "id": "dnk-aarhusuniversity",
       "nameEn": "Aarhus University",
       "wikidata": "Q924265",
-      "files": []
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Aarhus University logo.svg"
+        }
+      ],
+      "additionalSource": "https://en.wikipedia.org/wiki/Aarhus_University"
     },
     {
       "id": "dnk-technicaluniversityofdenmark",
@@ -1099,8 +1111,13 @@
         {
           "property": "P154",
           "file": "Exeposé Logo 2012 - present (cropped).jpg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Arms of the University of Exeter.svg"
         }
-      ]
+      ],
+      "additionalSource": "https://en.wikipedia.org/wiki/University_of_Exeter"
     },
     {
       "id": "gbr-universityofglasgow",
@@ -1139,7 +1156,13 @@
       "id": "gbr-universityofliverpool",
       "nameEn": "University of Liverpool",
       "wikidata": "Q499510",
-      "files": []
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Arms of the University of Liverpool.svg"
+        }
+      ],
+      "additionalSource": "https://en.wikipedia.org/wiki/University_of_Liverpool"
     },
     {
       "id": "gbr-universityofnottingham",
@@ -1266,7 +1289,13 @@
       "id": "ita-almamaterstudiorumuniversitadibologna",
       "nameEn": "University of Bologna",
       "wikidata": "Q131262",
-      "files": []
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Seal of the University of Bologna.svg"
+        }
+      ],
+      "additionalSource": "https://en.wikipedia.org/wiki/University_of_Bologna"
     },
     {
       "id": "ita-politecnicodimilano",
@@ -1400,7 +1429,13 @@
       "id": "kor-hanyanguniversity",
       "nameEn": "Hanyang University",
       "wikidata": "Q40006",
-      "files": []
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Hanyang University KORENG logo.svg"
+        }
+      ],
+      "additionalSource": "https://en.wikipedia.org/wiki/Hanyang_University"
     },
     {
       "id": "kor-kaist",
@@ -1527,7 +1562,13 @@
       "id": "mys-universititeknologimalaysiautm",
       "nameEn": "University of Technology Malaysia",
       "wikidata": "Q24401",
-      "files": []
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "UTM-LOGO.png"
+        }
+      ],
+      "additionalSource": "https://en.wikipedia.org/wiki/University_of_Technology_Malaysia"
     },
     {
       "id": "nottingham-malaysia",
@@ -1581,8 +1622,13 @@
         {
           "property": "P154",
           "file": "Logo Erasmus Universiteit Rotterdam.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Erasmus University Rotterdam Stacked logo (Colour).png"
         }
-      ]
+      ],
+      "additionalSource": "https://en.wikipedia.org/wiki/Erasmus_University_Rotterdam"
     },
     {
       "id": "nld-leidenuniversity",
@@ -1681,8 +1727,13 @@
         {
           "property": "P154",
           "file": "University of Otago Logo.jpg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Arms of the University of Otago.svg"
         }
-      ]
+      ],
+      "additionalSource": "https://en.wikipedia.org/wiki/University_of_Otago"
     },
     {
       "id": "cmu-qatar",
@@ -1729,7 +1780,13 @@
       "id": "tum-asia",
       "nameEn": "Technical University of Munich Asia",
       "wikidata": "Q5551132",
-      "files": []
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "TUM Asia Logo.svg"
+        }
+      ],
+      "additionalSource": "https://en.wikipedia.org/wiki/TUM_Asia"
     },
     {
       "id": "swe-chalmersuniversityoftechnology",
@@ -1739,8 +1796,13 @@
         {
           "property": "P154",
           "file": "Avancez - 1829.JPG"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Chalmers wordmark.svg"
         }
-      ]
+      ],
+      "additionalSource": "https://en.wikipedia.org/wiki/Chalmers_University_of_Technology"
     },
     {
       "id": "swe-karolinskainstitute",
@@ -1819,7 +1881,13 @@
       "id": "usa-baylorcollegeofmedicinebcm",
       "nameEn": "Baylor College of Medicine",
       "wikidata": "Q2892284",
-      "files": []
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Baylor College of Medicine Logo.png"
+        }
+      ],
+      "additionalSource": "https://en.wikipedia.org/wiki/Baylor_College_of_Medicine"
     },
     {
       "id": "usa-bostoncollegebc",
@@ -2162,7 +2230,13 @@
       "id": "usa-rockefelleruniversity",
       "nameEn": "The Rockefeller University",
       "wikidata": "Q270272",
-      "files": []
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Rockefeller University logo.png"
+        }
+      ],
+      "additionalSource": "https://en.wikipedia.org/wiki/Rockefeller_University"
     },
     {
       "id": "usa-rutgersthestateuniversityofnewjerseynewbrunswick",
@@ -2444,13 +2518,25 @@
       "id": "usa-universityofnorthcarolinaatchapelhill",
       "nameEn": "University of North Carolina at Chapel Hill",
       "wikidata": "Q192334",
-      "files": []
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "University of North Carolina at Chapel Hill seal.svg"
+        }
+      ],
+      "additionalSource": "https://en.wikipedia.org/wiki/University_of_North_Carolina_at_Chapel_Hill"
     },
     {
       "id": "usa-universityofnotredame",
       "nameEn": "University of Notre Dame",
       "wikidata": "Q178848",
-      "files": []
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Notre Dame seal (2).svg"
+        }
+      ],
+      "additionalSource": "https://en.wikipedia.org/wiki/University_of_Notre_Dame"
     },
     {
       "id": "usa-universityofpennsylvania",

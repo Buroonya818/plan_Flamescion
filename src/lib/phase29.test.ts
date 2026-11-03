@@ -14,7 +14,7 @@ import { UNIVERSITIES } from '../data/universities'
 
 describe('reviewed university marks and waiting appearance', () => {
   it('publishes only reviewed raster files with intact source hashes and pale readable colors', () => {
-    expect(branding.records).toHaveLength(176)
+    expect(branding.records).toHaveLength(191)
     expect(UNIVERSITY_BRANDING_COUNT).toBe(branding.records.length)
     expect(readdirSync('public/university-logos').filter(file => file.endsWith('.png')).sort()).toEqual(branding.records.map(row => `${row.id}.png`).sort())
     const sourceById = new Map(downloads.records.map(row => [row.id, row]))

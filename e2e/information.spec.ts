@@ -12,6 +12,7 @@ test('administrator guide covers advanced features and navigation without changi
   for (const section of ADMIN_GUIDE) await expect(dialog.getByRole('heading', { name: section.title, exact: true })).toBeAttached()
   await expect(dialog).toContainText('默认未完成')
   await expect(dialog).toContainText('分支本身不隔离生产数据库')
+  for (const text of ['校徽特色方案（实验）', '258所', '191所', '省份／州／地区', '中华台北奥运旗', '仅已录取', '全部计划', 'GeoNames', '不进入申请备份']) await expect(dialog).toContainText(text)
   await dialog.getByRole('button', { name: '标签与进度档位配置', exact: true }).click()
   await expect(dialog.getByRole('heading', { name: '标签与进度档位配置', exact: true })).toBeInViewport()
   await page.screenshot({ path: 'test-results/phase14-guide-desktop.png' })
@@ -48,7 +49,7 @@ test('five languages translate the guide and records, distinguishing verified re
     await expect(dialog.getByRole('heading', { name: `v${APP_VERSION}`, exact: true })).toBeVisible()
     await expect(dialog.getByRole('heading', { name: 'v1.0.0', exact: true })).toBeVisible()
     if (locale === 'en') {
-      await expect(dialog.locator('.release-note').first()).toContainText(APP_VERSION.includes('-') ? 'Test release · Pending review' : 'Verified version')
+      await expect(dialog.locator('.release-note').first()).toContainText(RELEASE_NOTES.find(note => note.version === APP_VERSION)!.status === 'testing' ? 'Test release · Pending review' : 'Verified version')
       await expect(dialog.locator('.release-note').filter({ has: page.getByRole('heading', { name: 'v1.1.0-beta.1', exact: true }) })).toContainText('Test release · Pending review')
       await expect(dialog).toContainText('Account features depend on deployment settings')
       await page.screenshot({ path: 'test-results/phase14-release-notes-en.png' })

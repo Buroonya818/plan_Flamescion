@@ -1,10 +1,10 @@
 # 院校校徽／校标来源与许可
 
-核对日期：2026-11-02。覆盖现有258所院校中的176所，其余未采用不明、错配、非正式或不适合的素材。原目录与排名不因有无校徽改变。
+核对日期：2026-11-03。覆盖现有258所院校中的191所，其余未采用不明、错配、非正式或不适合的素材。原目录与排名不因有无校徽改变。
 
 仅用于识别院校，不代表学校认可、合作或背书；开放著作权许可不等于放弃商标／徽章等权利。每个图像分别保留其原许可，CC BY／CC BY-SA作品的PNG衍生版本继续按该许可提供，并链接原作者与原文件。不得把本站开源代码的许可理解为统一覆盖这些第三方图案。
 
-等待配色从所采用图案中的有色像素提取并与白色混合，属于展示配色，不冒称院校官方品牌色值或官方视觉规范；单色图案采用中性浅色。
+等待卡片配色已与校徽图案分开，按逐校已核实的代表色生成柔和浅底，见 /university-themes/SOURCES.md；不是官方品牌色值或官方视觉规范。校徽图像仍按各自许可提供。
 
 ## 澳大利亚国立大学 / Australian National University
 
@@ -987,6 +987,15 @@
 - 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
 - 本地文件：/university-logos/nld-vrijeuniversiteitamsterdam.png · SHA256 a6750313550a818f75ad1cfdf27b4c068408edf0029ce4aee882470fee113c8e
 
+## 奥塔哥大学 / University of Otago
+
+- 文件：File:Arms of the University of Otago.svg · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Arms_of_the_University_of_Otago.svg)
+- 作者：Stanley Bannerman
+- 来源说明：This vector image includes elements that have been taken or adapted from this file:
+- 许可：[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)；标识限制：商标等非著作权限制仍可能适用。
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/nzl-universityofotago.png · SHA256 8cc88a923dd8fe331e9d72da6f7a44e9c3f9e72c1098ca3d4763050c512f8a8f
+
 ## 西北大学卡塔尔分校 / Northwestern University in Qatar
 
 - 文件：File:Northwestern-university-qatar.png · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Northwestern-university-qatar.png)
@@ -995,6 +1004,15 @@
 - 许可：[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)；标识限制：商标等非著作权限制仍可能适用。
 - 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
 - 本地文件：/university-logos/northwestern-qatar.png · SHA256 d88243521e1bf43f90901c8c96efe24bcdd33d431f15383c3b553895230e546b
+
+## 查尔摩斯工学院 / Chalmers University of Technology
+
+- 文件：File:Chalmers wordmark.svg · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Chalmers_wordmark.svg)
+- 作者：Chalmers University of Technology
+- 来源说明：https://www.chalmers.se/SiteCollectionImages/Logotyper/Chalmers%20logotyp/eps/ChalmersU_black.eps
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：trademarked
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/swe-chalmersuniversityoftechnology.png · SHA256 e6c1c176c3d2b397d9c5a13aecfd510690479dcaf07dfe184bb00949fa8487db
 
 ## 隆德大学 / Lund University
 
@@ -1589,3 +1607,120 @@
 - 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：trademarked
 - 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
 - 本地文件：/university-logos/usa-yaleuniversity.png · SHA256 e2fbeb058950f15562be3a19485fd5b18b0c022bff344c016e4c894fa33780f7
+
+## 斯威本科技大学 / Swinburne University of Technology
+
+- 文件：File:Logo of Swinburne University of Technology.svg · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Logo_of_Swinburne_University_of_Technology.svg)
+- 作者：Swinburne University of Technology
+- 来源说明：https://www.swinburne.edu.au/
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：商标等非著作权限制仍可能适用。
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/aus-swinburneuniversityoftechnology.png · SHA256 92aa6775d130e0597919ecf44102c79431cbeecf8b040ae0934bae6741a2c0e5
+
+## 奥胡斯大学 / Aarhus University
+
+- 文件：File:Aarhus University logo.svg · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Aarhus_University_logo.svg)
+- 作者：Aarhus University
+- 来源说明：Own work using: https://medarbejdere.au.dk/en/administration/communication/guidelines/guidelinesforlogo/
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：trademarked
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/dnk-aarhusuniversity.png · SHA256 1a5b9a9a861cb57c983bfb1951f2bc723adf158b1ffa3b768cb40f2a9c94155f
+
+## 埃克塞特大学 / University of Exeter
+
+- 文件：File:Arms of the University of Exeter.svg · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Arms_of_the_University_of_Exeter.svg)
+- 作者：Hogweard
+- 来源说明：Own work
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：商标等非著作权限制仍可能适用。
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/gbr-universityofexeter.png · SHA256 68155218eef96d1c4044726da5003267b1614acfb037ee7dd244d775a69924df
+
+## 利物浦大学 / University of Liverpool
+
+- 文件：File:Arms of the University of Liverpool.svg · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Arms_of_the_University_of_Liverpool.svg)
+- 作者：Shadowssettle; component artwork by Syryatsu, Eugenio Hansen OFS, SajoR, Bluebear2 and TilmannR
+- 来源说明：Own work by Shadowssettle (2020), incorporating the credited heraldic dove, wings, palm, book and motto-scroll elements. Complete component links and attribution: https://commons.wikimedia.org/w/index.php?title=File:Arms_of_the_University_of_Liverpool.svg&oldid=1107458320
+- 许可：[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)；标识限制：trademarked
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/gbr-universityofliverpool.png · SHA256 0aaaaa6bef2b6166b63eaf26dbb44b4f8b3090a23d33d4d1726a144b1a7f83b2
+
+## 博洛尼亚大学 / University of Bologna
+
+- 文件：File:Seal of the University of Bologna.svg · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Seal_of_the_University_of_Bologna.svg)
+- 作者：Vectorized by User:Nandhp
+- 来源说明：Vectorization of raster image from 1
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：insigniatrademarked
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/ita-almamaterstudiorumuniversitadibologna.png · SHA256 d69ab7dd22aff7a817d3849075d3032983b79a263174b54a8afc2988351b4562
+
+## 汉阳大学 / Hanyang University
+
+- 文件：File:Hanyang University KORENG logo.svg · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Hanyang_University_KORENG_logo.svg)
+- 作者：Hanyang University
+- 来源说明：https://www.hanyang.ac.kr/web/eng/identity
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：trademarked
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/kor-hanyanguniversity.png · SHA256 3ac32eeae49813973cfd3f9821a6542c43f1855c81420a8e8e941653b7514f10
+
+## 马来西亚工艺大学 / University of Technology Malaysia
+
+- 文件：File:UTM-LOGO.png · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:UTM-LOGO.png)
+- 作者：Idiana cropped form the other version
+- 来源说明：Own work
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：商标等非著作权限制仍可能适用。
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/mys-universititeknologimalaysiautm.png · SHA256 abef9781867b1c530a924df0fb41b37319356ded48fbbb755884ef9e21123094
+
+## 鹿特丹伊拉斯姆斯大学 / Erasmus University Rotterdam
+
+- 文件：File:Erasmus University Rotterdam Stacked logo (Colour).png · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Erasmus_University_Rotterdam_Stacked_logo_%28Colour%29.png)
+- 作者：Mr. D. E. Mophon
+- 来源说明：SVG elements from:  File:Erasmus_University_Rotterdam_Stacked_logo.png
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：商标等非著作权限制仍可能适用。
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/nld-erasmusuniversityrotterdam.png · SHA256 62c6c3e59ed908fdf659200cde7cce63247e8204472f1513fdd19a95e3bdfadf
+
+## 慕尼黑工业大学亚洲校区 / Technical University of Munich Asia
+
+- 文件：File:TUM Asia Logo.svg · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:TUM_Asia_Logo.svg)
+- 作者：TUM Asia
+- 来源说明：https://www.tum.de
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：trademarked
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/tum-asia.png · SHA256 540b49a38b28aaf56735fbca717135e522ebf6380c38dc18a1460cd758c398c4
+
+## 贝勒医学院 / Baylor College of Medicine
+
+- 文件：File:Baylor College of Medicine Logo.png · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Baylor_College_of_Medicine_Logo.png)
+- 作者：Baylor College of Medicine
+- 来源说明：https://plus.google.com/+baylorcollegemedicine/posts
+- 许可：[CC BY 3.0](https://creativecommons.org/licenses/by/3.0)；标识限制：商标等非著作权限制仍可能适用。
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/usa-baylorcollegeofmedicinebcm.png · SHA256 c4fd0eadb3306cc1d1781eed1997212fdac868f8805ce469b25d781e0f721fe7
+
+## 洛克菲勒大学 / The Rockefeller University
+
+- 文件：File:Rockefeller University logo.png · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Rockefeller_University_logo.png)
+- 作者：Unknown authorUnknown author
+- 来源说明：https://www.rockefeller.edu/public-affairs/visualresources/logo-usage/
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：trademarked
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/usa-rockefelleruniversity.png · SHA256 d19d4500fe8074dfd415f0bd405a096536a60c86779eb4ba85c8ec654bf6af69
+
+## 北卡罗来纳大学教堂山分校 / University of North Carolina at Chapel Hill
+
+- 文件：File:University of North Carolina at Chapel Hill seal.svg · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:University_of_North_Carolina_at_Chapel_Hill_seal.svg)
+- 作者：University of North Carolina Chapel Hill
+- 来源说明：http://www.unc.edu/depts/design/manual/6_UnivSeal_OtherLogos.pdf
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：trademarked
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/usa-universityofnorthcarolinaatchapelhill.png · SHA256 ed26d95466952adf5b2350fb22950a151e82f0f7c7643925cd23673e2aeef21f
+
+## 圣母大学 / University of Notre Dame
+
+- 文件：File:University of Notre Dame seal (2).svg · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:University_of_Notre_Dame_seal_%282%29.svg)
+- 作者：University of Notre Dame
+- 来源说明：University website
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：trademarked
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/usa-universityofnotredame.png · SHA256 5079efbc42bd4cb6914d79a8ae48fbef284afb75a406d444709bffa549a9b689

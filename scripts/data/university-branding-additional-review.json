@@ -1,0 +1,35 @@
+{
+  "status": "accepted",
+  "reviewedAt": "2026-11-03",
+  "preferred": {
+    "aus-swinburneuniversityoftechnology": "Logo of Swinburne University of Technology.svg",
+    "gbr-universityofexeter": "Arms of the University of Exeter.svg",
+    "gbr-universityofliverpool": "Arms of the University of Liverpool.svg",
+    "dnk-aarhusuniversity": "Aarhus University logo.svg",
+    "ita-almamaterstudiorumuniversitadibologna": "Seal of the University of Bologna.svg",
+    "kor-hanyanguniversity": "Hanyang University KORENG logo.svg",
+    "mys-universititeknologimalaysiautm": "UTM-LOGO.png",
+    "nld-erasmusuniversityrotterdam": "Erasmus University Rotterdam Stacked logo (Colour).png",
+    "tum-asia": "TUM Asia Logo.svg",
+    "nzl-universityofotago": "Arms of the University of Otago.svg",
+    "usa-baylorcollegeofmedicinebcm": "Baylor College of Medicine Logo.png",
+    "usa-universityofnotredame": "University of Notre Dame seal (2).svg",
+    "usa-universityofnorthcarolinaatchapelhill": "University of North Carolina at Chapel Hill seal.svg",
+    "usa-rockefelleruniversity": "Rockefeller University logo.png",
+    "swe-chalmersuniversityoftechnology": "Chalmers wordmark.svg"
+  },
+  "excluded": {},
+  "attributionOverrides": {
+    "gbr-universityofliverpool": {
+      "artist": "Shadowssettle; component artwork by Syryatsu, Eugenio Hansen OFS, SajoR, Bluebear2 and TilmannR",
+      "credit": "Own work by Shadowssettle (2020), incorporating the credited heraldic dove, wings, palm, book and motto-scroll elements. Complete component links and attribution: https://commons.wikimedia.org/w/index.php?title=File:Arms_of_the_University_of_Liverpool.svg&oldid=1107458320",
+      "checkedSource": "https://commons.wikimedia.org/w/index.php?title=File:Arms_of_the_University_of_Liverpool.svg&oldid=1107458320"
+    }
+  },
+  "notes": [
+    "All 15 staged raster images were visually inspected on test-results/branding-additional-contact-1.png on 2026-11-03. Clean standalone artwork and exact institution names confirmed; wordmarks are labeled logos, not invented heraldic crests.",
+    "Exeter uses the actual university arms, not the previously rejected student-newspaper image. Otago and Chalmers use clean artwork, not rejected building photographs.",
+    "Purdue system, Rutgers system, Colorado system, Xiamen parent and CUHK/CUHK Shenzhen shared-emblem candidates remain unapproved pending institution-specific identity/use evidence. Do not silently inherit them.",
+    "Missing Commons files may be local non-free Wikipedia files. Missing does not mean no emblem exists; do not relabel them as freely licensed."
+  ]
+}

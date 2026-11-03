@@ -1,15 +1,12 @@
 {
-  "reviewedAt": "2026-11-02",
+  "reviewedAt": "2026-11-03",
   "policy": "Existing catalog identities only. A Wikidata claim is a candidate, not approval. Reject branch, athletics, student-publication and unofficial substitutions; preserve original artwork and source licensing. Final raster contact-sheet inspection remains required.",
   "excluded": {
     "aus-universityofnewsouthwalesunswsydney": "The candidate identifies UNSW Canberra, not the catalog's UNSW Sydney identity.",
-    "gbr-universityofexeter": "Exeposé is the student newspaper, not the university's mark.",
     "gbr-ucl": "The candidate description explicitly calls this an unofficial coat of arms; do not present it as an official university mark.",
     "usa-purdueuniversity": "The candidate is labeled as the university system; no reviewed campus-specific substitution.",
     "usa-rutgersthestateuniversityofnewjerseynewbrunswick": "The candidate identifies the Scarlet Knights athletics team, not the university mark.",
     "gbr-universityofedinburgh": "Visual review: this is a photograph of a carved crest, not a clean standalone mark suitable for the requested watermark.",
-    "nzl-universityofotago": "Visual review: building/sign photograph rather than clean standalone artwork.",
-    "swe-chalmersuniversityoftechnology": "Visual review: the source is a facade photograph with a large brick background.",
     "swe-kthroyalinstituteoftechnology": "Visual review: the source is an exterior sign/landscape photograph, not standalone artwork."
   },
   "preferred": {
@@ -34,6 +31,27 @@
     "usa-brownuniversity": "Brown Coat of Arms.svg",
     "usa-casewesternreserveuniversity": "CWRU Two-line horizontal logo Blue.svg",
     "usa-cornelluniversity": "Cornell Shield Heraldic.svg",
-    "usa-harvarduniversity": "Harvard University coat of arms.svg"
-  }
+    "usa-harvarduniversity": "Harvard University coat of arms.svg",
+    "aus-swinburneuniversityoftechnology": "Logo of Swinburne University of Technology.svg",
+    "dnk-aarhusuniversity": "Aarhus University logo.svg",
+    "gbr-universityofexeter": "Arms of the University of Exeter.svg",
+    "gbr-universityofliverpool": "Arms of the University of Liverpool.svg",
+    "ita-almamaterstudiorumuniversitadibologna": "Seal of the University of Bologna.svg",
+    "kor-hanyanguniversity": "Hanyang University KORENG logo.svg",
+    "mys-universititeknologimalaysiautm": "UTM-LOGO.png",
+    "nld-erasmusuniversityrotterdam": "Erasmus University Rotterdam Stacked logo (Colour).png",
+    "nzl-universityofotago": "Arms of the University of Otago.svg",
+    "tum-asia": "TUM Asia Logo.svg",
+    "swe-chalmersuniversityoftechnology": "Chalmers wordmark.svg",
+    "usa-baylorcollegeofmedicinebcm": "Baylor College of Medicine Logo.png",
+    "usa-rockefelleruniversity": "Rockefeller University logo.png",
+    "usa-universityofnorthcarolinaatchapelhill": "University of North Carolina at Chapel Hill seal.svg",
+    "usa-universityofnotredame": "University of Notre Dame seal (2).svg"
+  },
+  "retiredExclusions": {
+    "gbr-universityofexeter": "Exeposé is the student newspaper, not the university's mark.",
+    "nzl-universityofotago": "Visual review: building/sign photograph rather than clean standalone artwork.",
+    "swe-chalmersuniversityoftechnology": "Visual review: the source is a facade photograph with a large brick background."
+  },
+  "additionalReview": "university-branding-additional-review.json"
 }

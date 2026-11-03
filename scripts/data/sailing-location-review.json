@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "policy": "Use the exact catalog institution's non-deprecated Earth P625 reference, preferring preferred statements. Coordinates are reference points, not a promise of a specific program campus. Never inherit another institution's coordinates. Nearest GeoNames populated place is a local reference label, not online geocoding or an official address.",
+  "overrides": {
+    "cityu-dongguan": {
+      "latitude": 22.88737,
+      "longitude": 113.93129,
+      "granularity": "campus",
+      "source": "https://zh.wikipedia.org/wiki/香港城市大學（東莞）",
+      "identitySource": "https://www.cityu-dg.edu.cn/en/location.html",
+      "note": "Exact Dongguan institution; official campus address 8 Gaoxiong Road, Songshan Lake. Do not use Hong Kong parent coordinates."
+    },
+    "gtiit": {
+      "geonames": "1795940",
+      "granularity": "city",
+      "identitySource": "https://www.gtiit.edu.cn/en/about-us.aspx",
+      "note": "Official source confirms Shantou. City reference point only, not the Technion's Haifa campus or an invented campus position."
+    },
+    "southampton-malaysia": {
+      "geonames": "10063567",
+      "granularity": "city",
+      "identitySource": "https://www.southampton.ac.uk/my/locations/malaysia_campus.page",
+      "note": "Official source confirms Eco Galleria, Iskandar Puteri after October 2021 relocation. Use the city reference, not old EduCity or UK parent campus."
+    },
+    "birmingham-dubai": {
+      "geonames": "292223",
+      "granularity": "city",
+      "identitySource": "https://www.birmingham.ac.uk/dubai",
+      "note": "Explicit Dubai institution. Dubai city reference only, never Birmingham UK coordinates."
+    }
+  },
+  "unavailable": {
+    "usa-universityofmassachusetts": "University system spanning multiple cities, with no unique applicable campus P625. Do not substitute Amherst or system administrative offices as the student's destination."
+  }
+}

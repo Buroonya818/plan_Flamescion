@@ -22,7 +22,7 @@ test('waiting uses gray date states, eight saved pastel choices, festive Offers 
   const dialog = page.getByRole('dialog', { name: '卡片颜色', exact: true })
   await expect(dialog).not.toContainText('八种浅色只改变卡片外观')
   await expect(dialog.locator('input[type="radio"]:not([value="university"])')).toHaveCount(8)
-  await expect(dialog.getByRole('radio', { name: '校徽特色方案', exact: true })).toBeDisabled()
+  await expect(dialog.getByRole('radio', { name: '校徽特色方案（实验）', exact: true })).toBeEnabled()
   for (const color of WAITING_COLORS) {
     await dialog.getByRole('radio', { name: color.label, exact: true }).check()
     await expect(dialog.getByRole('radio', { name: color.label, exact: true })).toBeChecked()

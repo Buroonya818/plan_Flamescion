@@ -1,6 +1,6 @@
 {
   "name": "flamescion-application-planner",
-  "version": "2.3.1",
+  "version": "2.4.0-pre1",
   "private": true,
   "type": "module",
   "engines": {

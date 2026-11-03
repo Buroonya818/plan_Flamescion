@@ -13,7 +13,9 @@ describe('administrator guide and release metadata', () => {
     expect(APP_VERSION).toBe(lock.version)
     expect(APP_VERSION).toBe(lock.packages[''].version)
     expect(APP_VERSION).toBe(RELEASE_NOTES[0].version)
-    expect(RELEASE_NOTES[0].status).toBe(APP_VERSION.includes('-') ? 'testing' : 'accepted')
+    // A stable-number development candidate is not automatically accepted merely because it lacks “beta”.
+    expect(RELEASE_NOTES.find(note => note.version === '2.4.0-pre1')?.status).toBe('testing')
+    expect(RELEASE_NOTES.find(note => note.version === '2.3.1')?.status).toBe('accepted')
   })
   it('keeps platform administration and consent internals out of public release notes', () => {
     expect(JSON.stringify(RELEASE_NOTES)).not.toMatch(/大管理员|平台管理|operator-|动态验证码|六位|60秒|账号备注|备注查询/)

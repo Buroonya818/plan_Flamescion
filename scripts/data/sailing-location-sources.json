@@ -1,0 +1,2072 @@
+{
+  "policy": "Use the exact catalog institution's non-deprecated Earth P625 reference, preferring preferred statements. Coordinates are reference points, not a promise of a specific program campus. Never inherit another institution's coordinates. Nearest GeoNames populated place is a local reference label, not online geocoding or an official address.",
+  "records": [
+    {
+      "id": "are-khalifauniversity",
+      "source": "https://www.wikidata.org/wiki/Q6399651",
+      "geonames": "292968",
+      "nearestPlace": "Abu Dhabi",
+      "distanceKm": 0.471,
+      "granularity": "reference"
+    },
+    {
+      "id": "nyu-abudhabi",
+      "source": "https://www.wikidata.org/wiki/Q566189",
+      "geonames": "292968",
+      "nearestPlace": "Abu Dhabi",
+      "distanceKm": 8.938,
+      "granularity": "reference"
+    },
+    {
+      "id": "birmingham-dubai",
+      "source": "https://www.geonames.org/292223",
+      "geonames": "292223",
+      "nearestPlace": "Dubai",
+      "distanceKm": 0.0,
+      "granularity": "city",
+      "identitySource": "https://www.birmingham.ac.uk/dubai",
+      "note": "Explicit Dubai institution. Dubai city reference only, never Birmingham UK coordinates."
+    },
+    {
+      "id": "aus-adelaideuniversity",
+      "source": "https://www.wikidata.org/wiki/Q123125135",
+      "geonames": "11523825",
+      "nearestPlace": "Adelaide city centre",
+      "distanceKm": 0.979,
+      "granularity": "reference"
+    },
+    {
+      "id": "aus-australiannationaluniversityanu",
+      "source": "https://www.wikidata.org/wiki/Q127990",
+      "geonames": "8347868",
+      "nearestPlace": "Canberra City",
+      "distanceKm": 0.884,
+      "granularity": "reference"
+    },
+    {
+      "id": "aus-curtinuniversity",
+      "source": "https://www.wikidata.org/wiki/Q1145497",
+      "geonames": "8348675",
+      "nearestPlace": "East Victoria Park",
+      "distanceKm": 2.015,
+      "granularity": "reference"
+    },
+    {
+      "id": "aus-deakinuniversity",
+      "source": "https://www.wikidata.org/wiki/Q1180978",
+      "geonames": "2144326",
+      "nearestPlace": "Waurn Ponds",
+      "distanceKm": 2.406,
+      "granularity": "reference"
+    },
+    {
+      "id": "aus-macquarieuniversitysydneyaustralia",
+      "source": "https://www.wikidata.org/wiki/Q741082",
+      "geonames": "9972821",
+      "nearestPlace": "Marsfield",
+      "distanceKm": 0.723,
+      "granularity": "reference"
+    },
+    {
+      "id": "aus-monashuniversity",
+      "source": "https://www.wikidata.org/wiki/Q598841",
+      "geonames": "2171400",
+      "nearestPlace": "Clayton",
+      "distanceKm": 2.093,
+      "granularity": "reference"
+    },
+    {
+      "id": "aus-queenslanduniversityoftechnologyqut",
+      "source": "https://www.wikidata.org/wiki/Q1144750",
+      "geonames": "11523822",
+      "nearestPlace": "Brisbane central business district",
+      "distanceKm": 0.627,
+      "granularity": "reference"
+    },
+    {
+      "id": "aus-rmituniversity",
+      "source": "https://www.wikidata.org/wiki/Q1057890",
+      "geonames": "2158177",
+      "nearestPlace": "Melbourne",
+      "distanceKm": 0.692,
+      "granularity": "reference"
+    },
+    {
+      "id": "aus-swinburneuniversityoftechnology",
+      "source": "https://www.wikidata.org/wiki/Q787234",
+      "geonames": "2163782",
+      "nearestPlace": "Hawthorn",
+      "distanceKm": 0.259,
+      "granularity": "reference"
+    },
+    {
+      "id": "aus-universityofmelbourne",
+      "source": "https://www.wikidata.org/wiki/Q319078",
+      "geonames": "2172293",
+      "nearestPlace": "Carlton",
+      "distanceKm": 0.619,
+      "granularity": "reference"
+    },
+    {
+      "id": "aus-universityofnewsouthwalesunswsydney",
+      "source": "https://www.wikidata.org/wiki/Q734764",
+      "geonames": "6621337",
+      "nearestPlace": "Kingsford",
+      "distanceKm": 0.913,
+      "granularity": "reference"
+    },
+    {
+      "id": "aus-universityofqueensland",
+      "source": "https://www.wikidata.org/wiki/Q866012",
+      "geonames": "6943567",
+      "nearestPlace": "Highgate Hill",
+      "distanceKm": 1.063,
+      "granularity": "reference"
+    },
+    {
+      "id": "aus-universityofsydney",
+      "source": "https://www.wikidata.org/wiki/Q487556",
+      "geonames": "2171589",
+      "nearestPlace": "Chippendale",
+      "distanceKm": 0.693,
+      "granularity": "reference"
+    },
+    {
+      "id": "aus-universityoftechnologysydneyuts",
+      "source": "https://www.wikidata.org/wiki/Q1145731",
+      "geonames": "2171589",
+      "nearestPlace": "Chippendale",
+      "distanceKm": 0.473,
+      "granularity": "reference"
+    },
+    {
+      "id": "aus-universityofwesternaustralia",
+      "source": "https://www.wikidata.org/wiki/Q1517021",
+      "geonames": "2064874",
+      "nearestPlace": "Nedlands",
+      "distanceKm": 1.081,
+      "granularity": "reference"
+    },
+    {
+      "id": "aus-universityofwollongong",
+      "source": "https://www.wikidata.org/wiki/Q1350021",
+      "geonames": "2177113",
+      "nearestPlace": "Balgownie",
+      "distanceKm": 1.239,
+      "granularity": "reference"
+    },
+    {
+      "id": "aut-medicaluniversityofvienna",
+      "source": "https://www.wikidata.org/wiki/Q700731",
+      "geonames": "12214080",
+      "nearestPlace": "Alsergrund",
+      "distanceKm": 0.449,
+      "granularity": "reference"
+    },
+    {
+      "id": "aut-technischeuniversitatwien",
+      "source": "https://www.wikidata.org/wiki/Q689400",
+      "geonames": "2761369",
+      "nearestPlace": "Vienna",
+      "distanceKm": 1.102,
+      "granularity": "reference"
+    },
+    {
+      "id": "aut-universityofvienna",
+      "source": "https://www.wikidata.org/wiki/Q165980",
+      "geonames": "2775260",
+      "nearestPlace": "Innere Stadt",
+      "distanceKm": 0.969,
+      "granularity": "reference"
+    },
+    {
+      "id": "can-mcgilluniversity",
+      "source": "https://www.wikidata.org/wiki/Q201492",
+      "geonames": "12626178",
+      "nearestPlace": "Milton-Parc",
+      "distanceKm": 0.606,
+      "granularity": "reference"
+    },
+    {
+      "id": "can-mcmasteruniversity",
+      "source": "https://www.wikidata.org/wiki/Q632891",
+      "geonames": "5969782",
+      "nearestPlace": "Hamilton",
+      "distanceKm": 5.798,
+      "granularity": "reference"
+    },
+    {
+      "id": "can-queensuniversityatkingston",
+      "source": "https://www.wikidata.org/wiki/Q1420038",
+      "geonames": "5992500",
+      "nearestPlace": "Kingston",
+      "distanceKm": 1.236,
+      "granularity": "reference"
+    },
+    {
+      "id": "can-universitedemontreal",
+      "source": "https://www.wikidata.org/wiki/Q392189",
+      "geonames": "12626165",
+      "nearestPlace": "Outremont",
+      "distanceKm": 1.353,
+      "granularity": "reference"
+    },
+    {
+      "id": "can-universityofalberta",
+      "source": "https://www.wikidata.org/wiki/Q640694",
+      "geonames": "5959674",
+      "nearestPlace": "Garneau",
+      "distanceKm": 0.886,
+      "granularity": "reference"
+    },
+    {
+      "id": "can-universityofbritishcolumbia",
+      "source": "https://www.wikidata.org/wiki/Q391028",
+      "geonames": "13512547",
+      "nearestPlace": "University Endowment Lands",
+      "distanceKm": 1.002,
+      "granularity": "reference"
+    },
+    {
+      "id": "can-universityofcalgary",
+      "source": "https://www.wikidata.org/wiki/Q1067471",
+      "geonames": "6173534",
+      "nearestPlace": "Varsity",
+      "distanceKm": 2.226,
+      "granularity": "reference"
+    },
+    {
+      "id": "can-universityofottawa",
+      "source": "https://www.wikidata.org/wiki/Q627969",
+      "geonames": "6140750",
+      "nearestPlace": "Sandy Hill",
+      "distanceKm": 0.444,
+      "granularity": "reference"
+    },
+    {
+      "id": "can-universityoftoronto",
+      "source": "https://www.wikidata.org/wiki/Q180865",
+      "geonames": "12156837",
+      "nearestPlace": "University of Toronto",
+      "distanceKm": 0.439,
+      "granularity": "reference"
+    },
+    {
+      "id": "can-universityofwaterloo",
+      "source": "https://www.wikidata.org/wiki/Q1049470",
+      "geonames": "13580692",
+      "nearestPlace": "Beechwood",
+      "distanceKm": 1.235,
+      "granularity": "reference"
+    },
+    {
+      "id": "can-westernuniversity",
+      "source": "https://www.wikidata.org/wiki/Q1144262",
+      "geonames": "6058560",
+      "nearestPlace": "London",
+      "distanceKm": 4.416,
+      "granularity": "reference"
+    },
+    {
+      "id": "che-epflecolepolytechniquefederaledelausanne",
+      "source": "https://www.wikidata.org/wiki/Q262760",
+      "geonames": "6285791",
+      "nearestPlace": "Ecublens",
+      "distanceKm": 0.995,
+      "granularity": "reference"
+    },
+    {
+      "id": "che-ethzurich",
+      "source": "https://www.wikidata.org/wiki/Q11942",
+      "geonames": "6295546",
+      "nearestPlace": "Zürich (Kreis 1)",
+      "distanceKm": 0.8,
+      "granularity": "reference"
+    },
+    {
+      "id": "che-universityofbasel",
+      "source": "https://www.wikidata.org/wiki/Q372608",
+      "geonames": "2661604",
+      "nearestPlace": "Basel",
+      "distanceKm": 0.765,
+      "granularity": "reference"
+    },
+    {
+      "id": "che-universityofbern",
+      "source": "https://www.wikidata.org/wiki/Q659080",
+      "geonames": "2661552",
+      "nearestPlace": "Bern",
+      "distanceKm": 0.82,
+      "granularity": "reference"
+    },
+    {
+      "id": "che-universityofgeneva",
+      "source": "https://www.wikidata.org/wiki/Q503473",
+      "geonames": "2660646",
+      "nearestPlace": "Geneva",
+      "distanceKm": 0.371,
+      "granularity": "reference"
+    },
+    {
+      "id": "che-universityoflausanne",
+      "source": "https://www.wikidata.org/wiki/Q658975",
+      "geonames": "2661197",
+      "nearestPlace": "Chavannes",
+      "distanceKm": 1.074,
+      "granularity": "reference"
+    },
+    {
+      "id": "che-universityofzurich",
+      "source": "https://www.wikidata.org/wiki/Q206702",
+      "geonames": "6295546",
+      "nearestPlace": "Zürich (Kreis 1)",
+      "distanceKm": 0.678,
+      "granularity": "reference"
+    },
+    {
+      "id": "bn-bu",
+      "source": "https://www.wikidata.org/wiki/Q16242349",
+      "geonames": "1790437",
+      "nearestPlace": "Zhuhai",
+      "distanceKm": 8.344,
+      "granularity": "reference"
+    },
+    {
+      "id": "cityu-dongguan",
+      "source": "https://zh.wikipedia.org/wiki/香港城市大學（東莞）",
+      "geonames": "1794050",
+      "nearestPlace": "Songgang",
+      "distanceKm": 14.953,
+      "granularity": "campus",
+      "identitySource": "https://www.cityu-dg.edu.cn/en/location.html",
+      "note": "Exact Dongguan institution; official campus address 8 Gaoxiong Road, Songshan Lake. Do not use Hong Kong parent coordinates."
+    },
+    {
+      "id": "duke-kunshan",
+      "source": "https://www.wikidata.org/wiki/Q1391751",
+      "geonames": "1785623",
+      "nearestPlace": "Kunshan",
+      "distanceKm": 7.304,
+      "granularity": "reference"
+    },
+    {
+      "id": "gtiit",
+      "source": "https://www.geonames.org/1795940",
+      "geonames": "1795940",
+      "nearestPlace": "Shantou",
+      "distanceKm": 0.0,
+      "granularity": "city",
+      "identitySource": "https://www.gtiit.edu.cn/en/about-us.aspx",
+      "note": "Official source confirms Shantou. City reference point only, not the Technion's Haifa campus or an invented campus position."
+    },
+    {
+      "id": "nyu-shanghai",
+      "source": "https://www.wikidata.org/wiki/Q13652966",
+      "geonames": "8307082",
+      "nearestPlace": "Huajing",
+      "distanceKm": 4.15,
+      "granularity": "reference"
+    },
+    {
+      "id": "smbu",
+      "source": "https://www.wikidata.org/wiki/Q48896669",
+      "geonames": "1802656",
+      "nearestPlace": "Longgang",
+      "distanceKm": 6.741,
+      "granularity": "reference"
+    },
+    {
+      "id": "cuhk-shenzhen",
+      "source": "https://www.wikidata.org/wiki/Q15934902",
+      "geonames": "1802656",
+      "nearestPlace": "Longgang",
+      "distanceKm": 6.746,
+      "granularity": "reference"
+    },
+    {
+      "id": "hkust-guangzhou",
+      "source": "https://www.wikidata.org/wiki/Q99229082",
+      "geonames": "1795055",
+      "nearestPlace": "Shiqiao",
+      "distanceKm": 13.646,
+      "granularity": "reference"
+    },
+    {
+      "id": "nottingham-ningbo",
+      "source": "https://www.wikidata.org/wiki/Q1075625",
+      "geonames": "1799397",
+      "nearestPlace": "Ningbo",
+      "distanceKm": 8.502,
+      "granularity": "reference"
+    },
+    {
+      "id": "wenzhou-kean",
+      "source": "https://www.wikidata.org/wiki/Q6382152",
+      "geonames": "1791388",
+      "nearestPlace": "Wenzhou",
+      "distanceKm": 9.337,
+      "granularity": "reference"
+    },
+    {
+      "id": "xjtlu",
+      "source": "https://www.wikidata.org/wiki/Q13562485",
+      "geonames": "1898494",
+      "nearestPlace": "Songling",
+      "distanceKm": 9.27,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-chariteuniversitatsmedizinberlin",
+      "source": "https://www.wikidata.org/wiki/Q162684",
+      "geonames": "2822224",
+      "nearestPlace": "Tiergarten",
+      "distanceKm": 1.347,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-freieuniversitaetberlin",
+      "source": "https://www.wikidata.org/wiki/Q153006",
+      "geonames": "2939440",
+      "nearestPlace": "Dahlem",
+      "distanceKm": 0.606,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-goetheuniversityfrankfurt",
+      "source": "https://www.wikidata.org/wiki/Q50662",
+      "geonames": "2925533",
+      "nearestPlace": "Frankfurt am Main",
+      "distanceKm": 1.732,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-humboldtuniversitatzuberlin",
+      "source": "https://www.wikidata.org/wiki/Q152087",
+      "geonames": "6545310",
+      "nearestPlace": "Mitte",
+      "distanceKm": 0.812,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-kitkarlsruheinstituteoftechnology",
+      "source": "https://www.wikidata.org/wiki/Q309988",
+      "geonames": "2933101",
+      "nearestPlace": "Eggenstein-Leopoldshafen",
+      "distanceKm": 2.634,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-ludwigmaximiliansuniversitatmunchen",
+      "source": "https://www.wikidata.org/wiki/Q55044",
+      "geonames": "2867714",
+      "nearestPlace": "Munich",
+      "distanceKm": 1.532,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-rwthaachenuniversity",
+      "source": "https://www.wikidata.org/wiki/Q273263",
+      "geonames": "3247449",
+      "nearestPlace": "Aachen",
+      "distanceKm": 0.398,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-technicaluniversityofmunich",
+      "source": "https://www.wikidata.org/wiki/Q157808",
+      "geonames": "2867714",
+      "nearestPlace": "Munich",
+      "distanceKm": 1.304,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-technischeuniversitatberlintuberlin",
+      "source": "https://www.wikidata.org/wiki/Q51985",
+      "geonames": "8334620",
+      "nearestPlace": "Hansaviertel",
+      "distanceKm": 1.273,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-technischeuniversitatdresden",
+      "source": "https://www.wikidata.org/wiki/Q158158",
+      "geonames": "2935022",
+      "nearestPlace": "Dresden",
+      "distanceKm": 2.667,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-universitatheidelberg",
+      "source": "https://www.wikidata.org/wiki/Q151510",
+      "geonames": "2907911",
+      "nearestPlace": "Heidelberg",
+      "distanceKm": 1.165,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-universityofbonn",
+      "source": "https://www.wikidata.org/wiki/Q152171",
+      "geonames": "2946447",
+      "nearestPlace": "Bonn",
+      "distanceKm": 0.477,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-universityofcologne",
+      "source": "https://www.wikidata.org/wiki/Q54096",
+      "geonames": "8593856",
+      "nearestPlace": "Neustadt/Süd",
+      "distanceKm": 1.372,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-universityoffreiburg",
+      "source": "https://www.wikidata.org/wiki/Q153987",
+      "geonames": "2925177",
+      "nearestPlace": "Freiburg",
+      "distanceKm": 0.437,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-universityofgottingen",
+      "source": "https://www.wikidata.org/wiki/Q152838",
+      "geonames": "2918632",
+      "nearestPlace": "Göttingen",
+      "distanceKm": 0.393,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-universityofhamburg",
+      "source": "https://www.wikidata.org/wiki/Q156725",
+      "geonames": "2843965",
+      "nearestPlace": "Rotherbaum",
+      "distanceKm": 0.297,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-universityofmunster",
+      "source": "https://www.wikidata.org/wiki/Q168426",
+      "geonames": "2867543",
+      "nearestPlace": "Münster",
+      "distanceKm": 0.89,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-universityoftubingen",
+      "source": "https://www.wikidata.org/wiki/Q153978",
+      "geonames": "2820860",
+      "nearestPlace": "Tübingen",
+      "distanceKm": 0.556,
+      "granularity": "reference"
+    },
+    {
+      "id": "deu-universityofwurzburg",
+      "source": "https://www.wikidata.org/wiki/Q161976",
+      "geonames": "2805615",
+      "nearestPlace": "Würzburg",
+      "distanceKm": 1.316,
+      "granularity": "reference"
+    },
+    {
+      "id": "dnk-aarhusuniversity",
+      "source": "https://www.wikidata.org/wiki/Q924265",
+      "geonames": "2624652",
+      "nearestPlace": "Århus",
+      "distanceKm": 1.648,
+      "granularity": "reference"
+    },
+    {
+      "id": "dnk-technicaluniversityofdenmark",
+      "source": "https://www.wikidata.org/wiki/Q1269766",
+      "geonames": "2618468",
+      "nearestPlace": "Kongens Lyngby",
+      "distanceKm": 2.134,
+      "granularity": "reference"
+    },
+    {
+      "id": "dnk-universityofcopenhagen",
+      "source": "https://www.wikidata.org/wiki/Q186285",
+      "geonames": "6949461",
+      "nearestPlace": "Indre By",
+      "distanceKm": 0.225,
+      "granularity": "reference"
+    },
+    {
+      "id": "esp-complutenseuniversityofmadrid",
+      "source": "https://www.wikidata.org/wiki/Q219694",
+      "geonames": "11549993",
+      "nearestPlace": "Ciudad Universitaria",
+      "distanceKm": 1.231,
+      "granularity": "reference"
+    },
+    {
+      "id": "esp-universitatautonomadebarcelonauab",
+      "source": "https://www.wikidata.org/wiki/Q43452",
+      "geonames": "3109804",
+      "nearestPlace": "Barberà del Vallès",
+      "distanceKm": 2.23,
+      "granularity": "reference"
+    },
+    {
+      "id": "esp-universitatdebarcelona",
+      "source": "https://www.wikidata.org/wiki/Q219615",
+      "geonames": "6544100",
+      "nearestPlace": "Eixample",
+      "distanceKm": 0.309,
+      "granularity": "reference"
+    },
+    {
+      "id": "fin-aaltouniversity",
+      "source": "https://www.wikidata.org/wiki/Q300980",
+      "geonames": "634907",
+      "nearestPlace": "Tapiola",
+      "distanceKm": 1.553,
+      "granularity": "reference"
+    },
+    {
+      "id": "fin-universityofhelsinki",
+      "source": "https://www.wikidata.org/wiki/Q28695",
+      "geonames": "650744",
+      "nearestPlace": "Kruununhaka",
+      "distanceKm": 0.445,
+      "granularity": "reference"
+    },
+    {
+      "id": "fra-aixmarseilleuniversity",
+      "source": "https://www.wikidata.org/wiki/Q2302586",
+      "geonames": "11919756",
+      "nearestPlace": "Le Pharo",
+      "distanceKm": 0.236,
+      "granularity": "reference"
+    },
+    {
+      "id": "fra-institutpolytechniquedeparis",
+      "source": "https://www.wikidata.org/wiki/Q48759778",
+      "geonames": "2968861",
+      "nearestPlace": "Villebon-sur-Yvette",
+      "distanceKm": 1.642,
+      "granularity": "reference"
+    },
+    {
+      "id": "fra-sorbonneuniversity",
+      "source": "https://www.wikidata.org/wiki/Q41497113",
+      "geonames": "2988507",
+      "nearestPlace": "Paris",
+      "distanceKm": 0.694,
+      "granularity": "reference"
+    },
+    {
+      "id": "fra-universitegrenoblealpes",
+      "source": "https://www.wikidata.org/wiki/Q945876",
+      "geonames": "2978317",
+      "nearestPlace": "Saint-Martin-d'Hères",
+      "distanceKm": 1.629,
+      "granularity": "reference"
+    },
+    {
+      "id": "fra-universitepariscite",
+      "source": "https://www.wikidata.org/wiki/Q55849612",
+      "geonames": "2997000",
+      "nearestPlace": "Paris 06 Luxembourg",
+      "distanceKm": 0.641,
+      "granularity": "reference"
+    },
+    {
+      "id": "fra-universiteparissaclay",
+      "source": "https://www.wikidata.org/wiki/Q109409389",
+      "geonames": "3029522",
+      "nearestPlace": "Bures-sur-Yvette",
+      "distanceKm": 1.038,
+      "granularity": "reference"
+    },
+    {
+      "id": "fra-universitepsl",
+      "source": "https://www.wikidata.org/wiki/Q1163431",
+      "geonames": "12808677",
+      "nearestPlace": "Salpêtrière",
+      "distanceKm": 0.524,
+      "granularity": "reference"
+    },
+    {
+      "id": "fra-universityofmontpellier",
+      "source": "https://www.wikidata.org/wiki/Q776223",
+      "geonames": "2992166",
+      "nearestPlace": "Montpellier",
+      "distanceKm": 0.526,
+      "granularity": "reference"
+    },
+    {
+      "id": "fra-universityofstrasbourg",
+      "source": "https://www.wikidata.org/wiki/Q157575",
+      "geonames": "2973783",
+      "nearestPlace": "Strasbourg",
+      "distanceKm": 1.449,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-cardiffuniversity",
+      "source": "https://www.wikidata.org/wiki/Q1035745",
+      "geonames": "2653822",
+      "nearestPlace": "Cardiff",
+      "distanceKm": 0.836,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-durhamuniversity",
+      "source": "https://www.wikidata.org/wiki/Q458393",
+      "geonames": "2650628",
+      "nearestPlace": "Durham",
+      "distanceKm": 0.2,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-imperialcollegelondon",
+      "source": "https://www.wikidata.org/wiki/Q189022",
+      "geonames": "12048010",
+      "nearestPlace": "Knightsbridge and Belgravia",
+      "distanceKm": 0.975,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-kingscollegelondon",
+      "source": "https://www.wikidata.org/wiki/Q245247",
+      "geonames": "2646781",
+      "nearestPlace": "Holborn",
+      "distanceKm": 0.69,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-lancasteruniversity",
+      "source": "https://www.wikidata.org/wiki/Q262854",
+      "geonames": "2644972",
+      "nearestPlace": "Lancaster",
+      "distanceKm": 4.056,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-londonschoolofhygieneandtropicalmedicinelshtm",
+      "source": "https://www.wikidata.org/wiki/Q1126189",
+      "geonames": "2646781",
+      "nearestPlace": "Holborn",
+      "distanceKm": 0.788,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-newcastleuniversity",
+      "source": "https://www.wikidata.org/wiki/Q837164",
+      "geonames": "2641673",
+      "nearestPlace": "Newcastle upon Tyne",
+      "distanceKm": 0.529,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-queenmaryuniversityoflondon",
+      "source": "https://www.wikidata.org/wiki/Q195668",
+      "geonames": "2636948",
+      "nearestPlace": "Stepney",
+      "distanceKm": 0.751,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-queensuniversitybelfast",
+      "source": "https://www.wikidata.org/wiki/Q877925",
+      "geonames": "2655984",
+      "nearestPlace": "Belfast",
+      "distanceKm": 1.53,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-londonschoolofeconomicsandpoliticalsciencelse",
+      "source": "https://www.wikidata.org/wiki/Q174570",
+      "geonames": "2646781",
+      "nearestPlace": "Holborn",
+      "distanceKm": 0.482,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofedinburgh",
+      "source": "https://www.wikidata.org/wiki/Q160302",
+      "geonames": "2650225",
+      "nearestPlace": "Edinburgh",
+      "distanceKm": 0.777,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofmanchester",
+      "source": "https://www.wikidata.org/wiki/Q230899",
+      "geonames": "6691257",
+      "nearestPlace": "Hulme",
+      "distanceKm": 1.12,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofsheffield",
+      "source": "https://www.wikidata.org/wiki/Q823917",
+      "geonames": "2638077",
+      "nearestPlace": "Sheffield",
+      "distanceKm": 1.54,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-ucl",
+      "source": "https://www.wikidata.org/wiki/Q193196",
+      "geonames": "6690589",
+      "nearestPlace": "King's Cross",
+      "distanceKm": 0.984,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofbath",
+      "source": "https://www.wikidata.org/wiki/Q1422458",
+      "geonames": "2656173",
+      "nearestPlace": "Bath",
+      "distanceKm": 2.393,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofbirmingham",
+      "source": "https://www.wikidata.org/wiki/Q223429",
+      "geonames": "2655603",
+      "nearestPlace": "Birmingham",
+      "distanceKm": 4.014,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofbristol",
+      "source": "https://www.wikidata.org/wiki/Q459506",
+      "geonames": "2654675",
+      "nearestPlace": "Bristol",
+      "distanceKm": 0.555,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofcambridge",
+      "source": "https://www.wikidata.org/wiki/Q35794",
+      "geonames": "2653941",
+      "nearestPlace": "Cambridge",
+      "distanceKm": 0.642,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofexeter",
+      "source": "https://www.wikidata.org/wiki/Q1414861",
+      "geonames": "2649808",
+      "nearestPlace": "Exeter",
+      "distanceKm": 1.488,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofglasgow",
+      "source": "https://www.wikidata.org/wiki/Q192775",
+      "geonames": "2648579",
+      "nearestPlace": "Glasgow",
+      "distanceKm": 2.055,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofleeds",
+      "source": "https://www.wikidata.org/wiki/Q503424",
+      "geonames": "2644688",
+      "nearestPlace": "Leeds",
+      "distanceKm": 1.22,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofleicester",
+      "source": "https://www.wikidata.org/wiki/Q1333399",
+      "geonames": "2644668",
+      "nearestPlace": "Leicester",
+      "distanceKm": 1.975,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofliverpool",
+      "source": "https://www.wikidata.org/wiki/Q499510",
+      "geonames": "2644210",
+      "nearestPlace": "Liverpool",
+      "distanceKm": 0.886,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofnottingham",
+      "source": "https://www.wikidata.org/wiki/Q472316",
+      "geonames": "2656196",
+      "nearestPlace": "Basford",
+      "distanceKm": 3.221,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofoxford",
+      "source": "https://www.wikidata.org/wiki/Q34433",
+      "geonames": "2640729",
+      "nearestPlace": "Oxford",
+      "distanceKm": 0.316,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofreading",
+      "source": "https://www.wikidata.org/wiki/Q1432632",
+      "geonames": "2639577",
+      "nearestPlace": "Reading",
+      "distanceKm": 2.381,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofsouthampton",
+      "source": "https://www.wikidata.org/wiki/Q76473",
+      "geonames": "11551048",
+      "nearestPlace": "Portswood",
+      "distanceKm": 0.914,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofstandrews",
+      "source": "https://www.wikidata.org/wiki/Q216273",
+      "geonames": "2638864",
+      "nearestPlace": "Saint Andrews",
+      "distanceKm": 0.463,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofwarwick",
+      "source": "https://www.wikidata.org/wiki/Q865528",
+      "geonames": "2645822",
+      "nearestPlace": "Kenilworth",
+      "distanceKm": 3.675,
+      "granularity": "reference"
+    },
+    {
+      "id": "gbr-universityofyork",
+      "source": "https://www.wikidata.org/wiki/Q967165",
+      "geonames": "2633352",
+      "nearestPlace": "York",
+      "distanceKm": 2.327,
+      "granularity": "reference"
+    },
+    {
+      "id": "hkg-cityuniversityofhongkongcityuhk",
+      "source": "https://www.wikidata.org/wiki/Q787360",
+      "geonames": "12719564",
+      "nearestPlace": "Nam Shan Estate",
+      "distanceKm": 0.22,
+      "granularity": "reference"
+    },
+    {
+      "id": "hkbu",
+      "source": "https://www.wikidata.org/wiki/Q603686",
+      "geonames": "12746547",
+      "nearestPlace": "Wang Tau Hom Estate",
+      "distanceKm": 0.538,
+      "granularity": "reference"
+    },
+    {
+      "id": "hkg-chineseuniversityofhongkongcuhk",
+      "source": "https://www.wikidata.org/wiki/Q15570",
+      "geonames": "1819142",
+      "nearestPlace": "Pak Shek Kok",
+      "distanceKm": 0.906,
+      "granularity": "reference"
+    },
+    {
+      "id": "hkg-hongkongpolytechnicuniversity",
+      "source": "https://www.wikidata.org/wiki/Q1187271",
+      "geonames": "1819718",
+      "nearestPlace": "Hung Hom",
+      "distanceKm": 0.597,
+      "granularity": "reference"
+    },
+    {
+      "id": "hkg-hongkonguniversityofscienceandtechnology",
+      "source": "https://www.wikidata.org/wiki/Q1333303",
+      "geonames": "1818506",
+      "nearestPlace": "Tseung Kwan O",
+      "distanceKm": 1.718,
+      "granularity": "reference"
+    },
+    {
+      "id": "hkg-universityofhongkong",
+      "source": "https://www.wikidata.org/wiki/Q15568",
+      "geonames": "12719584",
+      "nearestPlace": "The Belcher's",
+      "distanceKm": 0.467,
+      "granularity": "reference"
+    },
+    {
+      "id": "ita-almamaterstudiorumuniversitadibologna",
+      "source": "https://www.wikidata.org/wiki/Q131262",
+      "geonames": "3181928",
+      "nearestPlace": "Bologna",
+      "distanceKm": 0.32,
+      "granularity": "reference"
+    },
+    {
+      "id": "ita-politecnicodimilano",
+      "source": "https://www.wikidata.org/wiki/Q392904",
+      "geonames": "11838094",
+      "nearestPlace": "Brera",
+      "distanceKm": 3.178,
+      "granularity": "reference"
+    },
+    {
+      "id": "ita-sapienzauniversityofrome",
+      "source": "https://www.wikidata.org/wiki/Q209344",
+      "geonames": "6545157",
+      "nearestPlace": "Esquilino",
+      "distanceKm": 0.475,
+      "granularity": "reference"
+    },
+    {
+      "id": "ita-scuolanormalesuperioredipisa",
+      "source": "https://www.wikidata.org/wiki/Q672416",
+      "geonames": "3170647",
+      "nearestPlace": "Pisa",
+      "distanceKm": 1.262,
+      "granularity": "reference"
+    },
+    {
+      "id": "ita-universityofmilanunimi",
+      "source": "https://www.wikidata.org/wiki/Q46210",
+      "geonames": "3173435",
+      "nearestPlace": "Milan",
+      "distanceKm": 0.617,
+      "granularity": "reference"
+    },
+    {
+      "id": "ita-universityofpadua",
+      "source": "https://www.wikidata.org/wiki/Q193510",
+      "geonames": "12188755",
+      "nearestPlace": "Arcella",
+      "distanceKm": 1.384,
+      "granularity": "reference"
+    },
+    {
+      "id": "jpn-hokkaidouniversity",
+      "source": "https://www.wikidata.org/wiki/Q1057199",
+      "geonames": "2128295",
+      "nearestPlace": "Sapporo",
+      "distanceKm": 1.165,
+      "granularity": "reference"
+    },
+    {
+      "id": "jpn-instituteofsciencetokyo",
+      "source": "https://www.wikidata.org/wiki/Q116264906",
+      "geonames": "10866784",
+      "nearestPlace": "Jiyūgaoka",
+      "distanceKm": 1.525,
+      "granularity": "reference"
+    },
+    {
+      "id": "jpn-kyotouniversity",
+      "source": "https://www.wikidata.org/wiki/Q336264",
+      "geonames": "8125829",
+      "nearestPlace": "Kamigyō-ku",
+      "distanceKm": 2.233,
+      "granularity": "reference"
+    },
+    {
+      "id": "jpn-kyushuuniversity",
+      "source": "https://www.wikidata.org/wiki/Q1188786",
+      "geonames": "1857844",
+      "nearestPlace": "Maebaru-chūō",
+      "distanceKm": 4.337,
+      "granularity": "reference"
+    },
+    {
+      "id": "jpn-nagoyauniversity",
+      "source": "https://www.wikidata.org/wiki/Q1191132",
+      "geonames": "11777028",
+      "nearestPlace": "Sakae",
+      "distanceKm": 5.9,
+      "granularity": "reference"
+    },
+    {
+      "id": "jpn-universityofosaka",
+      "source": "https://www.wikidata.org/wiki/Q651233",
+      "geonames": "1862033",
+      "nearestPlace": "Ibaraki",
+      "distanceKm": 3.811,
+      "granularity": "reference"
+    },
+    {
+      "id": "jpn-universityoftokyo",
+      "source": "https://www.wikidata.org/wiki/Q7842",
+      "geonames": "11790365",
+      "nearestPlace": "Nezu",
+      "distanceKm": 0.644,
+      "granularity": "reference"
+    },
+    {
+      "id": "jpn-tohokuuniversity",
+      "source": "https://www.wikidata.org/wiki/Q1062129",
+      "geonames": "2111149",
+      "nearestPlace": "Sendai",
+      "distanceKm": 1.517,
+      "granularity": "reference"
+    },
+    {
+      "id": "kor-hanyanguniversity",
+      "source": "https://www.wikidata.org/wiki/Q40006",
+      "geonames": "6800487",
+      "nearestPlace": "Yongsan-dong",
+      "distanceKm": 5.516,
+      "granularity": "reference"
+    },
+    {
+      "id": "kor-kaist",
+      "source": "https://www.wikidata.org/wiki/Q39949",
+      "geonames": "1835235",
+      "nearestPlace": "Daejeon",
+      "distanceKm": 3.111,
+      "granularity": "reference"
+    },
+    {
+      "id": "kor-koreauniversity",
+      "source": "https://www.wikidata.org/wiki/Q39997",
+      "geonames": "1835848",
+      "nearestPlace": "Seoul",
+      "distanceKm": 5.419,
+      "granularity": "reference"
+    },
+    {
+      "id": "kor-pohanguniversityofscienceandtechnologypostech",
+      "source": "https://www.wikidata.org/wiki/Q40018",
+      "geonames": "1832215",
+      "nearestPlace": "Yeonil",
+      "distanceKm": 0.807,
+      "granularity": "reference"
+    },
+    {
+      "id": "kor-seoulnationaluniversity",
+      "source": "https://www.wikidata.org/wiki/Q39913",
+      "geonames": "1837362",
+      "nearestPlace": "Siheungdong",
+      "distanceKm": 3.794,
+      "granularity": "reference"
+    },
+    {
+      "id": "kor-sungkyunkwanuniversityskku",
+      "source": "https://www.wikidata.org/wiki/Q41085",
+      "geonames": "1835848",
+      "nearestPlace": "Seoul",
+      "distanceKm": 2.738,
+      "granularity": "reference"
+    },
+    {
+      "id": "kor-yonseiuniversity",
+      "source": "https://www.wikidata.org/wiki/Q39988",
+      "geonames": "1835848",
+      "nearestPlace": "Seoul",
+      "distanceKm": 3.709,
+      "granularity": "reference"
+    },
+    {
+      "id": "must",
+      "source": "https://www.wikidata.org/wiki/Q847993",
+      "geonames": "1821263",
+      "nearestPlace": "Taipa",
+      "distanceKm": 1.171,
+      "granularity": "reference"
+    },
+    {
+      "id": "macau",
+      "source": "https://www.wikidata.org/wiki/Q1563050",
+      "geonames": "1821279",
+      "nearestPlace": "Lai Chi Van",
+      "distanceKm": 1.302,
+      "granularity": "reference"
+    },
+    {
+      "id": "monash-malaysia",
+      "source": "https://www.wikidata.org/wiki/Q16934243",
+      "geonames": "11054411",
+      "nearestPlace": "Bandar Sunway",
+      "distanceKm": 0.923,
+      "granularity": "reference"
+    },
+    {
+      "id": "mys-universitikebangsaanmalaysiaukm",
+      "source": "https://www.wikidata.org/wiki/Q1444125",
+      "geonames": "1734797",
+      "nearestPlace": "Bangi",
+      "distanceKm": 2.788,
+      "granularity": "reference"
+    },
+    {
+      "id": "mys-universitimalayaum",
+      "source": "https://www.wikidata.org/wiki/Q1142924",
+      "geonames": "12750575",
+      "nearestPlace": "Bangsar",
+      "distanceKm": 1.793,
+      "granularity": "reference"
+    },
+    {
+      "id": "mys-universitiputramalaysiaupm",
+      "source": "https://www.wikidata.org/wiki/Q1458579",
+      "geonames": "1744246",
+      "nearestPlace": "Seri Kembangan",
+      "distanceKm": 3.925,
+      "granularity": "reference"
+    },
+    {
+      "id": "mys-universitisainsmalaysiausm",
+      "source": "https://www.wikidata.org/wiki/Q1973130",
+      "geonames": "6833189",
+      "nearestPlace": "Glugor",
+      "distanceKm": 1.804,
+      "granularity": "reference"
+    },
+    {
+      "id": "mys-universititeknologimalaysiautm",
+      "source": "https://www.wikidata.org/wiki/Q24401",
+      "geonames": "1732745",
+      "nearestPlace": "Skudai",
+      "distanceKm": 3.029,
+      "granularity": "reference"
+    },
+    {
+      "id": "nottingham-malaysia",
+      "source": "https://www.wikidata.org/wiki/Q4327703",
+      "geonames": "12750607",
+      "nearestPlace": "Seminyih",
+      "distanceKm": 3.018,
+      "granularity": "reference"
+    },
+    {
+      "id": "southampton-malaysia",
+      "source": "https://www.geonames.org/10063567",
+      "geonames": "10063567",
+      "nearestPlace": "Iskandar Puteri",
+      "distanceKm": 0.0,
+      "granularity": "city",
+      "identitySource": "https://www.southampton.ac.uk/my/locations/malaysia_campus.page",
+      "note": "Official source confirms Eco Galleria, Iskandar Puteri after October 2021 relocation. Use the city reference, not old EduCity or UK parent campus."
+    },
+    {
+      "id": "xiamen-malaysia",
+      "source": "https://www.wikidata.org/wiki/Q55637988",
+      "geonames": "7697699",
+      "nearestPlace": "Dengkil",
+      "distanceKm": 3.901,
+      "granularity": "reference"
+    },
+    {
+      "id": "nld-delftuniversityoftechnology",
+      "source": "https://www.wikidata.org/wiki/Q752663",
+      "geonames": "2757345",
+      "nearestPlace": "Delft",
+      "distanceKm": 1.286,
+      "granularity": "reference"
+    },
+    {
+      "id": "nld-eindhovenuniversityoftechnology",
+      "source": "https://www.wikidata.org/wiki/Q280824",
+      "geonames": "2756253",
+      "nearestPlace": "Eindhoven",
+      "distanceKm": 1.153,
+      "granularity": "reference"
+    },
+    {
+      "id": "nld-erasmusuniversityrotterdam",
+      "source": "https://www.wikidata.org/wiki/Q633529",
+      "geonames": "2755925",
+      "nearestPlace": "Feijenoord",
+      "distanceKm": 1.506,
+      "granularity": "reference"
+    },
+    {
+      "id": "nld-leidenuniversity",
+      "source": "https://www.wikidata.org/wiki/Q156598",
+      "geonames": "2751773",
+      "nearestPlace": "Leiden",
+      "distanceKm": 0.553,
+      "granularity": "reference"
+    },
+    {
+      "id": "nld-maastrichtuniversity",
+      "source": "https://www.wikidata.org/wiki/Q1137652",
+      "geonames": "2751283",
+      "nearestPlace": "Maastricht",
+      "distanceKm": 0.208,
+      "granularity": "reference"
+    },
+    {
+      "id": "nld-radbouduniversitynijmegen",
+      "source": "https://www.wikidata.org/wiki/Q632004",
+      "geonames": "2754386",
+      "nearestPlace": "Hengstdal",
+      "distanceKm": 1.981,
+      "granularity": "reference"
+    },
+    {
+      "id": "nld-universityofamsterdam",
+      "source": "https://www.wikidata.org/wiki/Q214341",
+      "geonames": "2759794",
+      "nearestPlace": "Amsterdam",
+      "distanceKm": 0.635,
+      "granularity": "reference"
+    },
+    {
+      "id": "nld-universityofgroningen",
+      "source": "https://www.wikidata.org/wiki/Q850730",
+      "geonames": "2755251",
+      "nearestPlace": "Groningen",
+      "distanceKm": 0.259,
+      "granularity": "reference"
+    },
+    {
+      "id": "nld-utrechtuniversity",
+      "source": "https://www.wikidata.org/wiki/Q221653",
+      "geonames": "2758106",
+      "nearestPlace": "Bunnik",
+      "distanceKm": 2.624,
+      "granularity": "reference"
+    },
+    {
+      "id": "nld-vrijeuniversiteitamsterdam",
+      "source": "https://www.wikidata.org/wiki/Q1065414",
+      "geonames": "13696817",
+      "nearestPlace": "Amsterdam-Zuid",
+      "distanceKm": 1.646,
+      "granularity": "reference"
+    },
+    {
+      "id": "nld-wageningenuniversityandresearch",
+      "source": "https://www.wikidata.org/wiki/Q422208",
+      "geonames": "2759197",
+      "nearestPlace": "Bennekom",
+      "distanceKm": 1.693,
+      "granularity": "reference"
+    },
+    {
+      "id": "nzl-universityofauckland",
+      "source": "https://www.wikidata.org/wiki/Q492467",
+      "geonames": "2193733",
+      "nearestPlace": "Auckland",
+      "distanceKm": 0.566,
+      "granularity": "reference"
+    },
+    {
+      "id": "nzl-universityofotago",
+      "source": "https://www.wikidata.org/wiki/Q1201513",
+      "geonames": "2191562",
+      "nearestPlace": "Dunedin",
+      "distanceKm": 1.244,
+      "granularity": "reference"
+    },
+    {
+      "id": "cmu-qatar",
+      "source": "https://www.wikidata.org/wiki/Q890704",
+      "geonames": "289888",
+      "nearestPlace": "Ar Rayyān",
+      "distanceKm": 3.082,
+      "granularity": "reference"
+    },
+    {
+      "id": "georgetown-qatar",
+      "source": "https://www.wikidata.org/wiki/Q5547063",
+      "geonames": "289888",
+      "nearestPlace": "Ar Rayyān",
+      "distanceKm": 2.822,
+      "granularity": "reference"
+    },
+    {
+      "id": "northwestern-qatar",
+      "source": "https://www.wikidata.org/wiki/Q890759",
+      "geonames": "289738",
+      "nearestPlace": "Madīnat Khalīfah",
+      "distanceKm": 3.249,
+      "granularity": "reference"
+    },
+    {
+      "id": "rus-lomonosovmoscowstateuniversity",
+      "source": "https://www.wikidata.org/wiki/Q13164",
+      "geonames": "472079",
+      "nearestPlace": "Vorob’yovo",
+      "distanceKm": 1.585,
+      "granularity": "reference"
+    },
+    {
+      "id": "sgp-nanyangtechnologicaluniversitysingaporentusingapore",
+      "source": "https://www.wikidata.org/wiki/Q721064",
+      "geonames": "1880761",
+      "nearestPlace": "Boon Lay",
+      "distanceKm": 4.003,
+      "granularity": "reference"
+    },
+    {
+      "id": "sgp-nationaluniversityofsingaporenus",
+      "source": "https://www.wikidata.org/wiki/Q738236",
+      "geonames": "13118119",
+      "nearestPlace": "Dover",
+      "distanceKm": 1.082,
+      "granularity": "reference"
+    },
+    {
+      "id": "tum-asia",
+      "source": "https://www.wikidata.org/wiki/Q5551132",
+      "geonames": "13118119",
+      "nearestPlace": "Dover",
+      "distanceKm": 0.41,
+      "granularity": "reference"
+    },
+    {
+      "id": "swe-chalmersuniversityoftechnology",
+      "source": "https://www.wikidata.org/wiki/Q836805",
+      "geonames": "2711537",
+      "nearestPlace": "Gothenburg",
+      "distanceKm": 2.174,
+      "granularity": "reference"
+    },
+    {
+      "id": "swe-karolinskainstitute",
+      "source": "https://www.wikidata.org/wiki/Q219564",
+      "geonames": "2664740",
+      "nearestPlace": "Vasastaden",
+      "distanceKm": 0.397,
+      "granularity": "reference"
+    },
+    {
+      "id": "swe-kthroyalinstituteoftechnology",
+      "source": "https://www.wikidata.org/wiki/Q854280",
+      "geonames": "2685828",
+      "nearestPlace": "Östermalm",
+      "distanceKm": 1.162,
+      "granularity": "reference"
+    },
+    {
+      "id": "swe-lunduniversity",
+      "source": "https://www.wikidata.org/wiki/Q218506",
+      "geonames": "2693678",
+      "nearestPlace": "Lund",
+      "distanceKm": 0.008,
+      "granularity": "reference"
+    },
+    {
+      "id": "swe-stockholmuniversity",
+      "source": "https://www.wikidata.org/wiki/Q221645",
+      "geonames": "2664740",
+      "nearestPlace": "Vasastaden",
+      "distanceKm": 2.119,
+      "granularity": "reference"
+    },
+    {
+      "id": "swe-universityofgothenburg",
+      "source": "https://www.wikidata.org/wiki/Q371522",
+      "geonames": "2711537",
+      "nearestPlace": "Gothenburg",
+      "distanceKm": 1.023,
+      "granularity": "reference"
+    },
+    {
+      "id": "swe-uppsalauniversity",
+      "source": "https://www.wikidata.org/wiki/Q185246",
+      "geonames": "2666199",
+      "nearestPlace": "Uppsala",
+      "distanceKm": 0.577,
+      "granularity": "reference"
+    },
+    {
+      "id": "chulalongkorn",
+      "source": "https://www.wikidata.org/wiki/Q855730",
+      "geonames": "7026842",
+      "nearestPlace": "Pathum Wan",
+      "distanceKm": 0.965,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-arizonastateuniversity",
+      "source": "https://www.wikidata.org/wiki/Q670897",
+      "geonames": "5317071",
+      "nearestPlace": "Tempe Junction",
+      "distanceKm": 1.278,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-baylorcollegeofmedicinebcm",
+      "source": "https://www.wikidata.org/wiki/Q2892284",
+      "geonames": "4741100",
+      "nearestPlace": "West University Place",
+      "distanceKm": 3.701,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-bostoncollegebc",
+      "source": "https://www.wikidata.org/wiki/Q49118",
+      "geonames": "4932957",
+      "nearestPlace": "Chestnut Hill",
+      "distanceKm": 0.602,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-bostonuniversity",
+      "source": "https://www.wikidata.org/wiki/Q49110",
+      "geonames": "8532040",
+      "nearestPlace": "Fenway/Kenmore",
+      "distanceKm": 0.443,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-brownuniversity",
+      "source": "https://www.wikidata.org/wiki/Q49114",
+      "geonames": "5224151",
+      "nearestPlace": "Providence",
+      "distanceKm": 0.844,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-californiainstituteoftechnologycaltech",
+      "source": "https://www.wikidata.org/wiki/Q161562",
+      "geonames": "5381396",
+      "nearestPlace": "Pasadena",
+      "distanceKm": 2.12,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-carnegiemellonuniversity",
+      "source": "https://www.wikidata.org/wiki/Q190080",
+      "geonames": "5206379",
+      "nearestPlace": "Pittsburgh",
+      "distanceKm": 4.453,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-casewesternreserveuniversity",
+      "source": "https://www.wikidata.org/wiki/Q1047060",
+      "geonames": "5158067",
+      "nearestPlace": "Hough",
+      "distanceKm": 2.536,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-columbiauniversity",
+      "source": "https://www.wikidata.org/wiki/Q49088",
+      "geonames": "6332422",
+      "nearestPlace": "Morningside Heights",
+      "distanceKm": 0.282,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-cornelluniversity",
+      "source": "https://www.wikidata.org/wiki/Q49115",
+      "geonames": "5122432",
+      "nearestPlace": "Ithaca",
+      "distanceKm": 1.411,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-dartmouthcollege",
+      "source": "https://www.wikidata.org/wiki/Q49116",
+      "geonames": "5087168",
+      "nearestPlace": "Hanover",
+      "distanceKm": 0.151,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-dukeuniversity",
+      "source": "https://www.wikidata.org/wiki/Q168751",
+      "geonames": "4464368",
+      "nearestPlace": "Durham",
+      "distanceKm": 3.707,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-emoryuniversity",
+      "source": "https://www.wikidata.org/wiki/Q621043",
+      "geonames": "4212992",
+      "nearestPlace": "North Decatur",
+      "distanceKm": 1.693,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-georgetownuniversity",
+      "source": "https://www.wikidata.org/wiki/Q333886",
+      "geonames": "4138890",
+      "nearestPlace": "Georgetown",
+      "distanceKm": 0.93,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-georgiainstituteoftechnology",
+      "source": "https://www.wikidata.org/wiki/Q864855",
+      "geonames": "4180439",
+      "nearestPlace": "Atlanta",
+      "distanceKm": 3.045,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-harvarduniversity",
+      "source": "https://www.wikidata.org/wiki/Q13371",
+      "geonames": "13286806",
+      "nearestPlace": "West Cambridge/Harvard Square",
+      "distanceKm": 0.302,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-icahnschoolofmedicineatmountsinai",
+      "source": "https://www.wikidata.org/wiki/Q1950740",
+      "geonames": "6332419",
+      "nearestPlace": "Manhattan Valley",
+      "distanceKm": 1.062,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-indianauniversitybloomington",
+      "source": "https://www.wikidata.org/wiki/Q1079140",
+      "geonames": "4254679",
+      "nearestPlace": "Bloomington",
+      "distanceKm": 0.48,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-johnshopkinsuniversity",
+      "source": "https://www.wikidata.org/wiki/Q193727",
+      "geonames": "4351065",
+      "nearestPlace": "Charles Village",
+      "distanceKm": 0.892,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-lehighuniversity",
+      "source": "https://www.wikidata.org/wiki/Q622137",
+      "geonames": "5180225",
+      "nearestPlace": "Bethlehem",
+      "distanceKm": 2.207,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-massachusettsinstituteoftechnologymit",
+      "source": "https://www.wikidata.org/wiki/Q49108",
+      "geonames": "12382288",
+      "nearestPlace": "Kendall Square",
+      "distanceKm": 0.788,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-mayocliniccollegeofmedicineandscience",
+      "source": "https://www.wikidata.org/wiki/Q6797536",
+      "geonames": "5043473",
+      "nearestPlace": "Rochester",
+      "distanceKm": 0.233,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-michiganstateuniversity",
+      "source": "https://www.wikidata.org/wiki/Q270222",
+      "geonames": "4991640",
+      "nearestPlace": "East Lansing",
+      "distanceKm": 3.907,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-newyorkuniversitynyu",
+      "source": "https://www.wikidata.org/wiki/Q49210",
+      "geonames": "5116093",
+      "nearestPlace": "East Village",
+      "distanceKm": 0.649,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-northeasternuniversity",
+      "source": "https://www.wikidata.org/wiki/Q37548",
+      "geonames": "13308082",
+      "nearestPlace": "West Fens",
+      "distanceKm": 0.89,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-northwesternuniversity",
+      "source": "https://www.wikidata.org/wiki/Q309350",
+      "geonames": "4891382",
+      "nearestPlace": "Evanston",
+      "distanceKm": 2.096,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-ohiostateuniversitymaincampus",
+      "source": "https://www.wikidata.org/wiki/Q309331",
+      "geonames": "4513057",
+      "nearestPlace": "Grandview Heights",
+      "distanceKm": 3.217,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-pennsylvaniastateuniversity",
+      "source": "https://www.wikidata.org/wiki/Q739627",
+      "geonames": "5213681",
+      "nearestPlace": "State College",
+      "distanceKm": 0.382,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-princetonuniversity",
+      "source": "https://www.wikidata.org/wiki/Q21578",
+      "geonames": "5102922",
+      "nearestPlace": "Princeton",
+      "distanceKm": 0.457,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-purdueuniversity",
+      "source": "https://www.wikidata.org/wiki/Q217741",
+      "geonames": "4928096",
+      "nearestPlace": "West Lafayette",
+      "distanceKm": 1.272,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-riceuniversity",
+      "source": "https://www.wikidata.org/wiki/Q842909",
+      "geonames": "4741100",
+      "nearestPlace": "West University Place",
+      "distanceKm": 3.001,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-rockefelleruniversity",
+      "source": "https://www.wikidata.org/wiki/Q270272",
+      "geonames": "6690901",
+      "nearestPlace": "Roosevelt Island",
+      "distanceKm": 0.642,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-rutgersthestateuniversityofnewjerseynewbrunswick",
+      "source": "https://www.wikidata.org/wiki/Q7382826",
+      "geonames": "5101717",
+      "nearestPlace": "New Brunswick",
+      "distanceKm": 1.83,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-stanforduniversity",
+      "source": "https://www.wikidata.org/wiki/Q41506",
+      "geonames": "5398563",
+      "nearestPlace": "Stanford",
+      "distanceKm": 0.529,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-stonybrookuniversity",
+      "source": "https://www.wikidata.org/wiki/Q969850",
+      "geonames": "5139865",
+      "nearestPlace": "Stony Brook",
+      "distanceKm": 1.659,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-texasaandmuniversity",
+      "source": "https://www.wikidata.org/wiki/Q49212",
+      "geonames": "4682464",
+      "nearestPlace": "College Station",
+      "distanceKm": 2.165,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityoftexasmdandersoncancercenter",
+      "source": "https://www.wikidata.org/wiki/Q1525831",
+      "geonames": "4741100",
+      "nearestPlace": "West University Place",
+      "distanceKm": 3.688,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-tuftsuniversity",
+      "source": "https://www.wikidata.org/wiki/Q49120",
+      "geonames": "13286809",
+      "nearestPlace": "Tufts University",
+      "distanceKm": 0.075,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofalabamaatbirmingham",
+      "source": "https://www.wikidata.org/wiki/Q1472663",
+      "geonames": "4049979",
+      "nearestPlace": "Birmingham",
+      "distanceKm": 2.344,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofarizona",
+      "source": "https://www.wikidata.org/wiki/Q503419",
+      "geonames": "5318313",
+      "nearestPlace": "Tucson",
+      "distanceKm": 2.698,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofcaliforniaberkeleyucb",
+      "source": "https://www.wikidata.org/wiki/Q168756",
+      "geonames": "5327684",
+      "nearestPlace": "Berkeley",
+      "distanceKm": 1.266,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofcaliforniadavis",
+      "source": "https://www.wikidata.org/wiki/Q129421",
+      "geonames": "5341704",
+      "nearestPlace": "Davis",
+      "distanceKm": 0.989,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofcaliforniairvine",
+      "source": "https://www.wikidata.org/wiki/Q868421",
+      "geonames": "12750398",
+      "nearestPlace": "UC Irvine",
+      "distanceKm": 0.638,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofcalifornialosangelesucla",
+      "source": "https://www.wikidata.org/wiki/Q174710",
+      "geonames": "5327259",
+      "nearestPlace": "Bel Air",
+      "distanceKm": 1.351,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofcaliforniasandiegoucsd",
+      "source": "https://www.wikidata.org/wiki/Q622664",
+      "geonames": "5363943",
+      "nearestPlace": "La Jolla",
+      "distanceKm": 5.002,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofcaliforniasanfrancisco",
+      "source": "https://www.wikidata.org/wiki/Q1061104",
+      "geonames": "8449772",
+      "nearestPlace": "Noe Valley",
+      "distanceKm": 2.559,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofcaliforniasantabarbaraucsb",
+      "source": "https://www.wikidata.org/wiki/Q263064",
+      "geonames": "5359864",
+      "nearestPlace": "Isla Vista",
+      "distanceKm": 1.378,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofcaliforniasantacruz",
+      "source": "https://www.wikidata.org/wiki/Q1047293",
+      "geonames": "5393052",
+      "nearestPlace": "Santa Cruz",
+      "distanceKm": 3.287,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofchicago",
+      "source": "https://www.wikidata.org/wiki/Q131252",
+      "geonames": "4896728",
+      "nearestPlace": "Hyde Park",
+      "distanceKm": 0.691,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofcoloradoanschutzmedicalcampus",
+      "source": "https://www.wikidata.org/wiki/Q4770537",
+      "geonames": "5412347",
+      "nearestPlace": "Aurora",
+      "distanceKm": 1.818,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofcoloradoboulder",
+      "source": "https://www.wikidata.org/wiki/Q736674",
+      "geonames": "5574991",
+      "nearestPlace": "Boulder",
+      "distanceKm": 0.968,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofflorida",
+      "source": "https://www.wikidata.org/wiki/Q501758",
+      "geonames": "4156404",
+      "nearestPlace": "Gainesville",
+      "distanceKm": 2.003,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofillinoisurbanachampaign",
+      "source": "https://www.wikidata.org/wiki/Q457281",
+      "geonames": "4887158",
+      "nearestPlace": "Champaign",
+      "distanceKm": 1.431,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofmarylandcollegepark",
+      "source": "https://www.wikidata.org/wiki/Q503415",
+      "geonames": "4351977",
+      "nearestPlace": "College Park",
+      "distanceKm": 0.952,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofmassachusettsamherst",
+      "source": "https://www.wikidata.org/wiki/Q15142",
+      "geonames": "4929023",
+      "nearestPlace": "Amherst Center",
+      "distanceKm": 1.658,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofmichiganannarbor",
+      "source": "https://www.wikidata.org/wiki/Q230492",
+      "geonames": "4984247",
+      "nearestPlace": "Ann Arbor",
+      "distanceKm": 0.242,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofminnesota",
+      "source": "https://www.wikidata.org/wiki/Q238101",
+      "geonames": "5037649",
+      "nearestPlace": "Minneapolis",
+      "distanceKm": 2.314,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofnorthcarolinaatchapelhill",
+      "source": "https://www.wikidata.org/wiki/Q192334",
+      "geonames": "4460162",
+      "nearestPlace": "Chapel Hill",
+      "distanceKm": 0.788,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofnotredame",
+      "source": "https://www.wikidata.org/wiki/Q178848",
+      "geonames": "8469294",
+      "nearestPlace": "Notre Dame",
+      "distanceKm": 0.082,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofpennsylvania",
+      "source": "https://www.wikidata.org/wiki/Q49117",
+      "geonames": "4561871",
+      "nearestPlace": "University City",
+      "distanceKm": 0.169,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofpittsburghpittsburghcampus",
+      "source": "https://www.wikidata.org/wiki/Q235034",
+      "geonames": "5206379",
+      "nearestPlace": "Pittsburgh",
+      "distanceKm": 3.633,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofrochester",
+      "source": "https://www.wikidata.org/wiki/Q149990",
+      "geonames": "5134086",
+      "nearestPlace": "Rochester",
+      "distanceKm": 3.118,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofsoutherncalifornia",
+      "source": "https://www.wikidata.org/wiki/Q4614",
+      "geonames": "13157324",
+      "nearestPlace": "Vermont Square",
+      "distanceKm": 2.521,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityoftexasataustin",
+      "source": "https://www.wikidata.org/wiki/Q49213",
+      "geonames": "4738604",
+      "nearestPlace": "University of Texas",
+      "distanceKm": 0.052,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityoftexassouthwesternmedicalcenter",
+      "source": "https://www.wikidata.org/wiki/Q2725999",
+      "geonames": "4684888",
+      "nearestPlace": "Dallas",
+      "distanceKm": 4.497,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofutah",
+      "source": "https://www.wikidata.org/wiki/Q168515",
+      "geonames": "5780993",
+      "nearestPlace": "Salt Lake City",
+      "distanceKm": 3.78,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofvirginiamaincampus",
+      "source": "https://www.wikidata.org/wiki/Q213439",
+      "geonames": "4752031",
+      "nearestPlace": "Charlottesville",
+      "distanceKm": 2.436,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofwashington",
+      "source": "https://www.wikidata.org/wiki/Q219563",
+      "geonames": "5809844",
+      "nearestPlace": "Seattle",
+      "distanceKm": 5.628,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-universityofwisconsinmadison",
+      "source": "https://www.wikidata.org/wiki/Q838330",
+      "geonames": "5261457",
+      "nearestPlace": "Madison",
+      "distanceKm": 0.344,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-vanderbiltuniversity",
+      "source": "https://www.wikidata.org/wiki/Q29052",
+      "geonames": "4644585",
+      "nearestPlace": "Nashville",
+      "distanceKm": 2.61,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-villanovauniversity",
+      "source": "https://www.wikidata.org/wiki/Q1466001",
+      "geonames": "5207490",
+      "nearestPlace": "Radnor",
+      "distanceKm": 2.126,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-wakeforestuniversitywfu",
+      "source": "https://www.wikidata.org/wiki/Q392667",
+      "geonames": "4499612",
+      "nearestPlace": "Winston-Salem",
+      "distanceKm": 4.893,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-washingtonuniversityinstlouis",
+      "source": "https://www.wikidata.org/wiki/Q777403",
+      "geonames": "4412697",
+      "nearestPlace": "University City",
+      "distanceKm": 0.952,
+      "granularity": "reference"
+    },
+    {
+      "id": "usa-yaleuniversity",
+      "source": "https://www.wikidata.org/wiki/Q49112",
+      "geonames": "4839366",
+      "nearestPlace": "New Haven",
+      "distanceKm": 0.352,
+      "granularity": "reference"
+    }
+  ],
+  "unavailable": {
+    "usa-universityofmassachusetts": "University system spanning multiple cities, with no unique applicable campus P625. Do not substitute Amherst or system administrative offices as the student's destination."
+  }
+}

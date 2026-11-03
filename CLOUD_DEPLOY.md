@@ -2,6 +2,8 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
+**2.4.0-pre1已获用户明确发布授权，正在按test→main→现有Production执行**：部署内容含独立258校配色、191已审校徽及本地启航地图，不需要环境变量、数据库初始化、定位权限或外部地图服务。完整包含新地图／语言chunks、`sailing-flags/`／`sailing/`署名、191图与校徽许可、`university-themes/SOURCES.md`及原资源；不能只复制主JS。出发cityId只在`flamescion.sailing.origin.v1`本机键，不迁移账号资料或云端档案。发布前生产仍2.3.1，账号／密码／隐私／业务／计费保持；发布后只做只读核验。
+
 **2.3.1已发布并核验**：331单测／179浏览器、两Function隔离、四preview／校徽跨重启及其余验证全过；应用`a399e9a`正常test→main，Production `6ae8c6abb87ac50e3bf84983` published ready／commit正确。全部14个JS／CSS精确匹配本地最终dist，校徽样本／许可、match-dist／pets与隐私API只读核验通过，错误0／写入0，每日cpt-refresh计划保持。新增校徽是自托管静态PNG与逐图署名许可文件，不需要环境变量、数据库初始化或新服务。完整dist含`university-logos/`176图及ATTRIBUTION.md、轻量品牌索引和原资源；浏览器不向Wikimedia发申请数据或实时查图。严格`waiting.color='university'`兼容读取旧档，外观保存仍不改业务时间；旧版本可能不认识新枚举，不能用旧客户端覆盖新备份。院校隐藏时不恢复校徽／身份色。原账号／密码／隐私／业务／计费均保持。
 
 **2.3.0已发布并核验**：328单测／174浏览器、两Function隔离、四preview／跨重启及其余验证全过；应用`4d4d854`正常test→main，Production `6ae89b41c7c4ec4a01ab05ac` published ready／commit正确。全部14个JS／CSS精确匹配同提交Git LF构建，match-dist／pets及公开／私有API只读核验通过，错误0／写入0；原账号／密码／隐私／业务保持，不改计费。部署同时含planner和cpt-refresh，平台确认日程`0 0 * * *`，未强制调用任务。

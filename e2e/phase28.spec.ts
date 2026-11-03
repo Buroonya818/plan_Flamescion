@@ -93,12 +93,13 @@ test('partial application is below not started and persists; supporting panels s
   expect(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)).toBe(before)
 })
 
-test('departure map is placeholder-only and offline news never starts cloud requests or changes an archive', async ({ page }) => {
+test('departure map is local and offline news never starts cloud requests or changes an archive', async ({ page }) => {
   await visitAdmin(page)
   const before = await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY), requests: string[] = []
   page.on('request', request => { if (request.url().includes('/api/')) requests.push(request.url()) })
   await page.getByRole('button', { name: '启航地图', exact: true }).click()
-  await expect(page.getByRole('dialog')).toContainText('后续版本')
+  await expect(page.getByRole('dialog')).toContainText('启航地图')
+  await expect(page.getByRole('dialog').locator('.sailing-countries input')).toHaveCount(13)
   await page.getByRole('dialog').locator('.modal-heading .icon-button').click()
   await page.getByRole('button', { name: '最新动向', exact: true }).click()
   await expect(page.getByRole('dialog')).toContainText('离线副本不联网')

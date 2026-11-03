@@ -1,0 +1,1571 @@
+{
+  "status": "reviewed",
+  "reviewedAt": "2026-11-03",
+  "policy": "Representative color facts, not official brand-specification claims. Prefer explicitly declared institutional/brand colors. Referenced raster palettes below were individually visually inspected on theme-reference-contact-1.png. Non-free logos remain private research and are not published. A missing logo must not prevent a verified school-specific theme. Campus sources are explicit, never inferred from the parent name.",
+  "choices": {
+    "are-khalifauniversity": {
+      "accent": "#2050a0",
+      "source": "https://en.wikipedia.org/wiki/File:KUSTAR_Logo.jpg",
+      "kind": "mark-reference",
+      "evidence": "Visually inspected exact institution logo; blue emblem. RGB is a representative sampled tone, not a certified official specification."
+    },
+    "nyu-abudhabi": {
+      "accent": "#580890",
+      "source": "https://en.wikipedia.org/wiki/File:NYU_Abu_Dhabi_logo.svg",
+      "kind": "mark-reference",
+      "evidence": "Visually inspected the Abu Dhabi-specific wordmark and torch; violet. Do not replace with an unrelated NYU campus emblem."
+    },
+    "bn-bu": {
+      "accent": "#0068a8",
+      "source": "https://en.wikipedia.org/wiki/File:Beijing_Normal-Hong_Kong_Baptist_University_Logo.svg",
+      "kind": "mark-reference",
+      "evidence": "Exact institution snowflake-like emblem and bilingual name in cyan blue, visually inspected."
+    },
+    "duke-kunshan": {
+      "accent": "#007840",
+      "source": "https://en.wikipedia.org/wiki/File:Duke_Kunshan_University_Logo.png",
+      "kind": "mark-reference",
+      "evidence": "Kunshan-specific green hill and blue base, visually inspected. Green is selected from its own mark, not inherited Duke blue."
+    },
+    "nyu-shanghai": {
+      "accent": "#601088",
+      "source": "https://en.wikipedia.org/wiki/File:NYU_Shanghai_logo.svg",
+      "kind": "mark-reference",
+      "evidence": "Shanghai-specific emblem and violet field, visually inspected."
+    },
+    "smbu": {
+      "accent": "#002060",
+      "source": "https://en.wikipedia.org/wiki/File:Shenzhen_MSU%E2%80%93BIT_University_logo.svg",
+      "kind": "mark-reference",
+      "evidence": "Exact Shenzhen institution mark; deep blue forms with red accent, visually inspected."
+    },
+    "deu-universityofcologne": {
+      "accent": "#005078",
+      "source": "https://commons.wikimedia.org/wiki/File:Universitaet_zu_Koeln_Logo_ENG.jpg",
+      "kind": "mark-reference",
+      "evidence": "Exact university's English mark and seal; teal blue, visually inspected."
+    },
+    "fra-universitegrenoblealpes": {
+      "accent": "#e85008",
+      "source": "https://commons.wikimedia.org/wiki/File:Logo_Universit%C3%A9_Grenoble_Alpes_2020.svg",
+      "kind": "mark-reference",
+      "evidence": "UGA's orange triangular accent alongside dark blue wordmark, visually inspected."
+    },
+    "hkg-cityuniversityofhongkongcityuhk": {
+      "accent": "#c81040",
+      "source": "https://en.wikipedia.org/wiki/File:CityU_logo.svg",
+      "kind": "mark-reference",
+      "evidence": "Hong Kong institution's red/crimson-to-orange CityU mark, visually inspected. Not automatically applicable to Dongguan."
+    },
+    "mys-universitikebangsaanmalaysiaukm": {
+      "accent": "#c83838",
+      "source": "https://en.wikipedia.org/wiki/File:Coat_of_Arms_of_Universiti_Kebangsaan_Malaysia.png",
+      "kind": "mark-reference",
+      "evidence": "Red upper shield with gold and blue supporting fields, visually inspected. Chosen red from the exact school mark, not another Malaysian institution."
+    },
+    "tum-asia": {
+      "accent": "#1078c8",
+      "source": "https://commons.wikimedia.org/wiki/File:TUM_Asia_Logo.svg",
+      "kind": "mark-reference",
+      "evidence": "Exact TUM Asia wordmark in blue and pale blue, visually inspected and separately licensed. Not a guessed parent-campus substitution."
+    },
+    "usa-baylorcollegeofmedicinebcm": {
+      "accent": "#184080",
+      "source": "https://commons.wikimedia.org/wiki/File:Baylor_College_of_Medicine_Logo.png",
+      "kind": "mark-reference",
+      "evidence": "Medical college's blue wordmark square, visually inspected. Do not use Baylor University's green/gold."
+    },
+    "usa-mayocliniccollegeofmedicineandscience": {
+      "accent": "#0060b8",
+      "source": "https://en.wikipedia.org/wiki/File:Mayo_Clinic_College_logo.png",
+      "kind": "mark-reference",
+      "evidence": "Exact college seal's blue ring and triple shields, visually inspected."
+    },
+    "usa-rockefelleruniversity": {
+      "accent": "#185098",
+      "source": "https://en.wikipedia.org/wiki/File:Rockefeller_University_seal.svg",
+      "kind": "mark-reference",
+      "evidence": "Institution seal's blue lettering and branches, visually inspected; only the color fact is used from this non-free reference."
+    },
+    "usa-universityoftexasmdandersoncancercenter": {
+      "accent": "#f03028",
+      "source": "https://en.wikipedia.org/wiki/File:MD_Anderson_Cancer_Center_logo.svg",
+      "kind": "mark-reference",
+      "evidence": "Exact cancer center logo's red strike-through, visually inspected; do not substitute UT Austin burnt orange."
+    },
+    "monash-malaysia": {
+      "accent": "#006dae",
+      "source": "https://www.monash.edu/brandbook/brand-elements/our-logo/monash-university-malaysia",
+      "kind": "official-brand",
+      "evidence": "The current official Malaysia-specific brand page explicitly says all Monash brand elements, including colours, apply to Malaysia communications. June 2026 brand book specifies Monash Blue RGB 0,109,174 / #006DAE as the only primary colour. The campus homepage itself returned 403 and was not bypassed.",
+      "additionalSources": [
+        "https://www.monash.edu/__data/assets/pdf_file/0008/4365539/26DES-4799-Brand-book_PDF_JUNE2026.pdf",
+        "https://www.monash.edu.my/__data/assets/pdf_file/0009/519165/monash-brandguide-2015.pdf"
+      ]
+    },
+    "birmingham-dubai": {
+      "accent": "#e30613",
+      "source": "https://www.birmingham.ac.uk/Images/logos/uob/uob-dubai-logo-light.svg",
+      "kind": "mark-reference",
+      "evidence": "Visually inspected the official Dubai-specific English/Arabic mark. Its own shield includes red #e30613, blue and gold. Select the shield red, not inferred parent-campus branding."
+    },
+    "che-ethzurich": {
+      "accent": "#2060b0",
+      "source": "https://ethz.ch/staffnet/en/service/communication/corporate-design/colours.html",
+      "kind": "official-brand-reference",
+      "evidence": "Official guide explicitly permits seven CD colours for decorative elements. Visually inspected its palette image and chose a sampled representative ETH Blau, rather than inventing a hue for the monochrome wordmark. Approximate RGB sample, not a certified colour specification."
+    },
+    "cityu-dongguan": {
+      "accent": "#d01040",
+      "source": "https://www.cityu-dg.edu.cn/static/images/logo.png",
+      "kind": "mark-reference",
+      "evidence": "Visually inspected the university's own Dongguan bilingual mark, including the explicit Dongguan text and red-orange CityU symbol. Representative sampled crimson. Its homepage sometimes serves Error / 加载失败; that error-page colour was rejected and is not used."
+    },
+    "gtiit": {
+      "accent": "#102040",
+      "source": "https://www.gtiit.edu.cn/images/aboutlogo.png",
+      "kind": "mark-reference",
+      "evidence": "Visually inspected the exact GTIIT 2015 ring, university name and symbol in navy with gold ring and red details. Select navy from this institution's own mark, not a Technion substitute."
+    },
+    "wenzhou-kean": {
+      "accent": "#6898d0",
+      "source": "https://www.wku.edu.cn/sites/main.prod.dpmgr.wku.edu.cn/files/2023-05/wku_brand-2018_2.png",
+      "kind": "mark-reference",
+      "evidence": "Visually inspected the official Wenzhou-specific Chinese/English lockup and light-blue seal. Representative sampled light blue; not a guessed Kean US colour."
+    },
+    "deu-chariteuniversitatsmedizinberlin": {
+      "accent": "#7e898f",
+      "source": "https://www.charite.de/typo3conf/ext/charite_site/Resources/Public/img/svg/logo.svg",
+      "kind": "mark-reference",
+      "evidence": "Visually inspected the actual institutional C and Charité wordmark. SVG explicitly declares grey #7E898F and near-black #1D1D1B. Deliberately keep its neutral identity, not an arbitrary hue or the clinical-site navigation green."
+    },
+    "fin-universityofhelsinki": {
+      "accent": "#000000",
+      "source": "https://www.helsinki.fi/en/brand-book/colours",
+      "kind": "official-brand",
+      "evidence": "Official guide specifies black and white as basic institutional colours, blue only as an accent. Deliberately select the verified monochrome identity rather than assigning a faculty colour or the city of Helsinki's unrelated palette."
+    },
+    "fra-aixmarseilleuniversity": {
+      "accent": "#1f63de",
+      "source": "https://inp.univ-amu.fr/sites/default/files/2024-12/AMU_Charte_graphique_24_09_18.pdf",
+      "kind": "official-brand",
+      "evidence": "University-wide 2024 graphic charter, page 31: blue and yellow are primary, main blue Web #1F63DE. Use the university palette, not the INP component's separate accent."
+    },
+    "fra-institutpolytechniquedeparis": {
+      "accent": "#286ee6",
+      "source": "https://www.ip-paris.fr/sites/default/files/Charte%20Graphique%202025/IP-PARIS_CHARTE-GRAPHIQUE_2025.pdf",
+      "kind": "official-brand",
+      "evidence": "2025 institutional graphic charter, palette page 16, primary blue RGB40/110/230. The seal remains monochrome; the card uses the documented institutional palette, not an École Polytechnique member-school colour."
+    },
+    "fra-universityofmontpellier": {
+      "accent": "#e83048",
+      "source": "https://www.umontpellier.fr/wp-content/uploads/2025/12/logo_um_2022_rouge_h73.png",
+      "kind": "mark-reference",
+      "evidence": "Visually inspected the official university-wide red seal and Université de Montpellier wordmark; representative sampled red. Not the separate Montpellier Paul-Valéry institution or an IUT component palette."
+    },
+    "fra-universityofstrasbourg": {
+      "accent": "#000000",
+      "source": "https://langagevisuel.unistra.fr/index.php?id=328",
+      "kind": "official-brand",
+      "evidence": "Official university signature rules explicitly require Université de Strasbourg in black; coloured contextual frames are possible but there is no one assigned institutional blue. Select verified black, not a random website or faculty hue."
+    },
+    "gbr-londonschoolofhygieneandtropicalmedicinelshtm": {
+      "accent": "#000000",
+      "source": "https://giftstore.lshtm.ac.uk/collections/clothing",
+      "kind": "mark-reference",
+      "evidence": "Previously inspected exact institutional monochrome logo; official university merchandise corroborates black/white name and logo on the core T-shirt and black hoodie. Do not use a general green clothing option or another university's green as an official primary colour. Main homepage returned 403 and was not bypassed."
+    },
+    "southampton-malaysia": {
+      "accent": "#005c84",
+      "source": "https://www.mynext.my/universities/University-of-Southampton-Malaysia",
+      "kind": "campus-mark-reference",
+      "evidence": "Visually inspected the blue shield actually assigned to the Malaysia-specific MyNext/TalentCorp university profile and linked exact Malaysian campus. Its sampled bins #006088/#005888 corroborate representative marine blue #005c84. Official campus site independently supplies the Malaysia-named white lockup. Not a campus match inferred from the parent name; neither private reference is published.",
+      "additionalSources": [
+        "https://www.southamptonmalaysia.edu.my/sites/default/files/UoSM_logo_v2.png"
+      ]
+    },
+    "xiamen-malaysia": {
+      "accent": "#171f32",
+      "source": "https://www.xmu.edu.my/",
+      "kind": "campus-brand-reference",
+      "evidence": "Exact Malaysian campus official page explicitly sets institutional --bs-primary:#171F32 and heading/link palette in navy, with its own XMUM logo. Earlier private campus-profile logo was also inspected. Do not publish the parent Xiamen seal as if licensed for this campus."
+    },
+    "cmu-qatar": {
+      "accent": "#c81030",
+      "source": "https://www.qatar.cmu.edu/wp-content/uploads/2025/12/cropped-site-logo.png",
+      "kind": "mark-reference",
+      "evidence": "Visually inspected the Qatar-specific white Carnegie Mellon University Qatar wordmark on cardinal red. Select a representative sampled red from this exact campus artwork, not a silent parent-campus substitution."
+    },
+    "swe-chalmersuniversityoftechnology": {
+      "accent": "#472dbe",
+      "source": "https://www.chalmers.se/en/current/news/significant-attention-on-the-visual-identity/",
+      "kind": "official-brand-reference",
+      "evidence": "Official 24 April 2026 explanation introduces purple profile colour. Current official homepage's own wordmark explicitly uses text-purple-700, with CSS RGB71/45/190 (#472dbe), not the third-party #6746eb or an older monochrome crest.",
+      "additionalSources": [
+        "https://www.chalmers.se/_next/static/chunks/3gq287c7ewhba.css"
+      ]
+    },
+    "gbr-universityofglasgow": {
+      "accent": "#011451",
+      "source": "https://www.gla.ac.uk/myglasgow/staff/brandtoolkit/colour/",
+      "kind": "official-brand",
+      "evidence": "Current 2026 brand toolkit explicitly specifies primary University Blue #011451. Reject the proposal's first gold swatch from a long academic-faculty colour table."
+    },
+    "gbr-londonschoolofeconomicsandpoliticalsciencelse": {
+      "accent": "#e60000",
+      "source": "https://www.lse.ac.uk/alumni-friends-and-partners/assets/documents/LSE-Logo-Guidance.pdf",
+      "kind": "official-brand-reference",
+      "evidence": "Official LSE logo guidance identifies the red LSE square as the required social profile icon and core recognisable brand. Select representative red (not claimed as certified RGB); reject academic purple/black/gold swatches as a brand-theme choice."
+    },
+    "hkg-chineseuniversityofhongkongcuhk": {
+      "accent": "#750f6d",
+      "source": "https://www.iso.cuhk.edu.hk/images/publication/calendar/2021-2022/pdf/calendar2021-22_en.pdf",
+      "kind": "official-brand-reference",
+      "evidence": "University's own calendar explicitly states purple and gold. Choose a representative institutional purple, not the only gold swatch that the article parser captured. RGB is a representative tone, not an official specification or a borrowed Shenzhen-campus identity."
+    },
+    "hkg-hongkonguniversityofscienceandtechnology": {
+      "accent": "#2b6297",
+      "source": "https://brand.hkust.edu.hk/sites/default/files/bm_folder/HKUST_Brand_guideline.pdf",
+      "kind": "official-brand",
+      "evidence": "Official guideline's emblem colour palette lists blue Pantone647 / RGB43,98,151 / #2b6297. Prefer its verified blue over the proposal's lone brown-gold #996600 swatch."
+    },
+    "hkust-guangzhou": {
+      "accent": "#003366",
+      "source": "https://en.wikipedia.org/wiki/Hong_Kong_University_of_Science_and_Technology_(Guangzhou)",
+      "kind": "declared-colors",
+      "evidence": "Exact Guangzhou institution explicitly declares Blue & gold. Choose a representative deep blue for that named local identity; do not claim this RGB is a certified brand standard or infer a campus match from the Hong Kong parent."
+    },
+    "gbr-kingscollegelondon": {
+      "accent": "#e2231a",
+      "source": "https://en.wikipedia.org/wiki/King%27s_College_London",
+      "kind": "declared-colors",
+      "evidence": "Declared palette contains Blue & King's red, with #e2231a swatch. Select King's red as its recognisable institutional theme rather than the first blue or the yellow area dominating the full achievement."
+    },
+    "gbr-universityofleeds": {
+      "accent": "#189048",
+      "source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_University_of_Leeds.svg",
+      "kind": "mark-reference",
+      "evidence": "Select the green on the already visually reviewed exact university arms; do not use the article's maroon academic/sport-style first swatch."
+    },
+    "gbr-universityofreading": {
+      "accent": "#e4002b",
+      "source": "https://commons.wikimedia.org/wiki/File:University_of_Reading_arms.svg",
+      "kind": "mark-reference",
+      "evidence": "Exact previously inspected university arms have a red field. Select representative red rather than the article's purple; RGB is a representative institutional red, not a certified official specification."
+    },
+    "gbr-universityofbirmingham": {
+      "accent": "#1860d8",
+      "source": "https://commons.wikimedia.org/wiki/File:Shield_of_the_University_of_Birmingham.svg",
+      "kind": "mark-reference",
+      "evidence": "Select the blue field from the already reviewed university shield. The original long article colour cell included numerous college scarves, so its arbitrary first blue is not used as a brand specification. Dubai has its own separately inspected record."
+    },
+    "aus-monashuniversity": {
+      "accent": "#006dae",
+      "source": "https://www.monash.edu/__data/assets/pdf_file/0008/4365539/26DES-4799-Brand-book_PDF_JUNE2026.pdf",
+      "kind": "official-brand",
+      "evidence": "Current June2026 university brand book primary Monash Blue #006DAE, replacing older article #006cab. Malaysia has its own explicit applicability evidence in its separate record."
+    },
+    "gbr-universityofstandrews": {
+      "accent": "#00539b",
+      "source": "https://design.st-andrews.ac.uk/design/colour",
+      "kind": "official-brand",
+      "evidence": "Official design system lists brand University of St Andrews blue #00539b. Use the university brand rather than selecting the first constituent-college swatch."
+    },
+    "gbr-lancasteruniversity": {
+      "accent": "#b5121b",
+      "source": "https://www.lancaster.ac.uk/external-relations/marketing-office/brand/visual-identity/colours",
+      "kind": "official-brand",
+      "evidence": "Official primary colour palette specifies Lancaster red #B5121B. Reject colours from the article's appended individual college list."
+    },
+    "aus-adelaideuniversity": {
+      "accent": "#22215f",
+      "source": "https://en.wikipedia.org/wiki/Adelaide_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: White Dark Blue Bright Blue Limestone Purple. Select #22215f as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aus-australiannationaluniversityanu": {
+      "accent": "#be830e",
+      "source": "https://en.wikipedia.org/wiki/Australian_National_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: ANU Gold. Select #be830e as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aus-curtinuniversity": {
+      "accent": "#cc9900",
+      "source": "https://en.wikipedia.org/wiki/Curtin_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Gold Black. Select #cc9900 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aus-deakinuniversity": {
+      "accent": "#0b7161",
+      "source": "https://en.wikipedia.org/wiki/Deakin_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Turquoise, teal and pink. Select #0b7161 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aus-macquarieuniversitysydneyaustralia": {
+      "accent": "#76232f",
+      "source": "https://en.wikipedia.org/wiki/Macquarie_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Maroon, red and black. Select #76232f as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aus-queenslanduniversityoftechnologyqut": {
+      "accent": "#003c71",
+      "source": "https://en.wikipedia.org/wiki/Queensland_University_of_Technology",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue. Select #003c71 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aus-rmituniversity": {
+      "accent": "#e60028",
+      "source": "https://en.wikipedia.org/wiki/Royal_Melbourne_Institute_of_Technology",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red Blue. Select #e60028 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aus-swinburneuniversityoftechnology": {
+      "accent": "#dc2d27",
+      "source": "https://en.wikipedia.org/wiki/Swinburne_University_of_Technology",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red Black. Select #dc2d27 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aus-universityofmelbourne": {
+      "accent": "#1d428a",
+      "source": "https://en.wikipedia.org/wiki/University_of_Melbourne",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Traditional Heritage Heritage Dark. Select #1d428a as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aus-universityofnewsouthwalesunswsydney": {
+      "accent": "#ffdc00",
+      "source": "https://en.wikipedia.org/wiki/University_of_New_South_Wales",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Yellow Black. Select #ffdc00 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aus-universityofqueensland": {
+      "accent": "#592985",
+      "source": "https://en.wikipedia.org/wiki/University_of_Queensland",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Purple. Select #592985 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aus-universityofsydney": {
+      "accent": "#e64626",
+      "source": "https://en.wikipedia.org/wiki/University_of_Sydney",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Ochre Charcoal. Select #e64626 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aus-universityoftechnologysydneyuts": {
+      "accent": "#0f4beb",
+      "source": "https://en.wikipedia.org/wiki/University_of_Technology_Sydney",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Black, white, blue and red. Select #0f4beb as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aus-universityofwesternaustralia": {
+      "accent": "#27348b",
+      "source": "https://en.wikipedia.org/wiki/University_of_Western_Australia",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue Gold. Select #27348b as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aus-universityofwollongong": {
+      "accent": "#001641",
+      "source": "https://en.wikipedia.org/wiki/University_of_Wollongong",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Dark blue, white, bright blue and red. Select #001641 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aut-medicaluniversityofvienna": {
+      "accent": "#4682b4",
+      "source": "https://en.wikipedia.org/wiki/Medical_University_of_Vienna",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and White. Select #4682b4 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "aut-technischeuniversitatwien": {
+      "accent": "#006090",
+      "source": "https://commons.wikimedia.org/wiki/File:TU-Logo-Austria_CMYK.png",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "aut-universityofvienna": {
+      "accent": "#00008b",
+      "source": "https://en.wikipedia.org/wiki/University_of_Vienna",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and white. Select #00008b as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "can-mcgilluniversity": {
+      "accent": "#ed1b2f",
+      "source": "https://en.wikipedia.org/wiki/McGill_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: McGill Red and white. Select #ed1b2f as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "can-mcmasteruniversity": {
+      "accent": "#7a003c",
+      "source": "https://en.wikipedia.org/wiki/McMaster_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Maroon gold grey. Select #7a003c as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "can-queensuniversityatkingston": {
+      "accent": "#002452",
+      "source": "https://en.wikipedia.org/wiki/Queen's_University_at_Kingston",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue, Gold, and Red. Select #002452 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "can-universitedemontreal": {
+      "accent": "#0057ac",
+      "source": "https://en.wikipedia.org/wiki/Universit%C3%A9_de_Montr%C3%A9al",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Royal blue, white and black. Select #0057ac as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "can-universityofalberta": {
+      "accent": "#007c41",
+      "source": "https://en.wikipedia.org/wiki/University_of_Alberta",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Green & Gold. Select #007c41 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "can-universityofbritishcolumbia": {
+      "accent": "#002145",
+      "source": "https://en.wikipedia.org/wiki/University_of_British_Columbia",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: UBC Blue and gold. Select #002145 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "can-universityofcalgary": {
+      "accent": "#cc0000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Calgary",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red, gold, and black. Select #cc0000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "can-universityofottawa": {
+      "accent": "#8f001a",
+      "source": "https://en.wikipedia.org/wiki/University_of_Ottawa",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Garnet and Grey. Select #8f001a as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "can-universityoftoronto": {
+      "accent": "#1e3765",
+      "source": "https://en.wikipedia.org/wiki/University_of_Toronto",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: U of T Blue. Select #1e3765 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "can-universityofwaterloo": {
+      "accent": "#ffd700",
+      "source": "https://en.wikipedia.org/wiki/University_of_Waterloo",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Yellow, black and white. Select #ffd700 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "can-westernuniversity": {
+      "accent": "#4f2683",
+      "source": "https://en.wikipedia.org/wiki/University_of_Western_Ontario",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Western Purple and White. Select #4f2683 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "che-epflecolepolytechniquefederaledelausanne": {
+      "accent": "#ff0000",
+      "source": "https://en.wikipedia.org/wiki/%C3%89cole_Polytechnique_F%C3%A9d%C3%A9rale_de_Lausanne",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Swiss red. Select #ff0000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "che-universityofbasel": {
+      "accent": "#a5d7d2",
+      "source": "https://en.wikipedia.org/wiki/University_of_Basel",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Mint, Red, Anthracite. Select #a5d7d2 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "che-universityofbern": {
+      "accent": "#ff0000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Bern",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: White Red Blue. Select #ff0000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "che-universityofgeneva": {
+      "accent": "#d80060",
+      "source": "https://commons.wikimedia.org/wiki/File:Uni_GE_logo.svg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "che-universityoflausanne": {
+      "accent": "#0030ff",
+      "source": "https://commons.wikimedia.org/wiki/File:Logo-universit%C3%A9-lausanne-2025.jpg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "che-universityofzurich": {
+      "accent": "#0028a5",
+      "source": "https://en.wikipedia.org/wiki/University_of_Zurich",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Black , white , blue , grey and ochre. Select #0028a5 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "cuhk-shenzhen": {
+      "accent": "#69246b",
+      "source": "https://en.wikipedia.org/wiki/Chinese_University_of_Hong_Kong%2C_Shenzhen",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Purple & Gold. Select #69246b as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "nottingham-ningbo": {
+      "accent": "#10263b",
+      "source": "https://en.wikipedia.org/wiki/University_of_Nottingham_Ningbo_China",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Nottingham Blue and White. Select #10263b as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "xjtlu": {
+      "accent": "#010544",
+      "source": "https://en.wikipedia.org/wiki/Xi'an_Jiaotong%E2%80%93Liverpool_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Dark blue and magenta. Select #010544 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "deu-freieuniversitaetberlin": {
+      "accent": "#ccff00",
+      "source": "https://en.wikipedia.org/wiki/Free_University_of_Berlin",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Black Green. Select #ccff00 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "deu-goetheuniversityfrankfurt": {
+      "accent": "#1452a2",
+      "source": "https://en.wikipedia.org/wiki/Goethe_University_Frankfurt",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue. Select #1452a2 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "deu-humboldtuniversitatzuberlin": {
+      "accent": "#00376c",
+      "source": "https://en.wikipedia.org/wiki/Humboldt_University_of_Berlin",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and white. Select #00376c as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "deu-kitkarlsruheinstituteoftechnology": {
+      "accent": "#00ff66",
+      "source": "https://en.wikipedia.org/wiki/Karlsruhe_Institute_of_Technology",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Green, blue, and black. Select #00ff66 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "deu-ludwigmaximiliansuniversitatmunchen": {
+      "accent": "#009440",
+      "source": "https://en.wikipedia.org/wiki/LMU_Munich",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Green and white. Select #009440 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "deu-rwthaachenuniversity": {
+      "accent": "#90c0f0",
+      "source": "https://commons.wikimedia.org/wiki/File:RWTH_Logo_3.svg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "deu-technicaluniversityofmunich": {
+      "accent": "#0075bb",
+      "source": "https://en.wikipedia.org/wiki/Technical_University_of_Munich",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue, White. Select #0075bb as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "deu-technischeuniversitatberlintuberlin": {
+      "accent": "#c01818",
+      "source": "https://commons.wikimedia.org/wiki/File:LogoDerTechnischenUniversit%C3%A4tBerlin2020.svg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "deu-technischeuniversitatdresden": {
+      "accent": "#000090",
+      "source": "https://commons.wikimedia.org/wiki/File:Logo_TU_Dresden_2025.svg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "deu-universitatheidelberg": {
+      "accent": "#960018",
+      "source": "https://en.wikipedia.org/wiki/Heidelberg_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Sandstone red and gold. Select #960018 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "deu-universityofbonn": {
+      "accent": "#07529a",
+      "source": "https://en.wikipedia.org/wiki/University_of_Bonn",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue, yellow, grey. Select #07529a as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "deu-universityoffreiburg": {
+      "accent": "#004a99",
+      "source": "https://en.wikipedia.org/wiki/University_of_Freiburg",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and White. Select #004a99 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "deu-universityofgottingen": {
+      "accent": "#002f5d",
+      "source": "https://en.wikipedia.org/wiki/University_of_G%C3%B6ttingen",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Dark blue. Select #002f5d as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "deu-universityofhamburg": {
+      "accent": "#e3001b",
+      "source": "https://en.wikipedia.org/wiki/University_of_Hamburg",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red and white. Select #e3001b as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "deu-universityofmunster": {
+      "accent": "#008e96",
+      "source": "https://en.wikipedia.org/wiki/University_of_M%C3%BCnster",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: RAL 9004 & RAL 5021. Select #008e96 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "deu-universityoftubingen": {
+      "accent": "#a51e37",
+      "source": "https://en.wikipedia.org/wiki/University_of_T%C3%BCbingen",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Infobox color swatches. Select #a51e37 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "deu-universityofwurzburg": {
+      "accent": "#02246c",
+      "source": "https://en.wikipedia.org/wiki/University_of_W%C3%BCrzburg",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and White. Select #02246c as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "dnk-aarhusuniversity": {
+      "accent": "#003896",
+      "source": "https://en.wikipedia.org/wiki/Aarhus_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: AU-Blue. Select #003896 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "dnk-technicaluniversityofdenmark": {
+      "accent": "#c01830",
+      "source": "https://commons.wikimedia.org/wiki/File:Danmarks_Tekniske_Universitet_(logo).svg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "dnk-universityofcopenhagen": {
+      "accent": "#901a1e",
+      "source": "https://en.wikipedia.org/wiki/University_of_Copenhagen",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Maroon and gray. Select #901a1e as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "esp-complutenseuniversityofmadrid": {
+      "accent": "#c41e3a",
+      "source": "https://en.wikipedia.org/wiki/Complutense_University_of_Madrid",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red. Select #c41e3a as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "esp-universitatautonomadebarcelonauab": {
+      "accent": "#008c3c",
+      "source": "https://en.wikipedia.org/wiki/Autonomous_University_of_Barcelona",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Pantone 355 C & Process black. Select #008c3c as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "esp-universitatdebarcelona": {
+      "accent": "#1878c0",
+      "source": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4t_Barcelona.svg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "fin-aaltouniversity": {
+      "accent": "#46a5ff",
+      "source": "https://en.wikipedia.org/wiki/Aalto_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue, yellow, and red. Select #46a5ff as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "fra-sorbonneuniversity": {
+      "accent": "#25306a",
+      "source": "https://en.wikipedia.org/wiki/Sorbonne_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and Red. Select #25306a as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "fra-universitepariscite": {
+      "accent": "#8a1538",
+      "source": "https://en.wikipedia.org/wiki/Paris_Cit%C3%A9_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Bordeaux and grey. Select #8a1538 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "fra-universiteparissaclay": {
+      "accent": "#600030",
+      "source": "https://commons.wikimedia.org/wiki/File:Logo_Universit%C3%A9_Paris-Saclay_(externe).svg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "fra-universitepsl": {
+      "accent": "#1818a8",
+      "source": "https://commons.wikimedia.org/wiki/File:LOGO-PSL-juin-2026.svg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "gbr-cardiffuniversity": {
+      "accent": "#d40000",
+      "source": "https://en.wikipedia.org/wiki/Cardiff_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Infobox color swatches. Select #d40000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-durhamuniversity": {
+      "accent": "#68246d",
+      "source": "https://en.wikipedia.org/wiki/Durham_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Palatinate. Select #68246d as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-imperialcollegelondon": {
+      "accent": "#0000cd",
+      "source": "https://en.wikipedia.org/wiki/Imperial_College_London",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue. Select #0000cd as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-newcastleuniversity": {
+      "accent": "#003a65",
+      "source": "https://en.wikipedia.org/wiki/Newcastle_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: rich blue. Select #003a65 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-queenmaryuniversityoflondon": {
+      "accent": "#000066",
+      "source": "https://en.wikipedia.org/wiki/Queen_Mary_University_of_London",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Infobox color swatches. Select #000066 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-queensuniversitybelfast": {
+      "accent": "#0000ff",
+      "source": "https://en.wikipedia.org/wiki/Queen's_University_Belfast",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue, green and black. Select #0000ff as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-universityofedinburgh": {
+      "accent": "#d50032",
+      "source": "https://en.wikipedia.org/wiki/University_of_Edinburgh",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red Blue. Select #d50032 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-universityofmanchester": {
+      "accent": "#660099",
+      "source": "https://en.wikipedia.org/wiki/University_of_Manchester",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Manchester Purple Manchester Yellow. Select #660099 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-universityofsheffield": {
+      "accent": "#440099",
+      "source": "https://en.wikipedia.org/wiki/University_of_Sheffield",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Violet (corporate) Black and gold (sports). Select #440099 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-ucl": {
+      "accent": "#361a54",
+      "source": "https://en.wikipedia.org/wiki/University_College_London",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Purples and white. Select #361a54 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-universityofbath": {
+      "accent": "#000060",
+      "source": "https://commons.wikimedia.org/wiki/File:University_of_Bath_arms.svg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "gbr-universityofbristol": {
+      "accent": "#b01c2e",
+      "source": "https://en.wikipedia.org/wiki/University_of_Bristol",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Pantone 187. Select #b01c2e as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-universityofcambridge": {
+      "accent": "#d80000",
+      "source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_University_of_Cambridge.svg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "gbr-universityofexeter": {
+      "accent": "#005500",
+      "source": "https://en.wikipedia.org/wiki/University_of_Exeter",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Green and white. Select #005500 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-universityofleicester": {
+      "accent": "#660000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Leicester",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Infobox color swatches. Select #660000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-universityofliverpool": {
+      "accent": "#000080",
+      "source": "https://en.wikipedia.org/wiki/University_of_Liverpool",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Infobox color swatches. Select #000080 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-universityofnottingham": {
+      "accent": "#10263b",
+      "source": "https://en.wikipedia.org/wiki/University_of_Nottingham",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Nottingham blue (corporate) Green and gold (sports). Select #10263b as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-universityofoxford": {
+      "accent": "#002147",
+      "source": "https://en.wikipedia.org/wiki/University_of_Oxford",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Oxford Blue. Select #002147 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-universityofsouthampton": {
+      "accent": "#005c84",
+      "source": "https://en.wikipedia.org/wiki/University_of_Southampton",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Marine Blue. Select #005c84 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-universityofwarwick": {
+      "accent": "#3c1053",
+      "source": "https://en.wikipedia.org/wiki/University_of_Warwick",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Aubergine. Select #3c1053 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "gbr-universityofyork": {
+      "accent": "#002663",
+      "source": "https://en.wikipedia.org/wiki/University_of_York",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Dark blue and dark green. Select #002663 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "hkbu": {
+      "accent": "#003366",
+      "source": "https://en.wikipedia.org/wiki/Hong_Kong_Baptist_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue. Select #003366 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "hkg-hongkongpolytechnicuniversity": {
+      "accent": "#a02337",
+      "source": "https://en.wikipedia.org/wiki/Hong_Kong_Polytechnic_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red and grey. Select #a02337 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "hkg-universityofhongkong": {
+      "accent": "#005a33",
+      "source": "https://en.wikipedia.org/wiki/University_of_Hong_Kong",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Dark green. Select #005a33 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "ita-almamaterstudiorumuniversitadibologna": {
+      "accent": "#bb2d28",
+      "source": "https://en.wikipedia.org/wiki/University_of_Bologna",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red. Select #bb2d28 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "ita-politecnicodimilano": {
+      "accent": "#728fa5",
+      "source": "https://en.wikipedia.org/wiki/Polytechnic_University_of_Milan",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: White Livid. Select #728fa5 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "ita-sapienzauniversityofrome": {
+      "accent": "#822433",
+      "source": "https://en.wikipedia.org/wiki/Sapienza_University_of_Rome",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Pompeian red & gold. Select #822433 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "ita-scuolanormalesuperioredipisa": {
+      "accent": "#006078",
+      "source": "https://commons.wikimedia.org/wiki/File:Official_logo_SNS.svg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "ita-universityofmilanunimi": {
+      "accent": "#002147",
+      "source": "https://en.wikipedia.org/wiki/University_of_Milan",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Milan blue. Select #002147 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "ita-universityofpadua": {
+      "accent": "#9b0014",
+      "source": "https://en.wikipedia.org/wiki/University_of_Padua",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Padua Red. Select #9b0014 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "jpn-hokkaidouniversity": {
+      "accent": "#21621a",
+      "source": "https://en.wikipedia.org/wiki/Hokkaido_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Leaf Green. Select #21621a as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "jpn-instituteofsciencetokyo": {
+      "accent": "#1c3177",
+      "source": "https://en.wikipedia.org/wiki/Institute_of_Science_Tokyo",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Science Blue. Select #1c3177 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "jpn-kyotouniversity": {
+      "accent": "#00205b",
+      "source": "https://en.wikipedia.org/wiki/Kyoto_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Navy blue. Select #00205b as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "jpn-kyushuuniversity": {
+      "accent": "#781848",
+      "source": "https://commons.wikimedia.org/wiki/File:Kyushu_University_logo,_type_D.svg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "jpn-nagoyauniversity": {
+      "accent": "#00664b",
+      "source": "https://en.wikipedia.org/wiki/Nagoya_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Pine Green. Select #00664b as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "jpn-universityofosaka": {
+      "accent": "#465daa",
+      "source": "https://en.wikipedia.org/wiki/University_of_Osaka",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Sky blue. Select #465daa as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "jpn-universityoftokyo": {
+      "accent": "#0b8bee",
+      "source": "https://en.wikipedia.org/wiki/University_of_Tokyo",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Tansei (UTokyo Blue). Select #0b8bee as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "jpn-tohokuuniversity": {
+      "accent": "#3e1485",
+      "source": "https://en.wikipedia.org/wiki/Tohoku_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Violet Black. Select #3e1485 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "kor-hanyanguniversity": {
+      "accent": "#1d2475",
+      "source": "https://en.wikipedia.org/wiki/Hanyang_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue Gray. Select #1d2475 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "kor-kaist": {
+      "accent": "#184890",
+      "source": "https://commons.wikimedia.org/wiki/File:KAIST_logo.svg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "kor-koreauniversity": {
+      "accent": "#991111",
+      "source": "https://en.wikipedia.org/wiki/Korea_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Crimson. Select #991111 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "kor-pohanguniversityofscienceandtechnologypostech": {
+      "accent": "#c80150",
+      "source": "https://en.wikipedia.org/wiki/Pohang_University_of_Science_and_Technology",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red, orange, and grey. Select #c80150 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "kor-seoulnationaluniversity": {
+      "accent": "#153888",
+      "source": "https://en.wikipedia.org/wiki/Seoul_National_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: SNU Blue. Select #153888 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "kor-sungkyunkwanuniversityskku": {
+      "accent": "#003e74",
+      "source": "https://en.wikipedia.org/wiki/Sungkyunkwan_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue Lime Green Orange Dark Green. Select #003e74 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "kor-yonseiuniversity": {
+      "accent": "#002366",
+      "source": "https://en.wikipedia.org/wiki/Yonsei_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Royal blue. Select #002366 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "must": {
+      "accent": "#4169e1",
+      "source": "https://en.wikipedia.org/wiki/Macau_University_of_Science_and_Technology",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and yellow. Select #4169e1 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "macau": {
+      "accent": "#002c55",
+      "source": "https://en.wikipedia.org/wiki/University_of_Macau",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue Red Gold. Select #002c55 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "mys-universitimalayaum": {
+      "accent": "#ff0000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Malaya",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red , gold and blue. Select #ff0000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "mys-universitiputramalaysiaupm": {
+      "accent": "#c82249",
+      "source": "https://en.wikipedia.org/wiki/University_of_Putra_Malaysia",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red, grey and white. Select #c82249 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "mys-universitisainsmalaysiausm": {
+      "accent": "#800080",
+      "source": "https://en.wikipedia.org/wiki/Universiti_Sains_Malaysia",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Purple and orange. Select #800080 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "mys-universititeknologimalaysiautm": {
+      "accent": "#b31b1b",
+      "source": "https://en.wikipedia.org/wiki/University_of_Technology_Malaysia",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Maroon and gold. Select #b31b1b as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "nottingham-malaysia": {
+      "accent": "#002147",
+      "source": "https://en.wikipedia.org/wiki/University_of_Nottingham_Malaysia",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: The University: Notts Blue House of Arts House of Social Science House of Medicine House of Engineering House of Divinity House of Science. Select #002147 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "nld-delftuniversityoftechnology": {
+      "accent": "#00a6d6",
+      "source": "https://en.wikipedia.org/wiki/Delft_University_of_Technology",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Cyan , black and white. Select #00a6d6 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "nld-eindhovenuniversityoftechnology": {
+      "accent": "#c81919",
+      "source": "https://en.wikipedia.org/wiki/Eindhoven_University_of_Technology",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Scarlet. Select #c81919 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "nld-erasmusuniversityrotterdam": {
+      "accent": "#0c8066",
+      "source": "https://en.wikipedia.org/wiki/Erasmus_University_Rotterdam",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Erasmus Bright Green , Erasmus Green and Erasmus Warm Grey. Select #0c8066 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "nld-leidenuniversity": {
+      "accent": "#001158",
+      "source": "https://en.wikipedia.org/wiki/Leiden_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: University blue. Select #001158 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "nld-maastrichtuniversity": {
+      "accent": "#001c3d",
+      "source": "https://en.wikipedia.org/wiki/Maastricht_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Dark blue and white. Select #001c3d as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "nld-radbouduniversitynijmegen": {
+      "accent": "#e3000b",
+      "source": "https://en.wikipedia.org/wiki/Radboud_University_Nijmegen",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red Impact. Select #e3000b as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "nld-universityofamsterdam": {
+      "accent": "#bc0031",
+      "source": "https://en.wikipedia.org/wiki/University_of_Amsterdam",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red , Black , White and Grey. Select #bc0031 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "nld-universityofgroningen": {
+      "accent": "#cc0000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Groningen",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: UG Red , White & Black. Select #cc0000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "nld-utrechtuniversity": {
+      "accent": "#ffcd00",
+      "source": "https://en.wikipedia.org/wiki/Utrecht_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Yellow , red , black & white. Select #ffcd00 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "nld-vrijeuniversiteitamsterdam": {
+      "accent": "#0077b3",
+      "source": "https://en.wikipedia.org/wiki/Vrije_Universiteit_Amsterdam",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: VU Blue. Select #0077b3 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "nld-wageningenuniversityandresearch": {
+      "accent": "#008a00",
+      "source": "https://en.wikipedia.org/wiki/Wageningen_University_%26_Research",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Green , light blue and soil. Select #008a00 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "nzl-universityofauckland": {
+      "accent": "#00457d",
+      "source": "https://en.wikipedia.org/wiki/University_of_Auckland",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Auckland Dark Blue and White. Select #00457d as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "nzl-universityofotago": {
+      "accent": "#00508f",
+      "source": "https://en.wikipedia.org/wiki/University_of_Otago",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Dunedin Blue and Gold. Select #00508f as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "georgetown-qatar": {
+      "accent": "#001e4c",
+      "source": "https://en.wikipedia.org/wiki/Georgetown_University_in_Qatar",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and gray. Select #001e4c as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "northwestern-qatar": {
+      "accent": "#4e2a84",
+      "source": "https://en.wikipedia.org/wiki/Northwestern_University_in_Qatar",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Purple (official) White (unofficial). Select #4e2a84 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "rus-lomonosovmoscowstateuniversity": {
+      "accent": "#0b0026",
+      "source": "https://en.wikipedia.org/wiki/Moscow_State_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Infobox color swatches. Select #0b0026 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "sgp-nanyangtechnologicaluniversitysingaporentusingapore": {
+      "accent": "#d71440",
+      "source": "https://en.wikipedia.org/wiki/Nanyang_Technological_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red Blue. Select #d71440 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "sgp-nationaluniversityofsingaporenus": {
+      "accent": "#ef7c00",
+      "source": "https://en.wikipedia.org/wiki/National_University_of_Singapore",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Safety orange , cerulean. Select #ef7c00 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "swe-karolinskainstitute": {
+      "accent": "#870052",
+      "source": "https://en.wikipedia.org/wiki/Karolinska_Institute",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: KI Plum. Select #870052 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "swe-kthroyalinstituteoftechnology": {
+      "accent": "#004791",
+      "source": "https://en.wikipedia.org/wiki/KTH_Royal_Institute_of_Technology",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue. Select #004791 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "swe-lunduniversity": {
+      "accent": "#000080",
+      "source": "https://en.wikipedia.org/wiki/Lund_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Dark blue and bronze. Select #000080 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "swe-stockholmuniversity": {
+      "accent": "#002f5f",
+      "source": "https://en.wikipedia.org/wiki/Stockholm_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Stockholm university blue, gold, silver. Select #002f5f as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "swe-universityofgothenburg": {
+      "accent": "#004b89",
+      "source": "https://en.wikipedia.org/wiki/University_of_Gothenburg",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: blue, white. Select #004b89 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "swe-uppsalauniversity": {
+      "accent": "#990000",
+      "source": "https://en.wikipedia.org/wiki/Uppsala_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Maroon , white. Select #990000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "chulalongkorn": {
+      "accent": "#de6fa1",
+      "source": "https://en.wikipedia.org/wiki/Chulalongkorn_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Pink. Select #de6fa1 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-arizonastateuniversity": {
+      "accent": "#8c1d40",
+      "source": "https://en.wikipedia.org/wiki/Arizona_State_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Maroon and gold. Select #8c1d40 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-bostoncollegebc": {
+      "accent": "#8a100b",
+      "source": "https://en.wikipedia.org/wiki/Boston_College",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Maroon and gold. Select #8a100b as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-bostonuniversity": {
+      "accent": "#cc0000",
+      "source": "https://en.wikipedia.org/wiki/Boston_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Scarlet and white. Select #cc0000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-brownuniversity": {
+      "accent": "#4e3629",
+      "source": "https://en.wikipedia.org/wiki/Brown_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Seal brown, cardinal red, and white. Select #4e3629 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-californiainstituteoftechnologycaltech": {
+      "accent": "#ff6c0c",
+      "source": "https://en.wikipedia.org/wiki/California_Institute_of_Technology",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Orange and white. Select #ff6c0c as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-carnegiemellonuniversity": {
+      "accent": "#cc002b",
+      "source": "https://en.wikipedia.org/wiki/Carnegie_Mellon_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red, black, steel gray, and iron gray. Select #cc002b as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-casewesternreserveuniversity": {
+      "accent": "#003071",
+      "source": "https://en.wikipedia.org/wiki/Case_Western_Reserve_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: CWRU Blue, white, and gray. Select #003071 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-columbiauniversity": {
+      "accent": "#b9d9eb",
+      "source": "https://en.wikipedia.org/wiki/Columbia_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Columbia blue and white. Select #b9d9eb as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-cornelluniversity": {
+      "accent": "#b31b1b",
+      "source": "https://en.wikipedia.org/wiki/Cornell_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Carnelian red and white. Select #b31b1b as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-dartmouthcollege": {
+      "accent": "#00693e",
+      "source": "https://en.wikipedia.org/wiki/Dartmouth_College",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Dartmouth green and white. Select #00693e as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-dukeuniversity": {
+      "accent": "#012169",
+      "source": "https://en.wikipedia.org/wiki/Duke_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Duke blue and white. Select #012169 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-emoryuniversity": {
+      "accent": "#012169",
+      "source": "https://en.wikipedia.org/wiki/Emory_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and gold. Select #012169 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-georgetownuniversity": {
+      "accent": "#041e42",
+      "source": "https://en.wikipedia.org/wiki/Georgetown_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and gray. Select #041e42 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-georgiainstituteoftechnology": {
+      "accent": "#b39051",
+      "source": "https://en.wikipedia.org/wiki/Georgia_Tech",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: White & Gold. Select #b39051 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-harvarduniversity": {
+      "accent": "#a31f36",
+      "source": "https://en.wikipedia.org/wiki/Harvard_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Crimson, white, and black. Select #a31f36 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-icahnschoolofmedicineatmountsinai": {
+      "accent": "#00a8f0",
+      "source": "https://commons.wikimedia.org/wiki/File:MSMC_Icahn.jpg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "usa-indianauniversitybloomington": {
+      "accent": "#990000",
+      "source": "https://en.wikipedia.org/wiki/Indiana_University_Bloomington",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Cream and crimson. Select #990000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-johnshopkinsuniversity": {
+      "accent": "#002d72",
+      "source": "https://en.wikipedia.org/wiki/Johns_Hopkins_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Heritage blue and spirit blue. Select #002d72 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-lehighuniversity": {
+      "accent": "#663700",
+      "source": "https://en.wikipedia.org/wiki/Lehigh_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Brown and white. Select #663700 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-massachusettsinstituteoftechnologymit": {
+      "accent": "#a31f34",
+      "source": "https://en.wikipedia.org/wiki/Massachusetts_Institute_of_Technology",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Cardinal red and steel gray. Select #a31f34 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-michiganstateuniversity": {
+      "accent": "#18453b",
+      "source": "https://en.wikipedia.org/wiki/Michigan_State_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Green and white. Select #18453b as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-newyorkuniversitynyu": {
+      "accent": "#57068c",
+      "source": "https://en.wikipedia.org/wiki/New_York_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Violet and white. Select #57068c as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-northeasternuniversity": {
+      "accent": "#c8102e",
+      "source": "https://en.wikipedia.org/wiki/Northeastern_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red and black. Select #c8102e as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-northwesternuniversity": {
+      "accent": "#4e2a84",
+      "source": "https://en.wikipedia.org/wiki/Northwestern_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Purple and white. Select #4e2a84 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-ohiostateuniversitymaincampus": {
+      "accent": "#ba0c2f",
+      "source": "https://en.wikipedia.org/wiki/Ohio_State_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Scarlet and gray. Select #ba0c2f as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-pennsylvaniastateuniversity": {
+      "accent": "#001e44",
+      "source": "https://en.wikipedia.org/wiki/Pennsylvania_State_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and white. Select #001e44 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-princetonuniversity": {
+      "accent": "#ff6000",
+      "source": "https://en.wikipedia.org/wiki/Princeton_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Black and orange. Select #ff6000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-purdueuniversity": {
+      "accent": "#cfb991",
+      "source": "https://en.wikipedia.org/wiki/Purdue_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Old gold and black. Select #cfb991 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-riceuniversity": {
+      "accent": "#183078",
+      "source": "https://commons.wikimedia.org/wiki/File:Rice_University_Logo.png",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "usa-rutgersthestateuniversityofnewjerseynewbrunswick": {
+      "accent": "#cc0033",
+      "source": "https://en.wikipedia.org/wiki/Rutgers_University%E2%80%93New_Brunswick",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Scarlet. Select #cc0033 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-stanforduniversity": {
+      "accent": "#8c1515",
+      "source": "https://en.wikipedia.org/wiki/Stanford_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Cardinal Red White. Select #8c1515 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-stonybrookuniversity": {
+      "accent": "#990000",
+      "source": "https://en.wikipedia.org/wiki/Stony_Brook_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red and black. Select #990000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-texasaandmuniversity": {
+      "accent": "#500000",
+      "source": "https://en.wikipedia.org/wiki/Texas_A%26M_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Maroon and white. Select #500000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-tuftsuniversity": {
+      "accent": "#3e8ede",
+      "source": "https://en.wikipedia.org/wiki/Tufts_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Tufts Blue Brown. Select #3e8ede as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofalabamaatbirmingham": {
+      "accent": "#1a5632",
+      "source": "https://en.wikipedia.org/wiki/University_of_Alabama_at_Birmingham",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Green, gold, and white. Select #1a5632 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofarizona": {
+      "accent": "#ab0520",
+      "source": "https://en.wikipedia.org/wiki/University_of_Arizona",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Cardinal and navy. Select #ab0520 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofcaliforniaberkeleyucb": {
+      "accent": "#002676",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_Berkeley",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Berkeley Blue California Gold. Select #002676 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofcaliforniadavis": {
+      "accent": "#002851",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_Davis",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Aggie blue and gold. Select #002851 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofcaliforniairvine": {
+      "accent": "#255799",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_Irvine",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and gold. Select #255799 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofcalifornialosangelesucla": {
+      "accent": "#2774ae",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_Los_Angeles",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and gold. Select #2774ae as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofcaliforniasandiegoucsd": {
+      "accent": "#182b49",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_San_Diego",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: UC San Diego Navy, Blue, Yellow, and Gold. Select #182b49 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofcaliforniasanfrancisco": {
+      "accent": "#18a3ac",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_San_Francisco",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: UCSF Teal Navy Blue. Select #18a3ac as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofcaliforniasantabarbaraucsb": {
+      "accent": "#003660",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_Santa_Barbara",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Navy and gold. Select #003660 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofcaliforniasantacruz": {
+      "accent": "#003c6c",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_Santa_Cruz",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and gold. Select #003c6c as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofchicago": {
+      "accent": "#800000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Chicago",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Maroon. Select #800000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofcoloradoanschutzmedicalcampus": {
+      "accent": "#cfb87c",
+      "source": "https://en.wikipedia.org/wiki/University_of_Colorado_Anschutz",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Silver, black, and gold. Select #cfb87c as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofcoloradoboulder": {
+      "accent": "#cfb87c",
+      "source": "https://en.wikipedia.org/wiki/University_of_Colorado_Boulder",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Silver, black, and gold. Select #cfb87c as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofflorida": {
+      "accent": "#fa4616",
+      "source": "https://en.wikipedia.org/wiki/University_of_Florida",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Orange and blue. Select #fa4616 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofillinoisurbanachampaign": {
+      "accent": "#ff5f05",
+      "source": "https://en.wikipedia.org/wiki/University_of_Illinois_Urbana-Champaign",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Orange and blue. Select #ff5f05 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofmarylandcollegepark": {
+      "accent": "#ce1126",
+      "source": "https://en.wikipedia.org/wiki/University_of_Maryland%2C_College_Park",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red, gold, white, and black. Select #ce1126 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofmassachusetts": {
+      "accent": "#004878",
+      "source": "https://commons.wikimedia.org/wiki/File:UMassHorizColorWeb.png",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "usa-universityofmassachusettsamherst": {
+      "accent": "#881c1c",
+      "source": "https://en.wikipedia.org/wiki/University_of_Massachusetts_Amherst",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Maroon and white. Select #881c1c as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofmichiganannarbor": {
+      "accent": "#ffcb05",
+      "source": "https://en.wikipedia.org/wiki/University_of_Michigan",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Maize and blue. Select #ffcb05 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofminnesota": {
+      "accent": "#7a0019",
+      "source": "https://en.wikipedia.org/wiki/University_of_Minnesota",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Maroon and gold. Select #7a0019 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofnorthcarolinaatchapelhill": {
+      "accent": "#4b9cd3",
+      "source": "https://en.wikipedia.org/wiki/University_of_North_Carolina_at_Chapel_Hill",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Carolina blue and white. Select #4b9cd3 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofnotredame": {
+      "accent": "#0c2340",
+      "source": "https://en.wikipedia.org/wiki/University_of_Notre_Dame",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and gold. Select #0c2340 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofpennsylvania": {
+      "accent": "#990000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Pennsylvania",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red and blue. Select #990000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofpittsburghpittsburghcampus": {
+      "accent": "#003594",
+      "source": "https://en.wikipedia.org/wiki/University_of_Pittsburgh",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and gold. Select #003594 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofrochester": {
+      "accent": "#001e5f",
+      "source": "https://en.wikipedia.org/wiki/University_of_Rochester",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: URochester Navy and Dandelion Yellow. Select #001e5f as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofsoutherncalifornia": {
+      "accent": "#990000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Southern_California",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Cardinal and gold. Select #990000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityoftexasataustin": {
+      "accent": "#bf5700",
+      "source": "https://en.wikipedia.org/wiki/University_of_Texas_at_Austin",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Burnt orange and white. Select #bf5700 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityoftexassouthwesternmedicalcenter": {
+      "accent": "#0060a8",
+      "source": "https://commons.wikimedia.org/wiki/File:UT_Southwestern_Medical_Center_logo.svg",
+      "kind": "reviewed-mark",
+      "evidence": "Reviewed exact institutional mark and its school-specific representative hue. Source artwork identity was individually inspected in the crest review; RGB is a representative sampled tone, not a certified official brand specification."
+    },
+    "usa-universityofutah": {
+      "accent": "#cc0000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Utah",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red and white. Select #cc0000 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofvirginiamaincampus": {
+      "accent": "#e57200",
+      "source": "https://en.wikipedia.org/wiki/University_of_Virginia",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Orange and blue. Select #e57200 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofwashington": {
+      "accent": "#4b2e83",
+      "source": "https://en.wikipedia.org/wiki/University_of_Washington",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Purple and gold. Select #4b2e83 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-universityofwisconsinmadison": {
+      "accent": "#c5050c",
+      "source": "https://en.wikipedia.org/wiki/University_of_Wisconsin%E2%80%93Madison",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Cardinal and white. Select #c5050c as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-vanderbiltuniversity": {
+      "accent": "#cfae70",
+      "source": "https://en.wikipedia.org/wiki/Vanderbilt_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Black and gold. Select #cfae70 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-villanovauniversity": {
+      "accent": "#002664",
+      "source": "https://en.wikipedia.org/wiki/Villanova_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Blue and white. Select #002664 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-wakeforestuniversitywfu": {
+      "accent": "#9e7e38",
+      "source": "https://en.wikipedia.org/wiki/Wake_Forest_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Old gold and black. Select #9e7e38 as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-washingtonuniversityinstlouis": {
+      "accent": "#ba0c2f",
+      "source": "https://en.wikipedia.org/wiki/Washington_University_in_St._Louis",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Red and green. Select #ba0c2f as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    },
+    "usa-yaleuniversity": {
+      "accent": "#00356b",
+      "source": "https://en.wikipedia.org/wiki/Yale_University",
+      "kind": "declared-colors",
+      "evidence": "Reviewed institution-specific declared palette: Yale blue. Select #00356b as a representative tone of that named colour; article swatch RGB is not represented as a certified official brand specification."
+    }
+  },
+  "pendingNotes": [
+    "All 258 generated soft backgrounds were visually inspected on six offline contact sheets after generation; five left-side text colours pass a minimum 4.5:1 contrast. Actual-component browser and final regression acceptance remain separate gates.",
+    "All choices have independent institution IDs. Missing or non-free crest artwork is not distributed through this colour catalog.",
+    "Monochrome Charité, Helsinki, Strasbourg and LSHTM are deliberate verified identities, not random fallback colours."
+  ],
+  "acceptedProposalSha256": "0030b5ed570ef50cf3d5b9e0c9c604fccb0bde533e93e4881203fdf4b1fd39f6"
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "geonames": "292223",
+    "name": "Dubai",
+    "country": "AE",
+    "latitude": 25.07725,
+    "longitude": 55.30927,
+    "source": "https://www.geonames.org/292223"
+  },
+  {
+    "geonames": "1795940",
+    "name": "Shantou",
+    "country": "CN",
+    "latitude": 23.35489,
+    "longitude": 116.67876,
+    "source": "https://www.geonames.org/1795940"
+  },
+  {
+    "geonames": "10063567",
+    "name": "Iskandar Puteri",
+    "country": "MY",
+    "latitude": 1.39324,
+    "longitude": 103.62322,
+    "source": "https://www.geonames.org/10063567"
+  }
+]

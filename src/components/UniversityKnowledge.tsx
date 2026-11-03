@@ -11,6 +11,7 @@ import { useCptReference } from '../hooks/useCptReference'
 import { UNIVERSITIES } from '../data/universities'
 import { UNIVERSITY_BRANDING_COUNT, universityBrandingById } from '../lib/universityBranding'
 import { UniversityMark } from './UniversityMark'
+import { MarqueeText } from './MarqueeText'
 
 const RANKING_LABELS = { qs: 'QS 2027', the: 'THE 2027', usnews: 'U.S. News 2026–2027', arwu: 'ARWU 2026', cs: 'CSRankings 2016–2026' }
 const PAGE_SIZE = 24
@@ -47,7 +48,7 @@ export function UniversityKnowledge({ universities = UNIVERSITIES, onClose, clou
     <p className="university-count" role="status">{tf('共 {0} 所院校 · 第 {1} / {2} 页', [results.length, current + 1, pages])}</p>
     <div className="university-results">
       {results.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE).map(u => { const branding = universityBrandingById(u.id); return <article className="university-card" key={u.id} data-university-id={u.id}>
-        <div className="university-heading">{branding && <UniversityMark key={branding.path} branding={branding} />}<h3 data-verbatim>{u.names[locale]}</h3></div><p data-verbatim className="university-english">{u.nameEn}</p>
+        <div className={`university-heading${branding ? ' has-mark' : ''}`}><h3><MarqueeText text={u.names[locale]} focusable /></h3>{branding && <UniversityMark key={branding.path} branding={branding} />}</div><p data-verbatim className="university-english">{u.nameEn}</p>
         <div className="university-country"><DestinationLabel destination={destinationFor(u.country)!} /></div>
         <dl className="university-names"><div><dt>本国语言名称</dt><dd data-verbatim>{u.nativeName}</dd></div><div><dt>院校简称</dt><dd data-verbatim>{u.abbreviation}</dd></div></dl>
         <dl className="university-rankings">{RANKING_KEYS.map(key => <div key={key}><dt>{RANKING_LABELS[key]}</dt><dd data-verbatim>{u.rankings[key] ?? 'NA'}</dd></div>)}</dl>

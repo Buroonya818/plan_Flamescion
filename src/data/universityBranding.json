@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedAt": "2026-11-02",
+  "reviewedAt": "2026-11-03",
   "records": [
     {
       "id": "aus-australiannationaluniversityanu",
@@ -875,12 +875,28 @@
       "background": "#edeef0"
     },
     {
+      "id": "nzl-universityofotago",
+      "path": "/university-logos/nzl-universityofotago.png",
+      "width": 175,
+      "height": 192,
+      "accent": "#f0c018",
+      "background": "#fef9e8"
+    },
+    {
       "id": "northwestern-qatar",
       "path": "/university-logos/northwestern-qatar.png",
       "width": 192,
       "height": 192,
       "accent": "#483090",
       "background": "#edeaf4"
+    },
+    {
+      "id": "swe-chalmersuniversityoftechnology",
+      "path": "/university-logos/swe-chalmersuniversityoftechnology.png",
+      "width": 192,
+      "height": 38,
+      "accent": "#475569",
+      "background": "#edeef0"
     },
     {
       "id": "swe-lunduniversity",
@@ -1409,6 +1425,110 @@
       "height": 192,
       "accent": "#003060",
       "background": "#e6eaef"
+    },
+    {
+      "id": "aus-swinburneuniversityoftechnology",
+      "path": "/university-logos/aus-swinburneuniversityoftechnology.png",
+      "width": 192,
+      "height": 97,
+      "accent": "#d83018",
+      "background": "#fbeae8"
+    },
+    {
+      "id": "dnk-aarhusuniversity",
+      "path": "/university-logos/dnk-aarhusuniversity.png",
+      "width": 192,
+      "height": 85,
+      "accent": "#183090",
+      "background": "#e8eaf4"
+    },
+    {
+      "id": "gbr-universityofexeter",
+      "path": "/university-logos/gbr-universityofexeter.png",
+      "width": 163,
+      "height": 192,
+      "accent": "#ff0000",
+      "background": "#ffe6e6"
+    },
+    {
+      "id": "gbr-universityofliverpool",
+      "path": "/university-logos/gbr-universityofliverpool.png",
+      "width": 117,
+      "height": 192,
+      "accent": "#183078",
+      "background": "#e8eaf2"
+    },
+    {
+      "id": "ita-almamaterstudiorumuniversitadibologna",
+      "path": "/university-logos/ita-almamaterstudiorumuniversitadibologna.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#c03030",
+      "background": "#f9eaea"
+    },
+    {
+      "id": "kor-hanyanguniversity",
+      "path": "/university-logos/kor-hanyanguniversity.png",
+      "width": 192,
+      "height": 63,
+      "accent": "#004890",
+      "background": "#e6edf4"
+    },
+    {
+      "id": "mys-universititeknologimalaysiautm",
+      "path": "/university-logos/mys-universititeknologimalaysiautm.png",
+      "width": 192,
+      "height": 187,
+      "accent": "#f09000",
+      "background": "#fef4e6"
+    },
+    {
+      "id": "nld-erasmusuniversityrotterdam",
+      "path": "/university-logos/nld-erasmusuniversityrotterdam.png",
+      "width": 192,
+      "height": 182,
+      "accent": "#003030",
+      "background": "#e6eaea"
+    },
+    {
+      "id": "tum-asia",
+      "path": "/university-logos/tum-asia.png",
+      "width": 192,
+      "height": 51,
+      "accent": "#1878c0",
+      "background": "#e8f2f9"
+    },
+    {
+      "id": "usa-baylorcollegeofmedicinebcm",
+      "path": "/university-logos/usa-baylorcollegeofmedicinebcm.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#184878",
+      "background": "#e8edf2"
+    },
+    {
+      "id": "usa-rockefelleruniversity",
+      "path": "/university-logos/usa-rockefelleruniversity.png",
+      "width": 192,
+      "height": 8,
+      "accent": "#1860a8",
+      "background": "#e8eff6"
+    },
+    {
+      "id": "usa-universityofnorthcarolinaatchapelhill",
+      "path": "/university-logos/usa-universityofnorthcarolinaatchapelhill.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#48a8d8",
+      "background": "#edf6fb"
+    },
+    {
+      "id": "usa-universityofnotredame",
+      "path": "/university-logos/usa-universityofnotredame.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#181848",
+      "background": "#e8e8ed"
     }
   ]
 }

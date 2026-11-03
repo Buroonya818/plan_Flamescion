@@ -1,16 +1,18 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { chromium } from '@playwright/test'
+import { join } from 'node:path'
 
 // Development-only: public reference imagery is sanitized by raster decoding in an offline browser.
 // No source SVG/HTML is executed, and the application never contacts Wikimedia at runtime.
-const candidates = JSON.parse(await readFile('scripts/data/university-branding-candidates.json', 'utf8'))
-const metadata = JSON.parse(await readFile('scripts/data/university-branding-files.json', 'utf8'))
-const review = JSON.parse(await readFile('scripts/data/university-branding-review.json', 'utf8'))
+const additional = process.argv.includes('--additional'), prefix = additional ? 'additional-' : ''
+const candidates = JSON.parse(await readFile(`scripts/data/university-branding-${prefix}candidates.json`, 'utf8'))
+const metadata = JSON.parse(await readFile(`scripts/data/university-branding-${prefix}files.json`, 'utf8'))
+const review = JSON.parse(await readFile(`scripts/data/university-branding-${prefix}review.json`, 'utf8'))
 const aliases = new Map(metadata.aliases), files = new Map(metadata.files.map(file => [file.title, file]))
 const acceptedLicense = /^(?:Public domain|CC0|CC BY(?:-SA)? (?:2\.5|3\.0(?: nl)?|4\.0))$/
-const output = 'public/university-logos'
-const resultsPath = 'scripts/data/university-branding-downloads.json'
+const output = additional ? join(process.env.LOCALAPPDATA, 'Temp', 'opencode', 'flamescion-branding-additional') : 'public/university-logos'
+const resultsPath = `scripts/data/university-branding-${prefix}downloads.json`
 await mkdir(output, { recursive: true })
 let previous
 try { previous = JSON.parse(await readFile(resultsPath, 'utf8')) } catch { previous = { records: [] } }
@@ -21,7 +23,7 @@ function resolveFile(name) {
   while (aliases.has(title) && !seen.has(title)) { seen.add(title); title = aliases.get(title) }
   return files.get(title)
 }
-const jobs = candidates.rows.filter(row => !review.excluded[row.id] && row.files.length).map(row => {
+const jobs = candidates.rows.filter(row => !review.excluded[row.id] && row.files.length && (!additional || Object.hasOwn(review.preferred, row.id))).map(row => {
   const selected = review.preferred[row.id] ?? row.files.find(file => file.property === 'P94')?.file ?? row.files[0].file
   return { row, file: resolveFile(selected) }
 }).filter(({ file }) => file && !file.missing && acceptedLicense.test(file.license) && file.thumbnailUrl && !/\bunofficial\b|student newspaper/i.test(file.description))
@@ -35,7 +37,7 @@ try {
       const { row, file } = jobs[cursor++]
       try {
         const old = results.get(row.id)
-        const existing = old?.path ? await readFile(`public${old.path}`).catch(() => null) : null
+        const existing = old?.path ? await readFile(join(output, `${row.id}.png`)).catch(() => null) : null
         if (old?.source === file.commonsUrl && existing && sha(existing) === old.sha256) { completed++; continue }
         const url = new URL(file.thumbnailUrl)
         if (url.protocol !== 'https:' || !['thumb.wikimedia.org', 'upload.wikimedia.org'].includes(url.hostname)) throw new Error('Unexpected thumbnail origin')
@@ -65,7 +67,7 @@ try {
           return { data: canvas.toDataURL('image/png').split(',')[1], width: canvas.width, height: canvas.height, accent: hex(dominant), background: hex(dominant.map(value => 255 * .9 + value * .1)), monochrome: !bins.size }
         }, { source: `data:${type};base64,${bytes.toString('base64')}` })
         const png = Buffer.from(raster.data, 'base64'), path = `/university-logos/${row.id}.png`
-        await writeFile(`public${path}`, png)
+        await writeFile(join(output, `${row.id}.png`), png)
         results.set(row.id, { id: row.id, nameEn: row.nameEn, path, width: raster.width, height: raster.height, accent: raster.accent, background: raster.background, monochrome: raster.monochrome, bytes: png.length, sha256: sha(png), source: file.commonsUrl, sourceFile: file.title, originalUrl: file.originalUrl, license: file.license, licenseUrl: file.licenseUrl, artist: file.artist, credit: file.credit, restrictions: file.restrictions, modifications: 'Resized and rasterized to PNG; artwork and colors not redrawn.', collectedAt: new Date().toISOString() })
       } catch (error) { results.set(row.id, { id: row.id, nameEn: row.nameEn, source: file.commonsUrl, failed: String(error.message).slice(0, 200) }) }
       completed++

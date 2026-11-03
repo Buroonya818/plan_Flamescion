@@ -1,0 +1,1295 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "are-khalifauniversity",
+      "accent": "#2050a0",
+      "background": "#d9e3f5"
+    },
+    {
+      "id": "nyu-abudhabi",
+      "accent": "#580890",
+      "background": "#e9d9f5"
+    },
+    {
+      "id": "birmingham-dubai",
+      "accent": "#e30613",
+      "background": "#f5d9da"
+    },
+    {
+      "id": "aus-adelaideuniversity",
+      "accent": "#22215f",
+      "background": "#dbdbf3"
+    },
+    {
+      "id": "aus-australiannationaluniversityanu",
+      "accent": "#be830e",
+      "background": "#f5ebd9"
+    },
+    {
+      "id": "aus-curtinuniversity",
+      "accent": "#cc9900",
+      "background": "#f5eed9"
+    },
+    {
+      "id": "aus-deakinuniversity",
+      "accent": "#0b7161",
+      "background": "#d9f5f0"
+    },
+    {
+      "id": "aus-macquarieuniversitysydneyaustralia",
+      "accent": "#76232f",
+      "background": "#f4dadd"
+    },
+    {
+      "id": "aus-monashuniversity",
+      "accent": "#006dae",
+      "background": "#d9eaf5"
+    },
+    {
+      "id": "aus-queenslanduniversityoftechnologyqut",
+      "accent": "#003c71",
+      "background": "#d9e8f5"
+    },
+    {
+      "id": "aus-rmituniversity",
+      "accent": "#e60028",
+      "background": "#f5d9de"
+    },
+    {
+      "id": "aus-swinburneuniversityoftechnology",
+      "accent": "#dc2d27",
+      "background": "#f5dad9"
+    },
+    {
+      "id": "aus-universityofmelbourne",
+      "accent": "#1d428a",
+      "background": "#d9e2f5"
+    },
+    {
+      "id": "aus-universityofnewsouthwalesunswsydney",
+      "accent": "#ffdc00",
+      "background": "#f5f1d9"
+    },
+    {
+      "id": "aus-universityofqueensland",
+      "accent": "#592985",
+      "background": "#e7daf4"
+    },
+    {
+      "id": "aus-universityofsydney",
+      "accent": "#e64626",
+      "background": "#f5ddd9"
+    },
+    {
+      "id": "aus-universityoftechnologysydneyuts",
+      "accent": "#0f4beb",
+      "background": "#d9e0f5"
+    },
+    {
+      "id": "aus-universityofwesternaustralia",
+      "accent": "#27348b",
+      "background": "#d9ddf4"
+    },
+    {
+      "id": "aus-universityofwollongong",
+      "accent": "#001641",
+      "background": "#d9e2f5"
+    },
+    {
+      "id": "aut-medicaluniversityofvienna",
+      "accent": "#4682b4",
+      "background": "#dce8f1"
+    },
+    {
+      "id": "aut-technischeuniversitatwien",
+      "accent": "#006090",
+      "background": "#d9ebf5"
+    },
+    {
+      "id": "aut-universityofvienna",
+      "accent": "#00008b",
+      "background": "#d9d9f5"
+    },
+    {
+      "id": "can-mcgilluniversity",
+      "accent": "#ed1b2f",
+      "background": "#f5d9db"
+    },
+    {
+      "id": "can-mcmasteruniversity",
+      "accent": "#7a003c",
+      "background": "#f5d9e7"
+    },
+    {
+      "id": "can-queensuniversityatkingston",
+      "accent": "#002452",
+      "background": "#d9e5f5"
+    },
+    {
+      "id": "can-universitedemontreal",
+      "accent": "#0057ac",
+      "background": "#d9e7f5"
+    },
+    {
+      "id": "can-universityofalberta",
+      "accent": "#007c41",
+      "background": "#d9f5e7"
+    },
+    {
+      "id": "can-universityofbritishcolumbia",
+      "accent": "#002145",
+      "background": "#d9e6f5"
+    },
+    {
+      "id": "can-universityofcalgary",
+      "accent": "#cc0000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "can-universityofottawa",
+      "accent": "#8f001a",
+      "background": "#f5d9de"
+    },
+    {
+      "id": "can-universityoftoronto",
+      "accent": "#1e3765",
+      "background": "#dae3f4"
+    },
+    {
+      "id": "can-universityofwaterloo",
+      "accent": "#ffd700",
+      "background": "#f5f0d9"
+    },
+    {
+      "id": "can-westernuniversity",
+      "accent": "#4f2683",
+      "background": "#e5d9f4"
+    },
+    {
+      "id": "che-epflecolepolytechniquefederaledelausanne",
+      "accent": "#ff0000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "che-ethzurich",
+      "accent": "#2060b0",
+      "background": "#d9e5f5"
+    },
+    {
+      "id": "che-universityofbasel",
+      "accent": "#a5d7d2",
+      "background": "#ddf0ee"
+    },
+    {
+      "id": "che-universityofbern",
+      "accent": "#ff0000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "che-universityofgeneva",
+      "accent": "#d80060",
+      "background": "#f5d9e5"
+    },
+    {
+      "id": "che-universityoflausanne",
+      "accent": "#0030ff",
+      "background": "#d9def5"
+    },
+    {
+      "id": "che-universityofzurich",
+      "accent": "#0028a5",
+      "background": "#d9e0f5"
+    },
+    {
+      "id": "bn-bu",
+      "accent": "#0068a8",
+      "background": "#d9eaf5"
+    },
+    {
+      "id": "cityu-dongguan",
+      "accent": "#d01040",
+      "background": "#f5d9e0"
+    },
+    {
+      "id": "duke-kunshan",
+      "accent": "#007840",
+      "background": "#d9f5e8"
+    },
+    {
+      "id": "gtiit",
+      "accent": "#102040",
+      "background": "#d9e2f5"
+    },
+    {
+      "id": "nyu-shanghai",
+      "accent": "#601088",
+      "background": "#ebd9f5"
+    },
+    {
+      "id": "smbu",
+      "accent": "#002060",
+      "background": "#d9e2f5"
+    },
+    {
+      "id": "cuhk-shenzhen",
+      "accent": "#69246b",
+      "background": "#f2dbf3"
+    },
+    {
+      "id": "hkust-guangzhou",
+      "accent": "#003366",
+      "background": "#d9e7f5"
+    },
+    {
+      "id": "nottingham-ningbo",
+      "accent": "#10263b",
+      "background": "#d9e7f5"
+    },
+    {
+      "id": "wenzhou-kean",
+      "accent": "#6898d0",
+      "background": "#dae6f3"
+    },
+    {
+      "id": "xjtlu",
+      "accent": "#010544",
+      "background": "#d9daf5"
+    },
+    {
+      "id": "deu-chariteuniversitatsmedizinberlin",
+      "accent": "#7e898f",
+      "background": "#e5e7e8"
+    },
+    {
+      "id": "deu-freieuniversitaetberlin",
+      "accent": "#ccff00",
+      "background": "#eff5d9"
+    },
+    {
+      "id": "deu-goetheuniversityfrankfurt",
+      "accent": "#1452a2",
+      "background": "#d9e5f5"
+    },
+    {
+      "id": "deu-humboldtuniversitatzuberlin",
+      "accent": "#00376c",
+      "background": "#d9e7f5"
+    },
+    {
+      "id": "deu-kitkarlsruheinstituteoftechnology",
+      "accent": "#00ff66",
+      "background": "#d9f5e4"
+    },
+    {
+      "id": "deu-ludwigmaximiliansuniversitatmunchen",
+      "accent": "#009440",
+      "background": "#d9f5e5"
+    },
+    {
+      "id": "deu-rwthaachenuniversity",
+      "accent": "#90c0f0",
+      "background": "#d9e7f5"
+    },
+    {
+      "id": "deu-technicaluniversityofmunich",
+      "accent": "#0075bb",
+      "background": "#d9eaf5"
+    },
+    {
+      "id": "deu-technischeuniversitatberlintuberlin",
+      "accent": "#c01818",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "deu-technischeuniversitatdresden",
+      "accent": "#000090",
+      "background": "#d9d9f5"
+    },
+    {
+      "id": "deu-universitatheidelberg",
+      "accent": "#960018",
+      "background": "#f5d9dd"
+    },
+    {
+      "id": "deu-universityofbonn",
+      "accent": "#07529a",
+      "background": "#d9e7f5"
+    },
+    {
+      "id": "deu-universityofcologne",
+      "accent": "#005078",
+      "background": "#d9ebf5"
+    },
+    {
+      "id": "deu-universityoffreiburg",
+      "accent": "#004a99",
+      "background": "#d9e6f5"
+    },
+    {
+      "id": "deu-universityofgottingen",
+      "accent": "#002f5d",
+      "background": "#d9e7f5"
+    },
+    {
+      "id": "deu-universityofhamburg",
+      "accent": "#e3001b",
+      "background": "#f5d9dc"
+    },
+    {
+      "id": "deu-universityofmunster",
+      "accent": "#008e96",
+      "background": "#d9f3f5"
+    },
+    {
+      "id": "deu-universityoftubingen",
+      "accent": "#a51e37",
+      "background": "#f5d9de"
+    },
+    {
+      "id": "deu-universityofwurzburg",
+      "accent": "#02246c",
+      "background": "#d9e2f5"
+    },
+    {
+      "id": "dnk-aarhusuniversity",
+      "accent": "#003896",
+      "background": "#d9e3f5"
+    },
+    {
+      "id": "dnk-technicaluniversityofdenmark",
+      "accent": "#c01830",
+      "background": "#f5d9dd"
+    },
+    {
+      "id": "dnk-universityofcopenhagen",
+      "accent": "#901a1e",
+      "background": "#f5d9da"
+    },
+    {
+      "id": "esp-complutenseuniversityofmadrid",
+      "accent": "#c41e3a",
+      "background": "#f5d9dd"
+    },
+    {
+      "id": "esp-universitatautonomadebarcelonauab",
+      "accent": "#008c3c",
+      "background": "#d9f5e5"
+    },
+    {
+      "id": "esp-universitatdebarcelona",
+      "accent": "#1878c0",
+      "background": "#d9e9f5"
+    },
+    {
+      "id": "fin-aaltouniversity",
+      "accent": "#46a5ff",
+      "background": "#d9e7f5"
+    },
+    {
+      "id": "fin-universityofhelsinki",
+      "accent": "#000000",
+      "background": "#e5e7e8"
+    },
+    {
+      "id": "fra-aixmarseilleuniversity",
+      "accent": "#1f63de",
+      "background": "#d9e3f5"
+    },
+    {
+      "id": "fra-institutpolytechniquedeparis",
+      "accent": "#286ee6",
+      "background": "#d9e3f5"
+    },
+    {
+      "id": "fra-sorbonneuniversity",
+      "accent": "#25306a",
+      "background": "#dbdff2"
+    },
+    {
+      "id": "fra-universitegrenoblealpes",
+      "accent": "#e85008",
+      "background": "#f5e2d9"
+    },
+    {
+      "id": "fra-universitepariscite",
+      "accent": "#8a1538",
+      "background": "#f5d9e1"
+    },
+    {
+      "id": "fra-universiteparissaclay",
+      "accent": "#600030",
+      "background": "#f5d9e7"
+    },
+    {
+      "id": "fra-universitepsl",
+      "accent": "#1818a8",
+      "background": "#d9d9f5"
+    },
+    {
+      "id": "fra-universityofmontpellier",
+      "accent": "#e83048",
+      "background": "#f5d9dc"
+    },
+    {
+      "id": "fra-universityofstrasbourg",
+      "accent": "#000000",
+      "background": "#e5e7e8"
+    },
+    {
+      "id": "gbr-cardiffuniversity",
+      "accent": "#d40000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "gbr-durhamuniversity",
+      "accent": "#68246d",
+      "background": "#f1dbf3"
+    },
+    {
+      "id": "gbr-imperialcollegelondon",
+      "accent": "#0000cd",
+      "background": "#d9d9f5"
+    },
+    {
+      "id": "gbr-kingscollegelondon",
+      "accent": "#e2231a",
+      "background": "#f5dad9"
+    },
+    {
+      "id": "gbr-lancasteruniversity",
+      "accent": "#b5121b",
+      "background": "#f5d9da"
+    },
+    {
+      "id": "gbr-londonschoolofhygieneandtropicalmedicinelshtm",
+      "accent": "#000000",
+      "background": "#e5e7e8"
+    },
+    {
+      "id": "gbr-newcastleuniversity",
+      "accent": "#003a65",
+      "background": "#d9e9f5"
+    },
+    {
+      "id": "gbr-queenmaryuniversityoflondon",
+      "accent": "#000066",
+      "background": "#d9d9f5"
+    },
+    {
+      "id": "gbr-queensuniversitybelfast",
+      "accent": "#0000ff",
+      "background": "#d9d9f5"
+    },
+    {
+      "id": "gbr-londonschoolofeconomicsandpoliticalsciencelse",
+      "accent": "#e60000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "gbr-universityofedinburgh",
+      "accent": "#d50032",
+      "background": "#f5d9df"
+    },
+    {
+      "id": "gbr-universityofmanchester",
+      "accent": "#660099",
+      "background": "#ebd9f5"
+    },
+    {
+      "id": "gbr-universityofsheffield",
+      "accent": "#440099",
+      "background": "#e5d9f5"
+    },
+    {
+      "id": "gbr-ucl",
+      "accent": "#361a54",
+      "background": "#e6daf4"
+    },
+    {
+      "id": "gbr-universityofbath",
+      "accent": "#000060",
+      "background": "#d9d9f5"
+    },
+    {
+      "id": "gbr-universityofbirmingham",
+      "accent": "#1860d8",
+      "background": "#d9e3f5"
+    },
+    {
+      "id": "gbr-universityofbristol",
+      "accent": "#b01c2e",
+      "background": "#f5d9dc"
+    },
+    {
+      "id": "gbr-universityofcambridge",
+      "accent": "#d80000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "gbr-universityofexeter",
+      "accent": "#005500",
+      "background": "#d9f5d9"
+    },
+    {
+      "id": "gbr-universityofglasgow",
+      "accent": "#011451",
+      "background": "#d9dff5"
+    },
+    {
+      "id": "gbr-universityofleeds",
+      "accent": "#189048",
+      "background": "#d9f5e4"
+    },
+    {
+      "id": "gbr-universityofleicester",
+      "accent": "#660000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "gbr-universityofliverpool",
+      "accent": "#000080",
+      "background": "#d9d9f5"
+    },
+    {
+      "id": "gbr-universityofnottingham",
+      "accent": "#10263b",
+      "background": "#d9e7f5"
+    },
+    {
+      "id": "gbr-universityofoxford",
+      "accent": "#002147",
+      "background": "#d9e6f5"
+    },
+    {
+      "id": "gbr-universityofreading",
+      "accent": "#e4002b",
+      "background": "#f5d9de"
+    },
+    {
+      "id": "gbr-universityofsouthampton",
+      "accent": "#005c84",
+      "background": "#d9ecf5"
+    },
+    {
+      "id": "gbr-universityofstandrews",
+      "accent": "#00539b",
+      "background": "#d9e8f5"
+    },
+    {
+      "id": "gbr-universityofwarwick",
+      "accent": "#3c1053",
+      "background": "#ebd9f5"
+    },
+    {
+      "id": "gbr-universityofyork",
+      "accent": "#002663",
+      "background": "#d9e4f5"
+    },
+    {
+      "id": "hkg-cityuniversityofhongkongcityuhk",
+      "accent": "#c81040",
+      "background": "#f5d9e0"
+    },
+    {
+      "id": "hkbu",
+      "accent": "#003366",
+      "background": "#d9e7f5"
+    },
+    {
+      "id": "hkg-chineseuniversityofhongkongcuhk",
+      "accent": "#750f6d",
+      "background": "#f5d9f3"
+    },
+    {
+      "id": "hkg-hongkongpolytechnicuniversity",
+      "accent": "#a02337",
+      "background": "#f5d9dd"
+    },
+    {
+      "id": "hkg-hongkonguniversityofscienceandtechnology",
+      "accent": "#2b6297",
+      "background": "#d9e7f4"
+    },
+    {
+      "id": "hkg-universityofhongkong",
+      "accent": "#005a33",
+      "background": "#d9f5e9"
+    },
+    {
+      "id": "ita-almamaterstudiorumuniversitadibologna",
+      "accent": "#bb2d28",
+      "background": "#f5dad9"
+    },
+    {
+      "id": "ita-politecnicodimilano",
+      "accent": "#728fa5",
+      "background": "#dfe8ef"
+    },
+    {
+      "id": "ita-sapienzauniversityofrome",
+      "accent": "#822433",
+      "background": "#f4d9dd"
+    },
+    {
+      "id": "ita-scuolanormalesuperioredipisa",
+      "accent": "#006078",
+      "background": "#d9eff5"
+    },
+    {
+      "id": "ita-universityofmilanunimi",
+      "accent": "#002147",
+      "background": "#d9e6f5"
+    },
+    {
+      "id": "ita-universityofpadua",
+      "accent": "#9b0014",
+      "background": "#f5d9dc"
+    },
+    {
+      "id": "jpn-hokkaidouniversity",
+      "accent": "#21621a",
+      "background": "#dbf5d9"
+    },
+    {
+      "id": "jpn-instituteofsciencetokyo",
+      "accent": "#1c3177",
+      "background": "#d9dff5"
+    },
+    {
+      "id": "jpn-kyotouniversity",
+      "accent": "#00205b",
+      "background": "#d9e3f5"
+    },
+    {
+      "id": "jpn-kyushuuniversity",
+      "accent": "#781848",
+      "background": "#f5d9e7"
+    },
+    {
+      "id": "jpn-nagoyauniversity",
+      "accent": "#00664b",
+      "background": "#d9f5ed"
+    },
+    {
+      "id": "jpn-universityofosaka",
+      "accent": "#465daa",
+      "background": "#dde1f1"
+    },
+    {
+      "id": "jpn-universityoftokyo",
+      "accent": "#0b8bee",
+      "background": "#d9e9f5"
+    },
+    {
+      "id": "jpn-tohokuuniversity",
+      "accent": "#3e1485",
+      "background": "#e3d9f5"
+    },
+    {
+      "id": "kor-hanyanguniversity",
+      "accent": "#1d2475",
+      "background": "#d9dbf5"
+    },
+    {
+      "id": "kor-kaist",
+      "accent": "#184890",
+      "background": "#d9e4f5"
+    },
+    {
+      "id": "kor-koreauniversity",
+      "accent": "#991111",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "kor-pohanguniversityofscienceandtechnologypostech",
+      "accent": "#c80150",
+      "background": "#f5d9e4"
+    },
+    {
+      "id": "kor-seoulnationaluniversity",
+      "accent": "#153888",
+      "background": "#d9e1f5"
+    },
+    {
+      "id": "kor-sungkyunkwanuniversityskku",
+      "accent": "#003e74",
+      "background": "#d9e8f5"
+    },
+    {
+      "id": "kor-yonseiuniversity",
+      "accent": "#002366",
+      "background": "#d9e2f5"
+    },
+    {
+      "id": "must",
+      "accent": "#4169e1",
+      "background": "#d9e0f5"
+    },
+    {
+      "id": "macau",
+      "accent": "#002c55",
+      "background": "#d9e7f5"
+    },
+    {
+      "id": "monash-malaysia",
+      "accent": "#006dae",
+      "background": "#d9eaf5"
+    },
+    {
+      "id": "mys-universitikebangsaanmalaysiaukm",
+      "accent": "#c83838",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "mys-universitimalayaum",
+      "accent": "#ff0000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "mys-universitiputramalaysiaupm",
+      "accent": "#c82249",
+      "background": "#f5d9df"
+    },
+    {
+      "id": "mys-universitisainsmalaysiausm",
+      "accent": "#800080",
+      "background": "#f5d9f5"
+    },
+    {
+      "id": "mys-universititeknologimalaysiautm",
+      "accent": "#b31b1b",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "nottingham-malaysia",
+      "accent": "#002147",
+      "background": "#d9e6f5"
+    },
+    {
+      "id": "southampton-malaysia",
+      "accent": "#005c84",
+      "background": "#d9ecf5"
+    },
+    {
+      "id": "xiamen-malaysia",
+      "accent": "#171f32",
+      "background": "#dee3f0"
+    },
+    {
+      "id": "nld-delftuniversityoftechnology",
+      "accent": "#00a6d6",
+      "background": "#d9eff5"
+    },
+    {
+      "id": "nld-eindhovenuniversityoftechnology",
+      "accent": "#c81919",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "nld-erasmusuniversityrotterdam",
+      "accent": "#0c8066",
+      "background": "#d9f5ef"
+    },
+    {
+      "id": "nld-leidenuniversity",
+      "accent": "#001158",
+      "background": "#d9def5"
+    },
+    {
+      "id": "nld-maastrichtuniversity",
+      "accent": "#001c3d",
+      "background": "#d9e6f5"
+    },
+    {
+      "id": "nld-radbouduniversitynijmegen",
+      "accent": "#e3000b",
+      "background": "#f5d9da"
+    },
+    {
+      "id": "nld-universityofamsterdam",
+      "accent": "#bc0031",
+      "background": "#f5d9e0"
+    },
+    {
+      "id": "nld-universityofgroningen",
+      "accent": "#cc0000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "nld-utrechtuniversity",
+      "accent": "#ffcd00",
+      "background": "#f5efd9"
+    },
+    {
+      "id": "nld-vrijeuniversiteitamsterdam",
+      "accent": "#0077b3",
+      "background": "#d9ebf5"
+    },
+    {
+      "id": "nld-wageningenuniversityandresearch",
+      "accent": "#008a00",
+      "background": "#d9f5d9"
+    },
+    {
+      "id": "nzl-universityofauckland",
+      "accent": "#00457d",
+      "background": "#d9e8f5"
+    },
+    {
+      "id": "nzl-universityofotago",
+      "accent": "#00508f",
+      "background": "#d9e8f5"
+    },
+    {
+      "id": "cmu-qatar",
+      "accent": "#c81030",
+      "background": "#f5d9de"
+    },
+    {
+      "id": "georgetown-qatar",
+      "accent": "#001e4c",
+      "background": "#d9e4f5"
+    },
+    {
+      "id": "northwestern-qatar",
+      "accent": "#4e2a84",
+      "background": "#e4daf3"
+    },
+    {
+      "id": "rus-lomonosovmoscowstateuniversity",
+      "accent": "#0b0026",
+      "background": "#e1d9f5"
+    },
+    {
+      "id": "sgp-nanyangtechnologicaluniversitysingaporentusingapore",
+      "accent": "#d71440",
+      "background": "#f5d9df"
+    },
+    {
+      "id": "sgp-nationaluniversityofsingaporenus",
+      "accent": "#ef7c00",
+      "background": "#f5e7d9"
+    },
+    {
+      "id": "tum-asia",
+      "accent": "#1078c8",
+      "background": "#d9e9f5"
+    },
+    {
+      "id": "swe-chalmersuniversityoftechnology",
+      "accent": "#472dbe",
+      "background": "#ded9f5"
+    },
+    {
+      "id": "swe-karolinskainstitute",
+      "accent": "#870052",
+      "background": "#f5d9ea"
+    },
+    {
+      "id": "swe-kthroyalinstituteoftechnology",
+      "accent": "#004791",
+      "background": "#d9e6f5"
+    },
+    {
+      "id": "swe-lunduniversity",
+      "accent": "#000080",
+      "background": "#d9d9f5"
+    },
+    {
+      "id": "swe-stockholmuniversity",
+      "accent": "#002f5f",
+      "background": "#d9e7f5"
+    },
+    {
+      "id": "swe-universityofgothenburg",
+      "accent": "#004b89",
+      "background": "#d9e8f5"
+    },
+    {
+      "id": "swe-uppsalauniversity",
+      "accent": "#990000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "chulalongkorn",
+      "accent": "#de6fa1",
+      "background": "#f5d9e5"
+    },
+    {
+      "id": "usa-arizonastateuniversity",
+      "accent": "#8c1d40",
+      "background": "#f5d9e2"
+    },
+    {
+      "id": "usa-baylorcollegeofmedicinebcm",
+      "accent": "#184080",
+      "background": "#d9e4f5"
+    },
+    {
+      "id": "usa-bostoncollegebc",
+      "accent": "#8a100b",
+      "background": "#f5dad9"
+    },
+    {
+      "id": "usa-bostonuniversity",
+      "accent": "#cc0000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "usa-brownuniversity",
+      "accent": "#4e3629",
+      "background": "#efe4df"
+    },
+    {
+      "id": "usa-californiainstituteoftechnologycaltech",
+      "accent": "#ff6c0c",
+      "background": "#f5e4d9"
+    },
+    {
+      "id": "usa-carnegiemellonuniversity",
+      "accent": "#cc002b",
+      "background": "#f5d9df"
+    },
+    {
+      "id": "usa-casewesternreserveuniversity",
+      "accent": "#003071",
+      "background": "#d9e5f5"
+    },
+    {
+      "id": "usa-columbiauniversity",
+      "accent": "#b9d9eb",
+      "background": "#d9ebf4"
+    },
+    {
+      "id": "usa-cornelluniversity",
+      "accent": "#b31b1b",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "usa-dartmouthcollege",
+      "accent": "#00693e",
+      "background": "#d9f5e9"
+    },
+    {
+      "id": "usa-dukeuniversity",
+      "accent": "#012169",
+      "background": "#d9e1f5"
+    },
+    {
+      "id": "usa-emoryuniversity",
+      "accent": "#012169",
+      "background": "#d9e1f5"
+    },
+    {
+      "id": "usa-georgetownuniversity",
+      "accent": "#041e42",
+      "background": "#d9e5f5"
+    },
+    {
+      "id": "usa-georgiainstituteoftechnology",
+      "accent": "#b39051",
+      "background": "#f0e9dd"
+    },
+    {
+      "id": "usa-harvarduniversity",
+      "accent": "#a31f36",
+      "background": "#f5d9de"
+    },
+    {
+      "id": "usa-icahnschoolofmedicineatmountsinai",
+      "accent": "#00a8f0",
+      "background": "#d9ecf5"
+    },
+    {
+      "id": "usa-indianauniversitybloomington",
+      "accent": "#990000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "usa-johnshopkinsuniversity",
+      "accent": "#002d72",
+      "background": "#d9e4f5"
+    },
+    {
+      "id": "usa-lehighuniversity",
+      "accent": "#663700",
+      "background": "#f5e8d9"
+    },
+    {
+      "id": "usa-massachusettsinstituteoftechnologymit",
+      "accent": "#a31f34",
+      "background": "#f5d9dd"
+    },
+    {
+      "id": "usa-mayocliniccollegeofmedicineandscience",
+      "accent": "#0060b8",
+      "background": "#d9e7f5"
+    },
+    {
+      "id": "usa-michiganstateuniversity",
+      "accent": "#18453b",
+      "background": "#dbf2ed"
+    },
+    {
+      "id": "usa-newyorkuniversitynyu",
+      "accent": "#57068c",
+      "background": "#ead9f5"
+    },
+    {
+      "id": "usa-northeasternuniversity",
+      "accent": "#c8102e",
+      "background": "#f5d9dd"
+    },
+    {
+      "id": "usa-northwesternuniversity",
+      "accent": "#4e2a84",
+      "background": "#e4daf3"
+    },
+    {
+      "id": "usa-ohiostateuniversitymaincampus",
+      "accent": "#ba0c2f",
+      "background": "#f5d9de"
+    },
+    {
+      "id": "usa-pennsylvaniastateuniversity",
+      "accent": "#001e44",
+      "background": "#d9e5f5"
+    },
+    {
+      "id": "usa-princetonuniversity",
+      "accent": "#ff6000",
+      "background": "#f5e3d9"
+    },
+    {
+      "id": "usa-purdueuniversity",
+      "accent": "#cfb991",
+      "background": "#f0eadd"
+    },
+    {
+      "id": "usa-riceuniversity",
+      "accent": "#183078",
+      "background": "#d9e0f5"
+    },
+    {
+      "id": "usa-rockefelleruniversity",
+      "accent": "#185098",
+      "background": "#d9e5f5"
+    },
+    {
+      "id": "usa-rutgersthestateuniversityofnewjerseynewbrunswick",
+      "accent": "#cc0033",
+      "background": "#f5d9e0"
+    },
+    {
+      "id": "usa-stanforduniversity",
+      "accent": "#8c1515",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "usa-stonybrookuniversity",
+      "accent": "#990000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "usa-texasaandmuniversity",
+      "accent": "#500000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "usa-universityoftexasmdandersoncancercenter",
+      "accent": "#f03028",
+      "background": "#f5dad9"
+    },
+    {
+      "id": "usa-tuftsuniversity",
+      "accent": "#3e8ede",
+      "background": "#d9e7f5"
+    },
+    {
+      "id": "usa-universityofalabamaatbirmingham",
+      "accent": "#1a5632",
+      "background": "#daf4e4"
+    },
+    {
+      "id": "usa-universityofarizona",
+      "accent": "#ab0520",
+      "background": "#f5d9dd"
+    },
+    {
+      "id": "usa-universityofcaliforniaberkeleyucb",
+      "accent": "#002676",
+      "background": "#d9e2f5"
+    },
+    {
+      "id": "usa-universityofcaliforniadavis",
+      "accent": "#002851",
+      "background": "#d9e7f5"
+    },
+    {
+      "id": "usa-universityofcaliforniairvine",
+      "accent": "#255799",
+      "background": "#d9e5f5"
+    },
+    {
+      "id": "usa-universityofcalifornialosangelesucla",
+      "accent": "#2774ae",
+      "background": "#d9e9f5"
+    },
+    {
+      "id": "usa-universityofcaliforniasandiegoucsd",
+      "accent": "#182b49",
+      "background": "#dbe4f3"
+    },
+    {
+      "id": "usa-universityofcaliforniasanfrancisco",
+      "accent": "#18a3ac",
+      "background": "#d9f3f5"
+    },
+    {
+      "id": "usa-universityofcaliforniasantabarbaraucsb",
+      "accent": "#003660",
+      "background": "#d9e9f5"
+    },
+    {
+      "id": "usa-universityofcaliforniasantacruz",
+      "accent": "#003c6c",
+      "background": "#d9e8f5"
+    },
+    {
+      "id": "usa-universityofchicago",
+      "accent": "#800000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "usa-universityofcoloradoanschutzmedicalcampus",
+      "accent": "#cfb87c",
+      "background": "#f2ecdc"
+    },
+    {
+      "id": "usa-universityofcoloradoboulder",
+      "accent": "#cfb87c",
+      "background": "#f2ecdc"
+    },
+    {
+      "id": "usa-universityofflorida",
+      "accent": "#fa4616",
+      "background": "#f5dfd9"
+    },
+    {
+      "id": "usa-universityofillinoisurbanachampaign",
+      "accent": "#ff5f05",
+      "background": "#f5e3d9"
+    },
+    {
+      "id": "usa-universityofmarylandcollegepark",
+      "accent": "#ce1126",
+      "background": "#f5d9dc"
+    },
+    {
+      "id": "usa-universityofmassachusetts",
+      "accent": "#004878",
+      "background": "#d9eaf5"
+    },
+    {
+      "id": "usa-universityofmassachusettsamherst",
+      "accent": "#881c1c",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "usa-universityofmichiganannarbor",
+      "accent": "#ffcb05",
+      "background": "#f5efd9"
+    },
+    {
+      "id": "usa-universityofminnesota",
+      "accent": "#7a0019",
+      "background": "#f5d9de"
+    },
+    {
+      "id": "usa-universityofnorthcarolinaatchapelhill",
+      "accent": "#4b9cd3",
+      "background": "#d9e9f5"
+    },
+    {
+      "id": "usa-universityofnotredame",
+      "accent": "#0c2340",
+      "background": "#d9e5f5"
+    },
+    {
+      "id": "usa-universityofpennsylvania",
+      "accent": "#990000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "usa-universityofpittsburghpittsburghcampus",
+      "accent": "#003594",
+      "background": "#d9e3f5"
+    },
+    {
+      "id": "usa-universityofrochester",
+      "accent": "#001e5f",
+      "background": "#d9e2f5"
+    },
+    {
+      "id": "usa-universityofsoutherncalifornia",
+      "accent": "#990000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "usa-universityoftexasataustin",
+      "accent": "#bf5700",
+      "background": "#f5e6d9"
+    },
+    {
+      "id": "usa-universityoftexassouthwesternmedicalcenter",
+      "accent": "#0060a8",
+      "background": "#d9e9f5"
+    },
+    {
+      "id": "usa-universityofutah",
+      "accent": "#cc0000",
+      "background": "#f5d9d9"
+    },
+    {
+      "id": "usa-universityofvirginiamaincampus",
+      "accent": "#e57200",
+      "background": "#f5e7d9"
+    },
+    {
+      "id": "usa-universityofwashington",
+      "accent": "#4b2e83",
+      "background": "#e3dbf2"
+    },
+    {
+      "id": "usa-universityofwisconsinmadison",
+      "accent": "#c5050c",
+      "background": "#f5d9da"
+    },
+    {
+      "id": "usa-vanderbiltuniversity",
+      "accent": "#cfae70",
+      "background": "#f3eadb"
+    },
+    {
+      "id": "usa-villanovauniversity",
+      "accent": "#002664",
+      "background": "#d9e3f5"
+    },
+    {
+      "id": "usa-wakeforestuniversitywfu",
+      "accent": "#9e7e38",
+      "background": "#f2ebdb"
+    },
+    {
+      "id": "usa-washingtonuniversityinstlouis",
+      "accent": "#ba0c2f",
+      "background": "#f5d9de"
+    },
+    {
+      "id": "usa-yaleuniversity",
+      "accent": "#00356b",
+      "background": "#d9e7f5"
+    }
+  ]
+}

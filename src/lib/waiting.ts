@@ -15,10 +15,10 @@ export const WAITING_COLORS: { value: WaitingColor; label: string; background: s
   { value: 'periwinkle', label: '长春花蓝', background: '#e0e1fc' },
 ]
 
-export function waitingAppearance(program: Program, today = localDate(), branding?: { background: string }) {
+export function waitingAppearance(program: Program, today = localDate(), theme?: { background: string }) {
   const result = waitingResult(program, today)
   const inactive = result?.issue === '起点日期未设置' || result?.issue === '起点日期尚未到达'
-  return { inactive, offer: !inactive && !!result?.offer, background: inactive ? '#edf0f3' : program.waiting?.color === 'university' && branding ? branding.background : (WAITING_COLORS.find(c => c.value === program.waiting?.color) ?? WAITING_COLORS[0]).background }
+  return { inactive, offer: !inactive && !!result?.offer, background: inactive ? '#edf0f3' : program.waiting?.color === 'university' && theme ? theme.background : (WAITING_COLORS.find(c => c.value === program.waiting?.color) ?? WAITING_COLORS[0]).background }
 }
 
 /** A presentation preference only; never changes progress or business timestamps. */

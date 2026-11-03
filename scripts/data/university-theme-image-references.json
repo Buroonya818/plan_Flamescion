@@ -1,0 +1,364 @@
+{
+  "policy": "PRIVATE reference-image inspection for factual representative colors only. Non-free artwork must not be published. Candidate RGB values are not official brand specifications.",
+  "records": [
+    {
+      "id": "are-khalifauniversity",
+      "nameEn": "Khalifa University",
+      "sourceFile": "KUSTAR Logo.jpg",
+      "source": "https://en.wikipedia.org/wiki/File:KUSTAR_Logo.jpg",
+      "imageSha256": "01d35353b887ee68e2ff0f3bdcec94b6fb2c708336439ff1edac7d7786d6ec0c",
+      "privateRasterSha256": "dc0986efa68a0f47672e6854316d7a9ccc6fa0d9b1ea17c0ab0e2647cbc37f21",
+      "candidateColors": [
+        "#2050a0",
+        "#205098",
+        "#2850a0",
+        "#204898",
+        "#2050a8"
+      ],
+      "imageLicense": "Fair use"
+    },
+    {
+      "id": "nyu-abudhabi",
+      "nameEn": "New York University Abu Dhabi",
+      "sourceFile": "NYU Abu Dhabi logo.svg",
+      "source": "https://en.wikipedia.org/wiki/File:NYU_Abu_Dhabi_logo.svg",
+      "imageSha256": "bacfdf335c957abc375a80ea6381ac2a8de01a175bff236426f34c6be9c5a020",
+      "privateRasterSha256": "184789c96842f52423c21bb6736fcf9b03e3340708798e5c0aba4a2bebbec677",
+      "candidateColors": [
+        "#580890",
+        "#580888",
+        "#682098",
+        "#7030a0",
+        "#a880c8"
+      ],
+      "imageLicense": "Fair use"
+    },
+    {
+      "id": "birmingham-dubai",
+      "nameEn": "University of Birmingham Dubai",
+      "missing": true
+    },
+    {
+      "id": "che-ethzurich",
+      "nameEn": "ETH Zurich",
+      "sourceFile": "ETH Zürich Logo black.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:ETH_Z%C3%BCrich_Logo_black.svg",
+      "imageSha256": "fe307655ef246dc3011fe1d9c02cd39d342b94379e21c7661040de6c8b3f14f7",
+      "privateRasterSha256": "19c3997918f966ef66878ad1f9580e4cbddc36c88ff34088eae1d385c4accc5d",
+      "candidateColors": [],
+      "imageLicense": "Public domain"
+    },
+    {
+      "id": "bn-bu",
+      "nameEn": "Beijing Normal-Hong Kong Baptist University",
+      "sourceFile": "Beijing Normal-Hong Kong Baptist University Logo.svg",
+      "source": "https://en.wikipedia.org/wiki/File:Beijing_Normal-Hong_Kong_Baptist_University_Logo.svg",
+      "imageSha256": "b2dca84562e6231be77ec66e604b0ac1c039fccd0589f9ade7383532e1304a8d",
+      "privateRasterSha256": "48715f31b7c43c883be2da14e750012f2634c1060dbcc103f5d39c51c5590381",
+      "candidateColors": [
+        "#0068a8",
+        "#0068a0"
+      ],
+      "imageLicense": "Fair use"
+    },
+    {
+      "id": "cityu-dongguan",
+      "nameEn": "City University of Hong Kong (Dongguan)",
+      "missing": true
+    },
+    {
+      "id": "duke-kunshan",
+      "nameEn": "Duke Kunshan University",
+      "sourceFile": "Duke Kunshan University Logo.png",
+      "source": "https://en.wikipedia.org/wiki/File:Duke_Kunshan_University_Logo.png",
+      "imageSha256": "ae1248564fa76d35b7900eb1df185de49410709cdeefdbba9e07f3f3840d00c9",
+      "privateRasterSha256": "cb989586d1c476777548c68ababd408bbccb7225b3fba525d18b31f915c1465b",
+      "candidateColors": [
+        "#004080",
+        "#007840",
+        "#68b840",
+        "#b8d890",
+        "#78c050"
+      ],
+      "imageLicense": "Fair use"
+    },
+    {
+      "id": "gtiit",
+      "nameEn": "Guangdong Technion-Israel Institute of Technology",
+      "missing": true
+    },
+    {
+      "id": "nyu-shanghai",
+      "nameEn": "New York University Shanghai",
+      "sourceFile": "NYU Shanghai logo.svg",
+      "source": "https://en.wikipedia.org/wiki/File:NYU_Shanghai_logo.svg",
+      "imageSha256": "b58a74bd946effbe8c310336bf694960a465b21608a5cbe851371d9d555709c4",
+      "privateRasterSha256": "42ccfb23cd9891b5604e63de8db84d49dc1cf6409db326012a15a3973d17cd4a",
+      "candidateColors": [
+        "#601088",
+        "#601090",
+        "#681890",
+        "#702898",
+        "#7838a0"
+      ],
+      "imageLicense": "Fair use"
+    },
+    {
+      "id": "smbu",
+      "nameEn": "Shenzhen MSU-BIT University",
+      "sourceFile": "Shenzhen MSU–BIT University logo.svg",
+      "source": "https://en.wikipedia.org/wiki/File:Shenzhen_MSU%E2%80%93BIT_University_logo.svg",
+      "imageSha256": "73063b04580ff320176d182d5ba5b2c85b8df40affce272d865ad75d4c37cfd7",
+      "privateRasterSha256": "728aa9702f99ccb31dabbd197de07311240b86c355fd7d6a04785501cb5b1320",
+      "candidateColors": [
+        "#002060",
+        "#5880a8",
+        "#485088",
+        "#b00030",
+        "#e83840"
+      ],
+      "imageLicense": "Fair use"
+    },
+    {
+      "id": "wenzhou-kean",
+      "nameEn": "Wenzhou-Kean University",
+      "missing": true
+    },
+    {
+      "id": "deu-chariteuniversitatsmedizinberlin",
+      "nameEn": "Charité – University Medicine Berlin",
+      "sourceFile": "Logo Charite.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Logo_Charite.svg",
+      "imageSha256": "2e9a68b04a7d2c9fe58dcf990b8ada7341b6f59069c6516c5f4ac974d91ef8e0",
+      "privateRasterSha256": "e925f8f81c5da5ba340831345ea65ecaa5e93ab7cd194d69be06bf50b37c90c7",
+      "candidateColors": [],
+      "imageLicense": "Public domain"
+    },
+    {
+      "id": "deu-universityofcologne",
+      "nameEn": "University of Cologne",
+      "sourceFile": "Universitaet zu Koeln Logo ENG.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Universitaet_zu_Koeln_Logo_ENG.jpg",
+      "imageSha256": "056c19174b3ad26eb08c9ff58b9b267a2946f9d4530a2ab3111920ef6cf14e70",
+      "privateRasterSha256": "bcbef28824f97815d15b8994454243bc29d6e11fc08636bd1e76f21aa7ed5083",
+      "candidateColors": [
+        "#005078",
+        "#005070",
+        "#085078",
+        "#085070",
+        "#084868"
+      ],
+      "imageLicense": "CC BY-SA 4.0"
+    },
+    {
+      "id": "fin-universityofhelsinki",
+      "nameEn": "University of Helsinki",
+      "sourceFile": "Coat of arms of the University of Helsinki.png",
+      "source": "https://en.wikipedia.org/wiki/File:Coat_of_arms_of_the_University_of_Helsinki.png",
+      "imageSha256": "f7901cdbfd132d62675e340d5280b4a7b32bfa5b43cb1a98d2e81449cac09fb5",
+      "privateRasterSha256": "69bc30ac9f15168488ffa738cbcf6477223c5fb798794d5d0ddf7b83f876a7be",
+      "candidateColors": [],
+      "imageLicense": "Fair use"
+    },
+    {
+      "id": "fra-aixmarseilleuniversity",
+      "nameEn": "Aix-Marseille University",
+      "sourceFile": "Aix Marseille Université logo 2024.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Aix_Marseille_Universit%C3%A9_logo_2024.png",
+      "imageSha256": "3b031aee5b5947e0654eeb0fc84f962d56dd700c10052f55ba3a9c96af623b86",
+      "privateRasterSha256": "71277c1d3b265a3577f0c453d4fa2ab467ed88a7a3619ef6318b4798383768f7",
+      "candidateColors": [],
+      "imageLicense": "Public domain"
+    },
+    {
+      "id": "fra-institutpolytechniquedeparis",
+      "nameEn": "Polytechnic Institute of Paris",
+      "sourceFile": "Institut polytechnique de Paris logo.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Institut_polytechnique_de_Paris_logo.svg",
+      "imageSha256": "9118c291ff1980016fb43db10d91d0d59ac9ef01f0765fe01e2e6cbf270ad329",
+      "privateRasterSha256": "2afabc416f97f53bd0f77dc77ab4e9720b03793220c74f4fa0bbaf46685ee10e",
+      "candidateColors": [],
+      "imageLicense": "Public domain"
+    },
+    {
+      "id": "fra-universitegrenoblealpes",
+      "nameEn": "Grenoble Alpes University",
+      "sourceFile": "Logo Université Grenoble Alpes 2020.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Logo_Universit%C3%A9_Grenoble_Alpes_2020.svg",
+      "imageSha256": "db1e704efdb397150addbfeb7d5bdef55bbd7dfcd204476d78ec3555eb34ecda",
+      "privateRasterSha256": "1aa0af4d23cba8887694f7f6e5341aedc56b1e2c3bf9e0d10483d49f3d6e957c",
+      "candidateColors": [
+        "#e85008",
+        "#e84808"
+      ],
+      "imageLicense": "Public domain"
+    },
+    {
+      "id": "fra-universityofmontpellier",
+      "nameEn": "University of Montpellier",
+      "missing": true
+    },
+    {
+      "id": "fra-universityofstrasbourg",
+      "nameEn": "University of Strasbourg",
+      "missing": true
+    },
+    {
+      "id": "gbr-londonschoolofhygieneandtropicalmedicinelshtm",
+      "nameEn": "London School of Hygiene and Tropical Medicine",
+      "sourceFile": "London School of Hygiene and Tropical Medicine logo.svg",
+      "source": "https://en.wikipedia.org/wiki/File:London_School_of_Hygiene_and_Tropical_Medicine_logo.svg",
+      "imageSha256": "ac45cdfa23817d99b6c8a2d48b3ffb353c18b5b20822ab322ad6b70444aaeae4",
+      "privateRasterSha256": "1513a5312bfa95d4b020faa31e8092f1947fe61d3dfe12a41957db2408d3bf5c",
+      "candidateColors": [],
+      "imageLicense": "Fair use"
+    },
+    {
+      "id": "hkg-cityuniversityofhongkongcityuhk",
+      "nameEn": "City University of Hong Kong",
+      "sourceFile": "CityU logo.svg",
+      "source": "https://en.wikipedia.org/wiki/File:CityU_logo.svg",
+      "imageSha256": "85fbb7a7acde9965a2b5a9a007a71735be8dd04403a6621dcf0d0fdf02e57c67",
+      "privateRasterSha256": "aa41439fc2528d7174f5c75dde97e1df2672bf31aabce19b1f0b5912835a2033",
+      "candidateColors": [
+        "#a80000",
+        "#d02038",
+        "#c81040",
+        "#e06830",
+        "#d01040"
+      ],
+      "imageLicense": "PD"
+    },
+    {
+      "id": "monash-malaysia",
+      "nameEn": "Monash University Malaysia",
+      "missing": true
+    },
+    {
+      "id": "mys-universitikebangsaanmalaysiaukm",
+      "nameEn": "National University of Malaysia",
+      "sourceFile": "Coat of Arms of Universiti Kebangsaan Malaysia.png",
+      "source": "https://en.wikipedia.org/wiki/File:Coat_of_Arms_of_Universiti_Kebangsaan_Malaysia.png",
+      "imageSha256": "8cc272be951ec971941735809e09ecc7a1bb834b94e41bc9314233b06e0919d2",
+      "privateRasterSha256": "858bdb17081e2144b1a69fde6252592974989f45dfa2030ec63d3370cd1057e6",
+      "candidateColors": [
+        "#f8e060",
+        "#10a0d0",
+        "#c83838",
+        "#c84038",
+        "#f8e068"
+      ],
+      "imageLicense": "Fair use"
+    },
+    {
+      "id": "southampton-malaysia",
+      "nameEn": "University of Southampton Malaysia",
+      "missing": true
+    },
+    {
+      "id": "xiamen-malaysia",
+      "nameEn": "Xiamen University Malaysia",
+      "sourceFile": "Xiamen University logo.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:Xiamen_University_logo.svg",
+      "imageSha256": "113ac81c38299a767a75d6bd6e814456182b47c547d0bf813eddc06223766996",
+      "privateRasterSha256": "e0d08b56c3c71f018acf84f07311ffa3446cd4c0cb0da92361054c4469456dcb",
+      "candidateColors": [
+        "#103068"
+      ],
+      "imageLicense": "Public domain"
+    },
+    {
+      "id": "cmu-qatar",
+      "nameEn": "Carnegie Mellon University in Qatar",
+      "missing": true
+    },
+    {
+      "id": "tum-asia",
+      "nameEn": "Technical University of Munich Asia",
+      "sourceFile": "TUM Asia Logo.svg",
+      "source": "https://commons.wikimedia.org/wiki/File:TUM_Asia_Logo.svg",
+      "imageSha256": "86dbd6ba40c19ceaa8e4800989b1ef90437d0051718b8a90b8e1ee454041920c",
+      "privateRasterSha256": "b181bf2bfe1013e905a2c478233ca4657274dfe9b77a1c3ba633361400e4ca27",
+      "candidateColors": [
+        "#1078c8",
+        "#98d0f0",
+        "#0878c8",
+        "#98c8f0"
+      ],
+      "imageLicense": "Public domain"
+    },
+    {
+      "id": "swe-chalmersuniversityoftechnology",
+      "nameEn": "Chalmers University of Technology",
+      "sourceFile": "Formal Seal of Chalmers tekniska högskola, Göteborg, Västra Götalands län, Sverige.svg",
+      "source": "https://en.wikipedia.org/wiki/File:Formal_Seal_of_Chalmers_tekniska_h%C3%B6gskola,_G%C3%B6teborg,_V%C3%A4stra_G%C3%B6talands_l%C3%A4n,_Sverige.svg",
+      "imageSha256": "406e0698b4b20c90919f2c7573ed0217b9ca218f7792df36eb1e82787c26e22e",
+      "privateRasterSha256": "20a3490cccd70bce8c550cd3438f718546f1939a25cc1a4cd639016ff037f8f6",
+      "candidateColors": [],
+      "imageLicense": "Fair use"
+    },
+    {
+      "id": "usa-baylorcollegeofmedicinebcm",
+      "nameEn": "Baylor College of Medicine",
+      "sourceFile": "Baylor College of Medicine Logo.png",
+      "source": "https://commons.wikimedia.org/wiki/File:Baylor_College_of_Medicine_Logo.png",
+      "imageSha256": "9fc7783303ef51ae86ba9bdcbdd36ca79d9ca5b4d7428219869003a89d813b16",
+      "privateRasterSha256": "95181d3c0dc258d7567ce86a49b8c01c3dd0101207c6f6479b3b92b6fabcc9c6",
+      "candidateColors": [
+        "#184080",
+        "#285088",
+        "#204880",
+        "#305890",
+        "#386098"
+      ],
+      "imageLicense": "CC BY 3.0"
+    },
+    {
+      "id": "usa-mayocliniccollegeofmedicineandscience",
+      "nameEn": "Mayo Clinic College of Medicine and Science",
+      "sourceFile": "Mayo Clinic College logo.png",
+      "source": "https://en.wikipedia.org/wiki/File:Mayo_Clinic_College_logo.png",
+      "imageSha256": "5197ce3c7b765a436fded897c6574b83ff6eaf480471c00a925e80710c440a2d",
+      "privateRasterSha256": "ee0987a8aa758777c0ef74a8842761bdd0bfba037a5041dc8dfc3ed3be8602df",
+      "candidateColors": [
+        "#0060b8",
+        "#0060b0",
+        "#0868b8",
+        "#3080c0",
+        "#5898d0"
+      ],
+      "imageLicense": "Fair use"
+    },
+    {
+      "id": "usa-rockefelleruniversity",
+      "nameEn": "The Rockefeller University",
+      "sourceFile": "Rockefeller University seal.svg",
+      "source": "https://en.wikipedia.org/wiki/File:Rockefeller_University_seal.svg",
+      "imageSha256": "7fd427e12dcff9b694e183615031be5b62d83bf788bc439e8b7f0c8e52d4e7e5",
+      "privateRasterSha256": "c0aca2f4e10845cdebf19ba0c04bef0eaae8dfbc798fd8f948a33d49728938a6",
+      "candidateColors": [
+        "#185098",
+        "#105098",
+        "#105090",
+        "#185090"
+      ],
+      "imageLicense": "Fair use"
+    },
+    {
+      "id": "usa-universityoftexasmdandersoncancercenter",
+      "nameEn": "The University of Texas MD Anderson Cancer Center",
+      "sourceFile": "MD Anderson Cancer Center logo.svg",
+      "source": "https://en.wikipedia.org/wiki/File:MD_Anderson_Cancer_Center_logo.svg",
+      "imageSha256": "ec31e8b9457ac3b37b8b90c1531ba0a2bb4732eae83e069ef77e1c8c7ee59cac",
+      "privateRasterSha256": "35183164e76bcfa51aef5a8d329bda58f9590606758059c7adc2bc3b80290833",
+      "candidateColors": [
+        "#f03028",
+        "#f03020",
+        "#a02820",
+        "#482020",
+        "#b02820"
+      ],
+      "imageLicense": "PD"
+    }
+  ]
+}

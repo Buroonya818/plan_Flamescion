@@ -1,0 +1,48 @@
+{
+  "sources": [
+    {
+      "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+      "sha256": "2e4867f5397acb056ea26377601b57af37cb4c81399770225018e9e439e91ad3",
+      "bytes": 151571
+    },
+    {
+      "url": "https://download.geonames.org/export/dump/admin2Codes.txt",
+      "sha256": "75fa6b0b6d9bd1f01b21369987ebf04fcc34d6c8986b4773e85fce9afbfd5e14",
+      "bytes": 2371816
+    },
+    {
+      "url": "https://download.geonames.org/export/dump/cities5000.zip",
+      "sha256": "ab05d9827f7975eb302abfd7ce2c3b1200feff50b0394290ce798adf75bdf958",
+      "bytes": 5725078
+    },
+    {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson",
+      "sha256": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9",
+      "bytes": 138160
+    }
+  ],
+  "cities": 27063,
+  "regions": 270,
+  "countries": {
+    "CN": 2896,
+    "DE": 3084,
+    "ES": 1483,
+    "FR": 2076,
+    "GB": 1915,
+    "HK": 266,
+    "ID": 485,
+    "IN": 6590,
+    "MO": 6,
+    "MY": 530,
+    "SG": 95,
+    "TW": 80,
+    "US": 7557
+  },
+  "land": {
+    "polygons": 127,
+    "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson",
+    "license": "Public domain",
+    "terms": "https://www.naturalearthdata.com/about/terms-of-use/"
+  },
+  "cityTerms": "https://download.geonames.org/export/dump/readme.txt"
+}

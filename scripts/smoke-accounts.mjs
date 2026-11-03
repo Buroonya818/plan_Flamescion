@@ -27,7 +27,8 @@ async function freePort() {
 }
 const port = await freePort()
 let processHandle, browser
-let receiptBrowser
+let receiptBrowser, mapBrowser
+const SAILING_ORIGIN_KEY = 'flamescion.sailing.origin.v1'
 async function start() {
   processHandle = spawn(process.execPath, ['scripts/accounts-dev.mjs'], { env: { ...process.env, FLAMESCION_ACCOUNTS_DEV_DIR: directory, FLAMESCION_ACCOUNTS_DEV_PORT: String(port) }, stdio: ['ignore', 'pipe', 'pipe'] })
   await new Promise((resolve, reject) => {
@@ -116,7 +117,7 @@ try {
   await page.getByRole('dialog').getByRole('button', { name: '保存等待设置', exact: true }).click()
   const beforeCrest = await (await page.request.get(`http://127.0.0.1:${port}/api/cloud?action=data`)).json()
   await page.getByTestId('waiting-program-017').getByRole('button', { name: '卡片颜色 17', exact: true }).click()
-  await page.getByRole('dialog').getByRole('radio', { name: '校徽特色方案', exact: true }).check()
+  await page.getByRole('dialog').getByRole('radio', { name: '校徽特色方案（实验）', exact: true }).check()
   await page.getByRole('dialog').getByRole('button', { name: '保存颜色', exact: true }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   const afterCrest = await (await page.request.get(`http://127.0.0.1:${port}/api/cloud?action=data`)).json()
@@ -252,6 +253,55 @@ try {
   await page.getByRole('dialog').getByRole('button', { name: '材料多选项', exact: true }).click()
   await expect(page.getByRole('dialog').getByLabel('选项名称 1', { exact: true })).toHaveValue('isolated persistent material')
   await page.getByRole('dialog').getByRole('button', { name: '取消', exact: true }).click()
+  // A real persistent browser profile proves the local city preference survives browser/service restart without entering cloud or share data.
+  const mapProfile = join(directory, 'map-browser')
+  async function openMapBrowser() {
+    mapBrowser = await chromium.launchPersistentContext(mapProfile, { channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge', headless: true })
+    const mapPage = mapBrowser.pages()[0] ?? await mapBrowser.newPage()
+    await returningVisitor(mapPage)
+    await mapPage.goto(`http://127.0.0.1:${port}`)
+    const cloudEntry = mapPage.getByRole('button', { name: '使用云端共享存档', exact: true })
+    const username = mapPage.getByLabel('用户名', { exact: true })
+    const mapButton = mapPage.getByRole('button', { name: '启航地图', exact: true })
+    const adminMode = mapPage.getByRole('button', { name: '管理员模式', exact: false })
+    if (await cloudEntry.count()) await cloudEntry.click()
+    await username.or(mapButton).or(adminMode).first().waitFor()
+    if (await username.count()) {
+      await loginAccount(mapPage, 'Kiana')
+      await adminMode.waitFor()
+    }
+    if (await adminMode.count()) {
+      await adminMode.click()
+      await mapPage.getByLabel('管理员密码', { exact: true }).fill(password)
+      await mapPage.getByRole('button', { name: '登录', exact: true }).click()
+      await expect(mapPage.locator('tbody tr')).toHaveCount(22)
+    }
+    await expect(mapButton).toBeVisible()
+    return mapPage
+  }
+  const cloudBeforeMap = await (await page.request.get(`http://127.0.0.1:${port}/api/cloud?action=data`)).json()
+  let mapPage = await openMapBrowser()
+  await mapPage.getByRole('button', { name: '启航地图', exact: true }).click()
+  let mapDialog = mapPage.locator('.sailing-modal')
+  await mapDialog.getByRole('radio', { name: '中国大陆', exact: true }).check()
+  await mapDialog.getByLabel('省份／州／地区', { exact: true }).selectOption('CN.22')
+  await mapDialog.getByLabel('搜索出发城市', { exact: true }).fill('北京')
+  await mapDialog.getByLabel('选择出发城市', { exact: true }).selectOption('1816670')
+  await mapDialog.getByRole('button', { name: '从这里启航', exact: true }).click()
+  await expect(mapDialog.locator('.sailing-origin-label')).toContainText('北京')
+  expect(JSON.parse(await mapPage.evaluate(key => localStorage.getItem(key), SAILING_ORIGIN_KEY))).toEqual({ version: 1, cityId: '1816670' })
+  const cloudAfterMap = await (await page.request.get(`http://127.0.0.1:${port}/api/cloud?action=data`)).json()
+  expect(cloudAfterMap.data.updatedAt).toBe(cloudBeforeMap.data.updatedAt)
+  expect(JSON.stringify(cloudAfterMap.data)).not.toContain('1816670')
+  const sharedAfterMap = await (await page.request.get(`http://127.0.0.1:${port}/api/cloud?action=share-data&publicUser=Kiana`)).json()
+  expect(JSON.stringify(sharedAfterMap)).not.toContain(SAILING_ORIGIN_KEY)
+  await mapBrowser.close(); mapBrowser = null
+  mapPage = await openMapBrowser()
+  await mapPage.getByRole('button', { name: '启航地图', exact: true }).click()
+  mapDialog = mapPage.locator('.sailing-modal')
+  await expect(mapDialog.locator('.sailing-origin-label')).toContainText('北京')
+  await expect(mapDialog.locator('.sailing-countries')).toHaveCount(0)
+  await mapBrowser.close(); mapBrowser = null
   await page.getByRole('button', { name: '退出账号', exact: true }).click()
   await login(page, 'test')
   expect((await (await page.request.get(`http://127.0.0.1:${port}/api/cloud?action=data`)).json()).data).not.toHaveProperty('preparation')
@@ -334,5 +384,5 @@ try {
   await expect(page.locator('.announcement-manager')).toContainText('暂无公告')
   console.log('PASS: isolated service/browser restarts preserve credentials, sensitive settings, material configuration, progress, frozen waiting, feedback/account deletion and announcement publication/deletion. Persistent browser receipts survive restart and a renewed reminder reopens them. No production API or daily profile used.')
 } finally {
-  await receiptBrowser?.close(); await browser?.close(); await stop(); await rm(directory, { recursive: true, force: true })
+  await mapBrowser?.close(); await receiptBrowser?.close(); await browser?.close(); await stop(); await rm(directory, { recursive: true, force: true })
 }

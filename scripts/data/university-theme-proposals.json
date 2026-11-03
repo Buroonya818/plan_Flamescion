@@ -1,0 +1,2976 @@
+{
+  "status": "draft",
+  "policy": "Declared institutional colors first; manual representative-color review required. A missing logo must not prevent a verified school-specific palette. Never hash a school name into a random color.",
+  "records": [
+    {
+      "id": "are-khalifauniversity",
+      "nameEn": "Khalifa University",
+      "source": "https://en.wikipedia.org/wiki/Khalifa_University",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "nyu-abudhabi",
+      "nameEn": "New York University Abu Dhabi",
+      "source": "https://en.wikipedia.org/wiki/New_York_University_Abu_Dhabi",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "birmingham-dubai",
+      "nameEn": "University of Birmingham Dubai",
+      "source": "https://www.birmingham.ac.uk/dubai",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "aus-adelaideuniversity",
+      "nameEn": "Adelaide University",
+      "proposed": "#22215f",
+      "source": "https://en.wikipedia.org/wiki/Adelaide_University",
+      "sourceType": "declared-colors",
+      "evidence": "White Dark Blue Bright Blue Limestone Purple",
+      "candidates": [
+        "#e1e1e1",
+        "#22215f",
+        "#1950ff",
+        "#e7ded2",
+        "#8f74ff"
+      ]
+    },
+    {
+      "id": "aus-australiannationaluniversityanu",
+      "nameEn": "Australian National University",
+      "proposed": "#be830e",
+      "source": "https://en.wikipedia.org/wiki/Australian_National_University",
+      "sourceType": "declared-colors",
+      "evidence": "ANU Gold",
+      "candidates": [
+        "#be830e"
+      ]
+    },
+    {
+      "id": "aus-curtinuniversity",
+      "nameEn": "Curtin University",
+      "proposed": "#cc9900",
+      "source": "https://en.wikipedia.org/wiki/Curtin_University",
+      "sourceType": "declared-colors",
+      "evidence": "Gold Black",
+      "candidates": [
+        "#cc9900",
+        "#000000"
+      ]
+    },
+    {
+      "id": "aus-deakinuniversity",
+      "nameEn": "Deakin University",
+      "proposed": "#0b7161",
+      "source": "https://en.wikipedia.org/wiki/Deakin_University",
+      "sourceType": "declared-colors",
+      "evidence": "Turquoise, teal and pink",
+      "candidates": [
+        "#f8f9fa",
+        "#0b7161",
+        "#58bcaf",
+        "#c74298"
+      ]
+    },
+    {
+      "id": "aus-macquarieuniversitysydneyaustralia",
+      "nameEn": "Macquarie University",
+      "proposed": "#76232f",
+      "source": "https://en.wikipedia.org/wiki/Macquarie_University",
+      "sourceType": "declared-colors",
+      "evidence": "Maroon, red and black",
+      "candidates": [
+        "#76232f",
+        "#d6001c",
+        "#000000"
+      ]
+    },
+    {
+      "id": "aus-monashuniversity",
+      "nameEn": "Monash University",
+      "proposed": "#006cab",
+      "source": "https://en.wikipedia.org/wiki/Monash_University",
+      "sourceType": "declared-colors",
+      "evidence": "Blue Black",
+      "candidates": [
+        "#006cab",
+        "#231f20"
+      ]
+    },
+    {
+      "id": "aus-queenslanduniversityoftechnologyqut",
+      "nameEn": "Queensland University of Technology",
+      "proposed": "#003c71",
+      "source": "https://en.wikipedia.org/wiki/Queensland_University_of_Technology",
+      "sourceType": "declared-colors",
+      "evidence": "Blue",
+      "candidates": [
+        "#003c71"
+      ]
+    },
+    {
+      "id": "aus-rmituniversity",
+      "nameEn": "RMIT University",
+      "proposed": "#e60028",
+      "source": "https://en.wikipedia.org/wiki/Royal_Melbourne_Institute_of_Technology",
+      "sourceType": "declared-colors",
+      "evidence": "Red Blue",
+      "candidates": [
+        "#e60028",
+        "#000054"
+      ]
+    },
+    {
+      "id": "aus-swinburneuniversityoftechnology",
+      "nameEn": "Swinburne University of Technology",
+      "proposed": "#dc2d27",
+      "source": "https://en.wikipedia.org/wiki/Swinburne_University_of_Technology",
+      "sourceType": "declared-colors",
+      "evidence": "Red Black",
+      "candidates": [
+        "#dc2d27",
+        "#000000"
+      ]
+    },
+    {
+      "id": "aus-universityofmelbourne",
+      "nameEn": "University of Melbourne",
+      "proposed": "#1d428a",
+      "source": "https://en.wikipedia.org/wiki/University_of_Melbourne",
+      "sourceType": "declared-colors",
+      "evidence": "Traditional Heritage Heritage Dark",
+      "candidates": [
+        "#1d428a",
+        "#000f46"
+      ]
+    },
+    {
+      "id": "aus-universityofnewsouthwalesunswsydney",
+      "nameEn": "University of New South Wales",
+      "proposed": "#ffdc00",
+      "source": "https://en.wikipedia.org/wiki/University_of_New_South_Wales",
+      "sourceType": "declared-colors",
+      "evidence": "Yellow Black",
+      "candidates": [
+        "#ffdc00",
+        "#000000"
+      ]
+    },
+    {
+      "id": "aus-universityofqueensland",
+      "nameEn": "University of Queensland",
+      "proposed": "#592985",
+      "source": "https://en.wikipedia.org/wiki/University_of_Queensland",
+      "sourceType": "declared-colors",
+      "evidence": "Purple",
+      "candidates": [
+        "#592985"
+      ]
+    },
+    {
+      "id": "aus-universityofsydney",
+      "nameEn": "University of Sydney",
+      "proposed": "#e64626",
+      "source": "https://en.wikipedia.org/wiki/University_of_Sydney",
+      "sourceType": "declared-colors",
+      "evidence": "Ochre Charcoal",
+      "candidates": [
+        "#e64626",
+        "#424242"
+      ]
+    },
+    {
+      "id": "aus-universityoftechnologysydneyuts",
+      "nameEn": "University of Technology Sydney",
+      "proposed": "#0f4beb",
+      "source": "https://en.wikipedia.org/wiki/University_of_Technology_Sydney",
+      "sourceType": "declared-colors",
+      "evidence": "Black, white, blue and red",
+      "candidates": [
+        "#000000",
+        "#ffffff",
+        "#0f4beb",
+        "#ff2305"
+      ]
+    },
+    {
+      "id": "aus-universityofwesternaustralia",
+      "nameEn": "University of Western Australia",
+      "proposed": "#27348b",
+      "source": "https://en.wikipedia.org/wiki/University_of_Western_Australia",
+      "sourceType": "declared-colors",
+      "evidence": "Blue Gold",
+      "candidates": [
+        "#27348b",
+        "#e1b650"
+      ]
+    },
+    {
+      "id": "aus-universityofwollongong",
+      "nameEn": "University of Wollongong",
+      "proposed": "#001641",
+      "source": "https://en.wikipedia.org/wiki/University_of_Wollongong",
+      "sourceType": "declared-colors",
+      "evidence": "Dark blue, white, bright blue and red",
+      "candidates": [
+        "#f8f9fa",
+        "#001641",
+        "#ffffff",
+        "#0033ff",
+        "#ed0a00"
+      ]
+    },
+    {
+      "id": "aut-medicaluniversityofvienna",
+      "nameEn": "Medical University of Vienna",
+      "proposed": "#4682b4",
+      "source": "https://en.wikipedia.org/wiki/Medical_University_of_Vienna",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and White",
+      "candidates": [
+        "#4682b4",
+        "#87ceeb",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "aut-technischeuniversitatwien",
+      "nameEn": "Vienna University of Technology",
+      "proposed": "#006090",
+      "source": "https://commons.wikimedia.org/wiki/File:TU-Logo-Austria_CMYK.png",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "aut-universityofvienna",
+      "nameEn": "University of Vienna",
+      "proposed": "#00008b",
+      "source": "https://en.wikipedia.org/wiki/University_of_Vienna",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and white",
+      "candidates": [
+        "#00008b",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "can-mcgilluniversity",
+      "nameEn": "McGill University",
+      "proposed": "#ed1b2f",
+      "source": "https://en.wikipedia.org/wiki/McGill_University",
+      "sourceType": "declared-colors",
+      "evidence": "McGill Red and white",
+      "candidates": [
+        "#ed1b2f",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "can-mcmasteruniversity",
+      "nameEn": "McMaster University",
+      "proposed": "#7a003c",
+      "source": "https://en.wikipedia.org/wiki/McMaster_University",
+      "sourceType": "declared-colors",
+      "evidence": "Maroon gold grey",
+      "candidates": [
+        "#7a003c",
+        "#fdbf57",
+        "#495965"
+      ]
+    },
+    {
+      "id": "can-queensuniversityatkingston",
+      "nameEn": "Queen's University",
+      "proposed": "#002452",
+      "source": "https://en.wikipedia.org/wiki/Queen's_University_at_Kingston",
+      "sourceType": "declared-colors",
+      "evidence": "Blue, Gold, and Red",
+      "candidates": [
+        "#f8f9fa",
+        "#002452",
+        "#fabd0f",
+        "#b90e31"
+      ]
+    },
+    {
+      "id": "can-universitedemontreal",
+      "nameEn": "University of Montreal",
+      "proposed": "#0057ac",
+      "source": "https://en.wikipedia.org/wiki/Universit%C3%A9_de_Montr%C3%A9al",
+      "sourceType": "declared-colors",
+      "evidence": "Royal blue, white and black",
+      "candidates": [
+        "#0057ac",
+        "#ffffff",
+        "#000000"
+      ]
+    },
+    {
+      "id": "can-universityofalberta",
+      "nameEn": "University of Alberta",
+      "proposed": "#007c41",
+      "source": "https://en.wikipedia.org/wiki/University_of_Alberta",
+      "sourceType": "declared-colors",
+      "evidence": "Green & Gold",
+      "candidates": [
+        "#007c41",
+        "#ffdb05"
+      ]
+    },
+    {
+      "id": "can-universityofbritishcolumbia",
+      "nameEn": "University of British Columbia",
+      "proposed": "#002145",
+      "source": "https://en.wikipedia.org/wiki/University_of_British_Columbia",
+      "sourceType": "declared-colors",
+      "evidence": "UBC Blue and gold",
+      "candidates": [
+        "#002145",
+        "#a89565"
+      ]
+    },
+    {
+      "id": "can-universityofcalgary",
+      "nameEn": "University of Calgary",
+      "proposed": "#cc0000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Calgary",
+      "sourceType": "declared-colors",
+      "evidence": "Red, gold, and black",
+      "candidates": [
+        "#cc0000",
+        "#ffcc00",
+        "#000000"
+      ]
+    },
+    {
+      "id": "can-universityofottawa",
+      "nameEn": "University of Ottawa",
+      "proposed": "#8f001a",
+      "source": "https://en.wikipedia.org/wiki/University_of_Ottawa",
+      "sourceType": "declared-colors",
+      "evidence": "Garnet and Grey",
+      "candidates": [
+        "#f8f9fa",
+        "#8f001a",
+        "#80746c"
+      ]
+    },
+    {
+      "id": "can-universityoftoronto",
+      "nameEn": "University of Toronto",
+      "proposed": "#1e3765",
+      "source": "https://en.wikipedia.org/wiki/University_of_Toronto",
+      "sourceType": "declared-colors",
+      "evidence": "U of T Blue",
+      "candidates": [
+        "#1e3765"
+      ]
+    },
+    {
+      "id": "can-universityofwaterloo",
+      "nameEn": "University of Waterloo",
+      "proposed": "#ffd700",
+      "source": "https://en.wikipedia.org/wiki/University_of_Waterloo",
+      "sourceType": "declared-colors",
+      "evidence": "Yellow, black and white",
+      "candidates": [
+        "#f8f9fa",
+        "#ffd700",
+        "#000000",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "can-westernuniversity",
+      "nameEn": "Western University",
+      "proposed": "#4f2683",
+      "source": "https://en.wikipedia.org/wiki/University_of_Western_Ontario",
+      "sourceType": "declared-colors",
+      "evidence": "Western Purple and White",
+      "candidates": [
+        "#f8f9fa",
+        "#4f2683",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "che-epflecolepolytechniquefederaledelausanne",
+      "nameEn": "Swiss Federal Institute of Technology Lausanne",
+      "proposed": "#ff0000",
+      "source": "https://en.wikipedia.org/wiki/%C3%89cole_Polytechnique_F%C3%A9d%C3%A9rale_de_Lausanne",
+      "sourceType": "declared-colors",
+      "evidence": "Swiss red",
+      "candidates": [
+        "#ff0000"
+      ]
+    },
+    {
+      "id": "che-ethzurich",
+      "nameEn": "ETH Zurich",
+      "source": "https://en.wikipedia.org/wiki/ETH_Zurich",
+      "sourceType": "unresolved",
+      "evidence": "Black and white"
+    },
+    {
+      "id": "che-universityofbasel",
+      "nameEn": "University of Basel",
+      "proposed": "#a5d7d2",
+      "source": "https://en.wikipedia.org/wiki/University_of_Basel",
+      "sourceType": "declared-colors",
+      "evidence": "Mint, Red, Anthracite",
+      "candidates": [
+        "#a5d7d2",
+        "#d20537",
+        "#2d373c"
+      ]
+    },
+    {
+      "id": "che-universityofbern",
+      "nameEn": "University of Bern",
+      "proposed": "#ff0000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Bern",
+      "sourceType": "declared-colors",
+      "evidence": "White Red Blue",
+      "candidates": [
+        "#ffffff",
+        "#ff0000",
+        "#0000ff"
+      ]
+    },
+    {
+      "id": "che-universityofgeneva",
+      "nameEn": "University of Geneva",
+      "proposed": "#d80060",
+      "source": "https://commons.wikimedia.org/wiki/File:Uni_GE_logo.svg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "che-universityoflausanne",
+      "nameEn": "University of Lausanne",
+      "proposed": "#0030ff",
+      "source": "https://commons.wikimedia.org/wiki/File:Logo-universit%C3%A9-lausanne-2025.jpg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "che-universityofzurich",
+      "nameEn": "University of Zurich",
+      "proposed": "#0028a5",
+      "source": "https://en.wikipedia.org/wiki/University_of_Zurich",
+      "sourceType": "declared-colors",
+      "evidence": "Black , white , blue , grey and ochre",
+      "candidates": [
+        "#000000",
+        "#ffffff",
+        "#0028a5",
+        "#a3adb7",
+        "#dc6027"
+      ]
+    },
+    {
+      "id": "bn-bu",
+      "nameEn": "Beijing Normal-Hong Kong Baptist University",
+      "source": "https://en.wikipedia.org/wiki/Beijing_Normal%E2%80%93Hong_Kong_Baptist_University",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "cityu-dongguan",
+      "nameEn": "City University of Hong Kong (Dongguan)",
+      "source": "https://www.wikidata.org/wiki/Q109260019",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "duke-kunshan",
+      "nameEn": "Duke Kunshan University",
+      "source": "https://en.wikipedia.org/wiki/Duke_Kunshan_University",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "gtiit",
+      "nameEn": "Guangdong Technion-Israel Institute of Technology",
+      "source": "https://en.wikipedia.org/wiki/Guangdong_Technion_%E2%80%93_Israel_Institute_of_Technology",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "nyu-shanghai",
+      "nameEn": "New York University Shanghai",
+      "source": "https://en.wikipedia.org/wiki/New_York_University_Shanghai",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "smbu",
+      "nameEn": "Shenzhen MSU-BIT University",
+      "source": "https://en.wikipedia.org/wiki/Shenzhen_MSU%E2%80%93BIT_University",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "cuhk-shenzhen",
+      "nameEn": "The Chinese University of Hong Kong, Shenzhen",
+      "proposed": "#69246b",
+      "source": "https://en.wikipedia.org/wiki/Chinese_University_of_Hong_Kong%2C_Shenzhen",
+      "sourceType": "declared-colors",
+      "evidence": "Purple & Gold",
+      "candidates": [
+        "#f8f9fa",
+        "#69246b",
+        "#dda52d"
+      ]
+    },
+    {
+      "id": "hkust-guangzhou",
+      "nameEn": "The Hong Kong University of Science and Technology (Guangzhou)",
+      "proposed": "#996600",
+      "source": "https://en.wikipedia.org/wiki/Hong_Kong_University_of_Science_and_Technology_(Guangzhou)",
+      "sourceType": "declared-colors",
+      "evidence": "Blue & gold",
+      "candidates": [
+        "#996600"
+      ]
+    },
+    {
+      "id": "nottingham-ningbo",
+      "nameEn": "University of Nottingham Ningbo China",
+      "proposed": "#10263b",
+      "source": "https://en.wikipedia.org/wiki/University_of_Nottingham_Ningbo_China",
+      "sourceType": "declared-colors",
+      "evidence": "Nottingham Blue and White",
+      "candidates": [
+        "#f8f9fa",
+        "#10263b",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "wenzhou-kean",
+      "nameEn": "Wenzhou-Kean University",
+      "source": "https://en.wikipedia.org/wiki/Wenzhou%E2%80%93Kean_University",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "xjtlu",
+      "nameEn": "Xi'an Jiaotong-Liverpool University",
+      "proposed": "#010544",
+      "source": "https://en.wikipedia.org/wiki/Xi'an_Jiaotong%E2%80%93Liverpool_University",
+      "sourceType": "declared-colors",
+      "evidence": "Dark blue and magenta",
+      "candidates": [
+        "#010544",
+        "#ce57c1"
+      ]
+    },
+    {
+      "id": "deu-chariteuniversitatsmedizinberlin",
+      "nameEn": "Charité – University Medicine Berlin",
+      "source": "https://en.wikipedia.org/wiki/Charit%C3%A9",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "deu-freieuniversitaetberlin",
+      "nameEn": "Freie Universität Berlin",
+      "proposed": "#ccff00",
+      "source": "https://en.wikipedia.org/wiki/Free_University_of_Berlin",
+      "sourceType": "declared-colors",
+      "evidence": "Black Green",
+      "candidates": [
+        "#000000",
+        "#ccff00"
+      ]
+    },
+    {
+      "id": "deu-goetheuniversityfrankfurt",
+      "nameEn": "Goethe University Frankfurt",
+      "proposed": "#1452a2",
+      "source": "https://en.wikipedia.org/wiki/Goethe_University_Frankfurt",
+      "sourceType": "declared-colors",
+      "evidence": "Blue",
+      "candidates": [
+        "#1452a2"
+      ]
+    },
+    {
+      "id": "deu-humboldtuniversitatzuberlin",
+      "nameEn": "Humboldt-Universität zu Berlin",
+      "proposed": "#00376c",
+      "source": "https://en.wikipedia.org/wiki/Humboldt_University_of_Berlin",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and white",
+      "candidates": [
+        "#00376c",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "deu-kitkarlsruheinstituteoftechnology",
+      "nameEn": "Karlsruhe Institute of Technology",
+      "proposed": "#00ff66",
+      "source": "https://en.wikipedia.org/wiki/Karlsruhe_Institute_of_Technology",
+      "sourceType": "declared-colors",
+      "evidence": "Green, blue, and black",
+      "candidates": [
+        "#00ff66",
+        "#3380ff",
+        "#4d4d4d"
+      ]
+    },
+    {
+      "id": "deu-ludwigmaximiliansuniversitatmunchen",
+      "nameEn": "Ludwig Maximilian University of Munich",
+      "proposed": "#009440",
+      "source": "https://en.wikipedia.org/wiki/LMU_Munich",
+      "sourceType": "declared-colors",
+      "evidence": "Green and white",
+      "candidates": [
+        "#009440",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "deu-rwthaachenuniversity",
+      "nameEn": "RWTH Aachen University",
+      "proposed": "#90c0f0",
+      "source": "https://commons.wikimedia.org/wiki/File:RWTH_Logo_3.svg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "deu-technicaluniversityofmunich",
+      "nameEn": "Technical University of Munich",
+      "proposed": "#0075bb",
+      "source": "https://en.wikipedia.org/wiki/Technical_University_of_Munich",
+      "sourceType": "declared-colors",
+      "evidence": "Blue, White",
+      "candidates": [
+        "#0075bb",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "deu-technischeuniversitatberlintuberlin",
+      "nameEn": "Technische Universität Berlin",
+      "proposed": "#c01818",
+      "source": "https://commons.wikimedia.org/wiki/File:LogoDerTechnischenUniversit%C3%A4tBerlin2020.svg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "deu-technischeuniversitatdresden",
+      "nameEn": "Dresden University of Technology",
+      "proposed": "#000090",
+      "source": "https://commons.wikimedia.org/wiki/File:Logo_TU_Dresden_2025.svg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "deu-universitatheidelberg",
+      "nameEn": "Heidelberg University",
+      "proposed": "#960018",
+      "source": "https://en.wikipedia.org/wiki/Heidelberg_University",
+      "sourceType": "declared-colors",
+      "evidence": "Sandstone red and gold",
+      "candidates": [
+        "#960018",
+        "#cfb53b"
+      ]
+    },
+    {
+      "id": "deu-universityofbonn",
+      "nameEn": "University of Bonn",
+      "proposed": "#07529a",
+      "source": "https://en.wikipedia.org/wiki/University_of_Bonn",
+      "sourceType": "declared-colors",
+      "evidence": "Blue, yellow, grey",
+      "candidates": [
+        "#07529a",
+        "#eab90c",
+        "#909085"
+      ]
+    },
+    {
+      "id": "deu-universityofcologne",
+      "nameEn": "University of Cologne",
+      "source": "https://en.wikipedia.org/wiki/University_of_Cologne",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "deu-universityoffreiburg",
+      "nameEn": "University of Freiburg",
+      "proposed": "#004a99",
+      "source": "https://en.wikipedia.org/wiki/University_of_Freiburg",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and White",
+      "candidates": [
+        "#004a99",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "deu-universityofgottingen",
+      "nameEn": "University of Göttingen",
+      "proposed": "#002f5d",
+      "source": "https://en.wikipedia.org/wiki/University_of_G%C3%B6ttingen",
+      "sourceType": "declared-colors",
+      "evidence": "Dark blue",
+      "candidates": [
+        "#002f5d"
+      ]
+    },
+    {
+      "id": "deu-universityofhamburg",
+      "nameEn": "University of Hamburg",
+      "proposed": "#e3001b",
+      "source": "https://en.wikipedia.org/wiki/University_of_Hamburg",
+      "sourceType": "declared-colors",
+      "evidence": "Red and white",
+      "candidates": [
+        "#e3001b",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "deu-universityofmunster",
+      "nameEn": "University of Münster",
+      "proposed": "#008e96",
+      "source": "https://en.wikipedia.org/wiki/University_of_M%C3%BCnster",
+      "sourceType": "declared-colors",
+      "evidence": "RAL 9004 & RAL 5021",
+      "candidates": [
+        "#3e3e3b",
+        "#008e96"
+      ]
+    },
+    {
+      "id": "deu-universityoftubingen",
+      "nameEn": "University of Tübingen",
+      "proposed": "#a51e37",
+      "source": "https://en.wikipedia.org/wiki/University_of_T%C3%BCbingen",
+      "sourceType": "declared-colors",
+      "evidence": "Infobox color swatches",
+      "candidates": [
+        "#a51e37",
+        "#b4a069",
+        "#32414b"
+      ]
+    },
+    {
+      "id": "deu-universityofwurzburg",
+      "nameEn": "University of Würzburg",
+      "proposed": "#02246c",
+      "source": "https://en.wikipedia.org/wiki/University_of_W%C3%BCrzburg",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and White",
+      "candidates": [
+        "#02246c",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "dnk-aarhusuniversity",
+      "nameEn": "Aarhus University",
+      "proposed": "#003896",
+      "source": "https://en.wikipedia.org/wiki/Aarhus_University",
+      "sourceType": "declared-colors",
+      "evidence": "AU-Blue",
+      "candidates": [
+        "#003896"
+      ]
+    },
+    {
+      "id": "dnk-technicaluniversityofdenmark",
+      "nameEn": "Technical University of Denmark",
+      "proposed": "#c01830",
+      "source": "https://commons.wikimedia.org/wiki/File:Danmarks_Tekniske_Universitet_(logo).svg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "dnk-universityofcopenhagen",
+      "nameEn": "University of Copenhagen",
+      "proposed": "#901a1e",
+      "source": "https://en.wikipedia.org/wiki/University_of_Copenhagen",
+      "sourceType": "declared-colors",
+      "evidence": "Maroon and gray",
+      "candidates": [
+        "#901a1e",
+        "#666666"
+      ]
+    },
+    {
+      "id": "esp-complutenseuniversityofmadrid",
+      "nameEn": "Complutense University of Madrid",
+      "proposed": "#c41e3a",
+      "source": "https://en.wikipedia.org/wiki/Complutense_University_of_Madrid",
+      "sourceType": "declared-colors",
+      "evidence": "Red",
+      "candidates": [
+        "#c41e3a"
+      ]
+    },
+    {
+      "id": "esp-universitatautonomadebarcelonauab",
+      "nameEn": "Autonomous University of Barcelona",
+      "proposed": "#008c3c",
+      "source": "https://en.wikipedia.org/wiki/Autonomous_University_of_Barcelona",
+      "sourceType": "declared-colors",
+      "evidence": "Pantone 355 C & Process black",
+      "candidates": [
+        "#008c3c",
+        "#302e2c"
+      ]
+    },
+    {
+      "id": "esp-universitatdebarcelona",
+      "nameEn": "University of Barcelona",
+      "proposed": "#1878c0",
+      "source": "https://commons.wikimedia.org/wiki/File:Universit%C3%A4t_Barcelona.svg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "fin-aaltouniversity",
+      "nameEn": "Aalto University",
+      "proposed": "#46a5ff",
+      "source": "https://en.wikipedia.org/wiki/Aalto_University",
+      "sourceType": "declared-colors",
+      "evidence": "Blue, yellow, and red",
+      "candidates": [
+        "#46a5ff",
+        "#f7e159",
+        "#fd6360"
+      ]
+    },
+    {
+      "id": "fin-universityofhelsinki",
+      "nameEn": "University of Helsinki",
+      "source": "https://en.wikipedia.org/wiki/University_of_Helsinki",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "fra-aixmarseilleuniversity",
+      "nameEn": "Aix-Marseille University",
+      "source": "https://en.wikipedia.org/wiki/Aix-Marseille_University",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "fra-institutpolytechniquedeparis",
+      "nameEn": "Polytechnic Institute of Paris",
+      "source": "https://en.wikipedia.org/wiki/Polytechnic_Institute_of_Paris",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "fra-sorbonneuniversity",
+      "nameEn": "Sorbonne University",
+      "proposed": "#25306a",
+      "source": "https://en.wikipedia.org/wiki/Sorbonne_University",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and Red",
+      "candidates": [
+        "#25306a",
+        "#e72f26"
+      ]
+    },
+    {
+      "id": "fra-universitegrenoblealpes",
+      "nameEn": "Grenoble Alpes University",
+      "source": "https://en.wikipedia.org/wiki/Grenoble_Alpes_University",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "fra-universitepariscite",
+      "nameEn": "Paris Cité University",
+      "proposed": "#8a1538",
+      "source": "https://en.wikipedia.org/wiki/Paris_Cit%C3%A9_University",
+      "sourceType": "declared-colors",
+      "evidence": "Bordeaux and grey",
+      "candidates": [
+        "#8a1538",
+        "#231f20"
+      ]
+    },
+    {
+      "id": "fra-universiteparissaclay",
+      "nameEn": "Paris-Saclay University",
+      "proposed": "#600030",
+      "source": "https://commons.wikimedia.org/wiki/File:Logo_Universit%C3%A9_Paris-Saclay_(externe).svg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "fra-universitepsl",
+      "nameEn": "Paris Sciences et Lettres University",
+      "proposed": "#1818a8",
+      "source": "https://commons.wikimedia.org/wiki/File:LOGO-PSL-juin-2026.svg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "fra-universityofmontpellier",
+      "nameEn": "University of Montpellier",
+      "source": "https://www.wikidata.org/wiki/Q776223",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "fra-universityofstrasbourg",
+      "nameEn": "University of Strasbourg",
+      "source": "https://en.wikipedia.org/wiki/University_of_Strasbourg",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "gbr-cardiffuniversity",
+      "nameEn": "Cardiff University",
+      "proposed": "#d40000",
+      "source": "https://en.wikipedia.org/wiki/Cardiff_University",
+      "sourceType": "declared-colors",
+      "evidence": "Infobox color swatches",
+      "candidates": [
+        "#f8f9fa",
+        "#000000",
+        "#d40000",
+        "#ffba00"
+      ]
+    },
+    {
+      "id": "gbr-durhamuniversity",
+      "nameEn": "Durham University",
+      "proposed": "#68246d",
+      "source": "https://en.wikipedia.org/wiki/Durham_University",
+      "sourceType": "declared-colors",
+      "evidence": "Palatinate",
+      "candidates": [
+        "#68246d"
+      ]
+    },
+    {
+      "id": "gbr-imperialcollegelondon",
+      "nameEn": "Imperial College London",
+      "proposed": "#0000cd",
+      "source": "https://en.wikipedia.org/wiki/Imperial_College_London",
+      "sourceType": "declared-colors",
+      "evidence": "Blue",
+      "candidates": [
+        "#0000cd"
+      ]
+    },
+    {
+      "id": "gbr-kingscollegelondon",
+      "nameEn": "King's College London",
+      "proposed": "#003c7a",
+      "source": "https://en.wikipedia.org/wiki/King's_College_London",
+      "sourceType": "declared-colors",
+      "evidence": "Blue & King's red",
+      "candidates": [
+        "#f8f9fa",
+        "#003c7a",
+        "#e2231a"
+      ]
+    },
+    {
+      "id": "gbr-lancasteruniversity",
+      "nameEn": "Lancaster University",
+      "proposed": "#b6121b",
+      "source": "https://en.wikipedia.org/wiki/Lancaster_University",
+      "sourceType": "declared-colors",
+      "evidence": "' Quaker Grey' and red Colleges Bowland Cartmel County Furness Fylde Graduate Grizedale Lonsdale Pendle",
+      "candidates": [
+        "#f8f9fa",
+        "#cccccc",
+        "#b6121b",
+        "#f50002",
+        "#000000",
+        "#660056",
+        "#cbc5ae",
+        "#ffc72c",
+        "#003057",
+        "#410099",
+        "#ffffff",
+        "#e35205",
+        "#000000",
+        "#00677f",
+        "#9cdbd9",
+        "#6cace4",
+        "#003087",
+        "#114075",
+        "#f2a900",
+        "#007a33"
+      ]
+    },
+    {
+      "id": "gbr-londonschoolofhygieneandtropicalmedicinelshtm",
+      "nameEn": "London School of Hygiene and Tropical Medicine",
+      "source": "https://en.wikipedia.org/wiki/London_School_of_Hygiene_and_Tropical_Medicine",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "gbr-newcastleuniversity",
+      "nameEn": "Newcastle University",
+      "proposed": "#003a65",
+      "source": "https://en.wikipedia.org/wiki/Newcastle_University",
+      "sourceType": "declared-colors",
+      "evidence": "rich blue",
+      "candidates": [
+        "#003a65"
+      ]
+    },
+    {
+      "id": "gbr-queenmaryuniversityoflondon",
+      "nameEn": "Queen Mary University of London",
+      "proposed": "#000066",
+      "source": "https://en.wikipedia.org/wiki/Queen_Mary_University_of_London",
+      "sourceType": "declared-colors",
+      "evidence": "Infobox color swatches",
+      "candidates": [
+        "#f8f9fa",
+        "#000066",
+        "#fff82e"
+      ]
+    },
+    {
+      "id": "gbr-queensuniversitybelfast",
+      "nameEn": "Queen's University Belfast",
+      "proposed": "#0000ff",
+      "source": "https://en.wikipedia.org/wiki/Queen's_University_Belfast",
+      "sourceType": "declared-colors",
+      "evidence": "Blue, green and black",
+      "candidates": [
+        "#0000ff",
+        "#008000",
+        "#000000"
+      ]
+    },
+    {
+      "id": "gbr-londonschoolofeconomicsandpoliticalsciencelse",
+      "nameEn": "London School of Economics and Political Science",
+      "proposed": "#800080",
+      "source": "https://en.wikipedia.org/wiki/London_School_of_Economics",
+      "sourceType": "declared-colors",
+      "evidence": "Purple, black and gold",
+      "candidates": [
+        "#f8f9fa",
+        "#800080",
+        "#000000",
+        "#ffd700"
+      ]
+    },
+    {
+      "id": "gbr-universityofedinburgh",
+      "nameEn": "University of Edinburgh",
+      "proposed": "#d50032",
+      "source": "https://en.wikipedia.org/wiki/University_of_Edinburgh",
+      "sourceType": "declared-colors",
+      "evidence": "Red Blue",
+      "candidates": [
+        "#d50032",
+        "#041e42"
+      ]
+    },
+    {
+      "id": "gbr-universityofmanchester",
+      "nameEn": "University of Manchester",
+      "proposed": "#660099",
+      "source": "https://en.wikipedia.org/wiki/University_of_Manchester",
+      "sourceType": "declared-colors",
+      "evidence": "Manchester Purple Manchester Yellow",
+      "candidates": [
+        "#660099",
+        "#ffcc33"
+      ]
+    },
+    {
+      "id": "gbr-universityofsheffield",
+      "nameEn": "University of Sheffield",
+      "proposed": "#440099",
+      "source": "https://en.wikipedia.org/wiki/University_of_Sheffield",
+      "sourceType": "declared-colors",
+      "evidence": "Violet (corporate) Black and gold (sports)",
+      "candidates": [
+        "#440099",
+        "#f8f9fa",
+        "#000000",
+        "#ffd700"
+      ]
+    },
+    {
+      "id": "gbr-ucl",
+      "nameEn": "University College London",
+      "proposed": "#361a54",
+      "source": "https://en.wikipedia.org/wiki/University_College_London",
+      "sourceType": "declared-colors",
+      "evidence": "Purples and white",
+      "candidates": [
+        "#361a54",
+        "#993bff",
+        "#ba82ff",
+        "#fafafa"
+      ]
+    },
+    {
+      "id": "gbr-universityofbath",
+      "nameEn": "University of Bath",
+      "proposed": "#000060",
+      "source": "https://commons.wikimedia.org/wiki/File:University_of_Bath_arms.svg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "gbr-universityofbirmingham",
+      "nameEn": "University of Birmingham",
+      "proposed": "#0000a0",
+      "source": "https://en.wikipedia.org/wiki/University_of_Birmingham",
+      "sourceType": "declared-colors",
+      "evidence": "The University College scarves College of Arts and Law College of Social Sciences College of Life and Environmental Sciences College of Engineering and Physical Sciences College of Medical and Dental Sciences",
+      "candidates": [
+        "#f8f9fa",
+        "#0000a0",
+        "#fdd017",
+        "#e42217",
+        "#306eff",
+        "#010963",
+        "#ffffff",
+        "#461b7e",
+        "#800517",
+        "#000000",
+        "#ff0000",
+        "#ffff00",
+        "#ffd700",
+        "#ffffff",
+        "#000000"
+      ]
+    },
+    {
+      "id": "gbr-universityofbristol",
+      "nameEn": "University of Bristol",
+      "proposed": "#b01c2e",
+      "source": "https://en.wikipedia.org/wiki/University_of_Bristol",
+      "sourceType": "declared-colors",
+      "evidence": "Pantone 187",
+      "candidates": [
+        "#b01c2e"
+      ]
+    },
+    {
+      "id": "gbr-universityofcambridge",
+      "nameEn": "University of Cambridge",
+      "proposed": "#d80000",
+      "source": "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_the_University_of_Cambridge.svg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "gbr-universityofexeter",
+      "nameEn": "University of Exeter",
+      "proposed": "#005500",
+      "source": "https://en.wikipedia.org/wiki/University_of_Exeter",
+      "sourceType": "declared-colors",
+      "evidence": "Green and white",
+      "candidates": [
+        "#f8f9fa",
+        "#005500",
+        "#fffdd0"
+      ]
+    },
+    {
+      "id": "gbr-universityofglasgow",
+      "nameEn": "University of Glasgow",
+      "proposed": "#ffd700",
+      "source": "https://en.wikipedia.org/wiki/University_of_Glasgow",
+      "sourceType": "declared-colors",
+      "evidence": "More Arts Dentistry Divinity Engineering Law Medicine Nursing Science Social Sciences Veterinary Medicine",
+      "candidates": [
+        "#f8f9fa",
+        "#000000",
+        "#ffd700",
+        "#a020f0",
+        "#dc143c",
+        "#ffef00",
+        "#ffffff",
+        "#010963",
+        "#800517",
+        "#009900",
+        "#306eff",
+        "#ffff00",
+        "#1560bd",
+        "#ff0000",
+        "#e42217",
+        "#6495ed",
+        "#008000",
+        "#960018",
+        "#f0dc82"
+      ]
+    },
+    {
+      "id": "gbr-universityofleeds",
+      "nameEn": "University of Leeds",
+      "proposed": "#800000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Leeds",
+      "sourceType": "declared-colors",
+      "evidence": "Infobox color swatches",
+      "candidates": [
+        "#f8f9fa",
+        "#800000",
+        "#ffffff",
+        "#006400"
+      ]
+    },
+    {
+      "id": "gbr-universityofleicester",
+      "nameEn": "University of Leicester",
+      "proposed": "#660000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Leicester",
+      "sourceType": "declared-colors",
+      "evidence": "Infobox color swatches",
+      "candidates": [
+        "#f8f9fa",
+        "#660000",
+        "#ffffff",
+        "#003300"
+      ]
+    },
+    {
+      "id": "gbr-universityofliverpool",
+      "nameEn": "University of Liverpool",
+      "proposed": "#000080",
+      "source": "https://en.wikipedia.org/wiki/University_of_Liverpool",
+      "sourceType": "declared-colors",
+      "evidence": "Infobox color swatches",
+      "candidates": [
+        "#f8f9fa",
+        "#000080",
+        "#ffffff",
+        "#0000ff"
+      ]
+    },
+    {
+      "id": "gbr-universityofnottingham",
+      "nameEn": "University of Nottingham",
+      "proposed": "#10263b",
+      "source": "https://en.wikipedia.org/wiki/University_of_Nottingham",
+      "sourceType": "declared-colors",
+      "evidence": "Nottingham blue (corporate) Green and gold (sports)",
+      "candidates": [
+        "#10263b",
+        "#065134",
+        "#deb408"
+      ]
+    },
+    {
+      "id": "gbr-universityofoxford",
+      "nameEn": "University of Oxford",
+      "proposed": "#002147",
+      "source": "https://en.wikipedia.org/wiki/University_of_Oxford",
+      "sourceType": "declared-colors",
+      "evidence": "Oxford Blue",
+      "candidates": [
+        "#002147"
+      ]
+    },
+    {
+      "id": "gbr-universityofreading",
+      "nameEn": "University of Reading",
+      "proposed": "#800080",
+      "source": "https://en.wikipedia.org/wiki/University_of_Reading",
+      "sourceType": "declared-colors",
+      "evidence": "Black, white and purple",
+      "candidates": [
+        "#f8f9fa",
+        "#000000",
+        "#ffffff",
+        "#800080"
+      ]
+    },
+    {
+      "id": "gbr-universityofsouthampton",
+      "nameEn": "University of Southampton",
+      "proposed": "#005c84",
+      "source": "https://en.wikipedia.org/wiki/University_of_Southampton",
+      "sourceType": "declared-colors",
+      "evidence": "Marine Blue",
+      "candidates": [
+        "#005c84"
+      ]
+    },
+    {
+      "id": "gbr-universityofstandrews",
+      "nameEn": "University of St Andrews",
+      "proposed": "#010963",
+      "source": "https://en.wikipedia.org/wiki/University_of_St_Andrews",
+      "sourceType": "declared-colors",
+      "evidence": "United College , St Andrews St Mary's College School of Medicine St Leonard's College",
+      "candidates": [
+        "#f8f9fa",
+        "#010963",
+        "#ffffff",
+        "#306eff",
+        "#461b7e",
+        "#800517",
+        "#e42217",
+        "#000000",
+        "#fdd017"
+      ]
+    },
+    {
+      "id": "gbr-universityofwarwick",
+      "nameEn": "University of Warwick",
+      "proposed": "#3c1053",
+      "source": "https://en.wikipedia.org/wiki/University_of_Warwick",
+      "sourceType": "declared-colors",
+      "evidence": "Aubergine",
+      "candidates": [
+        "#3c1053",
+        "#f8f9fa",
+        "#000000",
+        "#ffffff",
+        "#0000ff"
+      ]
+    },
+    {
+      "id": "gbr-universityofyork",
+      "nameEn": "University of York",
+      "proposed": "#002663",
+      "source": "https://en.wikipedia.org/wiki/University_of_York",
+      "sourceType": "declared-colors",
+      "evidence": "Dark blue and dark green",
+      "candidates": [
+        "#002663",
+        "#18453b"
+      ]
+    },
+    {
+      "id": "hkg-cityuniversityofhongkongcityuhk",
+      "nameEn": "City University of Hong Kong",
+      "source": "https://en.wikipedia.org/wiki/City_University_of_Hong_Kong",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "hkbu",
+      "nameEn": "Hong Kong Baptist University",
+      "proposed": "#003366",
+      "source": "https://en.wikipedia.org/wiki/Hong_Kong_Baptist_University",
+      "sourceType": "declared-colors",
+      "evidence": "Blue",
+      "candidates": [
+        "#003366"
+      ]
+    },
+    {
+      "id": "hkg-chineseuniversityofhongkongcuhk",
+      "nameEn": "The Chinese University of Hong Kong",
+      "proposed": "#dda52d",
+      "source": "https://en.wikipedia.org/wiki/Chinese_University_of_Hong_Kong",
+      "sourceType": "declared-colors",
+      "evidence": "Purple & gold",
+      "candidates": [
+        "#dda52d"
+      ]
+    },
+    {
+      "id": "hkg-hongkongpolytechnicuniversity",
+      "nameEn": "Hong Kong Polytechnic University",
+      "proposed": "#a02337",
+      "source": "https://en.wikipedia.org/wiki/Hong_Kong_Polytechnic_University",
+      "sourceType": "declared-colors",
+      "evidence": "Red and grey",
+      "candidates": [
+        "#a02337",
+        "#808285"
+      ]
+    },
+    {
+      "id": "hkg-hongkonguniversityofscienceandtechnology",
+      "nameEn": "Hong Kong University of Science and Technology",
+      "proposed": "#996600",
+      "source": "https://en.wikipedia.org/wiki/Hong_Kong_University_of_Science_and_Technology",
+      "sourceType": "declared-colors",
+      "evidence": "Blue & gold",
+      "candidates": [
+        "#996600"
+      ]
+    },
+    {
+      "id": "hkg-universityofhongkong",
+      "nameEn": "University of Hong Kong",
+      "proposed": "#005a33",
+      "source": "https://en.wikipedia.org/wiki/University_of_Hong_Kong",
+      "sourceType": "declared-colors",
+      "evidence": "Dark green",
+      "candidates": [
+        "#005a33"
+      ]
+    },
+    {
+      "id": "ita-almamaterstudiorumuniversitadibologna",
+      "nameEn": "University of Bologna",
+      "proposed": "#bb2d28",
+      "source": "https://en.wikipedia.org/wiki/University_of_Bologna",
+      "sourceType": "declared-colors",
+      "evidence": "Red",
+      "candidates": [
+        "#bb2d28"
+      ]
+    },
+    {
+      "id": "ita-politecnicodimilano",
+      "nameEn": "Polytechnic University of Milan",
+      "proposed": "#728fa5",
+      "source": "https://en.wikipedia.org/wiki/Polytechnic_University_of_Milan",
+      "sourceType": "declared-colors",
+      "evidence": "White Livid",
+      "candidates": [
+        "#ffffff",
+        "#728fa5"
+      ]
+    },
+    {
+      "id": "ita-sapienzauniversityofrome",
+      "nameEn": "Sapienza University of Rome",
+      "proposed": "#822433",
+      "source": "https://en.wikipedia.org/wiki/Sapienza_University_of_Rome",
+      "sourceType": "declared-colors",
+      "evidence": "Pompeian red & gold",
+      "candidates": [
+        "#822433",
+        "#84754e"
+      ]
+    },
+    {
+      "id": "ita-scuolanormalesuperioredipisa",
+      "nameEn": "Scuola Normale Superiore",
+      "proposed": "#006078",
+      "source": "https://commons.wikimedia.org/wiki/File:Official_logo_SNS.svg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "ita-universityofmilanunimi",
+      "nameEn": "University of Milan",
+      "proposed": "#002147",
+      "source": "https://en.wikipedia.org/wiki/University_of_Milan",
+      "sourceType": "declared-colors",
+      "evidence": "Milan blue",
+      "candidates": [
+        "#002147"
+      ]
+    },
+    {
+      "id": "ita-universityofpadua",
+      "nameEn": "University of Padua",
+      "proposed": "#9b0014",
+      "source": "https://en.wikipedia.org/wiki/University_of_Padua",
+      "sourceType": "declared-colors",
+      "evidence": "Padua Red",
+      "candidates": [
+        "#9b0014"
+      ]
+    },
+    {
+      "id": "jpn-hokkaidouniversity",
+      "nameEn": "Hokkaido University",
+      "proposed": "#21621a",
+      "source": "https://en.wikipedia.org/wiki/Hokkaido_University",
+      "sourceType": "declared-colors",
+      "evidence": "Leaf Green",
+      "candidates": [
+        "#21621a"
+      ]
+    },
+    {
+      "id": "jpn-instituteofsciencetokyo",
+      "nameEn": "Institute of Science Tokyo",
+      "proposed": "#1c3177",
+      "source": "https://en.wikipedia.org/wiki/Institute_of_Science_Tokyo",
+      "sourceType": "declared-colors",
+      "evidence": "Science Blue",
+      "candidates": [
+        "#1c3177"
+      ]
+    },
+    {
+      "id": "jpn-kyotouniversity",
+      "nameEn": "Kyoto University",
+      "proposed": "#00205b",
+      "source": "https://en.wikipedia.org/wiki/Kyoto_University",
+      "sourceType": "declared-colors",
+      "evidence": "Navy blue",
+      "candidates": [
+        "#00205b"
+      ]
+    },
+    {
+      "id": "jpn-kyushuuniversity",
+      "nameEn": "Kyushu University",
+      "proposed": "#781848",
+      "source": "https://commons.wikimedia.org/wiki/File:Kyushu_University_logo,_type_D.svg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "jpn-nagoyauniversity",
+      "nameEn": "Nagoya University",
+      "proposed": "#00664b",
+      "source": "https://en.wikipedia.org/wiki/Nagoya_University",
+      "sourceType": "declared-colors",
+      "evidence": "Pine Green",
+      "candidates": [
+        "#00664b"
+      ]
+    },
+    {
+      "id": "jpn-universityofosaka",
+      "nameEn": "University of Osaka",
+      "proposed": "#465daa",
+      "source": "https://en.wikipedia.org/wiki/University_of_Osaka",
+      "sourceType": "declared-colors",
+      "evidence": "Sky blue",
+      "candidates": [
+        "#465daa"
+      ]
+    },
+    {
+      "id": "jpn-universityoftokyo",
+      "nameEn": "University of Tokyo",
+      "proposed": "#0b8bee",
+      "source": "https://en.wikipedia.org/wiki/University_of_Tokyo",
+      "sourceType": "declared-colors",
+      "evidence": "Tansei (UTokyo Blue)",
+      "candidates": [
+        "#0b8bee"
+      ]
+    },
+    {
+      "id": "jpn-tohokuuniversity",
+      "nameEn": "Tohoku University",
+      "proposed": "#3e1485",
+      "source": "https://en.wikipedia.org/wiki/Tohoku_University",
+      "sourceType": "declared-colors",
+      "evidence": "Violet Black",
+      "candidates": [
+        "#3e1485",
+        "#000000"
+      ]
+    },
+    {
+      "id": "kor-hanyanguniversity",
+      "nameEn": "Hanyang University",
+      "proposed": "#1d2475",
+      "source": "https://en.wikipedia.org/wiki/Hanyang_University",
+      "sourceType": "declared-colors",
+      "evidence": "Blue Gray",
+      "candidates": [
+        "#1d2475",
+        "#3f3d42"
+      ]
+    },
+    {
+      "id": "kor-kaist",
+      "nameEn": "Korea Advanced Institute of Science and Technology",
+      "proposed": "#184890",
+      "source": "https://commons.wikimedia.org/wiki/File:KAIST_logo.svg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "kor-koreauniversity",
+      "nameEn": "Korea University",
+      "proposed": "#991111",
+      "source": "https://en.wikipedia.org/wiki/Korea_University",
+      "sourceType": "declared-colors",
+      "evidence": "Crimson",
+      "candidates": [
+        "#991111"
+      ]
+    },
+    {
+      "id": "kor-pohanguniversityofscienceandtechnologypostech",
+      "nameEn": "Pohang University of Science and Technology",
+      "proposed": "#c80150",
+      "source": "https://en.wikipedia.org/wiki/Pohang_University_of_Science_and_Technology",
+      "sourceType": "declared-colors",
+      "evidence": "Red, orange, and grey",
+      "candidates": [
+        "#c80150",
+        "#ffb300",
+        "#66665c"
+      ]
+    },
+    {
+      "id": "kor-seoulnationaluniversity",
+      "nameEn": "Seoul National University",
+      "proposed": "#153888",
+      "source": "https://en.wikipedia.org/wiki/Seoul_National_University",
+      "sourceType": "declared-colors",
+      "evidence": "SNU Blue",
+      "candidates": [
+        "#153888"
+      ]
+    },
+    {
+      "id": "kor-sungkyunkwanuniversityskku",
+      "nameEn": "Sungkyunkwan University",
+      "proposed": "#003e74",
+      "source": "https://en.wikipedia.org/wiki/Sungkyunkwan_University",
+      "sourceType": "declared-colors",
+      "evidence": "Blue Lime Green Orange Dark Green",
+      "candidates": [
+        "#003e74",
+        "#8dc73f",
+        "#ff6c0f",
+        "#2e4e3f"
+      ]
+    },
+    {
+      "id": "kor-yonseiuniversity",
+      "nameEn": "Yonsei University",
+      "proposed": "#002366",
+      "source": "https://en.wikipedia.org/wiki/Yonsei_University",
+      "sourceType": "declared-colors",
+      "evidence": "Royal blue",
+      "candidates": [
+        "#002366"
+      ]
+    },
+    {
+      "id": "must",
+      "nameEn": "Macau University of Science and Technology",
+      "proposed": "#4169e1",
+      "source": "https://en.wikipedia.org/wiki/Macau_University_of_Science_and_Technology",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and yellow",
+      "candidates": [
+        "#4169e1",
+        "#ffff00"
+      ]
+    },
+    {
+      "id": "macau",
+      "nameEn": "University of Macau",
+      "proposed": "#002c55",
+      "source": "https://en.wikipedia.org/wiki/University_of_Macau",
+      "sourceType": "declared-colors",
+      "evidence": "Blue Red Gold",
+      "candidates": [
+        "#002c55",
+        "#c32a21",
+        "#d1a825"
+      ]
+    },
+    {
+      "id": "monash-malaysia",
+      "nameEn": "Monash University Malaysia",
+      "source": "https://en.wikipedia.org/wiki/Monash_University_Malaysia",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "mys-universitikebangsaanmalaysiaukm",
+      "nameEn": "National University of Malaysia",
+      "source": "https://en.wikipedia.org/wiki/National_University_of_Malaysia",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "mys-universitimalayaum",
+      "nameEn": "Universiti Malaya",
+      "proposed": "#ff0000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Malaya",
+      "sourceType": "declared-colors",
+      "evidence": "Red , gold and blue",
+      "candidates": [
+        "#ff0000",
+        "#fcc200",
+        "#0000ff"
+      ]
+    },
+    {
+      "id": "mys-universitiputramalaysiaupm",
+      "nameEn": "University of Putra Malaysia",
+      "proposed": "#c82249",
+      "source": "https://en.wikipedia.org/wiki/University_of_Putra_Malaysia",
+      "sourceType": "declared-colors",
+      "evidence": "Red, grey and white",
+      "candidates": [
+        "#c82249",
+        "#94a1a9",
+        "#fdfdfd"
+      ]
+    },
+    {
+      "id": "mys-universitisainsmalaysiausm",
+      "nameEn": "Universiti Sains Malaysia",
+      "proposed": "#800080",
+      "source": "https://en.wikipedia.org/wiki/Universiti_Sains_Malaysia",
+      "sourceType": "declared-colors",
+      "evidence": "Purple and orange",
+      "candidates": [
+        "#800080",
+        "#ffa500"
+      ]
+    },
+    {
+      "id": "mys-universititeknologimalaysiautm",
+      "nameEn": "University of Technology Malaysia",
+      "proposed": "#b31b1b",
+      "source": "https://en.wikipedia.org/wiki/University_of_Technology_Malaysia",
+      "sourceType": "declared-colors",
+      "evidence": "Maroon and gold",
+      "candidates": [
+        "#b31b1b",
+        "#fcc200"
+      ]
+    },
+    {
+      "id": "nottingham-malaysia",
+      "nameEn": "University of Nottingham Malaysia",
+      "proposed": "#002147",
+      "source": "https://en.wikipedia.org/wiki/University_of_Nottingham_Malaysia",
+      "sourceType": "declared-colors",
+      "evidence": "The University: Notts Blue House of Arts House of Social Science House of Medicine House of Engineering House of Divinity House of Science",
+      "candidates": [
+        "#f8f9fa",
+        "#002147",
+        "#ffffff",
+        "#ff0000",
+        "#010963",
+        "#306eff",
+        "#ffffff",
+        "#461b7e",
+        "#800517",
+        "#000000",
+        "#ffff00",
+        "#ffd700",
+        "#e42217",
+        "#000000",
+        "#fdd017"
+      ]
+    },
+    {
+      "id": "southampton-malaysia",
+      "nameEn": "University of Southampton Malaysia",
+      "source": "https://www.wikidata.org/wiki/Q83371852",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "xiamen-malaysia",
+      "nameEn": "Xiamen University Malaysia",
+      "source": "https://en.wikipedia.org/wiki/Xiamen_University_Malaysia",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "nld-delftuniversityoftechnology",
+      "nameEn": "Delft University of Technology",
+      "proposed": "#00a6d6",
+      "source": "https://en.wikipedia.org/wiki/Delft_University_of_Technology",
+      "sourceType": "declared-colors",
+      "evidence": "Cyan , black and white",
+      "candidates": [
+        "#00a6d6",
+        "#000000",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "nld-eindhovenuniversityoftechnology",
+      "nameEn": "Eindhoven University of Technology",
+      "proposed": "#c81919",
+      "source": "https://en.wikipedia.org/wiki/Eindhoven_University_of_Technology",
+      "sourceType": "declared-colors",
+      "evidence": "Scarlet",
+      "candidates": [
+        "#c81919"
+      ]
+    },
+    {
+      "id": "nld-erasmusuniversityrotterdam",
+      "nameEn": "Erasmus University Rotterdam",
+      "proposed": "#0c8066",
+      "source": "https://en.wikipedia.org/wiki/Erasmus_University_Rotterdam",
+      "sourceType": "declared-colors",
+      "evidence": "Erasmus Bright Green , Erasmus Green and Erasmus Warm Grey",
+      "candidates": [
+        "#0c8066",
+        "#002328",
+        "#e3dad8"
+      ]
+    },
+    {
+      "id": "nld-leidenuniversity",
+      "nameEn": "Leiden University",
+      "proposed": "#001158",
+      "source": "https://en.wikipedia.org/wiki/Leiden_University",
+      "sourceType": "declared-colors",
+      "evidence": "University blue",
+      "candidates": [
+        "#001158"
+      ]
+    },
+    {
+      "id": "nld-maastrichtuniversity",
+      "nameEn": "Maastricht University",
+      "proposed": "#001c3d",
+      "source": "https://en.wikipedia.org/wiki/Maastricht_University",
+      "sourceType": "declared-colors",
+      "evidence": "Dark blue and white",
+      "candidates": [
+        "#001c3d",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "nld-radbouduniversitynijmegen",
+      "nameEn": "Radboud University",
+      "proposed": "#e3000b",
+      "source": "https://en.wikipedia.org/wiki/Radboud_University_Nijmegen",
+      "sourceType": "declared-colors",
+      "evidence": "Red Impact",
+      "candidates": [
+        "#e3000b"
+      ]
+    },
+    {
+      "id": "nld-universityofamsterdam",
+      "nameEn": "University of Amsterdam",
+      "proposed": "#bc0031",
+      "source": "https://en.wikipedia.org/wiki/University_of_Amsterdam",
+      "sourceType": "declared-colors",
+      "evidence": "Red , Black , White and Grey",
+      "candidates": [
+        "#bc0031",
+        "#1f1d21",
+        "#ffffff",
+        "#808080"
+      ]
+    },
+    {
+      "id": "nld-universityofgroningen",
+      "nameEn": "University of Groningen",
+      "proposed": "#cc0000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Groningen",
+      "sourceType": "declared-colors",
+      "evidence": "UG Red , White & Black",
+      "candidates": [
+        "#cc0000",
+        "#ffffff",
+        "#000000"
+      ]
+    },
+    {
+      "id": "nld-utrechtuniversity",
+      "nameEn": "Utrecht University",
+      "proposed": "#ffcd00",
+      "source": "https://en.wikipedia.org/wiki/Utrecht_University",
+      "sourceType": "declared-colors",
+      "evidence": "Yellow , red , black & white",
+      "candidates": [
+        "#ffcd00",
+        "#c00a35",
+        "#000000",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "nld-vrijeuniversiteitamsterdam",
+      "nameEn": "Vrije Universiteit Amsterdam",
+      "proposed": "#0077b3",
+      "source": "https://en.wikipedia.org/wiki/Vrije_Universiteit_Amsterdam",
+      "sourceType": "declared-colors",
+      "evidence": "VU Blue",
+      "candidates": [
+        "#0077b3"
+      ]
+    },
+    {
+      "id": "nld-wageningenuniversityandresearch",
+      "nameEn": "Wageningen University & Research",
+      "proposed": "#008a00",
+      "source": "https://en.wikipedia.org/wiki/Wageningen_University_%26_Research",
+      "sourceType": "declared-colors",
+      "evidence": "Green , light blue and soil",
+      "candidates": [
+        "#008a00",
+        "#6aade4",
+        "#d0b972"
+      ]
+    },
+    {
+      "id": "nzl-universityofauckland",
+      "nameEn": "University of Auckland",
+      "proposed": "#00457d",
+      "source": "https://en.wikipedia.org/wiki/University_of_Auckland",
+      "sourceType": "declared-colors",
+      "evidence": "Auckland Dark Blue and White",
+      "candidates": [
+        "#00457d",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "nzl-universityofotago",
+      "nameEn": "University of Otago",
+      "proposed": "#00508f",
+      "source": "https://en.wikipedia.org/wiki/University_of_Otago",
+      "sourceType": "declared-colors",
+      "evidence": "Dunedin Blue and Gold",
+      "candidates": [
+        "#00508f",
+        "#f9c013"
+      ]
+    },
+    {
+      "id": "cmu-qatar",
+      "nameEn": "Carnegie Mellon University in Qatar",
+      "source": "https://en.wikipedia.org/wiki/Carnegie_Mellon_University_in_Qatar",
+      "sourceType": "unresolved",
+      "evidence": "Cardinal, Gray, and Tartan Plaid"
+    },
+    {
+      "id": "georgetown-qatar",
+      "nameEn": "Georgetown University in Qatar",
+      "proposed": "#001e4c",
+      "source": "https://en.wikipedia.org/wiki/Georgetown_University_in_Qatar",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and gray",
+      "candidates": [
+        "#001e4c",
+        "#9c918b"
+      ]
+    },
+    {
+      "id": "northwestern-qatar",
+      "nameEn": "Northwestern University in Qatar",
+      "proposed": "#4e2a84",
+      "source": "https://en.wikipedia.org/wiki/Northwestern_University_in_Qatar",
+      "sourceType": "declared-colors",
+      "evidence": "Purple (official) White (unofficial)",
+      "candidates": [
+        "#4e2a84",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "rus-lomonosovmoscowstateuniversity",
+      "nameEn": "Lomonosov Moscow State University",
+      "proposed": "#0b0026",
+      "source": "https://en.wikipedia.org/wiki/Moscow_State_University",
+      "sourceType": "declared-colors",
+      "evidence": "Infobox color swatches",
+      "candidates": [
+        "#0b0026",
+        "#14005c",
+        "#1d00c3"
+      ]
+    },
+    {
+      "id": "sgp-nanyangtechnologicaluniversitysingaporentusingapore",
+      "nameEn": "Nanyang Technological University",
+      "proposed": "#d71440",
+      "source": "https://en.wikipedia.org/wiki/Nanyang_Technological_University",
+      "sourceType": "declared-colors",
+      "evidence": "Red Blue",
+      "candidates": [
+        "#d71440",
+        "#181c62"
+      ]
+    },
+    {
+      "id": "sgp-nationaluniversityofsingaporenus",
+      "nameEn": "National University of Singapore",
+      "proposed": "#ef7c00",
+      "source": "https://en.wikipedia.org/wiki/National_University_of_Singapore",
+      "sourceType": "declared-colors",
+      "evidence": "Safety orange , cerulean",
+      "candidates": [
+        "#ef7c00",
+        "#003d7c"
+      ]
+    },
+    {
+      "id": "tum-asia",
+      "nameEn": "Technical University of Munich Asia",
+      "source": "https://en.wikipedia.org/wiki/TUM_Asia",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "swe-chalmersuniversityoftechnology",
+      "nameEn": "Chalmers University of Technology",
+      "source": "https://en.wikipedia.org/wiki/Chalmers_University_of_Technology",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "swe-karolinskainstitute",
+      "nameEn": "Karolinska Institutet",
+      "proposed": "#870052",
+      "source": "https://en.wikipedia.org/wiki/Karolinska_Institute",
+      "sourceType": "declared-colors",
+      "evidence": "KI Plum",
+      "candidates": [
+        "#870052"
+      ]
+    },
+    {
+      "id": "swe-kthroyalinstituteoftechnology",
+      "nameEn": "KTH Royal Institute of Technology",
+      "proposed": "#004791",
+      "source": "https://en.wikipedia.org/wiki/KTH_Royal_Institute_of_Technology",
+      "sourceType": "declared-colors",
+      "evidence": "Blue",
+      "candidates": [
+        "#004791"
+      ]
+    },
+    {
+      "id": "swe-lunduniversity",
+      "nameEn": "Lund University",
+      "proposed": "#000080",
+      "source": "https://en.wikipedia.org/wiki/Lund_University",
+      "sourceType": "declared-colors",
+      "evidence": "Dark blue and bronze",
+      "candidates": [
+        "#000080",
+        "#9c6114"
+      ]
+    },
+    {
+      "id": "swe-stockholmuniversity",
+      "nameEn": "Stockholm University",
+      "proposed": "#002f5f",
+      "source": "https://en.wikipedia.org/wiki/Stockholm_University",
+      "sourceType": "declared-colors",
+      "evidence": "Stockholm university blue, gold, silver",
+      "candidates": [
+        "#002f5f",
+        "#a78946",
+        "#bdbfc0"
+      ]
+    },
+    {
+      "id": "swe-universityofgothenburg",
+      "nameEn": "University of Gothenburg",
+      "proposed": "#004b89",
+      "source": "https://en.wikipedia.org/wiki/University_of_Gothenburg",
+      "sourceType": "declared-colors",
+      "evidence": "blue, white",
+      "candidates": [
+        "#004b89",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "swe-uppsalauniversity",
+      "nameEn": "Uppsala University",
+      "proposed": "#990000",
+      "source": "https://en.wikipedia.org/wiki/Uppsala_University",
+      "sourceType": "declared-colors",
+      "evidence": "Maroon , white",
+      "candidates": [
+        "#990000",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "chulalongkorn",
+      "nameEn": "Chulalongkorn University",
+      "proposed": "#de6fa1",
+      "source": "https://en.wikipedia.org/wiki/Chulalongkorn_University",
+      "sourceType": "declared-colors",
+      "evidence": "Pink",
+      "candidates": [
+        "#de6fa1"
+      ]
+    },
+    {
+      "id": "usa-arizonastateuniversity",
+      "nameEn": "Arizona State University",
+      "proposed": "#8c1d40",
+      "source": "https://en.wikipedia.org/wiki/Arizona_State_University",
+      "sourceType": "declared-colors",
+      "evidence": "Maroon and gold",
+      "candidates": [
+        "#8c1d40",
+        "#ffc627"
+      ]
+    },
+    {
+      "id": "usa-baylorcollegeofmedicinebcm",
+      "nameEn": "Baylor College of Medicine",
+      "source": "https://en.wikipedia.org/wiki/Baylor_College_of_Medicine",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "usa-bostoncollegebc",
+      "nameEn": "Boston College",
+      "proposed": "#8a100b",
+      "source": "https://en.wikipedia.org/wiki/Boston_College",
+      "sourceType": "declared-colors",
+      "evidence": "Maroon and gold",
+      "candidates": [
+        "#8a100b",
+        "#b29d6c"
+      ]
+    },
+    {
+      "id": "usa-bostonuniversity",
+      "nameEn": "Boston University",
+      "proposed": "#cc0000",
+      "source": "https://en.wikipedia.org/wiki/Boston_University",
+      "sourceType": "declared-colors",
+      "evidence": "Scarlet and white",
+      "candidates": [
+        "#cc0000",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-brownuniversity",
+      "nameEn": "Brown University",
+      "proposed": "#4e3629",
+      "source": "https://en.wikipedia.org/wiki/Brown_University",
+      "sourceType": "declared-colors",
+      "evidence": "Seal brown, cardinal red, and white",
+      "candidates": [
+        "#4e3629",
+        "#c00404",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-californiainstituteoftechnologycaltech",
+      "nameEn": "California Institute of Technology",
+      "proposed": "#ff6c0c",
+      "source": "https://en.wikipedia.org/wiki/California_Institute_of_Technology",
+      "sourceType": "declared-colors",
+      "evidence": "Orange and white",
+      "candidates": [
+        "#ff6c0c",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-carnegiemellonuniversity",
+      "nameEn": "Carnegie Mellon University",
+      "proposed": "#cc002b",
+      "source": "https://en.wikipedia.org/wiki/Carnegie_Mellon_University",
+      "sourceType": "declared-colors",
+      "evidence": "Red, black, steel gray, and iron gray",
+      "candidates": [
+        "#cc002b",
+        "#000000",
+        "#b3b3b3",
+        "#4d4d4d"
+      ]
+    },
+    {
+      "id": "usa-casewesternreserveuniversity",
+      "nameEn": "Case Western Reserve University",
+      "proposed": "#003071",
+      "source": "https://en.wikipedia.org/wiki/Case_Western_Reserve_University",
+      "sourceType": "declared-colors",
+      "evidence": "CWRU Blue, white, and gray",
+      "candidates": [
+        "#003071",
+        "#ffffff",
+        "#626262"
+      ]
+    },
+    {
+      "id": "usa-columbiauniversity",
+      "nameEn": "Columbia University",
+      "proposed": "#b9d9eb",
+      "source": "https://en.wikipedia.org/wiki/Columbia_University",
+      "sourceType": "declared-colors",
+      "evidence": "Columbia blue and white",
+      "candidates": [
+        "#b9d9eb",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-cornelluniversity",
+      "nameEn": "Cornell University",
+      "proposed": "#b31b1b",
+      "source": "https://en.wikipedia.org/wiki/Cornell_University",
+      "sourceType": "declared-colors",
+      "evidence": "Carnelian red and white",
+      "candidates": [
+        "#b31b1b",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-dartmouthcollege",
+      "nameEn": "Dartmouth College",
+      "proposed": "#00693e",
+      "source": "https://en.wikipedia.org/wiki/Dartmouth_College",
+      "sourceType": "declared-colors",
+      "evidence": "Dartmouth green and white",
+      "candidates": [
+        "#00693e",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-dukeuniversity",
+      "nameEn": "Duke University",
+      "proposed": "#012169",
+      "source": "https://en.wikipedia.org/wiki/Duke_University",
+      "sourceType": "declared-colors",
+      "evidence": "Duke blue and white",
+      "candidates": [
+        "#012169",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-emoryuniversity",
+      "nameEn": "Emory University",
+      "proposed": "#012169",
+      "source": "https://en.wikipedia.org/wiki/Emory_University",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and gold",
+      "candidates": [
+        "#012169",
+        "#b58500"
+      ]
+    },
+    {
+      "id": "usa-georgetownuniversity",
+      "nameEn": "Georgetown University",
+      "proposed": "#041e42",
+      "source": "https://en.wikipedia.org/wiki/Georgetown_University",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and gray",
+      "candidates": [
+        "#041e42",
+        "#63666a"
+      ]
+    },
+    {
+      "id": "usa-georgiainstituteoftechnology",
+      "nameEn": "Georgia Institute of Technology",
+      "proposed": "#b39051",
+      "source": "https://en.wikipedia.org/wiki/Georgia_Tech",
+      "sourceType": "declared-colors",
+      "evidence": "White & Gold",
+      "candidates": [
+        "#b39051",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-harvarduniversity",
+      "nameEn": "Harvard University",
+      "proposed": "#a31f36",
+      "source": "https://en.wikipedia.org/wiki/Harvard_University",
+      "sourceType": "declared-colors",
+      "evidence": "Crimson, white, and black",
+      "candidates": [
+        "#a31f36",
+        "#ffffff",
+        "#2c2a29"
+      ]
+    },
+    {
+      "id": "usa-icahnschoolofmedicineatmountsinai",
+      "nameEn": "Icahn School of Medicine at Mount Sinai",
+      "proposed": "#00a8f0",
+      "source": "https://commons.wikimedia.org/wiki/File:MSMC_Icahn.jpg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "usa-indianauniversitybloomington",
+      "nameEn": "Indiana University Bloomington",
+      "proposed": "#990000",
+      "source": "https://en.wikipedia.org/wiki/Indiana_University_Bloomington",
+      "sourceType": "declared-colors",
+      "evidence": "Cream and crimson",
+      "candidates": [
+        "#edebeb",
+        "#990000"
+      ]
+    },
+    {
+      "id": "usa-johnshopkinsuniversity",
+      "nameEn": "Johns Hopkins University",
+      "proposed": "#002d72",
+      "source": "https://en.wikipedia.org/wiki/Johns_Hopkins_University",
+      "sourceType": "declared-colors",
+      "evidence": "Heritage blue and spirit blue",
+      "candidates": [
+        "#002d72",
+        "#68ace5"
+      ]
+    },
+    {
+      "id": "usa-lehighuniversity",
+      "nameEn": "Lehigh University",
+      "proposed": "#663700",
+      "source": "https://en.wikipedia.org/wiki/Lehigh_University",
+      "sourceType": "declared-colors",
+      "evidence": "Brown and white",
+      "candidates": [
+        "#663700",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-massachusettsinstituteoftechnologymit",
+      "nameEn": "Massachusetts Institute of Technology",
+      "proposed": "#a31f34",
+      "source": "https://en.wikipedia.org/wiki/Massachusetts_Institute_of_Technology",
+      "sourceType": "declared-colors",
+      "evidence": "Cardinal red and steel gray",
+      "candidates": [
+        "#a31f34",
+        "#8a8b8c"
+      ]
+    },
+    {
+      "id": "usa-mayocliniccollegeofmedicineandscience",
+      "nameEn": "Mayo Clinic College of Medicine and Science",
+      "source": "https://en.wikipedia.org/wiki/Mayo_Clinic_College_of_Medicine_and_Science",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "usa-michiganstateuniversity",
+      "nameEn": "Michigan State University",
+      "proposed": "#18453b",
+      "source": "https://en.wikipedia.org/wiki/Michigan_State_University",
+      "sourceType": "declared-colors",
+      "evidence": "Green and white",
+      "candidates": [
+        "#18453b",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-newyorkuniversitynyu",
+      "nameEn": "New York University",
+      "proposed": "#57068c",
+      "source": "https://en.wikipedia.org/wiki/New_York_University",
+      "sourceType": "declared-colors",
+      "evidence": "Violet and white",
+      "candidates": [
+        "#57068c",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-northeasternuniversity",
+      "nameEn": "Northeastern University",
+      "proposed": "#c8102e",
+      "source": "https://en.wikipedia.org/wiki/Northeastern_University",
+      "sourceType": "declared-colors",
+      "evidence": "Red and black",
+      "candidates": [
+        "#c8102e",
+        "#000000"
+      ]
+    },
+    {
+      "id": "usa-northwesternuniversity",
+      "nameEn": "Northwestern University",
+      "proposed": "#4e2a84",
+      "source": "https://en.wikipedia.org/wiki/Northwestern_University",
+      "sourceType": "declared-colors",
+      "evidence": "Purple and white",
+      "candidates": [
+        "#4e2a84",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-ohiostateuniversitymaincampus",
+      "nameEn": "Ohio State University",
+      "proposed": "#ba0c2f",
+      "source": "https://en.wikipedia.org/wiki/Ohio_State_University",
+      "sourceType": "declared-colors",
+      "evidence": "Scarlet and gray",
+      "candidates": [
+        "#ba0c2f",
+        "#a7b1b7"
+      ]
+    },
+    {
+      "id": "usa-pennsylvaniastateuniversity",
+      "nameEn": "Pennsylvania State University",
+      "proposed": "#001e44",
+      "source": "https://en.wikipedia.org/wiki/Pennsylvania_State_University",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and white",
+      "candidates": [
+        "#001e44",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-princetonuniversity",
+      "nameEn": "Princeton University",
+      "proposed": "#ff6000",
+      "source": "https://en.wikipedia.org/wiki/Princeton_University",
+      "sourceType": "declared-colors",
+      "evidence": "Black and orange",
+      "candidates": [
+        "#000000",
+        "#ff6000"
+      ]
+    },
+    {
+      "id": "usa-purdueuniversity",
+      "nameEn": "Purdue University",
+      "proposed": "#cfb991",
+      "source": "https://en.wikipedia.org/wiki/Purdue_University",
+      "sourceType": "declared-colors",
+      "evidence": "Old gold and black",
+      "candidates": [
+        "#cfb991",
+        "#000000"
+      ]
+    },
+    {
+      "id": "usa-riceuniversity",
+      "nameEn": "Rice University",
+      "proposed": "#183078",
+      "source": "https://commons.wikimedia.org/wiki/File:Rice_University_Logo.png",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "usa-rockefelleruniversity",
+      "nameEn": "The Rockefeller University",
+      "source": "https://en.wikipedia.org/wiki/Rockefeller_University",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "usa-rutgersthestateuniversityofnewjerseynewbrunswick",
+      "nameEn": "Rutgers University–New Brunswick",
+      "proposed": "#cc0033",
+      "source": "https://en.wikipedia.org/wiki/Rutgers_University%E2%80%93New_Brunswick",
+      "sourceType": "declared-colors",
+      "evidence": "Scarlet",
+      "candidates": [
+        "#cc0033"
+      ]
+    },
+    {
+      "id": "usa-stanforduniversity",
+      "nameEn": "Stanford University",
+      "proposed": "#8c1515",
+      "source": "https://en.wikipedia.org/wiki/Stanford_University",
+      "sourceType": "declared-colors",
+      "evidence": "Cardinal Red White",
+      "candidates": [
+        "#8c1515",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-stonybrookuniversity",
+      "nameEn": "Stony Brook University",
+      "proposed": "#990000",
+      "source": "https://en.wikipedia.org/wiki/Stony_Brook_University",
+      "sourceType": "declared-colors",
+      "evidence": "Red and black",
+      "candidates": [
+        "#990000",
+        "#000000"
+      ]
+    },
+    {
+      "id": "usa-texasaandmuniversity",
+      "nameEn": "Texas A&M University",
+      "proposed": "#500000",
+      "source": "https://en.wikipedia.org/wiki/Texas_A%26M_University",
+      "sourceType": "declared-colors",
+      "evidence": "Maroon and white",
+      "candidates": [
+        "#500000",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-universityoftexasmdandersoncancercenter",
+      "nameEn": "The University of Texas MD Anderson Cancer Center",
+      "source": "https://en.wikipedia.org/wiki/MD_Anderson_Cancer_Center",
+      "sourceType": "unresolved",
+      "evidence": ""
+    },
+    {
+      "id": "usa-tuftsuniversity",
+      "nameEn": "Tufts University",
+      "proposed": "#3e8ede",
+      "source": "https://en.wikipedia.org/wiki/Tufts_University",
+      "sourceType": "declared-colors",
+      "evidence": "Tufts Blue Brown",
+      "candidates": [
+        "#3e8ede",
+        "#512c1d"
+      ]
+    },
+    {
+      "id": "usa-universityofalabamaatbirmingham",
+      "nameEn": "University of Alabama at Birmingham",
+      "proposed": "#1a5632",
+      "source": "https://en.wikipedia.org/wiki/University_of_Alabama_at_Birmingham",
+      "sourceType": "declared-colors",
+      "evidence": "Green, gold, and white",
+      "candidates": [
+        "#1a5632",
+        "#fdb913",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-universityofarizona",
+      "nameEn": "University of Arizona",
+      "proposed": "#ab0520",
+      "source": "https://en.wikipedia.org/wiki/University_of_Arizona",
+      "sourceType": "declared-colors",
+      "evidence": "Cardinal and navy",
+      "candidates": [
+        "#ab0520",
+        "#0c234b"
+      ]
+    },
+    {
+      "id": "usa-universityofcaliforniaberkeleyucb",
+      "nameEn": "University of California, Berkeley",
+      "proposed": "#002676",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_Berkeley",
+      "sourceType": "declared-colors",
+      "evidence": "Berkeley Blue California Gold",
+      "candidates": [
+        "#002676",
+        "#fdb515"
+      ]
+    },
+    {
+      "id": "usa-universityofcaliforniadavis",
+      "nameEn": "University of California, Davis",
+      "proposed": "#002851",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_Davis",
+      "sourceType": "declared-colors",
+      "evidence": "Aggie blue and gold",
+      "candidates": [
+        "#002851",
+        "#ffbf00"
+      ]
+    },
+    {
+      "id": "usa-universityofcaliforniairvine",
+      "nameEn": "University of California, Irvine",
+      "proposed": "#255799",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_Irvine",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and gold",
+      "candidates": [
+        "#255799",
+        "#fecc07"
+      ]
+    },
+    {
+      "id": "usa-universityofcalifornialosangelesucla",
+      "nameEn": "University of California, Los Angeles",
+      "proposed": "#2774ae",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_Los_Angeles",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and gold",
+      "candidates": [
+        "#2774ae",
+        "#ffd100"
+      ]
+    },
+    {
+      "id": "usa-universityofcaliforniasandiegoucsd",
+      "nameEn": "University of California, San Diego",
+      "proposed": "#182b49",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_San_Diego",
+      "sourceType": "declared-colors",
+      "evidence": "UC San Diego Navy, Blue, Yellow, and Gold",
+      "candidates": [
+        "#182b49",
+        "#00629b",
+        "#ffcd00",
+        "#c69214"
+      ]
+    },
+    {
+      "id": "usa-universityofcaliforniasanfrancisco",
+      "nameEn": "University of California, San Francisco",
+      "proposed": "#18a3ac",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_San_Francisco",
+      "sourceType": "declared-colors",
+      "evidence": "UCSF Teal Navy Blue",
+      "candidates": [
+        "#18a3ac",
+        "#052049"
+      ]
+    },
+    {
+      "id": "usa-universityofcaliforniasantabarbaraucsb",
+      "nameEn": "University of California, Santa Barbara",
+      "proposed": "#003660",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_Santa_Barbara",
+      "sourceType": "declared-colors",
+      "evidence": "Navy and gold",
+      "candidates": [
+        "#003660",
+        "#febc11"
+      ]
+    },
+    {
+      "id": "usa-universityofcaliforniasantacruz",
+      "nameEn": "University of California, Santa Cruz",
+      "proposed": "#003c6c",
+      "source": "https://en.wikipedia.org/wiki/University_of_California%2C_Santa_Cruz",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and gold",
+      "candidates": [
+        "#003c6c",
+        "#fdc700"
+      ]
+    },
+    {
+      "id": "usa-universityofchicago",
+      "nameEn": "University of Chicago",
+      "proposed": "#800000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Chicago",
+      "sourceType": "declared-colors",
+      "evidence": "Maroon",
+      "candidates": [
+        "#800000"
+      ]
+    },
+    {
+      "id": "usa-universityofcoloradoanschutzmedicalcampus",
+      "nameEn": "University of Colorado Anschutz Medical Campus",
+      "proposed": "#cfb87c",
+      "source": "https://en.wikipedia.org/wiki/University_of_Colorado_Anschutz",
+      "sourceType": "declared-colors",
+      "evidence": "Silver, black, and gold",
+      "candidates": [
+        "#a2a4a3",
+        "#000000",
+        "#cfb87c"
+      ]
+    },
+    {
+      "id": "usa-universityofcoloradoboulder",
+      "nameEn": "University of Colorado Boulder",
+      "proposed": "#cfb87c",
+      "source": "https://en.wikipedia.org/wiki/University_of_Colorado_Boulder",
+      "sourceType": "declared-colors",
+      "evidence": "Silver, black, and gold",
+      "candidates": [
+        "#a2a4a3",
+        "#000000",
+        "#cfb87c"
+      ]
+    },
+    {
+      "id": "usa-universityofflorida",
+      "nameEn": "University of Florida",
+      "proposed": "#fa4616",
+      "source": "https://en.wikipedia.org/wiki/University_of_Florida",
+      "sourceType": "declared-colors",
+      "evidence": "Orange and blue",
+      "candidates": [
+        "#fa4616",
+        "#0021a5"
+      ]
+    },
+    {
+      "id": "usa-universityofillinoisurbanachampaign",
+      "nameEn": "University of Illinois Urbana-Champaign",
+      "proposed": "#ff5f05",
+      "source": "https://en.wikipedia.org/wiki/University_of_Illinois_Urbana-Champaign",
+      "sourceType": "declared-colors",
+      "evidence": "Orange and blue",
+      "candidates": [
+        "#ff5f05",
+        "#13294b"
+      ]
+    },
+    {
+      "id": "usa-universityofmarylandcollegepark",
+      "nameEn": "University of Maryland, College Park",
+      "proposed": "#ce1126",
+      "source": "https://en.wikipedia.org/wiki/University_of_Maryland%2C_College_Park",
+      "sourceType": "declared-colors",
+      "evidence": "Red, gold, white, and black",
+      "candidates": [
+        "#ce1126",
+        "#000000",
+        "#ffffff",
+        "#fcd116"
+      ]
+    },
+    {
+      "id": "usa-universityofmassachusetts",
+      "nameEn": "University of Massachusetts",
+      "proposed": "#004878",
+      "source": "https://commons.wikimedia.org/wiki/File:UMassHorizColorWeb.png",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "usa-universityofmassachusettsamherst",
+      "nameEn": "University of Massachusetts Amherst",
+      "proposed": "#881c1c",
+      "source": "https://en.wikipedia.org/wiki/University_of_Massachusetts_Amherst",
+      "sourceType": "declared-colors",
+      "evidence": "Maroon and white",
+      "candidates": [
+        "#881c1c",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-universityofmichiganannarbor",
+      "nameEn": "University of Michigan",
+      "proposed": "#ffcb05",
+      "source": "https://en.wikipedia.org/wiki/University_of_Michigan",
+      "sourceType": "declared-colors",
+      "evidence": "Maize and blue",
+      "candidates": [
+        "#ffcb05",
+        "#00274c"
+      ]
+    },
+    {
+      "id": "usa-universityofminnesota",
+      "nameEn": "University of Minnesota",
+      "proposed": "#7a0019",
+      "source": "https://en.wikipedia.org/wiki/University_of_Minnesota",
+      "sourceType": "declared-colors",
+      "evidence": "Maroon and gold",
+      "candidates": [
+        "#7a0019",
+        "#ffcc33"
+      ]
+    },
+    {
+      "id": "usa-universityofnorthcarolinaatchapelhill",
+      "nameEn": "University of North Carolina at Chapel Hill",
+      "proposed": "#4b9cd3",
+      "source": "https://en.wikipedia.org/wiki/University_of_North_Carolina_at_Chapel_Hill",
+      "sourceType": "declared-colors",
+      "evidence": "Carolina blue and white",
+      "candidates": [
+        "#4b9cd3",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-universityofnotredame",
+      "nameEn": "University of Notre Dame",
+      "proposed": "#0c2340",
+      "source": "https://en.wikipedia.org/wiki/University_of_Notre_Dame",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and gold",
+      "candidates": [
+        "#0c2340",
+        "#ae9142"
+      ]
+    },
+    {
+      "id": "usa-universityofpennsylvania",
+      "nameEn": "University of Pennsylvania",
+      "proposed": "#990000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Pennsylvania",
+      "sourceType": "declared-colors",
+      "evidence": "Red and blue",
+      "candidates": [
+        "#990000",
+        "#011f5b"
+      ]
+    },
+    {
+      "id": "usa-universityofpittsburghpittsburghcampus",
+      "nameEn": "University of Pittsburgh",
+      "proposed": "#003594",
+      "source": "https://en.wikipedia.org/wiki/University_of_Pittsburgh",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and gold",
+      "candidates": [
+        "#003594",
+        "#ffb81c"
+      ]
+    },
+    {
+      "id": "usa-universityofrochester",
+      "nameEn": "University of Rochester",
+      "proposed": "#001e5f",
+      "source": "https://en.wikipedia.org/wiki/University_of_Rochester",
+      "sourceType": "declared-colors",
+      "evidence": "URochester Navy and Dandelion Yellow",
+      "candidates": [
+        "#001e5f",
+        "#ffd82b"
+      ]
+    },
+    {
+      "id": "usa-universityofsoutherncalifornia",
+      "nameEn": "University of Southern California",
+      "proposed": "#990000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Southern_California",
+      "sourceType": "declared-colors",
+      "evidence": "Cardinal and gold",
+      "candidates": [
+        "#990000",
+        "#ffcc00"
+      ]
+    },
+    {
+      "id": "usa-universityoftexasataustin",
+      "nameEn": "University of Texas at Austin",
+      "proposed": "#bf5700",
+      "source": "https://en.wikipedia.org/wiki/University_of_Texas_at_Austin",
+      "sourceType": "declared-colors",
+      "evidence": "Burnt orange and white",
+      "candidates": [
+        "#bf5700",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-universityoftexassouthwesternmedicalcenter",
+      "nameEn": "University of Texas Southwestern Medical Center",
+      "proposed": "#0060a8",
+      "source": "https://commons.wikimedia.org/wiki/File:UT_Southwestern_Medical_Center_logo.svg",
+      "sourceType": "reviewed-mark",
+      "evidence": "Exact previously reviewed institution mark; representative accent still requires checking against the institution colors."
+    },
+    {
+      "id": "usa-universityofutah",
+      "nameEn": "University of Utah",
+      "proposed": "#cc0000",
+      "source": "https://en.wikipedia.org/wiki/University_of_Utah",
+      "sourceType": "declared-colors",
+      "evidence": "Red and white",
+      "candidates": [
+        "#cc0000",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-universityofvirginiamaincampus",
+      "nameEn": "University of Virginia",
+      "proposed": "#e57200",
+      "source": "https://en.wikipedia.org/wiki/University_of_Virginia",
+      "sourceType": "declared-colors",
+      "evidence": "Orange and blue",
+      "candidates": [
+        "#e57200",
+        "#232d4b"
+      ]
+    },
+    {
+      "id": "usa-universityofwashington",
+      "nameEn": "University of Washington",
+      "proposed": "#4b2e83",
+      "source": "https://en.wikipedia.org/wiki/University_of_Washington",
+      "sourceType": "declared-colors",
+      "evidence": "Purple and gold",
+      "candidates": [
+        "#4b2e83",
+        "#b7a57a"
+      ]
+    },
+    {
+      "id": "usa-universityofwisconsinmadison",
+      "nameEn": "University of Wisconsin–Madison",
+      "proposed": "#c5050c",
+      "source": "https://en.wikipedia.org/wiki/University_of_Wisconsin%E2%80%93Madison",
+      "sourceType": "declared-colors",
+      "evidence": "Cardinal and white",
+      "candidates": [
+        "#c5050c",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-vanderbiltuniversity",
+      "nameEn": "Vanderbilt University",
+      "proposed": "#cfae70",
+      "source": "https://en.wikipedia.org/wiki/Vanderbilt_University",
+      "sourceType": "declared-colors",
+      "evidence": "Black and gold",
+      "candidates": [
+        "#000000",
+        "#cfae70"
+      ]
+    },
+    {
+      "id": "usa-villanovauniversity",
+      "nameEn": "Villanova University",
+      "proposed": "#002664",
+      "source": "https://en.wikipedia.org/wiki/Villanova_University",
+      "sourceType": "declared-colors",
+      "evidence": "Blue and white",
+      "candidates": [
+        "#002664",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": "usa-wakeforestuniversitywfu",
+      "nameEn": "Wake Forest University",
+      "proposed": "#9e7e38",
+      "source": "https://en.wikipedia.org/wiki/Wake_Forest_University",
+      "sourceType": "declared-colors",
+      "evidence": "Old gold and black",
+      "candidates": [
+        "#9e7e38",
+        "#000000"
+      ]
+    },
+    {
+      "id": "usa-washingtonuniversityinstlouis",
+      "nameEn": "Washington University in St. Louis",
+      "proposed": "#ba0c2f",
+      "source": "https://en.wikipedia.org/wiki/Washington_University_in_St._Louis",
+      "sourceType": "declared-colors",
+      "evidence": "Red and green",
+      "candidates": [
+        "#ba0c2f",
+        "#215732"
+      ]
+    },
+    {
+      "id": "usa-yaleuniversity",
+      "nameEn": "Yale University",
+      "proposed": "#00356b",
+      "source": "https://en.wikipedia.org/wiki/Yale_University",
+      "sourceType": "declared-colors",
+      "evidence": "Yale blue",
+      "candidates": [
+        "#00356b"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,967 @@
+{
+  "collectedAt": "2026-11-03T05:38:21.886Z",
+  "policy": "Candidates only. Confirm institution/campus identity, current mark, license, attribution and visual quality before adopting. Do not replace a campus with its parent by inference.",
+  "rows": [
+    {
+      "id": "are-khalifauniversity",
+      "nameEn": "Khalifa University",
+      "source": "https://en.wikipedia.org/wiki/Khalifa_University",
+      "files": []
+    },
+    {
+      "id": "nyu-abudhabi",
+      "nameEn": "New York University Abu Dhabi",
+      "source": "https://en.wikipedia.org/wiki/New_York_University_Abu_Dhabi",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "NYU Abu Dhabi logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "birmingham-dubai",
+      "nameEn": "University of Birmingham Dubai",
+      "files": []
+    },
+    {
+      "id": "aus-adelaideuniversity",
+      "nameEn": "Adelaide University",
+      "source": "https://en.wikipedia.org/wiki/Adelaide_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Adelaide University Common Seal.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Adelaide University Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "aus-queenslanduniversityoftechnologyqut",
+      "nameEn": "Queensland University of Technology",
+      "source": "https://en.wikipedia.org/wiki/Queensland_University_of_Technology",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Queensland University of Technology logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "aus-swinburneuniversityoftechnology",
+      "nameEn": "Swinburne University of Technology",
+      "source": "https://en.wikipedia.org/wiki/Swinburne_University_of_Technology",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Swinburne University of Technology Coat of Arms.png"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Logo of Swinburne University of Technology.svg"
+        }
+      ]
+    },
+    {
+      "id": "aus-universityofnewsouthwalesunswsydney",
+      "nameEn": "University of New South Wales",
+      "source": "https://en.wikipedia.org/wiki/University_of_New_South_Wales",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "University of New South Wales Crest Variant 2022.png"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "University of New South Wales Logo.png"
+        }
+      ]
+    },
+    {
+      "id": "aus-universityofqueensland",
+      "nameEn": "University of Queensland",
+      "source": "https://en.wikipedia.org/wiki/University_of_Queensland",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "UQlogo.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Logo of the University of Queensland.svg"
+        }
+      ]
+    },
+    {
+      "id": "aus-universityofsydney",
+      "nameEn": "University of Sydney",
+      "source": "https://en.wikipedia.org/wiki/University_of_Sydney",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Sydney coat of arms.png"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "The University of Sydney Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "aus-universityoftechnologysydneyuts",
+      "nameEn": "University of Technology Sydney",
+      "source": "https://en.wikipedia.org/wiki/University_of_Technology_Sydney",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Technology Sydney emblem.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Logo of the University of Technology Sydney.svg"
+        }
+      ]
+    },
+    {
+      "id": "aus-universityofwesternaustralia",
+      "nameEn": "University of Western Australia",
+      "source": "https://en.wikipedia.org/wiki/University_of_Western_Australia",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "UWA crest.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "The University of Western Australia logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "aus-universityofwollongong",
+      "nameEn": "University of Wollongong",
+      "source": "https://en.wikipedia.org/wiki/University_of_Wollongong",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Shield of the University of Wollongong.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Wollongong Logo.png"
+        }
+      ]
+    },
+    {
+      "id": "can-mcmasteruniversity",
+      "nameEn": "McMaster University",
+      "source": "https://en.wikipedia.org/wiki/McMaster_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "McMaster University logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "can-universityofalberta",
+      "nameEn": "University of Alberta",
+      "source": "https://en.wikipedia.org/wiki/University_of_Alberta",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Alberta Coat of Arms.png"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Alberta Logo (2021).svg"
+        }
+      ]
+    },
+    {
+      "id": "can-universityoftoronto",
+      "nameEn": "University of Toronto",
+      "source": "https://en.wikipedia.org/wiki/University_of_Toronto",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "UofT logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "bn-bu",
+      "nameEn": "Beijing Normal-Hong Kong Baptist University",
+      "source": "https://en.wikipedia.org/wiki/Beijing_Normal%E2%80%93Hong_Kong_Baptist_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Beijing Normal-Hong Kong Baptist University Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "cityu-dongguan",
+      "nameEn": "City University of Hong Kong (Dongguan)",
+      "files": []
+    },
+    {
+      "id": "duke-kunshan",
+      "nameEn": "Duke Kunshan University",
+      "source": "https://en.wikipedia.org/wiki/Duke_Kunshan_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Duke Kunshan University Logo.png"
+        }
+      ]
+    },
+    {
+      "id": "gtiit",
+      "nameEn": "Guangdong Technion-Israel Institute of Technology",
+      "source": "https://en.wikipedia.org/wiki/Guangdong_Technion_%E2%80%93_Israel_Institute_of_Technology",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Guangdong Technion.png"
+        }
+      ]
+    },
+    {
+      "id": "nyu-shanghai",
+      "nameEn": "New York University Shanghai",
+      "source": "https://en.wikipedia.org/wiki/New_York_University_Shanghai",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "NYU Shanghai logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "smbu",
+      "nameEn": "Shenzhen MSU-BIT University",
+      "source": "https://en.wikipedia.org/wiki/Shenzhen_MSU%E2%80%93BIT_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Shenzhen MSU–BIT University logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "cuhk-shenzhen",
+      "nameEn": "The Chinese University of Hong Kong, Shenzhen",
+      "source": "https://en.wikipedia.org/wiki/Chinese_University_of_Hong_Kong%2C_Shenzhen",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Emblem of CU.png"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "CUHKSZ Logo.png"
+        }
+      ]
+    },
+    {
+      "id": "hkust-guangzhou",
+      "nameEn": "The Hong Kong University of Science and Technology (Guangzhou)",
+      "source": "https://en.wikipedia.org/wiki/Hong_Kong_University_of_Science_and_Technology_(Guangzhou)",
+      "files": []
+    },
+    {
+      "id": "nottingham-ningbo",
+      "nameEn": "University of Nottingham Ningbo China",
+      "source": "https://en.wikipedia.org/wiki/University_of_Nottingham_Ningbo_China",
+      "files": []
+    },
+    {
+      "id": "wenzhou-kean",
+      "nameEn": "Wenzhou-Kean University",
+      "source": "https://en.wikipedia.org/wiki/Wenzhou%E2%80%93Kean_University",
+      "files": []
+    },
+    {
+      "id": "xjtlu",
+      "nameEn": "Xi'an Jiaotong-Liverpool University",
+      "source": "https://en.wikipedia.org/wiki/Xi'an_Jiaotong%E2%80%93Liverpool_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Xi'an Jiaotong-Liverpool University logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "deu-universityoftubingen",
+      "nameEn": "University of Tübingen",
+      "source": "https://en.wikipedia.org/wiki/University_of_T%C3%BCbingen",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Tübingen logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "dnk-aarhusuniversity",
+      "nameEn": "Aarhus University",
+      "source": "https://en.wikipedia.org/wiki/Aarhus_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Aarhus University seal.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Aarhus University logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "fra-universityofmontpellier",
+      "nameEn": "University of Montpellier",
+      "files": []
+    },
+    {
+      "id": "gbr-londonschoolofhygieneandtropicalmedicinelshtm",
+      "nameEn": "London School of Hygiene and Tropical Medicine",
+      "source": "https://en.wikipedia.org/wiki/London_School_of_Hygiene_and_Tropical_Medicine",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "London School of Hygiene and Tropical Medicine logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofedinburgh",
+      "nameEn": "University of Edinburgh",
+      "source": "https://en.wikipedia.org/wiki/University_of_Edinburgh",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Edinburgh Corporate Logo Colour.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-ucl",
+      "nameEn": "University College London",
+      "source": "https://en.wikipedia.org/wiki/University_College_London",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "UCL Logo, plain background.svg"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofexeter",
+      "nameEn": "University of Exeter",
+      "source": "https://en.wikipedia.org/wiki/University_of_Exeter",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Exeter arms.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Exeter logo 2022.png"
+        }
+      ]
+    },
+    {
+      "id": "gbr-universityofliverpool",
+      "nameEn": "University of Liverpool",
+      "source": "https://en.wikipedia.org/wiki/University_of_Liverpool",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Arms of the University of Liverpool.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Liverpool logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "hkg-cityuniversityofhongkongcityuhk",
+      "nameEn": "City University of Hong Kong",
+      "source": "https://en.wikipedia.org/wiki/City_University_of_Hong_Kong",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "CityU logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "hkbu",
+      "nameEn": "Hong Kong Baptist University",
+      "source": "https://en.wikipedia.org/wiki/Hong_Kong_Baptist_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Hong Kong Baptist University logo.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Hkbu logo2.svg"
+        }
+      ]
+    },
+    {
+      "id": "hkg-chineseuniversityofhongkongcuhk",
+      "nameEn": "The Chinese University of Hong Kong",
+      "source": "https://en.wikipedia.org/wiki/Chinese_University_of_Hong_Kong",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Emblem of CU.png"
+        }
+      ]
+    },
+    {
+      "id": "hkg-hongkongpolytechnicuniversity",
+      "nameEn": "Hong Kong Polytechnic University",
+      "source": "https://en.wikipedia.org/wiki/Hong_Kong_Polytechnic_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Hong Kong Polytechnic University logo.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "PolyU Logo with wordmark.svg"
+        }
+      ]
+    },
+    {
+      "id": "hkg-hongkonguniversityofscienceandtechnology",
+      "nameEn": "Hong Kong University of Science and Technology",
+      "source": "https://en.wikipedia.org/wiki/Hong_Kong_University_of_Science_and_Technology",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Hong Kong University of Science and Technology symbol.svg"
+        }
+      ]
+    },
+    {
+      "id": "hkg-universityofhongkong",
+      "nameEn": "University of Hong Kong",
+      "source": "https://en.wikipedia.org/wiki/University_of_Hong_Kong",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Hong Kong coat of arms.png"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Hong Kong Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "ita-almamaterstudiorumuniversitadibologna",
+      "nameEn": "University of Bologna",
+      "source": "https://en.wikipedia.org/wiki/University_of_Bologna",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Seal of the University of Bologna.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "University of bologna wordmark svg.svg"
+        }
+      ]
+    },
+    {
+      "id": "ita-universityofmilanunimi",
+      "nameEn": "University of Milan",
+      "source": "https://en.wikipedia.org/wiki/University_of_Milan",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Milan logo.png"
+        }
+      ]
+    },
+    {
+      "id": "ita-universityofpadua",
+      "nameEn": "University of Padua",
+      "source": "https://en.wikipedia.org/wiki/University_of_Padua",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Padua seal.svg"
+        }
+      ]
+    },
+    {
+      "id": "jpn-tohokuuniversity",
+      "nameEn": "Tohoku University",
+      "source": "https://en.wikipedia.org/wiki/Tohoku_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Tohoku University logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "kor-hanyanguniversity",
+      "nameEn": "Hanyang University",
+      "source": "https://en.wikipedia.org/wiki/Hanyang_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Hanyang University KORENG logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "must",
+      "nameEn": "Macau University of Science and Technology",
+      "source": "https://en.wikipedia.org/wiki/Macau_University_of_Science_and_Technology",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Emblem motto name MUST logo.png"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "MUST logo.png"
+        }
+      ]
+    },
+    {
+      "id": "monash-malaysia",
+      "nameEn": "Monash University Malaysia",
+      "source": "https://en.wikipedia.org/wiki/Monash_University_Malaysia",
+      "files": []
+    },
+    {
+      "id": "mys-universitikebangsaanmalaysiaukm",
+      "nameEn": "National University of Malaysia",
+      "source": "https://en.wikipedia.org/wiki/National_University_of_Malaysia",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Coat of Arms of Universiti Kebangsaan Malaysia.png"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Universiti Kebangsaan Malaysia Full Logo.png"
+        }
+      ]
+    },
+    {
+      "id": "mys-universitimalayaum",
+      "nameEn": "Universiti Malaya",
+      "source": "https://en.wikipedia.org/wiki/University_of_Malaya",
+      "files": []
+    },
+    {
+      "id": "mys-universitiputramalaysiaupm",
+      "nameEn": "University of Putra Malaysia",
+      "source": "https://en.wikipedia.org/wiki/University_of_Putra_Malaysia",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Coat of Arms of Universiti Putra Malaysia.png"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Universiti Putra Malaysia Full Logo.png"
+        }
+      ]
+    },
+    {
+      "id": "mys-universitisainsmalaysiausm",
+      "nameEn": "Universiti Sains Malaysia",
+      "source": "https://en.wikipedia.org/wiki/Universiti_Sains_Malaysia",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "USM Crest.svg"
+        }
+      ]
+    },
+    {
+      "id": "mys-universititeknologimalaysiautm",
+      "nameEn": "University of Technology Malaysia",
+      "source": "https://en.wikipedia.org/wiki/University_of_Technology_Malaysia",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "UTM-LOGO.png"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "UTM-LOGO-FULL.png"
+        }
+      ]
+    },
+    {
+      "id": "nottingham-malaysia",
+      "nameEn": "University of Nottingham Malaysia",
+      "source": "https://en.wikipedia.org/wiki/University_of_Nottingham_Malaysia",
+      "files": []
+    },
+    {
+      "id": "southampton-malaysia",
+      "nameEn": "University of Southampton Malaysia",
+      "files": []
+    },
+    {
+      "id": "xiamen-malaysia",
+      "nameEn": "Xiamen University Malaysia",
+      "source": "https://en.wikipedia.org/wiki/Xiamen_University_Malaysia",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Xiamen University logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "nld-erasmusuniversityrotterdam",
+      "nameEn": "Erasmus University Rotterdam",
+      "source": "https://en.wikipedia.org/wiki/Erasmus_University_Rotterdam",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Erasmus University Rotterdam Stacked logo (Colour).png"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Logo Erasmus Universiteit Rotterdam.svg"
+        }
+      ]
+    },
+    {
+      "id": "nld-wageningenuniversityandresearch",
+      "nameEn": "Wageningen University & Research",
+      "source": "https://en.wikipedia.org/wiki/Wageningen_University_%26_Research",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Wageningen University and Research logo.png"
+        }
+      ]
+    },
+    {
+      "id": "nzl-universityofauckland",
+      "nameEn": "University of Auckland",
+      "source": "https://en.wikipedia.org/wiki/University_of_Auckland",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Auckland Coat of Arms.png"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Auckland logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "nzl-universityofotago",
+      "nameEn": "University of Otago",
+      "source": "https://en.wikipedia.org/wiki/University_of_Otago",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Arms of the University of Otago.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Otago logo 2024.svg"
+        }
+      ]
+    },
+    {
+      "id": "cmu-qatar",
+      "nameEn": "Carnegie Mellon University in Qatar",
+      "source": "https://en.wikipedia.org/wiki/Carnegie_Mellon_University_in_Qatar",
+      "files": []
+    },
+    {
+      "id": "georgetown-qatar",
+      "nameEn": "Georgetown University in Qatar",
+      "source": "https://en.wikipedia.org/wiki/Georgetown_University_in_Qatar",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Logo of Georgetown University in Qatar.svg"
+        }
+      ]
+    },
+    {
+      "id": "rus-lomonosovmoscowstateuniversity",
+      "nameEn": "Lomonosov Moscow State University",
+      "source": "https://en.wikipedia.org/wiki/Moscow_State_University",
+      "files": []
+    },
+    {
+      "id": "sgp-nanyangtechnologicaluniversitysingaporentusingapore",
+      "nameEn": "Nanyang Technological University",
+      "source": "https://en.wikipedia.org/wiki/Nanyang_Technological_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Nanyang Technological University coat of arms vector.svg"
+        }
+      ]
+    },
+    {
+      "id": "sgp-nationaluniversityofsingaporenus",
+      "nameEn": "National University of Singapore",
+      "source": "https://en.wikipedia.org/wiki/National_University_of_Singapore",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "NUS coat of arms.svg"
+        }
+      ]
+    },
+    {
+      "id": "tum-asia",
+      "nameEn": "Technical University of Munich Asia",
+      "source": "https://en.wikipedia.org/wiki/TUM_Asia",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "TUM Asia Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "swe-chalmersuniversityoftechnology",
+      "nameEn": "Chalmers University of Technology",
+      "source": "https://en.wikipedia.org/wiki/Chalmers_University_of_Technology",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Formal Seal of Chalmers tekniska högskola, Göteborg, Västra Götalands län, Sverige.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Chalmers wordmark.svg"
+        }
+      ]
+    },
+    {
+      "id": "swe-karolinskainstitute",
+      "nameEn": "Karolinska Institutet",
+      "source": "https://en.wikipedia.org/wiki/Karolinska_Institute",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Karolinska Institutet seal.svg"
+        }
+      ]
+    },
+    {
+      "id": "swe-kthroyalinstituteoftechnology",
+      "nameEn": "KTH Royal Institute of Technology",
+      "source": "https://en.wikipedia.org/wiki/KTH_Royal_Institute_of_Technology",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "KTH Royal Institute of Technology logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "swe-stockholmuniversity",
+      "nameEn": "Stockholm University",
+      "source": "https://en.wikipedia.org/wiki/Stockholm_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Stockholms Universitet logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "swe-universityofgothenburg",
+      "nameEn": "University of Gothenburg",
+      "source": "https://en.wikipedia.org/wiki/University_of_Gothenburg",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Goteborgs universitet seal.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-baylorcollegeofmedicinebcm",
+      "nameEn": "Baylor College of Medicine",
+      "source": "https://en.wikipedia.org/wiki/Baylor_College_of_Medicine",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Baylor College of Medicine Logo.png"
+        }
+      ]
+    },
+    {
+      "id": "usa-emoryuniversity",
+      "nameEn": "Emory University",
+      "source": "https://en.wikipedia.org/wiki/Emory_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Emory University Seal.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Emory U Logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-mayocliniccollegeofmedicineandscience",
+      "nameEn": "Mayo Clinic College of Medicine and Science",
+      "source": "https://en.wikipedia.org/wiki/Mayo_Clinic_College_of_Medicine_and_Science",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Mayo Clinic College logo.png"
+        }
+      ]
+    },
+    {
+      "id": "usa-purdueuniversity",
+      "nameEn": "Purdue University",
+      "source": "https://en.wikipedia.org/wiki/Purdue_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Purdue University seal.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Purdue University system logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-rockefelleruniversity",
+      "nameEn": "The Rockefeller University",
+      "source": "https://en.wikipedia.org/wiki/Rockefeller_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Rockefeller University seal.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Rockefeller University logo.png"
+        }
+      ]
+    },
+    {
+      "id": "usa-rutgersthestateuniversityofnewjerseynewbrunswick",
+      "nameEn": "Rutgers University–New Brunswick",
+      "source": "https://en.wikipedia.org/wiki/Rutgers_University%E2%80%93New_Brunswick",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Rutgers University seal.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityoftexasmdandersoncancercenter",
+      "nameEn": "The University of Texas MD Anderson Cancer Center",
+      "source": "https://en.wikipedia.org/wiki/MD_Anderson_Cancer_Center",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "MD Anderson Cancer Center logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofcoloradoanschutzmedicalcampus",
+      "nameEn": "University of Colorado Anschutz Medical Campus",
+      "source": "https://en.wikipedia.org/wiki/University_of_Colorado_Anschutz",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Seal of the University of Colorado.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofnorthcarolinaatchapelhill",
+      "nameEn": "University of North Carolina at Chapel Hill",
+      "source": "https://en.wikipedia.org/wiki/University_of_North_Carolina_at_Chapel_Hill",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "University of North Carolina at Chapel Hill seal.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "University of North Carolina at Chapel Hill logo, 2025.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-universityofnotredame",
+      "nameEn": "University of Notre Dame",
+      "source": "https://en.wikipedia.org/wiki/University_of_Notre_Dame",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Notre Dame seal (2).svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "University of Notre Dame logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-villanovauniversity",
+      "nameEn": "Villanova University",
+      "source": "https://en.wikipedia.org/wiki/Villanova_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Villanova University seal.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Villanova University logo.svg"
+        }
+      ]
+    },
+    {
+      "id": "usa-wakeforestuniversitywfu",
+      "nameEn": "Wake Forest University",
+      "source": "https://en.wikipedia.org/wiki/Wake_Forest_University",
+      "files": [
+        {
+          "property": "enwiki-infobox",
+          "file": "Wake Forest University seal.svg"
+        },
+        {
+          "property": "enwiki-infobox",
+          "file": "Wake Forest University logo.svg"
+        }
+      ]
+    }
+  ]
+}

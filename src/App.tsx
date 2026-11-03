@@ -41,6 +41,7 @@ import { deferred } from './components/Deferred'
 
 const AdvancedAdmin = deferred<ComponentProps<typeof import('./components/AdvancedAdmin').AdvancedAdmin>>(() => import('./components/AdvancedAdmin').then(m => ({ default: m.AdvancedAdmin })), '管理院校、标签与档位')
 const UniversityKnowledge = deferred<ComponentProps<typeof import('./components/UniversityKnowledge').UniversityKnowledge>>(() => import('./components/UniversityKnowledge').then(m => ({ default: m.UniversityKnowledge })), '院校知识库')
+const SailingMap = deferred<ComponentProps<typeof import('./components/SailingMap').SailingMap>>(() => import('./components/SailingMap').then(m => ({ default: m.SailingMap })), '启航地图')
 
 function download(text: string, filename: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }))
@@ -203,7 +204,7 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
     {tool === 'viewer' && editable && <ViewerPassword cloud={cloud} onClose={() => setTool(null)} onChanged={async () => { await reload?.(); window.dispatchEvent(new Event('flamescion-security-changed')); setTool(null); notify('查看密码或访问设置已保存，管理员密码与申请数据不变。') }} />}
     {tool === 'advanced' && editable && <AdvancedAdmin data={data} onClose={() => setTool(null)} onSave={async next => { const ok = await commit(next); if (ok) { setFilter(null); setEditor(null); setHighlighted(null); notify('院校、标签与档位配置已保存。') } return ok }} />}
     {tool === 'knowledge' && <UniversityKnowledge cloud={cloud} onClose={() => setTool(null)} />}
-    {tool === 'map' && <Modal title="启航地图" onClose={() => setTool(null)}><p>启航地图正在规划中，敬请期待后续版本。</p></Modal>}
+    {tool === 'map' && <SailingMap data={data} onClose={() => setTool(null)} />}
     {tool === 'news' && <LatestNews cloud={cloud} canSubmit={!shared && account?.role === 'user'} onClose={() => setTool(null)} onRead={news.markSeen} />}
     {tool === 'guide' && editable && <AdminGuide onClose={() => setTool(null)} />}
     {tool === 'code' && editable && cloud && account?.role === 'user' && <UserCode onClose={() => setTool(null)} />}

@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { createInitialData, STORAGE_KEY } from '../src/lib/domain'
 import { enterAdmin, setViewerPassword, visitAdmin } from './helpers'
-import branding from '../src/data/universityBranding.json' with { type: 'json' }
+import themes from '../src/data/universityThemes.json' with { type: 'json' }
 
 test('recommendation states have distinct orange, purple and yellow badges and desktop supporting panels share their height', async ({ page }) => {
   const data = createInitialData()
@@ -38,12 +38,13 @@ test('the optional crest theme keeps eight colors, stays below the marquee, pers
   await other.getByRole('button', { name: '卡片颜色 1', exact: true }).click()
   let dialog = page.getByRole('dialog', { name: '卡片颜色', exact: true })
   await expect(dialog.getByRole('radio')).toHaveCount(9)
-  await expect(dialog.getByRole('radio', { name: '校徽特色方案', exact: true })).toBeDisabled()
+  await expect(dialog.getByRole('radio', { name: '校徽特色方案（实验）', exact: true })).toBeEnabled()
+  await expect(dialog).toContainText('此院校暂无可用校徽，仍可使用已核实的学校特色配色。')
   await dialog.getByRole('button', { name: '取消', exact: true }).click()
   const before = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY)
   await card.getByRole('button', { name: '卡片颜色 17', exact: true }).click()
   dialog = page.getByRole('dialog', { name: '卡片颜色', exact: true })
-  await dialog.getByRole('radio', { name: '校徽特色方案', exact: true }).check()
+  await dialog.getByRole('radio', { name: '校徽特色方案（实验）', exact: true }).check()
   await dialog.getByRole('button', { name: '保存颜色', exact: true }).click(); await expect(dialog).toHaveCount(0)
   const mark = card.locator('.waiting-school-mark')
   await expect(mark).toHaveAttribute('src', '/university-logos/gbr-imperialcollegelondon.png')
@@ -53,7 +54,7 @@ test('the optional crest theme keeps eight colors, stays below the marquee, pers
   const title = await card.locator('.waiting-name').boundingBox(), image = await mark.boundingBox(), box = await card.boundingBox()
   expect(image!.y).toBeGreaterThanOrEqual(title!.y + title!.height)
   expect(image!.x).toBeGreaterThan(box!.x + box!.width / 2)
-  const palette = branding.records.find(row => row.id === 'gbr-imperialcollegelondon')!
+  const palette = themes.records.find(row => row.id === 'gbr-imperialcollegelondon')!
   expect(await card.evaluate(el => (el as HTMLElement).style.backgroundColor)).toBe(`rgb(${palette.background.match(/[0-9a-f]{2}/g)!.map(channel => parseInt(channel, 16)).join(', ')})`)
   const saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY)
   expect(saved.updatedAt).toBe(before.updatedAt); expect(saved.programs[16].updatedAt).toBe(before.programs[16].updatedAt)
@@ -109,6 +110,8 @@ test('crest preferences preserve gray future starts and festive Offers, and the 
     await records.getByTestId(`waiting-${active.id}`).locator('.waiting-actions .text-button').nth(1).click()
     const palette = page.getByRole('dialog').last()
     await expect(palette.getByRole('radio')).toHaveCount(9)
+    expect((await palette.locator('.waiting-palette label').last().boundingBox())!.width).toBeGreaterThan(200)
+    await expect(palette.locator('.waiting-palette-sources a')).toHaveCount(2)
     if (locale === 'en' || locale === 'de') expect(await palette.innerText()).not.toMatch(/[\u3400-\u9fff]/)
     expect(await palette.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
     for (const control of await palette.locator('input, button, a').all()) {
