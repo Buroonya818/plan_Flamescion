@@ -2,7 +2,7 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-**2.4.0-pre1已获用户明确发布授权，正在按test→main→现有Production执行**：部署内容含独立258校配色、191已审校徽及本地启航地图，不需要环境变量、数据库初始化、定位权限或外部地图服务。完整包含新地图／语言chunks、`sailing-flags/`／`sailing/`署名、191图与校徽许可、`university-themes/SOURCES.md`及原资源；不能只复制主JS。出发cityId只在`flamescion.sailing.origin.v1`本机键，不迁移账号资料或云端档案。发布前生产仍2.3.1，账号／密码／隐私／业务／计费保持；发布后只做只读核验。
+**2.4.0-pre1已发布并核验**：345单测／184浏览器、两Function隔离、四preview／跨重启及其余隔离gates全过；应用`60c46f9`正常test→main，Production `6ae997a4350d9af90342bd99` published ready／commit正确。全部21个JS／CSS、191张校徽与258主题来源逐项匹配最终dist；2.4.0-pre1弹窗／手册／账号保护／公开接口边界通过，错误0／写入0，平台确认每日`cpt-refresh`／`0 0 * * *`保持。`--pets`的20秒旧超时在冷启动公网下不足，另以120秒只读检查确认两名角色均渲染，未修改超时或将超时当通过。部署内容含独立258校配色、191已审校徽及本地启航地图，不需要环境变量、数据库初始化、定位权限或外部地图服务。出发cityId只在`flamescion.sailing.origin.v1`本机键，不迁移账号资料或云端档案。原账号／密码／隐私／业务／计费及用户素材保持。
 
 **2.3.1已发布并核验**：331单测／179浏览器、两Function隔离、四preview／校徽跨重启及其余验证全过；应用`a399e9a`正常test→main，Production `6ae8c6abb87ac50e3bf84983` published ready／commit正确。全部14个JS／CSS精确匹配本地最终dist，校徽样本／许可、match-dist／pets与隐私API只读核验通过，错误0／写入0，每日cpt-refresh计划保持。新增校徽是自托管静态PNG与逐图署名许可文件，不需要环境变量、数据库初始化或新服务。完整dist含`university-logos/`176图及ATTRIBUTION.md、轻量品牌索引和原资源；浏览器不向Wikimedia发申请数据或实时查图。严格`waiting.color='university'`兼容读取旧档，外观保存仍不改业务时间；旧版本可能不认识新枚举，不能用旧客户端覆盖新备份。院校隐藏时不恢复校徽／身份色。原账号／密码／隐私／业务／计费均保持。
 
@@ -23,7 +23,7 @@
 
 1.10.0已通过276单测、本地103／云端15／账号19（137浏览器）及全部预览／重启验证，完成test→main→Production发布和公网只读核验。没有生产库初始化／批量改写／账号开关变更；不得修改账号、生产数据、密码或开关，不在生产发测试公告。旧存档读边界兼容，不主动重写业务。此前Netlify额度阻塞已解除；如再次发生，不改计费或绕过限制，实际结果见`ACCEPTANCE.md`。
 
-当前正式站为2.3.1，published deploy `6ae8c6abb87ac50e3bf84983`（commit `a399e9a3d73ae52571d30fff306358f8b00a7690`）ready；match-dist与pets核验全过。JS BkXIrKMM／CSS GbUeJqL5及全部14个JS／CSS与本地dist精确一致，SHA见ACCEPTANCE。**2.3.1编译插件规范国旗LF**，原SVG／MIT保持，不再需要2.3.0的Git LF临时重构建；不能模糊匹配掩盖其它差异。独立SVG文本仍只规范CRLF／LF。未操作生产账号／密码／业务／保护开关；每日计划存在不等于首轮已经成功执行，真实CPT成功时间以公共feed为准。
+当前正式站为2.4.0-pre1，published deploy `6ae997a4350d9af90342bd99`（commit `60c46f9c496f6b376c1f7411eeef7ae14a71c82d`）ready；match-dist、191图／258主题来源及独立双模型检查通过。入口JS `index-vhP6F8D6.js`／CSS `index-BywOV4da.css`及全部21个JS／CSS与本地dist精确一致，SHA见ACCEPTANCE。此前2.3.1部署`6ae8c6abb87ac50e3bf84983`（commit `a399e9a`）保留为历史记录；不能模糊匹配掩盖差异。独立SVG文本仍只规范CRLF／LF。未操作生产账号／密码／业务／保护开关；每日CPT已按计划采集，最近成功时间以公共feed为准。
 
 ## 日常发布（已有云库）
 
