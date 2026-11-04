@@ -3,6 +3,7 @@ import { NEWS_LIMIT, newsId, newsTimestamp, parseNewsArticles, parseNewsDraft, p
 import type { NewsRecord, NewsState } from '../src/lib/news'
 import { HttpError, response } from './handler'
 import type { Repository } from './repository'
+import { news250Record } from './news250'
 
 export const NEWS_KEY = 'latest-news-v1'
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -13,8 +14,9 @@ export async function readNews(repo: Repository): Promise<{ articles: NewsRecord
   try {
     const raw = entry.data
     if (!object(raw) || raw.version !== 1 || !Array.isArray(raw.articles)) throw new Error('version')
-    const updates = parseNewsUpdates(raw.articles)
-    const articles = raw.articles.map((v: unknown, i: number): NewsRecord => {
+    const records = raw.articles.map(v => object(v) ? news250Record(v) : v)
+    const updates = parseNewsUpdates(records)
+    const articles = records.map((v: unknown, i: number): NewsRecord => {
       if (!object(v) || !['pending', 'published', 'rejected'].includes(String(v.state)) || !newsTimestamp(v.createdAt) || !newsTimestamp(v.updatedAt) || (v.state === 'published' || v.publishedAt !== undefined) && !newsTimestamp(v.publishedAt)) throw new Error('record')
       if (v.submitter !== undefined && (!object(v.submitter) || !newsId(v.submitter.accountId) || typeof v.submitter.username !== 'string' || !/^[A-Za-z][A-Za-z0-9_-]{2,31}$/.test(v.submitter.username))) throw new Error('submitter')
       return { ...parseNewsDraft(v), ...updates[i], state: v.state as NewsState, createdAt: v.createdAt, updatedAt: v.updatedAt, ...(v.publishedAt !== undefined ? { publishedAt: v.publishedAt as string } : {}), ...(v.submitter !== undefined ? { submitter: { accountId: (v.submitter as { accountId: string }).accountId, username: (v.submitter as { username: string }).username } } : {}) }

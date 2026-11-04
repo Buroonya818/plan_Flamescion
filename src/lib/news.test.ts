@@ -1,8 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import { hasNewsUpdates, NEWS_SEEN_KEY, parseNewsArticles, parseNewsDraft, parseNewsUpdates, readNewsSeen } from './news'
+import { UNIVERSITIES } from '../data/universities'
+import countries from '../data/newsUniversityCountries.json' with { type: 'json' }
 
 const id = '00000000-0000-4000-8000-000000000001', date = '2026-11-02T00:00:00.000Z'
 describe('latest developments public schema and unread metadata', () => {
+  it('validates scoped university identities and manual text against exactly the selected destinations', () => {
+    expect(countries).toEqual(Object.fromEntries(UNIVERSITIES.map(u => [u.id, u.country])))
+    const base = { countries: ['USA', 'GBR'], sentiment: 'neutral', content: '<b>plain text</b>', scope: 'schools', universities: [{ country: 'USA', knowledgeId: 'usa-universityofwashington' }, { country: 'GBR', name: '  New School <text>  ' }] }
+    expect(parseNewsDraft(base)).toMatchObject({ scope: 'schools', universities: [{ country: 'USA', knowledgeId: 'usa-universityofwashington' }, { country: 'GBR', name: 'New School <text>' }] })
+    for (const changes of [{ scope: 'bad' }, { scope: 'country' }, { scope: undefined }, { universities: [] }, { universities: null }, { universities: [...base.universities, base.universities[0]] }, { universities: [{ country: 'CAN', name: 'X' }] }, { universities: [{ country: 'GBR', knowledgeId: 'usa-universityofwashington' }] }, { universities: [{ country: 'USA', knowledgeId: '__proto__' }] }, { universities: [{ country: 'USA', name: 'x'.repeat(201) }] }, { universities: [{ country: 'USA', name: '\u0000evil' }] }, { universities: [{ country: 'USA', knowledgeId: 'usa-universityofwashington', name: 'spoofed identity' }] }, { universities: [{ country: 'USA', name: 'A' }, { country: 'USA', name: 'a' }] }]) expect(() => parseNewsDraft({ ...base, ...changes })).toThrow()
+    const raw = { ...base, id, version: 1, publishedAt: date, updatedAt: date, submitter: { private: true }, moderation: 'private' }
+    const publicRecord = parseNewsArticles([raw])[0]
+    expect(publicRecord.scope).toBe('schools'); expect(publicRecord).not.toHaveProperty('submitter'); expect(publicRecord).not.toHaveProperty('moderation')
+  })
   it('uses only existing destinations, canonical ordering, explicit impact, nonempty bounded plain text', () => {
     expect(parseNewsDraft({ countries: ['USA', 'GBR'], sentiment: 'positive', content: '  <b>用户原文</b>  ' })).toEqual({ countries: ['GBR', 'USA'], sentiment: 'positive', content: '<b>用户原文</b>' })
     for (const changes of [{ countries: [] }, { countries: ['XXX'] }, { countries: ['USA', 'USA'] }, { sentiment: 'normal' }, { content: ' ' }, { content: 'x'.repeat(4001) }]) expect(() => parseNewsDraft({ countries: ['USA'], sentiment: 'neutral', content: '原文', ...changes })).toThrow()

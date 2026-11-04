@@ -14,6 +14,7 @@ import { destinationFor } from '../data/destinations'
 import { UNIVERSITIES } from '../data/universities'
 import { UniversityAutocomplete } from './UniversityAutocomplete'
 import { schoolFromUniversity } from '../lib/universities'
+import { reconcileFinalDecision } from '../lib/finalDecision'
 
 export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { data: AppData; onSave: (data: AppData) => Promise<boolean>; onClose: () => void; disabled?: boolean }) {
   const [draft, setDraft] = useState(() => extended(data))
@@ -42,7 +43,7 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
   }
   function remove(ids: string[], name: string, schoolName?: string) {
     if (!window.confirm(tr(`确定删除「${name}」及其 ${ids.length} 个专业的所有进度吗？保存配置后生效，无法撤销，请先导出备份。`))) return
-    setDraft({ ...draft, programs: draft.programs.filter(p => !ids.includes(p.id)), pinnedIds: draft.pinnedIds.filter(id => !ids.includes(id)), ...(draft.waitingOrder ? { waitingOrder: draft.waitingOrder.filter(id => !ids.includes(id)) } : {}), ...(draft.schools ? { schools: draft.schools.filter(s => s.name !== schoolName) } : {}) })
+    setDraft(reconcileFinalDecision({ ...draft, programs: draft.programs.filter(p => !ids.includes(p.id)), pinnedIds: draft.pinnedIds.filter(id => !ids.includes(id)), ...(draft.waitingOrder ? { waitingOrder: draft.waitingOrder.filter(id => !ids.includes(id)) } : {}), ...(draft.schools ? { schools: draft.schools.filter(s => s.name !== schoolName) } : {}) }))
     if (editing && ids.includes(editing.id)) setEditing(null)
   }
   function newProgram(school: SchoolInfo) {

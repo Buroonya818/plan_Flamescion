@@ -53,6 +53,8 @@ export interface Program extends ProgramInfo {
   waiting?: Waiting
   /** Public Offer projection only; never accepted as a private archive field. */
   offerWaitDays?: number
+  /** Public Offer projection only; exact school identity without exposing a private catalog. */
+  offerSchoolId?: string
 }
 
 export interface AppData {
@@ -65,8 +67,11 @@ export interface AppData {
   customization?: Customization
   schools?: SchoolInfo[]
   waitingOrder?: string[]
+  finalDecision?: FinalDecision
   preparation?: Preparation
 }
+
+export interface FinalDecision { order: string[]; abandoned: string[]; selectedId?: string }
 
 export type PreparationStatus = 'unset' | 'working' | 'ready' | 'na'
 export interface PreparationItem { status: PreparationStatus; date: string; note: string }

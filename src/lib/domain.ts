@@ -6,7 +6,8 @@ import { materialItems, parseCustomization, programInfo, recommendationItems } f
 import { isDate, localDate } from './dates'
 import { parseWaiting, settleWaiting } from './waiting'
 import { parsePreparation } from './preparation'
-import { parseSchoolInfo } from './schools'
+import { parseSchoolInfo, publicUniversityId } from './schools'
+import { parseFinalDecision, reconcileFinalDecision } from './finalDecision'
 export { isDate, localDate } from './dates'
 
 export const STORAGE_KEY = 'flamescion.applications.v1'
@@ -121,7 +122,7 @@ export function updateProgress(data: AppData, id: string, stage: StageKey, progr
   const target = data.programs.find(program => program.id === id)!
   if (JSON.stringify(target.stages[stage]) === JSON.stringify(progress)) return data
   const updatedAt = new Date().toISOString()
-  return { ...data, updatedAt, programs: data.programs.map(program => {
+  return reconcileFinalDecision({ ...data, updatedAt, programs: data.programs.map(program => {
     if (program.id !== id) return program
     const stages = { ...program.stages, [stage]: structuredClone(progress) }
     if (stage === 'fee' && progress.status === '已缴费' && program.stages.fee.status !== '已缴费') {
@@ -129,7 +130,7 @@ export function updateProgress(data: AppData, id: string, stage: StageKey, progr
       if (stages.admission.status === null) stages.admission = { ...stages.admission, status: '等待中' }
     }
     return settleWaiting({ ...program, updatedAt, stages }, program)
-  }) }
+  }) })
 }
 
 export function movePin(ids: readonly string[], id: string, delta: -1 | 1): string[] {
@@ -142,7 +143,8 @@ export function movePin(ids: readonly string[], id: string, delta: -1 | 1): stri
 
 export function clearApplicationProgress(data: AppData): AppData {
   const updatedAt = new Date().toISOString()
-  return { ...data, ...(data.waitingOrder !== undefined ? { waitingOrder: [] } : {}), globals: createInitialData().globals, updatedAt, programs: data.programs.map(previous => {
+  const { finalDecision: _decision, ...base } = data
+  return { ...base, ...(data.waitingOrder !== undefined ? { waitingOrder: [] } : {}), globals: createInitialData().globals, updatedAt, programs: data.programs.map(previous => {
     const program = createProgram(previous)
     return { ...program, updatedAt: previous.waiting || JSON.stringify(program.stages) !== JSON.stringify(previous.stages) ? updatedAt : previous.updatedAt }
   }) }
@@ -269,7 +271,8 @@ export function parseBackup(input: unknown, publicProjection = false, hiddenMone
     }
     const waiting = parseWaiting(raw.waiting, stages.admission.status)
     if (raw.offerWaitDays !== undefined && (!publicProjection || stages.admission.status !== 'Offer' || !Number.isSafeInteger(raw.offerWaitDays) || Number(raw.offerWaitDays) < 0 || Number(raw.offerWaitDays) > 3_300_000)) throw new Error('公开Offer用时字段无效，不能导入私人存档。')
-    return settleWaiting({ ...seed, stages, updatedAt: parseUpdatedAt(raw.updatedAt), ...(waiting ? { waiting } : {}), ...(raw.offerWaitDays !== undefined ? { offerWaitDays: Number(raw.offerWaitDays) } : {}) })
+    if (raw.offerSchoolId !== undefined && (!publicProjection || stages.admission.status !== 'Offer' || !publicUniversityId(raw.offerSchoolId))) throw new Error('公开Offer院校标识无效，不能导入私人存档。')
+    return settleWaiting({ ...seed, stages, updatedAt: parseUpdatedAt(raw.updatedAt), ...(waiting ? { waiting } : {}), ...(raw.offerWaitDays !== undefined ? { offerWaitDays: Number(raw.offerWaitDays) } : {}), ...(raw.offerSchoolId !== undefined ? { offerSchoolId: raw.offerSchoolId as string } : {}) })
   })
   if (!isObject(input.globals)) throw new Error('缺少申请后全局任务。')
   const globals = {} as AppData['globals']
@@ -298,7 +301,8 @@ export function parseBackup(input: unknown, publicProjection = false, hiddenMone
   const waitingOrder = input.waitingOrder
   if (waitingOrder !== undefined && (!Array.isArray(waitingOrder) || waitingOrder.some(id => typeof id !== 'string' || !ids.has(id)) || new Set(waitingOrder).size !== waitingOrder.length)) throw new Error('等待排序包含未知或重复的专业 ID。')
    const preparation = parsePreparation(input.preparation)
-   return { schemaVersion: v2 ? 2 : 1, programs: v2 ? programs : PROGRAMS.map(seed => byId.get(seed.id) ?? createProgram(seed)), globals, sortMode, pinnedIds: [...pinnedIds], updatedAt: parseUpdatedAt(input.updatedAt), ...(customization ? { customization } : {}), ...(schools ? { schools } : {}), ...(waitingOrder !== undefined ? { waitingOrder: [...waitingOrder as string[]] } : {}), ...(preparation ? { preparation } : {}) }
+   const finalDecision = parseFinalDecision(input.finalDecision, programs)
+   return { schemaVersion: v2 ? 2 : 1, programs: v2 ? programs : PROGRAMS.map(seed => byId.get(seed.id) ?? createProgram(seed)), globals, sortMode, pinnedIds: [...pinnedIds], updatedAt: parseUpdatedAt(input.updatedAt), ...(customization ? { customization } : {}), ...(schools ? { schools } : {}), ...(waitingOrder !== undefined ? { waitingOrder: [...waitingOrder as string[]] } : {}), ...(finalDecision ? { finalDecision } : {}), ...(preparation ? { preparation } : {}) }
 }
 
 export interface LoadResult { data: AppData; error: string; raw: string | null }

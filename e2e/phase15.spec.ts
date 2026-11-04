@@ -23,7 +23,7 @@ async function recommendations(page: Page) {
   return dialog
 }
 
-test('waiting choices persist, Offer freezes a snapshot, admission view shows duration, rejection removes tracking', async ({ page }) => {
+test('waiting choices persist, Offer freezes a snapshot, admission view shows duration, rejection retains frozen tracking', async ({ page }) => {
   await page.clock.install({ time: new Date('2026-10-26T12:00:00') })
   const data = createInitialData(); data.programs[0].stages.application.date = '2026-09-01'; data.programs[0].stages.fee.date = '2026-09-05'
   await seed(page, data)
@@ -52,8 +52,9 @@ test('waiting choices persist, Offer freezes a snapshot, admission view shows du
   dialog = await progress(page, '录取状态')
   await dialog.getByRole('button', { name: '拒信', exact: true }).click()
   await dialog.getByRole('button', { name: '保存', exact: true }).click()
-  await expect(page.getByTestId('waiting-program-001')).toHaveCount(0)
-  expect((JSON.parse((await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY))!) as AppData).programs[0].waiting).toBeUndefined()
+  await expect(page.getByTestId('waiting-program-001')).toHaveClass(/is-rejected/)
+  await expect(page.getByTestId('waiting-program-001')).toContainText('再接再厉')
+  expect((JSON.parse((await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY))!) as AppData).programs[0].waiting?.frozen).toBeDefined()
 })
 
 test('calendar urgency grades red to green only for pending dates and completed tasks disappear', async ({ page }) => {

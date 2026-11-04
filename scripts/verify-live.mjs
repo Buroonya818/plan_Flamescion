@@ -81,13 +81,31 @@ if (matchDist) {
   for (const action of ['operator-users', 'operator-news']) assert.equal((await get(`/api/cloud?action=${action}`)).status, 401)
   const newsResponse = await get('/api/cloud?action=news'); assert.equal(newsResponse.status, 200)
   const news = await newsResponse.json(); assert.deepEqual(Object.keys(news), ['articles']); assert(Array.isArray(news.articles) && news.articles.length <= 200)
+  const schoolCountries = JSON.parse(await readFile('src/data/newsUniversityCountries.json', 'utf8'))
   for (const article of news.articles) {
-    assert.deepEqual(Object.keys(article).sort(), ['content', 'countries', 'id', 'publishedAt', 'sentiment', 'updatedAt', 'version'])
+    assert.deepEqual(Object.keys(article).sort(), ['content', 'countries', 'id', 'publishedAt', 'sentiment', 'updatedAt', 'version', ...(article.scope !== undefined ? ['scope'] : []), ...(article.scope === 'schools' ? ['universities'] : [])].sort())
     assert(Array.isArray(article.countries) && article.countries.length > 0)
     assert(['positive', 'neutral', 'negative'].includes(article.sentiment))
     assert.equal(typeof article.content, 'string'); assert(article.content.length <= 4000)
     assert(Number.isSafeInteger(article.version) && article.version >= 1)
+    assert(article.scope === undefined || article.scope === 'country' || article.scope === 'schools')
+    if (article.scope === 'schools') {
+      assert(Array.isArray(article.universities) && article.universities.length >= 1 && article.universities.length <= 50)
+      for (const school of article.universities) {
+        assert(article.countries.includes(school.country))
+        assert.deepEqual(Object.keys(school).sort(), (school.knowledgeId ? ['country', 'knowledgeId'] : ['country', 'name']).sort())
+        if (school.knowledgeId) assert.equal(schoolCountries[school.knowledgeId], school.country)
+        else assert(typeof school.name === 'string' && school.name.trim().length > 0 && school.name.length <= 200)
+      }
+    }
   }
+  const usaPolicy = news.articles.find(article => article.id === '4bcd28b5-5cdb-453a-a4c8-7056431f48d2')
+  const ukPolicy = news.articles.find(article => article.id === '3a91dd37-c20d-4cc5-ace7-d7a1ae7b143f')
+  assert(usaPolicy && ukPolicy, 'Expected owner-specified existing policies')
+  assert.equal(usaPolicy.scope, 'schools'); assert.deepEqual(usaPolicy.universities, [{ country: 'USA', knowledgeId: 'usa-universityofwashington' }])
+  assert(usaPolicy.content.startsWith('华盛顿大学(西雅图)CS硕士只招本校学生'))
+  assert.equal(ukPolicy.scope, 'country'); assert.equal(ukPolicy.content, '学生签不再计入十年永居')
+  console.log('Owner-specified existing news targets verified: UW Seattle and UK country policy. GET-only, no news writes.')
   const updatesResponse = await get('/api/cloud?action=news-status'); assert.equal(updatesResponse.status, 200)
   const newsStatus = await updatesResponse.json(); assert.deepEqual(Object.keys(newsStatus), ['updates']); assert(Array.isArray(newsStatus.updates) && newsStatus.updates.length <= 200)
   for (const update of newsStatus.updates) {
@@ -149,7 +167,7 @@ try {
     if (matchDist && locale === 'zh-CN') {
       const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: `v${version}`, exact: true }) })
       const text = await release.innerText()
-      for (const content of ['215所', '共用', '60×40', '1:50m', '1421', '用户提供', '许可未独立核验', '43所']) assert(text.includes(content), `Missing release text: ${content}`)
+      for (const content of ['指定院校政策', '最终决策', '最终决定', '二次确认', '最底部', '再接再厉', '黑白校徽', '五语言', '无新技术栈']) assert(text.includes(content), `Missing release text: ${content}`)
       assert(!/15\s*分钟|动态验证码|临时协助|账号备注|operator-user-note/.test(text), 'Internal maintenance changes must stay out of public release notes')
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -169,6 +187,7 @@ try {
       if (locale === 'zh-CN') {
         const text = await manual.innerText()
         for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', 'QAR', '258所', '卡塔尔QAT', 'cptmap.com', '7天半衰期', '一分钟上手', '推荐人看板', '邮件日期', '部分填表', '每天更新一次', '最新动向', '启航地图', '最新一版', '一直免费', '版权声明', '院校知识库', 'CSRankings', 'CarlosJoe', '校徽特色方案（实验）', '215所', '1:50m', '用户提供', '刷新动向左侧', '不遮挡文字或拦截点击', '不改变申请进度', '中华台北奥运旗', '省份／州／地区', '仅已录取', '全部计划', 'GeoNames', '不进入申请备份']) assert(text.includes(content), `Missing manual text: ${content}`)
+        for (const content of ['最终决策', '最终决定', '撤销最终专业', '最下面', '深灰置底', '黑白', '指定院校政策', '最多50所']) assert(text.includes(content), `Missing 2.5 manual text: ${content}`)
         assert.equal(await manual.locator('.author-footer').textContent(), '作者：CarlosJoe')
         assert((await manual.locator('.manual-quotation').textContent()).includes('当执拗的黑暗填满长夜的时候'))
       } else assert(!/[\u3400-\u9fff]/.test(await manual.evaluate(el => { const copy = el.cloneNode(true); copy.querySelectorAll('[data-verbatim]').forEach(n => n.remove()); return copy.textContent })))

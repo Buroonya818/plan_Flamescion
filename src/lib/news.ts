@@ -1,9 +1,11 @@
 import { DESTINATIONS } from '../data/destinations'
+import countriesByUniversity from '../data/newsUniversityCountries.json' with { type: 'json' }
 
 export const NEWS_LIMIT = 200, NEWS_LENGTH = 4000
 export const NEWS_SENTIMENTS = ['positive', 'neutral', 'negative'] as const
 export type NewsSentiment = typeof NEWS_SENTIMENTS[number]
-export interface NewsDraft { countries: string[]; sentiment: NewsSentiment; content: string }
+export interface NewsUniversity { country: string; knowledgeId?: string; name?: string }
+export interface NewsDraft { countries: string[]; sentiment: NewsSentiment; content: string; scope?: 'country' | 'schools'; universities?: NewsUniversity[] }
 export interface NewsArticle extends NewsDraft { id: string; version: number; publishedAt: string; updatedAt: string }
 export interface NewsUpdate { id: string; version: number }
 export type NewsState = 'pending' | 'published' | 'rejected'
@@ -15,7 +17,26 @@ const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v ===
 export function parseNewsDraft(value: unknown): NewsDraft {
   if (!object(value) || !Array.isArray(value.countries) || !value.countries.length || value.countries.length > DESTINATIONS.length || value.countries.some(c => typeof c !== 'string' || !DESTINATIONS.some(d => d.code === c)) || new Set(value.countries).size !== value.countries.length || !NEWS_SENTIMENTS.includes(value.sentiment as NewsSentiment) || typeof value.content !== 'string' || !value.content.trim() || value.content.length > NEWS_LENGTH) throw new Error('请选择涉及国家／地区、利好／正常／不利，并填写1–4000字正文。')
   const countries = value.countries
-  return { countries: DESTINATIONS.filter(d => countries.includes(d.code)).map(d => d.code), sentiment: value.sentiment as NewsSentiment, content: value.content.trim() }
+  if (value.scope !== undefined && value.scope !== 'country' && value.scope !== 'schools' || value.scope !== 'schools' && value.universities !== undefined) throw new Error('涉及对象设置无效。')
+  let universities: NewsUniversity[] | undefined
+  if (value.scope === 'schools') {
+    if (!Array.isArray(value.universities) || !value.universities.length || value.universities.length > 50) throw new Error('请选择或填写1–50所涉及院校。')
+    const seen = new Set<string>()
+    universities = value.universities.map(v => {
+      if (!object(v) || Object.keys(v).some(key => !['country', 'knowledgeId', 'name'].includes(key)) || typeof v.country !== 'string' || !countries.includes(v.country)) throw new Error('涉及院校必须属于所选国家／地区。')
+      let row: NewsUniversity, key: string
+      if (v.knowledgeId !== undefined) {
+        if (typeof v.knowledgeId !== 'string' || !Object.hasOwn(countriesByUniversity, v.knowledgeId) || (countriesByUniversity as Record<string, string>)[v.knowledgeId] !== v.country || v.name !== undefined) throw new Error('知识库院校或所属地区无效。')
+        row = { country: v.country, knowledgeId: v.knowledgeId }; key = v.knowledgeId
+      } else {
+        if (typeof v.name !== 'string' || !v.name.trim() || v.name.length > 200 || /[\u0000-\u001f\u007f]/.test(v.name)) throw new Error('自行填写的院校名称需为1–200字纯文本。')
+        row = { country: v.country, name: v.name.trim() }; key = `${v.country}:${row.name!.normalize('NFKC').toLowerCase()}`
+      }
+      if (seen.has(key)) throw new Error('涉及院校不能重复。')
+      seen.add(key); return row
+    })
+  }
+  return { countries: DESTINATIONS.filter(d => countries.includes(d.code)).map(d => d.code), sentiment: value.sentiment as NewsSentiment, content: value.content.trim(), ...(value.scope ? { scope: value.scope as NewsDraft['scope'] } : {}), ...(universities ? { universities } : {}) }
 }
 
 export function parseNewsUpdates(value: unknown): NewsUpdate[] {

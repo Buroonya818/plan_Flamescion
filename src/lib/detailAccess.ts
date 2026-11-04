@@ -50,6 +50,7 @@ export function restrictedDetail(data: AppData, fields: SensitiveField[]): AppDa
   }
   next.pinnedIds = next.pinnedIds.map(id => ids.get(id)!)
   if (next.waitingOrder) next.waitingOrder = next.waitingOrder.map(id => ids.get(id)!)
+  if (next.finalDecision) next.finalDecision = { order: next.finalDecision.order.map(id => ids.get(id)!), abandoned: next.finalDecision.abandoned.map(id => ids.get(id)!), ...(next.finalDecision.selectedId ? { selectedId: ids.get(next.finalDecision.selectedId)! } : {}) }
   // The catalog can contain empty schools not represented by any program.
   if (hidden.has('school')) delete next.schools
   if (hidden.has('priority') && ['priority', 'custom'].includes(next.sortMode) || hidden.has('difficulty') && next.sortMode === 'difficulty') next.sortMode = 'serial'

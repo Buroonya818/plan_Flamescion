@@ -109,15 +109,15 @@ describe('per-program waiting and Offer snapshots', () => {
     expect(waitingResult(selected.programs[0])?.issue).toBe('请补填实际录取日期')
     expect(parseBackup(selected).programs[0].waiting?.frozen).toBeUndefined()
   })
-  it('removes waits on rejection, unfreezes withdrawn Offers and clears progress without retaining snapshots', () => {
+  it('retains rejected waits, unfreezes withdrawn Offers and clears progress without retaining snapshots', () => {
     let data = selectWaiting(initial(), 'program-001', 'application')
     data = updateProgress(data, 'program-001', 'admission', { ...data.programs[0].stages.admission, status: 'Offer', offerDate: '2026-09-30' })
     const withdrawn = updateProgress(data, 'program-001', 'admission', { ...data.programs[0].stages.admission, status: '等待中' })
     expect(withdrawn.programs[0].waiting?.frozen).toBeUndefined()
     expect(waitingResult(withdrawn.programs[0], '2026-10-01')?.days).toBe(30)
     const rejected = updateProgress(data, 'program-001', 'admission', { ...data.programs[0].stages.admission, status: '拒信' })
-    expect(rejected.programs[0].waiting).toBeUndefined(); expect(waitingResult(rejected.programs[0])).toBeNull()
-    expect(() => selectWaiting(rejected, 'program-001', 'application')).toThrow()
+    expect(rejected.programs[0].waiting?.frozen).toBeDefined(); expect(waitingResult(rejected.programs[0])?.rejected).toBe(true)
+    expect(selectWaiting(rejected, 'program-001', 'application').programs[0].waiting).toBeDefined()
     expect(clearApplicationProgress(data).programs[0].waiting).toBeUndefined()
   })
   it('does not display negative or fictional days for missing, future and inverted dates', () => {

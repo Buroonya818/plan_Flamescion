@@ -1,5 +1,9 @@
 import type { SchoolInfo } from '../types'
 import { destinationFor } from '../data/destinations'
+import publicUniversities from '../data/newsUniversityCountries.json' with { type: 'json' }
+
+/** A public branding identity is not an arbitrary private school/catalog key. */
+export const publicUniversityId = (value: unknown): value is string => typeof value === 'string' && Object.hasOwn(publicUniversities, value)
 
 /** Optional metadata keeps old archives readable without guessing identities. */
 export function parseSchoolInfo(value: unknown): SchoolInfo {

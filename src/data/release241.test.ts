@@ -1,14 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { messages } from '../locales/messages'
-import { APP_VERSION, RELEASE_NOTES } from './information'
+import { RELEASE_NOTES } from './information'
 import { NEWS240_GUIDE, SAILING_GUIDE } from './release240Guide'
 import { CREST241_GUIDE, SAILING241_GUIDE } from './release241Guide'
 import { ROADMAP } from './support'
 import { USER_MANUAL } from './userManual'
 
 describe('2.4.1 guides and translations', () => {
-  it('keeps the current accepted version and exact 2.4.1 release metadata', () => {
-    expect(APP_VERSION).toBe('2.4.1')
+  it('keeps the accepted historical 2.4.1 release metadata', () => {
     const release = RELEASE_NOTES.find(note => note.version === '2.4.1')!
     expect(release.status).toBe('accepted')
     expect(release.changes).toHaveLength(4)

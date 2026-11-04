@@ -10,6 +10,7 @@ import { configureSchool, schoolsFor } from '../src/lib/programConfiguration'
 import { extended } from '../src/lib/customization'
 import { colorWaiting, selectWaiting } from '../src/lib/waiting'
 import { NEWS_KEY } from './news'
+import { parseBackup } from '../src/lib/domain'
 
 const ownerToken = 'isolated-account-owner-token-not-production-0001'
 const adminPassword = 'isolated-original-mode-password'
@@ -53,7 +54,7 @@ async function invite(base: Awaited<ReturnType<typeof active>>, operator: string
 describe('account initialization and isolation', () => {
   it('enforces authenticated private news submission, platform-only review, same-origin/preview protections and public whitelist without archive changes', async () => {
     const b = await active(), operator = await b.login('admin'), account = await b.login(), mode = await b.mode(account)
-    const before = structuredClone(b.repo.entries.get(PLANNER_KEY)), value = { countries: ['USA', 'GBR'], sentiment: 'positive', content: 'pending user original', state: 'published', submitter: { username: 'forged' } }
+    const before = structuredClone(b.repo.entries.get(PLANNER_KEY)), value = { countries: ['USA', 'GBR'], sentiment: 'positive', content: 'pending user original', state: 'published', submitter: { username: 'forged' }, scope: 'schools', universities: [{ country: 'USA', knowledgeId: 'usa-universityofwashington' }] }
     expect((await call(b.handler, 'user-news-submit', 'POST', value)).status).toBe(401)
     expect((await call(b.handler, 'user-news-submit', 'POST', value, operator)).status).toBe(403)
     expect((await call(b.handler, 'user-news-submit', 'POST', value, mode, { ...context, production: false })).status).toBe(403)
@@ -64,12 +65,13 @@ describe('account initialization and isolation', () => {
     expect((await call(b.handler, 'operator-news', 'GET', undefined, mode)).status).toBe(403)
     const inbox = await (await call(b.handler, 'operator-news', 'GET', undefined, operator)).json(), a = inbox.articles[0]
     expect(a.submitter.username).toBe('Kiana'); expect(a.state).toBe('pending')
-    const publish = { id: a.id, countries: a.countries, sentiment: 'negative', content: 'reviewed <img onerror=evil()> text', revision: inbox.revision, state: 'published', confirmed: true }
+    expect(a.scope).toBe('schools'); expect(a.universities).toEqual(value.universities)
+    const publish = { id: a.id, countries: a.countries, sentiment: 'negative', content: 'reviewed <img onerror=evil()> text', revision: inbox.revision, state: 'published', confirmed: true, scope: a.scope, universities: a.universities }
     expect((await call(b.handler, 'operator-news-save', 'POST', publish, mode)).status).toBe(403)
     expect((await call(b.handler, 'operator-news-save', 'POST', publish, operator)).status).toBe(200)
     expect((await call(b.handler, 'operator-news-save', 'POST', publish, operator)).status).toBe(409)
     const publicResult = await (await call(b.handler, 'news')).json()
-    expect(Object.keys(publicResult.articles[0]).sort()).toEqual(['id', 'version', 'countries', 'sentiment', 'content', 'publishedAt', 'updatedAt'].sort())
+    expect(Object.keys(publicResult.articles[0]).sort()).toEqual(['id', 'version', 'countries', 'sentiment', 'content', 'publishedAt', 'updatedAt', 'scope', 'universities'].sort())
     expect(JSON.stringify(publicResult)).not.toContain('Kiana'); expect(JSON.stringify(publicResult)).not.toContain('pending user original')
     expect(await (await call(b.handler, 'news-status')).json()).toEqual({ updates: [{ id: a.id, version: 2 }] })
     expect((await call(b.handler, 'news', 'POST', {}, mode)).status).toBe(405)
@@ -538,6 +540,36 @@ describe('account-free, viewer-only sharing', () => {
     expect(revealed.data.programs[0].stages.ps.materialFees).toEqual(p.stages.ps.materialFees)
     expect((await call(b.handler, 'save', 'PUT', { data, revision: saved.revision }, viewer)).status).toBe(401)
     expect(await (await call(b.handler, 'data', 'GET', undefined, b.admin)).json()).toEqual(saved)
+  })
+  it('isolates final choices, validates atomically, projects hidden ids and only exposes the exact public Offer crest identity', async () => {
+    const b = await sharedReady(), other = await b.mode(await b.login('test'))
+    const otherBefore = await (await call(b.handler, 'data', 'GET', undefined, other)).json()
+    const snapshot = await (await call(b.handler, 'data', 'GET', undefined, b.admin)).json(), school = schoolsFor(snapshot.data)[0]
+    const data = configureSchool(extended(snapshot.data), school.name, { ...school, knowledgeId: 'sgp-nationaluniversityofsingaporenus', nameEn: 'private-school-name-32' })
+    data.programs[1].stages.admission.status = 'Offer'
+    data.finalDecision = { order: ['program-002', 'program-001'], abandoned: ['program-002'], selectedId: 'program-001' }
+    const body = { data, revision: snapshot.revision }
+    expect((await call(b.handler, 'save', 'PUT', body)).status).toBe(401)
+    expect((await call(b.handler, 'save', 'PUT', body, b.admin, { ...context, production: false })).status).toBe(403)
+    expect((await call(b.handler, 'save', 'PUT', body, b.admin, context, 'https://foreign.invalid')).status).toBe(403)
+    const result = await call(b.handler, 'save', 'PUT', body, b.admin); expect(result.status).toBe(200)
+    const saved = await result.json()
+    expect(saved.data.finalDecision).toEqual(data.finalDecision)
+    expect((await call(b.handler, 'save', 'PUT', body, b.admin)).status).toBe(409)
+    const bad = structuredClone(saved.data); bad.finalDecision.selectedId = 'program-002'
+    expect((await call(b.handler, 'save', 'PUT', { data: bad, revision: saved.revision }, b.admin)).status).toBe(400)
+    expect(await (await call(b.handler, 'data', 'GET', undefined, b.admin)).json()).toEqual({ ...saved, authenticated: true, detailVisibility: { restricted: false, hiddenFields: [] } })
+    const hidden = await (await call(b.handler, 'share-data&publicUser=Kiana')).json()
+    expect(hidden.data.finalDecision).toEqual({ order: ['visible-2', 'visible-1'], abandoned: ['visible-2'], selectedId: 'visible-1' })
+    expect(JSON.stringify(hidden)).not.toMatch(/program-001|private-school-name-32|sgp-nationaluniversityofsingaporenus/)
+    const safe = await (await call(b.handler, 'share-offers&publicUser=Kiana')).json()
+    expect(safe.data.finalDecision).toEqual({ order: [], abandoned: [], selectedId: 'program-001' })
+    expect(safe.data.programs[0].offerSchoolId).toBe('sgp-nationaluniversityofsingaporenus')
+    expect(safe.data).not.toHaveProperty('schools'); expect(JSON.stringify(safe)).not.toContain('private-school-name-32')
+    expect(parseBackup(safe.data, true)).toEqual(safe.data); expect(() => parseBackup(safe.data)).toThrow()
+    const viewer = await b.shareLogin()
+    expect((await call(b.handler, 'save', 'PUT', saved, viewer)).status).toBe(401)
+    expect(await (await call(b.handler, 'data', 'GET', undefined, other)).json()).toEqual(otherBefore)
   })
   it('isolates optional school metadata per account, conceals it from anonymous shares and restores it only to a verified read-only viewer', async () => {
     const b = await sharedReady(), other = await b.mode(await b.login('test'))

@@ -35,13 +35,16 @@ import { ExpenseSummary } from './components/ExpenseSummary'
 import { RecommendationBoard } from './components/RecommendationBoard'
 import { updatePreparation } from './lib/preparation'
 import { destinationFor } from './data/destinations'
-import { LatestNews } from './components/LatestNews'
 import { useNewsUpdates } from './hooks/useNewsUpdates'
 import { deferred } from './components/Deferred'
+import { finalProgram } from './lib/finalDecision'
+import { RevokeFinalProgram } from './components/FinalDecision'
+import { Celebration } from './components/Celebration'
 
 const AdvancedAdmin = deferred<ComponentProps<typeof import('./components/AdvancedAdmin').AdvancedAdmin>>(() => import('./components/AdvancedAdmin').then(m => ({ default: m.AdvancedAdmin })), '管理院校、标签与档位')
 const UniversityKnowledge = deferred<ComponentProps<typeof import('./components/UniversityKnowledge').UniversityKnowledge>>(() => import('./components/UniversityKnowledge').then(m => ({ default: m.UniversityKnowledge })), '院校知识库')
 const SailingMap = deferred<ComponentProps<typeof import('./components/SailingMap').SailingMap>>(() => import('./components/SailingMap').then(m => ({ default: m.SailingMap })), '启航地图')
+const LatestNews = deferred<ComponentProps<typeof import('./components/LatestNews').LatestNews>>(() => import('./components/LatestNews').then(m => ({ default: m.LatestNews })), '最新动向')
 
 function download(text: string, filename: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json;charset=utf-8' }))
@@ -171,7 +174,8 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
   if (!ready) return <Localized><main className="mode-page"><section className="panel loading-panel"><h1>{error ? '云端数据尚不可用' : '正在读取云端存档…'}</h1>{error && <p className="form-error" role="alert">{error}</p>}<div className="login-actions"><button className="button" onClick={() => void exit()}>返回模式选择</button><button className="button primary" onClick={() => void reload?.()}>重新读取云端</button></div></section></main></Localized>
   if (mode === 'large') return <OfferView data={data} onExit={() => void exit()} error={error} cloud={cloud} />
 
-  return <DetailVisibilityContext.Provider value={detailVisibility}><Localized><div className="app-shell">
+  return <DetailVisibilityContext.Provider value={detailVisibility}><Localized><div className={`app-shell${finalProgram(data) ? ' has-final-program' : ''}`}>
+    {finalProgram(data) && <Celebration key={data.finalDecision!.selectedId} automatic />}
     <header className="app-header"><div className="brand"><div className="brand-mark"><Icon name="plane" size={25} /></div><div><div className="brand-eyebrow">FLAMESCION <span>· 申请工作台</span></div><h1>留学申请规划</h1></div></div>
       <div className="header-actions"><span className={`local-status ${error ? 'has-error' : ''}`}><Icon name="shield" size={15} />{editable ? '管理员模式' : '详细模式 · 只读'} · {busy ? '正在保存到云端…' : error ? '保存需要处理' : savedAt ? `已保存于 ${savedAt.toLocaleTimeString(currentLocale(), { hour12: false })}` : cloud ? '云端共享存档' : '本地存档'}</span><div className="backup-actions">
         {error && <button className="button small danger-quiet" onClick={() => setStorageNoticeId(value => value + 1)}>保存需要处理</button>}
@@ -189,7 +193,7 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
       <div className="page-intro"><p>把复杂的申请，变成清晰的下一步。</p><span><i className="live-dot" />{data.programs.length} 个目标专业 · {cloud ? '云端共享管理' : '全程本地管理'}</span></div>
       <p className="latest-update">信息最新修改时间：<time dateTime={data.updatedAt ?? undefined}>{formatUpdatedAt(data.updatedAt, currentLocale())}</time></p>
       {error && <PopupNotice key={`${error}-${storageNoticeId}`} className="storage-error" text={error}>{raw !== null && editable && <button className="button" onClick={() => download(raw, `Flamescion-原始存档-${localDate()}.json`)}>导出原始存档</button>}{cloud && reload && <button className="button" disabled={busy} onClick={async () => { if (window.confirm(tr('载入云端最新数据会关闭当前编辑并丢弃未保存草稿，确定继续？请先复制需要保留的内容。'))) { setEditor(null); setFilter(null); await reload() } }}>载入云端最新数据</button>}</PopupNotice>}
-      <div className="top-grid"><Overview programs={data.programs} tasks={tasks} /><TaskCalendar tasks={tasks} programs={data.programs} onOpen={openTask} readOnly={!editable} /></div>
+      <div className="top-grid"><Overview programs={data.programs} tasks={tasks} data={data} /><TaskCalendar tasks={tasks} programs={data.programs} onOpen={openTask} readOnly={!editable} /></div>
       <WaitingPanel data={data} readOnly={!editable} disabled={busy} onSave={(next, businessChange = true) => commit(next, false, businessChange)} />
       <StageSummary data={data} filter={filter} readOnly={!editable} disabled={busy} onPreparation={async preparation => { if (!editable) return false; return await commit(updatePreparation(data, preparation)) }} onFilter={value => { setFilter(value); setFilterResetToken(v => v + 1); document.getElementById('programs')?.scrollIntoView({ block: 'start', behavior: 'smooth' }) }} />
       <ProgramTable key={JSON.stringify(detailVisibility)} schools={data.schools} filterResetToken={filterResetToken} programs={data.programs} sortMode={sortMode} pinnedIds={data.pinnedIds} readOnly={!editable} onPins={async pinnedIds => { if (await commit({ ...data, pinnedIds })) notify('自定义置顶顺序已保存。') }} filter={filter} highlighted={highlighted} onSort={async sortMode => { if (editable) await commit({ ...data, sortMode }, false, false); else setViewSort(sortMode) }} onClearFilter={() => setFilter(null)} onEdit={(id, stage) => setEditor({ id, stage })} />
@@ -197,6 +201,7 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
       <GlobalTasks data={data} readOnly={!editable} onToggle={async (key, value) => { if (await commit({ ...data, globals: { ...data.globals, [key]: value } })) notify('入学准备清单已更新。') }} />
     </main>
     <footer className="app-footer"><span><Icon name="shield" size={15} />{cloud ? '只有管理员可修改数据或访问设置。' : '你的进度、备注和金额只保存在此浏览器，不上传服务器。'}</span><span>{cloud ? '约每 30 秒检查更新；离线不会自动保存。' : '记得定期导出备份，为每一步留一份底。'}</span></footer>
+    {editable && <RevokeFinalProgram data={data} disabled={busy} onSave={next => commit(next)} />}
     {notice && <PopupNotice key={notice.id} text={notice.text} error={notice.error} onClose={() => setNotice(null)} />}
     {editor && target && <ProgressEditor key={`${editor.id}-${editor.stage}-${editable ? '' : JSON.stringify(target.stages[editor.stage])}`} program={target} stage={editor.stage} plannedCurrency={destinationFor(data.schools?.find(s => s.name === target.school)?.country)?.currency} readOnly={!editable} onClose={() => setEditor(null)} onSave={saveProgress} />}
     {tool === 'migration' && !cloud && <CloudMigration onClose={() => setTool(null)} onComplete={onCloud} />}

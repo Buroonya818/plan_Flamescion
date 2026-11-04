@@ -14,8 +14,10 @@ import { useDetailVisibility } from './DetailVisibilityContext'
 import { CollapseBody, usePanelCollapse } from './PanelCollapse'
 import { PreparationPanel } from './PreparationPanel'
 import type { Preparation } from '../types'
+import { finalProgram } from '../lib/finalDecision'
+import { FinalProgramCard } from './FinalDecision'
 
-export function Overview({ programs, tasks }: { programs: Program[]; tasks: Task[] }) {
+export function Overview({ programs, tasks, data }: { programs: Program[]; tasks: Task[]; data?: AppData }) {
   const collapse = usePanelCollapse('申请总览')
   const customization = useCustomization()
   const { hiddenFields } = useDetailVisibility()
@@ -26,6 +28,8 @@ export function Overview({ programs, tasks }: { programs: Program[]; tasks: Task
     { label: '待办任务', value: tasks.length, tone: 'orange', unit: '项已安排', icon: 'calendar' },
   ] as const
   const submitted = stats[1].value
+  const selected = data && finalProgram(data)
+  if (data && selected) return <Localized><section className="panel overview-panel final-overview" aria-labelledby="overview-heading"><div className="section-heading"><h2 id="overview-heading"><Icon name="chart" />申请总览</h2>{collapse.toggle}</div><CollapseBody {...collapse}><FinalProgramCard data={data} program={selected} compact /></CollapseBody></section></Localized>
   return <Localized><section className="panel overview-panel" aria-labelledby="overview-heading">
     <div className="section-heading"><h2 id="overview-heading"><Icon name="chart" />申请总览</h2>{collapse.toggle}</div>
     <CollapseBody {...collapse}>

@@ -153,12 +153,14 @@ describe('云端初始化与公开读取', () => {
     data = selectWaiting(data, 'program-001', 'application')
     data.programs[0].stages.admission.status = 'Offer'
     data.programs[0].stages.admission.offerDate = '2026-09-30'
+    data.finalDecision = { selectedId: 'program-001', order: ['program-022', 'program-001'], abandoned: ['program-022'] }
     const response = await call(b.handler, 'save', 'PUT', { data, revision: b.snapshot.revision }, b.cookie)
     expect(response.status).toBe(200)
     const saved = await response.json()
     expect(saved.data.programs[0].waiting.frozen).toEqual({ start: '2026-09-01', end: '2026-09-30', recorded: false })
     const safe = await (await call(b.handler, 'offers')).json()
     const offer = safe.data.programs.find((p: { id: string }) => p.id === 'program-001')
+    expect(safe.data.finalDecision).toEqual({ selectedId: 'program-001', order: [], abandoned: [] })
     expect(offer.offerWaitDays).toBe(29)
     for (const secret of ['2026-09-01', 'private-waiting-source-note', '"waiting"', '"frozen"']) expect(JSON.stringify(safe)).not.toContain(secret)
     expect(parseBackup(safe.data, true).programs.find(p => p.id === 'program-001')!.offerWaitDays).toBe(29)

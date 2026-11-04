@@ -28,7 +28,7 @@ test('recommendation states have distinct orange, purple and yellow badges and d
 
 test('the optional crest theme keeps eight colors, stays below the marquee, persists without business timestamps and does not restore a hidden school', async ({ page }) => {
   const data = createInitialData(), program = data.programs[16]
-  program.stages.application.date = '2026-10-01'; program.waiting = { source: 'application' }
+  program.stages.application.date = '2026-10-01'; program.waiting = { source: 'application', color: 'sky' }
   const logoRequests: string[] = []
   page.on('request', request => { if (/\/university-logos\/.*\.png/.test(request.url())) logoRequests.push(request.url()) })
   await page.addInitScript(({ key, data }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(data)) }, { key: STORAGE_KEY, data })
@@ -101,7 +101,7 @@ test('crest preferences preserve gray future starts and festive Offers, and the 
     expect(await offerCard.evaluate(el => getComputedStyle(el).backgroundImage)).toContain('linear-gradient')
     await expect(offerCard.locator('.waiting-school-mark')).toBeVisible()
     await expect(gray).toHaveCSS('background-color', 'rgb(237, 240, 243)')
-    await expect(gray.locator('.waiting-school-mark')).toHaveCount(0)
+    await expect(gray.locator('.waiting-school-mark')).toBeVisible()
     await records.getByTestId(`waiting-${active.id}`).locator('.waiting-actions .text-button').nth(1).click()
     const palette = page.getByRole('dialog').last()
     await expect(palette.getByRole('radio')).toHaveCount(9)

@@ -2,10 +2,37 @@ import { describe, expect, it } from 'vitest'
 import { changeNews, NEWS_KEY, publicNews, readNews, submitNews } from './news'
 import { MemoryRepository } from './testing'
 import type { NewsRecord } from '../src/lib/news'
+import { news250Record } from './news250'
 
 const now = Date.parse('2026-11-02T00:00:00.000Z'), user = { id: '00000000-0000-4000-8000-000000000001', username: 'Submitter' }, draft = { countries: ['USA'], sentiment: 'neutral', content: 'private original' }
 const authorized = async () => {}
 describe('latest developments moderation storage', () => {
+  it('normalizes only the two exact owner-authorized legacy articles, without writes or overrides of later edits', async () => {
+    const repo = new MemoryRepository(), createdAt = '2026-11-03T07:29:48.110Z'
+    const usa = { ...draft, id: '4bcd28b5-5cdb-453a-a4c8-7056431f48d2', version: 2, state: 'published', createdAt, publishedAt: createdAt, updatedAt: createdAt, content: '华盛顿大学(西雅图)CS硕士只招本校学生\n\n华盛顿大学(西雅图)的计算机科学硕士不招其他国家就读的本科生!只招自己学校的本科学生!\n不要盲目递交申请，以免浪费时间和申请费!' }
+    const gbr = { ...usa, countries: ['GBR'], id: '3a91dd37-c20d-4cc5-ace7-d7a1ae7b143f', version: 1, updatedAt: '2026-11-03T16:49:47.027Z', content: '学生签不再计入十年永居' }
+    await repo.write(NEWS_KEY, { version: 1, articles: [usa, gbr] }, null)
+    const before = structuredClone(repo.entries.get(NEWS_KEY)), migrated = await readNews(repo)
+    expect(migrated.articles[0]).toMatchObject({ version: 3, scope: 'schools', universities: [{ country: 'USA', knowledgeId: 'usa-universityofwashington' }], content: usa.content, publishedAt: usa.publishedAt })
+    expect(migrated.articles[1]).toMatchObject({ version: 2, scope: 'country', content: gbr.content })
+    expect(await publicNews(repo, true)).toEqual({ updates: [{ id: usa.id, version: 3 }, { id: gbr.id, version: 2 }].sort((a, b) => b.id.localeCompare(a.id)) })
+    expect(repo.entries.get(NEWS_KEY)).toEqual(before)
+    expect(news250Record(news250Record(usa))).toEqual(news250Record(usa))
+    for (const changed of [{ ...usa, scope: 'country' }, { ...usa, content: 'later text' }, { ...usa, version: 4 }, { ...usa, id: user.id }]) expect(news250Record(changed)).toBe(changed)
+  })
+  it('retains known and manual policy targets through private moderation and reconstructs only public target fields', async () => {
+    const repo = new MemoryRepository(), value = { ...draft, scope: 'schools', universities: [{ country: 'USA', knowledgeId: 'usa-universityofwashington' }, { country: 'USA', name: '<script>not executable</script>' }] }
+    await submitNews(repo, value, user, now, authorized)
+    let rows = await readNews(repo)
+    expect(rows.articles[0]).toMatchObject(value); expect(await publicNews(repo)).toEqual({ articles: [] })
+    await changeNews(repo, 'operator-news-save', { ...value, id: rows.articles[0].id, revision: rows.revision, confirmed: true, state: 'published' }, now + 1000, authorized)
+    const result = await publicNews(repo)
+    expect(result).toMatchObject({ articles: [{ scope: 'schools', universities: value.universities }] })
+    expect(JSON.stringify(result)).not.toMatch(/submitter|Submitter|accountId/)
+    rows = await readNews(repo); const before = structuredClone(repo.entries.get(NEWS_KEY))
+    await expect(changeNews(repo, 'operator-news-save', { ...value, countries: ['GBR'], id: rows.articles[0].id, revision: rows.revision, confirmed: true, state: 'published' }, now, authorized)).rejects.toThrow()
+    expect(repo.entries.get(NEWS_KEY)).toEqual(before)
+  })
   it('does not create storage on public reads; submissions force pending and session identity, then publish only projected edited content', async () => {
     const repo = new MemoryRepository()
     expect(await publicNews(repo)).toEqual({ articles: [] }); expect(repo.entries.size).toBe(0)

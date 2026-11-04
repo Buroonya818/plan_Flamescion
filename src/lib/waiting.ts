@@ -18,7 +18,8 @@ export const WAITING_COLORS: { value: WaitingColor; label: string; background: s
 export function waitingAppearance(program: Program, today = localDate(), theme?: { background: string }) {
   const result = waitingResult(program, today)
   const inactive = result?.issue === '起点日期未设置' || result?.issue === '起点日期尚未到达'
-  return { inactive, offer: !inactive && !!result?.offer, background: inactive ? '#edf0f3' : program.waiting?.color === 'university' && theme ? theme.background : (WAITING_COLORS.find(c => c.value === program.waiting?.color) ?? WAITING_COLORS[0]).background }
+  const rejected = program.stages.admission.status === '拒信'
+  return { inactive, rejected, offer: !inactive && !!result?.offer, background: rejected ? '#d3d7dd' : inactive ? '#edf0f3' : (!program.waiting?.color || program.waiting.color === 'university') && theme ? theme.background : (WAITING_COLORS.find(c => c.value === program.waiting?.color) ?? WAITING_COLORS[0]).background }
 }
 
 /** A presentation preference only; never changes progress or business timestamps. */
@@ -32,7 +33,7 @@ export function colorWaiting(data: AppData, id: string, color: WaitingColor): Ap
 
 export function waitingPrograms(data: AppData, order = data.waitingOrder ?? []): Program[] {
   const positions = new Map(order.map((id, index) => [id, index]))
-  return data.programs.filter(p => p.waiting && p.stages.admission.status !== '拒信').sort((a, b) => (positions.get(a.id) ?? Infinity) - (positions.get(b.id) ?? Infinity) || 0)
+  return data.programs.filter(p => p.waiting).sort((a, b) => Number(a.stages.admission.status === '拒信') - Number(b.stages.admission.status === '拒信') || (positions.get(a.id) ?? Infinity) - (positions.get(b.id) ?? Infinity) || 0)
 }
 
 export function moveWaiting(ids: readonly string[], id: string, target: string): string[] {
@@ -48,10 +49,10 @@ export function parseWaiting(raw: unknown, status: string | null): Waiting | und
   const value = raw as Record<string, unknown>
   if (Object.keys(value).some(key => !['source', 'frozen', 'color'].includes(key)) || value.color !== undefined && value.color !== 'university' && !WAITING_COLORS.some(c => c.value === value.color)) throw new Error('等待颜色或字段无效。')
   const color = value.color === undefined ? {} : { color: value.color as WaitingColor }
-  if (!WAITING_SOURCES.some(s => s.value === value.source) || status === '拒信') throw new Error('等待起点无效，拒信不能保留等待设置。')
+  if (!WAITING_SOURCES.some(s => s.value === value.source)) throw new Error('等待起点无效。')
   if (value.frozen === undefined) return { source: value.source as WaitingSource, ...color }
   const frozen = value.frozen as Record<string, unknown>
-  if (!frozen || typeof frozen !== 'object' || Array.isArray(frozen) || status !== 'Offer' || typeof frozen.start !== 'string' || frozen.start !== '' && !isDate(frozen.start) || typeof frozen.end !== 'string' || !isDate(frozen.end) || typeof frozen.recorded !== 'boolean') throw new Error('Offer等待快照无效。')
+  if (!frozen || typeof frozen !== 'object' || Array.isArray(frozen) || Object.keys(frozen).some(key => !['start', 'end', 'recorded'].includes(key)) || !['Offer', '拒信'].includes(status ?? '') || typeof frozen.start !== 'string' || frozen.start !== '' && !isDate(frozen.start) || typeof frozen.end !== 'string' || !isDate(frozen.end) || typeof frozen.recorded !== 'boolean') throw new Error('录取结果等待快照无效。')
   return { source: value.source as WaitingSource, ...color, frozen: { start: frozen.start, end: frozen.end, recorded: frozen.recorded } }
 }
 
@@ -60,27 +61,32 @@ export function settleWaiting(program: Program, before?: Program, today = localD
   if (!program.waiting) return program
   const { waiting: _waiting, ...base } = program
   const status = program.stages.admission.status
-  if (status === '拒信') return base
   const waiting: Waiting = { source: program.waiting.source, ...(program.waiting.color ? { color: program.waiting.color } : {}) }
+  if (status === '拒信') {
+    if (before && before.stages.admission.status !== '拒信') waiting.frozen = { start: program.stages[waiting.source].date, end: today, recorded: true }
+    else if (program.waiting.frozen) waiting.frozen = { ...program.waiting.frozen }
+    return { ...base, waiting }
+  }
   if (status !== 'Offer') return { ...base, waiting }
   const actual = program.stages.admission.offerDate ?? ''
   if (before && before.stages.admission.status !== 'Offer') {
     waiting.frozen = { start: program.stages[waiting.source].date, end: actual || today, recorded: !actual }
   } else if (before && actual !== (before.stages.admission.offerDate ?? '')) {
     if (actual) waiting.frozen = { start: program.waiting.frozen?.start ?? program.stages[waiting.source].date, end: actual, recorded: false }
-  } else if (program.waiting.frozen) waiting.frozen = { ...program.waiting.frozen }
+  } else if (program.waiting.frozen && (!before || before.stages.admission.status === 'Offer')) waiting.frozen = { ...program.waiting.frozen }
   else if (actual) waiting.frozen = { start: program.stages[waiting.source].date, end: actual, recorded: false }
   return { ...base, waiting }
 }
 
 export function selectWaiting(data: AppData, id: string, source: WaitingSource | null, today = localDate()): AppData {
   const before = data.programs.find(p => p.id === id)
-  if (!before || before.stages.admission.status === '拒信') throw new Error('拒信或不存在的专业不能设置等待。')
+  if (!before) throw new Error('不存在的专业不能设置等待。')
   const { waiting: old, ...base } = before
   let program: Program = base
   if (source) {
-    const end = before.stages.admission.offerDate || old?.frozen?.end
-    program = { ...base, waiting: { source, ...(old?.color ? { color: old.color } : {}), ...(before.stages.admission.status === 'Offer' && end ? { frozen: { start: before.stages[source].date, end, recorded: !before.stages.admission.offerDate } } : {}) } }
+    const rejected = before.stages.admission.status === '拒信'
+    const end = (rejected ? '' : before.stages.admission.offerDate) || old?.frozen?.end
+    program = { ...base, waiting: { source, ...(old?.color ? { color: old.color } : {}), ...(['Offer', '拒信'].includes(before.stages.admission.status ?? '') && end ? { frozen: { start: before.stages[source].date, end, recorded: rejected || !before.stages.admission.offerDate } } : {}) } }
     program = settleWaiting(program, before, today)
   }
   if (JSON.stringify(program) === JSON.stringify(before)) return data
@@ -90,12 +96,12 @@ export function selectWaiting(data: AppData, id: string, source: WaitingSource |
 
 export function waitingResult(program: Program, today = localDate()) {
   const offer = program.stages.admission.status === 'Offer'
-  if (program.stages.admission.status === '拒信') return null
-  if (offer && program.offerWaitDays !== undefined) return { days: program.offerWaitDays, offer: true, start: '', end: '', recorded: false, issue: '' }
+  const rejected = program.stages.admission.status === '拒信', ended = offer || rejected
+  if (offer && program.offerWaitDays !== undefined) return { days: program.offerWaitDays, offer: true, rejected: false, start: '', end: '', recorded: false, issue: '' }
   if (!program.waiting) return null
-  const start = offer ? program.waiting.frozen?.start ?? program.stages[program.waiting.source].date : program.stages[program.waiting.source].date
-  const end = offer ? program.stages.admission.offerDate || program.waiting.frozen?.end || '' : today
+  const start = ended ? program.waiting.frozen?.start ?? program.stages[program.waiting.source].date : program.stages[program.waiting.source].date
+  const end = rejected ? program.waiting.frozen?.end || '' : offer ? program.stages.admission.offerDate || program.waiting.frozen?.end || '' : today
   const days = dayDifference(start, end)
-  const issue = !start ? '起点日期未设置' : !end ? '请补填实际录取日期' : days !== null && days < 0 ? offer ? '录取日期早于起点，请检查日期' : '起点日期尚未到达' : ''
-  return { days: issue ? null : days, offer, start, end, recorded: offer && !program.stages.admission.offerDate && !!program.waiting.frozen?.recorded, issue }
+  const issue = !start ? '起点日期未设置' : !end ? rejected ? '拒信结束日期未记录' : '请补填实际录取日期' : days !== null && days < 0 ? ended ? '录取日期早于起点，请检查日期' : '起点日期尚未到达' : ''
+  return { days: issue ? null : days, offer, rejected, start, end, recorded: (rejected || offer && !program.stages.admission.offerDate) && !!program.waiting.frozen?.recorded, issue }
 }

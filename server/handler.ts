@@ -8,6 +8,7 @@ import type { Entry, Repository } from './repository'
 import { settleWaiting, waitingResult } from '../src/lib/waiting'
 import { DETAIL_POLICY_VERSION, FULL_DETAIL, parseHiddenFields, restrictedDetail, upgradeHiddenFields } from '../src/lib/detailAccess'
 import type { SensitiveField } from '../src/lib/detailAccess'
+import { publicUniversityId } from '../src/lib/schools'
 
 export const SITE_ORIGIN = 'https://kiana-planflamescion-applymaster.netlify.app'
 export const COOKIE_NAME = 'flamescion_session'
@@ -84,7 +85,7 @@ function inputData(value: unknown): AppData {
 export function serverStamped(previous: AppData, input: AppData, now: number): AppData {
   const at = new Date(now).toISOString()
   const byId = new Map(previous.programs.map(program => [program.id, program]))
-  let changed = JSON.stringify(previous.preparation) !== JSON.stringify(input.preparation) || JSON.stringify(previous.globals) !== JSON.stringify(input.globals) || JSON.stringify(previous.pinnedIds) !== JSON.stringify(input.pinnedIds) || JSON.stringify(previous.customization) !== JSON.stringify(input.customization) || JSON.stringify(previous.schools) !== JSON.stringify(input.schools) || previous.programs.length !== input.programs.length
+  let changed = previous.finalDecision?.selectedId !== input.finalDecision?.selectedId || JSON.stringify(previous.preparation) !== JSON.stringify(input.preparation) || JSON.stringify(previous.globals) !== JSON.stringify(input.globals) || JSON.stringify(previous.pinnedIds) !== JSON.stringify(input.pinnedIds) || JSON.stringify(previous.customization) !== JSON.stringify(input.customization) || JSON.stringify(previous.schools) !== JSON.stringify(input.schools) || previous.programs.length !== input.programs.length
   const programs = input.programs.map(raw => {
     const before = byId.get(raw.id)
     const program = settleWaiting(raw, before, at.slice(0, 10))
@@ -101,17 +102,20 @@ function publicData(data: AppData, large: boolean): AppData {
     // Never expose catalogs (which may contain private labels), non-Offer schools, or custom progress.
     const safe = createInitialData()
     return { ...safe, schemaVersion: 2, customization: defaultCustomization(), updatedAt: data.updatedAt,
+      ...(data.finalDecision?.selectedId ? { finalDecision: { order: [], abandoned: [], selectedId: data.finalDecision.selectedId } } : {}),
       pinnedIds: data.pinnedIds.filter(id => data.programs.some(p => p.id === id && p.stages.admission.status === 'Offer')),
       programs: data.programs.filter(p => p.stages.admission.status === 'Offer').map(p => {
         const blank = createProgram({ ...p, priority: 'E', difficulty: 'D1稳妥', difficultyCode: 'D1', url: '' })
         blank.stages.admission.status = 'Offer'; blank.stages.admission.offerDate = p.stages.admission.offerDate ?? ''
         const days = waitingResult(p)?.days
-        return { ...blank, updatedAt: p.updatedAt, ...(typeof days === 'number' ? { offerWaitDays: days } : {}) }
+        const schoolId = data.schools?.find(s => s.name === p.school)?.knowledgeId
+        return { ...blank, updatedAt: p.updatedAt, ...(typeof days === 'number' ? { offerWaitDays: days } : {}), ...(publicUniversityId(schoolId) ? { offerSchoolId: schoolId } : {}) }
       }),
     }
   }
   const safe = createInitialData(data.sortMode)
   safe.updatedAt = data.updatedAt
+  if (data.finalDecision?.selectedId) safe.finalDecision = { order: [], abandoned: [], selectedId: data.finalDecision.selectedId }
   const offers = new Set(data.programs.filter(program => program.stages.admission.status === 'Offer').map(program => program.id))
   safe.pinnedIds = data.pinnedIds.filter(id => offers.has(id))
   for (const program of safe.programs) if (offers.has(program.id)) {

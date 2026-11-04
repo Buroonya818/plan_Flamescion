@@ -1,6 +1,50 @@
 # 当前进度与续接断点
 
-更新时间：2026-11-03。
+更新时间：2026-11-04。
+
+## Phase32 / 2.5.0（开发中，未发布）
+
+### 当前有效摘要（优先于下方过程旧待办）
+
+- **功能、文档和完整隔离验收已完成，准备发布，尚未commit／push／部署。** 用户已授权验证后直接main和既有公网，无需再次确认，无子agent授权。
+- 最终**359/359单测、local153/153＋cloud15/15＋accounts26/26共194浏览器**、build／typecheck、两Function隔离、四preview／新增最终选择／拒信／政策对象跨服务和浏览器重启、launcher13、uv Excel22、生产audit0全部通过。最后后台`sh_1a536f898001Ggw4HTbhf6XuK1`已自动成功结束；THREE错误是原故障恢复用例预期路径。无活跃后台／子agent。
+- 应用与dist自最终index-DXcDaCie.js／CSS index-FRFbd3VC.css构建后未改；入口SHA `2d0ae5e7b272b9e1606f0c72aa3c3c147106f216dbd4cf22b3ca2de47e271427`，CSS SHA `2bd9ce9477aaa49e50e830aa5fbb5973bbf977c03fec3ab16aadcee9eb2352c0`。22JS/CSS、215PNG；两手册／README／5语言／2.5.0完成，无新栈。
+- 生产2.4.1只读baseline已通过（旧JS／CSS／账号保护保持，错误0／写入0）；CLI原site／main／allowed=[main]／Production6ae9e817…f395355 ready／daily cron保持。未访问真实账号或写生产新闻／申请／密码／隐私／计费。
+- **下一动作**：更新验收通过待发布记录→Git NUL列出本轮约52候选（排除原Pets／Schools／root两图和产物）并明确暂存→cached diff／索引及dist高置信扫描→正常commit／push test→CLI及GET确认旧生产不变→main正常快进push→原Netlify watch／正确commit ready与daily cron→新版verify-live --match-dist（22JS/CSS／215PNG／两新闻准确对象／两手册／账号保护）和两模型只读核验→发布记录[skip netlify]同步main/test回test。任何真实失败先实查，不force／reset或放宽断言。
+- 已明确暂存52个本轮文本文件，cached diff --check通过，未暂存追踪diff为空；索引52＋dist23文本高置信凭据／JWT／私钥／冲突／私人路径扫描0命中，排除0，原Pets／Schools／root两图和产物未暂存。不作绝对无秘密保证。下一动作正常commit／push test，尚未推送或部署。
+
+### 开发与验收过程记录（以下旧未完成项已由上方摘要覆盖）
+
+- 用户已授权三项功能、两本说明书／README更新，验证无误直接main与原公网；无子agent授权。原账号／密码／隐私／申请／计费不变，仅两则真实动向涉及对象修改获准。
+- 已依次实读PLAN／STATE全文、AGENT／AGENT_LIMITS，Git实查test同步origin/test，追踪文件干净，仅原Pets／Schools／两QQ原图未跟踪，保留不提交。2.4.1已完成，不重复发布。
+- 已核查WaitingPanel／waiting、App／Overview／OfferView、domain严格备份／serverStamped／公开Offer白名单／detailAccess、NewsFields／news服务端。现拒信会删除等待、无最终决策字段、旧无color回退蓝、动向无涉及对象，确需修改。新增规格已写PLAN Phase32。
+- **核心已实现，非最终验收**：可选finalDecision严格Offer引用／独立排序放弃／最终选定／撤销、ID隐私投影、Offer公开白名单只传selectedId（不传放弃或顺序）、真实录取变更／删除／清空清理，serverStamped仅最终选定和撤销更新账号业务时间。FinalDecision菜单数字、指针浮卡＋占位／FLIP／键盘排序、金光候选／红色二次确认、最底部二次撤销；大卡／较大校徽／总览Offer总数／录取模式、红金主题与有限无声自动烟花／reduce静态均已接。公共Offer可选offerSchoolId仅白名单传本Offer准确身份、不传私有学校目录。
+- 等待无显式color时默认准确主题，原显式色不改；灰起点有徽、拒信深灰置底／黑白徽／过程天数，真实拒信冻结服务器标记日、旧拒信无结束日不猜。普通卡与拖动浮卡规则已同步，原Offer冻结仍保持。
+- 动向schema／前端已写：scope国家／学校、1–50已选地区知识库准确ID或手填校名、服务端地区／长度／去重／纯文本校验，投稿与admin共表单。新增258条精简newsUniversityCountries索引及生成脚本，不将完整排名库拉入首屏；LatestNews改懒加载。生产只读GET已确认准确两ID：美国4bcd28b5…版本2／西雅图，英国3a91dd37…版本1。server/news250为精确ID＋原版本／时间／全文guard的幂等纯读取兼容迁移（美国→usa-universityofwashington、英国→country，更新派生公开版本），零匿名写入、明确后续编辑优先；下次已有授权管理CAS写时存规范记录。无生产申请或新闻写入。
+- **已实测**：首轮typecheck通过；完整353/353单测通过（这是增加news／server新测试、offerSchoolId等最后小步之前，不能当最终）；e2e/phase32前三项**3/3通过**：放弃／取消／置底、排序取消／独立保存不改时间、指针浮卡实际拖动、红色确认取消／确认、刷新最终选择、烟花、最底撤销取消／确认、灰／黑白徽／拒信用时、隐藏身份和只读无写入口、录取大卡／reduce。
+- 新增或主要修改：src/lib/finalDecision及test、components/FinalDecision、WaitingPanel／Celebration／Dashboard／OfferView／App、types/domain/detailAccess/AdvancedAdmin/server handler与tests、news前后端／new250／生成索引与脚本、styles、e2e/phase32。两手册／五语／README／版本**还未更新**（package和dist仍2.4.1）；最新news tests／offerSchoolId后尚未重跑单测／typecheck。
+- 下一步第一动作：typecheck＋news／handler／finalDecision定向单测，补账号级隔离／公开品牌投影和动向UI单／多选／手填／地区清理／纯文本／投稿私审浏览器；五语言及两手册／README／2.5.0同步，补320px真实截图、触控／跨重启。旧等待默认蓝／灰无徽／拒信移除等断言需要按新规格定点同步，不能放宽安全要求。最后完整gates→test→main→公网及两新闻准确对象只读核验，尚未commit／push／部署。活跃后台／子agent：无；外部阻塞：无。
+- **后续小步已完成（覆盖上条待办中对应部分）**：新news／handler／finalDecision四文件55/55定向、typecheck通过；新增release250Guide／phase32三外语完整UI和错误／双手册共享8段，package／lock2.5.0、README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY候选同步，无新栈。原现行手册“拒信移除”已替换，历史release不改。
+- 新五语＋两手册定向浏览器首轮14项13过，320px最终菜单测试因has选择器同时命中父等待dialog与子决策dialog失败（非布局）；改为直接子节点:has(> .final-decision)，单独320px五语**1/1复过**。其它13含core3、desktop五语、两手册／记录／舞台均过；已实际看德语320px最终菜单（金边／数字／校徽与按钮无横溢），desktop截图被下一次Playwright清理，需后续重生成查看。
+- **账号动向定向3/3浏览器通过**：单校→多校／手填、取消地区清理、私审草稿折叠／恢复、admin再编辑发布、Seattle准确身份／非St.Louis、纯文本不执行和无投稿人、五语320px控件均在边界／草稿保持。已看德语320px新院校手填截图。两套browser运行均已结束。
+- 新文案后完整unit首轮**353/356**：一处真实安全问题为公开offerSchoolId复制任意private knowledgeId，已改只允许258公共知识库ID（src/lib/schools公用白名单），保留原隐私测试不放宽；公开日志“平台管理员”触发原禁止内部词，已把公开文案改“投稿与审核”；旧release241当前版本断言改为保留历史241，新增release250当前／双手册／全词典测试。新增accounts最终选择／CAS／跨账号／隐藏ID／仅公共精确校徽测试和news授权对象断言。**这些最后修复及新增测试尚未跑**。
+- 新smoke-accounts已补：UI选定001、排序003→001／放弃003、004拒信保留，跨真实服务／浏览器重启后检查最终选择／脱敏ID／拒信冻结，UI撤销再检查原等待色／顺序／费用等；动向已加Seattle＋手填并跨重启。verify-live已更新scope严格公共白名单、两篇准确对象／旧正文、2.5发布与手册关键字，尚未执行新版脚本。
+- e2e/phase32新增真实320触控取消／再次拾起（尚未跑）及最终工作台截图；phase29用显式sky继续证明非默认色无图、灰徽改可见，phase30取消后默认学校主题与不写color，phase15拒信保留断言已按规格同步。还须独立跑这些定向、修真实失败并看最终大卡，再build／全单测359左右及完整三浏览器／四preview、Function／launcher／Excel／audit／最终扫描／test→main→公网。
+- 当前未commit／push／部署，生产仍2.4.1，未操作真实账号或新闻库写入。所有后台／子agent：无。**下一步第一动作：重跑完整unit＋typecheck（验证3修复及新增账户测试），再phase32＋29＋30＋15定向浏览器；后续冻结候选跑完整gates。**
+- **最新验证和修复（优先于上条）**：新增账户用例最初把PUT响应与GET含authenticated／visibility响应整对象比较，已按实际GET包装精确断言（不弱化data／revision）；另一次旧PBKDF分享注销5秒在并行typecheck时超时，未改密码强度或超时，独立完整重跑**40文件359/359单测通过**。typecheck／两个smoke／verify脚本node --check通过。
+- phase32＋29＋30＋15定向20项**19通过、1真实触控取消bug**：setDraft函数式回调稍后读取已清空drag.current导致崩溃。已先捕获held再使用held.initial，不改断言；弃选浮卡底色也按灰色同步。完整phase32 **6/6复跑通过**（鼠标／键盘、320真实touchCancel／重复拾起、五语言两宽、最终／撤销／只读／录取）。已实际看最终红色总览＋校徽＋Offer总数与烟花工作台截图、德语1440／320决策截图，控件和文案正常。最新该UI小修后需最终build／全unit与完整浏览器。
+- 新动向3/3账号浏览器此前已通过，smoke跨重启／verify最新版脚本尚未执行。下一步冻结应用，最终build／359unit／Function→完整local153＋cloud15＋accounts26预计194浏览器及四preview／跨重启；任何失败先读trace实修。再launcher13／uv Excel22／生产audit／秘密及产物扫描、只读生产基线、明确暂存（排除Schools／Pets／root两原图）→test→main→原站发布及新版verify-live只读核验。当前无后台／子agent，未提交推送或部署。
+- **最终候选build／typecheck、359/359完整单测、两Function独立隔离、215徽资源一致性与diff检查全部通过**。应用自此冻结，无真实失败不改源码。入口index-DXcDaCie.js 656,577bytes／Nodegzip188,410／SHA256 `2d0ae5e7b272b9e1606f0c72aa3c3c147106f216dbd4cf22b3ca2de47e271427`；CSS index-FRFbd3VC.css80,896bytes／SHA `2bd9ce9477aaa49e50e830aa5fbb5973bbf977c03fec3ab16aadcee9eb2352c0`；共22JS/CSS，215PNG齐全，LatestNews11.44KB独立lazy，与原校库共享chunk，不拉全排名进首屏。已有地图大chunk警告保留，无新依赖。
+- 现准备启动cloud15→accounts26→local153→四preview串行流水线，任一失败即停。运行期不改应用／测试，不并行其它浏览器；可只读复查或运行非浏览器launcher／Excel／audit。完整浏览器／跨重启未完成前不得标最终验收或发布。
+- **当前唯一活跃后台`sh_1a51976fc001NOgFyg520omOjJ`**：上述完整cloud→accounts→local→preview→pets-preview→accounts-preview（新增最终决策／拒信／学校政策对象跨服务浏览器重启）→proxy，任一失败即停。等待自动通知、不轮询；运行期不改被测源码或并行其它浏览器。无子agent，尚未暂存／commit／push／部署。
+- 并行非浏览器gates已完成：launcher13/13、uv离线Excel22原数据／填色、生产audit0、git fetch通过；两Function和最终359unit已在上方通过。CLI只读再次确认原site／main／allowed=[main]／Production6ae9e817…／f395355 ready不变，每日cpt-refresh仍`0 0 * * *`。
+- 已用Git NUL路径精确扫描**50本轮候选文本＋23dist文本**：高置信凭据／JWT／私钥／冲突／私人机器路径0命中、候选排除项0，无未知后缀；原Pets／Schools／root两图未纳入。先前非NUL预扫误将带引号用户路径计数为58，已以本次准确50为准，不冒称绝对无秘密保证。最终暂存后仍须按索引重扫。应用与dist自最终build后未改；目前唯一后台仍上条完整浏览器流水线，禁止轮询。
+- 流水线等待期间仅更新ACCEPTANCE最新359／定向／构建结果、README历史默认规则与docs/UNIVERSITY_BRANDING的2.5默认／灰徽／黑白拒信／最终公开身份说明，未改应用或被测测试。现候选文本预计51（增加品牌说明，最终以Git NUL实数为准），最终扫描需包含它。后台`sh_1a51976fc001NOgFyg520omOjJ`仍只等待自动通知、不主动查进度；收到完整结果前不暂存／发布。若失败，先依据通知具体失败trace处理；若全过，运行生产2.4.1只读baseline（不带match-dist以兼容旧scope）后按test→main发布并新版match-dist。无子agent、无其它后台、无外部阻塞。
+- **上述完整流水线已自动结束**：cloud15/15、accounts26/26全部通过；local**152/153**。唯一phase27庆祝相邻按钮旧断言仍要求“新建等待记录表”，本轮用户明确中间加入“最终决策”，已仅更新为庆祝←最终决策←新建等待记录表两条精确位置断言，原无自动庆祝／有限／随机／reduce／真实进度宽度和业务不改全部保留。应用和最终dist不改。四preview因任一失败即停尚未跑，无活跃后台／子agent。
+- 下一步先定向复跑此phase27项，再四preview／跨重启与最终完整local153（不用重复已过且应用未变的cloud15／accounts26）；所有最终门禁通过才正常test→main发布。候选文本现在预计52（新增e2e/phase27），最终以Git NUL清单为准。未commit／push／部署。
+- phase27失败项定向**1/1通过**；四套preview／pets／accounts跨服务浏览器重启／proxy现已**全部通过**，包含新增最终选择／排序放弃／拒信冻结／撤销／Seattle＋手填政策对象重启断言，未放宽任何安全或超时。生产2.4.1 `verify-live`只读baseline也已通过，原JS／CSS哈希与已发布记录完全相同，账号保护／中德320px正常，错误0／写入0。
+- 当前只剩最终独立完整local153复跑、最终扫描暂存／发布与公网核验；cloud15＋accounts26／359unit／build／Function／四preview／launcher／Excel／audit均已过且应用未改。准备启动local后台，运行期只读／文档、不改被测源码。
+- **当前唯一活跃后台`sh_1a536f898001Ggw4HTbhf6XuK1`**：最终独立完整local153单worker复跑，等待自动通知、不轮询；不并行浏览器／不改src/server/tests。结束成功后直接52左右候选明确暂存／索引扫描→test正常push→CLI确认旧生产不变→main快进正常push→原Netlify watch／正确commit ready／daily cron→新版verify-live --match-dist和两模型只读核验→文档收尾[skip netlify]同步main/test回test。若失败先读通知trace，不放宽断言。无子agent／外部阻塞，未提交推送部署。
 
 ## Phase31 / 2.4.1（已发布并核验）
 

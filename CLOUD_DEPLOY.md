@@ -2,6 +2,8 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
+**2.5.0完整隔离验收通过，待部署**：359单测／194浏览器、四preview／跨重启及其它gates全过。新增可选`finalDecision={order,abandoned,selectedId?}`，仅允许真实Offer引用并按账号存档；严验、CAS和敏感字段ID重映射保持。`order`与`abandoned`为偏好，不改业务时间，`selectedId`选择／撤销用服务端时间；公开Offer只返selectedId及必要offerSchoolId，不返偏好或私有目录。拒信保留waiting与frozen，不初始化或批量迁移申请库。动向新增scope与universities（准确ID或地区＋手填名），仍用原独立文档、私审与角色／同源／限速／CAS。`server/news250.ts`仅对两篇用户指定旧动向做精确guard的幂等读取规范化，GET无写库、显式编辑优先，下次授权管理写入才CAS持久化；发布后只读确认其对象及原正文。完整Functions与dist一并test→main发布，不需新环境变量、凭据、服务或计费改动。
+
 **2.4.1已发布并核验**：347单测／188浏览器及四preview／跨重启、build／两Function和其它gates全过。应用`f395355`正常test→main，Production `6ae9e817e3971eaec8366b1d` published ready／commit正确；21JS／CSS及215PNG全部匹配dist，最新弹窗／手册／账号保护和独立120秒两模型只读核验通过，错误0／生产写入0。新增用户提供校徽／共用关系、知识库60×40校徽与Natural Earth 1:50m地图；无新服务或依赖，无需初始化／迁移云库，不改账号／密码／隐私／业务／计费。旧20秒模型检查冷启动超时仍保留，不冒称已过。
 
 **2.4.0-pre1已发布并核验**：345单测／184浏览器、两Function隔离、四preview／跨重启及其余隔离gates全过；应用`60c46f9`正常test→main，Production `6ae997a4350d9af90342bd99` published ready／commit正确。全部21个JS／CSS、191张校徽与258主题来源逐项匹配最终dist；2.4.0-pre1弹窗／手册／账号保护／公开接口边界通过，错误0／写入0，平台确认每日`cpt-refresh`／`0 0 * * *`保持。`--pets`的20秒旧超时在冷启动公网下不足，另以120秒只读检查确认两名角色均渲染，未修改超时或将超时当通过。部署内容含独立258校配色、191已审校徽及本地启航地图，不需要环境变量、数据库初始化、定位权限或外部地图服务。出发cityId只在`flamescion.sailing.origin.v1`本机键，不迁移账号资料或云端档案。原账号／密码／隐私／业务／计费及用户素材保持。

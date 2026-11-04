@@ -753,6 +753,71 @@ html:not([lang^="zh"]) .status-badge, html:not([lang^="zh"]) .status-option { wh
 .waiting-palette-sources { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 10px; line-height: 1.6; }
 @media (max-width: 400px) { .waiting-palette { grid-template-columns: minmax(0, 1fr); } }
 .celebrate-button { border-color: #dc969e; color: #92273d; background: #fff0e8; }
+
+/* Final choice is account data, never a global preference shared with another account. */
+body:has(.has-final-program) { background: #fff3e5; }
+body:has(.has-final-program)::before { background-image: linear-gradient(140deg, #a51e31, #ffe3a4 55%, #d64c38); opacity: .17; }
+.has-final-program { --primary: #b42338; --border: #e5b19b; }
+.has-final-program .brand-mark { background: #b42338; }
+.has-final-program .panel { border-color: #e7b5a1; }
+.has-final-program .section-heading h2, .has-final-program .brand h1 { color: #982136; }
+.final-overview { background: #a71f33; border: 2px solid #e3b358; }
+.has-final-program .final-overview .section-heading h2 { color: #fff3d1; }
+.final-overview .collapse-toggle { color: #fff3d1; }
+.final-program-card { position: relative; padding: clamp(24px, 5vw, 64px); display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; min-width: 0; overflow-wrap: anywhere; border: 2px solid #d7aa52; border-radius: 18px; background: radial-gradient(ellipse at 50% 0, #c83544, #9c1b30 80%); color: #fff6db; box-shadow: inset 0 0 0 5px #f9dda31f, 0 12px 32px #8e293321; }
+.final-program-card h2 { color: inherit; font-size: clamp(25px, 4vw, 46px); line-height: 1.25; margin: 0; }
+.final-program-name { margin: 0; font-weight: 750; font-size: clamp(23px, 3.5vw, 40px); line-height: 1.35; }
+.final-kicker { font-size: 14px; font-weight: 700; letter-spacing: .12em; }
+.final-school-mark { width: clamp(100px, 15vw, 180px); height: clamp(100px, 15vw, 180px); padding: 12px; background: #fff9ef; border: 2px solid #e5c16b; border-radius: 20px; object-fit: contain; }
+.final-offer-total { padding-top: 18px; border-top: 1px solid #f8d99277; width: 100%; font-weight: 700; }
+.final-program-card.is-compact { padding: 20px; border: 0; box-shadow: none; background: transparent; gap: 12px; }
+.final-program-card.is-compact h2 { font-size: 25px; }
+.final-program-card.is-compact .final-program-name { font-size: 22px; }
+.final-program-card.is-compact .final-school-mark { width: 110px; height: 110px; }
+.final-decision { min-width: 0; }
+.final-decision > * + * { margin-top: 16px; }
+.final-decide-button { background: #bc1834; color: #fff; border: 2px solid #851126; box-shadow: 0 5px 16px #a81c3a35; font-weight: 800; font-size: 20px; padding: 15px 25px; white-space: normal; }
+.final-decide-button:hover:not(:disabled) { color: #fff; background: #94102a; }
+.final-decision > .final-decide-button { display: block; width: 100%; }
+.final-instruction { padding: 12px; border-radius: 9px; background: #fff0df; color: #962237; font-weight: 700; line-height: 1.65; }
+dialog:has(> .final-confirm), dialog:has(.final-confirm) { border: 3px solid #bc1834; background: #fff1ed; }
+dialog:has(.final-confirm) .modal-heading { color: #a51a32; }
+.final-confirm { font-size: 18px; line-height: 1.7; overflow-wrap: anywhere; }
+.decision-list { display: flex; flex-direction: column; gap: 14px; }
+.decision-card { position: relative; display: flex; gap: 16px; align-items: stretch; padding: 18px; border: 1px solid #bacbdb; border-radius: 12px; min-width: 0; color: #24364a; }
+.decision-number { display: grid; place-items: center; flex: 0 0 35px; font-size: 25px; font-weight: 800; border-right: 1px solid #24364a33; padding-right: 14px; }
+.decision-content { flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; overflow-wrap: anywhere; }
+.decision-content > strong { position: relative; font-size: 18px; line-height: 1.65; padding-right: 75px; z-index: 1; }
+.decision-status { position: relative; font-weight: 700; z-index: 1; }
+.decision-school-mark { position: absolute; right: 0; top: 0; width: 70px; height: 80px; opacity: .25; pointer-events: none; }
+.decision-card.is-abandoned { color: #505965; border-color: #aeb5bf; }
+.decision-card.is-abandoned .decision-school-mark, .waiting-card.is-rejected .waiting-school-mark { filter: grayscale(1); }
+.decision-card.is-selected { border: 3px solid #c12d3f; }
+.decision-card.is-placeholder > * { visibility: hidden; }
+.decision-card.is-placeholder { border: 2px dashed #86714b; }
+.decision-list.is-choosing .decision-card:not(.is-abandoned) { border: 2px solid #c28b1c; animation: decision-gold 1400ms ease-in-out infinite alternate; }
+.final-select { background: #fff3c2; border-color: #a87a0d; color: #6b4700; font-weight: 700; width: 100%; white-space: normal; }
+.decision-floating { position: fixed; z-index: 1000; pointer-events: none; box-shadow: 0 15px 35px #3d322a55; scale: 1.02; }
+body.decision-sorting { user-select: none; cursor: grabbing; }
+.decision-list .waiting-drag { touch-action: none; }
+.revoke-final { text-align: center; margin: 60px 0 12px; padding: 28px 12px; border-top: 1px solid #deb29e; }
+.waiting-card.is-rejected { border-color: #aab1ba; color: #394453; }
+.waiting-card.is-rejected .waiting-label { color: #394453; }
+.waiting-card.is-rejected .waiting-school-mark { opacity: .24; }
+.news-school-picker { grid-column: 1 / -1; min-width: 0; }
+.news-school-picker input:not([type="checkbox"]), .news-school-picker select { width: 100%; min-width: 0; }
+.news-school-options { max-height: 230px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 12px 0; padding: 10px; }
+.news-school-options label { display: flex; flex-direction: row; align-items: flex-start; gap: 8px; overflow-wrap: anywhere; }
+.news-school-options input { flex-shrink: 0; }
+.news-manual-school { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; align-items: end; }
+.news-manual-school > button { grid-column: 1 / -1; white-space: normal; }
+.news-selected-schools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.news-selected-schools > span { display: flex; gap: 10px; align-items: center; padding: 5px 10px; border-radius: 8px; background: #edf1f7; overflow-wrap: anywhere; min-width: 0; }
+.news-policy-target { color: #35475b; line-height: 1.65; margin-top: 12px; overflow-wrap: anywhere; }
+.news-policy-target ul { margin: 5px 0 0; padding-left: 22px; }
+@keyframes decision-gold { from { box-shadow: 0 0 4px #d6a02c55, inset 0 0 5px #ffe08255; } to { box-shadow: 0 0 20px #d6a02c99, inset 0 0 14px #ffe08299; } }
+@media (max-width: 600px) { .news-manual-school { grid-template-columns: minmax(0, 1fr); } .decision-card { gap: 10px; padding: 12px; } .decision-number { flex-basis: 25px; padding-right: 10px; font-size: 22px; } .decision-content > strong { font-size: 16px; padding-right: 45px; } .decision-school-mark { width: 45px; height: 65px; } .final-program-card { gap: 14px; padding: 24px 15px; } }
+@media (prefers-reduced-motion: reduce) { .decision-list.is-choosing .decision-card:not(.is-abandoned) { animation: none; box-shadow: 0 0 0 3px #e2b951; } .decision-floating { scale: none; outline: 2px solid #a87a0d; } }
 .celebration { position: absolute; inset: 0; z-index: 10; pointer-events: none; overflow: hidden; border-radius: 12px; }
 .waiting-panel { position: relative; }
 .celebration-message { position: absolute; top: 15%; left: 50%; translate: -50% 0; width: max-content; max-width: 90%; padding: .8rem 1rem; border-radius: 12px; color: #8d283d; background: #fff6df; border: 1px solid #eac2a2; text-align: center; box-shadow: 0 4px 20px #6a3c4020; }

@@ -1,5 +1,13 @@
 # 本轮验收与发布
 
+## Phase32 / 2.5.0（完整隔离验收通过，待发布）
+
+- 实现政策涉及对象、最终决策／唯一最终专业喜庆展示、等待默认主题与拒信保留；两手册／README／五语言／package2.5.0已同步候选。不新增依赖或技术栈，原账号／密码／保护／申请／计费不重置。
+- 最终候选已实测：40文件**359/359单测**、build／typecheck、两Function独立构建隔离、215PNG与dist一致、launcher13、uv离线Excel22、生产audit0。最终入口index-DXcDaCie.js656,577bytes／Nodegzip188,410／SHA256 `2d0ae5e7b272b9e1606f0c72aa3c3c147106f216dbd4cf22b3ca2de47e271427`；CSS index-FRFbd3VC.css80,896bytes／SHA `2bd9ce9477aaa49e50e830aa5fbb5973bbf977c03fec3ab16aadcee9eb2352c0`，22个JS／CSS。应用已冻结。
+- 定向浏览器已过：最终决策6/6（含真实320px触控取消／重复拾起、鼠标／键盘、两宽五语、红色二次确认／底部撤销／只读隐私／录取大卡、灰／拒信徽）；news账号3/3（单／多校／手填／地区清理／私审与纯文本／五语320px）；两手册和记录9项通过；旧phase15／29／30共14项按新规格复过。已看最终红金总览和烟花／德语两宽决策及320px投稿截图。触控取消的真实异步空ref问题已修并复过；任意private knowledgeId不再进入公开offerSchoolId，只传258已知公共ID，原隐私断言保留。
+- **最终完整cloud15/15、accounts26/26、local153/153，共194浏览器全部通过**；旧庆祝位置断言已按用户要求改为“新建等待记录表→最终决策→庆祝”，原无自动播放／随机有限／减少动态／真实进度断言保持，最终全套实际复过。四preview／跨服务浏览器重启全部通过（含最终选择、排序放弃、拒信冻结、撤销与学校政策对象），生产2.4.1只读baseline也通过，原哈希和保护不变。50候选文本＋23dist文本初扫零高置信命中、排除项0；后续文档及新改旧测试加入后，最终索引仍需重扫。准备正常test→main发布，尚未commit／push／部署。
+- 两则生产动向仅只读确认准确ID／原版本／全文；纯读取兼容迁移严格匹配两篇旧记录，为美国增加Seattle的usa-universityofwashington、英国设country并产生新派生公开版本，后续显式编辑优先。GET不写库，下次已授权管理CAS写入时规范化落库，不发测试投稿／公告。
+
 ## Phase31 / 2.4.1 共用校徽、知识库放大与地图精细度（已发布并核验）
 
 - 用户提供`Schools/`素材已逐图核验身份；采用25个目标ID（24个新增＋Nottingham替换），覆盖215／258所，43所仍缺图。共用组：Nottingham／Ningbo／Malaysia，CUHK／CUHKSZ，HKUST／HKUST GZ，CityU／CityU DG；素材按用户提供、许可未独立核验记录，不伪造Commons来源。
