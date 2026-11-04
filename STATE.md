@@ -2,11 +2,32 @@
 
 更新时间：2026-11-04。
 
-## Phase33 / 2.5.1（隔离验收通过，已授权提交上线）
+## Phase33 / 2.5.1（已发布，主资源／界面／保护核验通过）
 
-### 当前有效断点（优先于下方过程旧待办）
+### 当前有效摘要（优先于下方过程旧待办）
+
+- **2.5.1已正常提交test→main并发布原站。** 应用`838a4cbff56bce04c1ea1a8ca26b2a26befb3136`，Production `6aeb3f5e8b23e4e6baf4f187` published ready／publishedAt `2026-11-04T14:21:39.565Z`，原site／main／allowed=[main]与每日cpt-refresh保持。用户本轮明确授权“请提交上线”，无子agent。原账号／密码／隐私／业务／计费与用户素材未改，无真实账号登录或生产业务写入。
+- 四项功能、五语言／两手册／README／2.5.1及369单测、199浏览器（local158／cloud15／accounts26）、build／typecheck、两Function隔离、四preview／跨重启、launcher13／Excel22／生产audit0均完成通过；源码自最终build未改。
+- **公网全部22JS/CSS与dist逐字节SHA精确一致**；国旗／许可／SVG安全检查通过。匿名账号保护及管理401、公告／动向公开白名单、CPT66记录、中德320px手册、唯一最新v2.5.1及全部新文案通过；两模型独立120秒真实渲染、展开后可见原作者／测试标识／HI通过，页面错误0／写请求0，已实际看live-2.5.1和qkiana截图。
+- **核验限制如实保留**：默认30秒verify-live受大地图下载慢而失败；独立120秒／仅传输错误重试通过全部22代码资源，但215校徽逐图远程检查在Manchester连超时3次中断，不能称全部215公网核验通过。校徽素材本轮未改，本地215一致性和浏览器全套已过；未发现哈希错配。原失败记录未抹去，默认脚本超时未改，仅新增错误文件名上下文。临时浏览器selector／折叠署名误用innerText问题已按真实dialog及展开details修正后通过，不改应用或放宽断言。
+- 当前无后台／子agent。准备将8个发布记录／核验日志文本用`[skip netlify]`提交同步main／test并回test，避免重复生产构建；完成后CLI确认Production仍为应用838a4cb。功能与部署无待办，全量校徽公网核验的网络限制保留在ACCEPTANCE，不重复发布。恢复时先查Git和Production，不据下方历史断点重启开发或部署。
+
+### 公网核验过程（下方旧断点由上方摘要覆盖）
+
+- **最新：Production `6aeb3f5e8b23e4e6baf4f187` published ready**，publishedAt `2026-11-04T14:21:39.565Z`，完整应用commit `838a4cbff56bce04c1ea1a8ca26b2a26befb3136`正确，原site／main／allowed=[main]与每日cpt-refresh=`0 0 * * *`保持。watch后台已结束，不重复部署。当前main仅发布状态文档尚未提交，源码和dist均未变。
+- 两次公网2.5.1 match-dist均入口JS／CSS及入口引用chunk SHA全匹配，但后续静态chunk GET出现30秒超时；后台`sh_1a6f2c495001Iv0h8vNHC6CAKY`已失败结束，模型检查因此未执行。未改超时或将失败当通过。只给verify-live静态chunk循环加具体文件名错误上下文（核验辅助脚本，应用／dist不改），下一步用相同标准定位准确失败资源；当前无后台／子agent／生产业务写入。
+- 错误上下文已定位SailingGlobe-DrRxAPV0.js（约1.05MB）。独立120秒只读GET实际200／br，头5.07秒、完整下载28.816秒、1,051,550bytes且SHA `48392448787b843a123ef39b10713f26d73aad4b8ad81afc52eabb2a5f1eacf5`精确匹配dist；另一curl HEAD30秒0字节超时，证明公网传输波动／慢链路，不能冒称原30秒全过。应用／默认脚本超时仍不改。下一步独立120秒网络窗口执行原verify-live全部原始断言（仅本次进程的30秒网络signal替换120秒，明确区分原30秒失败），然后两模型120秒只读检查；安全／隐私／页面错误／写请求断言原样保持，不改账号或业务。
+- **当前唯一后台`sh_1a6f83fee001uXj6nDkjFJamR9`**：上述独立120秒全资源／公共API／中德320px／最新版本与手册原断言，成功后独立120秒两模型；等待自动通知，禁止轮询／sleep／并行浏览器／修改被测脚本和源码。尚未收结果；下一动作按成功结果完成截图人工查看与8文件左右收尾（新增verify-live仅错误上下文日志，docs-only [skip netlify]提交以避免新部署）、同步main/test回test并核Production保持；若失败先处理实际错误，不伪造通过。无子agent，原生产业务未写入。
+- 上条后台已失败结束：Globe通过后，SailingMap-Dlpt010i.js读取途中UND_ERR_SOCKET／other side closed（不是哈希或安全断言失败），两模型仍未执行。下一步独立只读网络验证采用每GET独立连接／120秒／最多3次**仅传输错误重试**（HTTP状态／内容／哈希／隐私断言不重试或放宽），执行原verify-live全部断言后模型检查；默认脚本30秒仍保持，失败记录不抹去。当前无后台，应用838a4cb与生产deploy不变，不重新部署。
+- 独立120秒／仅网络重试运行已结束：**全部22JS/CSS逐字节SHA与dist一致，国旗／许可／无主动SVG检查通过**；215徽的逐图网络核验在Manchester遭3次连接超时而中断，未发现哈希不符，不冒称全部215公网核验完成。频繁ECONNRESET／10秒connect超时为本机到Netlify传输问题，继续全图重跑会阻塞关键接口／UI检查。下一步独立运行公共API保护、2.5.1最新提示／双语320手册和两模型只读浏览器，记录全图公网核验因网络受限；本地215图一致性／完整199浏览器均已过。无后台／子agent，不改应用或重新部署。
+- **独立公共API只读检查已通过**：账号enabled／initialized=true、account=null，匿名data／五个管理入口401；公告／动向／更新元信息公开白名单、CPT66准确数量和时间正常。随后浏览器已找到并读到唯一v2.5.1及四项新文案，但确认按钮错误限定在latest-release-notice内容div内（按钮实际在外层dialog）导致脚本超时；需按既有verify-live的dialog作用域点确认，仅修临时检查脚本selector，不改应用／超时。手册和两模型尚未执行。当前无后台。
+- 下一步收该后台实际结果：失败先处理网络／具体断言，不能放宽安全要求；成功后实看live-2.5.1.png与qkiana截图、更新7份左右发布文档，docs-only [skip netlify]提交同步main/test回test，CLI确认Production仍应用838a4cb，不重复构建。
+
+### 发布过程记录（以下旧断点由上方当前状态覆盖）
 
 - **用户最新明确“请提交上线”**，覆盖下方早期未授权边界；现获准正常commit／push test→main→现有Netlify生产及公网只读核验。无子agent授权，不改生产账号／密码／隐私／业务／计费，不发测试数据。Git实查test／main／origin两分支仍b2e7180，fetch成功；369unit／199browser／四preview及最终dist验证保持，不需重做开发。
+- **当前发布断点：应用`838a4cbff56bce04c1ea1a8ca26b2a26befb3136`已正常push test，再确认旧生产原JS／CSS／匿名401与CLI旧deploy完全不变后，main从b2e7180快进并正常push成功。** 无force／reset，当前main；索引36文本＋22dist文本高置信扫描0命中、排除0，原素材及产物未提交。源码／最终dist未改。
+- **唯一活跃后台`sh_1a6efa53f00114XiuOHzNlYv1N`**：Netlify CLI watch等待原站生产发布，等自动通知不轮询；无子agent。尚未核实新deploy ready或执行2.5.1公网match-dist，不能标上线核验完成。下一动作收到watch结果后CLI白名单查正确完整commit／published ready／main／allowed=[main]／每日cpt-refresh，再verify-live --match-dist及独立120秒两模型只读核验，最终发布记录[skip netlify]同步main／test回test。
 - 发布实查：CLI原site／main／allowed=[main]、旧Production6aead3d618e8ceb5b2e89462 ready／应用741b6d9／每日cron未变。verify-live已改2.5.1发布与手册关键词（只改核验脚本，不改应用或dist）。下一步旧生产只读baseline→明确暂存36候选文本（以Git NUL实数为准，排除原素材与产物）／索引扫描→正常commit／push test→确认旧生产未变→main快进push／原站ready及正确commit／cron→match-dist与两模型只读核验→docs-only [skip netlify]同步两分支回test。当前无后台／子agent，未提交／push／部署。
 - 旧生产baseline首次原JS／CSS全部SHA与2.5.0记录精确一致，随后公共API GET出现UND_ERR_CONNECT_TIMEOUT（网络连接超时，未改测试或当作通过）。正在用原命令复核；最新应用dist哈希保持、verify-live node --check与git diff --check通过，未改应用。先baseline成功再提交／发布。
 - **旧生产2.5.0只读baseline原命令复核完整通过**：原JS／CSS哈希完全一致，账号保护／匿名401、中德320px及版本记录正常，页面错误0／生产写入0。已明确暂存36个本轮文本（含5新文件及verify-live），cached diff --check通过，未暂存追踪diff为空，原Pets／Schools／root两原图及产物未暂存。下一步索引最终扫描→正常commit和push test，再核旧生产未变后main快进发布。无后台／子agent。

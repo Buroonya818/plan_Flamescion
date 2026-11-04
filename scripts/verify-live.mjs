@@ -21,8 +21,10 @@ for (const path of assets) {
 if (matchDist) {
   const chunks = (await readdir('dist/assets')).filter(file => /\.(js|css)$/.test(file))
   for (const file of chunks) {
-    const response = await get(`/assets/${file}`); assert.equal(response.status, 200)
-    assert.equal(sha(Buffer.from(await response.arrayBuffer())), sha(await readFile(`dist/assets/${file}`)), `Asset mismatch: ${file}`)
+    try {
+      const response = await get(`/assets/${file}`); assert.equal(response.status, 200)
+      assert.equal(sha(Buffer.from(await response.arrayBuffer())), sha(await readFile(`dist/assets/${file}`)), `Asset mismatch: ${file}`)
+    } catch (cause) { throw new Error(`Read-only static asset verification failed: ${file}`, { cause }) }
   }
   console.log(`All ${chunks.length} JS/CSS assets match dist byte-for-byte.`)
   for (const code of ['hk', 'cn', 'eu', 'qa']) {
