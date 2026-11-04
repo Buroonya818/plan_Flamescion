@@ -10,7 +10,7 @@
 - 四项功能、五语言／两手册／README／2.5.1及369单测、199浏览器（local158／cloud15／accounts26）、build／typecheck、两Function隔离、四preview／跨重启、launcher13／Excel22／生产audit0均完成通过；源码自最终build未改。
 - **公网全部22JS/CSS与dist逐字节SHA精确一致**；国旗／许可／SVG安全检查通过。匿名账号保护及管理401、公告／动向公开白名单、CPT66记录、中德320px手册、唯一最新v2.5.1及全部新文案通过；两模型独立120秒真实渲染、展开后可见原作者／测试标识／HI通过，页面错误0／写请求0，已实际看live-2.5.1和qkiana截图。
 - **核验限制如实保留**：默认30秒verify-live受大地图下载慢而失败；独立120秒／仅传输错误重试通过全部22代码资源，但215校徽逐图远程检查在Manchester连超时3次中断，不能称全部215公网核验通过。校徽素材本轮未改，本地215一致性和浏览器全套已过；未发现哈希错配。原失败记录未抹去，默认脚本超时未改，仅新增错误文件名上下文。临时浏览器selector／折叠署名误用innerText问题已按真实dialog及展开details修正后通过，不改应用或放宽断言。
-- 当前无后台／子agent。准备将8个发布记录／核验日志文本用`[skip netlify]`提交同步main／test并回test，避免重复生产构建；完成后CLI确认Production仍为应用838a4cb。功能与部署无待办，全量校徽公网核验的网络限制保留在ACCEPTANCE，不重复发布。恢复时先查Git和Production，不据下方历史断点重启开发或部署。
+- **8份发布记录／核验日志提交`32d14e986d51ae6e581dc6e0ec23c82b4d714ad3`已用`[skip netlify]`同步main／test，已回test；CLI确认Production仍为应用838a4cb／6aeb3f5e8b23e4e6baf4f187 ready，每日cron保持，没有重复生产构建。** 索引8＋22dist文本高置信重扫0命中／排除0（非绝对秘密保证），原素材未提交；工作区追踪文件干净。本次最后仅STATE记录已完成收尾，同样[skip netlify]同步。当前无后台／子agent，功能与部署无待办，全量校徽公网核验的网络限制保留在ACCEPTANCE，不重复发布。恢复时先查Git和Production，不据下方历史断点重启开发或部署。
 
 ### 公网核验过程（下方旧断点由上方摘要覆盖）
 
