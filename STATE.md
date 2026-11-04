@@ -2,16 +2,19 @@
 
 更新时间：2026-11-04。
 
-## Phase32 / 2.5.0（开发中，未发布）
+## Phase32 / 2.5.0（已发布并核验）
 
 ### 当前有效摘要（优先于下方过程旧待办）
 
-- **功能、文档和完整隔离验收已完成，准备发布，尚未commit／push／部署。** 用户已授权验证后直接main和既有公网，无需再次确认，无子agent授权。
+- **功能、文档、完整隔离验收、test→main发布及公网只读核验均已完成。** 用户授权范围内三项功能、双手册／README／五语言落地，无新增依赖或技术栈，无子agent。
 - 最终**359/359单测、local153/153＋cloud15/15＋accounts26/26共194浏览器**、build／typecheck、两Function隔离、四preview／新增最终选择／拒信／政策对象跨服务和浏览器重启、launcher13、uv Excel22、生产audit0全部通过。最后后台`sh_1a536f898001Ggw4HTbhf6XuK1`已自动成功结束；THREE错误是原故障恢复用例预期路径。无活跃后台／子agent。
 - 应用与dist自最终index-DXcDaCie.js／CSS index-FRFbd3VC.css构建后未改；入口SHA `2d0ae5e7b272b9e1606f0c72aa3c3c147106f216dbd4cf22b3ca2de47e271427`，CSS SHA `2bd9ce9477aaa49e50e830aa5fbb5973bbf977c03fec3ab16aadcee9eb2352c0`。22JS/CSS、215PNG；两手册／README／5语言／2.5.0完成，无新栈。
 - 生产2.4.1只读baseline已通过（旧JS／CSS／账号保护保持，错误0／写入0）；CLI原site／main／allowed=[main]／Production6ae9e817…f395355 ready／daily cron保持。未访问真实账号或写生产新闻／申请／密码／隐私／计费。
-- **下一动作**：更新验收通过待发布记录→Git NUL列出本轮约52候选（排除原Pets／Schools／root两图和产物）并明确暂存→cached diff／索引及dist高置信扫描→正常commit／push test→CLI及GET确认旧生产不变→main正常快进push→原Netlify watch／正确commit ready与daily cron→新版verify-live --match-dist（22JS/CSS／215PNG／两新闻准确对象／两手册／账号保护）和两模型只读核验→发布记录[skip netlify]同步main/test回test。任何真实失败先实查，不force／reset或放宽断言。
-- 已明确暂存52个本轮文本文件，cached diff --check通过，未暂存追踪diff为空；索引52＋dist23文本高置信凭据／JWT／私钥／冲突／私人路径扫描0命中，排除0，原Pets／Schools／root两图和产物未暂存。不作绝对无秘密保证。下一动作正常commit／push test，尚未推送或部署。
+- 应用 **`741b6d9ea3be69558a2c8304f9050f5d5d6208b5`** 已正常push test；CLI及HTTP确认旧生产不变后，main从7f24db7正常快进push，无force／reset。**Production `6aead3d618e8ceb5b2e89462` published ready**，publishedAt `2026-11-04T06:42:52.124Z`，完整commit正确、原site／main／allowed=[main]保持，cpt-refresh仍每日`0 0 * * *`。
+- **新版verify-live --match-dist完整通过**：22JS／CSS和215PNG全部逐字节匹配dist、旗／QQ／许可来源正常；2.5最新单条提醒／历史、两语320px说明书、账号初始化保护／匿名管理401、动向与公告公开白名单均过，页面错误0／生产写入0。美国新闻现scope=schools、usa-universityofwashington（Seattle）、version3；英国scope=country、version2；两则原正文／publishedAt未改，纯读取规范化、无新闻库写入。CPT公共成功时间已为2026-11-04T00:01:11.185Z，未手动调用定时任务。
+- 原`--pets`20秒公网冷加载仍超时，不修改或冒称通过；独立120秒只读检查已确认Focalors／琪亚娜均渲染、测试标识／原作者／HI正常，错误0／写入0，已实际看公网德语320px及琪亚娜截图。
+- 功能、验证、发布无待办。7份发布文档（README／CHANGELOG／PLAN／STATE／ACCEPTANCE／CLOUD_DEPLOY／品牌说明）使用`[skip netlify]`同步main/test，工作结束回test，避免重复生产构建；恢复先实查Git与上述Production，不按下方历史断点重启开发或重复发布。无活跃后台／子agent／外部阻塞，原账号／密码／隐私／申请／计费与用户素材保持。
+- 应用提交前明确暂存52个本轮文本文件，cached diff --check通过，未暂存追踪diff为空；索引52＋dist23文本高置信凭据／JWT／私钥／冲突／私人路径扫描0命中，排除0，原Pets／Schools／root两图和产物未提交。不作绝对无秘密保证。
 
 ### 开发与验收过程记录（以下旧未完成项已由上方摘要覆盖）
 
