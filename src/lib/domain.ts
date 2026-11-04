@@ -4,10 +4,10 @@ import { MATERIAL_FEE_KINDS, STAGE_KEYS } from '../types'
 import type { AppData, Currency, Customization, Money, Program, ProgramInfo, Progress, SortMode, StageKey, StatusFilter, Task } from '../types'
 import { materialItems, parseCustomization, programInfo, recommendationItems } from './customization'
 import { isDate, localDate } from './dates'
-import { parseWaiting, settleWaiting } from './waiting'
+import { parseWaiting, parseWaitingSort, settleWaiting } from './waiting'
 import { parsePreparation } from './preparation'
 import { parseSchoolInfo, publicUniversityId } from './schools'
-import { parseFinalDecision, reconcileFinalDecision } from './finalDecision'
+import { parseFinalDecision, parseFinalIdentity, reconcileFinalDecision } from './finalDecision'
 export { isDate, localDate } from './dates'
 
 export const STORAGE_KEY = 'flamescion.applications.v1'
@@ -218,7 +218,7 @@ export function progressError(stage: StageKey, progress: Progress, customization
 }
 
 /** 校验完成前不修改当前存档；只重建白名单字段，不信任导入对象。 */
-export function parseBackup(input: unknown, publicProjection = false, hiddenMoney = false): AppData {
+export function parseBackup(input: unknown, publicProjection = false, hiddenMoney = false, restrictedProjection = false): AppData {
   if (!isObject(input) || ![1, 2].includes(input.schemaVersion as number)) throw new Error('不支持的备份版本，请选择本应用导出的 JSON 文件。')
   const v2 = input.schemaVersion === 2
   const customization = v2 ? parseCustomization(input.customization) : undefined
@@ -302,7 +302,9 @@ export function parseBackup(input: unknown, publicProjection = false, hiddenMone
   if (waitingOrder !== undefined && (!Array.isArray(waitingOrder) || waitingOrder.some(id => typeof id !== 'string' || !ids.has(id)) || new Set(waitingOrder).size !== waitingOrder.length)) throw new Error('等待排序包含未知或重复的专业 ID。')
    const preparation = parsePreparation(input.preparation)
    const finalDecision = parseFinalDecision(input.finalDecision, programs)
-   return { schemaVersion: v2 ? 2 : 1, programs: v2 ? programs : PROGRAMS.map(seed => byId.get(seed.id) ?? createProgram(seed)), globals, sortMode, pinnedIds: [...pinnedIds], updatedAt: parseUpdatedAt(input.updatedAt), ...(customization ? { customization } : {}), ...(schools ? { schools } : {}), ...(waitingOrder !== undefined ? { waitingOrder: [...waitingOrder as string[]] } : {}), ...(finalDecision ? { finalDecision } : {}), ...(preparation ? { preparation } : {}) }
+   const waitingSort = parseWaitingSort(input.waitingSort)
+   const finalIdentity = parseFinalIdentity(input.finalIdentity, restrictedProjection ? finalDecision?.selectedId : undefined)
+   return { schemaVersion: v2 ? 2 : 1, programs: v2 ? programs : PROGRAMS.map(seed => byId.get(seed.id) ?? createProgram(seed)), globals, sortMode, pinnedIds: [...pinnedIds], updatedAt: parseUpdatedAt(input.updatedAt), ...(customization ? { customization } : {}), ...(schools ? { schools } : {}), ...(waitingOrder !== undefined ? { waitingOrder: [...waitingOrder as string[]] } : {}), ...(waitingSort ? { waitingSort } : {}), ...(finalDecision ? { finalDecision } : {}), ...(finalIdentity ? { finalIdentity } : {}), ...(preparation ? { preparation } : {}) }
 }
 
 export interface LoadResult { data: AppData; error: string; raw: string | null }

@@ -12,7 +12,7 @@ test('knowledge modules load on demand with immediate feedback, and small flags 
   expect(requests.filter(url => /UniversityKnowledge\.tsx|universities\.json/.test(url))).toEqual([])
   const before = await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)
   await page.getByRole('button', { name: '院校知识库', exact: true }).click()
-  await expect(page.getByRole('dialog')).toContainText('正在加载此功能')
+  await expect(page.getByRole('dialog')).toContainText('存档已保存，加载中...')
   release()
   const dialog = page.getByRole('dialog', { name: '院校知识库', exact: true })
   await expect(dialog.locator('.university-card').first()).toBeVisible()

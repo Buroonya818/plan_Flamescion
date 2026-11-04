@@ -167,7 +167,7 @@ try {
     if (matchDist && locale === 'zh-CN') {
       const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: `v${version}`, exact: true }) })
       const text = await release.innerText()
-      for (const content of ['指定院校政策', '最终决策', '最终决定', '二次确认', '最底部', '再接再厉', '黑白校徽', '五语言', '无新技术栈']) assert(text.includes(content), `Missing release text: ${content}`)
+      for (const content of ['A0 彩票', '深午夜蓝', '自定义排列', '按编号', '等待天数长到短', '获得Offer时间早到晚', '无需解锁', '撤销后恢复', '存档已保存，加载中...', '五语言', '无新依赖']) assert(text.includes(content), `Missing release text: ${content}`)
       assert(!/15\s*分钟|动态验证码|临时协助|账号备注|operator-user-note/.test(text), 'Internal maintenance changes must stay out of public release notes')
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -188,6 +188,7 @@ try {
         const text = await manual.innerText()
         for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', 'QAR', '258所', '卡塔尔QAT', 'cptmap.com', '7天半衰期', '一分钟上手', '推荐人看板', '邮件日期', '部分填表', '每天更新一次', '最新动向', '启航地图', '最新一版', '一直免费', '版权声明', '院校知识库', 'CSRankings', 'CarlosJoe', '校徽特色方案（实验）', '215所', '1:50m', '用户提供', '刷新动向左侧', '不遮挡文字或拦截点击', '不改变申请进度', '中华台北奥运旗', '省份／州／地区', '仅已录取', '全部计划', 'GeoNames', '不进入申请备份']) assert(text.includes(content), `Missing manual text: ${content}`)
         for (const content of ['最终决策', '最终决定', '撤销最终专业', '最下面', '深灰置底', '黑白', '指定院校政策', '最多50所']) assert(text.includes(content), `Missing 2.5 manual text: ${content}`)
+        for (const content of ['A0 彩票', '深午夜蓝', '等待排列方式默认', '长→短', '早→晚', '不参与真实优先度比较', '无需解锁', '普通专业行', '移除该明文例外']) assert(text.includes(content), `Missing 2.5.1 manual text: ${content}`)
         assert.equal(await manual.locator('.author-footer').textContent(), '作者：CarlosJoe')
         assert((await manual.locator('.manual-quotation').textContent()).includes('当执拗的黑暗填满长夜的时候'))
       } else assert(!/[\u3400-\u9fff]/.test(await manual.evaluate(el => { const copy = el.cloneNode(true); copy.querySelectorAll('[data-verbatim]').forEach(n => n.remove()); return copy.textContent })))

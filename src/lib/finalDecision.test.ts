@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { chooseFinalProgram, decisionPrograms, finalProgram, reconcileFinalDecision } from './finalDecision'
 import { clearApplicationProgress, createInitialData, parseBackup, updateProgress } from './domain'
 import { restrictedDetail } from './detailAccess'
+import { parseSnapshot } from './cloud'
 import { serverStamped } from '../../server/handler'
 import { selectWaiting, waitingAppearance, waitingPrograms, waitingResult } from './waiting'
 
@@ -30,13 +31,15 @@ describe('final decision archive and results', () => {
     for (const finalDecision of [null, [], {}, { order: [], abandoned: [], selectedId: absent }, { order: [id, id], abandoned: [] }, { order: [], abandoned: [id], selectedId: id }, { order: [], abandoned: ['foreign'] }, { order: [], abandoned: [], selectedId: null }, { order: [], abandoned: [], extra: true }]) expect(() => parseBackup({ ...data, finalDecision })).toThrow()
     expect(parseBackup(data)).not.toHaveProperty('finalDecision')
   })
-  it('remaps every reference across sensitive projection without recovering school identity', () => {
+  it('remaps every reference and exposes only a separate final-card identity', () => {
     const data = chooseFinalProgram(offers(), 'program-001')
     data.finalDecision!.order = ['program-002', 'program-001']; data.finalDecision!.abandoned = ['program-002']
     const projected = restrictedDetail(data, ['school', 'program'])
     expect(projected.finalDecision).toEqual({ selectedId: 'visible-1', order: ['visible-2', 'visible-1'], abandoned: ['visible-2'] })
     expect(finalProgram(projected)).toMatchObject({ school: '—', nameZh: '—', url: '' })
-    expect(parseBackup(projected)).toEqual(projected)
+    expect(projected.finalIdentity).toMatchObject({ programId: 'visible-1', school: data.programs[0].school, nameZh: data.programs[0].nameZh })
+    expect(() => parseBackup(projected)).toThrow('私人存档')
+    expect(parseSnapshot({ data: projected, revision: 'r', detailVisibility: { restricted: true, hiddenFields: ['school', 'program'] } }).data).toEqual(projected)
     expect(JSON.stringify(projected)).not.toContain('program-001')
   })
   it('uses authoritative timestamps only for choice/revocation, and cleans choices on real result edits/deletion/clear', () => {

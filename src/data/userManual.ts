@@ -6,7 +6,8 @@ import { APPLICATION_GUIDE, PERFORMANCE_GUIDE, RECOMMENDATION_BOARD_GUIDE, RELEA
 import { CREST_PRIVACY_GUIDE, NEWS231_GUIDE, VISUAL_RECOMMENDATION_GUIDE } from './release231Guide'
 import { NEWS240_GUIDE, SAILING_GUIDE } from './release240Guide'
 import { CREST241_GUIDE, SAILING241_GUIDE } from './release241Guide'
-import { FINAL250_GUIDE, MOBILE250_GUIDE, NEWS250_GUIDE, WAITING250_GUIDE } from './release250Guide'
+import { MOBILE250_GUIDE, NEWS250_GUIDE, WAITING250_GUIDE } from './release250Guide'
+import { DIFFICULTY251_GUIDE, FINAL251_GUIDE, WAITING_SORT251_GUIDE } from './release251Guide'
 /** Public, static help only: no account records, credentials or private source attachments. */
 export const USER_MANUAL = [
   { id: 'start', title: '开始使用与语言', paragraphs: [
@@ -28,6 +29,7 @@ export const USER_MANUAL = [
     MOBILE250_GUIDE,
     '网申“填表完成”替代旧“计划递交”，不等于已经递交。旧记录与自定义配色兼容，保留日期、备注及原修改时间；只有真实编辑并保存才写入业务存档。',
     APPLICATION_GUIDE,
+    DIFFICULTY251_GUIDE,
     '大学、优先度、难度、查看顺序的标签统一在控件上方，尺寸一致；查看顺序用淡紫色区分。难度D兼容为D1稳妥，并新增D2稳妥偏保、D3保底，不改原序号或自定义颜色。',
     ...UNIVERSITY_GUIDE,
     ENGLISH_SCHOOL_GUIDE,
@@ -42,13 +44,13 @@ export const USER_MANUAL = [
     '总览与阶段汇总统计全部专业；点击汇总状态可筛选列表，清除筛选可恢复全部。筛选和只读排序不改存档，也不改变全量统计。',
     '任务日历只计入有计划日期且未结束的任务；逾期与今天最红，随距今时间渐变至14天后的绿色，文字和计数同时提示。点击日期，再点击任务可定位到对应专业；计划日期不等于实际录取日期。',
     WAITING250_GUIDE,
-    '等待卡片按存档所有者保存的项目顺序展示，与专业表排序独立；只读模式不能拖动或删除计时。删除计时不会删除专业、申请进度或录取日期。',
+    WAITING_SORT251_GUIDE,
     '排序编辑时卡片轻微摇摆；按住手柄后浮动卡片跟随鼠标或触控移动，原位保留占位，其他卡片平滑让位。松开保留排序草稿，取消恢复；减少动态时关闭摇摆、缩放和让位过渡，但仍可直接拖动或用键盘排序。Offer卡片以暖色和文字共同提示。',
     ...PREPARATION_GUIDE,
     WAITING_COLOR_GUIDE,
     CREST241_GUIDE,
     CREST_PRIVACY_GUIDE,
-    ...FINAL250_GUIDE,
+    ...FINAL251_GUIDE,
   ] },
   { id: 'money', title: '金额与入学准备', paragraphs: [
     CURRENCY_GUIDE,

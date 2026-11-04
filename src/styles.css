@@ -549,6 +549,8 @@ html:not([lang^="zh"]) .status-badge, html:not([lang^="zh"]) .status-option { wh
 .waiting-card .text-button.danger-quiet { color: #b42318; }
 .waiting-card .text-button.danger-quiet:hover:not(:disabled) { color: #8f1c13; }
 .waiting-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.waiting-sort { display: grid; gap: 5px; width: min(100%, 360px); margin: 12px 0; font-size: .88rem; font-weight: 650; }
+.waiting-sort select { min-width: 0; width: 100%; }
 .waiting-drag { touch-action: none; cursor: grab; align-self: flex-start; user-select: none; }
 .waiting-drag:active { cursor: grabbing; }
 .program-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 10px; min-width: 0; margin-bottom: 16px; }

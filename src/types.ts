@@ -8,6 +8,7 @@ export type Priority = string
 export type MissingItem = string
 export type WaitingSource = 'application' | 'fee' | 'recommendation'
 export type WaitingColor = 'sky' | 'aqua' | 'mint' | 'lemon' | 'peach' | 'lilac' | 'rose' | 'periwinkle' | 'university'
+export type WaitingSort = 'custom' | 'serial' | 'duration' | 'offer'
 export interface Waiting { source: WaitingSource; color?: WaitingColor; frozen?: { start: string; end: string; recorded: boolean } }
 export type GlobalKey = 'housing' | 'flight' | 'savings' | 'medical' | 'uncon' | 'visa'
 
@@ -67,11 +68,15 @@ export interface AppData {
   customization?: Customization
   schools?: SchoolInfo[]
   waitingOrder?: string[]
+  waitingSort?: WaitingSort
   finalDecision?: FinalDecision
+  /** Restricted-detail response only; never accepted in a private archive. */
+  finalIdentity?: FinalIdentity
   preparation?: Preparation
 }
 
 export interface FinalDecision { order: string[]; abandoned: string[]; selectedId?: string }
+export interface FinalIdentity { programId: string; school: string; nameZh: string; nameEn: string; schoolNameEn?: string; schoolId?: string | null }
 
 export type PreparationStatus = 'unset' | 'working' | 'ready' | 'na'
 export interface PreparationItem { status: PreparationStatus; date: string; note: string }

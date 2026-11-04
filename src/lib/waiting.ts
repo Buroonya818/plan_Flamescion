@@ -1,5 +1,16 @@
-import type { AppData, Program, Waiting, WaitingColor, WaitingSource } from '../types'
+import type { AppData, Program, Waiting, WaitingColor, WaitingSort, WaitingSource } from '../types'
 import { dayDifference, isDate, localDate } from './dates'
+import { configFor } from './customization'
+
+export const WAITING_SORTS: { value: WaitingSort; label: string }[] = [
+  { value: 'custom', label: '自定义排列' }, { value: 'serial', label: '按编号排列' },
+  { value: 'duration', label: '按等待天数排列（长→短）' }, { value: 'offer', label: '按获得 Offer 顺序（早→晚）' },
+]
+export function parseWaitingSort(value: unknown): WaitingSort | undefined {
+  if (value === undefined) return
+  if (!WAITING_SORTS.some(option => option.value === value)) throw new Error('等待排列方式无效。')
+  return value as WaitingSort
+}
 
 export const WAITING_SOURCES: { value: WaitingSource; label: string }[] = [
   { value: 'application', label: '网申进度' }, { value: 'fee', label: '报名进度' }, { value: 'recommendation', label: '网推进度' },
@@ -31,9 +42,35 @@ export function colorWaiting(data: AppData, id: string, color: WaitingColor): Ap
   return { ...data, programs: data.programs.map(p => p.id === id ? { ...p, waiting: { ...p.waiting!, color } } : p) }
 }
 
-export function waitingPrograms(data: AppData, order = data.waitingOrder ?? []): Program[] {
+export function waitingPrograms(data: AppData, order = data.waitingOrder ?? [], mode = data.waitingSort ?? 'custom', today = localDate()): Program[] {
   const positions = new Map(order.map((id, index) => [id, index]))
-  return data.programs.filter(p => p.waiting).sort((a, b) => Number(a.stages.admission.status === '拒信') - Number(b.stages.admission.status === '拒信') || (positions.get(a.id) ?? Infinity) - (positions.get(b.id) ?? Infinity) || 0)
+  const priorities = new Map(configFor(data).priority.map((tag, i) => [tag.id, i]))
+  const priority = (a: Program, b: Program) => (priorities.get(a.priority) ?? Infinity) - (priorities.get(b.priority) ?? Infinity) || a.serial - b.serial
+  const offerDate = (p: Program) => {
+    const date = p.stages.admission.offerDate || p.waiting?.frozen?.end
+    return date && isDate(date) && date <= today ? date : null
+  }
+  const duration = (p: Program) => {
+    const result = waitingResult(p, today)
+    return result && (!result.end || result.end <= today) ? result.days : null
+  }
+  return data.programs.filter(p => p.waiting).sort((a, b) => {
+    const rejected = Number(a.stages.admission.status === '拒信') - Number(b.stages.admission.status === '拒信')
+    if (rejected) return rejected
+    if (mode === 'custom') return (positions.get(a.id) ?? Infinity) - (positions.get(b.id) ?? Infinity) || 0
+    if (mode === 'serial') return a.serial - b.serial
+    const offers = Number(b.stages.admission.status === 'Offer') - Number(a.stages.admission.status === 'Offer')
+    if (offers) return offers
+    if (mode === 'duration') {
+      const x = duration(a), y = duration(b)
+      return Number(x === null) - Number(y === null) || (x !== null && y !== null ? y - x : 0) || priority(a, b)
+    }
+    if (a.stages.admission.status === 'Offer') {
+      const x = offerDate(a), y = offerDate(b)
+      return Number(x === null) - Number(y === null) || (x && y ? x.localeCompare(y) : 0) || priority(a, b)
+    }
+    return priority(a, b)
+  })
 }
 
 export function moveWaiting(ids: readonly string[], id: string, target: string): string[] {

@@ -2,6 +2,41 @@
 
 更新时间：2026-11-04。
 
+## Phase33 / 2.5.1（隔离验收通过，已授权提交上线）
+
+### 当前有效断点（优先于下方过程旧待办）
+
+- **用户最新明确“请提交上线”**，覆盖下方早期未授权边界；现获准正常commit／push test→main→现有Netlify生产及公网只读核验。无子agent授权，不改生产账号／密码／隐私／业务／计费，不发测试数据。Git实查test／main／origin两分支仍b2e7180，fetch成功；369unit／199browser／四preview及最终dist验证保持，不需重做开发。
+- 发布实查：CLI原site／main／allowed=[main]、旧Production6aead3d618e8ceb5b2e89462 ready／应用741b6d9／每日cron未变。verify-live已改2.5.1发布与手册关键词（只改核验脚本，不改应用或dist）。下一步旧生产只读baseline→明确暂存36候选文本（以Git NUL实数为准，排除原素材与产物）／索引扫描→正常commit／push test→确认旧生产未变→main快进push／原站ready及正确commit／cron→match-dist与两模型只读核验→docs-only [skip netlify]同步两分支回test。当前无后台／子agent，未提交／push／部署。
+- 旧生产baseline首次原JS／CSS全部SHA与2.5.0记录精确一致，随后公共API GET出现UND_ERR_CONNECT_TIMEOUT（网络连接超时，未改测试或当作通过）。正在用原命令复核；最新应用dist哈希保持、verify-live node --check与git diff --check通过，未改应用。先baseline成功再提交／发布。
+- **旧生产2.5.0只读baseline原命令复核完整通过**：原JS／CSS哈希完全一致，账号保护／匿名401、中德320px及版本记录正常，页面错误0／生产写入0。已明确暂存36个本轮文本（含5新文件及verify-live），cached diff --check通过，未暂存追踪diff为空，原Pets／Schools／root两原图及产物未暂存。下一步索引最终扫描→正常commit和push test，再核旧生产未变后main快进发布。无后台／子agent。
+- 四项功能及五语言／两手册／README／2.5.1候选均已实现；完整369/369单测、build／typecheck、两Function独立隔离、22JS/CSS／215PNG静态一致性、launcher13、uv Excel22、生产audit0通过。应用自index-CQHRanWX／CSS-Db3TMtzn最终build后未改。
+- 定向浏览器phase32＋performance9/9已通过；phase33四项＋information／manual-stage **13/13最终复跑通过**，正确日语条件已修，无安全／布局／超时放宽。已实际看de320／1440等待select和受限详细最终明文大卡截图，普通行仍隐藏，控件完整。A0实际旧目录读取不写→配置取消→选择保存→刷新／深蓝白字浏览器用例定向1/1及最终全套均已通过。
+- 首轮smoke旧custom断言与新增duration状态冲突已解决：保留原custom首项断言，补先确认duration001→切回custom002，并严验原waitingOrder／业务时间／programs不变；仅修测试衔接，不改应用／超时。最终完整复跑已全部通过，见下条。
+- **最终后台`sh_1a6731943001V9ulrvc5WWwdnS`已自动成功结束**：修后accounts-preview、完整cloud15/15／accounts26/26／local158/158（共199浏览器）、preview／pets-preview／cloud-proxy全过。新增等待偏好与最终身份／分享明文／撤销恢复跨服务浏览器重启、duration→custom原waitingOrder／业务时间不变均已实际通过。THREE日志是既有WebGL故障恢复预期测试，全部158项通过；未改应用或放宽安全／超时。
+- 当前test全部改动未提交／未暂存，无push／main／部署授权，无子agent。线上2.5.0及原生产账号／密码／隐私／业务／计费不动；原Pets／Schools／root两QQ图不纳入。最终35候选（含5新文件）＋22dist文本高置信凭据／JWT／私钥／冲突／私人路径扫描零命中、排除项0，不是绝对秘密保证；diff --check与smoke语法通过，JS／CSS SHA仍精确等于最终build，lock仅根版本两处变化。
+- **功能、五语／两手册／README／版本与完整隔离验收均已完成，最终审查已通过。** PLAN／ACCEPTANCE／README／CHANGELOG／CLOUD_DEPLOY已同步“验收通过、未发布”；下一步仅向用户汇报。本轮无未完开发或测试，无后台／子agent。没有push／main／生产授权，保持test未提交不发布；后续只在用户另行要求时进入提交流程，不重跑或重复发布2.5.0。
+
+### 开发过程记录（下方旧未完项由上方覆盖）
+
+- 用户新增四项：A0彩票难度；等待独立自定义／编号／长度／Offer获得顺序；删除拒信结束日提示；最终专业大卡在详细模式明文、撤销后恢复隐藏；懒加载提示改“存档已保存，加载中...”。已写PLAN Phase33。本轮没有明确push／main／生产发布或子agent授权，不沿用2.5.0授权。
+- 已重新优先读取PLAN／STATE当前进度与AGENT／AGENT_LIMITS，Git实查test同步origin/test，追踪工作区干净，仍仅原Pets／Schools／root两原图未跟踪；全部保留、不提交。2.5.0已发布并收尾，main／test的收尾提交b2e7180，生产应用仍741b6d9／6aead3d618e8ceb5b2e89462；不要重发旧版。
+- 排序实现口径已向用户说明：等待长度长→短，Offer获得时间早→晚；时间排序Offer置顶、并列优先度→序号，拒信整体置底。默认自定义不覆盖原waitingOrder；新排序偏好必须可选严格存档／投影／不改业务时间，自动模式不能改写自定义顺序。隐藏优先度仅比较安全投影值。
+- 关键隐私设计：不能直接让selected Program整行跳过restrictedDetail，否则主表等其它面也会明文且可能公开额外数据。应增加**投影专用最小最终Offer身份字段**（或等效白名单）仅供FinalProgramCard／总览大卡使用；只含选定真实Offer的校名／中英文专业名／公共准确校徽ID，ID按投影映射，不含私有目录、URL／备注／费用／优先度等。私人备份禁止伪造此投影字段；撤销后返回中彻底移除，UI不得缓存旧例外。正常列表保持原隐藏设置，分享详细同边界，不授编辑。
+- 当前只修改PLAN.md和STATE.md；**尚未改应用／版本／文档正文或新增测试，package／dist仍2.5.0**，未执行本轮验证、未commit／push／部署。活跃后台／子agent：无；阻塞：无。上下文较长，先落盘新任务，禁止据旧上下文误用上轮发布授权。
+- 下一步第一个动作：实读src/data/programs.ts的DIFFICULTY、src/lib/customization.ts旧目录补内置逻辑、src/lib/waiting.ts与WaitingPanel、src/lib/detailAccess.ts／types／domain／cloud及server/handler、FinalDecision的FinalProgramCard和Deferred。先实现A0兼容与等待排序纯函数／schema及单测，再实现仅最终大卡最小明文投影／撤销，最后UI／五语／两手册／README／2.5.1和完整隔离验收。
+- A0首个小步已写：src/data/programs.ts新增A0（显示“A0 彩票”，深午夜蓝#26365F，位于A1前，原22种子不动）；customization先验证完整旧目录再补A0，保留已有A0自定义label／color；新增src/lib/phase33.test.ts两项覆盖颜色／自然排序／旧档补项／自定义不覆盖／坏档拒绝／不改时间。**尚未验证**。
+- 首次定向测试未能启动：本机node_modules实际缺少vitest／vite／plugin-react／opencc；npx因此临时取得vitest5.1.0（非项目锁定5.0.5）但配置依赖无法解析，测试尚未运行，不能标应用失败或通过。尚未更改package／lock；需先实查依赖目录，再按现有package-lock恢复依赖（不升级版本），用npm test调用本地锁定工具验证。活跃后台／子agent：无。
+- **续接小步**：npm ci --no-audit --no-fund按原lock恢复109包成功，package／lock未改；锁定Vitest5.0.5的phase33＋upgrades定向**7/7通过**，依赖阻塞已解除。未批准任何新install-script。
+- 新核心已写、尚未验证：types／waiting新增可选严格waitingSort与四模式纯排序（Offer优先／拒信最后／缺失和未来末／优先度→编号）；domain支持偏好且不改waitingOrder；finalDecision／detailAccess／cloud新增仅受限响应可接受的最小finalIdentity白名单，普通行继续隐藏，FinalProgramCard独立取身份／公共校徽，Deferred改新提示。还没接等待select／删拒信句，没加新排序和投影测试；五语／两手册／版本／完整gates均未做。当前无后台／子agent，未commit／push／部署。
+- **上述核心＋UI小步已验证**：WaitingPanel四模式select、只读临时排列／所有者偏好保存／仅custom可拖动、删拒信指定句与响应式CSS已接；phase33新8项连final／waiting／privacy共**30/30通过**，typecheck通过。初测两失败仅fixture未经过parseBackup冻结归一化，改为先真实解析fixture后原断言通过，无业务时间代码放宽。
+- 两手册改用release251Guide（保留旧250历史）；phase33英日德＋构建繁体、确认框最小身份公开提示与package／lock2.5.1、README／CHANGELOG／ACCEPTANCE／CLOUD_DEPLOY／品牌说明候选同步，无新依赖。accounts现43/43通过，含最小投影／普通行隐藏、私有伪造400／无写权限／跨账号、撤销移除例外；smoke-accounts已补等待偏好不改时间／跨重启与分享大卡／撤销检查，尚未运行（新sharedPage还应加returningVisitor，避免当前版本弹窗干扰）。
+- 新release251单测剩1失败：把日语汉字误判中文，需将无汉字检查仅限en/de（相同错误也写在新phase33浏览器）。繁体断言已按既有OpenCC输出“存檔已保存，加載中...”校正；其它12项手册／元数据测试已过，尚需最终重跑。
+- **当前唯一后台`sh_1a66b3320002NzLwcxMFK55s3m`**：phase33＋phase32＋phase28-performance共预计13项定向浏览器，等待自动完成、不轮询，期间不改被测src／e2e；可更新文档。已知新phase33五语用例ja可能因错误汉字条件失败，先收通知再修。最终完整unit／三浏览器／build／Function／四preview／launcher／Excel／audit均未做，dist仍2.5.0，未commit／push／部署。无子agent，生产不动。
+- 上述后台已自动结束：**11/13浏览器通过**，包括排序实际顺序／独立持久化／业务时间／readonly不写、最终大卡明文／普通行隐藏／刷新／撤销恢复、旧决策鼠标触控／两宽五语、新加载／失败重试；仅新两宽五语测试把正确日语汉字判为中文而失败。已把无汉字检查限en/de，ja新增精确“待機の並び順”检查；单测同修，不改应用或放宽布局／隐私／超时，待复跑。smoke新sharedPage已加returningVisitor。当前无后台／子agent。
+- **最新完整单测42文件369/369、build／typecheck、两Function独立隔离及静态资源检查已通过**。候选index-CQHRanWX.js647,920bytes／Nodegzip185,978／SHA `df7bc1d916bc37bed34f6ce9073e3d55966d73cd27f141e9cadced9ad21f11d1`；CSS index-Db3TMtzn.css81,044／SHA `8d282360bf1a0e911251bfbd4b570543ff0affeb40de4335fa27cfaed1d99cd8`。22JS/CSS、215PNG与258主题正确，无新依赖。launcher13、uv离线Excel22、生产audit0均通过。35候选文本＋22dist文本高置信凭据／JWT／私钥／冲突／私人路径预扫0命中（非绝对保证），未暂存。
+- **当前唯一后台`sh_1a66e631d001AVYGrXYSVCyhE5`**：phase33四项＋information／manual-stage，复核日语条件修复和新两手册。等待自动通知、不轮询，期间不改被测应用。完整三套浏览器和四preview／跨重启尚未跑；smoke-accounts新共享页浏览器检查尚未执行。下一步接该结果并实看新de320和final截图，然后补A0实际配置选择浏览器（如需）、运行最终完整cloud15→accounts26→local157左右→四preview串行，任一失败停止实修。源码自最后build未改；无子agent，无本轮commit／push／main／生产发布授权。
+
 ## Phase32 / 2.5.0（已发布并核验）
 
 ### 当前有效摘要（优先于下方过程旧待办）

@@ -14,12 +14,15 @@ import { PopupNotice } from './PopupNotice'
 
 export function FinalProgramCard({ data, program, compact = false }: { data: AppData; program: Program; compact?: boolean }) {
   const hidden = useDetailVisibility().hiddenFields.includes('school')
-  const branding = hidden ? undefined : program.offerSchoolId ? universityBrandingById(program.offerSchoolId) : schoolBranding(program.school, data.schools)
+  const identity = data.finalIdentity?.programId === program.id && finalProgram(data)?.id === program.id ? data.finalIdentity : undefined
+  const card = identity ?? program
+  const schools = identity ? [{ name: identity.school, code: '', ...(identity.schoolNameEn ? { nameEn: identity.schoolNameEn } : {}) }] : data.schools
+  const branding = identity ? identity.schoolId === null ? undefined : identity.schoolId ? universityBrandingById(identity.schoolId) : schoolBranding(identity.school) : hidden ? undefined : program.offerSchoolId ? universityBrandingById(program.offerSchoolId) : schoolBranding(program.school, data.schools)
   return <Localized><article className={`final-program-card${compact ? ' is-compact' : ''}`} data-testid="final-program">
     <span className="final-kicker">最终选定 · 奔赴新程</span>
     {branding && <UniversityMark branding={branding} className="final-school-mark" />}
-    <h2 data-verbatim>{schoolDisplay(program.school, data.schools, currentLocale())}</h2>
-    <p className="final-program-name" data-verbatim>{currentLocale().startsWith('zh') || !program.nameEn ? program.nameZh : program.nameEn}</p>
+    <h2 data-verbatim>{schoolDisplay(card.school, schools, currentLocale())}</h2>
+    <p className="final-program-name" data-verbatim>{currentLocale().startsWith('zh') || !card.nameEn ? card.nameZh : card.nameEn}</p>
     <span className="final-offer-total">{tf('合计 {0} 个 Offer', [data.programs.filter(p => p.stages.admission.status === 'Offer').length])}</span>
   </article></Localized>
 }
@@ -95,7 +98,7 @@ export function FinalDecision({ data, readOnly, disabled, onSave, onClose }: Pro
     </div>
     {!programs.length && <p>尚未获得 Offer，最终决策将在收到 Offer 后可用。</p>}
     {pickup && (() => { const p = programs.find(p => p.id === pickup.id); return p ? createPortal(<div ref={floating} aria-hidden="true" className={`decision-card decision-floating${draft.abandoned.includes(p.id) ? ' is-abandoned' : ''}`} style={{ left: pickup.left, top: pickup.top, width: pickup.width, minHeight: pickup.height, backgroundColor: draft.abandoned.includes(p.id) ? '#e0e3e7' : hidden ? '#deedff' : schoolTheme(p.school, data.schools)?.background ?? '#deedff' }}>{content(p, ids.indexOf(p.id), true)}</div>, grid.current!.closest('dialog')!) : null })()}
-    {confirm && !readOnly && <Modal title="你是否最终选定本专业？" closeOnBackdrop={false} onClose={() => { if (!saving) setConfirm(null) }}><div className="final-confirm"><p data-verbatim>{name(confirm)}</p><p>选定后将突出展示这个专业，并开启喜庆主题；仍可在页面最底部撤销。</p>{error && <p role="alert">{error}</p>}<div className="login-actions"><button className="button" disabled={saving} onClick={() => setConfirm(null)}>否，继续考虑</button><button className="button final-decide-button" disabled={saving || disabled} onClick={() => void save(confirm.id)}>是，最终选定</button></div></div></Modal>}
+    {confirm && !readOnly && <Modal title="你是否最终选定本专业？" closeOnBackdrop={false} onClose={() => { if (!saving) setConfirm(null) }}><div className="final-confirm"><p data-verbatim>{name(confirm)}</p><p>选定后将突出展示这个专业，并开启喜庆主题；仍可在页面最底部撤销。</p><p>最终大卡的校名、专业名和可用校徽将无需解锁即可查看；其它敏感信息仍受保护，撤销后恢复隐藏。</p>{error && <p role="alert">{error}</p>}<div className="login-actions"><button className="button" disabled={saving} onClick={() => setConfirm(null)}>否，继续考虑</button><button className="button final-decide-button" disabled={saving || disabled} onClick={() => void save(confirm.id)}>是，最终选定</button></div></div></Modal>}
   </div></Localized></Modal>
 }
 

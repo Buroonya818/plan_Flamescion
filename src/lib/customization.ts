@@ -97,6 +97,11 @@ export function parseCustomization(raw: unknown): Customization {
     for (const tag of defaults.difficulty.filter(t => ['D2', 'D3'].includes(t.id))) if (!migrated.some(t => object(t) && t.id === tag.id)) migrated.push(tag)
     difficulty = migrated
   }
+  if (Array.isArray(difficulty) && !difficulty.some(t => object(t) && t.id === 'A0')) {
+    // Accept only a complete, valid previous catalog before adding the new built-in.
+    // An existing explicit A0 (including a custom label/color) is never overwritten.
+    difficulty = [{ ...defaults.difficulty.find(t => t.id === 'A0')! }, ...tags(difficulty, defaults.difficulty.filter(t => t.id !== 'A0'))]
+  }
   return {
     priority: tags(raw.priority, defaults.priority), difficulty: tags(difficulty, defaults.difficulty),
     stages: Object.fromEntries(STAGES.map(s => [s.key, stageOptions(s.key, s.options)])) as Customization['stages'],

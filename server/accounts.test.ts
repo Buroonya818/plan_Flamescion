@@ -548,6 +548,7 @@ describe('account-free, viewer-only sharing', () => {
     const data = configureSchool(extended(snapshot.data), school.name, { ...school, knowledgeId: 'sgp-nationaluniversityofsingaporenus', nameEn: 'private-school-name-32' })
     data.programs[1].stages.admission.status = 'Offer'
     data.finalDecision = { order: ['program-002', 'program-001'], abandoned: ['program-002'], selectedId: 'program-001' }
+    data.waitingSort = 'duration'
     const body = { data, revision: snapshot.revision }
     expect((await call(b.handler, 'save', 'PUT', body)).status).toBe(401)
     expect((await call(b.handler, 'save', 'PUT', body, b.admin, { ...context, production: false })).status).toBe(403)
@@ -561,7 +562,13 @@ describe('account-free, viewer-only sharing', () => {
     expect(await (await call(b.handler, 'data', 'GET', undefined, b.admin)).json()).toEqual({ ...saved, authenticated: true, detailVisibility: { restricted: false, hiddenFields: [] } })
     const hidden = await (await call(b.handler, 'share-data&publicUser=Kiana')).json()
     expect(hidden.data.finalDecision).toEqual({ order: ['visible-2', 'visible-1'], abandoned: ['visible-2'], selectedId: 'visible-1' })
-    expect(JSON.stringify(hidden)).not.toMatch(/program-001|private-school-name-32|sgp-nationaluniversityofsingaporenus/)
+    expect(hidden.data.finalIdentity).toEqual({ programId: 'visible-1', school: school.name, nameZh: data.programs[0].nameZh, nameEn: data.programs[0].nameEn, schoolNameEn: 'private-school-name-32', schoolId: 'sgp-nationaluniversityofsingaporenus' })
+    expect(hidden.data.waitingSort).toBe('duration')
+    expect(hidden.data.programs[0]).toMatchObject({ school: '—', nameZh: '—', nameEn: '', url: '' })
+    const { finalIdentity: _identity, ...ordinary } = hidden.data
+    expect(JSON.stringify(ordinary)).not.toMatch(/program-001|private-school-name-32|sgp-nationaluniversityofsingaporenus/)
+    expect(() => parseBackup(hidden.data)).toThrow()
+    expect((await call(b.handler, 'save', 'PUT', { data: { ...saved.data, finalIdentity: hidden.data.finalIdentity }, revision: saved.revision }, b.admin)).status).toBe(400)
     const safe = await (await call(b.handler, 'share-offers&publicUser=Kiana')).json()
     expect(safe.data.finalDecision).toEqual({ order: [], abandoned: [], selectedId: 'program-001' })
     expect(safe.data.programs[0].offerSchoolId).toBe('sgp-nationaluniversityofsingaporenus')
@@ -570,6 +577,11 @@ describe('account-free, viewer-only sharing', () => {
     const viewer = await b.shareLogin()
     expect((await call(b.handler, 'save', 'PUT', saved, viewer)).status).toBe(401)
     expect(await (await call(b.handler, 'data', 'GET', undefined, other)).json()).toEqual(otherBefore)
+    const revoked = structuredClone(saved.data); delete revoked.finalDecision.selectedId
+    expect((await call(b.handler, 'save', 'PUT', { data: revoked, revision: saved.revision }, b.admin)).status).toBe(200)
+    const concealed = await (await call(b.handler, 'share-data&publicUser=Kiana')).json()
+    expect(concealed.data.finalIdentity).toBeUndefined()
+    expect(JSON.stringify(concealed)).not.toMatch(/program-001|private-school-name-32|sgp-nationaluniversityofsingaporenus/)
   })
   it('isolates optional school metadata per account, conceals it from anonymous shares and restores it only to a verified read-only viewer', async () => {
     const b = await sharedReady(), other = await b.mode(await b.login('test'))

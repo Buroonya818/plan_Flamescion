@@ -40,5 +40,5 @@ export function parseSnapshot(value: CloudSnapshot, publicProjection = false): C
   const hiddenFields = visibility?.restricted ? parseHiddenFields(visibility.hiddenFields) : []
   if (hiddenFields.includes('notes') && value.data.programs.some(p => Object.values(p.stages).some(s => s.recommenders !== undefined))) throw new CloudError('受限视图包含受保护内容，已停止读取。')
   if (hiddenFields.includes('preparation') && value.data.preparation !== undefined || hiddenFields.includes('notes') && (value.data.programs.some(p => Object.values(p.stages).some(s => s.note !== '')) || value.data.preparation && (Object.values(value.data.preparation.items).some(i => i.note !== '') || value.data.preparation.exams.some(e => e.note !== '')))) throw new CloudError('受限视图包含受保护内容，已停止读取。')
-  return { ...value, data: parseBackup(value.data, publicProjection, hiddenFields.includes('money')), detailVisibility: visibility ? { restricted: visibility.restricted, hiddenFields } : FULL_DETAIL }
+  return { ...value, data: parseBackup(value.data, publicProjection, hiddenFields.includes('money'), visibility?.restricted === true), detailVisibility: visibility ? { restricted: visibility.restricted, hiddenFields } : FULL_DETAIL }
 }

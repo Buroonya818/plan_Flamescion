@@ -1,5 +1,14 @@
 # 本轮验收与发布
 
+## Phase33 / 2.5.1（完整隔离验收通过，已授权发布）
+
+- 已写A0彩票／旧目录兼容、等待四种独立排列、最终大卡最小明文投影及撤销恢复、删除拒信句与新加载提示；两手册／五语／版本候选同步，无新增依赖或技术栈。生产仍为下方已完成2.5.0，不沿用发布授权。
+- **369/369完整单测、build／typecheck、两Function独立隔离、launcher13／uv Excel22／生产audit0通过**。22JS/CSS与215PNG静态一致；入口index-CQHRanWX.js647,920bytes／SHA `df7bc1d916bc37bed34f6ce9073e3d55966d73cd27f141e9cadced9ad21f11d1`，CSS index-Db3TMtzn.css81,044bytes／SHA `8d282360bf1a0e911251bfbd4b570543ff0affeb40de4335fa27cfaed1d99cd8`，源码此后冻结。
+- 定向phase32＋performance9项，以及phase33四项＋information／manual-stage最终13/13通过。新五语测试已修正日语汉字误判，不改应用或放宽布局／安全／超时；已看de320／1440等待控件和受限详细最终明文大卡／普通行隐藏截图。
+- **完整cloud15/15、accounts26/26、local158/158，共199浏览器全部通过**。A0旧目录读取不写／配置取消／实际选择保存刷新／深蓝白字、等待排序并列／Offer优先／隐藏优先度／readonly不写、自定义保留、最终明文大卡与普通行隐藏／撤销恢复、五语两宽与加载失败恢复均已实测。THREE日志为既有WebGL故障恢复测试的预期路径，测试全部通过。
+- **accounts-preview、preview、pets-preview、cloud-proxy四套全部通过**，新增等待偏好跨服务／浏览器重启、最终身份最小共享／撤销恢复、duration→custom原顺序／业务时间保留均通过。首轮smoke旧custom断言与新增duration状态冲突，仅补明确切换与完整不改时间检查，原断言未放宽；应用和最终dist未变。
+- 最终35候选文本（含5新文件）＋22dist文本高置信凭据／JWT／私钥／冲突／私人路径扫描0命中、排除项0（非绝对保证），diff --check与smoke语法通过，JS／CSS SHA仍精确等于最终build。用户随后明确“请提交上线”，现按新授权test→main发布原站，不做真实数据测试；新增verify-live的2.5.1关键词须含入提交扫描。用户原素材及生产账号／密码／隐私／业务／计费不动，实际部署与公网核验结果待记录。
+
 ## Phase32 / 2.5.0（已发布并核验）
 
 - 实现政策涉及对象、最终决策／唯一最终专业喜庆展示、等待默认主题与拒信保留；两手册／README／五语言／package2.5.0已同步上线。不新增依赖或技术栈，原账号／密码／保护／申请／计费不重置。

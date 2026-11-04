@@ -1,5 +1,7 @@
 import type { AppData } from '../types'
 import { configFor, defaultCustomization, extended } from './customization'
+import { finalProgram } from './finalDecision'
+import { publicUniversityId } from './schools'
 
 export const DETAIL_POLICY_VERSION = 2
 export const SENSITIVE_FIELDS = ['school', 'program', 'difficulty', 'priority', 'money', 'notes', 'preparation'] as const
@@ -26,6 +28,15 @@ export function restrictedDetail(data: AppData, fields: SensitiveField[]): AppDa
   const hidden = new Set(fields)
   const defaults = defaultCustomization()
   const config = configFor(next)
+  // This exception belongs only to the final card, never the ordinary program row.
+  delete next.finalIdentity
+  const selected = finalProgram(data)
+  if (selected) {
+    const school = data.schools?.find(s => s.name === selected.school)
+    next.finalIdentity = { programId: `visible-${selected.serial}`, school: selected.school, nameZh: selected.nameZh, nameEn: selected.nameEn,
+      ...(school?.nameEn ? { schoolNameEn: school.nameEn } : {}),
+      ...(school?.knowledgeId !== undefined ? { schoolId: publicUniversityId(school.knowledgeId) ? school.knowledgeId : null } : {}) }
+  }
   if (hidden.has('difficulty')) config.difficulty = defaults.difficulty
   if (hidden.has('priority')) config.priority = defaults.priority
   // IDs may embed school/program names. Remap every reference in the response.

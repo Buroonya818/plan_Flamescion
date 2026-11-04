@@ -49,11 +49,12 @@ export const PRIORITY_COLORS: Record<Priority, string> = {
 }
 
 export const DIFFICULTY_COLORS: Record<string, string> = {
-  A1: '#7030A0', A2: '#C00000', A3: '#FF0000', B1: '#FFC000', B2: '#FFFF00', B3: '#FFFF00',
+  A0: '#26365F', A1: '#7030A0', A2: '#C00000', A3: '#FF0000', B1: '#FFC000', B2: '#FFFF00', B3: '#FFFF00',
   C0: '#92D050', C1: '#92D050', C2: '#00B050', C3: '#00B050', C4: '#00B050', D1: '#00B0F0', D2: '#66CFE3', D3: '#C3EDF5',
 }
 
 export const DIFFICULTY_LABELS: Record<string, string> = {
   ...Object.fromEntries(PROGRAMS.map(program => [program.difficultyCode, program.difficulty])),
+  A0: 'A0 彩票',
   D1: 'D1稳妥', D2: 'D2稳妥偏保', D3: 'D3保底',
 }

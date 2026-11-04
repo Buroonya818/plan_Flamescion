@@ -107,7 +107,7 @@ test('final decision pointer sorting follows the pointer, saves independently an
   expect(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)).toBe(saved)
 })
 
-test('final read-only and admission views respect concealed school/program fields and never expose write controls', async ({ page }) => {
+test('only the final read-only card reveals its identity, admission stays public and no write controls appear', async ({ page }) => {
   const data = chooseFinalProgram(fixture(), 'program-001')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.addInitScript(({ key, data }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(data)) }, { key: STORAGE_KEY, data })
@@ -115,9 +115,10 @@ test('final read-only and admission views respect concealed school/program field
   await page.getByRole('button', { name: '管理员登出', exact: true }).click()
   await page.getByRole('dialog').getByRole('button', { name: '返回主页', exact: true }).click()
   await page.getByRole('button', { name: /^详细模式 / }).click()
-  await expect(page.locator('.waiting-panel .final-school-mark')).toHaveCount(0)
-  await expect(page.locator('.waiting-panel [data-testid="final-program"]')).not.toContainText(data.programs[0].school)
-  await expect(page.locator('.waiting-panel [data-testid="final-program"]')).not.toContainText(data.programs[0].nameZh)
+  await expect(page.locator('.waiting-panel .final-school-mark')).toBeVisible()
+  await expect(page.locator('.waiting-panel [data-testid="final-program"]')).toContainText(data.programs[0].school)
+  await expect(page.locator('.waiting-panel [data-testid="final-program"]')).toContainText(data.programs[0].nameZh)
+  await expect(page.getByTestId('row-visible-1')).not.toContainText(data.programs[0].nameZh)
   await expect(page.getByRole('button', { name: '撤销最终专业', exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: '最终决策', exact: true }).click()
   const dialog = page.getByRole('dialog', { name: '最终决策', exact: true })

@@ -7,7 +7,8 @@ import { APPLICATION_GUIDE, NEWS_ADMIN_GUIDE, PERFORMANCE_GUIDE, RECOMMENDATION_
 import { CREST_PRIVACY_GUIDE, NEWS231_GUIDE, VISUAL_RECOMMENDATION_GUIDE } from './release231Guide'
 import { NEWS240_GUIDE, SAILING_GUIDE } from './release240Guide'
 import { CREST241_GUIDE, SAILING241_GUIDE } from './release241Guide'
-import { ADMIN_WAITING250_GUIDE, FINAL250_GUIDE, MOBILE250_GUIDE, NEWS250_GUIDE } from './release250Guide'
+import { ADMIN_WAITING250_GUIDE, MOBILE250_GUIDE, NEWS250_GUIDE } from './release250Guide'
+import { DIFFICULTY251_GUIDE, FINAL251_GUIDE, WAITING_SORT251_GUIDE } from './release251Guide'
 
 export const APP_VERSION = packageInfo.version
 export interface ReleaseNote {
@@ -19,6 +20,12 @@ export interface ReleaseNote {
 }
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  { version: '2.5.1', date: '2026-11-04', status: 'accepted', title: '彩票难度、等待排列与最终大卡明文', changes: [
+    '新增“A0 彩票”难度与深午夜蓝配色，兼容旧存档并保留自定义标签和颜色。',
+    '等待面板默认自定义排列，新增按编号、等待天数长到短、获得Offer时间早到晚；时间排序Offer优先，并列按优先度、编号，拒信置底，不覆盖原自定义顺序。',
+    '最终选定后的大卡在详细模式和只读分享中明文展示校名、专业名与可用校徽，无需解锁；其它敏感内容继续保护，撤销后恢复原隐藏规则。',
+    '移除拒信卡的结束日期说明，加载提示改为“存档已保存，加载中...”；两本说明书与五语言同步，无新依赖。',
+  ] },
   { version: '2.5.0', date: '2026-11-04', status: 'accepted', title: '最终决策、政策涉及对象与等待结果', changes: [
     '最新动向增加国家地区政策或指定院校政策；投稿与审核均可选择所选地区的单所或多所知识库院校，缺校可手填，仍保留私审与纯文本边界。',
     '新增最终决策：全部真实Offer按校色校徽展示，数字拖动排序、放弃与取消放弃；红色最终决定与二次确认后，等待、总览和录取模式突出唯一最终专业，喜庆红金主题及无声烟花庆祝。',
@@ -245,6 +252,8 @@ export const ADMIN_GUIDE = [
     '材料欠缺时可勾选“材料缺少”，默认CV、PS、实习证明、资产证明、白底照片及身份证/护照扫描件；材料已备全结束该环节待办。',
     '“管理院校、标签与档位”的“材料多选项”可增删改材料缺少项，改名同步已有选择，删除须确认；与网推等页签共用保存配置／取消。',
     ADMIN_WAITING250_GUIDE,
+    WAITING_SORT251_GUIDE,
+    DIFFICULTY251_GUIDE,
     '点击“编辑项目顺序”才开启等待卡片拖动；触控可拖动手柄，键盘可用方向键和Home／End。保存项目顺序后持久化，取消不修改；此顺序独立于专业表，不更新业务修改时间。',
     '排序编辑时卡片轻微摇摆；按住手柄后浮动卡片跟随鼠标或触控移动，原位保留占位，其他卡片平滑让位。松开保留排序草稿，取消恢复；减少动态时关闭摇摆、缩放和让位过渡，但仍可直接拖动或用键盘排序。Offer卡片以暖色和文字共同提示。',
     '“调整等待起点”右侧的红色“删除项目计时”需要再次确认，只移除该项目等待起点和冻结用时，保留专业、进度与录取日期；以后可重新新建。',
@@ -267,7 +276,7 @@ export const ADMIN_GUIDE = [
     CREST_PRIVACY_GUIDE,
     ...SAILING_GUIDE,
     SAILING241_GUIDE,
-    ...FINAL250_GUIDE,
+    ...FINAL251_GUIDE,
     '准备清单和考试在对应窗口统一保存，取消不修改；失败保留草稿。清空7环节和6项全局任务不会清除前期材料／成绩，需在对应记录中明确编辑或删除；完整备份包含准备记录。',
   ] },
   { id: 'announcements', title: '网站公告与再次提醒', paragraphs: [
