@@ -1,0 +1,11 @@
+{
+  "name": "@flamescion/temp-10043",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "pngjs": "7.0.0"
+  }
+}

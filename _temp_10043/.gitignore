@@ -1,0 +1,8 @@
+# User originals and all personal submissions are never shipped as static assets.
+/*.docx
+/*.pdf
+/private/
+/*.key
+/*.jsonl
+/exports/
+/node_modules/

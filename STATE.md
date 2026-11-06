@@ -1,6 +1,48 @@
 # 当前进度与续接断点
 
-更新时间：2026-11-04。
+更新时间：2026-11-07。
+
+## 当前Phase34：10043临时联名模块（全部本机验收通过，按授权进入公网发布）
+
+- 用户新增独立可清除的临时联名功能，提供`_temp_10043/`。**用户最新明确“做完所有工作直接上传公网”**，覆盖下方过程中的未发布授权限制：全部验收通过后正常commit／push test→main→既有Netlify生产，设置仅本模块必要的独立Functions密钥／启用（不覆盖已有有效密钥）并公网只读核验。无购买域名／子agent授权；原账号／密码／申请／隐私／计费／素材保留，生产不种测试数据或自动上传原PDF。安全审查缺陷修补仍未获授权，不混改。
+- 已重新核对PLAN／STATE与规则、Git仍test；保留上轮PLAN／STATE／docs索引／安全报告未提交工作及原素材。已实际读取三页上书PDF，并用uv离线标准ZIP/XML提取两DOCX，无宏／关系执行。学院目录12个；专业只有中文与英文简称，不能冒称有英文全称。
+- 用户问题工具已确认三项：绿色跨版本授权＋独立勾选／二次确认／原版摘要／回执撤回，长期保留止于本人／admin删除或临时功能清除；专业简称＋中文；手写／文字字体／PNG-JPG图片三种签名。家长免学号姓名，学院／专业仍选择孩子信息。
+- 已说明`/10043`是同源独立路径，不是独立域名；不能保证无隐私泄露，声明须如实说明加密、管理员可见和签名导出风险。导出采用原正文＋A4签名附页／固定卡片自动分页及大人数分卷，签名外观保留、元数据脱敏。
+- 已建立_temp_10043/README移除清单、独立package／.gitignore（原DOCX／PDF不分发）与离线extract-catalog.py；已实际抽取并生成data/catalog.json，12学院／52专业，学院英文全称与专业简称严格A–Z，原文SHA保留，三原文件未改。
+- 独立后端已写：shared.ts遮罩／类型；server/crypto AES-256-GCM随机nonce＋AAD＋独立HKDF/HMAC；media纯JSPNG限尺寸／去元数据／拒空白及PDF1–40页／4MB验证、重建无脚本附件表单目录并去注释；store独立Blobs；auth只读复用现有平台operator会话；handler版本CAS／公开最小状态与PDF／签名及建议加密／回执撤回／提交幂等／仅提交后重复提示／蓝过期及PDF删除后的分批物理清理／绿保留／admin分页与导出快照。增加120秒提交lease，PDF删除不在在途写入结束前冒称清理完成。
+- 新Function入口netlify/functions/temp-10043.ts只连独立flamescion-temp-10043-v1，TEMP_10043_ENABLED=1且原账号开关启用＋TEMP_10043_KEY正确才收集；缺密钥关闭。仅新增此API120/min/IP边缘限速，不改变原API。没有生成／配置生产密钥，不读取真实个人记录。
+- root package／lock只新增可整删的file:_temp_10043本地包依赖（模块内锁定pdf-lib1.17.1／pdfjs-dist6.5.438／pngjs7.0.0），npm install --ignore-scripts成功；Vite仅新增_temp测试include钩子。新增handler.test.ts纯内存13/13通过、typecheck通过、全部依赖audit0。尚未跑原369全量；13项不等于最终安全验收，仍须补实际并发变版／删除在途、导出多页和浏览器。
+- **UI首版已写但尚未验证**：client/api（同源no-store、PDF SHA验证、回执文件显式下载）；PdfReader仅自托管PDF.js worker／canvas、不启用脚本／动作／附件；SignatureInput鼠标触屏／3种系统字体文字／PNG-JPG客户端规范化；Page声明与绿蓝红／家长免学号姓名／三同意边界／原生二次确认／感谢与私密回执撤回，admin上传发布／蓝清理／10条分页／红建议纯文本／全资料和签名查看删除／有效快照／每250人分卷；exportPdf原正文＋A4每页8签名卡、CJK由本机canvas栅格化、元信息遮罩／签名外观／原签署版／当前PDF SHA及页码。styles局部t10043命名空间。
+- 最少应用钩子已接src/main的/10043懒加载独立挂载（不挂原站公告／宠物），AccountGateway登录账号右侧紫色链接。原站其他逻辑不改。后端清理期间admin列表先不返回待删蓝记录，物理清理仍明确pending，不冒称已删除。此最后小修尚未重跑。
+- 最新UI首轮typecheck唯一失败为PDF.js6已移除旧isEvalSupported字段；已按实际6.5类型删除过时配置，不用断言绕过。实际读取类型并扫描当前pdf.mjs／pdf.worker.mjs，两者eval调用0／new Function0。修后typecheck通过；定向13后端测试再次全过，git diff --check通过（仅LF/CRLF提示）。
+- 已新增_temp/server/test-plugin.ts，显式FLAMESCION_TEST_10043=1＋Vite test模式才启用；同时截获/api/cloud和/api/temp-10043，仅独立MemoryRepository，无真实账号或生产代理。Vite最小新增插件钩子、模块内playwright.config.ts（5184）和4个e2e用例已写。尚无持久化／跨重启实现。
+- **首轮后台sh_1b208ad1d001wJh8REX2Hrl03a已自动结束：1/4通过。** 三页真实PDF／独立页面／匿名admin401／无外站请求及无申请／签名localStorage通过。两个表单用例因隐式label的select包含options导致getByLabel exact未找到（实际可访问树已有同名combobox且截图表单正常）；已为年级／学院／专业／签名方式／字体增加显式aria-label。第三个失败为发布时busy与成功各有role=status，已将测试限定准确成功消息，不改超时或业务断言。已实看320失败截图，未发现横溢；签署／导出尚未跑到，不能标其通过。
+- 在该后台结束后，已补netlify.toml中/10043与/10043/两条精确rewrite→index.html，不重写API或全站；最小移除清单同步。新增_temp/DEPLOYMENT.md说明配置Functions密钥／独立启用、初稿只能admin明确上传、加密不等于绝对安全、密钥不可擅换及清理门禁。中断后按顺序重核现行规则、Git及上述实际文件，最后修正均已保存。
+- **修后后台sh_1b20d84cd001dfMYxEfNYF9qEg已4/4真实浏览器全过**（23.6秒）：蓝签二次确认／回执撤回、家长绿签显式未来同意／admin完整签名查看／真实签名PDF下载且页数>3、320鼠标签名／取消后纯文本红建议均通过；已实际看admin-export.png与form-320.png，控件完整无横溢。原上书字体有PDF.js TT警告但渲染与页数检查通过，未抹去警告。这不是触屏／上传图片／大人数或生产CSP已验。
+- **当前候选build／typecheck通过**：Page477.97KB＋worker1.272MB仅临时路由按需，exportPdf422.47KB仅admin导出按需；主index-CaajFTws648,850bytes，原CSS Db3TMtzn保持。新dist是开发候选、未部署。原planner／cpt两Function隔离及新增临时Function独立编译检查通过（53,683源码字节），静态客户端无服务端密钥／测试凭据／原DOCX或PDF，worker本地自托管。完整43文件382/382单测已通过（后台sh_1b20ef4f8001KfggJVhPrVozKK已完成）。
+- 在全部上述后台结束后补写4个后端并发／失败用例（两个admin CAS、在途绿／蓝与删除竞态、清理失败恢复、导出版本与篡改拒绝），最新定向**17/17全部通过**；原382全量结果是13临时用例版本，现预计386须最终全跑，不能混报。实际签名PDF测试已加saveAs到test-results/temp-10043/signed-example.pdf，待最新浏览器执行后实读。
+- 新增PNG/JPG两次真实上传／重复提示保留及320真实CDP触屏签名→admin删PDF蓝清绿留浏览器后，后台sh_1b211f926001KT51YOs3wC9d24已自动**6/6全部通过**（35.7秒）。已实际读取signed-example.pdf，原3页正文完整＋第4页A4签名卡／家长信息／原签署版／原签名及页码清楚；此样例仅1个虚构家长，不能当作多人分页测试。应用和上述候选build未改，无活跃后台／子agent，未提交／推送／部署。
+- **用户再次通过问题工具确认临时页仅中英双语**，不做本模块繁／日／德词典，以便整体清除；原站五语保持。PLAN已记本模块明确例外，不再将临时五语列开发待办。
+- 待完成：大人数分页／分卷、生产CSP静态预览、持久化服务及浏览器跨重启、模块独立说明及移除清单终核、完整原站gates。Function独立打包、17定向后端并发与6模块浏览器已验，不重复冒称未验或将它们当最终全套通过。
+- 新增**尚未执行**的专项隔离脚本：server/file-testing.ts为独立临时目录JSON原子持久化；server/production-testing.ts仅本机显式生成1000虚构签名／独立admin／加密PDF；scripts/smoke-production.mjs使用真实dist及netlify.toml原CSP、同时拦截两API的5185本机HTTP服务，导出4卷×250人、检查每卷原3＋附页32＝35页，随后关闭并重建服务及浏览器验证1000记录和密文读取不变。测试文件只在批准temp和被忽略test-results；不导入生产Function，不读真实账号、不连Netlify。此脚本尚未验证，不得先勾通过。
+- 续接已按顺序重读现行规则并核Git／专项源码；**当前后台**：sh_1b21c5466001is9iVeNuHEq9Nj运行上述真实dist/CSP＋1000人＋重启专项，sh_1b21c8142001zZFF9GwEIWm33T运行最终全量单测（预计386）。等待自动通知，不轮询、不并行浏览器或改被测代码／配置。尚未收结果，当前不标通过；子agent无。
+- 全量后台sh_1b21c8142001zZFF9GwEIWm33T已完成：**43文件386/386通过**；launcher13、uv离线原Excel22、npm audit全部依赖0已知漏洞本轮再验通过。新增REMOVAL.md精确删除表（不执行），含独立数据全部前缀／六个集成文件／依赖／本机测试产物，明确三原件保留及无浏览器自动持久化键。真实dist/CSP专项后台仍运行，未收结果。
+- **1000人专项sh_1b21c5466001is9iVeNuHEq9Nj已通过**：真实dist及现行CSP无修改，4卷各250人／35页；大小10,200,178／10,282,492／11,073,487／11,020,639bytes，单卷生成13.7–15.6秒；CSP违规0／页面错误0／外站请求0。关闭并重建HTTP服务与浏览器后1000条保留，个人资料／签名密文未因读取改写。实际检查提取的layout-inspection.pdf首两签名页、#249–250及#999–1000边界，8卡片分页、脱敏与绿蓝／家长标记正常，无签名裁切；输出及metrics位于test-results/temp-10043-production/，仅虚构数据。
+- **当前唯一后台sh_1b21e7df40019dtIGQ0hn50Eh6**：按cloud15→accounts26→local158→生产preview→accounts-preview→pets-preview→cloud-proxy顺序执行原站全套隔离回归与四门禁／重启；失败即停，不轮询、不并行浏览器、不改被测代码／配置／测试。子agent无，未提交／推送／部署。下一步收该结果，随后最终build/Function静态隔离与原件／秘密排除核对、验收文档定稿。
+- 最新发布授权已记PLAN；当前回归仍继续，不跳过未完成门禁或提前上线。验收通过后：明确暂存仅本模块与必要文档（保留上轮未提交安全报告独立工作）→秘密／原件排除核对→正常test提交推送→原生产只读baseline与Netlify现有配置核查→必要独立Functions环境配置（密钥不得输出或入Git）→main快进推送→等待正确commit生产ready→`/10043`及API与原站只读核验。首次生产正文由admin明确上传，不以测试fixture替代。
+- 发布准备只读实查：Netlify CLI身份与原site b4ce07ff…一致，production main／allowed=[main]；当前published仍6aeb3f5e…／838a4cb ready。生产Functions原账号开关为1；本模块flag／key均不存在（仅输出布尔、无秘密值）。Git fetch成功。原站匿名GET baseline入口647,920bytes／SHA df7bc1…精确保持2.5.1，账号enabled／initialized和五个私有管理／数据401正常，生产写入0。尚未设置环境或提交。
+- 新增模块内verify-live.mjs仅公网GET/HEAD与独立浏览器，无真实登录／私有名单读取／业务写入；检查全部dist JS/MJS/CSS原始SHA、精确两路由／原CSP、独立启用、管理401、原件404及320px声明／原登录紫入口。node --check通过，实际公网执行需部署后。README已补独立参与者／admin手册，不混入原站五语词典。
+- **实际Netlify打包验证通过**：functions:build同时生成3个ZIP，temp-10043.zip855,052bytes／217项，真实包含pngjs及pdf-lib依赖，无测试fixture／handler.test／原PDF-DOCX。解决了只用esbuild packages=external不能证明部署ZIP含动态createRequire依赖的验证缺口；非生产部署，产物在被忽略.netlify/temp-10043-function-validation/。
+- 发布文档已增加根README临时索引、ACCEPTANCE Phase34实测范围、CLOUD_DEPLOY独立密钥／三Function说明；新原站文档集成点已补入REMOVAL。候选首扫37文本（随后又添3份根文档，最终暂存后须重扫）高置信私钥／GitHub-Netlify令牌／JWT／AWS键0命中，dist292文件无原件／服务端key或测试凭据，不作绝对秘密保证。上轮安全报告与docs/README既有修改仍单独保留，不纳入本模块发布；PLAN／STATE暂存时只加入本模块段，保留上轮未提交审查段为本地工作。
+- **原站完整后台sh_1b21e7df40019dtIGQ0hn50Eh6已全部通过**：cloud15＋accounts26＋local158＝199浏览器，四preview／proxy及跨服务／浏览器重启全过；WebGL错误为既有故障恢复测试预期。当前无活跃后台／子agent。
+- 最终并发审查追加实际复现：在途admin上传阻塞于PDF对象写入时，另一admin删除并完成清理，旧上传CAS虽失败但会遗留1个PDF对象（新回归明确先失败，非假设）。已仅在临时handler中为发布增加CAS在途lease及失败对象清理，删除须等待上传结束；新增第18测试。**修复尚未跑最终验证**；须全量387／模块6浏览器／1000人CSP重启专项及最终打包复核后才可提交部署。原站源码未改，无需重跑其已全过199项；最终静态build须保持原候选SHA。
+- 修后全量sh_1b22a1bdb001ngf3esh0bzSG0v已**43文件387/387通过**，包含先失败的上传／删除回归；最终build／typecheck及两原Function静态隔离、Netlify真实3ZIP打包、diff检查均通过，客户端chunk文件名保持候选不变。**当前唯一后台sh_1b22a50bf001g34TtKu13oE8Jn**串行复验模块6浏览器→1000人原CSP／四卷／服务浏览器重启；等自动通知、不轮询或改被测内容，无其它后台／子agent。尚未暂存、配置环境、提交或发布。
+- **最后后台sh_1b22a50bf001g34TtKu13oE8Jn已6/6及1000人专项全部通过**：4卷各35页／250人，10,274,860／10,207,372／11,073,876／11,020,938bytes，生成14.2–15.9秒；原CSP0违规／页面0错误／外站0请求，服务浏览器重建及密文不改写通过。最终Netlify ZIP855,219bytes／217项，确含新发布lease／失败删除逻辑和pngjs，无fixture／原件；检查脚本初次因要求保留注释及randomUUID重命名而误断言，实读bundle按真实esbuild命名复核通过，未改应用。全部本机门禁完成，不再开发。
+- 当前无后台／子agent；客户端27个JS/MJS/CSS，主index-CaajFTws.js SHA3f9f7b8b100cef79f3b6b91a35573485ff347fd0b8ab3b0974680f77fc008735。下一动作按授权安全设置仅本模块production/Functions环境，精确暂存／秘密排除，test→main正常推送，等待正确commit生产ready并只读核验。原安全审查未提交工作继续独立保留，生产PDF仍由admin明确上传。
+- **环境配置待排障（未成功，不标已设置）**：netlify-cli27.16.2的env:set以0退出但无输出，复读Functions scope仍无TEMP键；未打印／写入任何随机密钥。OpenAPI实查body需`body`而非swagger参数名`env_vars`，后者首次400。正确createEnvVars（准确site，account ID或其slug，Functions或全scope，非秘密enable=1）均403，尚不能断言是套餐还是权限；不改套餐、不绕过权限。现有原账号env保持。getSiteEnvVars便利方法路径重复/api/v1导致404；getEnvVars按account ID正常返回空数组。下一步只核实403具体原因／原站use_envelope和受控CLI授权能力；没有提交或生产部署，不将环境未启用状态交付为已可签。
+- **环境排障已解决、配置已成功**：使用既有CLI授权的Netlify API读取403实际消息为“Upgrade your Netlify account to set specific scopes”，原use_envelope=true／nf_team_dev。按当前套餐正常支持的默认all-scope创建production两新键（省略scopes字段，实际builds/functions/post_processing/runtime），不升级／计费／绕过权限。密钥CSPRNG在内存生成，未输出／落盘；复读确认64hex及enable=1，逐项比较原环境变量完全不变。README／DEPLOYMENT／CLOUD_DEPLOY记录受控构建也可读的边界，必须扫描实际密钥排除客户端并匹配线上27个产物SHA。未提交或部署，下一步精确暂存＋最终扫描→test→main。
+- 已精确暂存**40个本模块文件／必要文档**；PLAN／STATE通过单独索引blob仅加入Phase34段，上轮安全审查段和docs/README／报告留在原工作区、无删除或覆盖。最终索引40＋dist28文本高置信秘密0／实际production密钥和CLI令牌原字节0命中，原件／私有资料／测试产物排除0异常、cached diff --check通过；全部本机门禁完成。下一动作正常commit/push test，核生产仍原deploy，再main快进push并watch；没有后台／子agent。
+
 
 ## Phase33 / 2.5.1（已发布，主资源／界面／保护核验通过）
 

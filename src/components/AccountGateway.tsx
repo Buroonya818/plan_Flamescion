@@ -93,7 +93,7 @@ export function AccountGateway({ children, onReset, onAdmin, onLocal }: { childr
           <PasswordInput label="登录密码" required minLength={6} maxLength={256} autoComplete={register ? 'new-password' : 'current-password'} value={password} onChange={e => setPassword(e.target.value)} />
           {register && <><PasswordInput label="激活码" required maxLength={256} autoComplete="off" value={activationCode} onChange={e => setActivationCode(e.target.value)} /><p className="field-hint">注册后，你就是自己档案的管理员。管理密码已自动设为这次注册的登录密码，不用再创建一个；登录后只需决定如何保护分享内容。新账号的院校、专业清单为空。</p></>}
         </> : <p>账号系统尚未初始化，请联系所有者完成设置。</p>}
-        {(setup || status.initialized) && <button className="button primary" type="submit">{busy ? '正在验证…' : setup ? '创建账号系统' : register ? '注册并登录' : '登录账号'}</button>}
+        {(setup || status.initialized) && <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}><button className="button primary" type="submit">{busy ? '正在验证…' : setup ? '创建账号系统' : register ? '注册并登录' : '登录账号'}</button>{/* TEMP-10043 removable entry; never submits the login form. */}{!setup && !register && <a className="button" href="/10043" style={{ background: '#7042a5', color: '#FFFFFF', borderColor: '#7042a5' }} data-verbatim>联名上书 / Joint petition</a>}</div>}
       </fieldset>
       <div className="login-actions">{status.initialized && !setup && <button type="button" className="button" disabled={busy} onClick={() => { setRegister(!register); setError(''); setPassword(''); setActivationCode('') }}>{register ? '已有账号，去登录' : '使用激活码注册'}</button>}{!status.initialized && status.setupAvailable && <button type="button" className="button" disabled={busy} onClick={() => setSetup(!setup)}>{setup ? '返回' : '所有者初始化'}</button>}</div>
     </form>}

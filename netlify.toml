@@ -9,6 +9,17 @@
 [functions]
   node_bundler = "esbuild"
 
+# TEMP-10043 removal hooks: exact page routes only; never rewrite the API or main site.
+[[redirects]]
+  from = "/10043"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/10043/"
+  to = "/index.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]

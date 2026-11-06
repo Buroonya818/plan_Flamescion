@@ -2,6 +2,14 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
+## 当前待发布：独立临时联名模块
+
+用户已授权全部验收通过后直接发布`/10043`；本模块版本0.1.0，原站2.5.1保持。独立Function `temp-10043`、store `flamescion-temp-10043-v1`，新增精确`/10043`／`/10043/`页面rewrite。配置和部署／清除门禁见[_temp_10043/DEPLOYMENT.md](_temp_10043/DEPLOYMENT.md)，逐项移除见[REMOVAL.md](_temp_10043/REMOVAL.md)。
+
+- 仅本模块新增`TEMP_10043_KEY`（64位hex独立随机密钥）与`TEMP_10043_ENABLED=1`，限定production；不覆盖已有有效密钥，不用VITE前缀、不打印／提交。现有套餐API403拒绝Functions粒度scope，因此使用平台默认all-scope（受控构建也可读），不改计费；必须检查构建不注入前端并核验实际密钥不在产物。既有`FLAMESCION_ACCOUNTS`保持，不初始化或改密码。没有正确配置即关闭收集。
+- 完整部署三Functions与全部dist，原CSP不放宽；实际Netlify本机ZIP验证已通过。原PDF-DOCX不在Git或静态包，初次正文由admin明确上传后才开放签署，不自动导入测试数据。
+- 发布后运行`node _temp_10043/scripts/verify-live.mjs`，只匿名GET/HEAD及独立浏览器检查，不登录真实账号／读取私有名单／试签或发建议。实际deployId、commit与结果待发布后记录。
+
 **2.5.1已按用户授权提交并发布，主资源／界面／访问保护核验通过。** 应用`838a4cb`正常test→main，Production `6aeb3f5e8b23e4e6baf4f187` published ready，commit／原site／main／allowed=[main]／每日cron正确。369单测／199浏览器、build／两Function、四preview／跨重启及其余gates全过。新增可选严格`waitingSort=custom|serial|duration|offer`，缺省custom，保留`waitingOrder`，不改业务时间。受限详细响应新增最小`finalIdentity`（选定Offer投影ID、校名／专业中英文、可选校名英文与公共校徽ID）；普通专业行继续脱敏，私有备份／保存拒绝伪造该字段。撤销／Offer失效后不返回例外。A0在读取旧配置时兼容补入，不初始化／批量改写账号、业务或密码；本次完整前后端已同步。独立120秒网络校验确认全部22JS/CSS精确匹配，公共接口／账号保护／中德320px手册／最新版本及两模型只读检查通过，错误0／写入0。默认30秒大地图核验超时、全量215徽远程逐图核验因连接超时未全部完成的限制如实保留，见ACCEPTANCE；不改默认超时，不因网络问题重发应用，不改生产数据或计费。
 
 **2.5.0已发布并核验**：359单测／194浏览器、四preview／跨重启及其它gates全过。应用741b6d9正常test→main，Production6aead3d618e8ceb5b2e89462 published ready；22JS／CSS与215PNG匹配dist，版本／两手册／两新闻对象／账号保护与独立两模型只读核验通过，错误0／生产写入0，每日cron保持。新增可选`finalDecision={order,abandoned,selectedId?}`，仅允许真实Offer引用并按账号存档；严验、CAS和敏感字段ID重映射保持。`order`与`abandoned`为偏好，不改业务时间，`selectedId`选择／撤销用服务端时间；公开Offer只返selectedId及必要offerSchoolId，不返偏好或私有目录。拒信保留waiting与frozen，不初始化或批量迁移申请库。动向新增scope与universities（准确ID或地区＋手填名），仍用原独立文档、私审与角色／同源／限速／CAS。`server/news250.ts`仅对两篇用户指定旧动向做精确guard的幂等读取规范化，GET无写库、显式编辑优先，下次授权管理写入才CAS持久化；已只读确认其对象及原正文。完整Functions与dist一并发布，不需新环境变量、凭据、服务或计费改动。
