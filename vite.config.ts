@@ -5,7 +5,6 @@ import react from '@vitejs/plugin-react'
 import { cloudTestPlugin } from './server/test-plugin'
 import { traditionalUiPlugin } from './scripts/i18n-plugin.ts'
 import { referenceUiPlugin } from './scripts/reference-ui-plugin.ts'
-import { petitionTestPlugin } from './_temp_10043/server/test-plugin.ts' // TEMP-10043 removable isolated-service hook
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
@@ -23,11 +22,11 @@ export default defineConfig(({ mode }) => {
     },
   } }
   return {
-  plugins: [react(), traditionalUiPlugin(), referenceUiPlugin(), ...(mode === 'test' && env.FLAMESCION_TEST_10043 === '1' ? [petitionTestPlugin()] : mode === 'test' && env.FLAMESCION_TEST_CLOUD === '1' ? [cloudTestPlugin(false, { enabled: env.FLAMESCION_TEST_ACCOUNTS === '1' })] : [])],
+  plugins: [react(), traditionalUiPlugin(), referenceUiPlugin(), ...(mode === 'test' && env.FLAMESCION_TEST_CLOUD === '1' ? [cloudTestPlugin(false, { enabled: env.FLAMESCION_TEST_ACCOUNTS === '1' })] : [])],
   server: { host: '127.0.0.1', proxy, watch: { ignored: ['**/test-results/**', '**/cloud-test-results/**', '**/account-test-results/**', '**/playwright-report/**'] } },
   preview: { host: '127.0.0.1', proxy },
   test: {
-    include: ['src/**/*.test.{ts,tsx}', 'server/**/*.test.ts', '_temp_10043/**/*.test.ts'], // TEMP-10043 removable test hook
+    include: ['src/**/*.test.{ts,tsx}', 'server/**/*.test.ts'],
     environment: 'node',
   },
   }

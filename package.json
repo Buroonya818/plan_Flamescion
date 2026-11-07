@@ -26,7 +26,6 @@
     "test:cloud-proxy": "node scripts/smoke-cloud-proxy.mjs"
   },
   "dependencies": {
-    "@flamescion/temp-10043": "file:_temp_10043",
     "@netlify/blobs": "^11.1.6",
     "@netlify/functions": "^6.0.3",
     "@noname0310/mmd-parser": "^0.1.6",

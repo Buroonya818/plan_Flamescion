@@ -2,7 +2,41 @@
 
 更新时间：2026-11-07。
 
-## 当前Phase34：10043临时联名模块（全部本机验收通过，按授权进入公网发布）
+## 当前Phase35：10043已独立，原站移除完整回归进行中（尚未发布）
+
+### 最新有效断点（优先于本节下方过程）
+
+- 新项目`D:/Working Objects/10043`已独立运行，三原件完整搬移；20单测／8浏览器／build／1000人两卷32卡／原CSP与服务浏览器重启通过，独立admin与7位精确提示通过。扫描白屏已先0像素复现再修。新项目无远程／未推送／未部署，独立凭据以后配置，不自动迁移旧生产。
+- 原站main分流／紫入口／Vite临时钩子／rewrite／Function／包与lock移除已落盘，尚未发布。旧Blobs及全部数据／密钥保留，不读真实记录。上轮安全报告／docs索引与PLAN／STATE审查段及原素材继续保留，不夹带提交。
+- **当前唯一后台sh_1b6c96e81001ECp3cj7P15fQVd**顺序执行原369单测→typecheck/build→两Function隔离→cloud15/accounts26/local158→四preview/proxy与跨重启→launcher；结果未到，不标通过，不改被测源码／不并行浏览器／不轮询。可继续说明文档移除与新项目静态封装检查。
+- 待办：原站README／部署文档移除失效入口，Excel与audit／两Function真实ZIP／静态无临时代码检查，完整回归结果成功后精确暂存不含安全审查→test→main仅移除发布→GET核验旧路由及API离线／原站保护不变。当前无子agent。
+- **后台sh_1b6c96e81001ECp3cj7P15fQVd已全部成功结束**：单测／typecheck/build／两Function隔离→cloud15/accounts26/local158共199浏览器→四preview/proxy与重启→launcher13均成功。完整输出已保存，精确单测数下一步复核；THREE日志仍是原故障恢复测试预期。README／CLOUD_DEPLOY当前失效入口已移除，ACCEPTANCE补Phase35、Phase34标历史，不改其它功能或安全审查。无后台／子agent、尚未提交发布。
+- 精确复核42文件**369/369单测**；uv离线Excel22、全部依赖audit0及真实两ZIP（planner446,981bytes、cpt-refresh404,891bytes）通过，无临时模块或原件。新增scripts/verify-petition-removed.mjs（待部署后跑）GET核验404／410路由与API、全部代码SHA、原CSP／账号保护及320px无入口。CLI getSite确认旧deploy仍6aee22cfd4643d27371fba35／d777e81 ready，准确site／main／allowed=[main]保持，未动云数据／环境。
+- 下一步：源／dist及索引秘密／原件排除检查，精确暂存本轮移除及必要文档（PLAN／STATE剔除上轮未提交安全审查段，docs索引／报告不提交），原站只读baseline成功后test→main正常发布。新项目独立文案复验后台sh_1b6d756af001hnJEtrgjnGGw2F不影响原站；不并行浏览器，等其结束后公网浏览器检查。
+- **发布前baseline和隔离已通过**：原站232运行／dist文本无临时模块标记；原生产旧入口JS SHA精确保持d777e81，匿名account enabled／initialized=true、五私有接口401、写入0，没有读取联名PDF／名单。独立新项目最终20／8及1000人复验后台已成功结束，无后台／子agent；两边所有本机门禁已完成。下一动作精确暂存／秘密排除→正常test→main，仅原站发布移除；新项目不推送或部署。
+
+### 过程
+
+- 最新用户要求替代Phase34收尾任务：整体移至`D:/Working Objects/10043`、新本地Git仓库（暂不设远程／推送／部署新站）；修复真实PDF白屏、导出每页32人／600+容量、去掉可见的发布号／SHA／导出快照／授权版标记只留签署时间、7位数字学号且错误提示恰好“学号格式错误”。PLAN Phase35已同步。
+- 问题工具已明确确认两项：**原站本轮同步发布下线入口和API、保留所有现有云端数据**；**新站独立admin，部署时另设密码，不复制原站账号／密码／会话**。原站发布移除获授权，新站不发布。不得删除／读取原生产签名库、原密钥或PDF；可能已有用户真实上传，不沿用先前publication=null当现状。
+- 已实查目标目录存在且为空，`D:/Working Objects/AGENTS.md`不存在；未复制／移动任何文件，未git init。原main已发布应用d777e81／deploy6aee22cfd4643d27371fba35，root test仍d777e81。Phase34最后文档（8份左右）未提交，上轮PLAN／STATE安全审查段、docs/README／报告及原素材未提交工作继续保留。
+- 当前实现仍在原_temp_10043：PdfReader使用PDF.js6.5／useSystemFonts:true／useWasm:false／stopAtErrors:true，此前6浏览器只验3个canvas／可签，**没有像素或正文可见断言**，不能用旧通过反驳用户白屏。导出仍每页8卡／250人分卷；学号旧规则3–40字母数字。所有新修改尚未做。
+- 现有后台／子agent：无。旧辅助main工作树`C:/Users/DELL/AppData/Local/Temp/opencode/flamescion-main-release-10043`仍clean、HEAD d777e81，可在原站下线发布时复用，勿提前删除用户数据。会话仍原目录，后续新项目为主要工作目录时可session_move并保留双项目准确断点。
+- 下一步第一动作：哈希清点_temp_10043全部文件（含三原件）并安全搬到空目标，新项目建立独立package／根入口／本地server仓库接口及独立admin／测试配置；先把真正PDF白屏复现纳入像素回归，再修32卡和严格7位提示。原站所有临时集成点移除与独立项目无反向依赖检查、两边完整验收后，仅发布原站移除；新项目保持本地等待新网址。
+- **拆分首步已完成**：31个模块文件（含三原件）整体搬到`D:/Working Objects/10043`，逐文件SHA256一致，原临时Function也移入新目录netlify/functions/；原_temp目录为空后仅删空目录，没有丢原件。新目录已git init -b main，无远程、未提交；新增独立PLAN／STATE／AGENTS及增强.gitignore。原站main分流／紫入口／Vite临时插件与include／两rewrite／包依赖已移除，npm install --ignore-scripts使lock同步并移除10个临时依赖。两站还未验收，原站尚未发布下线。
+- 接下来主工作目录切到新项目；新项目仍有旧站跨目录import、旧账号测试／文档，暂不能独立构建。新项目STATE是后续实现断点，原项目仍需后续移除文档索引、完整门禁及同步下线发布（保留云数据与密钥）。没有后台／子agent。
+
+## 当前Phase34：10043临时联名模块（已发布，公网只读核验通过）
+
+### 当前有效摘要（优先于下方过程记录）
+
+- 用户“做完所有工作直接上传公网”已执行。应用`d777e81b6f44e819586ea773f3c254e951c0b885`正常test→main，Production `6aee22cfd4643d27371fba35` published ready，publishedAt `2026-11-06T18:56:41.303Z`；原site／main／allowed=[main]及每日cpt-refresh保持，无计费或原账号／密码／申请／隐私改动。
+- 完整**387单测、原199＋模块6共205浏览器、四preview／服务浏览器重启、1000人四卷／原CSP／密文持久化、build／三Function真实ZIP／launcher13／Excel22／audit0全部通过**。最后在途PDF上传／删除竞态先复现后修复并全量复验；客户端27代码资源冻结。
+- 公网后台sh_1b239900b001oN9GyflPj2Ygd6已完成：**27 JS/MJS/CSS原始SHA全匹配dist**、/10043及末尾斜线／原CSP、安全头、独立enabled=true、匿名4个临时管理及原5个私有接口401、原件404、原账号保护、320px声明及紫入口全部通过。页面错误0／CSP违规0／外站请求0／生产业务写入0；已实际查看notice-320.png。
+- production独立密钥与enable已配置，现有套餐明确拒绝粒度scope，使用平台默认all-scope；受控构建可读，但无VITE前缀、实际密钥及CLI令牌在40索引／28静态文本0命中，线上代码精确匹配。密钥不输出／不在项目落盘、不替换旧密钥；原环境逐项未变。当前publication=null，**初稿须既有admin明确上传**，未种测试PDF或签名。
+- 准确移除表在_temp_10043/REMOVAL.md，三原件保留；原站五语言不变，临时模块中英双语。上轮独立安全报告／docs索引及PLAN／STATE安全审查段未被夹带提交或覆盖。主目录仍test；当前无后台／子agent，功能与上线无待办，仅完成文档[skip netlify]同步和本次clean main辅助工作树清理。
+
+### 本轮过程记录（由上方有效摘要覆盖旧未完状态）
 
 - 用户新增独立可清除的临时联名功能，提供`_temp_10043/`。**用户最新明确“做完所有工作直接上传公网”**，覆盖下方过程中的未发布授权限制：全部验收通过后正常commit／push test→main→既有Netlify生产，设置仅本模块必要的独立Functions密钥／启用（不覆盖已有有效密钥）并公网只读核验。无购买域名／子agent授权；原账号／密码／申请／隐私／计费／素材保留，生产不种测试数据或自动上传原PDF。安全审查缺陷修补仍未获授权，不混改。
 - 已重新核对PLAN／STATE与规则、Git仍test；保留上轮PLAN／STATE／docs索引／安全报告未提交工作及原素材。已实际读取三页上书PDF，并用uv离线标准ZIP/XML提取两DOCX，无宏／关系执行。学院目录12个；专业只有中文与英文简称，不能冒称有英文全称。
@@ -42,7 +76,10 @@
 - **环境配置待排障（未成功，不标已设置）**：netlify-cli27.16.2的env:set以0退出但无输出，复读Functions scope仍无TEMP键；未打印／写入任何随机密钥。OpenAPI实查body需`body`而非swagger参数名`env_vars`，后者首次400。正确createEnvVars（准确site，account ID或其slug，Functions或全scope，非秘密enable=1）均403，尚不能断言是套餐还是权限；不改套餐、不绕过权限。现有原账号env保持。getSiteEnvVars便利方法路径重复/api/v1导致404；getEnvVars按account ID正常返回空数组。下一步只核实403具体原因／原站use_envelope和受控CLI授权能力；没有提交或生产部署，不将环境未启用状态交付为已可签。
 - **环境排障已解决、配置已成功**：使用既有CLI授权的Netlify API读取403实际消息为“Upgrade your Netlify account to set specific scopes”，原use_envelope=true／nf_team_dev。按当前套餐正常支持的默认all-scope创建production两新键（省略scopes字段，实际builds/functions/post_processing/runtime），不升级／计费／绕过权限。密钥CSPRNG在内存生成，未输出／落盘；复读确认64hex及enable=1，逐项比较原环境变量完全不变。README／DEPLOYMENT／CLOUD_DEPLOY记录受控构建也可读的边界，必须扫描实际密钥排除客户端并匹配线上27个产物SHA。未提交或部署，下一步精确暂存＋最终扫描→test→main。
 - 已精确暂存**40个本模块文件／必要文档**；PLAN／STATE通过单独索引blob仅加入Phase34段，上轮安全审查段和docs/README／报告留在原工作区、无删除或覆盖。最终索引40＋dist28文本高置信秘密0／实际production密钥和CLI令牌原字节0命中，原件／私有资料／测试产物排除0异常、cached diff --check通过；全部本机门禁完成。下一动作正常commit/push test，核生产仍原deploy，再main快进push并watch；没有后台／子agent。
-
+- 应用提交**d777e81**已正常push test；随后CLI原production仍6aeb3f5e…／838a4cb ready，main／allowed=[main]，匿名原入口SHA及账号保护均未变。为不切换／覆盖当前工作区中上轮未提交安全审查内容，将使用批准temp中的独立main工作树仅做ff-only合并与正常push，主会话保持原test目录。环境已配置但旧生产代码不使用本模块键；尚未main发布，无后台／子agent。
+- **应用d777e81已正常ff-only合入并push main**：独立工作树`C:/Users/DELL/AppData/Local/Temp/opencode/flamescion-main-release-10043`只承载main，主目录仍test且上轮未提交审查工作完整保留；无force/reset。**唯一后台sh_1b23809620011KdsQOMygDqo9M为Netlify watch**，等待自动通知、不轮询，不再改源码或发新构建。下一步确认正确完整commit的published ready／原site与cron，再运行_temp/scripts/verify-live.mjs只读核验；不将watch旧ready当新部署完成。最后仅文档[skip netlify]同步test/main，并在clean确认后移除该临时main工作树（非用户素材）。
+- watch已完成，CLI确认**新Production 6aee22cfd4643d27371fba35 published ready**，完整commit d777e81b6f44e819586ea773f3c254e951c0b885，main／production／allowed=[main]，publishedAt2026-11-06T18:56:41.303Z，每日cpt-refresh／0 0 * * *保持。**当前唯一后台sh_1b239900b001oN9GyflPj2Ygd6**执行模块verify-live只读核验（27代码原始SHA、路由／CSP、独立启用及匿名管理401、原账号／320px入口／原件404），等自动通知、不轮询；源码与最终dist未改、生产业务写入0。未收核验结果，不提前称公网验收全过。
+- 上条公网核验已完整通过，结果已提升至当前有效摘要；没有应用改动或再次生产构建。最后只同步记录并清理本次辅助发布工作树，不重新执行开发、初始化或收集真实签名。
 
 ## Phase33 / 2.5.1（已发布，主资源／界面／保护核验通过）
 
