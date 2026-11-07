@@ -2,9 +2,11 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-## 当前任务：移除联名入口与API，保留旧数据（发布结果见STATE）
+## 当前已发布：移除联名入口与API，保留旧数据
 
 用户已授权本轮完整回归后正常test→main发布原站移除。代码与三原件已移至独立本机项目；新项目没有远程或部署授权，不能把旧站移除权限用于新站发布。本站版本2.5.1及五语言不变。
+
+移除应用`e922dbb07820e85467a2324b8c1006c4fd460643`已正常发布，Production `6aef5383303b82711a6836e7` published ready（2026-11-07T16:36:41.987Z）。专用GET核验全过：旧路由／API／直接Function离线，22代码SHA／原CSP／账号保护／320px无入口正常；无生产业务写入或真实联名数据读取。平台仅planner和cpt-refresh，每日cron保持。旧TEMP密钥／启用配置与Blobs保留，未执行环境或数据库删除。
 
 - 移除Function `temp-10043`、两条页面rewrite、懒加载分流、登录旁入口、Vite测试钩子及临时包依赖。重新构建并确认无临时页面／worker／exportPdf chunk，完整部署剩余planner与cpt-refresh两Function及dist。
 - **保留**旧store `flamescion-temp-10043-v1`、全部PDF／签名／建议和原`TEMP_10043_KEY`／启用配置；源码移除不清库、不读取真实名单验证、不迁移数据。原账号开关／密码／申请／隐私／计费与每日cron均不改变。不要销毁旧密钥。

@@ -1,10 +1,19 @@
 # 当前进度与续接断点
 
-更新时间：2026-11-07。
+更新时间：2026-11-08。
 
-## 当前Phase35：10043已独立，原站移除完整回归进行中（尚未发布）
+## 当前Phase35：10043已独立，原站移除已发布并核验通过
 
-### 最新有效断点（优先于本节下方过程）
+### 最终有效摘要（覆盖本节下方所有过程待办）
+
+- 用户本轮授权范围已完成：10043代码与三原件完整移至独立本机仓库，白屏／32卡／1000人／精确7位提示及独立admin均验收通过；新项目不设远程、不推送、不部署，真实独立凭据以后设。细节见新目录PLAN／STATE，不自动迁移旧生产。
+- **原站移除应用`e922dbb07820e85467a2324b8c1006c4fd460643`正常test→main，Production `6aef5383303b82711a6836e7` published ready，publishedAt `2026-11-07T16:36:41.987Z`**。原site／main／allowed=[main]保持；平台仅剩planner与cpt-refresh，后者`0 0 * * *`保持。没有新部署新项目。
+- 本轮原站**369单测、199浏览器、四preview/proxy与服务浏览器重启、build／两Function隔离及真实ZIP、launcher13／uv原Excel22／全依赖audit0**通过；232运行／dist文本无临时模块，临时依赖已移除。
+- 公网后台sh_1b6e052fb001TnOzbeuUKTbPMZ已通过：`/10043`及斜线、临时API／admin action和直接Function均404／410，**22代码资源SHA全匹配dist**，原CSP／账号启用初始化与五私有接口401、原件404、320px无紫入口通过；pageErrors／CSP违规／外站请求／生产写入均0，已实际看live-320.png。
+- **旧Blobs全部数据与密钥保留，未读真实名单／PDF、未删除记录、未做数据迁移或生产试签**。CLI复查旧TEMP_KEY／enabled为production、原账号配置存在；未调用环境写入。历史Git／旧部署不重写或擅删，外部旧副本不能保证召回。
+- 原安全审查PLAN／STATE段、docs索引／报告及原素材未被夹带提交或覆盖。主目录仍test，仅本轮收尾记录用`[skip netlify]`同步，不再构建应用。当前无后台／子agent，原站移除无未完开发或验收。
+
+### 本轮过程记录（由上方最终摘要覆盖）
 
 - 新项目`D:/Working Objects/10043`已独立运行，三原件完整搬移；20单测／8浏览器／build／1000人两卷32卡／原CSP与服务浏览器重启通过，独立admin与7位精确提示通过。扫描白屏已先0像素复现再修。新项目无远程／未推送／未部署，独立凭据以后配置，不自动迁移旧生产。
 - 原站main分流／紫入口／Vite临时钩子／rewrite／Function／包与lock移除已落盘，尚未发布。旧Blobs及全部数据／密钥保留，不读真实记录。上轮安全报告／docs索引与PLAN／STATE审查段及原素材继续保留，不夹带提交。
@@ -14,6 +23,7 @@
 - 精确复核42文件**369/369单测**；uv离线Excel22、全部依赖audit0及真实两ZIP（planner446,981bytes、cpt-refresh404,891bytes）通过，无临时模块或原件。新增scripts/verify-petition-removed.mjs（待部署后跑）GET核验404／410路由与API、全部代码SHA、原CSP／账号保护及320px无入口。CLI getSite确认旧deploy仍6aee22cfd4643d27371fba35／d777e81 ready，准确site／main／allowed=[main]保持，未动云数据／环境。
 - 下一步：源／dist及索引秘密／原件排除检查，精确暂存本轮移除及必要文档（PLAN／STATE剔除上轮未提交安全审查段，docs索引／报告不提交），原站只读baseline成功后test→main正常发布。新项目独立文案复验后台sh_1b6d756af001hnJEtrgjnGGw2F不影响原站；不并行浏览器，等其结束后公网浏览器检查。
 - **发布前baseline和隔离已通过**：原站232运行／dist文本无临时模块标记；原生产旧入口JS SHA精确保持d777e81，匿名account enabled／initialized=true、五私有接口401、写入0，没有读取联名PDF／名单。独立新项目最终20／8及1000人复验后台已成功结束，无后台／子agent；两边所有本机门禁已完成。下一动作精确暂存／秘密排除→正常test→main，仅原站发布移除；新项目不推送或部署。
+- **原站移除应用e922dbb已正常commit／push test→main**，使用原clean main辅助工作树ff-only，无reset／force；test推送后CLI核实生产仍旧d777e81与准确site/main/allowed，再推main。暂存当前12文本＋22静态文本高置信秘密0／原件或安全审查夹带0；PLAN／STATE用独立索引blob剔除原安全审查段，工作文件未覆盖，docs索引／报告未提交。**唯一后台sh_1b6def50b001vqOSWaLKpCSQrH为Netlify watch**，等自动通知不轮询；未核正确commit ready或公网下线，不提前称已完成。旧云数据／环境未动，新项目本地初始commit待做。
 
 ### 过程
 
