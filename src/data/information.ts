@@ -1,25 +1,20 @@
-import packageInfo from '../../package.json' with { type: 'json' }
+import { CURRENT_RELEASE } from './currentRelease'
+import type { ReleaseNote } from './currentRelease'
+export { APP_VERSION } from './currentRelease'
+export type { ReleaseNote } from './currentRelease'
 import { PREPARATION_GUIDE } from './preparation'
 import { CURRENCY_GUIDE, UNIVERSITY_GUIDE } from './universityGuide'
 import { ADMIN_RECOMMENDER_GUIDE, ENGLISH_SCHOOL_GUIDE, EXPENSE_GUIDE, RECOMMENDER_GUIDE, WORKFLOW_PRIVACY_GUIDE } from './workflowGuide'
 import { COPYRIGHT_GUIDE, LINKS_GUIDE, MOBILE_KNOWLEDGE_GUIDE, ONBOARDING_GUIDE, QUICK_GUIDE, SUPPORT_GUIDE, WAITING_COLOR_GUIDE } from './quickGuide'
-import { APPLICATION_GUIDE, NEWS_ADMIN_GUIDE, PERFORMANCE_GUIDE, RECOMMENDATION_BOARD_GUIDE, RELEASE_POPUP_GUIDE } from './release230Guide'
+import { APPLICATION_GUIDE, NEWS_ADMIN_GUIDE, RECOMMENDATION_BOARD_GUIDE, RELEASE_POPUP_GUIDE } from './release230Guide'
+import { ACCOUNT260_GUIDE, AUTHOR260_GUIDE, CAPACITY260_GUIDE, CREST260_GUIDE, HISTORICAL_ART260_GUIDE, PERFORMANCE260_GUIDE, PRIVACY260_GUIDE, SAILING260_GUIDE, TASK260_GUIDE, WAITING_NEW260_GUIDE } from './release260Guide'
 import { CREST_PRIVACY_GUIDE, NEWS231_GUIDE, VISUAL_RECOMMENDATION_GUIDE } from './release231Guide'
-import { NEWS240_GUIDE, SAILING_GUIDE } from './release240Guide'
-import { CREST241_GUIDE, SAILING241_GUIDE } from './release241Guide'
+import { NEWS240_GUIDE } from './release240Guide'
 import { ADMIN_WAITING250_GUIDE, MOBILE250_GUIDE, NEWS250_GUIDE } from './release250Guide'
 import { DIFFICULTY251_GUIDE, FINAL251_GUIDE, WAITING_SORT251_GUIDE } from './release251Guide'
 
-export const APP_VERSION = packageInfo.version
-export interface ReleaseNote {
-  version: string
-  date: string
-  status: 'testing' | 'accepted'
-  title: string
-  changes: readonly string[]
-}
-
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
+  CURRENT_RELEASE,
   { version: '2.5.1', date: '2026-11-04', status: 'accepted', title: '彩票难度、等待排列与最终大卡明文', changes: [
     '新增“A0 彩票”难度与深午夜蓝配色，兼容旧存档并保留自定义标签和颜色。',
     '等待面板默认自定义排列，新增按编号、等待天数长到短、获得Offer时间早到晚；时间排序Offer优先，并列按优先度、编号，拒信置底，不覆盖原自定义顺序。',
@@ -234,11 +229,12 @@ export const RELEASE_NOTES: readonly ReleaseNote[] = [
 
 export const ADMIN_GUIDE = [
   QUICK_GUIDE,
-  { id: 'manual', title: '说明书与舞台入口', paragraphs: [
+  ACCOUNT260_GUIDE,
+  { id: 'manual', title: '说明书与界面反馈', paragraphs: [
     '所有模式均可打开“说明书”；登录账号后入口紧邻“只读分享”，其余页面在顶部。先读“一分钟上手”了解基本操作，需要时再查本管理员说明的详细配置；阅读不修改数据或权限。',
-    '等待卡片和专业长名称持续向左循环；小小舞台收起入口可沿右侧上下拖动并记在本机，拖动不误打开。隐私与模型版权边界见说明书末尾，分享前请检查备注、金额与备份。',
-    '网页作者CarlosJoe署名位于本说明书使用条款之后；角色模型与贴图仍保留各自原作者署名，不改变素材版权。',
-    PERFORMANCE_GUIDE,
+    TASK260_GUIDE,
+    AUTHOR260_GUIDE,
+    PERFORMANCE260_GUIDE,
   ] },
   { id: 'modes', title: '模式与权限', paragraphs: [
     '详细模式免密进入且只读，账号登录隔离保持；查看密码仅解锁敏感信息。管理员编辑仍需管理密码，录取模式继续公开当前Offer的安全字段。',
@@ -253,6 +249,7 @@ export const ADMIN_GUIDE = [
     '“管理院校、标签与档位”的“材料多选项”可增删改材料缺少项，改名同步已有选择，删除须确认；与网推等页签共用保存配置／取消。',
     ADMIN_WAITING250_GUIDE,
     WAITING_SORT251_GUIDE,
+    WAITING_NEW260_GUIDE,
     DIFFICULTY251_GUIDE,
     '点击“编辑项目顺序”才开启等待卡片拖动；触控可拖动手柄，键盘可用方向键和Home／End。保存项目顺序后持久化，取消不修改；此顺序独立于专业表，不更新业务修改时间。',
     '排序编辑时卡片轻微摇摆；按住手柄后浮动卡片跟随鼠标或触控移动，原位保留占位，其他卡片平滑让位。松开保留排序草稿，取消恢复；减少动态时关闭摇摆、缩放和让位过渡，但仍可直接拖动或用键盘排序。Offer卡片以暖色和文字共同提示。',
@@ -272,10 +269,9 @@ export const ADMIN_GUIDE = [
     CURRENCY_GUIDE,
     ...PREPARATION_GUIDE,
     WAITING_COLOR_GUIDE,
-    CREST241_GUIDE,
+    CREST260_GUIDE,
     CREST_PRIVACY_GUIDE,
-    ...SAILING_GUIDE,
-    SAILING241_GUIDE,
+    ...SAILING260_GUIDE,
     ...FINAL251_GUIDE,
     '准备清单和考试在对应窗口统一保存，取消不修改；失败保留草稿。清空7环节和6项全局任务不会清除前期材料／成绩，需在对应记录中明确编辑或删除；完整备份包含准备记录。',
   ] },
@@ -316,12 +312,13 @@ export const ADMIN_GUIDE = [
     '管理员可设置／重置独立查看密码，不能与管理密码相同。云端可修改管理密码；修改对应密码会使该角色旧会话失效。',
     '隐私升级会一次性勾选全部七项：院校、专业、难度、优先度、费用金额、备注、前期材料与考试。原保护开关、查看密码不变，已关闭保护不会自动开启。之后可自行调整并保存；旧查看授权需重新验证，管理权限不变。',
     '保护开关名称为“详细模式查看敏感信息需要密码”，下方“未验证查看密码时隐藏的信息”可分别勾选敏感项。',
-    '备注保护在本地及服务端移除各环节、材料和考试备注；材料／考试保护移除整份准备信息。原文不删除，请在进度及材料窗口逐项检查编辑不必要的敏感内容；自定义名称仍需自行检查。受限视图不能导出完整备份。',
+    PRIVACY260_GUIDE,
     '保护覆盖等待卡片、阶段表、日历与详情；简称、英文名、官网链接和对应指标标签同步处理。受限者不能导出完整备份；关闭保护须确认公开风险，重新开启、改密码或改隐藏项会使旧查看会话失效，不改申请数据和时间。',
     '云端和离线副本不会自动合并。首次迁移仅用于尚未初始化的云库，已有云库不要重复初始化；本地编辑锁不等于服务端认证。',
     '保存失败或其他设备发生冲突时，先保留草稿或复制内容，再载入最新数据重试；只有服务器确认后才算云端保存成功。',
   ] },
   { id: 'advanced', title: '院校、专业与知识库', paragraphs: [
+    CAPACITY260_GUIDE,
     '登录管理员后直接点击“管理院校、标签与档位”，不再需要额外高级管理员模式；右侧“院校知识库”仅浏览公共参考资料，不授予编辑权限。',
     '院校配置窗口点击外部不会退出或丢草稿；保存配置才统一写入，取消或关闭主动放弃本次配置草稿。选择海外校区候选时按校区所在地设置国家和计划币种，不把母校排名或CPT复制给校区。',
     '先新增院校并保留到草稿，再在该院校下新增专业；空院校也能保存。编辑院校名称或简称会同步所有所属专业；专业只选择所属院校，不单独改大学名字。新增专业的7类进度全空白，删除院校或专业须确认。',
@@ -339,5 +336,6 @@ export const ADMIN_GUIDE = [
     '保存高级修改使用v2存档，兼容旧v1读取；早于高级功能的代码不能读取v2。更新或回退前保留备份，分支本身不隔离生产数据库。',
   ] },
   COPYRIGHT_GUIDE,
+  HISTORICAL_ART260_GUIDE,
   LINKS_GUIDE,
 ] as const

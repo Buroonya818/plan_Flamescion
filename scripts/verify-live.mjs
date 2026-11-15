@@ -5,6 +5,7 @@ import { chromium } from '@playwright/test'
 
 // Deliberately read-only: no real account, cookies, credentials or business record is used.
 const origin = 'https://kiana-planflamescion-applymaster.netlify.app'
+assert(process.argv.slice(2).every(arg => arg === '--match-dist'), 'Only --match-dist is supported; the old stage check is retired.')
 const matchDist = process.argv.includes('--match-dist')
 const sha = value => createHash('sha256').update(value).digest('hex')
 async function get(path) { return fetch(`${origin}${path}`, { signal: AbortSignal.timeout(30000), cache: 'no-store' }) }
@@ -43,7 +44,7 @@ if (matchDist) {
   }
   console.log('Local flag SVGs match dist with LF/CRLF normalized; MIT license present, no active/external SVG content.')
   const branding = JSON.parse(await readFile('src/data/universityBranding.json', 'utf8'))
-  assert.equal(branding.records.length, 215)
+  assert.equal(branding.records.length, 221)
   for (let offset = 0; offset < branding.records.length; offset += 4) {
     await Promise.all(branding.records.slice(offset, offset + 4).map(async mark => {
       const response = await get(mark.path); assert.equal(response.status, 200)
@@ -54,14 +55,26 @@ if (matchDist) {
   }
   const attributionResponse = await get('/university-logos/ATTRIBUTION.md'); assert.equal(attributionResponse.status, 200)
   const attribution = await attributionResponse.text()
-  assert(attribution.includes('215所') && attribution.includes('CC BY-SA') && attribution.includes('Imperial College London') && attribution.includes('用户提供'))
+  assert(attribution.includes('221所') && attribution.includes('CC BY-SA') && attribution.includes('Imperial College London') && attribution.includes('用户提供'))
   assert.equal(attribution.replaceAll('\r\n', '\n'), (await readFile('dist/university-logos/ATTRIBUTION.md', 'utf8')).replaceAll('\r\n', '\n'))
   const themes = JSON.parse(await readFile('src/data/universityThemes.json', 'utf8'))
   assert.equal(themes.records.length, 258)
   assert.equal((await get('/university-themes/SOURCES.md')).status, 200)
   assert.equal((await get('/sailing/ATTRIBUTION.md')).status, 200)
   for (const path of ['/sailing-flags/tpe.svg', '/sailing-flags/id.svg', '/sailing-flags/in.svg']) assert.equal((await get(path)).status, 200)
-  console.log('All 215 local crests match dist; 258-theme sources, map attributions and departure flags present.')
+  const textureFiles = (await readdir('dist/assets')).filter(file => /^sailing-earth-.*\.png$/.test(file))
+  assert.equal(textureFiles.length, 1)
+  const texture = await get(`/assets/${textureFiles[0]}`); assert.equal(texture.status, 200)
+  assert.equal(sha(Buffer.from(await texture.arrayBuffer())), sha(await readFile(`dist/assets/${textureFiles[0]}`)))
+  for (const file of ['model.pmx', 'body.png', 'eyes.jpg', 'skin.jpg', 'blue.tga', 'blush.tga']) {
+    const retired = await get(`/pet-assets/qkiana/${file}`)
+    // A static host may return the SPA shell for a missing path, never model/image bytes.
+    if (retired.status === 200) {
+      assert.match(retired.headers.get('content-type') || '', /text\/html/)
+      assert.equal(await retired.text(), html, `Retired asset still served: ${file}`)
+    } else assert([404, 410].includes(retired.status), `Unexpected retired asset status: ${file}`)
+  }
+  console.log('All 221 local marks and the shared earth texture match dist; 258-theme sources, attributions and flags present; retired public models/images absent.')
 }
 const statusResponse = await get('/api/cloud?action=account-status')
 assert.equal(statusResponse.status, 200)
@@ -134,10 +147,14 @@ if (matchDist) {
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge' })
 try {
   const page = await browser.newPage({ viewport: { width: 320, height: 900 } })
-  const errors = [], writes = []
+  const errors = [], writes = [], external = [], models = []
   page.on('pageerror', error => errors.push(error.message))
+  page.on('request', request => { if (/\/pet-assets\/|\.pmx(?:\?|$)/i.test(request.url())) models.push(request.url()) })
+  if (matchDist) await page.addInitScript(() => localStorage.setItem('flamescion.pet.v1', JSON.stringify({ enabled: true, open: true, petId: 'qkiana', x: 0, y: 0 })))
   await page.route('**/*', route => {
     if (!['GET', 'HEAD'].includes(route.request().method())) { writes.push(route.request().method()); return route.abort() }
+    const url = new URL(route.request().url())
+    if (/^https?:$/.test(url.protocol) && url.origin !== origin) { external.push(url.origin); return route.abort() }
     return route.continue()
   })
   await page.goto(origin)
@@ -161,7 +178,13 @@ try {
     assert.equal(await page.evaluate(() => localStorage.getItem('flamescion.release.seen.v1')), expectedVersion)
   }
   if (matchDist) await page.getByRole('button', { name: '版本更新说明', exact: true }).filter({ hasText: `v${version}` }).waitFor()
-  if (matchDist) assert.equal(await page.locator('.author-footer').count(), 0)
+  if (matchDist) {
+    assert.equal(await page.locator('.author-footer').count(), 0)
+    assert.deepEqual(await page.locator('.registration-actions > button').allTextContents(), ['直接注册', '使用激活码注册', '体验'])
+    await page.getByText('体验将免密码登录共享test账号；进入管理员模式仍需管理密码。', { exact: true }).waitFor()
+    assert.equal(await page.locator('.pet-opener, .pet-companion, .pet-canvas').count(), 0)
+    // Do not click registration, experience or redemption: production checks remain GET-only.
+  }
   for (const [locale, notes] of [['zh-CN', '版本更新说明'], ['de', 'Versionshinweise']]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
     await page.getByRole('button', { name: notes, exact: true }).click()
@@ -169,7 +192,7 @@ try {
     if (matchDist && locale === 'zh-CN') {
       const release = page.getByRole('dialog').locator('.release-note').filter({ has: page.getByRole('heading', { name: `v${version}`, exact: true }) })
       const text = await release.innerText()
-      for (const content of ['A0 彩票', '深午夜蓝', '自定义排列', '按编号', '等待天数长到短', '获得Offer时间早到晚', '无需解锁', '撤销后恢复', '存档已保存，加载中...', '五语言', '无新依赖']) assert(text.includes(content), `Missing release text: ${content}`)
+      for (const content of ['系统字体', '短过渡', '重复渲染', '221所', '37所', '5所院校', '合计15个专业', '原管理员激活码', '不要求捐款', '共享test账号', '原管理密码', '轻量路线总览', '空闲停止绘制', '移除小小舞台', '五语言', '无新增运行时依赖']) assert(text.includes(content), `Missing release text: ${content}`)
       assert(!/15\s*分钟|动态验证码|临时协助|账号备注|operator-user-note/.test(text), 'Internal maintenance changes must stay out of public release notes')
     }
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
@@ -182,15 +205,20 @@ try {
     if (matchDist) {
       await page.getByRole('button', { name: locale === 'de' ? 'Handbuch' : '说明书', exact: true }).click()
       const manual = page.getByRole('dialog')
-      assert.equal(await manual.locator('.guide-section').count(), 13)
+      await manual.locator('#manual-links').waitFor({ state: 'attached' })
+      assert.equal(await manual.locator('.guide-section').count(), 15)
+      assert.equal(await manual.locator('.historical-art-credits li').count(), 2)
+      for (const credit of ['HoYoverse', '给你柠檬椰果养乐多你会跟我玩吗', 'INTERNET Co., Ltd.', 'Poka Poka P', '神帝宇']) assert((await manual.locator('.historical-art-credits').innerText()).includes(credit))
       assert((await manual.innerText()).includes('OpenAI'))
       assert((await manual.innerText()).includes('DeepSeek'))
       if (locale === 'zh-CN') assert((await manual.locator('.guide-section').last().innerText()).includes('额外链接'))
       if (locale === 'zh-CN') {
         const text = await manual.innerText()
-        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', 'QAR', '258所', '卡塔尔QAT', 'cptmap.com', '7天半衰期', '一分钟上手', '推荐人看板', '邮件日期', '部分填表', '每天更新一次', '最新动向', '启航地图', '最新一版', '一直免费', '版权声明', '院校知识库', 'CSRankings', 'CarlosJoe', '校徽特色方案（实验）', '215所', '1:50m', '用户提供', '刷新动向左侧', '不遮挡文字或拦截点击', '不改变申请进度', '中华台北奥运旗', '省份／州／地区', '仅已录取', '全部计划', 'GeoNames', '不进入申请备份']) assert(text.includes(content), `Missing manual text: ${content}`)
+        for (const content of ['费用金额', '不是实际付款日期', '手动汇率', 'TOPIK', '成绩公布日', 'D3保底', '备注和材料／考试', '百分位', 'ETS不提供官方合计百分位', 'AED', 'CAD', 'QAR', '258所', '卡塔尔QAT', 'cptmap.com', '7天半衰期', '一分钟上手', '推荐人看板', '邮件日期', '部分填表', '每天更新一次', '最新动向', '启航地图', '最新一版', '一直免费', '版权声明', '院校知识库', 'CSRankings', 'CarlosJoe', '校徽特色方案（实验）', '221所', '1:50m', '用户提供', '刷新动向左侧', '不遮字或拦截点击', '不改变申请进度', '中华台北奥运旗', '省份／州／地区', '仅已录取', '全部计划', 'GeoNames', '不进入申请备份']) assert(text.includes(content), `Missing manual text: ${content}`)
         for (const content of ['最终决策', '最终决定', '撤销最终专业', '最下面', '深灰置底', '黑白', '指定院校政策', '最多50所']) assert(text.includes(content), `Missing 2.5 manual text: ${content}`)
         for (const content of ['A0 彩票', '深午夜蓝', '等待排列方式默认', '长→短', '早→晚', '不参与真实优先度比较', '无需解锁', '普通专业行', '移除该明文例外']) assert(text.includes(content), `Missing 2.5.1 manual text: ${content}`)
+        for (const content of ['直接注册', '5所院校', '合计15个专业', '空院校也占', '原有管理员生成', '不要求捐款', '共享test账号', '原管理密码', '路线总览', '动画默认关闭', '只播放一遍', '静止时不持续绘制', '仅按所选国家加载', '历史素材署名与权利', '旧本机舞台偏好不会恢复入口']) assert(text.includes(content), `Missing 2.6 manual text: ${content}`)
+        assert.equal(await manual.locator('#manual-stage').count(), 0)
         assert.equal(await manual.locator('.author-footer').textContent(), '作者：CarlosJoe')
         assert((await manual.locator('.manual-quotation').textContent()).includes('当执拗的黑暗填满长夜的时候'))
       } else assert(!/[\u3400-\u9fff]/.test(await manual.evaluate(el => { const copy = el.cloneNode(true); copy.querySelectorAll('[data-verbatim]').forEach(n => n.remove()); return copy.textContent })))
@@ -200,30 +228,10 @@ try {
       await page.keyboard.press('Escape')
     }
   }
-  if (process.argv.includes('--pets')) {
-    await page.getByLabel('Language / 语言').selectOption('zh-CN')
-    await page.emulateMedia({ reducedMotion: 'reduce' })
-    const opener = page.getByRole('button', { name: /^(打开宠物|打开小小舞台)$/, exact: true })
-    if (matchDist) {
-      assert((await opener.innerText()).includes('小小舞台'))
-      await opener.focus(); await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown')
-      assert.equal(Math.round((await opener.boundingBox()).y), 28)
-    }
-    await opener.click()
-    await page.locator('.pet-canvas[data-pet="focalors"]').waitFor({ timeout: 20000 })
-    assert((await page.locator('.pet-grip').innerText()).includes('测试功能'))
-    assert.equal(await page.locator('.pet-credits p').count(), 1)
-    assert((await page.locator('.pet-credits').textContent()).includes('HoYoverse'))
-    await page.getByLabel('选择宠物', { exact: true }).selectOption('qkiana')
-    await page.locator('.pet-canvas[data-pet="qkiana"]').waitFor({ timeout: 30000 })
-    assert.equal(await page.locator('.pet-error').count(), 0)
-    assert.equal(await page.getByRole('button', { name: 'HI', exact: true }).isEnabled(), true)
-    assert(!(await page.locator('.pet-companion').innerText()).includes('5张贴图'))
-    assert.equal(await page.locator('.pet-credits p').count(), 1)
-    assert((await page.locator('.pet-credits').textContent()).includes('神帝宇'))
-    await page.getByRole('button', { name: /^(收起宠物|收起小小舞台)$/, exact: true }).click()
-    console.log('Read-only pets: Focalors and bundled Kiana render, stage remains experimental, credits retained, removed note absent.')
+  if (matchDist) {
+    assert.equal(await page.locator('.pet-opener, .pet-companion, .pet-canvas').count(), 0)
+    assert.deepEqual(models, [])
   }
-  assert.deepEqual(errors, []); assert.deepEqual(writes, [])
-  console.log('Read-only Edge: login, release notes, Chinese/German 320px, no page errors; write attempts 0.')
+  assert.deepEqual(errors, []); assert.deepEqual(writes, []); assert.deepEqual(external, [])
+  console.log(matchDist ? 'Read-only Edge: login entries and privacy warning, release/manuals, historical credits, Chinese/German 320px; no errors, writes or external requests. Current release has no stage or model requests.' : 'Read-only baseline: login and version records in Chinese/German at 320px; no page errors, writes or external requests.')
 } finally { await browser.close() }

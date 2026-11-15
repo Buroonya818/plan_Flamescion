@@ -22,18 +22,18 @@ export function sailingUniversity(name: string, schools: readonly SchoolInfo[] |
 }
 
 /** The caller supplies the already projected archive, never the underlying full account data. */
-export function sailingRoutes(data: Pick<AppData, 'programs' | 'schools'>, mode: SailingMode, catalog: readonly University[], locations: readonly UniversityLocation[], hiddenSchool = false): { routes: SailingRoute[]; unavailable: string[] } {
+export function sailingRoutes(data: Pick<AppData, 'programs' | 'schools'>, mode: SailingMode, catalog: readonly University[] | ((name: string, schools?: readonly SchoolInfo[]) => string | undefined), locations: readonly UniversityLocation[], hiddenSchool = false): { routes: SailingRoute[]; unavailable: string[] } {
   if (hiddenSchool) return { routes: [], unavailable: [] }
   const routes = new Map<string, SailingRoute>(), unavailable = new Set<string>()
   for (const program of data.programs) {
     if (mode === 'offers' && program.stages.admission.status !== 'Offer') continue
     if (!program.school.trim() || program.school === '—') continue
-    const university = sailingUniversity(program.school, data.schools, catalog)
-    const location = university && locations.find(location => location.id === university.id && validGeoPoint(location))
-    if (!university || !location) { unavailable.add(program.school); continue }
-    const existing = routes.get(university.id)
+    const id = typeof catalog === 'function' ? catalog(program.school, data.schools) : sailingUniversity(program.school, data.schools, catalog)?.id
+    const location = id && locations.find(location => location.id === id && validGeoPoint(location))
+    if (!id || !location) { unavailable.add(program.school); continue }
+    const existing = routes.get(id)
     if (existing) existing.programs++
-    else routes.set(university.id, { id: university.id, school: program.school, location, programs: 1 })
+    else routes.set(id, { id, school: program.school, location, programs: 1 })
   }
   return { routes: [...routes.values()], unavailable: [...unavailable] }
 }

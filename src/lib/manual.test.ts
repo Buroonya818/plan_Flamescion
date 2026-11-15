@@ -5,9 +5,9 @@ import { messages } from '../locales/messages'
 
 describe('public manual content and translations', () => {
   it('covers ordinary functions with approved quick owner steps and extra links last', () => {
-    expect(USER_MANUAL).toHaveLength(13)
+    expect(USER_MANUAL).toHaveLength(15)
     expect(USER_MANUAL.at(-1)!.id).toBe('links')
-    expect(USER_MANUAL[1].id).toBe('quick')
+    expect(USER_MANUAL.slice(0, 3).map(section => section.id)).toEqual(['start', 'quick', 'registration'])
     expect(new Set(USER_MANUAL.map(section => section.id)).size).toBe(USER_MANUAL.length)
     const text = JSON.stringify(USER_MANUAL)
     for (const content of ['材料', 'JSON', 'Netlify', 'OpenAI', 'DeepSeek', 'OpenCode', 'WebGL2', '只读分享']) expect(text).toContain(content)

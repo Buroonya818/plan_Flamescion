@@ -5,6 +5,7 @@ import branding from '../data/universityBranding.json'
 import { UNIVERSITY_BRANDING_COUNT } from '../data/universityBrandingCount'
 import reviewed from '../../scripts/data/university-branding-review.json'
 import downloads from '../../scripts/data/university-branding-downloads.json'
+import review260 from '../../scripts/data/university-branding260-review.json'
 import { createInitialData, parseBackup } from './domain'
 import { restrictedDetail } from './detailAccess'
 import { colorWaiting, selectWaiting, waitingAppearance } from './waiting'
@@ -14,7 +15,7 @@ import { UNIVERSITIES } from '../data/universities'
 
 describe('reviewed university marks and waiting appearance', () => {
   it('publishes only reviewed raster files with intact source hashes and pale readable colors', () => {
-    expect(branding.records).toHaveLength(215)
+    expect(branding.records).toHaveLength(221)
     expect(UNIVERSITY_BRANDING_COUNT).toBe(branding.records.length)
     expect(readdirSync('public/university-logos').filter(file => file.endsWith('.png')).sort()).toEqual(branding.records.map(row => `${row.id}.png`).sort())
     const sourceById = new Map(downloads.records.map(row => [row.id, row]))
@@ -39,6 +40,16 @@ describe('reviewed university marks and waiting appearance', () => {
     expect(branding.records.filter(row => sourceById.get(row.id)?.sourceType === 'user-provided')).toHaveLength(25)
     expect(readFileSync('public/university-logos/ATTRIBUTION.md', 'utf8')).toContain('CC BY-SA')
     expect(readFileSync('public/university-logos/ATTRIBUTION.md', 'utf8')).toContain('用户提供')
+  })
+
+  it('adds only six reviewed exact-identity marks and keeps unresolved source/licence candidates unpublished', () => {
+    const added = Object.keys(review260.accepted)
+    expect(added).toHaveLength(6)
+    for (const id of added) { expect(universityBrandingById(id)).toBeDefined(); expect(downloads.records.find(row => row.id === id)?.source).toMatch(/^https:\/\/commons\.wikimedia\.org\//) }
+    expect(downloads.records.find(row => row.id === 'usa-rutgersthestateuniversityofnewjerseynewbrunswick')?.sourceFile).toBe('File:Rutgers University New Brunswick logotype.svg')
+    expect(universityBrandingById('nzl-universityofauckland')).toBeUndefined()
+    expect(universityBrandingById('swe-kthroyalinstituteoftechnology')).toBeUndefined()
+    expect(review260.rejectedCandidate['nzl-universityofauckland'].reason).toContain('CC BY-SA 4.0')
   })
 
   it('uses explicit IDs or unambiguous exact aliases without restoring a hidden school or borrowing a different campus', () => {

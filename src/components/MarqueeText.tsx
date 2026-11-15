@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
+import { observeMotion } from '../lib/motionVisibility'
 
 /** Only overflowing text moves; keep one complete, selectable copy for assistive tools. */
 export function MarqueeText({ text, className = '', focusable = false }: { text: string; className?: string; focusable?: boolean }) {
   const viewport = useRef<HTMLSpanElement>(null), content = useRef<HTMLSpanElement>(null)
   const [metrics, setMetrics] = useState({ overflow: false, distance: 0 })
+  useEffect(() => viewport.current ? observeMotion(viewport.current) : undefined, [])
   useEffect(() => {
     const measure = () => {
       const width = content.current?.scrollWidth ?? 0

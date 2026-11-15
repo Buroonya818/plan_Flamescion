@@ -1,0 +1,27 @@
+{
+  "reviewedAt": "2026-11-15",
+  "status": "accepted-six-only",
+  "policy": "Searched all 43 previously missing identities in English, then ran 36 targeted native/alternate-name searches. A search hit is not acceptance. Prefer exact institutional logos/wordmarks; no parent, sports team, faculty, student group or similarly named substitute. Artwork is self-hosted with the source's stated copyright licence and separate trademark caveat.",
+  "accepted": {
+    "are-khalifauniversity": "Exact bilingual Khalifa University new logo, not Hamad Bin Khalifa University; Commons identifies ku.ac.ae as source. Logo preferred.",
+    "aus-universityofwollongong": "Standalone official-name University of Wollongong Australia logotype sourced from uow.edu.au, not the dramatic society logo. Logo preferred.",
+    "can-mcmasteruniversity": "McMaster University wordmark, not Marauders athletics or Wikipedia Education Program graphics. Logo preferred over available arms.",
+    "gbr-londonschoolofhygieneandtropicalmedicinelshtm": "School's own seal from the LSHTM school-seal history page. No suitable separately licensed current wordmark found; use the documented seal, credit both the seal designer and supplied graphic artist.",
+    "ita-universityofmilanunimi": "Universitas Studiorum Mediolanensis symbol for Università degli Studi di Milano, not Milano-Bicocca or Politecnico. Original institutional symbol supplied by unimi.it; no artwork redrawn.",
+    "usa-rutgersthestateuniversityofnewjerseynewbrunswick": "Wordmark explicitly includes UNIVERSITY | NEW BRUNSWICK. It resolves the old athletics/system substitution exclusion without borrowing a campus identity. Logo preferred."
+  },
+  "rejectedCandidate": {
+    "nzl-universityofauckland": {
+      "file": "Coat of arms of the University of Auckland.svg",
+      "reason": "Exact identity but unresolved downstream licence consistency: Auckland/Colling/ancient-book pages state CC BY 4.0 while their credited Book heraldic transparent.svg states CC BY-SA 4.0. Do not blindly accept flattened API metadata or redistribute while the attribution/licence chain remains unresolved.",
+      "evidence": [
+        "https://commons.wikimedia.org/w/index.php?title=File:Coat_of_arms_of_the_University_of_Auckland.svg&oldid=1285352799",
+        "https://commons.wikimedia.org/w/index.php?title=File:Blason_famille_be_Colling.svg&oldid=1247798826",
+        "https://commons.wikimedia.org/w/index.php?title=File:Meuble_h%C3%A9raldique_Livre_ancien_ouvert.svg&oldid=997186302",
+        "https://commons.wikimedia.org/w/index.php?title=File:Book_heraldic_transparent.svg&oldid=1051220743"
+      ]
+    }
+  },
+  "visualReview": "All seven staged candidates were actually inspected on test-results/260-branding-contact.png. Six accepted images are clean standalone institutional artwork; Auckland remains outside public output.",
+  "remaining": "37 of 258 identities remain without accepted artwork. Search coverage is not a claim that no logo exists. Do not infer a parent/system/medical-center logo for a branch or college, or republish local non-free Wikipedia files as openly licensed."
+}

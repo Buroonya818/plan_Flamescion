@@ -1,3 +1,5 @@
+import { COPYRIGHT260_GUIDE } from './release260Guide'
+
 /** Short, shared owner instructions; reading never grants management access. */
 export const QUICK_GUIDE = { id: 'quick', title: '一分钟上手', paragraphs: [
   '你就是自己档案的管理员。注册时已经设好管理密码，初始与注册登录密码相同，不用再建一个；进入管理员模式才能编辑，查看模式只能看。',
@@ -16,7 +18,7 @@ export const ONBOARDING_GUIDE = '注册后会提示“你就是自己档案的�
 export const COPYRIGHT_GUIDE = { id: 'copyright', title: '版权声明与特别感谢', paragraphs: [
   'CPT信息由“下辈子再也不抽签”开发的美国大学CPT政策追踪地图（cptmap.com）提供；本站展示来源社区快照与计算说明，不代表校方政策或法律意见。感谢让信息更透明的每一份分享。',
   '任务规划的部分设计灵感借鉴于“申墨AI · 开源选校数据系统”（shenmoai.com），感谢其为申请规划带来的启发。',
-  '网站背景图版权归米哈游《崩坏3》制作组所有；小小舞台的角色、模型、贴图与改模版权归原权利人，作者署名如下。感谢所有创作者，本声明与充电入口不授予素材商用或二次分发许可，也不代表官方合作或背书。',
+  COPYRIGHT260_GUIDE,
 ] } as const
 export const EXTRA_LINKS = [
   { label: '美国大学CPT政策追踪地图', urls: ['https://cptmap.com/'] },

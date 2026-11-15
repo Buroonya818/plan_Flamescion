@@ -10,6 +10,8 @@ import type { FeedbackMessage } from '../src/types'
 import { changeAnnouncement, readAnnouncements } from './announcements'
 import { changeNews, publicNews, readNews, submitNews } from './news'
 import { readCptFeed } from './cptCache'
+import { CAPACITY_ERROR, exceedsAccountCapacity } from '../src/lib/accountCapacity'
+import type { AccountPlan } from '../src/lib/accountCapacity'
 
 export const ACCOUNTS_KEY = 'accounts-control-v1'
 export const ACCOUNT_COOKIE = 'flamescion_account'
@@ -23,10 +25,10 @@ const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v ===
 const hex = (v: unknown, size: number): v is string => typeof v === 'string' && new RegExp(`^[a-f0-9]{${size}}$`).test(v)
 const uuid = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9-]{36}$/.test(v)
 interface Consent { nonce: string; hash: string; expires: number; attempts: number; redeemedBy?: string }
-interface User { id: string; username: string; normalized: string; credential: Credential; epoch: string; archiveKey: string; deleted: boolean; consent?: Consent; newRegistration?: boolean; cleanupPending?: boolean; operatorNote?: string }
+interface User { id: string; username: string; normalized: string; credential: Credential; epoch: string; archiveKey: string; deleted: boolean; consent?: Consent; newRegistration?: boolean; cleanupPending?: boolean; operatorNote?: string; plan?: AccountPlan }
 interface Invitation { id: string; hash: string; expires: number; maxUses: number; used: number; revoked: boolean }
 interface Control { version: 1; operator: { credential: Credential; epoch: string }; users: User[]; invitations: Invitation[] }
-interface AccountSession { role: 'user' | 'operator'; accountId?: string; epoch: string; expires: number }
+interface AccountSession { role: 'user' | 'operator'; accountId?: string; epoch: string; expires: number; experience?: boolean }
 interface Actor { session: AccountSession; tokenHash: string; user?: User }
 export interface AccountOptions extends Options { enabled?: boolean; accountSetupToken?: string; allowEmptySetup?: boolean }
 
@@ -58,7 +60,8 @@ function parseControl(raw: unknown): Control {
     }
     if (value.newRegistration !== undefined && typeof value.newRegistration !== 'boolean' || value.cleanupPending !== undefined && typeof value.cleanupPending !== 'boolean') throw new Error('user flags')
     if (value.operatorNote !== undefined && (typeof value.operatorNote !== 'string' || value.operatorNote.length > 200)) throw new Error('operator note')
-    return { id: value.id, ...name, epoch: value.epoch, archiveKey: String(value.archiveKey), deleted: value.deleted, credential: credentialFrom(value.credential), ...(consent ? { consent } : {}), ...(value.newRegistration === true ? { newRegistration: true } : {}), ...(value.cleanupPending === true ? { cleanupPending: true } : {}), ...(value.operatorNote !== undefined ? { operatorNote: value.operatorNote as string } : {}) }
+    if (value.plan !== undefined && value.plan !== 'limited' && value.plan !== 'unlimited') throw new Error('account plan')
+    return { id: value.id, ...name, epoch: value.epoch, archiveKey: String(value.archiveKey), deleted: value.deleted, credential: credentialFrom(value.credential), ...(consent ? { consent } : {}), ...(value.newRegistration === true ? { newRegistration: true } : {}), ...(value.cleanupPending === true ? { cleanupPending: true } : {}), ...(value.operatorNote !== undefined ? { operatorNote: value.operatorNote as string } : {}), ...(value.plan !== undefined ? { plan: value.plan as AccountPlan } : {}) }
   })
   const invitationIds = new Set<string>()
   const invitations = raw.invitations.map(v => {
@@ -105,13 +108,14 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
     if (!token) return null
     const tokenHash = hash(token), raw = (await repo.read(`account-sessions/${tokenHash}`))?.data
     if (!object(raw) || typeof raw.expires !== 'number' || raw.expires <= now()) return null
-    if (raw.role === 'operator' && raw.epoch === doc.operator.epoch) return { tokenHash, session: raw as unknown as AccountSession }
+    if (raw.experience !== undefined && typeof raw.experience !== 'boolean') return null
+    if (raw.role === 'operator' && raw.epoch === doc.operator.epoch && !raw.experience) return { tokenHash, session: raw as unknown as AccountSession }
     const user = doc.users.find(u => !u.deleted && u.id === raw.accountId && u.epoch === raw.epoch)
-    return raw.role === 'user' && user ? { tokenHash, session: raw as unknown as AccountSession, user } : null
+    return raw.role === 'user' && user && (!raw.experience || user.normalized === 'test') ? { tokenHash, session: raw as unknown as AccountSession, user } : null
   }
-  async function session(role: AccountSession['role'], epoch: string, accountId?: string) {
+  async function session(role: AccountSession['role'], epoch: string, accountId?: string, experience = false) {
     const token = randomBytes(32).toString('hex')
-    const result = await repo.write(`account-sessions/${hash(token)}`, { role, epoch, expires: now() + SESSION_MS, ...(accountId ? { accountId } : {}) } satisfies AccountSession, null)
+    const result = await repo.write(`account-sessions/${hash(token)}`, { role, epoch, expires: now() + SESSION_MS, ...(accountId ? { accountId } : {}), ...(experience ? { experience: true } : {}) } satisfies AccountSession, null)
     if (!result.modified) throw new HttpError(503, '无法创建账号会话，请重新登录。')
     return accountCookie(token)
   }
@@ -166,7 +170,7 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
       const shareActions: Record<string, string> = { 'share-status': 'status', 'share-login': 'detail-login', 'share-logout': 'detail-logout', 'share-data': 'data', 'share-offers': 'offers' }
       const methods: Record<string, string> = { 'share-status': 'GET', 'share-login': 'POST', 'share-logout': 'POST', 'share-data': 'GET', 'share-offers': 'GET', 'account-status': 'GET', 'account-setup': 'POST', 'account-login': 'POST', 'account-register': 'POST', 'account-logout': 'POST', 'account-password': 'POST', 'account-delete-intent': 'POST', 'account-delete': 'POST', 'user-feedback': 'POST', 'operator-feedback': 'GET', 'operator-feedback-resolve': 'POST', 'operator-feedback-delete': 'POST', 'user-code': 'POST', 'operator-users': 'GET', 'operator-invites': 'GET', 'operator-invite': 'POST', 'operator-revoke': 'POST', 'operator-delete': 'POST', 'operator-data': 'GET', 'operator-authorize': 'POST', 'operator-save': 'PUT' }
       Object.assign(methods, { 'operator-announcements': 'GET', 'operator-announcement-send': 'POST', 'operator-announcement-remind': 'POST', 'operator-announcement-delete': 'POST' })
-      Object.assign(methods, { 'operator-user-note': 'POST' })
+      Object.assign(methods, { 'operator-user-note': 'POST', 'account-experience': 'POST', 'account-register-direct': 'POST', 'account-upgrade': 'POST' })
       Object.assign(methods, { 'user-news-submit': 'POST', 'operator-news': 'GET', 'operator-news-save': 'POST', 'operator-news-delete': 'POST' })
       const method = methods[action]
       if (method && request.method !== method) throw new HttpError(405, '请求方法不受支持。')
@@ -184,7 +188,7 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
           const archive = parseArchive(raw.data)
           needsSetup = !archive.viewerCredential && archive.detailPasswordRequired
         }
-        return response({ enabled: true, initialized: !!current, setupAvailable: (options.accountSetupToken?.length ?? 0) >= 32, account: auth?.user ? { ...profile(auth.user), role: 'user', needsSetup } : auth?.session.role === 'operator' ? { username: 'admin', role: 'operator' } : null })
+        return response({ enabled: true, initialized: !!current, setupAvailable: (options.accountSetupToken?.length ?? 0) >= 32, account: auth?.user ? { ...profile(auth.user), role: 'user', needsSetup, plan: auth.user.plan ?? 'unlimited', experience: auth.session.experience === true } : auth?.session.role === 'operator' ? { username: 'admin', role: 'operator' } : null })
       }
       if (action === 'account-setup') {
         if (current) throw new HttpError(409, '账号系统已初始化，禁止重复覆盖。')
@@ -253,21 +257,36 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         if (previous) await repo.delete(`account-sessions/${hash(previous)}`)
         return response({ ok: true }, 200, [cookie, ...clearModes()])
       }
-      if (action === 'account-register') {
+      if (action === 'account-experience') {
+        await rateLimit(`experience:${context.ip}`)
+        await readBody(request)
+        // The target is fixed server-side; never initialize, copy or change this shared account.
+        const user = current.doc.users.find(u => u.normalized === 'test' && !u.deleted)
+        if (!user || !await repo.read(user.archiveKey)) throw new HttpError(503, '体验账号暂不可用，请稍后重试。')
+        const logoutUrl = new URL(request.url); logoutUrl.searchParams.set('action', 'logout')
+        const cleared = await createHandler(accountRepository(repo, user), options)(new Request(logoutUrl, { method: 'POST', headers: request.headers, body: '{}' }), context)
+        if (!cleared.ok) return cleared
+        const cookie = await session('user', user.epoch, user.id, true)
+        const previous = requestToken(request)
+        if (previous) await repo.delete(`account-sessions/${hash(previous)}`)
+        return response({ ok: true }, 200, [cookie, ...clearModes()])
+      }
+      if (action === 'account-register' || action === 'account-register-direct') {
         await rateLimit(`register:${context.ip}`)
+        const direct = action === 'account-register-direct'
         const body = await readBody(request), name = usernameFrom(body.username)
         if (['admin', 'kiana', 'test'].includes(name.normalized) || current.doc.users.some(u => u.normalized === name.normalized) || current.doc.users.length >= 1000) throw new HttpError(400, '用户名不可用或激活码无效。')
-        const invitation = typeof body.activationCode === 'string' && body.activationCode.length <= 256 ? current.doc.invitations.find(i => same(i.hash, hash(String(body.activationCode)))) : undefined
-        if (!invitation || invitation.revoked || invitation.expires <= now() || invitation.used >= invitation.maxUses) throw new HttpError(400, '用户名不可用或激活码无效。')
+        const invitation = !direct && typeof body.activationCode === 'string' && body.activationCode.length <= 256 ? current.doc.invitations.find(i => same(i.hash, hash(String(body.activationCode).trim()))) : undefined
+        if (!direct && (!invitation || invitation.revoked || invitation.expires <= now() || invitation.used >= invitation.maxUses)) throw new HttpError(400, '用户名不可用或激活码无效。')
         const credential = await makeCredential(passwordFrom(body.password)), id = randomUUID()
         const data = extended(createInitialData()); data.programs = []
         const archive: Document = { version: 1, data, credential, authEpoch: randomUUID(), viewerCredential: null, viewerEpoch: null, detailPasswordRequired: true }
         if (!(await repo.write(archiveKey(id), archive, null)).modified) throw new HttpError(409, '账号创建冲突，请重试。')
-        const user: User = { id, ...name, credential, epoch: randomUUID(), archiveKey: archiveKey(id), deleted: false, newRegistration: true }
-        const doc: Control = { ...current.doc, users: [...current.doc.users, user], invitations: current.doc.invitations.map(i => i.id === invitation.id ? { ...i, used: i.used + 1 } : i) }
+        const user: User = { id, ...name, credential, epoch: randomUUID(), archiveKey: archiveKey(id), deleted: false, newRegistration: true, plan: direct ? 'limited' : 'unlimited' }
+        const doc: Control = { ...current.doc, users: [...current.doc.users, user], invitations: current.doc.invitations.map(i => i.id === invitation?.id ? { ...i, used: i.used + 1 } : i) }
         // A rejected/lost storage response does not prove that the CAS failed to commit.
         // Keep the archive: unreferenced drafts are private, whereas deleting here could destroy a committed account.
-        if (invitation.expires <= now()) throw new HttpError(400, '用户名不可用或激活码无效。')
+        if (invitation && invitation.expires <= now()) throw new HttpError(400, '用户名不可用或激活码无效。')
         await storeControl(doc, current.entry.etag)
         return response({ ok: true, account: profile(user) }, 201, [await session('user', user.epoch, user.id), ...clearModes()])
       }
@@ -289,6 +308,18 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         return createHandler(accountRepository(repo, user), options)(request, context)
       }
       if (!auth) throw new HttpError(401, '账号会话已失效，请重新登录。')
+      if (auth.session.experience && ['account-password', 'account-delete-intent', 'account-delete', 'user-code', 'account-upgrade', 'user-feedback', 'user-news-submit'].includes(action)) throw new HttpError(403, '体验会话仅供浏览；请登录自己的账号使用此功能。管理员模式仍需管理密码。')
+      if (action === 'account-upgrade') {
+        if (!auth.user) throw new HttpError(403, '仅普通账号可以兑换扩容。')
+        await rateLimit(`upgrade:${auth.user.id}:${context.ip}`)
+        const body = await readBody(request)
+        // An already-unlimited account must not consume another invitation on retries.
+        if (auth.user.plan !== 'limited') return response({ ok: true, plan: 'unlimited' })
+        const invitation = typeof body.activationCode === 'string' && body.activationCode.length <= 256 ? current.doc.invitations.find(i => same(i.hash, hash(String(body.activationCode).trim()))) : undefined
+        if (!invitation || invitation.revoked || invitation.expires <= now() || invitation.used >= invitation.maxUses) throw new HttpError(400, '激活码无效、已用完或已过期。')
+        await storeControl({ ...current.doc, users: current.doc.users.map(u => u.id === auth.user!.id ? { ...u, plan: 'unlimited' } : u), invitations: current.doc.invitations.map(i => i.id === invitation.id ? { ...i, used: i.used + 1 } : i) }, current.entry.etag)
+        return response({ ok: true, plan: 'unlimited' })
+      }
       if (['user-news-submit', 'operator-news', 'operator-news-save', 'operator-news-delete'].includes(action)) {
         const submitting = action === 'user-news-submit'
         if (submitting ? !auth.user : auth.session.role !== 'operator') throw new HttpError(403, submitting ? '仅登录用户可以投稿。' : '此操作需要平台管理账号。')
@@ -457,6 +488,7 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         // Recheck the user's consent/deletion immediately before the conditional archive write.
         const latest = await control(), latestUser = latest?.doc.users.find(u => u.id === user.id && !u.deleted)
         if (!latestUser?.consent || latestUser.consent.nonce !== consent!.nonce || latestUser.consent.expires <= now() || latestUser.consent.redeemedBy !== auth.tokenHash) throw new HttpError(403, '用户授权已过期或尚未提供，请保持只读。')
+        if (exceedsAccountCapacity(data, latestUser.plan)) throw new HttpError(403, CAPACITY_ERROR)
         if (JSON.stringify(data) === JSON.stringify(archive.data)) return response({ data, revision: entry.etag })
         const saved = await repo.write(user.archiveKey, { ...(entry.data as object), data }, entry.etag)
         if (!saved.modified) throw new HttpError(409, '用户档案已变化，草稿未保存，请先复制内容再重新读取。')
@@ -464,7 +496,11 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
       }
       if (!auth.user) throw new HttpError(403, '平台管理账号不能直接进入用户管理模式。')
       // Never trust a caller-supplied accountId. Mode credentials and tokens live in this account namespace.
-      return createHandler(accountRepository(repo, auth.user), options)(request, context)
+      return createHandler(accountRepository(repo, auth.user), { ...options, validateSave: async data => {
+        const latest = await control(), still = latest ? await actor(request, latest.doc) : null
+        if (!still?.user || still.user.id !== auth.user!.id) throw new HttpError(401, '账号会话已失效，请重新登录。')
+        if (exceedsAccountCapacity(data, still.user.plan)) throw new HttpError(403, CAPACITY_ERROR)
+      } })(request, context)
     } catch (failure) {
       if (failure instanceof HttpError) return response({ error: failure.message }, failure.status)
       return response({ error: '账号服务暂不可用，操作未确认；请保留草稿，不要重新初始化。' }, 503)

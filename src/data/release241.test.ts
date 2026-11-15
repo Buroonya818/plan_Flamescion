@@ -5,6 +5,7 @@ import { NEWS240_GUIDE, SAILING_GUIDE } from './release240Guide'
 import { CREST241_GUIDE, SAILING241_GUIDE } from './release241Guide'
 import { ROADMAP } from './support'
 import { USER_MANUAL } from './userManual'
+import { CREST260_GUIDE, SAILING260_GUIDE } from './release260Guide'
 
 describe('2.4.1 guides and translations', () => {
   it('keeps the accepted historical 2.4.1 release metadata', () => {
@@ -23,10 +24,10 @@ describe('2.4.1 guides and translations', () => {
   })
   it('integrates the new guides into the manuals without removing historical documents', () => {
     const userManual = JSON.stringify(USER_MANUAL)
-    for (const text of [CREST241_GUIDE, SAILING241_GUIDE, NEWS240_GUIDE, ...SAILING_GUIDE]) expect(userManual).toContain(JSON.stringify(text))
+    for (const text of [CREST260_GUIDE, NEWS240_GUIDE, ...SAILING260_GUIDE]) expect(userManual).toContain(JSON.stringify(text))
     expect(userManual).toContain('校徽特色方案（实验）')
     expect(userManual).toContain('中华台北奥运旗')
     expect(userManual).toContain('1:50m')
-    expect(USER_MANUAL.find(section => section.id === 'overview')?.paragraphs).toContain(CREST241_GUIDE)
+    expect(USER_MANUAL.find(section => section.id === 'overview')?.paragraphs).toContain(CREST260_GUIDE)
   })
 })

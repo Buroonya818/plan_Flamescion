@@ -20,6 +20,10 @@ describe('sensitive detail projection', () => {
     data.customization!.difficulty[0].label = 'private-difficulty'; p.difficultyCode = data.customization!.difficulty[0].id; p.difficulty = 'private-difficulty'
     p.stages.application.date = '2026-09-01'; p.waiting = { source: 'application' }
     p.stages.application.note = 'private-stage-note'
+    data.customization!.recommendationItems = ['private-recommender']
+    data.customization!.materialItems = ['private-material']
+    p.stages.recommendation.missing = ['private-recommender']; p.stages.ps.missing = ['private-material']
+    p.stages.recommendation.recommenders = [{ name: 'private-recommender', communicated: false, submitted: false }]
     data.preparation = { items: { passport: { status: 'ready', date: '', note: 'private-preparation-note' } }, selectedExams: [], exams: [] }
     data.pinnedIds = [p.id]
     const before = structuredClone(data)
@@ -41,7 +45,8 @@ describe('sensitive detail projection', () => {
     if (hidden.includes('program')) { expect(text).not.toContain('private-program'); expect(text).not.toContain('private-program-en') }
     if (hidden.includes('difficulty')) expect(text).not.toContain('private-difficulty')
     if (hidden.includes('priority')) expect(text).not.toContain('private-priority')
-    if (hidden.includes('notes')) { expect(text).not.toContain('private-stage-note'); expect(text).not.toContain('private-preparation-note') }
+    if (hidden.includes('notes')) { for (const marker of ['private-stage-note', 'private-preparation-note', 'private-recommender', 'private-material']) expect(text).not.toContain(marker) }
+    else { expect(result.customization!.recommendationItems).toEqual(['private-recommender']); expect(result.customization!.materialItems).toEqual(['private-material']); expect(q.stages.recommendation.missing).toEqual(['private-recommender']); expect(q.stages.ps.missing).toEqual(['private-material']) }
     expect(result.preparation === undefined).toBe(hidden.includes('preparation'))
     }
   })

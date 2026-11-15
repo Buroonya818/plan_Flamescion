@@ -15,9 +15,13 @@ import { UNIVERSITIES } from '../data/universities'
 import { UniversityAutocomplete } from './UniversityAutocomplete'
 import { schoolFromUniversity } from '../lib/universities'
 import { reconcileFinalDecision } from '../lib/finalDecision'
+import { useAccount } from './AccountGateway'
+import { accountUsage, CAPACITY_ERROR, CAPACITY_HELP, DIRECT_LIMITS, exceedsAccountCapacity } from '../lib/accountCapacity'
 
 export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { data: AppData; onSave: (data: AppData) => Promise<boolean>; onClose: () => void; disabled?: boolean }) {
   const [draft, setDraft] = useState(() => extended(data))
+  const account = useAccount(), plan = account?.plan ?? 'unlimited', usage = accountUsage(draft)
+  function checkCapacity(next: AppData) { if (exceedsAccountCapacity(next, plan)) throw new Error(CAPACITY_ERROR) }
   const [tab, setTab] = useState<'programs' | 'tags' | 'levels' | 'recommendation' | 'materials'>('programs')
   const [recommendations, setRecommendations] = useState(() => recommendationItems(data.customization).map(value => ({ id: value, previous: value as string | null, value })))
   const [materials, setMaterials] = useState(() => materialItems(data.customization).map(value => ({ id: value, previous: value as string | null, value })))
@@ -47,11 +51,12 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
     if (editing && ids.includes(editing.id)) setEditing(null)
   }
   function newProgram(school: SchoolInfo) {
+    if (plan === 'limited' && usage.programs >= DIRECT_LIMITS.programs) { setError(CAPACITY_ERROR); return }
     setEditing({ id: customId(), serial: Math.max(0, ...draft.programs.map(p => p.serial)) + 1, school: school.name, schoolCode: school.code, nameZh: '', nameEn: '', url: '', priority: 'E', difficulty: config.difficulty.find(t => t.id === 'D1')!.label, difficultyCode: 'D1' })
   }
   function keepSchool() {
     if (!schoolEdit) return
-    try { const next = configureSchool(draft, schoolEdit.previous, schoolEdit.value); parseBackup(next); setDraft(next); setSchoolEdit(null); setError('') }
+    try { const next = configureSchool(draft, schoolEdit.previous, schoolEdit.value); parseBackup(next); checkCapacity(next); setDraft(next); setSchoolEdit(null); setError('') }
     catch (failure) { setError(failure instanceof Error ? failure.message : '院校配置无效。') }
   }
   function keepProgram() {
@@ -61,7 +66,7 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
     const merged = old ? { ...old, ...editing } : createProgram(editing, destinationFor(school?.country)?.currency)
     const program = old && JSON.stringify(old) === JSON.stringify(merged) ? old : { ...merged, updatedAt: new Date().toISOString() }
     const next = { ...draft, programs: old ? draft.programs.map(p => p.id === old.id ? program : p) : [...draft.programs, { ...program, updatedAt: new Date().toISOString() }] }
-    try { parseBackup(next); setDraft(next); setEditing(null); setError('') } catch (e) { setError(e instanceof Error ? e.message : '专业基础信息无效。') }
+    try { parseBackup(next); checkCapacity(next); setDraft(next); setEditing(null); setError('') } catch (e) { setError(e instanceof Error ? e.message : '专业基础信息无效。') }
   }
   async function save() {
     if (disabled) return
@@ -71,6 +76,7 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
       const configured = configureMaterials(configureRecommendations(draft, recommendations), materials)
       if (JSON.stringify(configured) === JSON.stringify(extended(data))) { onClose(); return }
       const next = parseBackup({ ...configured, programs: programGroups(configured).flatMap(group => group.programs) })
+      checkCapacity(next)
       if (await onSave(next)) onClose(); else setError('配置未保存，草稿已保留。请检查存储提示弹窗。')
     }
     catch (e) { setError(e instanceof Error ? e.message : '标签配置格式无效。') }
@@ -98,6 +104,7 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
   </div>
   return <Modal title="管理院校、标签与档位" wide closeOnBackdrop={false} onClose={() => { if (!saving) onClose() }}>
     <p className="readonly-caption">当前为配置草稿，点击保存配置后统一生效；取消不会改变存档。建议先导出备份。</p>
+    {plan === 'limited' && <div className="capacity-help"><p>{CAPACITY_HELP}</p><p>{tr('院校')} {usage.schools} / 5 · {tr('专业')} {usage.programs} / 15</p></div>}
     {disabled && <p className="cloud-warning">授权已到期，草稿保留为只读，请复制需要的内容后重新获取授权。</p>}
     <fieldset className="editor-fieldset" disabled={saving || disabled}>
       <div className="advanced-tabs">{([['programs', '院校 / 专业'], ['tags', '难度 / 优先度标签'], ['levels', '进度档位与颜色'], ['materials', '材料多选项'], ['recommendation', '网推多选项']] as const).map(([key, label]) => <button type="button" className={`button ${tab === key ? 'primary' : ''}`} key={key} onClick={() => setTab(key)}>{label}</button>)}</div>
@@ -105,7 +112,7 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
         {tab === 'recommendation' && <MissingItemFields data={draft} items={recommendations} onChange={setRecommendations} stage="recommendation" />}
         {tab === 'materials' && <MissingItemFields data={draft} items={materials} onChange={setMaterials} stage="ps" />}
         {tab === 'programs' && <>
-          <button className="button primary" onClick={() => setSchoolEdit({ previous: null, value: { name: '', code: '' } })} disabled={editingAny}>新增院校</button>
+          <button className="button primary" onClick={() => { if (plan === 'limited' && usage.schools >= DIRECT_LIMITS.schools) { setError(CAPACITY_ERROR); return } setSchoolEdit({ previous: null, value: { name: '', code: '' } }) }} disabled={editingAny}>新增院校</button>
           {schoolEdit?.previous === null && schoolForm}
           <div className="advanced-schools">{programGroups(draft).map(({ school, programs }) => <section key={school.name}>
             <div className="advanced-school-heading"><h3 data-verbatim>{school.name}</h3><div className="login-actions"><button className="button small" disabled={editingAny} onClick={() => setSchoolEdit({ previous: school.name, value: school })}>编辑院校</button><button className="button small" disabled={editingAny} onClick={() => newProgram(school)}>新增专业</button><button className="button small danger-quiet" disabled={editingAny} onClick={() => remove(programs.map(p => p.id), school.name, school.name)}>删除院校</button></div></div>

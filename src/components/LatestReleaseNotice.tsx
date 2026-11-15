@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { APP_VERSION, RELEASE_NOTES } from '../data/information'
+import { APP_VERSION, CURRENT_RELEASE } from '../data/currentRelease'
 import { Modal } from './Modal'
 
 export const RELEASE_SEEN_KEY = 'flamescion.release.seen.v1'
@@ -8,7 +8,7 @@ function acknowledged() { try { return localStorage.getItem(RELEASE_SEEN_KEY) ==
 /** One current release, one local acknowledgement. Historical notes and independent announcements are not removed. */
 export function LatestReleaseNotice() {
   const [seen, setSeen] = useState(acknowledged), [open, setOpen] = useState(false)
-  const release = RELEASE_NOTES.find(r => r.version === APP_VERSION)
+  const release = CURRENT_RELEASE.version === APP_VERSION ? CURRENT_RELEASE : null
   useEffect(() => {
     if (seen || !release) return
     const check = () => {

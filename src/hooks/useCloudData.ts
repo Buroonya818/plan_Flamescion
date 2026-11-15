@@ -33,7 +33,12 @@ export function useCloudData(mode: ViewMode, sharedUser?: string, scope = 'cloud
         return
       }
       snapshot.current = result
-      setData(result.data); setDetailVisibility(result.detailVisibility ?? FULL_DETAIL); setReady(true); setError(''); expired.current = false
+      // Preserve references for identical polls, but compare the payload and policy too:
+      // the same archive revision can have a different projection after a session expires.
+      setData(previous => JSON.stringify(previous) === JSON.stringify(result.data) ? previous : result.data)
+      const visibility = result.detailVisibility ?? FULL_DETAIL
+      setDetailVisibility(previous => JSON.stringify(previous) === JSON.stringify(visibility) ? previous : visibility)
+      setReady(true); setError(''); expired.current = false
     } catch (failure) {
       if (active.current && read === generation.current && mode === 'detail' && failure instanceof CloudError && [401, 403].includes(failure.status)) { snapshot.current = null; setData(createInitialData()); setReady(false) }
       if (active.current && read === generation.current) setError(failure instanceof Error ? failure.message : '云端读取失败。')

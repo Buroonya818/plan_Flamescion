@@ -1,6 +1,6 @@
 # 院校校徽／校标来源与许可
 
-核对日期：2026-11-03。覆盖现有258所院校中的215所，其余未采用不明、错配、非正式或不适合的素材；其中25所为项目所有者提供，按明确指示纳入，身份已核对但未独立核验著作权许可。原目录与排名不因有无校徽改变。
+核对日期：2026-11-15。覆盖现有258所院校中的221所，其余未采用不明、错配、非正式或不适合的素材；其中25所为项目所有者提供，按明确指示纳入，身份已核对但未独立核验著作权许可。原目录与排名不因有无校徽改变。
 
 仅用于识别院校，不代表学校认可、合作或背书；开放著作权许可不等于放弃商标／徽章等权利。Commons素材分别保留其原许可，CC BY／CC BY-SA作品的PNG衍生版本继续按该许可提供，并链接原作者与原文件。用户提供素材不作开放许可声明，商标／徽章权利仍归各权利人。不得把本站开源代码的许可理解为统一覆盖这些第三方图案。
 
@@ -1940,3 +1940,57 @@
 - 共用关系：仅本校
 - 本站处理：Trimmed blank outer margins, sized to fit the local 192px catalog and rasterized to PNG; artwork was not redrawn.
 - 本地文件：/university-logos/aus-universityofsydney.png · SHA256 e5744c7c8e636c94551f0d09b2577f1de8eaf4a90e8e4d1c239ff879c5a5f645
+
+## 哈利法大学 / Khalifa University
+
+- 文件：File:Khalifa University New Logo.png · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Khalifa_University_New_Logo.png)
+- 作者：Khalifa University
+- 来源说明：www.ku.ac.ae
+- 许可：[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)；标识限制：商标等非著作权限制仍可能适用。
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/are-khalifauniversity.png · SHA256 e75e887b69b03ba34389dff3fc3a0496552d3df172777aba5e3d7a8ec99f5d91
+
+## 伍伦贡大学 / University of Wollongong
+
+- 文件：File:Logotype of the University of Wollongong.svg · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Logotype_of_the_University_of_Wollongong.svg)
+- 作者：University of Wollongong
+- 来源说明：Obtained from official website of the University of Wollongong: uow.edu.au
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：trademarked
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/aus-universityofwollongong.png · SHA256 3eb4053209e372ec5edf8661dc37985f5806e1cbcce3412745ac92d11f1a80ff
+
+## 麦克马斯特大学 / McMaster University
+
+- 文件：File:McMaster University wordmark.png · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:McMaster_University_wordmark.png)
+- 作者：McMaster University
+- 来源说明：www.mcmaster.ca/
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：trademarked
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/can-mcmasteruniversity.png · SHA256 fc28447967f3cc7119868144c72b603dad2f4cec176a607ed6c41d6ad87b6a3d
+
+## 伦敦卫生与热带医学院 / London School of Hygiene and Tropical Medicine
+
+- 文件：File:LSHTM.Logo.png · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:LSHTM.Logo.png)
+- 作者：Allan Gairdner Wyon (original school seal); Russell Sewell Design Associates (graphic credited by source)
+- 来源说明：https://www.lshtm.ac.uk/aboutus/introducing/history/school-seal
+- 许可：[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)；标识限制：商标等非著作权限制仍可能适用。
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/gbr-londonschoolofhygieneandtropicalmedicinelshtm.png · SHA256 202637e4001fd37d28f47d2ed56cc51e0cedbc9476c8217b3235ba88d8617e3f
+
+## 米兰大学 / University of Milan
+
+- 文件：File:Unimi-logo.png · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Unimi-logo.png)
+- 作者：Università degli Studi di Milano
+- 来源说明：https://www.unimi.it/it
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：insignia
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/ita-universityofmilanunimi.png · SHA256 dbc01343d12a199862c3b60b6db152ef45d235f809acc71b822c321b51467e2f
+
+## 罗格斯大学新布朗斯维克分校 / Rutgers University–New Brunswick
+
+- 文件：File:Rutgers University New Brunswick logotype.svg · [Commons来源及完整署名](https://commons.wikimedia.org/wiki/File:Rutgers_University_New_Brunswick_logotype.svg)
+- 作者：Rutgers University
+- 来源说明：Rutgers Identity
+- 许可：[Public domain](https://commons.wikimedia.org/wiki/Commons:Public_domain)；标识限制：trademarked
+- 本站处理：仅等比缩放并转为PNG，不重绘图案或修改颜色。
+- 本地文件：/university-logos/usa-rutgersthestateuniversityofnewjerseynewbrunswick.png · SHA256 159b17c9f2a653658d4ab8ec6816d4b21d3d099d2bd91c193d08f8d4f56e6728

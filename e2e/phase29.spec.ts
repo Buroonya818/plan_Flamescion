@@ -33,7 +33,9 @@ test('the optional crest theme keeps eight colors, stays below the marquee, pers
   page.on('request', request => { if (/\/university-logos\/.*\.png/.test(request.url())) logoRequests.push(request.url()) })
   await page.addInitScript(({ key, data }) => { if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(data)) }, { key: STORAGE_KEY, data })
   await visitAdmin(page)
-  expect(logoRequests).toEqual([])
+  // 2.6.0 task rows now request their own marks lazily; the waiting sky card still must not render one.
+  await expect(page.locator('.waiting-school-mark')).toHaveCount(0)
+  expect(new Set(logoRequests).size).toBeLessThanOrEqual(new Set(data.programs.map(p => p.school)).size)
   const card = page.getByTestId(`waiting-${program.id}`)
   const before = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), STORAGE_KEY)
   await card.getByRole('button', { name: '卡片颜色 17', exact: true }).click()

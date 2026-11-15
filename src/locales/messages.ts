@@ -2,7 +2,6 @@ import { informationMessages } from './information'
 import { accessMessages } from './access'
 import { accountMessages } from './accounts'
 import { phase15Messages } from './phase15'
-import { petMessages } from './pets'
 import { materialMessages } from './materials'
 import { manualMessages } from './manual'
 import { phase19Messages } from './phase19'
@@ -20,6 +19,8 @@ import { phase30Messages } from './phase30'
 import { phase31Messages } from './phase31'
 import { phase32Messages } from './phase32'
 import { phase33Messages } from './phase33'
+import { phase36Messages } from './phase36'
+import { historicalStageMessages } from './historicalStage'
 
 // UI-only catalog. Stable data values and user text are never translated on save.
 // Columns: Simplified Chinese (aliases separated by ~), English, Japanese, German.
@@ -377,7 +378,6 @@ Object.assign(messages, informationMessages)
 Object.assign(messages, accessMessages)
 Object.assign(messages, accountMessages)
 Object.assign(messages, phase15Messages)
-Object.assign(messages, petMessages)
 Object.assign(messages, materialMessages)
 Object.assign(messages, manualMessages)
 Object.assign(messages, phase19Messages)
@@ -395,6 +395,8 @@ Object.assign(messages, phase30Messages)
 Object.assign(messages, phase31Messages)
 Object.assign(messages, phase32Messages)
 Object.assign(messages, phase33Messages)
+Object.assign(messages, historicalStageMessages)
+Object.assign(messages, phase36Messages)
 
 // Equivalent failure cases share concise, actionable messages. No original data is changed.
 const errors: [string[], string, string, string][] = [

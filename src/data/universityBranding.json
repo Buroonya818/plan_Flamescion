@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "reviewedAt": "2026-11-03",
+  "reviewedAt": "2026-11-15",
   "records": [
     {
       "id": "aus-australiannationaluniversityanu",
@@ -1721,6 +1721,54 @@
       "height": 66,
       "accent": "#475569",
       "background": "#edeef0"
+    },
+    {
+      "id": "are-khalifauniversity",
+      "path": "/university-logos/are-khalifauniversity.png",
+      "width": 192,
+      "height": 42,
+      "accent": "#2050a0",
+      "background": "#e9eef6"
+    },
+    {
+      "id": "aus-universityofwollongong",
+      "path": "/university-logos/aus-universityofwollongong.png",
+      "width": 192,
+      "height": 57,
+      "accent": "#001641",
+      "background": "#e6e8ec"
+    },
+    {
+      "id": "can-mcmasteruniversity",
+      "path": "/university-logos/can-mcmasteruniversity.png",
+      "width": 192,
+      "height": 71,
+      "accent": "#7a003c",
+      "background": "#f2e6ec"
+    },
+    {
+      "id": "gbr-londonschoolofhygieneandtropicalmedicinelshtm",
+      "path": "/university-logos/gbr-londonschoolofhygieneandtropicalmedicinelshtm.png",
+      "width": 188,
+      "height": 192,
+      "accent": "#000000",
+      "background": "#e6e6e6"
+    },
+    {
+      "id": "ita-universityofmilanunimi",
+      "path": "/university-logos/ita-universityofmilanunimi.png",
+      "width": 192,
+      "height": 192,
+      "accent": "#002147",
+      "background": "#e6e9ed"
+    },
+    {
+      "id": "usa-rutgersthestateuniversityofnewjerseynewbrunswick",
+      "path": "/university-logos/usa-rutgersthestateuniversityofnewjerseynewbrunswick.png",
+      "width": 192,
+      "height": 48,
+      "accent": "#cc0033",
+      "background": "#fae6eb"
     }
   ]
 }

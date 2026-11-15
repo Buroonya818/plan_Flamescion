@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { memo, useEffect, useMemo, useState } from 'react'
 import { SORT_OPTIONS, STAGES } from '../data/stages'
 import { filterPrograms, formatUpdatedAt, furthestStage, movePin, optionFor, referenceCny, sortPrograms } from '../lib/domain'
 import type { Program, SchoolInfo, SortMode, StageKey, StatusFilter } from '../types'
@@ -7,7 +7,7 @@ import { Icon } from './Icon'
 import { Modal } from './Modal'
 import { formatAmount } from './MoneyFields'
 import { useCustomization } from './CustomizationContext'
-import { currentLocale, Localized, tf, tr } from '../lib/i18n'
+import { currentLocale, Localized, tf, tr, useLocale } from '../lib/i18n'
 import { defaultCustomization, DEFAULT_MATERIAL_ITEMS, DEFAULT_RECOMMENDATION_ITEMS } from '../lib/customization'
 import { MarqueeText } from './MarqueeText'
 import { useDetailVisibility } from './DetailVisibilityContext'
@@ -15,6 +15,8 @@ import { useNarrowLayout } from '../hooks/useNarrowLayout'
 import { CollapseBody, usePanelCollapse } from './PanelCollapse'
 import { schoolDisplay } from '../lib/schoolDisplay'
 import { recommenderStatus } from '../lib/recommendations'
+import { schoolBranding } from '../lib/universityBranding'
+import { UniversityMark } from './UniversityMark'
 
 function liveProgress(program: Program, customization: ReturnType<typeof useCustomization>) {
   const index = furthestStage(program, customization)
@@ -23,16 +25,22 @@ function liveProgress(program: Program, customization: ReturnType<typeof useCust
   return status ? `${tr(STAGES.find(s => s.key === stage)!.label)}-${status.startsWith('custom-') ? optionFor(stage, status, customization)?.label ?? status : tr(status)}` : tr('尚未开始')
 }
 
-export function ProgramTable({ programs: storedPrograms, schools: schoolMetadata, sortMode, filter, onSort, onClearFilter, onEdit, highlighted, pinnedIds, onPins, readOnly = false, filterResetToken = 0 }: {
+// Tool dialogs and notices must not rebuild 154 unchanged progress cells. Context
+// subscriptions still update language, customization and visibility independently.
+export const ProgramTable = memo(function ProgramTable({ programs: storedPrograms, schools: schoolMetadata, sortMode, filter, onSort, onClearFilter, onEdit, highlighted, pinnedIds, onPins, readOnly = false, filterResetToken = 0 }: {
   programs: Program[]; schools?: SchoolInfo[]; sortMode: SortMode; filter: StatusFilter | null; onSort: (value: SortMode) => void; onClearFilter: () => void; onEdit: (id: string, stage: StageKey) => void; highlighted: string | null; pinnedIds: string[]; onPins: (ids: string[]) => void; readOnly?: boolean; filterResetToken?: number
 }) {
-   const programs = storedPrograms.map(p => ({ ...p, school: schoolDisplay(p.school, schoolMetadata, currentLocale()) }))
+   const locale = useLocale()
+   const programs = useMemo(() => storedPrograms.map(p => ({ ...p, school: schoolDisplay(p.school, schoolMetadata, locale) })), [storedPrograms, schoolMetadata, locale])
    const collapse = usePanelCollapse('阶段任务规划')
    const [detailId, setDetailId] = useState<string | null>(null)
    const detail = programs.find(program => program.id === detailId)
    const customization = useCustomization()
     const { hiddenFields } = useDetailVisibility()
     const hiddenDifficulty = hiddenFields.includes('difficulty'), hiddenPriority = hiddenFields.includes('priority'), hiddenSchool = hiddenFields.includes('school'), hiddenMoney = hiddenFields.includes('money')
+    // Resolve original identities, never translated names or a hidden school catalog.
+    const marks = useMemo(() => new Map(hiddenSchool ? [] : storedPrograms.map(p => [p.id, schoolBranding(p.school, schoolMetadata)])), [hiddenSchool, storedPrograms, schoolMetadata])
+    const mark = (id: string) => { const branding = marks.get(id); return branding ? <UniversityMark key={branding.path} branding={branding} className="task-school-mark" /> : null }
     const narrow = useNarrowLayout()
     const [schoolFilter, setSchoolFilter] = useState(''), [priorityFilter, setPriorityFilter] = useState(''), [difficultyFilter, setDifficultyFilter] = useState('')
     const schools = hiddenSchool ? [] : [...new Set(programs.map(p => p.school))]
@@ -56,11 +64,11 @@ export function ProgramTable({ programs: storedPrograms, schools: schoolMetadata
       })}</ol> : <p className="pin-empty">尚未置顶专业。</p>}
     </div>}
     {(filter || school || priority || difficulty) && <div className="filter-bar">{filter && <>正在筛选：{STAGES.find(stage => stage.key === filter.stage)!.label} · <StatusBadge stage={filter.stage} status={filter.status} /></>}<button className="text-button" onClick={clear}>清除筛选 <Icon name="close" size={13} /></button></div>}
-    {narrow ? <div className="program-mobile-list">{visible.map(program => <article key={program.id} data-testid={`mobile-${program.id}`} className={`program-mobile-card ${highlighted === program.id ? 'highlighted-row' : ''}`}><button className="mobile-program-button" aria-label={tf('查看专业详情：{0} {1}', [program.serial, program.nameZh])} onClick={() => setDetailId(program.id)}><span className="row-serial">{program.serial}</span><span data-verbatim><strong>{program.school}</strong><span>{program.nameZh}</span></span><Icon name="list" size={18} /></button><p className="live-progress">{tf('当前实时进度：{0}', [liveProgress(program, customization)])}</p>{sortMode === 'custom' && !readOnly && <button className="text-button row-pin" aria-label={`${pinnedIds.includes(program.id) ? '取消置顶' : '置顶'}专业 ${program.serial}`} onClick={() => onPins(pinnedIds.includes(program.id) ? pinnedIds.filter(id => id !== program.id) : [...pinnedIds, program.id])}>{pinnedIds.includes(program.id) ? '取消置顶' : '↑ 置顶'}</button>}</article>)}{!visible.length && <div className="empty-state"><strong>暂时没有符合条件的专业</strong><button className="button" onClick={clear}>显示全部专业</button></div>}</div> : <div className="table-scroll" tabIndex={0} aria-label="专业阶段任务表，可横向滚动">
+    {narrow ? <div className="program-mobile-list">{visible.map(program => <article key={program.id} data-testid={`mobile-${program.id}`} className={`program-mobile-card ${highlighted === program.id ? 'highlighted-row' : ''}`}><button className="mobile-program-button" aria-label={tf('查看专业详情：{0} {1}', [program.serial, program.nameZh])} onClick={() => setDetailId(program.id)}><span className="row-serial">{program.serial}</span><span data-verbatim><strong>{program.school}</strong><span>{program.nameZh}</span></span>{mark(program.id)}<Icon name="list" size={18} /></button><p className="live-progress">{tf('当前实时进度：{0}', [liveProgress(program, customization)])}</p>{sortMode === 'custom' && !readOnly && <button className="text-button row-pin" aria-label={`${pinnedIds.includes(program.id) ? '取消置顶' : '置顶'}专业 ${program.serial}`} onClick={() => onPins(pinnedIds.includes(program.id) ? pinnedIds.filter(id => id !== program.id) : [...pinnedIds, program.id])}>{pinnedIds.includes(program.id) ? '取消置顶' : '↑ 置顶'}</button>}</article>)}{!visible.length && <div className="empty-state"><strong>暂时没有符合条件的专业</strong><button className="button" onClick={clear}>显示全部专业</button></div>}</div> : <div className="table-scroll" tabIndex={0} aria-label="专业阶段任务表，可横向滚动">
       <table className="program-table"><thead><tr><th scope="col" className="sticky-serial">序号</th><th scope="col" className="sticky-program">院校 / 专业</th><th scope="col" className="difficulty-col">难度</th><th scope="col" className="priority-col">优先度</th>{STAGES.map(stage => <th scope="col" key={stage.key}>{stage.label}</th>)}</tr></thead>
         <tbody>{visible.map(program => <tr key={program.id} id={`row-${program.id}`} data-testid={`row-${program.id}`} className={highlighted === program.id ? 'highlighted-row' : ''}>
           <td className="sticky-serial"><span className="row-serial">{String(program.serial).padStart(2, '0')}</span></td>
-          <td className="sticky-program"><button className="program-button" aria-label={`查看专业详情：${program.serial} ${program.nameZh}`} onClick={() => setDetailId(program.id)}><span data-verbatim className="school-name">{program.school}<span className="school-code">{program.schoolCode}</span></span><MarqueeText className="program-name" text={program.nameZh} /><MarqueeText className="program-english" text={program.nameEn} /></button>{sortMode === 'custom' && (readOnly ? pinnedIds.includes(program.id) && <span className="pin-marker">置顶 #{pinnedIds.indexOf(program.id) + 1}</span> : <button className="text-button row-pin" aria-label={`${pinnedIds.includes(program.id) ? '取消置顶' : '置顶'}专业 ${program.serial}`} onClick={() => onPins(pinnedIds.includes(program.id) ? pinnedIds.filter(id => id !== program.id) : [...pinnedIds, program.id])}>{pinnedIds.includes(program.id) ? `已置顶 #${pinnedIds.indexOf(program.id) + 1} · 取消` : '↑ 置顶'}</button>)}</td>
+          <td className="sticky-program"><button className="program-button" aria-label={`查看专业详情：${program.serial} ${program.nameZh}`} onClick={() => setDetailId(program.id)}><span className="program-identity-text"><span data-verbatim className="school-name">{program.school}<span className="school-code">{program.schoolCode}</span></span><MarqueeText className="program-name" text={program.nameZh} /><MarqueeText className="program-english" text={program.nameEn} /></span>{mark(program.id)}</button>{sortMode === 'custom' && (readOnly ? pinnedIds.includes(program.id) && <span className="pin-marker">置顶 #{pinnedIds.indexOf(program.id) + 1}</span> : <button className="text-button row-pin" aria-label={`${pinnedIds.includes(program.id) ? '取消置顶' : '置顶'}专业 ${program.serial}`} onClick={() => onPins(pinnedIds.includes(program.id) ? pinnedIds.filter(id => id !== program.id) : [...pinnedIds, program.id])}>{pinnedIds.includes(program.id) ? `已置顶 #${pinnedIds.indexOf(program.id) + 1} · 取消` : '↑ 置顶'}</button>)}</td>
           <td className="difficulty-col">{hiddenDifficulty ? <span className="muted">已隐藏</span> : <Indicator program={program} type="difficulty" />}</td><td className="priority-col">{hiddenPriority ? <span className="muted">已隐藏</span> : <Indicator program={program} type="priority" />}</td>
           {STAGES.map(stage => {
             const progress = program.stages[stage.key]
@@ -93,4 +101,4 @@ export function ProgramTable({ programs: storedPrograms, schools: schoolMetadata
         <p className="field-hint">默认专业来自 Excel；自定义信息由管理员维护，官网链接未在线核验。</p>{detail.url && <a href={detail.url} target="_blank" rel="noopener noreferrer" className="button primary">访问项目官网 <Icon name="link" size={16} /></a>}</div>
     </Modal>}
   </section></Localized>
-}
+})

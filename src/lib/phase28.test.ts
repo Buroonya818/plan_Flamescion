@@ -77,7 +77,10 @@ describe('2.3 application and recommender compatibility', () => {
     expect(groups[0].outstanding.map(row => recommenderStatus(row.recommender))).toEqual(['暂未联系', '暂未提交'])
     const hidden = restrictedDetail(data, ['notes'])
     expect(hidden.programs.every(p => p.stages.recommendation.recommenders === undefined)).toBe(true)
-    expect(hidden.programs[0].stages.recommendation.missing).toEqual(['WM']) // existing public legacy categories; the notes-protected board itself is not rendered
+    expect(hidden.programs[0].stages.recommendation.missing).toEqual([]) // 2.6: legacy labels may be real names; redact the payload, not only the board.
+    expect(recommendationBoard(hidden.programs)).toEqual([])
+    expect(hidden.customization!.recommendationItems).toEqual([])
+    expect(data.programs[0].stages.recommendation.missing).toEqual(['WM'])
     expect(recommendationBoard(restrictedDetail(data, ['school', 'program']).programs)[0].outstanding[0].program).toMatchObject({ school: '—', nameZh: '—', nameEn: '' })
     expect(data).toEqual(before)
   })

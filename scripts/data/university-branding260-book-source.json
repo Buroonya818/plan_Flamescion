@@ -1,0 +1,95 @@
+[
+  {
+    "pageid": 97909633,
+    "ns": 6,
+    "title": "File:Book heraldic transparent.svg",
+    "revisions": [
+      {
+        "revid": 1051220743,
+        "parentid": 1051220000,
+        "slots": {
+          "main": {
+            "contentmodel": "wikitext",
+            "contentformat": "text/x-wiki",
+            "*": "=={{int:filedesc}}==\n{{COAInformation\n|element={{en|1=An heraldic book open. Black line and transparent fill.}}\n|date=2020-12-21\n|source={{Own based|Meuble héraldique livre.svg|d=24|by=Bluebear2}}\n|author={{U|Paladium}}\n|image=I}}\n\n=={{int:license-header}}==\n{{cc-by-sa-4.0}}\n\n[[Category:SVG coat of arms elements - books]]\n[[Category:SVG 1 book icons]]\n[[Category:Plain black SVG open book icons]]"
+          }
+        }
+      }
+    ],
+    "imagerepository": "local",
+    "imageinfo": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Book_heraldic_transparent.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+        "descriptionurl": "https://commons.wikimedia.org/wiki/File:Book_heraldic_transparent.svg",
+        "descriptionshorturl": "https://commons.wikimedia.org/w/index.php?curid=97909633",
+        "extmetadata": {
+          "DateTime": {
+            "value": "2020-12-21 19:31:35",
+            "source": "mediawiki-metadata",
+            "hidden": ""
+          },
+          "ObjectName": {
+            "value": "Book heraldic transparent",
+            "source": "mediawiki-metadata"
+          },
+          "CommonsMetadataExtension": {
+            "value": 1.2,
+            "source": "extension",
+            "hidden": ""
+          },
+          "Categories": {
+            "value": "Files with no machine-readable author|Valid SVG created with Inkscape:CoA elements|SVG 1 book icons|SVG coat of arms elements - books|Plain black SVG open book icons",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "Assessments": {
+            "value": "",
+            "source": "commons-categories",
+            "hidden": ""
+          },
+          "DateTimeOriginal": {
+            "value": "21 December 2020",
+            "source": "commons-desc-page"
+          },
+          "Credit": {
+            "value": "Own work based on: <a href=\"//commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_livre.svg\" title=\"File:Meuble héraldique livre.svg\">Meuble héraldique livre.svg</a>: <span typeof=\"mw:File\"><a href=\"//commons.wikimedia.org/wiki/File:Meuble_h%C3%A9raldique_livre.svg\" class=\"mw-file-description\"><img src=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Meuble_h%C3%A9raldique_livre.svg/40px-Meuble_h%C3%A9raldique_livre.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail\" decoding=\"async\" loading=\"lazy\" width=\"24\" height=\"14\" class=\"mw-file-element\" srcset=\"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Meuble_h%C3%A9raldique_livre.svg/60px-Meuble_h%C3%A9raldique_livre.svg.png?utm_source=commons.wikimedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail 2x\" data-file-width=\"275\" data-file-height=\"161\"></a></span> <i>by</i> <a href=\"//commons.wikimedia.org/wiki/User:Bluebear2\" title=\"User:Bluebear2\">Bluebear2</a>",
+            "source": "commons-desc-page"
+          },
+          "LicenseShortName": {
+            "value": "CC BY-SA 4.0",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "UsageTerms": {
+            "value": "Creative Commons Attribution-Share Alike 4.0",
+            "source": "commons-desc-page"
+          },
+          "AttributionRequired": {
+            "value": "true",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "LicenseUrl": {
+            "value": "https://creativecommons.org/licenses/by-sa/4.0",
+            "source": "commons-desc-page"
+          },
+          "Copyrighted": {
+            "value": "True",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "Restrictions": {
+            "value": "",
+            "source": "commons-desc-page",
+            "hidden": ""
+          },
+          "License": {
+            "value": "cc-by-sa-4.0",
+            "source": "commons-templates",
+            "hidden": ""
+          }
+        }
+      }
+    ]
+  }
+]

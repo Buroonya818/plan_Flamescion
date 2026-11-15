@@ -42,6 +42,9 @@ export function colorWaiting(data: AppData, id: string, color: WaitingColor): Ap
   return { ...data, programs: data.programs.map(p => p.id === id ? { ...p, waiting: { ...p.waiting!, color } } : p) }
 }
 
+/** New timers never offer a program already represented by a waiting card. */
+export function waitingCandidates(data: AppData): Program[] { return data.programs.filter(program => !program.waiting) }
+
 export function waitingPrograms(data: AppData, order = data.waitingOrder ?? [], mode = data.waitingSort ?? 'custom', today = localDate()): Program[] {
   const positions = new Map(order.map((id, index) => [id, index]))
   const priorities = new Map(configFor(data).priority.map((tag, i) => [tag.id, i]))

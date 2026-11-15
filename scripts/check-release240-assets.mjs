@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib'
 
 const branding = JSON.parse(readFileSync('src/data/universityBranding.json', 'utf8'))
 const themes = JSON.parse(readFileSync('src/data/universityThemes.json', 'utf8'))
-if (branding.records.length !== 215 || themes.records.length !== 258) throw new Error('Unexpected reviewed catalog sizes')
+if (branding.records.length !== 221 || themes.records.length !== 258) throw new Error('Unexpected reviewed catalog sizes')
 for (const record of branding.records) {
   if (!readFileSync(`public${record.path}`).equals(readFileSync(`dist${record.path}`))) throw new Error(`Crest differs in dist: ${record.id}`)
 }
@@ -22,4 +22,10 @@ const jsCss = readdirSync('dist/assets').filter(file => /\.(js|css)$/.test(file)
 const chunks = jsCss.filter(file => /^(?:SailingMap|SailingGlobe)-/.test(file)).sort()
 const mapDataIncluded = chunks.length === 2
 if (!mapDataIncluded) throw new Error('Sailing lazy chunks missing')
-console.log(JSON.stringify({ crests: branding.records.length, themes: themes.records.length, entries: hashes, jsCssAssets: jsCss.length, sailingChunks: chunks, files: readdirSync('dist').sort() }, null, 2))
+const countries = jsCss.flatMap(file => file.match(/^_virtual_sailing-cities-([A-Z]{2})-/)?.[1] ?? []).sort()
+if (countries.join(',') !== 'CN,DE,ES,FR,GB,HK,ID,IN,MO,MY,SG,TW,US') throw new Error('Country chunks missing or duplicated')
+const textureFiles = readdirSync('dist/assets').filter(file => /^sailing-earth-.*\.png$/.test(file))
+if (textureFiles.length !== 1) throw new Error('Expected exactly one shared earth texture')
+const texture = readFileSync(`dist/assets/${textureFiles[0]}`), textureInfo = JSON.parse(readFileSync('scripts/data/sailing-texture.json', 'utf8'))
+if (texture.length !== textureInfo.bytes || createHash('sha256').update(texture).digest('hex') !== textureInfo.sha256) throw new Error('Reviewed earth texture differs in dist')
+console.log(JSON.stringify({ crests: branding.records.length, themes: themes.records.length, entries: hashes, jsCssAssets: jsCss.length, sailingChunks: chunks, countries, texture: { file: textureFiles[0], bytes: texture.length, sha256: textureInfo.sha256 }, files: readdirSync('dist').sort() }, null, 2))

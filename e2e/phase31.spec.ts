@@ -66,6 +66,7 @@ test('every explicit shared group uses its own correct crest path in the knowled
   await page.getByRole('button', { name: '启航地图', exact: true }).click()
   const map = page.locator('.sailing-modal')
   await map.getByRole('radio', { name: '全部计划', exact: true }).check()
+  await map.locator('[data-view="globe"]').click()
   await expect(map.locator('.sailing-globe canvas')).toBeVisible()
   await expect(map.locator('.sailing-globe')).toHaveAttribute('data-route-count', String(ids.length))
   for (const id of ids) {

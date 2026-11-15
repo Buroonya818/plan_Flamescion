@@ -104,11 +104,14 @@ test('quick guide immediately follows the quotation, covers editing safely and l
     await page.locator(selector).click()
     const dialog = page.getByRole('dialog')
     await expect(dialog.locator('section[id$="-quick"]')).toContainText('不用再建一个')
-    if (selector === '.user-manual-button') expect(await dialog.locator('#manual-start').evaluate(el => el.lastElementChild?.className)).toBe('manual-quotation')
+    if (selector === '.user-manual-button') {
+      expect(await dialog.locator('#manual-start').evaluate(el => el.lastElementChild?.className)).toBe('manual-quotation')
+      expect(await dialog.locator('#manual-start').evaluate(el => el.nextElementSibling?.id)).toBe('manual-quick')
+    }
     await expect(dialog.locator('section[id$="-quick"]')).toContainText('勾的是还缺什么')
     for (const url of ['https://cptmap.com/', 'https://www.shenmoai.com/', 'https://www.mihoyo.com/', 'https://www.hoyoverse.com/']) await expect(dialog.locator('.manual-extra-links').getByRole('link', { name: url, exact: true })).toHaveAttribute('href', url)
-    await expect(dialog.locator('.manual-model-credits')).toContainText('神帝宇')
-    await expect(dialog.locator('.manual-model-credits')).toContainText('给你柠檬椰果养乐多你会跟我玩吗')
+    await expect(dialog.locator('.historical-art-credits')).toContainText('神帝宇')
+    await expect(dialog.locator('.historical-art-credits')).toContainText('给你柠檬椰果养乐多你会跟我玩吗')
     await expect(dialog.locator('.guide-section').last()).toHaveAttribute('id', /-links$/)
     await dialog.locator('.modal-heading .icon-button').click(); await expect(dialog).toHaveCount(0)
   }

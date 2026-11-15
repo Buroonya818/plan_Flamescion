@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "source": "src/data/sailingLand.json",
+  "sourceSha256": "5acd626511c5e8b87d6aeb2430632c1e84904b835a87609f7792b7159ee001c1",
+  "polygons": 1421,
+  "path": "src/assets/sailing-earth.png",
+  "width": 3072,
+  "height": 1536,
+  "bytes": 190876,
+  "sha256": "2419cb56fb84a6fba91a2ba17c68fe35a80b6691a501b7b614f66b47b6507b05",
+  "license": "Public domain — Natural Earth 1:50m",
+  "changes": "Pre-rendered reviewed coastlines at the same 3072×1536 resolution, quantized to 128 colors; shared local PNG replaces client-side polygon parsing and canvas drawing."
+}

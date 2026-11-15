@@ -25,7 +25,7 @@ type Role = 'admin' | 'detail'
 export interface Document { version: 1; data: AppData; credential: Credential; authEpoch: string; viewerCredential: Credential | null; viewerEpoch: string | null; detailPasswordRequired: boolean; hiddenFields?: SensitiveField[]; detailPolicyVersion?: number }
 interface Session { epoch: string; expires: number; role: Role; detailPolicyVersion?: number }
 export interface CloudContext { ip: string; production: boolean }
-export interface Options { setupToken?: string; origin?: string; now?: () => number }
+export interface Options { setupToken?: string; origin?: string; now?: () => number; validateSave?: (data: AppData) => Promise<void> }
 export class HttpError extends Error { constructor(public status: number, message: string) { super(message) } }
 
 export function credentialFrom(value: unknown): Credential {
@@ -284,6 +284,7 @@ export function createHandler(repo: Repository, options: Options = {}) {
       }
       if (typeof body.revision !== 'string' || body.revision !== current.entry.etag) throw new HttpError(409, '另一设备已修改云端存档。当前修改未保存，请导出或保留草稿，再载入最新数据。')
       const data = serverStamped(current.doc.data, inputData(body.data), now())
+      await options.validateSave?.(data)
       if (JSON.stringify(data) === JSON.stringify(current.doc.data)) return response({ data, revision: current.entry.etag })
       const result = await repo.write(PLANNER_KEY, { ...current.doc, data }, current.entry.etag)
       if (!result.modified || !result.etag) throw new HttpError(409, '保存期间另一设备已更新数据，当前修改未覆盖云端，请载入最新数据后重试。')

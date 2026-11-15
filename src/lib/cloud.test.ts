@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { CHANNEL_KEY, CloudError, cloudRequest, initialCloudMode, parseSnapshot } from './cloud'
 import { createInitialData } from './domain'
+import { restrictedDetail } from './detailAccess'
 
 afterEach(() => vi.unstubAllGlobals())
 describe('云端客户端边界', () => {
@@ -17,6 +18,19 @@ describe('云端客户端边界', () => {
     expect(() => parseSnapshot({ data: createInitialData(), revision: '' })).toThrow('版本')
     const data = createInitialData(); data.programs.pop()
     expect(() => parseSnapshot({ data, revision: 'x' })).toThrow('完整')
+  })
+  it('拒收备注保护下的候选目录及旧missing明细，不把错误响应作为可用存档', () => {
+    const data = restrictedDetail(createInitialData(), ['notes'])
+    const snapshot = { data, revision: 'isolated-260', detailVisibility: { restricted: true, hiddenFields: ['notes' as const] } }
+    expect(parseSnapshot(snapshot).data).toEqual(data)
+    const mutations: ((d: typeof data) => void)[] = [
+      d => { d.customization!.recommendationItems = ['private-candidate'] },
+      d => { d.customization!.materialItems = ['private-material'] },
+      d => { d.programs[0].stages.recommendation.missing = ['private-candidate'] },
+      d => { d.programs[0].stages.ps.missing = ['private-material'] },
+    ]
+    for (const mutate of mutations) { const bad = structuredClone(snapshot); mutate(bad.data); expect(() => parseSnapshot(bad)).toThrow('受限视图包含受保护内容') }
+    expect(parseSnapshot(snapshot).data).toEqual(data)
   })
   it('网络失败不回退本地，API 错误和静态 HTML 返回中文部署指引', async () => {
     vi.stubGlobal('fetch', async () => { throw new Error('offline') })

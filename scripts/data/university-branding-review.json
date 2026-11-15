@@ -1,8 +1,7 @@
 {
-  "reviewedAt": "2026-11-03",
+  "reviewedAt": "2026-11-15",
   "policy": "Existing catalog identities only. A Wikidata claim is a candidate, not approval. Reject branch, athletics, student-publication and unofficial substitutions; preserve original artwork and source licensing. Final raster contact-sheet inspection remains required.",
   "excluded": {
-    "usa-rutgersthestateuniversityofnewjerseynewbrunswick": "The candidate identifies the Scarlet Knights athletics team, not the university mark.",
     "swe-kthroyalinstituteoftechnology": "Visual review: the source is an exterior sign/landscape photograph, not standalone artwork."
   },
   "preferred": {
@@ -42,7 +41,13 @@
     "usa-baylorcollegeofmedicinebcm": "Baylor College of Medicine Logo.png",
     "usa-rockefelleruniversity": "Rockefeller University logo.png",
     "usa-universityofnorthcarolinaatchapelhill": "University of North Carolina at Chapel Hill seal.svg",
-    "usa-universityofnotredame": "University of Notre Dame seal (2).svg"
+    "usa-universityofnotredame": "University of Notre Dame seal (2).svg",
+    "are-khalifauniversity": "Khalifa University New Logo.png",
+    "aus-universityofwollongong": "Logotype of the University of Wollongong.svg",
+    "can-mcmasteruniversity": "McMaster University wordmark.png",
+    "gbr-londonschoolofhygieneandtropicalmedicinelshtm": "LSHTM.Logo.png",
+    "ita-universityofmilanunimi": "Unimi-logo.png",
+    "usa-rutgersthestateuniversityofnewjerseynewbrunswick": "Rutgers University New Brunswick logotype.svg"
   },
   "retiredExclusions": {
     "gbr-universityofexeter": "Exeposé is the student newspaper, not the university's mark.",
@@ -67,7 +72,8 @@
       "supersededAt": "2026-11-03",
       "supersededBy": "Owner-supplied reviewed identity mark",
       "reason": "The candidate identifies UNSW Canberra, not the catalog's UNSW Sydney identity."
-    }
+    },
+    "usa-rutgersthestateuniversityofnewjerseynewbrunswick": "The candidate identifies the Scarlet Knights athletics team, not the university mark."
   },
   "additionalReview": "university-branding-additional-review.json",
   "replaced": {
@@ -265,6 +271,17 @@
         "file": "hku.svg.webp",
         "reason": "Duplicate horizontal HKU lockup; the full HKU crest HKU.webp is selected for the compact mark slot."
       }
+    ]
+  },
+  "release260Review": {
+    "path": "scripts/data/university-branding260-review.json",
+    "added": [
+      "are-khalifauniversity",
+      "aus-universityofwollongong",
+      "can-mcmasteruniversity",
+      "gbr-londonschoolofhygieneandtropicalmedicinelshtm",
+      "ita-universityofmilanunimi",
+      "usa-rutgersthestateuniversityofnewjerseynewbrunswick"
     ]
   }
 }

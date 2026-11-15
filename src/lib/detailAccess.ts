@@ -39,6 +39,9 @@ export function restrictedDetail(data: AppData, fields: SensitiveField[]): AppDa
   }
   if (hidden.has('difficulty')) config.difficulty = defaults.difficulty
   if (hidden.has('priority')) config.priority = defaults.priority
+  // Candidate lists and legacy missing entries can contain the same private
+  // recommender/material details as notes. Demo access must not expose them.
+  if (hidden.has('notes')) { config.recommendationItems = []; config.materialItems = [] }
   // IDs may embed school/program names. Remap every reference in the response.
   const ids = new Map(next.programs.map(p => [p.id, `visible-${p.serial}`]))
   next.programs = next.programs.map(p => ({ ...p, id: ids.get(p.id)!,
@@ -48,7 +51,7 @@ export function restrictedDetail(data: AppData, fields: SensitiveField[]): AppDa
     ...(hidden.has('difficulty') ? { difficultyCode: 'D1', difficulty: defaults.difficulty.find(t => t.id === 'D1')!.label } : {}),
     ...(hidden.has('priority') ? { priority: 'E' } : {}),
     stages: Object.fromEntries(Object.entries(p.stages).map(([key, progress]) => {
-      const next = { ...progress, ...(hidden.has('notes') ? { note: '' } : {}), ...(hidden.has('money') && ['fee', 'deposit'].includes(key) ? { money: null } : {}) }
+      const next = { ...progress, ...(hidden.has('notes') ? { note: '', missing: [] } : {}), ...(hidden.has('money') && ['fee', 'deposit'].includes(key) ? { money: null } : {}) }
       if (hidden.has('money')) delete next.materialFees
       if (hidden.has('notes')) delete next.recommenders
       return [key, next]

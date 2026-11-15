@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import type { AppData, Program, WaitingColor, WaitingSort, WaitingSource } from '../types'
 import { localDate } from '../lib/dates'
-import { colorWaiting, moveWaiting, selectWaiting, WAITING_COLORS, WAITING_SORTS, WAITING_SOURCES, waitingAppearance, waitingPrograms, waitingResult } from '../lib/waiting'
+import { colorWaiting, moveWaiting, selectWaiting, WAITING_COLORS, WAITING_SORTS, WAITING_SOURCES, waitingAppearance, waitingCandidates, waitingPrograms, waitingResult } from '../lib/waiting'
 import { currentLocale, Localized, tf, tr } from '../lib/i18n'
 import { Modal } from './Modal'
 import { CollapseBody, usePanelCollapse } from './PanelCollapse'
@@ -52,12 +52,12 @@ function WaitingRecords({ data, onSave, readOnly = false, disabled = false, onBu
   const hiddenSchool = useDetailVisibility().hiddenFields.includes('school')
   const brandingFor = (program: Program) => hiddenSchool ? undefined : schoolBranding(data.programs.find(row => row.id === program.id)?.school ?? program.school, data.schools)
   const themeFor = (program: Program) => hiddenSchool ? undefined : schoolTheme(data.programs.find(row => row.id === program.id)?.school ?? program.school, data.schools)
-  const [configure, setConfigure] = useState(false), [id, setId] = useState(''), [source, setSource] = useState<WaitingSource | ''>('')
+  const [configure, setConfigure] = useState<'new' | 'edit' | null>(null), [id, setId] = useState(''), [source, setSource] = useState<WaitingSource | ''>('')
   const [decisionOpen, setDecisionOpen] = useState(false)
   const selected = finalProgram(data)
   const [saving, setSaving] = useState(false), [error, setError] = useState('')
   const displayProgram = (p: Program) => ({ ...p, school: schoolDisplay(p.school, data.schools, currentLocale()) })
-   const candidates = data.programs.map(displayProgram)
+   const candidates = waitingCandidates(data).map(displayProgram)
   const [editingOrder, setEditingOrder] = useState(false), [order, setOrder] = useState<string[]>([])
   const [viewSort, setViewSort] = useState<WaitingSort | null>(null)
   const sort = readOnly ? viewSort ?? data.waitingSort ?? 'custom' : data.waitingSort ?? 'custom'
@@ -70,7 +70,8 @@ function WaitingRecords({ data, onSave, readOnly = false, disabled = false, onBu
   const previousRects = useRef(new Map<string, DOMRect>()), animations = useRef(new Map<string, Animation>())
   const tracked = waitingPrograms(data, editingOrder ? order : data.waitingOrder, editingOrder ? 'custom' : sort, today).map(displayProgram)
   const ids = tracked.map(p => p.id)
-  const target = candidates.find(p => p.id === id)
+  const options = configure === 'edit' ? data.programs.filter(p => p.id === id).map(displayProgram) : candidates
+  const target = options.find(p => p.id === id)
   function captureLayout() { previousRects.current = new Map([...grid.current?.querySelectorAll<HTMLElement>('[data-waiting-id]') ?? []].map(el => [el.dataset.waitingId!, el.getBoundingClientRect()])) }
   function endDrag(cancel = false) { if (cancel && drag.current) { captureLayout(); setOrder(drag.current.initial) } drag.current = null; setPickup(null) }
   useEffect(() => { if (readOnly || disabled || !editingOrder) { drag.current = null; setPickup(null) } }, [readOnly, disabled, editingOrder])
@@ -93,7 +94,7 @@ function WaitingRecords({ data, onSave, readOnly = false, disabled = false, onBu
   async function save() {
     if (!target || readOnly || disabled) return
     setSaving(true); setError('')
-    try { if (await onSave(selectWaiting(data, id, source || null, today))) setConfigure(false); else setError('未能保存，设置草稿已保留。') }
+    try { if (await onSave(selectWaiting(data, id, source || null, today))) setConfigure(null); else setError('未能保存，设置草稿已保留。') }
     catch (failure) { setError(failure instanceof Error ? failure.message : '等待设置保存失败。') }
     finally { setSaving(false) }
   }
@@ -126,7 +127,8 @@ function WaitingRecords({ data, onSave, readOnly = false, disabled = false, onBu
     catch (failure) { setError(failure instanceof Error ? failure.message : '等待设置保存失败。') }
     finally { setSaving(false) }
   }
-     return <Localized><section className="panel waiting-panel" aria-labelledby={embedded ? undefined : 'waiting-heading'} aria-label={embedded ? tr('美好即将抵达......') : undefined}>{!embedded && <div className="section-heading"><h2 id="waiting-heading">美好即将抵达......</h2>{collapse.toggle}</div>}<CollapseBody id={collapse.id} collapsed={!embedded && collapse.collapsed}><div className="section-heading"><div className="waiting-actions">{!readOnly && (editingOrder ? <><button className="button small" disabled={disabled || saving} onClick={() => { endDrag(); setEditingOrder(false) }}>取消排序</button><button className="button small primary" disabled={disabled || saving || grabbed !== null} onClick={() => void saveOrder()}>保存项目顺序</button></> : <><button className="button small" disabled={disabled || saving || !!selected || sort !== 'custom' || tracked.length < 2} onClick={() => { setOrder(ids); setEditingOrder(true); setError('') }}>编辑项目顺序</button><button className="button small" disabled={disabled || saving || !candidates.length} onClick={() => { choose(candidates[0]); setConfigure(true) }}>新建等待记录表</button></>)}<button className="button small celebrate-button" disabled={disabled || saving || editingOrder} onClick={() => setDecisionOpen(true)}>最终决策</button><Celebration /></div></div>
+     return <Localized><section className="panel waiting-panel" aria-labelledby={embedded ? undefined : 'waiting-heading'} aria-label={embedded ? tr('美好即将抵达......') : undefined}>{!embedded && <div className="section-heading"><h2 id="waiting-heading">美好即将抵达......</h2>{collapse.toggle}</div>}<CollapseBody id={collapse.id} collapsed={!embedded && collapse.collapsed}><div className="section-heading"><div className="waiting-actions">{!readOnly && (editingOrder ? <><button className="button small" disabled={disabled || saving} onClick={() => { endDrag(); setEditingOrder(false) }}>取消排序</button><button className="button small primary" disabled={disabled || saving || grabbed !== null} onClick={() => void saveOrder()}>保存项目顺序</button></> : <><button className="button small" disabled={disabled || saving || !!selected || sort !== 'custom' || tracked.length < 2} onClick={() => { setOrder(ids); setEditingOrder(true); setError('') }}>编辑项目顺序</button><button className="button small" disabled={disabled || saving || !candidates.length} onClick={() => { choose(candidates[0]); setConfigure('new') }}>新建等待记录表</button></>)}<button className="button small celebrate-button" disabled={disabled || saving || editingOrder} onClick={() => setDecisionOpen(true)}>最终决策</button><Celebration /></div></div>
+    {!readOnly && !candidates.length && <p className="field-hint">所有专业都已有等待记录，可在对应卡片调整起点；删除计时后可重新新建。</p>}
     {!selected && <label className="waiting-sort">等待排列方式<select aria-label="等待排列方式" value={sort} disabled={disabled || saving || editingOrder} onChange={event => void changeSort(event.target.value as WaitingSort)}>{WAITING_SORTS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>}
     <p className="field-hint">按每个专业选定环节的日期计时；Offer 和拒信后冻结，拒信灰色置底保留。</p>
     {selected && !readOnly && <p className="final-instruction">如需撤销，请划到页面最下面，点击“撤销最终专业”。</p>}
@@ -155,21 +157,21 @@ function WaitingRecords({ data, onSave, readOnly = false, disabled = false, onBu
         >↕ <span>拖动排序</span></button>}
         <strong className="waiting-name"><MarqueeText focusable text={`${program.school} · ${currentLocale().startsWith('zh') || !program.nameEn ? program.nameZh : program.nameEn}`} /></strong><div className="waiting-details">
         {(appearance.inactive || appearance.rejected || !program.waiting?.color || program.waiting.color === 'university') && branding && <UniversityMark key={branding.path} branding={branding} className="waiting-school-mark" />}
-        <WaitingLabel program={program} today={today} /><small>{WAITING_SOURCES.find(s => s.value === program.waiting!.source)!.label} · <time>{result.start || tr('起点日期未设置')}</time>{(result.offer || result.rejected) && result.end && <> → <time>{result.end}</time></>}</small>{result.recorded && !result.rejected && <small>结束日期为标记 Offer 当天，不代表实际录取日期。</small>}{!readOnly && <div className="waiting-actions"><button className="text-button" disabled={disabled || saving || editingOrder} aria-label={`${tr('调整等待起点')} ${program.serial}`} onClick={() => { choose(program); setConfigure(true) }}>调整等待起点</button>{!appearance.inactive && !result.offer && !result.rejected && <button className="text-button" disabled={disabled || saving || editingOrder} aria-label={tf('卡片颜色 {0}', [program.serial])} onClick={() => { setColorTarget(program); setColor(program.waiting?.color ?? (themeFor(program) ? 'university' : 'sky')); setError('') }}>卡片颜色</button>}<button className="text-button danger-quiet" disabled={disabled || saving || editingOrder} aria-label={tf('删除项目计时 {0}', [program.serial])} onClick={() => { setDeleting(program); setError('') }}>删除项目计时</button></div>}</div></article>
+        <WaitingLabel program={program} today={today} /><small>{WAITING_SOURCES.find(s => s.value === program.waiting!.source)!.label} · <time>{result.start || tr('起点日期未设置')}</time>{(result.offer || result.rejected) && result.end && <> → <time>{result.end}</time></>}</small>{result.recorded && !result.rejected && <small>结束日期为标记 Offer 当天，不代表实际录取日期。</small>}{!readOnly && <div className="waiting-actions"><button className="text-button" disabled={disabled || saving || editingOrder} aria-label={`${tr('调整等待起点')} ${program.serial}`} onClick={() => { choose(program); setConfigure('edit') }}>调整等待起点</button>{!appearance.inactive && !result.offer && !result.rejected && <button className="text-button" disabled={disabled || saving || editingOrder} aria-label={tf('卡片颜色 {0}', [program.serial])} onClick={() => { setColorTarget(program); setColor(program.waiting?.color ?? (themeFor(program) ? 'university' : 'sky')); setError('') }}>卡片颜色</button>}<button className="text-button danger-quiet" disabled={disabled || saving || editingOrder} aria-label={tf('删除项目计时 {0}', [program.serial])} onClick={() => { setDeleting(program); setError('') }}>删除项目计时</button></div>}</div></article>
     })}</div> : <p className="waiting-empty">尚未设置等待起点。</p>}
     {pickup && (() => { const program = tracked.find(p => p.id === pickup.id); if (!program) return null; const branding = brandingFor(program), theme = themeFor(program), result = waitingResult(program, today)!, appearance = waitingAppearance(program, today, theme); return createPortal(<Localized><article ref={floating} className={`waiting-card waiting-floating is-dragging${(!program.waiting?.color || program.waiting.color === 'university') && theme && !appearance.inactive && !appearance.offer && !appearance.rejected ? ' is-university' : ''}${appearance.rejected ? ' is-rejected' : appearance.inactive ? ' is-inactive' : appearance.offer ? ' is-offer' : ''}`} aria-hidden="true" style={{ left: pickup.left, top: pickup.top, width: pickup.width, minHeight: pickup.height, backgroundColor: appearance.background }}><span className="button small waiting-drag">↕ {tr('拖动排序')}</span><strong className="waiting-name" data-verbatim>{program.school} · {currentLocale().startsWith('zh') || !program.nameEn ? program.nameZh : program.nameEn}</strong><div className="waiting-details">{(appearance.inactive || appearance.rejected || !program.waiting?.color || program.waiting.color === 'university') && branding && <UniversityMark key={branding.path} branding={branding} className="waiting-school-mark" />}<WaitingLabel program={program} today={today} /><small>{WAITING_SOURCES.find(s => s.value === program.waiting!.source)!.label} · {result.start || tr('起点日期未设置')}</small></div></article></Localized>, grid.current?.closest('dialog') ?? document.body) })()}
     </CollapseBody>
     {decisionOpen && <FinalDecision data={data} readOnly={readOnly} disabled={disabled} onSave={onSave} onClose={() => setDecisionOpen(false)} />}
-    {configure && !readOnly && <Modal title="设置等待起点" onClose={() => { if (!saving) setConfigure(false) }}><form className="cloud-tool-form" onSubmit={event => { event.preventDefault(); void save() }}>
+    {configure && !readOnly && <Modal title="设置等待起点" onClose={() => { if (!saving) setConfigure(null) }}><form className="cloud-tool-form" onSubmit={event => { event.preventDefault(); void save() }}>
       <fieldset className="editor-fieldset" disabled={saving || disabled}>
-        <label>选择专业<select aria-label="选择专业" value={id} onChange={event => choose(candidates.find(p => p.id === event.target.value))}>{candidates.map(p => <option data-verbatim key={p.id} value={p.id}>{p.serial}. {p.school} · {currentLocale().startsWith('zh') || !p.nameEn ? p.nameZh : p.nameEn}</option>)}</select></label>
+        <label>选择专业<select aria-label="选择专业" value={id} disabled={configure === 'edit'} onChange={event => choose(options.find(p => p.id === event.target.value))}>{options.map(p => <option data-verbatim key={p.id} value={p.id}>{p.serial}. {p.school} · {currentLocale().startsWith('zh') || !p.nameEn ? p.nameZh : p.nameEn}</option>)}</select></label>
         <label>计时起点<select aria-label="计时起点" value={source} onChange={event => setSource(event.target.value as WaitingSource | '')}><option value="">不显示等待天数</option>{WAITING_SOURCES.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}</select></label>
         <p className="field-hint">起点使用该环节已填写的计划日期，请确认它就是你希望开始计时的日期。已冻结的 Offer 再次保存会按当前起点重新计算。</p>
         {source && target && <p>所选日期：<time>{target.stages[source].date || tr('起点日期未设置')}</time></p>}
         {target?.stages.admission.status === 'Offer' && !target.stages.admission.offerDate && !target.waiting?.frozen && <p className="cloud-warning">旧 Offer 没有录取日期，请先在录取状态补填；不会用今天推测。</p>}
       </fieldset>
       {error && <PopupNotice text={error} onClose={() => setError('')} />}
-      <div className="modal-footer"><button className="button" type="button" disabled={saving} onClick={() => setConfigure(false)}>取消</button><button className="button primary" disabled={saving || disabled || !target}>{saving ? '正在保存…' : '保存等待设置'}</button></div>
+      <div className="modal-footer"><button className="button" type="button" disabled={saving} onClick={() => setConfigure(null)}>取消</button><button className="button primary" disabled={saving || disabled || !target}>{saving ? '正在保存…' : '保存等待设置'}</button></div>
     </form></Modal>}
     {colorTarget && !readOnly && <Modal title="卡片颜色" closeOnBackdrop={false} onClose={() => { if (!saving) setColorTarget(null) }}>
       <fieldset className="waiting-palette" disabled={saving || disabled}><legend>选择颜色</legend>

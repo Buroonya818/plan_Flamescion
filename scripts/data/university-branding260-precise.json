@@ -1,0 +1,264 @@
+{
+  "collectedAt": "2026-11-15T14:45:58.280Z",
+  "policy": "Discovery only. No automatic adoption. Verify exact school/campus, logo preference, licence, source and visual quality.",
+  "rows": [
+    {
+      "id": "are-khalifauniversity",
+      "nameEn": "Khalifa University",
+      "query": "(\"Khalifa University\" OR \"جامعة خليفة للعلوم والتكنولوجيا\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "birmingham-dubai",
+      "nameEn": "University of Birmingham Dubai",
+      "query": "(\"University of Birmingham Dubai\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "aus-adelaideuniversity",
+      "nameEn": "Adelaide University",
+      "query": "(\"Adelaide University\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "aus-queenslanduniversityoftechnologyqut",
+      "nameEn": "Queensland University of Technology",
+      "query": "(\"Queensland University of Technology\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "aus-universityofqueensland",
+      "nameEn": "University of Queensland",
+      "query": "(\"University of Queensland\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "aus-universityofwesternaustralia",
+      "nameEn": "University of Western Australia",
+      "query": "(\"University of Western Australia\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "aus-universityofwollongong",
+      "nameEn": "University of Wollongong",
+      "query": "(\"University of Wollongong\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "can-mcmasteruniversity",
+      "nameEn": "McMaster University",
+      "query": "(\"McMaster University\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "can-universityofalberta",
+      "nameEn": "University of Alberta",
+      "query": "(\"University of Alberta\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "bn-bu",
+      "nameEn": "Beijing Normal-Hong Kong Baptist University",
+      "query": "(\"Beijing Normal-Hong Kong Baptist University\" OR \"北师香港浸会大学\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "gtiit",
+      "nameEn": "Guangdong Technion-Israel Institute of Technology",
+      "query": "(\"Guangdong Technion-Israel Institute of Technology\" OR \"广东以色列理工学院\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "smbu",
+      "nameEn": "Shenzhen MSU-BIT University",
+      "query": "(\"Shenzhen MSU-BIT University\" OR \"深圳北理莫斯科大学\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "wenzhou-kean",
+      "nameEn": "Wenzhou-Kean University",
+      "query": "(\"Wenzhou-Kean University\" OR \"温州肯恩大学\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "deu-universityoftubingen",
+      "nameEn": "University of Tübingen",
+      "query": "(\"University of Tübingen\" OR \"Eberhard Karls Universität Tübingen\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "fra-universityofmontpellier",
+      "nameEn": "University of Montpellier",
+      "query": "(\"University of Montpellier\" OR \"Université de Montpellier\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "gbr-londonschoolofhygieneandtropicalmedicinelshtm",
+      "nameEn": "London School of Hygiene and Tropical Medicine",
+      "query": "(\"London School of Hygiene and Tropical Medicine\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "ita-universityofmilanunimi",
+      "nameEn": "University of Milan",
+      "query": "(\"University of Milan\" OR \"Università degli Studi di Milano\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "ita-universityofpadua",
+      "nameEn": "University of Padua",
+      "query": "(\"University of Padua\" OR \"Università degli Studi di Padova\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "jpn-tohokuuniversity",
+      "nameEn": "Tohoku University",
+      "query": "(\"Tohoku University\" OR \"東北大学\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "must",
+      "nameEn": "Macau University of Science and Technology",
+      "query": "(\"Macau University of Science and Technology\" OR \"澳門科技大學\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "monash-malaysia",
+      "nameEn": "Monash University Malaysia",
+      "query": "(\"Monash University Malaysia\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "mys-universitikebangsaanmalaysiaukm",
+      "nameEn": "National University of Malaysia",
+      "query": "(\"National University of Malaysia\" OR \"Universiti Kebangsaan Malaysia\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "mys-universitimalayaum",
+      "nameEn": "Universiti Malaya",
+      "query": "(\"Universiti Malaya\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "mys-universitiputramalaysiaupm",
+      "nameEn": "University of Putra Malaysia",
+      "query": "(\"University of Putra Malaysia\" OR \"Universiti Putra Malaysia\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "mys-universitisainsmalaysiausm",
+      "nameEn": "Universiti Sains Malaysia",
+      "query": "(\"Universiti Sains Malaysia\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "southampton-malaysia",
+      "nameEn": "University of Southampton Malaysia",
+      "query": "(\"University of Southampton Malaysia\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "xiamen-malaysia",
+      "nameEn": "Xiamen University Malaysia",
+      "query": "(\"Xiamen University Malaysia\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "nld-wageningenuniversityandresearch",
+      "nameEn": "Wageningen University & Research",
+      "query": "(\"Wageningen University & Research\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "nzl-universityofauckland",
+      "nameEn": "University of Auckland",
+      "query": "(\"University of Auckland\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "cmu-qatar",
+      "nameEn": "Carnegie Mellon University in Qatar",
+      "query": "(\"Carnegie Mellon University in Qatar\" OR \"جامعة كارنيجي ميلون في قطر\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "georgetown-qatar",
+      "nameEn": "Georgetown University in Qatar",
+      "query": "(\"Georgetown University in Qatar\" OR \"جامعة جورجتاون في قطر\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "rus-lomonosovmoscowstateuniversity",
+      "nameEn": "Lomonosov Moscow State University",
+      "query": "(\"Lomonosov Moscow State University\" OR \"Московский государственный университет имени М. В. Ломоносова\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "swe-karolinskainstitute",
+      "nameEn": "Karolinska Institutet",
+      "query": "(\"Karolinska Institutet\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "swe-kthroyalinstituteoftechnology",
+      "nameEn": "KTH Royal Institute of Technology",
+      "query": "(\"KTH Royal Institute of Technology\" OR \"Kungliga Tekniska högskolan\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "swe-stockholmuniversity",
+      "nameEn": "Stockholm University",
+      "query": "(\"Stockholm University\" OR \"Stockholms universitet\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "swe-universityofgothenburg",
+      "nameEn": "University of Gothenburg",
+      "query": "(\"University of Gothenburg\" OR \"Göteborgs universitet\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "usa-emoryuniversity",
+      "nameEn": "Emory University",
+      "query": "(\"Emory University\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "usa-mayocliniccollegeofmedicineandscience",
+      "nameEn": "Mayo Clinic College of Medicine and Science",
+      "query": "(\"Mayo Clinic College of Medicine and Science\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "usa-rutgersthestateuniversityofnewjerseynewbrunswick",
+      "nameEn": "Rutgers University–New Brunswick",
+      "query": "(\"Rutgers University–New Brunswick\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "usa-universityoftexasmdandersoncancercenter",
+      "nameEn": "The University of Texas MD Anderson Cancer Center",
+      "query": "(\"The University of Texas MD Anderson Cancer Center\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "usa-universityofcoloradoanschutzmedicalcampus",
+      "nameEn": "University of Colorado Anschutz Medical Campus",
+      "query": "(\"University of Colorado Anschutz Medical Campus\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "usa-villanovauniversity",
+      "nameEn": "Villanova University",
+      "query": "(\"Villanova University\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    },
+    {
+      "id": "usa-wakeforestuniversitywfu",
+      "nameEn": "Wake Forest University",
+      "query": "(\"Wake Forest University\") (intitle:logo OR intitle:seal OR intitle:arms OR intitle:wordmark OR intitle:校徽 OR intitle:logotyp)",
+      "files": []
+    }
+  ]
+}

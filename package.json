@@ -1,6 +1,6 @@
 {
   "name": "flamescion-application-planner",
-  "version": "2.5.1",
+  "version": "2.6.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -16,7 +16,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:preview": "node scripts/smoke-preview.mjs",
-    "test:pets-preview": "node scripts/smoke-pets.mjs",
+    "test:stage-removed": "node scripts/smoke-stage-removed.mjs",
     "test:launcher": "node --test scripts/start-site.test.mjs",
     "test:cloud": "playwright test --config playwright.cloud.config.ts",
     "test:accounts": "playwright test --config playwright.accounts.config.ts",
@@ -28,7 +28,6 @@
   "dependencies": {
     "@netlify/blobs": "^11.1.6",
     "@netlify/functions": "^6.0.3",
-    "@noname0310/mmd-parser": "^0.1.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.186.1"

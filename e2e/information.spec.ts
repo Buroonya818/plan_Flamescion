@@ -12,7 +12,7 @@ test('administrator guide covers advanced features and navigation without changi
   for (const section of ADMIN_GUIDE) await expect(dialog.getByRole('heading', { name: section.title, exact: true })).toBeAttached()
   await expect(dialog).toContainText('默认未完成')
   await expect(dialog).toContainText('分支本身不隔离生产数据库')
-  for (const text of ['校徽特色方案（实验）', '258所', '215所', '1:50m', '省份／州／地区', '中华台北奥运旗', '仅已录取', '全部计划', 'GeoNames', '不进入申请备份']) await expect(dialog).toContainText(text)
+  for (const text of ['校徽特色方案（实验）', '258所', '221所', '1:50m', '省份／州／地区', '中华台北奥运旗', '仅已录取', '全部计划', 'GeoNames', '不进入申请备份', '共享test账号', '合计15个', '不要求捐款', '原管理密码', '只播放一遍', '历史素材署名与权利', '神帝宇']) await expect(dialog).toContainText(text)
   await dialog.getByRole('button', { name: '标签与进度档位配置', exact: true }).click()
   await expect(dialog.getByRole('heading', { name: '标签与进度档位配置', exact: true })).toBeInViewport()
   await page.screenshot({ path: 'test-results/phase14-guide-desktop.png' })
@@ -112,6 +112,8 @@ test('guide and release dialogs fit a narrow phone and allow keyboard closing', 
     await page.getByRole('button', { name, exact: true }).click()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
+    // The loading dialog is replaced when this on-demand manual/history resolves.
+    await expect(dialog.locator('.information-body')).toBeVisible()
     const bounds = await dialog.boundingBox()
     expect(bounds!.x).toBeGreaterThanOrEqual(0)
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320)
