@@ -1,4 +1,4 @@
-import { memo, useEffect, useMemo, useState } from 'react'
+import { memo, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { SORT_OPTIONS, STAGES } from '../data/stages'
 import { filterPrograms, formatUpdatedAt, furthestStage, movePin, optionFor, referenceCny, sortPrograms } from '../lib/domain'
 import type { Program, SchoolInfo, SortMode, StageKey, StatusFilter, Tag } from '../types'
@@ -62,40 +62,80 @@ function liveProgress(program: Program, customization: ReturnType<typeof useCust
 export const ProgramTable = memo(function ProgramTable({ programs: storedPrograms, schools: schoolMetadata, sortMode, filter, onSort, onClearFilter, onEdit, onTag, highlighted, pinnedIds, onPins, readOnly = false, disabled = false, filterResetToken = 0 }: {
   programs: Program[]; schools?: SchoolInfo[]; sortMode: SortMode; filter: StatusFilter | null; onSort: (value: SortMode) => void; onClearFilter: () => void; onEdit: (id: string, stage: StageKey) => void; onTag: (id: string, kind: ProgramTagKind, tagId: string) => Promise<boolean>; highlighted: string | null; pinnedIds: string[]; onPins: (ids: string[]) => void; readOnly?: boolean; disabled?: boolean; filterResetToken?: number
 }) {
-   const locale = useLocale()
-   const programs = useMemo(() => storedPrograms.map(p => ({ ...p, school: schoolDisplay(p.school, schoolMetadata, locale) })), [storedPrograms, schoolMetadata, locale])
-   const collapse = usePanelCollapse('阶段任务规划')
-   const [detailId, setDetailId] = useState<string | null>(null)
-   const detail = programs.find(program => program.id === detailId)
-   const customization = useCustomization()
-    const { hiddenFields } = useDetailVisibility()
-    const hiddenDifficulty = hiddenFields.includes('difficulty'), hiddenPriority = hiddenFields.includes('priority'), hiddenSchool = hiddenFields.includes('school'), hiddenMoney = hiddenFields.includes('money')
-    // Resolve original identities, never translated names or a hidden school catalog.
-    const marks = useMemo(() => new Map(hiddenSchool ? [] : storedPrograms.map(p => [p.id, schoolBranding(p.school, schoolMetadata)])), [hiddenSchool, storedPrograms, schoolMetadata])
-    const mark = (id: string) => { const branding = marks.get(id); return branding ? <UniversityMark key={branding.path} branding={branding} className="task-school-mark" /> : null }
-    const narrow = useNarrowLayout()
-     const [filters, setFilters] = useState(emptyFilters)
-     const [openFilter, setOpenFilter] = useState<FilterKind | null>(null)
-     const [tagEditor, setTagEditor] = useState<{ id: string; kind: ProgramTagKind } | null>(null)
-     const tagTarget = tagEditor && programs.find(p => p.id === tagEditor.id)
-     const config = customization ?? defaultCustomization()
-     const choices = {
-       school: hiddenSchool ? [] : [...new Set(storedPrograms.map(p => p.school))].map(id => ({ id, label: schoolDisplay(id, schoolMetadata, locale) })),
-       priority: hiddenPriority ? [] : config.priority, difficulty: hiddenDifficulty ? [] : config.difficulty,
-     }
-     const hidden = { school: hiddenSchool, priority: hiddenPriority, difficulty: hiddenDifficulty }
-     const active = { school: new Set(choices.school.filter(c => filters.school.includes(c.id)).map(c => c.id)), priority: new Set(choices.priority.filter(c => filters.priority.includes(c.id)).map(c => c.id)), difficulty: new Set(choices.difficulty.filter(c => filters.difficulty.includes(c.id)).map(c => c.id)) }
-     const visibleIds = new Set(storedPrograms.filter(p => (!active.school.size || active.school.has(p.school)) && (!active.priority.size || active.priority.has(p.priority)) && (!active.difficulty.size || active.difficulty.has(p.difficultyCode))).map(p => p.id))
-     const visible = sortPrograms(filterPrograms(programs, filter).filter(p => visibleIds.has(p.id)), sortMode, pinnedIds, customization)
-     const clear = () => { setFilters(emptyFilters()); onClearFilter() }
-     const indicator = (program: Program, kind: ProgramTagKind) => hidden[kind] ? <span className="muted">已隐藏</span> : readOnly ? <Indicator program={program} type={kind} /> :
-       <button type="button" className="program-tag-button" aria-label={tf(kind === 'priority' ? '更换优先度：{0}' : '更换难度：{0}', [program.serial])} disabled={disabled} onClick={() => setTagEditor({ id: program.id, kind })}><Indicator program={program} type={kind} /><Icon name="edit" size={13} /></button>
-      useEffect(() => { if (highlighted) setFilters(emptyFilters()) }, [highlighted, filterResetToken])
-     useEffect(() => { if (highlighted || filterResetToken) collapse.expand() }, [highlighted, filterResetToken])
+  const locale = useLocale()
+  const programs = useMemo(() => storedPrograms.map(p => ({ ...p, school: schoolDisplay(p.school, schoolMetadata, locale) })), [storedPrograms, schoolMetadata, locale])
+  const collapse = usePanelCollapse('阶段任务规划')
+  const [detailId, setDetailId] = useState<string | null>(null)
+  const detail = programs.find(program => program.id === detailId)
+  const customization = useCustomization()
+  const { hiddenFields } = useDetailVisibility()
+  const hiddenDifficulty = hiddenFields.includes('difficulty'), hiddenPriority = hiddenFields.includes('priority'), hiddenSchool = hiddenFields.includes('school'), hiddenMoney = hiddenFields.includes('money')
+  // Resolve original identities, never translated names or a hidden school catalog.
+  const marks = useMemo(() => new Map(hiddenSchool ? [] : storedPrograms.map(p => [p.id, schoolBranding(p.school, schoolMetadata)])), [hiddenSchool, storedPrograms, schoolMetadata])
+  const mark = (id: string) => { const branding = marks.get(id); return branding ? <UniversityMark key={branding.path} branding={branding} className="task-school-mark" /> : null }
+  const narrow = useNarrowLayout()
+  const [filters, setFilters] = useState(emptyFilters)
+  const [openFilter, setOpenFilter] = useState<FilterKind | null>(null)
+  const filterId = useId(), openFilterControl = useRef<HTMLDivElement>(null)
+  const [tagEditor, setTagEditor] = useState<{ id: string; kind: ProgramTagKind } | null>(null)
+  const tagTarget = tagEditor && programs.find(p => p.id === tagEditor.id)
+  const config = customization ?? defaultCustomization()
+  const choices = {
+    school: hiddenSchool ? [] : [...new Set(storedPrograms.map(p => p.school))].map(id => ({ id, label: schoolDisplay(id, schoolMetadata, locale) })),
+    priority: hiddenPriority ? [] : config.priority, difficulty: hiddenDifficulty ? [] : config.difficulty,
+  }
+  const hidden = { school: hiddenSchool, priority: hiddenPriority, difficulty: hiddenDifficulty }
+  const expandedFilter = openFilter && !collapse.collapsed && choices[openFilter].length > 0 ? openFilter : null
+  const active = { school: new Set(choices.school.filter(c => filters.school.includes(c.id)).map(c => c.id)), priority: new Set(choices.priority.filter(c => filters.priority.includes(c.id)).map(c => c.id)), difficulty: new Set(choices.difficulty.filter(c => filters.difficulty.includes(c.id)).map(c => c.id)) }
+  const visibleIds = new Set(storedPrograms.filter(p => (!active.school.size || active.school.has(p.school)) && (!active.priority.size || active.priority.has(p.priority)) && (!active.difficulty.size || active.difficulty.has(p.difficultyCode))).map(p => p.id))
+  const visible = sortPrograms(filterPrograms(programs, filter).filter(p => visibleIds.has(p.id)), sortMode, pinnedIds, customization)
+  const clear = () => { setFilters(emptyFilters()); setOpenFilter(null); onClearFilter() }
+  const indicator = (program: Program, kind: ProgramTagKind) => hidden[kind] ? <span className="muted">已隐藏</span> : readOnly ? <Indicator program={program} type={kind} /> :
+    <button type="button" className="program-tag-button" aria-label={tf(kind === 'priority' ? '更换优先度：{0}' : '更换难度：{0}', [program.serial])} disabled={disabled} onClick={() => setTagEditor({ id: program.id, kind })}><Indicator program={program} type={kind} /></button>
+  useEffect(() => {
+    if (!expandedFilter) {
+      if (openFilter) setOpenFilter(null)
+      return
+    }
+    const dismiss = (event: PointerEvent) => {
+      if (!openFilterControl.current?.contains(event.target as Node)) setOpenFilter(null)
+    }
+    document.addEventListener('pointerdown', dismiss)
+    return () => document.removeEventListener('pointerdown', dismiss)
+  }, [expandedFilter, openFilter])
+  useEffect(() => { if (highlighted) { setFilters(emptyFilters()); setOpenFilter(null) } }, [highlighted, filterResetToken])
+  useEffect(() => { if (highlighted || filterResetToken) collapse.expand() }, [highlighted, filterResetToken])
   return <Localized><section className="panel table-panel" id="programs" aria-labelledby="programs-heading">
     <div className="section-heading"><div><span className="eyebrow">每一步，都离目标更近</span><h2 id="programs-heading"><Icon name="list" />阶段任务规划 <span className="count-pill">{visible.length} / {programs.length}</span></h2></div>{collapse.toggle}</div>
     <CollapseBody {...collapse}>
-      <div className="program-controls"><div className="program-filters">{(['school', 'priority', 'difficulty'] as const).map(kind => <div className="program-filter-control" key={kind}><span>{FILTER_LABELS[kind]}</span><button type="button" className="button program-filter-button" aria-label={FILTER_NAMES[kind]} aria-haspopup="dialog" disabled={hidden[kind] || !choices[kind].length} onClick={() => setOpenFilter(kind)}><span>{hidden[kind] ? '已隐藏' : active[kind].size ? tf('已选 {0} 项', [active[kind].size]) : kind === 'school' ? '全部大学' : '全部'}</span><Icon name="down" size={14} /></button></div>)}</div>
+      <div className="program-controls">
+        {(['school', 'priority', 'difficulty'] as const).map(kind => {
+          const expanded = expandedFilter === kind, id = `${filterId}-${kind}`, selected = active[kind]
+          return <div className="program-filter-control" key={kind} ref={expanded ? openFilterControl : undefined}
+            onBlur={event => { if (expanded && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpenFilter(null) }}
+            onKeyDown={event => {
+              if (!expanded || event.key !== 'Escape') return
+              event.preventDefault()
+              event.stopPropagation()
+              event.currentTarget.querySelector<HTMLButtonElement>('.program-filter-button')?.focus()
+              setOpenFilter(null)
+            }}>
+            <span>{FILTER_LABELS[kind]}</span>
+            <button type="button" className="button program-filter-button" aria-label={FILTER_NAMES[kind]} aria-describedby={`${id}-summary`} aria-expanded={expanded} aria-controls={expanded ? id : undefined} disabled={!choices[kind].length} onClick={() => setOpenFilter(expanded ? null : kind)}>
+              <span id={`${id}-summary`}>{hidden[kind] ? '已隐藏' : selected.size ? tf('已选 {0} 项', [selected.size]) : kind === 'school' ? '全部大学' : '全部'}</span><Icon name="down" size={14} />
+            </button>
+            {expanded && <div className="program-filter-dropdown" role="group" aria-label={FILTER_LABELS[kind]} id={id}>
+              <p className="field-hint">可选择一项或多项；未选择时显示全部。</p>
+              <div className="program-filter-options">{choices[kind].map(choice => <label key={choice.id}>
+                <input type="checkbox" checked={selected.has(choice.id)} onChange={event => {
+                  const checked = event.target.checked
+                  setFilters(previous => ({ ...previous, [kind]: checked ? [...previous[kind], choice.id] : previous[kind].filter(value => value !== choice.id) }))
+                }} /><span data-verbatim>{choice.label}</span>
+              </label>)}</div>
+              <button type="button" className="text-button program-filter-reset" onClick={() => setFilters(previous => ({ ...previous, [kind]: [] }))}>重置此筛选</button>
+            </div>}
+          </div>
+        })}
         <label className="sort-label">查看顺序<select aria-label="查看顺序" value={sortMode} onChange={event => onSort(event.target.value as SortMode)}>{SORT_OPTIONS.filter(option => !(hiddenDifficulty && option.value === 'difficulty' || hiddenPriority && ['priority', 'custom'].includes(option.value))).map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
       </div>
     <div className="table-description"><span><Icon name="edit" size={14} />{readOnly ? '只读模式 · 点击进度查看完整信息' : '点击任意进度，安排你的下一步'}</span><span>{narrow ? '点击专业查看七个环节与完整信息' : '序号和专业固定 · 表格可横向滚动'}</span></div>
@@ -138,16 +178,6 @@ export const ProgramTable = memo(function ProgramTable({ programs: storedProgram
     </div>}
     <div className="table-footnote">难度与优先度沿用 Excel 配色；两者是选校指标，不代表申请进度。{sortMode === 'progress' && ' 当前按最远阶段排序；先比较该阶段档位，再向前比较，同值按序号。已放弃置底，拒信在其后。'}</div>
     </CollapseBody>
-    {openFilter && !hidden[openFilter] && <Modal title={FILTER_NAMES[openFilter]} onClose={() => setOpenFilter(null)}>
-      <p className="field-hint">可选择一项或多项；未选择时显示全部。</p>
-      <div className="program-filter-options" role="group" aria-label={tr(FILTER_LABELS[openFilter])}>
-        {choices[openFilter].map(choice => <label key={choice.id}><input type="checkbox" checked={active[openFilter].has(choice.id)} onChange={event => {
-          const checked = event.target.checked
-          setFilters(previous => ({ ...previous, [openFilter]: checked ? [...previous[openFilter], choice.id] : previous[openFilter].filter(id => id !== choice.id) }))
-        }} /><span data-verbatim>{choice.label}</span></label>)}
-      </div>
-      <div className="modal-footer"><button type="button" className="button" onClick={() => setFilters(previous => ({ ...previous, [openFilter]: [] }))}>重置此筛选</button><button type="button" className="button primary" onClick={() => setOpenFilter(null)}>完成筛选</button></div>
-    </Modal>}
     {tagEditor && tagTarget && !readOnly && !hidden[tagEditor.kind] && <ProgramTagEditor key={`${tagEditor.id}-${tagEditor.kind}`} program={tagTarget} kind={tagEditor.kind} tags={config[tagEditor.kind]} disabled={disabled} onClose={() => setTagEditor(null)} onSave={tagId => onTag(tagEditor.id, tagEditor.kind, tagId)} />}
     {detail && <Modal title="专业详情" onClose={() => setDetailId(null)}>
       <div className="detail-body program-detail-body"><div className="detail-school"><span className="mini-serial">{String(detail.serial).padStart(2, '0')}</span><div data-verbatim><h3>{detail.school}</h3><span className="muted">{detail.schoolCode}</span></div></div><h3 data-verbatim>{detail.nameZh}</h3><p data-verbatim className="english-detail">{detail.nameEn}</p><p className="latest-update">专业最新修改：{formatUpdatedAt(detail.updatedAt, currentLocale())}</p><div className="detail-indicators"><span>难度 {hiddenDifficulty ? tr('已隐藏') : <Indicator program={detail} type="difficulty" />}</span><span>优先度 {hiddenPriority ? tr('已隐藏') : <Indicator program={detail} type="priority" />}</span></div><p className="live-progress">{tf('当前实时进度：{0}', [liveProgress(detail, customization)])}</p>

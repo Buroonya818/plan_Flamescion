@@ -13,10 +13,13 @@ import { NEWS240_GUIDE } from './release240Guide'
 import { ADMIN_WAITING250_GUIDE, MOBILE250_GUIDE, NEWS250_GUIDE } from './release250Guide'
 import { DIFFICULTY251_GUIDE, FINAL251_GUIDE, WAITING_SORT251_GUIDE } from './release251Guide'
 import { RELEASE_260 } from './release260'
-import { ADMISSION261_GUIDE, EXPENSE261_GUIDE, FILTER261_GUIDE, INTERVIEW261_GUIDE, LANGUAGE261_GUIDE, MAP261_GUIDE, NEWS261_GUIDE, RECOMMENDATION261_GUIDE, TAG261_GUIDE, WAITING261_GUIDE } from './release261Guide'
+import { RELEASE_261 } from './release261'
+import { ADMISSION261_GUIDE, LANGUAGE261_GUIDE, MAP261_GUIDE, NEWS261_GUIDE, RECOMMENDATION261_GUIDE, TAG261_GUIDE, WAITING261_GUIDE } from './release261Guide'
+import { DASHBOARD262_GUIDE, EXPENSE262_GUIDE, FILTER262_GUIDE, INTERVIEW262_GUIDE } from './release262Guide'
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   CURRENT_RELEASE,
+  RELEASE_261,
   RELEASE_260,
   { version: '2.5.1', date: '2026-11-04', status: 'accepted', title: '彩票难度、等待排列与最终大卡明文', changes: [
     '新增“A0 彩票”难度与深午夜蓝配色，兼容旧存档并保留自定义标签和颜色。',
@@ -267,7 +270,7 @@ export const ADMIN_GUIDE = [
     '报名和押金分别记录计划／实际金额及币种。已缴费或已缴纳须填写实际金额；非人民币汇率由管理员手动填写，不获取在线汇率。',
     '网申“填表完成”替代旧“计划递交”，不等于已经递交。旧记录与自定义配色兼容，保留日期、备注及原修改时间；只有真实编辑并保存才写入业务存档。',
     EXPENSE_GUIDE,
-    EXPENSE261_GUIDE,
+    EXPENSE262_GUIDE,
     RECOMMENDATION_BOARD_GUIDE,
     RECOMMENDATION261_GUIDE,
     VISUAL_RECOMMENDATION_GUIDE,
@@ -297,13 +300,14 @@ export const ADMIN_GUIDE = [
     NEWS261_GUIDE,
   ] },
   { id: 'calendar', title: '总览、日历与筛选', paragraphs: [
+    DASHBOARD262_GUIDE,
     '日历仅有待办的日期显示紧张度：逾期／今天红色，随距今时间渐变，14天及以后绿色；颜色不改变任务或计数。',
     '普通待办按计划日期显示；点击日期后可定位任务。计划日期不等于实际录取日期。',
-    INTERVIEW261_GUIDE,
+    INTERVIEW262_GUIDE,
     '点击汇总状态筛选表格，清除筛选可恢复全部；筛选和排序不改变全量统计。',
   ] },
   { id: 'sorting', title: '排序与自定义置顶', paragraphs: [
-    FILTER261_GUIDE,
+    FILTER262_GUIDE,
     TAG261_GUIDE,
     '大学、优先度、难度、查看顺序的标签统一在控件上方，尺寸一致；查看顺序用淡紫色区分。难度D兼容为D1稳妥，并新增D2稳妥偏保、D3保底，不改原序号或自定义颜色。',
     MOBILE250_GUIDE,

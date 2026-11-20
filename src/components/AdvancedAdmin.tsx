@@ -18,6 +18,7 @@ import { reconcileFinalDecision } from '../lib/finalDecision'
 import { useAccount } from './AccountGateway'
 import { accountUsage, CAPACITY_ERROR, CAPACITY_HELP, DIRECT_LIMITS, exceedsAccountCapacity } from '../lib/accountCapacity'
 import { isPrimaryAdmission } from '../lib/admission'
+import { RECOMMENDATION_CURRENCY_TAB } from '../data/release262Guide'
 
 export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { data: AppData; onSave: (data: AppData, businessChange?: boolean) => Promise<boolean>; onClose: () => void; disabled?: boolean }) {
   const [draft, setDraft] = useState(() => extended(data))
@@ -110,7 +111,7 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
     {plan === 'limited' && <div className="capacity-help"><p>{CAPACITY_HELP}</p><p>{tr('院校')} {usage.schools} / 5 · {tr('专业')} {usage.programs} / 15</p></div>}
     {disabled && <p className="cloud-warning">授权已到期，草稿保留为只读，请复制需要的内容后重新获取授权。</p>}
     <fieldset className="editor-fieldset" disabled={saving || disabled}>
-      <div className="advanced-tabs">{([['programs', '院校 / 专业'], ['tags', '难度 / 优先度标签'], ['levels', '进度档位与颜色'], ['materials', '材料多选项'], ['recommendation', '网推多选项']] as const).map(([key, label]) => <button type="button" className={`button ${tab === key ? 'primary' : ''}`} key={key} onClick={() => setTab(key)}>{label}</button>)}</div>
+      <div className="advanced-tabs">{([['programs', '院校 / 专业'], ['tags', '难度 / 优先度标签'], ['levels', '进度档位与颜色'], ['materials', '材料多选项'], ['recommendation', RECOMMENDATION_CURRENCY_TAB]] as const).map(([key, label]) => <button type="button" className={`button ${tab === key ? 'primary' : ''}`} key={key} onClick={() => setTab(key)}>{label}</button>)}</div>
       <div className="advanced-body">
         {tab === 'recommendation' && <>
           <section className="expense-settlement-settings">

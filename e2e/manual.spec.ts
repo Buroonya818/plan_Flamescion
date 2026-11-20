@@ -47,6 +47,11 @@ test('five-language manual fits 320px, navigates to terms, traps focus and never
     await page.getByLabel('Language / 语言').selectOption(locale)
     await page.getByRole('button', { name: label, exact: true }).click()
     const dialog = page.getByRole('dialog', { name: label, exact: true })
+    if (locale === 'en') {
+      await expect(dialog.locator('#manual-programs')).toContainText('each have a drop-down')
+      await expect(dialog.locator('#manual-overview')).toContainText('The waiting cards show days')
+      await expect(dialog.locator('#manual-money')).toContainText('Recommendation options and currency settings')
+    }
     await dialog.getByRole('button', { name: terms, exact: true }).click()
     await expect(dialog.getByRole('heading', { name: terms, exact: true })).toBeInViewport()
     for (const platform of ['OpenAI', 'DeepSeek', 'OpenCode', 'Netlify']) await expect(dialog).toContainText(platform)

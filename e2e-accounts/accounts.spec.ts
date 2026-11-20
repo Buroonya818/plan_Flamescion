@@ -182,7 +182,7 @@ test('news submissions stay private until platform review; language-filtered pub
   await page.reload(); await admin(page); await expect(button.locator('.news-dot')).toHaveCount(0)
 })
 
-test('sailing origins stay separate across signed-in accounts and a read-only share in the same browser', { tag: '@release' }, async ({ page }) => {
+test('sailing origins stay separate across signed-in accounts and a read-only share in the same browser', async ({ page }) => {
   await setup(page)
   const key = 'flamescion.sailing.origin.v1'
   await page.evaluate(key => localStorage.setItem(key, JSON.stringify({ version: 1, cityId: '1668341' })), key)
@@ -235,7 +235,10 @@ test('waiting refresh reads the newest validated cloud snapshot without writing 
   await page.clock.setFixedTime(new Date('2026-11-20T12:00:00'))
   const before = await (await page.request.get('/api/cloud?action=data')).json()
   const data = structuredClone(before.data)
-  data.programs[0].stages.admission = { ...data.programs[0].stages.admission, status: '等待中', admissionEvents: [{ id: 'apartment-free-appointment', kind: '面试', date: '2099-11-27', time: '11:47' }] }
+  const program = data.programs[0]
+  program.waiting = { source: 'application' }
+  program.stages.application.date = '2026-11-10'
+  program.stages.admission = { ...program.stages.admission, status: '等待中', admissionEvents: [{ id: 'interview-appointment', kind: '面试', date: '2099-11-27', time: '11:47' }] }
   data.expenseSettlement = { currency: 'GBP', cnyPerUnit: 9.11 }
   const put = (next: unknown) => page.request.put('/api/cloud?action=save', { headers: { origin: new URL(baseURL!).origin }, data: { revision: before.revision, data: next } })
   const invalid = structuredClone(data); invalid.programs[0].stages.admission.admissionEvents[0].time = '25:00'
@@ -244,9 +247,14 @@ test('waiting refresh reads the newest validated cloud snapshot without writing 
   const accepted = await put(data); expect(accepted.status()).toBe(200)
   const stored = await accepted.json(), writes: string[] = []
   page.on('request', request => { if (!['GET', 'HEAD'].includes(request.method())) writes.push(request.method()) })
-  await expect(page.locator('.waiting-card.is-interview')).toHaveCount(0)
+  const waiting = page.locator('.waiting-panel'), card = page.getByTestId(`waiting-${program.id}`)
+  const interview = page.locator('.calendar-interview-banner')
+  await expect(card).toHaveCount(0)
+  await expect(interview).toHaveCount(0)
   await page.getByRole('button', { name: '刷新状态', exact: true }).click()
-  await expect(page.locator('.waiting-card.is-interview')).toContainText('11:47')
+  await expect(card.locator('.waiting-label')).toHaveText('已等待 10 天')
+  await expect(waiting).not.toContainText('11:47')
+  await expect(interview).toContainText('11:47')
   await expect(page.locator('.expense-currency')).toContainText('GBP')
   expect(writes).toEqual([])
   expect(await (await page.request.get('/api/cloud?action=data')).json()).toMatchObject({ ...stored, authenticated: true })
@@ -254,7 +262,8 @@ test('waiting refresh reads the newest validated cloud snapshot without writing 
   await page.route(cloudData, route => route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"isolated test outage"}' }))
   await page.getByRole('button', { name: '刷新状态', exact: true }).click()
   await expect(page.getByText('刷新状态失败，请稍后重试。', { exact: true })).toBeVisible()
-  await expect(page.locator('.waiting-card.is-interview')).toContainText('11:47')
+  await expect(card.locator('.waiting-label')).toHaveText('已等待 10 天')
+  await expect(interview).toContainText('11:47')
   expect(writes).toEqual([])
   await page.unroute(cloudData)
   const share = await (await page.request.get('/api/cloud?action=share-data&publicUser=Kiana&conceal=true')).json()
@@ -263,7 +272,7 @@ test('waiting refresh reads the newest validated cloud snapshot without writing 
   expect(share.data.programs[0].stages.admission).not.toHaveProperty('admissionEvents')
 })
 
-test('public news reader submission controls and retained drafts fit 320px in five languages', { tag: '@release' }, async ({ page }) => {
+test('public news reader submission controls and retained drafts fit 320px in five languages', async ({ page }) => {
   await setup(page); await login(page); await admin(page)
   const before = await (await page.request.get('/api/cloud?action=data')).json(), submissions: string[] = []
   page.on('request', request => { if (request.url().includes('action=user-news-submit') && request.method() !== 'GET') submissions.push(request.url()) })

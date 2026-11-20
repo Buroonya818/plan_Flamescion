@@ -8,7 +8,8 @@ import { CREST_PRIVACY_GUIDE, NEWS231_GUIDE, VISUAL_RECOMMENDATION_GUIDE } from 
 import { NEWS240_GUIDE } from './release240Guide'
 import { MOBILE250_GUIDE, NEWS250_GUIDE, WAITING250_GUIDE } from './release250Guide'
 import { DIFFICULTY251_GUIDE, FINAL251_GUIDE, WAITING_SORT251_GUIDE } from './release251Guide'
-import { ADMISSION261_GUIDE, EXPENSE261_GUIDE, FILTER261_GUIDE, INTERVIEW261_GUIDE, LANGUAGE261_GUIDE, MAP261_GUIDE, NEWS261_GUIDE, RECOMMENDATION261_GUIDE, TAG261_GUIDE, WAITING261_GUIDE } from './release261Guide'
+import { ADMISSION261_GUIDE, LANGUAGE261_GUIDE, MAP261_GUIDE, NEWS261_GUIDE, RECOMMENDATION261_GUIDE, TAG261_GUIDE, WAITING261_GUIDE } from './release261Guide'
+import { DASHBOARD262_GUIDE, EXPENSE262_GUIDE, FILTER262_GUIDE, INTERVIEW262_GUIDE } from './release262Guide'
 /** Public, static help only: no account records, credentials or private source attachments. */
 export const USER_MANUAL = [
   { id: 'start', title: '开始使用与语言', paragraphs: [
@@ -27,7 +28,7 @@ export const USER_MANUAL = [
     '院校与专业可分别隐藏，等待卡片、阶段表、日历和详情保持一致；受限时相关简称、英文名和官网链接也会隐藏。可见的长名称持续向左滚动，悬停或键盘聚焦可暂停，减少动态时可手动横滚。',
     RECOMMENDER_GUIDE,
     '可按序号、优先度、难度、申请进度或已有自定义置顶顺序查看；被隐藏指标的相关排序暂不可用。进度排序优先最远阶段，同阶段比较档位；放弃和拒信仅在该排序置底。难度和优先度不是完成进度。',
-    FILTER261_GUIDE,
+    FILTER262_GUIDE,
     TAG261_GUIDE,
     MOBILE250_GUIDE,
     '网申“填表完成”替代旧“计划递交”，不等于已经递交。旧记录与自定义配色兼容，保留日期、备注及原修改时间；只有真实编辑并保存才写入业务存档。',
@@ -49,7 +50,8 @@ export const USER_MANUAL = [
     '总览与阶段汇总统计全部专业；点击汇总状态可筛选列表，清除筛选可恢复全部。筛选和只读排序不改存档，也不改变全量统计。',
     '普通待办按计划日期显示；点击日期后可定位任务。计划日期不等于实际录取日期。',
     ADMISSION261_GUIDE,
-    INTERVIEW261_GUIDE,
+    DASHBOARD262_GUIDE,
+    INTERVIEW262_GUIDE,
     WAITING250_GUIDE,
     WAITING_SORT251_GUIDE,
     WAITING261_GUIDE,
@@ -65,7 +67,7 @@ export const USER_MANUAL = [
     CURRENCY_GUIDE,
     '宿舍、机票、存款、体检、Uncon/Firm和签证是6项全局任务，不按专业重复计算。详细模式可查看当前状态，需要更新内容时请联系存档所有者。',
     EXPENSE_GUIDE,
-    EXPENSE261_GUIDE,
+    EXPENSE262_GUIDE,
     RECOMMENDATION_BOARD_GUIDE,
     RECOMMENDATION261_GUIDE,
     VISUAL_RECOMMENDATION_GUIDE,

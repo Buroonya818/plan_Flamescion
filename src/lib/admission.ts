@@ -1,6 +1,6 @@
 import { STAGES } from '../data/stages'
 import type { AdmissionEvent, Customization, Program, Progress } from '../types'
-import { isDate, localDate } from './dates'
+import { isDate } from './dates'
 
 export const PRIMARY_ADMISSION = ['等待中', 'WL', 'Offer', '拒信'] as const
 export const isPrimaryAdmission = (value: unknown) => PRIMARY_ADMISSION.some(status => status === value)
@@ -37,7 +37,4 @@ export function activeInterviews(program: Program): AdmissionEvent[] {
 }
 export function compareInterview(a: AdmissionEvent, b: AdmissionEvent) {
   return Number(!a.date) - Number(!b.date) || a.date.localeCompare(b.date) || (a.time ?? '24:00').localeCompare(b.time ?? '24:00')
-}
-export function nextInterview(program: Program, today = localDate()) {
-  return activeInterviews(program).filter(event => !event.date || event.date >= today).sort(compareInterview)[0]
 }

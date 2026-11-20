@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createInitialData, loadData, parseBackup, statusCounts, tasksFor, updateProgress } from './domain'
-import { nextInterview } from './admission'
+import { compareInterview } from './admission'
 import { extended } from './customization'
 import { parseSnapshot } from './cloud'
 import { restrictedDetail } from './detailAccess'
@@ -11,9 +11,11 @@ import { allRecommendationsSubmitted } from './recommendations'
 import { serverStamped } from '../../server/handler'
 import { CURRENCIES } from '../data/stages'
 import { APP_VERSION, CURRENT_RELEASE } from '../data/currentRelease'
-import { ADMIN_GUIDE } from '../data/information'
+import { ADMIN_GUIDE, RELEASE_NOTES } from '../data/information'
+import { RELEASE_261 } from '../data/release261'
 import { USER_MANUAL } from '../data/userManual'
 import * as guide from '../data/release261Guide'
+import { DASHBOARD262_GUIDE, EXPENSE262_GUIDE, FILTER262_GUIDE, INTERVIEW262_GUIDE, RECOMMENDATION_CURRENCY_TAB } from '../data/release262Guide'
 import { messages } from '../locales/messages'
 
 const interview = { id: 'interview-1', kind: '面试', date: '2026-12-12', time: '14:55' }
@@ -38,24 +40,20 @@ describe('2.6.1 admission, configuration and local preferences', () => {
     expect(statusCounts(load.data.programs, 'admission', load.data.customization).get('等待中')).toBe(2)
   })
 
-  it('retains multiple independent follow-ups and suppresses interview urgency after the date, an outcome, or abandonment', () => {
+  it('retains independent follow-ups and exposes only dated, active interviews to the calendar', () => {
     const data = createInitialData(), program = data.programs[0]
     const undated = { id: 'interview-tbc', kind: '面试', date: '' }
     const later = { ...interview, id: 'interview-2', date: '2026-12-14', time: '09:00' }
     const saved = updateProgress(data, program.id, 'admission', { ...program.stages.admission, status: 'WL', admissionEvents: [undated, material, later, interview] })
-    expect(nextInterview(saved.programs[0], '2026-12-12')).toEqual(interview)
-    expect(nextInterview(saved.programs[0], '2026-12-13')).toEqual(later)
-    expect(nextInterview(saved.programs[0], '2026-12-15')).toEqual(undated)
-    expect(tasksFor(saved.programs).map(task => task.interview)).toEqual([later, interview])
+    expect(saved.programs[0].stages.admission.admissionEvents).toEqual([undated, material, later, interview])
+    expect(tasksFor(saved.programs).map(task => task.interview!).sort(compareInterview)).toEqual([interview, later])
     for (const status of ['Offer', '拒信']) {
       const ended = updateProgress(saved, program.id, 'admission', { ...saved.programs[0].stages.admission, status })
       expect(ended.programs[0].stages.admission.admissionEvents).toHaveLength(4)
       expect(tasksFor(ended.programs)).toEqual([])
-      expect(nextInterview(ended.programs[0], '2026-12-10')).toBeUndefined()
     }
     const abandoned = updateProgress(saved, program.id, 'decision', { ...program.stages.decision, status: '已放弃' })
     expect(tasksFor(abandoned.programs)).toEqual([])
-    expect(nextInterview(abandoned.programs[0], '2026-12-10')).toBeUndefined()
   })
 
   it('rejects forged follow-up fields, duplicates, calendar/time errors and inappropriate visibility', () => {
@@ -126,13 +124,19 @@ describe('2.6.1 admission, configuration and local preferences', () => {
     expect(allRecommendationsSubmitted(programs)).toBe(false)
   })
 
-  it('ships 2.6.1 and both localized manuals', () => {
-    expect(CURRENT_RELEASE.version).toBe(APP_VERSION)
-    for (const text of Object.values(guide)) {
+  it('ships the current workflow in both localized manuals and preserves translated 2.6.1 history', () => {
+    expect(CURRENT_RELEASE.version).toBe('2.6.2')
+    expect(APP_VERSION).toBe(CURRENT_RELEASE.version)
+    expect(RELEASE_NOTES.slice(0, 2)).toEqual([CURRENT_RELEASE, RELEASE_261])
+    for (const text of [...Object.values(guide), DASHBOARD262_GUIDE, EXPENSE262_GUIDE, FILTER262_GUIDE, INTERVIEW262_GUIDE]) {
       for (const manual of [USER_MANUAL, ADMIN_GUIDE]) expect(manual.flatMap(section => section.paragraphs)).toContain(text)
       expect(messages[text]).toHaveLength(3)
       expect(messages[text].every(value => value && value !== text)).toBe(true)
     }
-    for (const text of [CURRENT_RELEASE.title, ...CURRENT_RELEASE.changes]) expect(messages[text]).toHaveLength(3)
+    expect(EXPENSE262_GUIDE).toContain(RECOMMENDATION_CURRENCY_TAB)
+    for (const text of [RECOMMENDATION_CURRENCY_TAB, ...[CURRENT_RELEASE, RELEASE_261].flatMap(release => [release.title, ...release.changes])]) {
+      expect(messages[text]).toHaveLength(3)
+      expect(messages[text].every(value => value && value !== text)).toBe(true)
+    }
   })
 })

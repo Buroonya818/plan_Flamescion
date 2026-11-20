@@ -68,7 +68,7 @@ async function login(page, username) {
 }
 async function recommendationSettings(page) {
   await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
-  await page.getByRole('dialog').getByRole('button', { name: '网推多选项', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '网推多选项与交易货币设置', exact: true }).click()
 }
 try {
   await start()
@@ -134,7 +134,7 @@ try {
   await page.getByRole('dialog').getByLabel('院校名称', { exact: true }).fill('isolated persistent school')
   await page.getByRole('dialog').getByLabel('院校简称', { exact: true }).fill('PERSIST')
   await page.getByRole('dialog').getByRole('button', { name: '保留院校到草稿', exact: true }).click()
-  await page.getByRole('dialog').getByRole('button', { name: '网推多选项', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '网推多选项与交易货币设置', exact: true }).click()
   await page.getByRole('dialog').getByLabel('选项名称 1', { exact: true }).fill('isolated persistent option')
   await page.getByRole('dialog').getByRole('button', { name: '材料多选项', exact: true }).click()
   await page.getByRole('dialog').getByLabel('选项名称 1', { exact: true }).fill('isolated persistent material')

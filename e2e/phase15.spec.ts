@@ -18,7 +18,7 @@ async function recommendations(page: Page) {
   await expect(page.getByRole('button', { name: '编辑网推选项', exact: true })).toHaveCount(0)
   await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
   const dialog = page.getByRole('dialog')
-  await dialog.getByRole('button', { name: '网推多选项', exact: true }).click()
+  await dialog.getByRole('button', { name: '网推多选项与交易货币设置', exact: true }).click()
   await expect(dialog.getByRole('button', { name: '保存选项', exact: true })).toHaveCount(0)
   return dialog
 }
@@ -91,7 +91,7 @@ test('recommendation options can be renamed, added, removed and canceled without
   await dialog.getByRole('button', { name: '删除选项 3', exact: true }).click()
   await dialog.getByRole('button', { name: '难度 / 优先度标签', exact: true }).click()
   await dialog.getByLabel('priority标签名称 1', { exact: true }).fill('联合草稿标签')
-  await dialog.getByRole('button', { name: '网推多选项', exact: true }).click()
+  await dialog.getByRole('button', { name: '网推多选项与交易货币设置', exact: true }).click()
   await expect(dialog.getByLabel('选项名称 1', { exact: true })).toHaveValue('导师推荐')
   await dialog.getByRole('button', { name: '保存配置', exact: true }).click()
   await expect(dialog).toHaveCount(0)
@@ -120,7 +120,13 @@ test('new waiting and recommendation dialogs localize in five languages and fit 
   await recommendations(page)
   await page.keyboard.press('Escape')
   await page.setViewportSize({ width: 320, height: 950 })
-  for (const [locale, waiting, recommendationTab] of [['zh-CN', '新建等待记录表', '网推多选项'], ['zh-TW', '新建等待記錄表', '網推多選項'], ['en', 'New waiting record', 'Recommendation items'], ['ja', '待機記録を新規作成', '推薦の複数選択項目'], ['de', 'Neuen Warteeintrag anlegen', 'Empfehlungselemente']]) {
+  for (const [locale, waiting, recommendationTab] of [
+    ['zh-CN', '新建等待记录表', '网推多选项与交易货币设置'],
+    ['zh-TW', '新建等待記錄表', '網推多選項與交易貨幣設置'],
+    ['en', 'New waiting record', 'Recommendation options and currency settings'],
+    ['ja', '待機記録を新規作成', '推薦状の選択肢と取引通貨設定'],
+    ['de', 'Neuen Warteeintrag anlegen', 'Empfehlungsoptionen und Währungseinstellungen'],
+  ]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
     await page.locator('.waiting-entry-button').click()
     await page.getByRole('button', { name: waiting, exact: true }).click()
@@ -138,6 +144,7 @@ test('new waiting and recommendation dialogs localize in five languages and fit 
     await page.getByRole('dialog').getByRole('button', { name: recommendationTab, exact: true }).click()
     if (locale === 'en' || locale === 'de') expect(await page.getByRole('dialog').innerText()).not.toMatch(/[\u3400-\u9fff]/)
     expect(await page.getByRole('dialog').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
+    expect(await page.getByRole('dialog').locator('.advanced-body').evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
     if (locale === 'de') await page.getByRole('dialog').screenshot({ path: 'test-results/phase156-advanced-recommendations-de.png' })
     await page.keyboard.press('Escape')
   }

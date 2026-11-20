@@ -2,7 +2,12 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-## 2.6.1 发布与精简验证
+## 2.6.2 发布流程
+
+- 通过 `npm run test:release` 后直接正常推送 `main`，由既有 Git 集成构建完整应用，随后确认 Netlify 生产部署对应本次提交，运行 `node scripts/verify-live.mjs --match-dist` 匿名只读核验。不上 `test`，不改站点、计费、账号或存档；不在生产测试业务写入。
+- 本版只调整前端交互与说明；不需要新环境变量、权限变更或迁移。应用和验收结果见 [验收记录](ACCEPTANCE.md)。
+
+## 2.6.1 发布与精简验证（历史）
 
 - 应用 `9010783` 已直接正常推送 `main`，原站部署 `6affc9658a1258ed3619c08d` production/ready，`2026-11-20T04:15:53.427Z` 发布。公网只读核验已通过，详见[验收记录](ACCEPTANCE.md)。
 - `npm run test:release` 验证最终构建、快速单测、Function 包和关键浏览器流程；与本轮无关的长验证按需执行。通过后正常推送 `main`，由现有 Netlify Git 集成生产部署。不新增环境变量、服务或计费，不批量迁移存档。

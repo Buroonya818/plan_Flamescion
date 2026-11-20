@@ -52,7 +52,7 @@ export function ProgressEditor({ program, stage, onClose, onSave, readOnly = fal
           <button className="text-button unset-button" type="button" aria-pressed={draft.status === null} onClick={() => setDraft({ ...draft, status: null })}>{draft.status === null ? '当前：未设置' : '暂不设置状态'}</button>
           {stage === 'ps' && draft.status === '材料欠缺' && <fieldset className="missing-fields"><legend>材料缺少</legend>
             {items.map(item => <label key={item} data-verbatim={!defaults.includes(item)}><input type="checkbox" checked={draft.missing.includes(item)} onChange={event => setDraft({ ...draft, missing: event.target.checked ? [...draft.missing, item] : draft.missing.filter(value => value !== item) })} />{item}</label>)}
-            {!readOnly && <p className="field-hint">{stage === 'ps' ? '可在“管理院校、标签与档位 → 材料多选项”中新增、改名或删除选项。' : '可在“管理院校、标签与档位 → 网推多选项”中新增、改名或删除选项。'}</p>}
+            {!readOnly && <p className="field-hint">可在“管理院校、标签与档位 → 材料多选项”中新增、改名或删除选项。</p>}
           </fieldset>}
           <p className="field-hint picker-hint">只修改当前专业的此环节，不会自动填写其他进度。</p>
         </div>

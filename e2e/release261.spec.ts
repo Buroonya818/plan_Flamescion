@@ -12,7 +12,7 @@ async function start(page: Page, data: AppData) {
   await visitAdmin(page)
 }
 
-test('first visit uses browser language, English fallback, and a saved override survives reload', { tag: '@release' }, async ({ browser, baseURL }) => {
+test('first visit uses browser language, English fallback, and a saved override survives reload', async ({ browser, baseURL }) => {
   for (const [system, actual] of [['ja-JP', 'ja'], ['zh-HK', 'zh-TW'], ['fr-FR', 'en']]) {
     const context = await browser.newContext({ baseURL, locale: system, storageState: { cookies: [], origins: [] }, viewport: { width: 320, height: 800 } })
     try {
@@ -32,19 +32,21 @@ test('first visit uses browser language, English fallback, and a saved override 
   }
 })
 
-test('interview follow-ups keep the main status, light up the calendar and waiting cards without losing the crest, and refresh without saving', { tag: '@release' }, async ({ page }) => {
+test('interviews stay on the calendar, waiting cards keep counting days, and refresh does not save', { tag: '@release' }, async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-11-20T12:00:00'))
   const data = extended(createInitialData())
   data.programs = data.programs.slice(0, 2)
   const [a, b] = data.programs
-  a.waiting = { source: 'application', color: 'sky' }
+  a.waiting = { source: 'application', color: 'university' }
   a.stages.application.date = '2026-11-10'
   a.stages.admission.status = '等待中'
   b.stages.admission = { ...b.stages.admission, status: 'WL', admissionEvents: [{ id: 'untracked-interview', kind: '面试', date: '2026-12-03' }] }
   await start(page, data)
   const card = page.getByTestId(`waiting-${a.id}`), calendar = page.locator('.calendar-panel')
+  const waiting = page.getByRole('region', { name: '美好即将抵达......', exact: true })
   await expect(card).toContainText('已等待 10 天')
-  await expect(page.getByTestId(`interview-${b.id}`)).toContainText('时间待定')
+  await expect(waiting.locator('.waiting-card')).toHaveCount(1)
+  await expect(calendar.locator('.calendar-interview-banner')).toContainText('时间待定')
   await openStage(page, a.id, /^录取状态/)
   const editor = page.getByRole('dialog', { name: '事件 · 录取状态' })
   await expect(editor.locator('.status-option')).toHaveCount(4)
@@ -60,19 +62,21 @@ test('interview follow-ups keep the main status, light up the calendar and waiti
   await expect(editor).toHaveCount(0)
   const saved = await load(page)
   expect(saved.programs[0].stages.admission).toMatchObject({ status: '等待中', admissionEvents: [{ kind: '补充材料', date: '2026-11-24' }, { kind: '面试', date: '2026-11-28', time: '14:30' }] })
-  await expect(card).toHaveClass(/is-interview/)
-  await expect(card).not.toHaveClass(/is-offer/)
-  await expect(card).not.toContainText('已等待')
+  await expect(card).toHaveClass(/is-university/)
+  await expect(card.locator('.waiting-label')).toHaveText('已等待 10 天')
   await expect(card.locator('.waiting-school-mark')).toBeVisible()
-  await expect(card.locator('.waiting-interview-time')).toContainText('14:30')
+  await expect(waiting).not.toContainText('14:30')
   await page.setViewportSize({ width: 320, height: 860 })
-  await page.locator('.waiting-entry-button').click()
+  const entry = page.locator('.waiting-entry-button')
+  await expect(entry).toContainText('查看 1 个项目的等待时间')
+  await entry.click()
   const mobileWaiting = page.getByRole('dialog', { name: '美好即将抵达......', exact: true })
-  await expect(mobileWaiting.getByTestId(`waiting-${a.id}`).locator('.waiting-interview-time')).toContainText('14:30')
-  const time = (await card.locator('.waiting-interview-time').boundingBox())!, crest = (await card.locator('.waiting-school-mark').boundingBox())!
-  expect(time.x + time.width).toBeLessThanOrEqual(crest.x)
+  await expect(mobileWaiting.locator('.waiting-card')).toHaveCount(1)
+  await expect(card.locator('.waiting-label')).toHaveText('已等待 10 天')
+  await expect(card.locator('.waiting-school-mark')).toBeVisible()
+  await expect(mobileWaiting).not.toContainText('14:30')
   expect(await mobileWaiting.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
-  await mobileWaiting.screenshot({ path: 'test-results/261-interview-320.png' })
+  await mobileWaiting.screenshot({ path: 'test-results/262-waiting-320.png', animations: 'disabled' })
   await page.keyboard.press('Escape')
   await page.setViewportSize({ width: 1440, height: 1080 })
   await expect(card).toBeVisible()
@@ -94,11 +98,13 @@ test('interview follow-ups keep the main status, light up the calendar and waiti
   newest.programs[0].stages.admission.offerDate = '2026-11-20'
   // Simulate an updated local archive without a polling or cross-tab event.
   await page.evaluate(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), { key: STORAGE_KEY, value: newest })
-  await expect(card).toHaveClass(/is-interview/)
+  await expect(card.locator('.waiting-label')).toHaveText('已等待 10 天')
   await toolbar.getByRole('button', { name: '刷新状态', exact: true }).click()
-  await expect(page.locator('.waiting-panel')).toContainText('等待状态已刷新')
+  await expect(waiting).toContainText('等待状态已刷新')
   await expect(card).toHaveClass(/is-offer/)
+  await expect(card.locator('.waiting-label')).toContainText('Offer 用时 10 天')
   await expect(day).not.toHaveClass(/has-interview/)
+  await expect(calendar.locator('.calendar-interview-banner')).toContainText('时间待定')
   expect(await load(page)).toEqual(newest)
 
   await setViewerPassword(page)
@@ -106,7 +112,9 @@ test('interview follow-ups keep the main status, light up the calendar and waiti
   await page.getByRole('button', { name: '返回主页', exact: true }).click()
   await page.getByRole('button', { name: /^详细模式/ }).click()
   await expect(page.getByRole('button', { name: '查看敏感信息' })).toBeVisible()
-  await expect(page.locator('.calendar-interview-banner, .waiting-card.is-interview')).toHaveCount(0)
+  await expect(page.locator('.calendar-interview-banner')).toHaveCount(0)
+  await expect(page.locator('.waiting-school-mark')).toHaveCount(0)
+  for (const name of ['筛选大学', '筛选优先度', '筛选难度']) await expect(page.getByRole('button', { name, exact: true })).toBeDisabled()
   await expect(page.locator('.app-shell')).not.toContainText('14:30')
 })
 
@@ -123,7 +131,9 @@ test('mobile tag shortcuts, all-submitted congratulations and configurable settl
   await start(page, data)
   const card = page.getByTestId(`mobile-${p.id}`)
   for (const [kind, tag, radio] of [['难度', 'A0', 'A0彩票'], ['优先度', 'E', 'E']]) {
-    await card.getByRole('button', { name: `更换${kind}：1`, exact: true }).click()
+    const edit = card.getByRole('button', { name: `更换${kind}：1`, exact: true })
+    await expect(edit.locator('svg')).toHaveCount(0)
+    await edit.locator('.indicator').click()
     const dialog = page.getByRole('dialog', { name: `更换${kind}`, exact: true })
     const label = kind === '难度' ? data.customization!.difficulty.find(t => t.id === tag)!.label : radio
     await dialog.getByRole('radio', { name: label, exact: true }).check()
@@ -143,7 +153,7 @@ test('mobile tag shortcuts, all-submitted congratulations and configurable settl
   const before = await load(page)
   await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
   const config = page.getByRole('dialog', { name: '管理院校、标签与档位' })
-  await config.getByRole('button', { name: '网推多选项', exact: true }).click()
+  await config.getByRole('button', { name: '网推多选项与交易货币设置', exact: true }).click()
   const currency = config.getByLabel('结算币种', { exact: true })
   await expect(currency.getByRole('option')).toHaveCount(20)
   await expect(currency).toHaveValue('CNY')
@@ -160,4 +170,7 @@ test('mobile tag shortcuts, all-submitted congratulations and configurable settl
   await page.getByRole('button', { name: '管理员使用说明', exact: true }).click()
   await expect(page.getByRole('dialog').locator('#guide-progress')).toContainText('手动')
   await expect(page.getByRole('dialog').locator('#guide-progress')).toContainText('实际费用结算')
+  await expect(page.getByRole('dialog').locator('#guide-progress')).toContainText('网推多选项与交易货币设置')
+  await expect(page.getByRole('dialog').locator('#guide-calendar')).toContainText('不用面试日期或时间替代等待天数')
+  await expect(page.getByRole('dialog').locator('#guide-sorting')).toContainText('下拉筛选')
 })

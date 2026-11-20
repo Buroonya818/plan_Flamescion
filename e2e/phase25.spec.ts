@@ -35,7 +35,7 @@ test('event drafts survive backdrop clicks; recommender planning, independent fl
   await dialog.locator('.modal-heading .icon-button').click()
   const saved = await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)
   await page.getByRole('button', { name: '管理院校、标签与档位', exact: true }).click()
-  await dialog.getByRole('button', { name: '网推多选项', exact: true }).click()
+  await dialog.getByRole('button', { name: '网推多选项与交易货币设置', exact: true }).click()
   page.once('dialog', async confirmation => { expect(confirmation.message()).toContain('1 个专业'); await confirmation.dismiss() })
   await dialog.getByRole('button', { name: '删除选项 1', exact: true }).click()
   await expect(dialog.getByLabel('选项名称 1', { exact: true })).toHaveValue('WM')
