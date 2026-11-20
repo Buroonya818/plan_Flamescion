@@ -1,13 +1,14 @@
 import { difficultyCode, difficultyLabel, PROGRAMS } from '../data/programs'
 import { applicationStatus, CURRENCIES, GLOBAL_TASKS, materialStatus, SORT_OPTIONS, STAGES } from '../data/stages'
 import { MATERIAL_FEE_KINDS, STAGE_KEYS } from '../types'
-import type { AppData, Currency, Customization, Money, Program, ProgramInfo, Progress, SortMode, StageKey, StatusFilter, Task } from '../types'
+import type { AppData, Currency, Customization, ExpenseSettlement, Money, Program, ProgramInfo, Progress, SortMode, StageKey, StatusFilter, Task } from '../types'
 import { materialItems, parseCustomization, programInfo, recommendationItems } from './customization'
 import { isDate, localDate } from './dates'
 import { parseWaiting, parseWaitingSort, settleWaiting } from './waiting'
 import { parsePreparation } from './preparation'
 import { parseSchoolInfo, publicUniversityId } from './schools'
 import { parseFinalDecision, parseFinalIdentity, reconcileFinalDecision } from './finalDecision'
+import { activeInterviews, isPrimaryAdmission, parseAdmissionEvents, upgradeAdmission } from './admission'
 export { isDate, localDate } from './dates'
 
 export const STORAGE_KEY = 'flamescion.applications.v1'
@@ -45,7 +46,7 @@ export const STATUS_RANKS: Record<StageKey, readonly (readonly string[])[]> = {
   application: [['未开始'], ['部分填表'], ['填表完成'], ['已递交']],
   fee: [['待缴费'], ['已缴费']],
   recommendation: [['未开始'], ['计划推荐人中'], ['部分提交'], ['不需要·需二次确认'], ['全部提交']],
-  admission: [['拒信'], ['等待中'], ['补充材料'], ['笔试', '面试'], ['WL'], ['Offer']],
+  admission: [['拒信'], ['等待中'], ['WL'], ['Offer']],
   decision: [['已放弃'], ['未开始'], ['计划决断'], ['已接受']],
   deposit: [['未缴纳'], ['计划缴纳'], ['已缴纳']],
 }
@@ -101,17 +102,21 @@ export function filterPrograms(programs: readonly Program[], filter: StatusFilte
 }
 
 export function tasksFor(programs: readonly Program[], customization?: Customization): Task[] {
-  return programs.flatMap(program => STAGE_KEYS.flatMap(stage => {
-    const task = program.stages[stage]
-    return task.date && !isComplete(stage, task.status, customization) ? [{ programId: program.id, stage, date: task.date }] : []
-  }))
+  return programs.flatMap(program => {
+    const interviews = activeInterviews(program).filter(event => event.date)
+    const tasks: Task[] = STAGE_KEYS.flatMap(stage => {
+      const task = program.stages[stage]
+      return task.date && !isComplete(stage, task.status, customization) && !(stage === 'admission' && interviews.some(event => event.date === task.date)) ? [{ programId: program.id, stage, date: task.date }] : []
+    })
+    return [...tasks, ...interviews.map(interview => ({ programId: program.id, stage: 'admission' as const, date: interview.date, interview }))]
+  })
 }
 
 export function statusCounts(programs: readonly Program[], stage: StageKey, customization?: Customization): Map<string | null, number> {
   const counts = new Map<string | null, number>([[null, 0]])
-  for (const option of customization?.stages[stage] ?? STAGES.find(config => config.key === stage)!.options) counts.set(option.value, 0)
+  for (const option of customization?.stages[stage] ?? STAGES.find(config => config.key === stage)!.options) if (stage !== 'admission' || isPrimaryAdmission(option.value)) counts.set(option.value, 0)
   for (const program of programs) {
-    const status = stage === 'application' ? applicationStatus(program.stages[stage].status) : program.stages[stage].status
+    const status = stage === 'application' ? applicationStatus(program.stages[stage].status) : stage === 'admission' ? upgradeAdmission(program.stages.admission, customization).status : program.stages[stage].status
     counts.set(status, (counts.get(status) ?? 0) + 1)
   }
   return counts
@@ -120,6 +125,7 @@ export function statusCounts(programs: readonly Program[], stage: StageKey, cust
 export function updateProgress(data: AppData, id: string, stage: StageKey, progress: Progress): AppData {
   if (!data.programs.some(program => program.id === id)) throw new Error('未找到目标专业，操作已停止。')
   const target = data.programs.find(program => program.id === id)!
+  if (stage === 'admission') progress = upgradeAdmission(progress, data.customization)
   if (JSON.stringify(target.stages[stage]) === JSON.stringify(progress)) return data
   const updatedAt = new Date().toISOString()
   return reconcileFinalDecision({ ...data, updatedAt, programs: data.programs.map(program => {
@@ -179,6 +185,13 @@ const validNumber = (value: unknown): value is number | null => value === null |
 const validCurrency = (value: unknown) => CURRENCIES.some(currency => currency.value === value)
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
 
+function parseExpenseSettlement(value: unknown): ExpenseSettlement | undefined {
+  if (value === undefined) return
+  if (!isObject(value) || Object.keys(value).some(key => !['currency', 'cnyPerUnit'].includes(key)) || !validCurrency(value.currency) ||
+      value.cnyPerUnit !== undefined && (value.currency === 'CNY' || typeof value.cnyPerUnit !== 'number' || !Number.isFinite(value.cnyPerUnit) || value.cnyPerUnit <= 0)) throw new Error('结算币种或手动结算汇率无效，汇率必须大于 0。')
+  return { currency: value.currency as Currency, ...(value.cnyPerUnit !== undefined ? { cnyPerUnit: value.cnyPerUnit as number } : {}) }
+}
+
 function moneyError(money: Money | null, paid = false): string | null {
   if (!money || !validNumber(money.planned) || !validNumber(money.actual) || !validNumber(money.exchangeRate)) return '金额必须是非负的有限数字，未填写请留空。'
   if (!validCurrency(money.plannedCurrency) || !validCurrency(money.actualCurrency)) return '请选择有效币种。'
@@ -192,8 +205,12 @@ export function progressError(stage: StageKey, progress: Progress, customization
   if (progress.status !== null && !optionFor(stage, progress.status, customization)) return '无效的进度状态。'
   if (progress.date && !isDate(progress.date)) return '请选择有效的计划日期。'
   if (stage === 'admission') {
+    if (progress.status !== null && !isPrimaryAdmission(progress.status)) return '请选择有效的录取主状态。'
     if (progress.offerDate !== undefined && (typeof progress.offerDate !== 'string' || progress.offerDate !== '' && !isDate(progress.offerDate))) return '请选择有效的录取日期。'
-  } else if (progress.offerDate !== undefined) return '只有录取环节支持录取日期。'
+    if (progress.admissionEvents !== undefined) {
+      try { parseAdmissionEvents(progress.admissionEvents, customization) } catch (error) { return (error as Error).message }
+    }
+  } else if (progress.offerDate !== undefined || progress.admissionEvents !== undefined) return '只有录取环节支持录取日期与跟进事项。'
   if (typeof progress.note !== 'string' || progress.note.length > 10000) return '备注最多 10000 字。'
   const missingItems = stage === 'ps' ? materialItems(customization) : recommendationItems(customization)
   if (!Array.isArray(progress.missing) || progress.missing.some(item => !missingItems.includes(item)) || new Set(progress.missing).size !== progress.missing.length) return stage === 'ps' ? '材料缺少项目无效。' : '网推缺少项目无效。'
@@ -256,7 +273,11 @@ export function parseBackup(input: unknown, publicProjection = false, hiddenMone
           money = { planned: m.planned, actual: m.actual, plannedCurrency: m.plannedCurrency, actualCurrency: m.actualCurrency, exchangeRate: m.exchangeRate } as Money
         }
       } else if (value.money !== null) throw new Error('非金额环节包含了无效金额。')
-      const progress = { status: key === 'ps' ? materialStatus(value.status as string | null) : key === 'application' ? applicationStatus(value.status as string | null) : value.status, date: value.date, note: value.note, missing: [...value.missing], money, ...(key === 'admission' ? { offerDate: value.offerDate === undefined ? '' : value.offerDate } : value.offerDate === undefined ? {} : { offerDate: value.offerDate }) } as Progress
+      let progress = { status: key === 'ps' ? materialStatus(value.status as string | null) : key === 'application' ? applicationStatus(value.status as string | null) : value.status, date: value.date, note: value.note, missing: [...value.missing], money, ...(key === 'admission' ? { offerDate: value.offerDate === undefined ? '' : value.offerDate } : value.offerDate === undefined ? {} : { offerDate: value.offerDate }) } as Progress
+      if (value.admissionEvents !== undefined) {
+        if (key !== 'admission') throw new Error('只有录取环节支持录取日期与跟进事项。')
+        progress.admissionEvents = parseAdmissionEvents(value.admissionEvents, customization)
+      } else if (key === 'admission') progress = upgradeAdmission(progress, customization)
       if (value.recommenders !== undefined) {
         if (!Array.isArray(value.recommenders) || value.recommenders.some(r => !isObject(r))) throw new Error('推荐人信息无效，名称需唯一且为1–60字，最多50人。')
         progress.recommenders = value.recommenders.map(r => ({ name: r.name, communicated: r.communicated, submitted: r.submitted, ...(r.pending !== undefined ? { pending: r.pending } : {}), ...(r.emailDate !== undefined ? { emailDate: r.emailDate } : {}) })) as Progress['recommenders']
@@ -304,7 +325,10 @@ export function parseBackup(input: unknown, publicProjection = false, hiddenMone
    const finalDecision = parseFinalDecision(input.finalDecision, programs)
    const waitingSort = parseWaitingSort(input.waitingSort)
    const finalIdentity = parseFinalIdentity(input.finalIdentity, restrictedProjection ? finalDecision?.selectedId : undefined)
-   return { schemaVersion: v2 ? 2 : 1, programs: v2 ? programs : PROGRAMS.map(seed => byId.get(seed.id) ?? createProgram(seed)), globals, sortMode, pinnedIds: [...pinnedIds], updatedAt: parseUpdatedAt(input.updatedAt), ...(customization ? { customization } : {}), ...(schools ? { schools } : {}), ...(waitingOrder !== undefined ? { waitingOrder: [...waitingOrder as string[]] } : {}), ...(waitingSort ? { waitingSort } : {}), ...(finalDecision ? { finalDecision } : {}), ...(finalIdentity ? { finalIdentity } : {}), ...(preparation ? { preparation } : {}) }
+   const expenseSettlement = parseExpenseSettlement(input.expenseSettlement)
+   if (hiddenMoney && expenseSettlement) throw new Error('受限费用视图包含结算设置，已停止读取。')
+   if (publicProjection && (expenseSettlement || programs.some(program => program.stages.admission.admissionEvents !== undefined))) throw new Error('公开录取视图包含私人跟进或结算设置。')
+   return { schemaVersion: v2 ? 2 : 1, programs: v2 ? programs : PROGRAMS.map(seed => byId.get(seed.id) ?? createProgram(seed)), globals, sortMode, pinnedIds: [...pinnedIds], updatedAt: parseUpdatedAt(input.updatedAt), ...(customization ? { customization } : {}), ...(schools ? { schools } : {}), ...(waitingOrder !== undefined ? { waitingOrder: [...waitingOrder as string[]] } : {}), ...(waitingSort ? { waitingSort } : {}), ...(finalDecision ? { finalDecision } : {}), ...(finalIdentity ? { finalIdentity } : {}), ...(preparation ? { preparation } : {}), ...(expenseSettlement ? { expenseSettlement } : {}) }
 }
 
 export interface LoadResult { data: AppData; error: string; raw: string | null }

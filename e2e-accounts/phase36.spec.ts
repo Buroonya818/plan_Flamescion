@@ -96,12 +96,18 @@ test('direct registration enforces the visible draft limits, preserves data on i
   } finally { await operator.close() }
 })
 
-test('all five languages keep the entry actions and test password warning readable at 320px', async ({ page }) => {
+test('all five languages keep sign-in aligned with the entry buttons at 320px', { tag: '@release' }, async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 })
   for (const [locale, demo, hint] of [['zh-CN', '体验', '管理员模式'], ['zh-TW', '體驗', '管理員模式'], ['en', 'Try it', 'Administrator mode'], ['ja', '体験', '管理者モード'], ['de', 'Ausprobieren', 'Administratormodus']]) {
     await page.getByLabel('Language / 语言').selectOption(locale)
     await expect(page.getByRole('button', { name: demo, exact: true })).toBeVisible()
     await expect(page.locator('.login-form > .field-hint')).toContainText(hint)
+    const primary = (await page.locator('.account-primary-action').boundingBox())!
+    const actions = (await page.locator('.registration-actions').boundingBox())!
+    const children = await Promise.all((await page.locator('.registration-actions > .button').all()).map(button => button.boundingBox()))
+    expect(Math.abs(actions.width - primary.width)).toBeLessThan(1)
+    expect(Math.abs(actions.x - primary.x)).toBeLessThan(1)
+    expect(children.every(box => box && Math.abs(box.width - children[0]!.width) < 1)).toBe(true)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   }
   await page.screenshot({ path: 'account-test-results/260-entry-de-320.png' })

@@ -7,18 +7,21 @@ import { MoneyFields } from './MoneyFields'
 import { Icon } from './Icon'
 import { useCustomization } from './CustomizationContext'
 import { DEFAULT_MATERIAL_ITEMS, DEFAULT_RECOMMENDATION_ITEMS, materialItems, optionStyle, recommendationItems } from '../lib/customization'
-import { tr } from '../lib/i18n'
+import { tf, tr } from '../lib/i18n'
 import { PopupNotice } from './PopupNotice'
 import { useDetailVisibility } from './DetailVisibilityContext'
 import { RecommendationFields } from './RecommendationFields'
 import { MaterialFeeFields } from './MaterialFeeFields'
+import { AdmissionFields } from './AdmissionFields'
+import { isPrimaryAdmission } from '../lib/admission'
 
 export function ProgressEditor({ program, stage, onClose, onSave, readOnly = false, plannedCurrency }: { program: Program; stage: StageKey; onClose: () => void; onSave: (progress: Progress) => boolean | Promise<boolean>; readOnly?: boolean; plannedCurrency?: Currency }) {
   const customization = useCustomization()
   const hiddenMoney = useDetailVisibility().hiddenFields.includes('money')
-  const hiddenRecommenders = useDetailVisibility().hiddenFields.includes('notes')
+  const hiddenNotes = useDetailVisibility().hiddenFields.includes('notes')
   const base = STAGES.find(item => item.key === stage)!
-  const config = { ...base, options: customization?.stages[stage] ?? base.options }
+  const options = customization?.stages[stage] ?? base.options
+  const config = { ...base, options: stage === 'admission' ? options.filter(option => isPrimaryAdmission(option.value)) : options }
   const items = stage === 'ps' ? materialItems(customization) : recommendationItems(customization)
   const defaults = stage === 'ps' ? DEFAULT_MATERIAL_ITEMS : DEFAULT_RECOMMENDATION_ITEMS
   const [draft, setDraft] = useState(() => structuredClone(program.stages[stage]))
@@ -41,7 +44,7 @@ export function ProgressEditor({ program, stage, onClose, onSave, readOnly = fal
       onInputCapture={event => { const field = event.target as HTMLInputElement; if (typeof field.setCustomValidity === 'function') field.setCustomValidity('') }}>
       {readOnly && <p className="readonly-caption">详细模式 · 只读，修改请返回并选择管理员模式。</p>}
       <fieldset className="editor-fieldset" disabled={readOnly || saving}><div className="editor-grid">
-        <div className="status-picker"><div className="field-label">进度档位</div>
+        <div className="status-picker"><div className="field-label">{stage === 'admission' ? '录取主状态（第一类别）' : '进度档位'}</div>
           {config.options.map(option => <button data-verbatim={option.value.startsWith('custom-')} key={option.value} type="button" style={optionStyle(option)} className={`status-option tone-${option.tone} ${draft.status === option.value ? 'selected' : ''}`} aria-pressed={draft.status === option.value}
             onClick={() => { setDraft({ ...draft, status: option.value }); setError('') }}>
             {draft.status === option.value && <Icon name="check" size={16} />}{option.label ?? option.value}
@@ -61,10 +64,11 @@ export function ProgressEditor({ program, stage, onClose, onSave, readOnly = fal
           {hiddenMoney && (stage === 'fee' || stage === 'deposit' || stage === 'ps') ? <p className="readonly-caption">费用金额已隐藏，请验证查看密码后查看。</p> : stage === 'ps' ? <MaterialFeeFields fees={draft.materialFees ?? []} currency={plannedCurrency} readOnly={readOnly} onChange={materialFees => setDraft({ ...draft, materialFees })} /> : draft.money && <MoneyFields money={draft.money} onChange={money => setDraft({ ...draft, money })} />}
         </div>
       </div>
-      {stage === 'recommendation' && ['计划推荐人中', '部分提交', '全部提交'].includes(draft.status ?? '') && (hiddenRecommenders ? <p className="readonly-caption">推荐人信息已隐藏，请验证查看密码后查看。</p> : <RecommendationFields progress={draft} readOnly={readOnly} onChange={setDraft} />)}
+      {stage === 'admission' && !hiddenNotes && <AdmissionFields progress={draft} readOnly={readOnly} onChange={setDraft} />}
+      {stage === 'recommendation' && ['计划推荐人中', '部分提交', '全部提交'].includes(draft.status ?? '') && (hiddenNotes ? <p className="readonly-caption">推荐人信息已隐藏，请验证查看密码后查看。</p> : <RecommendationFields progress={draft} readOnly={readOnly} onChange={setDraft} />)}
       </fieldset>
       {error && <PopupNotice text={error} onClose={() => setError('')} />}
-      {readOnly ? <div className="modal-footer"><span /><button type="button" className="button" onClick={onClose}>关闭</button></div> : <div className="modal-footer"><button type="button" className="button danger-quiet" disabled={saving} onClick={() => { if (window.confirm(tr(`清除「${program.nameZh}」的${tr(config.label)}？将一并清除该环节日期、备注、缺少项目和金额，其他环节不受影响。`))) void save(emptyProgress(stage, plannedCurrency)) }}><Icon name="trash" size={16} />清除</button>
+      {readOnly ? <div className="modal-footer"><span /><button type="button" className="button" onClick={onClose}>关闭</button></div> : <div className="modal-footer"><button type="button" className="button danger-quiet" disabled={saving} onClick={() => { if (window.confirm(stage === 'admission' ? tf('确定清除「{0}」的录取状态、日期、备注与所有跟进事项吗？', [program.nameZh]) : tr(`清除「${program.nameZh}」的${tr(config.label)}？将一并清除该环节日期、备注、缺少项目和金额，其他环节不受影响。`))) void save(emptyProgress(stage, plannedCurrency)) }}><Icon name="trash" size={16} />清除</button>
         <div><button type="button" className="button" disabled={saving} onClick={onClose}>取消</button><button type="submit" className="button primary" disabled={saving}><Icon name="check" size={16} />{saving ? '正在保存…' : '保存'}</button></div>
       </div>}
     </form>

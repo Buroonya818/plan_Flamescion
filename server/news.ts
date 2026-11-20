@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
-import { NEWS_LIMIT, newsId, newsTimestamp, parseNewsArticles, parseNewsDraft, parseNewsUpdates } from '../src/lib/news'
+import { NEWS_LIMIT, newsId, newsMatchesLanguage, newsTimestamp, parseNewsArticles, parseNewsDraft, parseNewsUpdates } from '../src/lib/news'
 import type { NewsRecord, NewsState } from '../src/lib/news'
+import type { Locale } from '../src/lib/languages'
 import { HttpError, response } from './handler'
 import type { Repository } from './repository'
 import { news250Record } from './news250'
@@ -25,9 +26,9 @@ export async function readNews(repo: Repository): Promise<{ articles: NewsRecord
   } catch { throw new HttpError(503, '最新动向存储校验失败，请保留数据并联系维护者。') }
 }
 
-export async function publicNews(repo: Repository, statusOnly = false) {
+export async function publicNews(repo: Repository, statusOnly = false, locale: Locale = 'zh-CN') {
   const { articles } = await readNews(repo)
-  const published = articles.filter(a => a.state === 'published').sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || b.id.localeCompare(a.id))
+  const published = articles.filter(a => a.state === 'published' && newsMatchesLanguage(a.languages, locale)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || b.id.localeCompare(a.id))
   return statusOnly ? { updates: published.map(({ id, version }) => ({ id, version })) } : { articles: parseNewsArticles(published) }
 }
 

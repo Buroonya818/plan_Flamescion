@@ -1,15 +1,11 @@
 import { Children, cloneElement, isValidElement, useState, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
-
-export const LANGUAGES = [
-  { value: 'zh-CN', label: '简体中文' }, { value: 'zh-TW', label: '繁體中文' },
-  { value: 'en', label: 'English' }, { value: 'ja', label: '日本語' }, { value: 'de', label: 'Deutsch' },
-] as const
-export type Locale = typeof LANGUAGES[number]['value']
+import { LANGUAGES, systemLocale, validLocale } from './languages'
+import type { Locale } from './languages'
+export { LANGUAGES, type Locale } from './languages'
 export const LANGUAGE_KEY = 'flamescion.language.v1'
-const valid = (v: unknown): v is Locale => LANGUAGES.some(l => l.value === v)
-let locale: Locale = 'zh-CN'
-try { const stored = localStorage.getItem(LANGUAGE_KEY); if (valid(stored)) locale = stored } catch { /* Optional preference, never touches business data. */ }
+let locale = systemLocale(typeof navigator === 'undefined' ? undefined : navigator.language)
+try { const stored = localStorage.getItem(LANGUAGE_KEY); if (validLocale(stored)) locale = stored } catch { /* Optional preference, never touches business data. */ }
 const listeners = new Set<() => void>()
 let revision = 0
 let requestId = 0
@@ -32,7 +28,7 @@ function dictionary(value: Locale) {
 export const currentLocale = () => locale
 /** Activate atomically only after that language is available; stale requests cannot overwrite a later choice. */
 export async function setLocale(value: Locale, persist = true) {
-  if (!valid(value)) return
+  if (!validLocale(value)) return
   const request = ++requestId, next = await dictionary(value)
   if (request !== requestId) return
   messages = next

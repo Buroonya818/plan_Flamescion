@@ -3,11 +3,11 @@ import packageInfo from '../../package.json' with { type: 'json' }
 /** Keep startup/version checks independent of the full manual and release history. */
 export const APP_VERSION = packageInfo.version
 export interface ReleaseNote { version: string; date: string; status: 'testing' | 'accepted'; title: string; changes: readonly string[] }
-export const CURRENT_RELEASE: ReleaseNote = { version: '2.6.0', date: '2026-11-16', status: 'accepted', title: '轻快交互、免费扩容与启航地图重整', changes: [
-  '界面采用系统字体与短过渡，手册和历史记录按需加载，相同轮询结果减少重复渲染，离屏走马灯暂停；不降低密码、授权或数据校验。',
-  '新建等待只列尚无卡片的专业；阶段任务右侧加入淡校标。新增六校准确素材，校标覆盖221所，其余37所不借用相近学校图案。',
-  '新增直接注册，最多5所院校和合计15个专业；使用原管理员激活码可免费扩为不限额，经“反馈与充电”的官方账号或群聊索取，不要求捐款。',
-  '新增免密码体验共享test账号；管理员模式仍须原管理密码，原敏感信息查看保护保持，请勿填写个人隐私。',
-  '启航地图默认轻量路线总览，可搜索、选择院校；3D按需加载，平滑定位和触控缩放，路线动画只播一遍、空闲停止绘制，城市按国家加载且无外站地图请求。',
-  '移除小小舞台与公开模型资源，保留历史作者署名和用户原件；两本说明书、README与五语言同步，无新增运行时依赖。',
+export const CURRENT_RELEASE: ReleaseNote = { version: '2.6.1', date: '2026-11-20', status: 'accepted', title: '双层录取状态与工作台便捷操作', changes: [
+  '首次访问按系统语言匹配五种界面，不支持的语言使用英语；记住手动选择。登录按钮和下方三个入口整行对齐。',
+  '最新动向可单选或多选发布语言，默认当前界面，简体和繁体互通。正文与红点按语言显示，利好、正常、不利用绿、蓝、红区分。',
+  '启航地图按账号在本浏览器记住出发城市，切换账号不会继承上个账号的出发地。',
+  '直接点击阶段任务中的难度或优先度即可更换；大学、优先度、难度均支持多选。全部专业的网推为“全部提交”时，推荐人看板显示祝贺。',
+  '录取主状态与补充材料、笔试、面试等跟进事项分开。已安排的面试在日历和等待区醒目提醒并保留可用校徽；等待排列移入操作栏，“庆祝”右侧可刷新状态。',
+  '在“网推多选项”设置实际费用结算币种，支持现有全部20种货币，跨币沿用手动汇率。两本说明书与五语言同步，无新依赖。',
 ] }

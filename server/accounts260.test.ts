@@ -30,7 +30,7 @@ function fresh() {
   const direct = async (username = 'Limited') => { const r = await send('account-register-direct', { username, password, plan: 'unlimited' }); expect(r.status).toBe(201); return cookieOf(r) }
   const mode = async (account: string) => { const r = await send('login', { password }, account); expect(r.status).toBe(200); return `${account}; ${cookieOf(r)}` }
   const invite = async (operator: string, maxUses = 1) => { const list = await (await send('operator-invites', undefined, operator)).json(); const r = await send('operator-invite', { revision: list.revision, hours: 1, maxUses }, operator); expect(r.status).toBe(201); return r.json() }
-  return { repo, handler, send, login, direct, mode, invite, advance: (ms: number) => { now += ms } }
+  return { repo, handler, send, login, direct, mode, invite, clock: () => now, advance: (ms: number) => { now += ms } }
 }
 function plan(schools: number, programs: number, catalog = true): AppData {
   const data = extended(createInitialData()), template = data.programs[0]
@@ -69,7 +69,7 @@ describe('2.6.0 direct registration and existing activation capacity', () => {
     expect((await b.send('account-upgrade', { activationCode: ` ${activation.code} ` }, account)).status).toBe(200)
     expect((await b.send('account-upgrade', { activationCode: activation.code }, account)).status).toBe(200)
     expect(b.repo.entries.get(id)).toEqual(before)
-    const second = createAccountHandler(b.repo, options)
+    const second = createAccountHandler(b.repo, { ...options, now: b.clock })
     expect((await (await call(second, 'account-status', undefined, account)).json()).account.plan).toBe('unlimited')
     const reg = await b.send('account-register', { username: 'Invited', password, activationCode: activation.code }); expect(reg.status).toBe(201)
     expect((await (await b.send('account-status', undefined, cookieOf(reg))).json()).account.plan).toBe('unlimited')

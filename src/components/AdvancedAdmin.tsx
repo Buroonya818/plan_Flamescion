@@ -1,11 +1,11 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { GLOBAL_TASKS, STAGES } from '../data/stages'
+import { CURRENCIES, GLOBAL_TASKS, STAGES } from '../data/stages'
 import { configFor, contrast, customId, extended, materialItems, recommendationItems, TONE_COLORS } from '../lib/customization'
 import { createProgram, parseBackup } from '../lib/domain'
-import type { AppData, GlobalKey, ProgramInfo, SchoolInfo, StageKey, StatusOption } from '../types'
+import type { AppData, Currency, ExpenseSettlement, GlobalKey, ProgramInfo, SchoolInfo, StageKey, StatusOption } from '../types'
 import { configureSchool, programGroups, schoolsFor } from '../lib/programConfiguration'
 import { Modal } from './Modal'
-import { currentLocale, tr } from '../lib/i18n'
+import { currentLocale, tf, tr } from '../lib/i18n'
 import { MissingItemFields } from './MissingItemFields'
 import { configureMaterials, configureRecommendations } from '../lib/recommendations'
 import { PopupNotice } from './PopupNotice'
@@ -17,14 +17,16 @@ import { schoolFromUniversity } from '../lib/universities'
 import { reconcileFinalDecision } from '../lib/finalDecision'
 import { useAccount } from './AccountGateway'
 import { accountUsage, CAPACITY_ERROR, CAPACITY_HELP, DIRECT_LIMITS, exceedsAccountCapacity } from '../lib/accountCapacity'
+import { isPrimaryAdmission } from '../lib/admission'
 
-export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { data: AppData; onSave: (data: AppData) => Promise<boolean>; onClose: () => void; disabled?: boolean }) {
+export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { data: AppData; onSave: (data: AppData, businessChange?: boolean) => Promise<boolean>; onClose: () => void; disabled?: boolean }) {
   const [draft, setDraft] = useState(() => extended(data))
   const account = useAccount(), plan = account?.plan ?? 'unlimited', usage = accountUsage(draft)
   function checkCapacity(next: AppData) { if (exceedsAccountCapacity(next, plan)) throw new Error(CAPACITY_ERROR) }
   const [tab, setTab] = useState<'programs' | 'tags' | 'levels' | 'recommendation' | 'materials'>('programs')
   const [recommendations, setRecommendations] = useState(() => recommendationItems(data.customization).map(value => ({ id: value, previous: value as string | null, value })))
   const [materials, setMaterials] = useState(() => materialItems(data.customization).map(value => ({ id: value, previous: value as string | null, value })))
+  const [settlement, setSettlement] = useState<ExpenseSettlement | undefined>(data.expenseSettlement)
   const [editing, setEditing] = useState<ProgramInfo | null>(null)
   const [schoolEdit, setSchoolEdit] = useState<{ previous: string | null; value: SchoolInfo } | null>(null)
   const form = useRef<HTMLDivElement>(null)
@@ -74,10 +76,11 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
     setSaving(true); setError('')
     try {
       const configured = configureMaterials(configureRecommendations(draft, recommendations), materials)
-      if (JSON.stringify(configured) === JSON.stringify(extended(data))) { onClose(); return }
-      const next = parseBackup({ ...configured, programs: programGroups(configured).flatMap(group => group.programs) })
+      const configurationChanged = JSON.stringify(configured) !== JSON.stringify(extended(data))
+      if (!configurationChanged && JSON.stringify(settlement) === JSON.stringify(data.expenseSettlement)) { onClose(); return }
+      const next = parseBackup({ ...(configurationChanged ? { ...configured, programs: programGroups(configured).flatMap(group => group.programs) } : data), expenseSettlement: settlement })
       checkCapacity(next)
-      if (await onSave(next)) onClose(); else setError('配置未保存，草稿已保留。请检查存储提示弹窗。')
+      if (await onSave(next, configurationChanged)) onClose(); else setError('配置未保存，草稿已保留。请检查存储提示弹窗。')
     }
     catch (e) { setError(e instanceof Error ? e.message : '标签配置格式无效。') }
     finally { setSaving(false) }
@@ -109,7 +112,16 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
     <fieldset className="editor-fieldset" disabled={saving || disabled}>
       <div className="advanced-tabs">{([['programs', '院校 / 专业'], ['tags', '难度 / 优先度标签'], ['levels', '进度档位与颜色'], ['materials', '材料多选项'], ['recommendation', '网推多选项']] as const).map(([key, label]) => <button type="button" className={`button ${tab === key ? 'primary' : ''}`} key={key} onClick={() => setTab(key)}>{label}</button>)}</div>
       <div className="advanced-body">
-        {tab === 'recommendation' && <MissingItemFields data={draft} items={recommendations} onChange={setRecommendations} stage="recommendation" />}
+        {tab === 'recommendation' && <>
+          <section className="expense-settlement-settings">
+            <h3>实际费用结算</h3>
+            <div><label>结算币种<select aria-label="结算币种" value={settlement?.currency ?? 'CNY'} onChange={e => setSettlement(e.target.value === 'CNY' ? undefined : { currency: e.target.value as Currency })}>{CURRENCIES.map(currency => <option key={currency.value} value={currency.value}>{currency.label}</option>)}</select></label>
+              {settlement && settlement.currency !== 'CNY' && <label>手动结算汇率<span className="rate-input"><span>1 {settlement.currency} =</span><input type="number" min="0" step="any" inputMode="decimal" aria-label="手动结算汇率" value={settlement.cnyPerUnit ?? ''} onChange={e => setSettlement({ currency: settlement.currency, ...(e.target.value ? { cnyPerUnit: Number(e.target.value) } : {}) })} /><span>CNY</span></span></label>}
+            </div>
+            <p className="field-hint">同币种付款直接计入。跨币种先用各笔付款的人民币汇率折算，再使用此处的结算汇率。未填所需汇率的付款不会计入；不改原付款金额。</p>
+          </section>
+          <MissingItemFields data={draft} items={recommendations} onChange={setRecommendations} stage="recommendation" />
+        </>}
         {tab === 'materials' && <MissingItemFields data={draft} items={materials} onChange={setMaterials} stage="ps" />}
         {tab === 'programs' && <>
           <button className="button primary" onClick={() => { if (plan === 'limited' && usage.schools >= DIRECT_LIMITS.schools) { setError(CAPACITY_ERROR); return } setSchoolEdit({ previous: null, value: { name: '', code: '' } }) }} disabled={editingAny}>新增院校</button>
@@ -133,11 +145,11 @@ export function AdvancedAdmin({ data, onSave, onClose, disabled = false }: { dat
         </section>)}</>}
         {tab === 'levels' && <>
           <label>选择进度环节<select aria-label="选择进度环节" value={group} onChange={e => setGroup(e.target.value)}>{STAGES.map(s => <option key={s.key} value={s.key}>{s.label}</option>)}{GLOBAL_TASKS.map(g => <option key={g.key} value={g.key}>{g.label}</option>)}</select></label>
-          <p className="field-hint">内置档位含义保持不变；新增档位默认未完成、不推进阶段，可自行调整。</p>
+          <p className="field-hint">{group === 'admission' ? '录取主状态保持固定；新增录取档位用于跟进事项，不改变主状态。' : '内置档位含义保持不变；新增档位默认未完成、不推进阶段，可自行调整。'}</p>
           {levels.map((o, i) => <div className="advanced-level-row" key={o.value}>
             <label>档位名称<input aria-label={`档位名称 ${i + 1}`} value={o.value.startsWith('custom-') ? o.label : tr(o.label ?? o.value)} readOnly={!o.value.startsWith('custom-')} maxLength={120} onChange={e => updateLevel(i, { label: e.target.value })} /></label>
             <label>颜色<input type="color" aria-label={`档位颜色 ${i + 1}`} value={o.color && o.color !== 'transparent' ? o.color : TONE_COLORS[o.tone]} onChange={e => updateLevel(i, { color: e.target.value })} /></label>
-            {o.value.startsWith('custom-') && <><label className="check-label"><input type="checkbox" checked={o.complete} onChange={e => updateLevel(i, { complete: e.target.checked })} />视为完成</label>{isStage && <label className="check-label"><input type="checkbox" checked={o.advances} onChange={e => updateLevel(i, { advances: e.target.checked })} />推进阶段</label>}</>}
+            {group === 'admission' ? <span className="field-hint">{tf('类别：{0}', [tr(isPrimaryAdmission(o.value) ? '录取主状态' : '录取跟进事项')])}</span> : o.value.startsWith('custom-') && <><label className="check-label"><input type="checkbox" checked={o.complete} onChange={e => updateLevel(i, { complete: e.target.checked })} />视为完成</label>{isStage && <label className="check-label"><input type="checkbox" checked={o.advances} onChange={e => updateLevel(i, { advances: e.target.checked })} />推进阶段</label>}</>}
           </div>)}
           <button className="button" onClick={() => { const next = [...levels, { value: customId(), label: tr('新档位'), tone: 'blue' as const, color: '#DBEAFE', advances: false, complete: false }]; patchConfig(isStage ? { ...config, stages: { ...config.stages, [group]: next } } : { ...config, globals: { ...config.globals, [group]: next } }) }}>新增进度档位</button>
         </>}

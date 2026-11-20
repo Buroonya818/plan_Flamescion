@@ -1,6 +1,6 @@
 {
   "name": "flamescion-application-planner",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -16,7 +16,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:preview": "node scripts/smoke-preview.mjs",
-    "test:stage-removed": "node scripts/smoke-stage-removed.mjs",
+    "test:release": "npm run build && npm test && npm run test:cloud-build && npm run test:release:browser",
+    "test:release:browser": "npm run test:e2e -- --grep @release && npm run test:accounts -- --grep @release",
     "test:launcher": "node --test scripts/start-site.test.mjs",
     "test:cloud": "playwright test --config playwright.cloud.config.ts",
     "test:accounts": "playwright test --config playwright.accounts.config.ts",

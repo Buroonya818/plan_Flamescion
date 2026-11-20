@@ -56,14 +56,24 @@ test('actual costs sit below planning, use planned-date ranges, omit missing rat
   expect(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)).toBe(before)
 })
 
-test('school, priority and difficulty filters combine left of sorting without changing costs, calendars or stored data', async ({ page }) => {
+test('school, priority and difficulty filters combine left of sorting without changing costs, calendars or stored data', { tag: '@release' }, async ({ page }) => {
   const data = await seed(page), before = await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)
   const school = page.getByLabel('筛选大学', { exact: true }), priority = page.getByLabel('筛选优先度', { exact: true }), difficulty = page.getByLabel('筛选难度', { exact: true })
   const sort = page.getByLabel('查看顺序', { exact: true })
+  async function select(filter: typeof school, ...values: string[]) {
+    await filter.click()
+    const dialog = page.getByRole('dialog')
+    for (const name of values) await dialog.getByRole('checkbox', { name, exact: true }).check()
+    await dialog.getByRole('button', { name: '完成筛选', exact: true }).click()
+  }
   expect((await school.boundingBox())!.x).toBeLessThan((await sort.boundingBox())!.x)
-  await school.selectOption('A大学'); await expect(page.locator('tbody tr')).toHaveCount(2)
-  await priority.selectOption('A'); await expect(page.locator('tbody tr')).toHaveCount(1)
-  await difficulty.selectOption(data.customization!.difficulty[0].id); await expect(page.getByTestId('row-program-001')).toBeVisible()
+  await select(school, 'A大学'); await expect(page.locator('tbody tr')).toHaveCount(2)
+  await select(priority, 'A'); await expect(page.locator('tbody tr')).toHaveCount(1)
+  await select(school, 'B大学'); await expect(page.locator('tbody tr')).toHaveCount(2)
+  await select(priority, 'B'); await expect(page.locator('tbody tr')).toHaveCount(4)
+  await select(difficulty, data.customization!.difficulty[0].label); await expect(page.locator('tbody tr')).toHaveCount(2)
+  await expect(page.getByTestId('row-program-001')).toBeVisible()
+  await select(difficulty, data.customization!.difficulty[1].label); await expect(page.locator('tbody tr')).toHaveCount(4)
   await expect(page.locator('.expense-totals')).toContainText('332 CNY')
   await page.getByRole('button', { name: '清除筛选', exact: true }).click(); await expect(page.locator('tbody tr')).toHaveCount(4)
   expect(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)).toBe(before)

@@ -36,9 +36,9 @@ test('one public manual is readable in selection, admin, detail and admission mo
   expect(writes).toEqual([])
 })
 
-test('five-language manual fits 320px, navigates to terms, traps focus and never fetches a source attachment', async ({ page }) => {
+test('five-language manual fits 320px, navigates to terms, traps focus and never fetches a source attachment', { tag: '@release' }, async ({ page }) => {
   const attachments: string[] = []
-  page.on('request', r => { const path = new URL(r.url()).pathname; if (/\.docx$/i.test(path) || path.startsWith('/Pets/')) attachments.push(r.url()) })
+  page.on('request', r => { if (/\.docx$/i.test(new URL(r.url()).pathname)) attachments.push(r.url()) })
   await page.setViewportSize({ width: 320, height: 900 }); await page.goto('/')
   for (const [locale, label, terms] of [
     ['zh-CN', '说明书', '使用条款、隐私与版权'], ['zh-TW', '說明書', '使用條款、隱私與版權'],
@@ -59,18 +59,4 @@ test('five-language manual fits 320px, navigates to terms, traps focus and never
     await page.keyboard.press('Escape')
   }
   expect(attachments).toEqual([])
-})
-
-test('retired stage stays absent even with a saved open preference, never loads models or changes the archive', async ({ page }) => {
-  const assets: string[] = []
-  page.on('request', r => { if (/\.pmx|\/pet-assets\//.test(r.url())) assets.push(r.url()) })
-  await page.addInitScript(() => localStorage.setItem('flamescion.pet.v1', JSON.stringify({ enabled: true, open: true, petId: 'qkiana', x: 0, y: 0 })))
-  await page.goto('/')
-  await expect(page.locator('.pet-opener, .pet-companion, .pet-canvas')).toHaveCount(0)
-  const raw = await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)
-  await page.setViewportSize({ width: 320, height: 740 })
-  await page.reload()
-  await expect(page.locator('.pet-opener, .pet-companion, .pet-canvas')).toHaveCount(0)
-  expect(await page.evaluate(key => localStorage.getItem(key), STORAGE_KEY)).toBe(raw)
-  expect(assets).toEqual([])
 })

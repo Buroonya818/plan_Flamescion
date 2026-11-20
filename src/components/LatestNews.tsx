@@ -1,16 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { NewsArticle, NewsDraft, NewsRecord, NewsState, NewsUpdate } from '../lib/news'
-import { NEWS_LENGTH, NEWS_SENTIMENTS, newsSentimentLabel, parseNewsArticles, parseNewsDraft } from '../lib/news'
+import { NEWS_LENGTH, NEWS_SENTIMENTS, newsMatchesLanguage, newsSentimentLabel, parseNewsArticles, parseNewsDraft } from '../lib/news'
 import { DESTINATIONS, destinationFor } from '../data/destinations'
 import { cloudRequest } from '../lib/cloud'
-import { currentLocale, Localized, tr } from '../lib/i18n'
+import { currentLocale, LANGUAGES, Localized, tr, useLocale } from '../lib/i18n'
+import type { Locale } from '../lib/i18n'
 import { Modal } from './Modal'
 import { PopupNotice } from './PopupNotice'
 import { DestinationLabel } from './DestinationSelector'
 import { UNIVERSITIES } from '../data/universities'
 import { searchUniversities } from '../lib/universities'
 
-const emptyDraft = (): NewsDraft => ({ countries: [], sentiment: 'neutral', content: '', scope: 'country' })
+const emptyDraft = (): NewsDraft => ({ countries: [], languages: [currentLocale()], sentiment: 'neutral', content: '', scope: 'country' })
 /** News covers regions generally; this label does not change the university catalog's CHN inclusion rules. */
 function NewsDestination({ code }: { code: string }) {
   const destination = destinationFor(code)
@@ -28,48 +29,53 @@ function NewsFields({ draft, onChange, disabled }: { draft: NewsDraft; onChange:
       <div className="news-manual-school"><label>院校所属国家／地区<select aria-label="院校所属国家／地区" value={manualCountry} onChange={e => setCountry(e.target.value)}><option value="" disabled>请选择地区</option>{draft.countries.map(code => <option key={code} value={code}>{code}</option>)}</select></label><label>自行填写院校<input aria-label="自行填写院校" value={manual} maxLength={200} onChange={e => setManual(e.target.value)} /></label><button className="button small" type="button" disabled={!manual.trim() || !manualCountry || selected.length >= 50} onClick={() => { const name = manual.trim(); if (!selected.some(row => row.country === manualCountry && row.name?.normalize('NFKC').toLowerCase() === name.normalize('NFKC').toLowerCase())) onChange({ ...draft, universities: [...selected, { country: manualCountry, name }] }); setManual('') }}>添加涉及院校</button></div>
       <div className="news-selected-schools">{selected.map((u, i) => <span key={u.knowledgeId ?? `${u.country}:${u.name}`}><span data-verbatim>{u.knowledgeId ? UNIVERSITIES.find(row => row.id === u.knowledgeId)?.names[currentLocale()] : u.name}</span><button type="button" className="text-button" aria-label={`${tr('移除涉及院校')} ${i + 1}`} onClick={() => onChange({ ...draft, universities: selected.filter((_, index) => index !== i) })}>×</button></span>)}</div>
     </section>}
-    <label>动向倾向<select aria-label="动向倾向" value={draft.sentiment} onChange={e => onChange({ ...draft, sentiment: e.target.value as NewsDraft['sentiment'] })}>{NEWS_SENTIMENTS.map(value => <option key={value} value={value}>{newsSentimentLabel(value)}</option>)}</select></label>
+    <fieldset className="news-languages"><legend>动向语言</legend>{LANGUAGES.map(language => <label key={language.value}><input type="checkbox" checked={draft.languages.includes(language.value)} onChange={event => onChange({ ...draft, languages: event.target.checked ? [...draft.languages, language.value] : draft.languages.filter(value => value !== language.value) })} /><span data-verbatim>{language.label}</span></label>)}</fieldset>
+    <p className="field-hint">可多选。动向仅显示在所选语言界面，简体中文与繁体中文互通；正文不会自动翻译。</p>
+    <label>动向倾向<select className={`news-sentiment-select news-${draft.sentiment}`} aria-label="动向倾向" value={draft.sentiment} onChange={e => onChange({ ...draft, sentiment: e.target.value as NewsDraft['sentiment'] })}>{NEWS_SENTIMENTS.map(value => <option className={`news-${value}`} key={value} value={value}>{newsSentimentLabel(value)}</option>)}</select></label>
     <label>动向正文<textarea aria-label="动向正文" maxLength={NEWS_LENGTH} rows={5} value={draft.content} onChange={e => onChange({ ...draft, content: e.target.value })} /></label>
   </fieldset></Localized>
 }
 
 function NewsText({ article }: { article: NewsDraft }) {
-  return <Localized><div className="news-meta"><span className={`news-sentiment news-${article.sentiment}`}>{tr(newsSentimentLabel(article.sentiment))}</span><span className="news-destinations">{article.countries.map(code => <NewsDestination key={code} code={code} />)}</span></div><div className="news-policy-target"><strong>{article.scope === 'schools' ? '指定院校政策' : '该国家/地区政策'}</strong>{article.scope === 'schools' && <ul>{article.universities?.map(u => <li key={u.knowledgeId ?? `${u.country}:${u.name}`} data-verbatim>{u.knowledgeId ? UNIVERSITIES.find(row => row.id === u.knowledgeId)?.names[currentLocale()] : u.name}</li>)}</ul>}</div><p className="news-content" data-verbatim>{article.content}</p></Localized>
+  return <Localized><div className="news-meta"><span className={`news-sentiment news-${article.sentiment}`}>{newsSentimentLabel(article.sentiment)}</span><span className="news-destinations">{article.countries.map(code => <NewsDestination key={code} code={code} />)}</span><span className="news-language-tags" title={tr('动向语言')} data-verbatim>{LANGUAGES.filter(language => article.languages.includes(language.value)).map(language => language.label).join(' · ')}</span></div><div className="news-policy-target"><strong>{article.scope === 'schools' ? '指定院校政策' : '该国家/地区政策'}</strong>{article.scope === 'schools' && <ul>{article.universities?.map(u => <li key={u.knowledgeId ?? `${u.country}:${u.name}`} data-verbatim>{u.knowledgeId ? UNIVERSITIES.find(row => row.id === u.knowledgeId)?.names[currentLocale()] : u.name}</li>)}</ul>}</div><p className="news-content" data-verbatim>{article.content}</p></Localized>
 }
 
 export function LatestNews({ cloud, canSubmit, onClose, onRead }: { cloud: boolean; canSubmit: boolean; onClose: () => void; onRead: (articles: NewsUpdate[]) => void }) {
-  const [articles, setArticles] = useState<NewsArticle[]>([]), [loading, setLoading] = useState(cloud)
-  const [draft, setDraft] = useState(emptyDraft), [error, setError] = useState(''), [message, setMessage] = useState(''), [sending, setSending] = useState(false)
-  const [loaded, setLoaded] = useState(false)
+  const locale = useLocale()
+  const [snapshot, setSnapshot] = useState<{ locale: Locale; articles: NewsArticle[] }>(), [loading, setLoading] = useState(cloud)
+  const [draft, setDraft] = useState<NewsDraft | null>(null), [error, setError] = useState(''), [message, setMessage] = useState(''), [sending, setSending] = useState(false)
   const [submitting, setSubmitting] = useState(false)
-  const mounted = useRef(true)
-  async function reload() {
+  const request = useRef(0)
+  const articles = snapshot?.locale === locale ? snapshot.articles : undefined
+  const reload = useCallback(async () => {
     if (!cloud) return
+    const id = ++request.current
     setLoading(true); setError('')
     try {
-      const result = await cloudRequest<{ articles: unknown }>('news'), rows = parseNewsArticles(result.articles)
-      if (!mounted.current) return
-      setArticles(rows); setLoaded(true); onRead(rows)
-    } catch (e) { setError(e instanceof Error ? e.message : '最新动向暂不可用。') }
-    finally { setLoading(false) }
-  }
-  useEffect(() => { mounted.current = true; void reload(); return () => { mounted.current = false } }, [cloud])
+      const result = await cloudRequest<{ articles: unknown }>('news', 'GET', undefined, { language: locale })
+      const rows = parseNewsArticles(result.articles).filter(article => newsMatchesLanguage(article.languages, locale))
+      if (id !== request.current || currentLocale() !== locale) return
+      setSnapshot({ locale, articles: rows }); onRead(rows)
+    } catch (e) { if (id === request.current) setError(e instanceof Error ? e.message : '最新动向暂不可用。') }
+    finally { if (id === request.current) setLoading(false) }
+  }, [cloud, locale, onRead])
+  useEffect(() => { void reload(); return () => { request.current++ } }, [reload])
   async function submit() {
-    if (!cloud || !canSubmit || sending) return
+    if (!cloud || !canSubmit || !draft || sending) return
     setError(''); setMessage('')
     let value: NewsDraft
     try { value = parseNewsDraft(draft) } catch (e) { setError((e as Error).message); return }
     setSending(true)
-    try { await cloudRequest('user-news-submit', 'POST', value); setDraft(emptyDraft()); setSubmitting(false); setMessage('投稿已送审，审核发布前仅平台管理员可见。') }
+    try { await cloudRequest('user-news-submit', 'POST', value); setDraft(null); setSubmitting(false); setMessage('投稿已送审，审核发布前仅平台管理员可见。') }
     catch (e) { setError(e instanceof Error ? e.message : '投稿失败，请保留草稿。') }
     finally { setSending(false) }
   }
   return <Modal title="最新动向" wide closeOnBackdrop={false} onClose={() => { if (!sending) onClose() }}><Localized><div className="news-reader">
     {!cloud && <p>最新动向在云端提供；离线副本不联网读取或投稿。</p>}
     {error && <PopupNotice text={error} onClose={() => setError('')} />}{message && <PopupNotice text={message} error={false} onClose={() => setMessage('')} />}
-    {cloud && <><div className="section-heading"><h3>已发布动向</h3><div className="news-reader-actions">{canSubmit && <button className="button small primary" disabled={sending} aria-expanded={submitting} aria-controls="news-submission-form" onClick={() => setSubmitting(value => !value)}>向管理员投稿</button>}<button className="button small" disabled={loading || sending} onClick={() => void reload()}>刷新动向</button></div></div>
-      {canSubmit && submitting && <section className="news-submission" id="news-submission-form"><form onSubmit={e => { e.preventDefault(); void submit() }}><p className="field-hint">投稿不会直接公开；管理员可以二次编辑、发布或拒绝。请勿填写个人隐私。</p><NewsFields draft={draft} onChange={setDraft} disabled={sending} /><button className="button primary" disabled={sending}>{sending ? '正在提交…' : '提交审核'}</button></form></section>}
-      {!canSubmit && <p className="field-hint">登录自己的账号后可以投稿。</p>}{loading && <p role="status">正在读取最新动向…</p>}{loaded && !articles.length && <p>暂无已发布动向。</p>}<div className="news-list">{articles.map(a => <article className="news-article" key={a.id}><NewsText article={a} /><time dateTime={a.updatedAt}>{new Date(a.updatedAt).toLocaleString(currentLocale(), { hour12: false })}</time></article>)}</div></>}
+    {cloud && <><div className="section-heading"><h3>已发布动向</h3><div className="news-reader-actions">{canSubmit && <button className="button small primary" disabled={sending} aria-expanded={submitting} aria-controls="news-submission-form" onClick={() => { setDraft(value => value ?? emptyDraft()); setSubmitting(value => !value) }}>向管理员投稿</button>}<button className="button small" disabled={loading || sending} onClick={() => void reload()}>刷新动向</button></div></div>
+      {canSubmit && submitting && draft && <section className="news-submission" id="news-submission-form"><form onSubmit={e => { e.preventDefault(); void submit() }}><p className="field-hint">投稿不会直接公开；管理员可以二次编辑、发布或拒绝。请勿填写个人隐私。</p><NewsFields draft={draft} onChange={setDraft} disabled={sending} /><button className="button primary" disabled={sending}>{sending ? '正在提交…' : '提交审核'}</button></form></section>}
+      {!canSubmit && <p className="field-hint">登录自己的账号后可以投稿。</p>}{loading && <p role="status">正在读取最新动向…</p>}{articles?.length === 0 && <p>暂无已发布动向。</p>}<div className="news-list">{articles?.map(a => <article className="news-article" key={a.id}><NewsText article={a} /><time dateTime={a.updatedAt}>{new Date(a.updatedAt).toLocaleString(locale, { hour12: false })}</time></article>)}</div></>}
   </div></Localized></Modal>
 }
 
@@ -96,7 +102,7 @@ export function NewsManager() {
   return <Localized><section className="panel news-manager"><div className="section-heading"><h2>最新动向管理</h2><div className="login-actions"><button className="button small" disabled={busy} onClick={() => void operation(reload)}>刷新动向</button><button className="button small primary" disabled={busy} onClick={() => { setEditor({ draft: emptyDraft() }); setError('') }}>新增动向</button></div></div>
     <label>审核状态<select aria-label="审核状态" value={filter} onChange={e => setFilter(e.target.value as NewsState | '')}><option value="">全部</option>{(['pending', 'published', 'rejected'] as const).map(state => <option key={state} value={state}>{stateLabel(state)}</option>)}</select></label>
     {error && <PopupNotice text={error} onClose={() => setError('')} />}
-    <div className="news-list">{visible.map(a => <article className="news-article" key={a.id}><div className="news-meta"><strong>{stateLabel(a.state)}</strong><time dateTime={a.createdAt}>{new Date(a.createdAt).toLocaleString(currentLocale(), { hour12: false })}</time>{a.submitter && <span data-verbatim>{a.submitter.username}</span>}</div><NewsText article={a} /><div className="login-actions"><button className="button small" disabled={busy} onClick={() => { setEditor({ id: a.id, draft: { countries: [...a.countries], sentiment: a.sentiment, content: a.content, scope: a.scope ?? 'country', ...(a.universities ? { universities: structuredClone(a.universities) } : {}) } }); setError('') }}>编辑与审核</button><button className="button small danger-quiet" disabled={busy} onClick={() => { if (window.confirm(tr('确认永久删除这篇动向？此操作无法撤销。'))) void operation(async () => { await cloudRequest('operator-news-delete', 'POST', { id: a.id, revision, confirmed: true }) }) }}>删除动向</button></div></article>)}</div>
+    <div className="news-list">{visible.map(a => <article className="news-article" key={a.id}><div className="news-meta"><strong>{stateLabel(a.state)}</strong><time dateTime={a.createdAt}>{new Date(a.createdAt).toLocaleString(currentLocale(), { hour12: false })}</time>{a.submitter && <span data-verbatim>{a.submitter.username}</span>}</div><NewsText article={a} /><div className="login-actions"><button className="button small" disabled={busy} onClick={() => { setEditor({ id: a.id, draft: { ...parseNewsDraft(a), scope: a.scope ?? 'country' } }); setError('') }}>编辑与审核</button><button className="button small danger-quiet" disabled={busy} onClick={() => { if (window.confirm(tr('确认永久删除这篇动向？此操作无法撤销。'))) void operation(async () => { await cloudRequest('operator-news-delete', 'POST', { id: a.id, revision, confirmed: true }) }) }}>删除动向</button></div></article>)}</div>
     {!visible.length && <p>当前没有这类动向。</p>}
     {editor && <Modal title="编辑与审核" wide closeOnBackdrop={false} onClose={() => { if (!busy) setEditor(null) }}><p className="field-hint">核对正文后再发布；待审核与已拒绝内容不会公开。</p><NewsFields draft={editor.draft} onChange={draft => setEditor({ ...editor, draft })} disabled={busy} /><button className="button small" disabled={busy} onClick={() => void operation(reload)}>刷新动向</button><div className="news-editor-actions"><button className="button" disabled={busy} onClick={() => setEditor(null)}>取消</button><button className="button" disabled={busy} onClick={() => void save('pending')}>保存待审核</button><button className="button danger-quiet" disabled={busy} onClick={() => void save('rejected')}>拒绝投稿</button><button className="button primary" disabled={busy} onClick={() => void save('published')}>确认发布</button></div></Modal>}
   </section></Localized>

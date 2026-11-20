@@ -41,10 +41,13 @@ import { finalProgram } from './lib/finalDecision'
 import { RevokeFinalProgram } from './components/FinalDecision'
 import { Celebration } from './components/Celebration'
 import { CAPACITY_ERROR, exceedsAccountCapacity } from './lib/accountCapacity'
+import { updateProgramTag } from './lib/programConfiguration'
+import type { ProgramTagKind } from './lib/programConfiguration'
 
 const AdvancedAdmin = deferred<ComponentProps<typeof import('./components/AdvancedAdmin').AdvancedAdmin>>(() => import('./components/AdvancedAdmin').then(m => ({ default: m.AdvancedAdmin })), '管理院校、标签与档位')
 const UniversityKnowledge = deferred<ComponentProps<typeof import('./components/UniversityKnowledge').UniversityKnowledge>>(() => import('./components/UniversityKnowledge').then(m => ({ default: m.UniversityKnowledge })), '院校知识库')
-const SailingMap = deferred<ComponentProps<typeof import('./components/SailingMap').SailingMap>>(() => import('./components/SailingMap').then(m => { m.prepareSailingOrigin(); return { default: m.SailingMap } }), '启航地图')
+const loadSailingMap = () => import('./components/SailingMap')
+const SailingMap = deferred<ComponentProps<typeof import('./components/SailingMap').SailingMap>>(() => loadSailingMap().then(m => ({ default: m.SailingMap })), '启航地图')
 const LatestNews = deferred<ComponentProps<typeof import('./components/LatestNews').LatestNews>>(() => import('./components/LatestNews').then(m => ({ default: m.LatestNews })), '最新动向')
 
 function download(text: string, filename: string) {
@@ -88,7 +91,7 @@ interface WorkspaceProps { mode: ViewMode; onExit: () => void; onCloud: () => vo
 interface DataStore {
   data: AppData; error: string; raw: string | null; savedAt: Date | null
   commit: (next: AppData, replace?: boolean, businessChange?: boolean) => boolean | Promise<boolean>
-  ready?: boolean; busy?: boolean; reload?: () => Promise<void>; detailVisibility?: DetailVisibility
+  ready?: boolean; busy?: boolean; reload: () => boolean | Promise<boolean>; detailVisibility?: DetailVisibility
   hideSensitive?: () => Promise<void>; revealSensitive?: () => Promise<void>
 }
 function LocalWorkspace(props: WorkspaceProps) {
@@ -101,7 +104,7 @@ function LocalWorkspace(props: WorkspaceProps) {
     catch { detailVisibility = { restricted: true, hiddenFields: [...SENSITIVE_FIELDS] }; securityError = '查看密码设置无效。' }
   }
   const data = detailVisibility.restricted ? restrictedDetail(store.data, detailVisibility.hiddenFields) : store.data
-  return <CustomizationContext.Provider value={data.customization}><Workspace {...props} cloud={false} store={{ ...store, data, detailVisibility, error: store.error || securityError, reload: async () => { refresh(value => value + 1) }, hideSensitive: async () => { revokeLocalDetail(); rememberConcealed('local', true); setConcealed(true) }, revealSensitive: async () => { rememberConcealed('local', false); setConcealed(false); refresh(value => value + 1) } }} /></CustomizationContext.Provider>
+  return <CustomizationContext.Provider value={data.customization}><Workspace {...props} cloud={false} store={{ ...store, data, detailVisibility, error: store.error || securityError, hideSensitive: async () => { revokeLocalDetail(); rememberConcealed('local', true); setConcealed(true) }, revealSensitive: async () => { rememberConcealed('local', false); setConcealed(false); refresh(value => value + 1) } }} /></CustomizationContext.Provider>
 }
 function CloudWorkspace(props: WorkspaceProps) {
   const account = useAccount()
@@ -112,9 +115,11 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
   const shared = sharedUser !== undefined
   const editable = !shared && mode === 'admin'
   const account = useAccount()
+  const locale = useLocale()
+  const originScope = shared ? null : !cloud ? 'local' : account?.id ? `account:${account.id}` : account ? null : 'cloud:legacy'
   const { data, commit, error, raw, savedAt, busy = false, ready = true, reload, detailVisibility = FULL_DETAIL, hideSensitive, revealSensitive } = store
   const [tool, setTool] = useState<'migration' | 'password' | 'viewer' | 'advanced' | 'knowledge' | 'map' | 'news' | 'guide' | 'login' | 'logout' | 'code' | 'unlock' | 'conceal' | null>(null)
-  const news = useNewsUpdates(cloud && mode !== 'large')
+  const news = useNewsUpdates(cloud && mode !== 'large', locale)
   const [switching, setSwitching] = useState(false)
   const [switchError, setSwitchError] = useState('')
   const [viewSort, setViewSort] = useState<SortMode | null>(null)
@@ -140,6 +145,11 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
     onSort: async (sortMode: SortMode) => { if (editable) await commit({ ...data, sortMode }, false, false); else setViewSort(sortMode) },
     onClearFilter: () => setFilter(null),
     onEdit: (id: string, stage: StageKey) => setEditor({ id, stage }),
+    onTag: async (id: string, kind: ProgramTagKind, tagId: string) => {
+      if (!editable || !await commit(updateProgramTag(data, id, kind, tagId))) return false
+      notify('专业标签已更新。')
+      return true
+    },
   }), [data, commit, editable, notify])
 
   async function exit(toDetail = false) {
@@ -181,6 +191,11 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
     return true
   }
 
+  function openMap() {
+    void loadSailingMap().then(module => module.prepareSailingOrigin(originScope)).catch(() => { /* The deferred map exposes loading failures. */ })
+    setTool('map')
+  }
+
   if (!ready) return <Localized><main className="mode-page"><section className="panel loading-panel"><h1>{error ? '云端数据尚不可用' : '正在读取云端存档…'}</h1>{error && <p className="form-error" role="alert">{error}</p>}<div className="login-actions"><button className="button" onClick={() => void exit()}>返回模式选择</button><button className="button primary" onClick={() => void reload?.()}>重新读取云端</button></div></section></main></Localized>
   if (mode === 'large') return <OfferView data={data} onExit={() => void exit()} error={error} cloud={cloud} />
 
@@ -197,17 +212,17 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
       </div></div>
       {editable && <input ref={fileInput} type="file" accept=".json,application/json" hidden aria-label="选择备份 JSON 文件" onChange={event => { const file = event.target.files?.[0]; if (file) void importFile(file) }} />}
     </header>
-    <div className="advanced-toolbar">{editable && <><button className="button small" disabled={busy} onClick={() => setTool('guide')}>管理员使用说明</button><button className="button small primary" disabled={busy} onClick={() => setTool('advanced')}>管理院校、标签与档位</button></>}<button className="button small" disabled={busy} onClick={() => setTool('knowledge')}>院校知识库</button><button className="button small" disabled={busy} onClick={() => setTool('map')}>启航地图</button><button className="button small news-button" disabled={busy} onClick={() => setTool('news')}>最新动向{news.unread && <span className="news-dot" role="img" aria-label="有新动向" />}</button>{editable && cloud && account?.role === 'user' && <>{!account.experience && <button className="button small" disabled={busy} onClick={() => setTool('code')}>动态验证码</button>}{!data.programs.length && <button className="button small primary" disabled={busy} onClick={() => setTool('advanced')}>添加第一个院校 / 专业</button>}</>}</div>
+    <div className="advanced-toolbar">{editable && <><button className="button small" disabled={busy} onClick={() => setTool('guide')}>管理员使用说明</button><button className="button small primary" disabled={busy} onClick={() => setTool('advanced')}>管理院校、标签与档位</button></>}<button className="button small" disabled={busy} onClick={() => setTool('knowledge')}>院校知识库</button><button className="button small" disabled={busy} onClick={openMap}>启航地图</button><button className="button small news-button" disabled={busy} onClick={() => setTool('news')}>最新动向{news.unread && <span className="news-dot" role="img" aria-label="有新动向" />}</button>{editable && cloud && account?.role === 'user' && <>{!account.experience && <button className="button small" disabled={busy} onClick={() => setTool('code')}>动态验证码</button>}{!data.programs.length && <button className="button small primary" disabled={busy} onClick={() => setTool('advanced')}>添加第一个院校 / 专业</button>}</>}</div>
     <main>
       {!editable && detailVisibility.restricted && <p className="readonly-caption">当前为公开只读内容，部分信息由管理员隐藏。输入查看密码可显示完整内容。</p>}
       <div className="page-intro"><p>把复杂的申请，变成清晰的下一步。</p><span><i className="live-dot" />{data.programs.length} 个目标专业 · {cloud ? '云端共享管理' : '全程本地管理'}</span></div>
       <p className="latest-update">信息最新修改时间：<time dateTime={data.updatedAt ?? undefined}>{formatUpdatedAt(data.updatedAt, currentLocale())}</time></p>
       {error && <PopupNotice key={`${error}-${storageNoticeId}`} className="storage-error" text={error}>{raw !== null && editable && <button className="button" onClick={() => download(raw, `Flamescion-原始存档-${localDate()}.json`)}>导出原始存档</button>}{cloud && reload && <button className="button" disabled={busy} onClick={async () => { if (window.confirm(tr('载入云端最新数据会关闭当前编辑并丢弃未保存草稿，确定继续？请先复制需要保留的内容。'))) { setEditor(null); setFilter(null); await reload() } }}>载入云端最新数据</button>}</PopupNotice>}
-      <div className="top-grid"><Overview programs={data.programs} tasks={tasks} data={data} /><TaskCalendar tasks={tasks} programs={data.programs} onOpen={openTask} readOnly={!editable} /></div>
-      <WaitingPanel data={data} readOnly={!editable} disabled={busy} onSave={(next, businessChange = true) => commit(next, false, businessChange)} />
+       <div className="top-grid"><Overview programs={data.programs} tasks={tasks} data={data} /><TaskCalendar tasks={tasks} programs={data.programs} schools={data.schools} onOpen={openTask} readOnly={!editable} /></div>
+       <WaitingPanel data={data} readOnly={!editable} disabled={busy} onRefresh={reload} onSave={(next, businessChange = true) => commit(next, false, businessChange)} />
       <StageSummary data={data} filter={filter} readOnly={!editable} disabled={busy} onPreparation={async preparation => { if (!editable) return false; return await commit(updatePreparation(data, preparation)) }} onFilter={value => { setFilter(value); setFilterResetToken(v => v + 1); document.getElementById('programs')?.scrollIntoView({ block: 'start', behavior: 'smooth' }) }} />
-      <ProgramTable key={JSON.stringify(detailVisibility)} schools={data.schools} filterResetToken={filterResetToken} programs={data.programs} sortMode={sortMode} pinnedIds={data.pinnedIds} readOnly={!editable} filter={filter} highlighted={highlighted} {...tableActions} />
-      <div className="supporting-grid" key={`summaries-${JSON.stringify(detailVisibility)}`}><RecommendationBoard data={data} readOnly={!editable} disabled={busy} onSave={next => commit(next)} /><ExpenseSummary programs={data.programs} /></div>
+       <ProgramTable key={JSON.stringify(detailVisibility)} schools={data.schools} filterResetToken={filterResetToken} programs={data.programs} sortMode={sortMode} pinnedIds={data.pinnedIds} readOnly={!editable} disabled={busy} filter={filter} highlighted={highlighted} {...tableActions} />
+       <div className="supporting-grid" key={`summaries-${JSON.stringify(detailVisibility)}`}><RecommendationBoard data={data} readOnly={!editable} disabled={busy} onSave={next => commit(next)} /><ExpenseSummary programs={data.programs} settlement={data.expenseSettlement} /></div>
       <GlobalTasks data={data} readOnly={!editable} onToggle={async (key, value) => { if (await commit({ ...data, globals: { ...data.globals, [key]: value } })) notify('入学准备清单已更新。') }} />
     </main>
     <footer className="app-footer"><span><Icon name="shield" size={15} />{cloud ? '只有管理员可修改数据或访问设置。' : '你的进度、备注和金额只保存在此浏览器，不上传服务器。'}</span><span>{cloud ? '约每 30 秒检查更新；离线不会自动保存。' : '记得定期导出备份，为每一步留一份底。'}</span></footer>
@@ -217,9 +232,9 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
     {tool === 'migration' && !cloud && <CloudMigration onClose={() => setTool(null)} onComplete={onCloud} />}
     {tool === 'password' && cloud && <CloudPassword onClose={() => setTool(null)} onChanged={() => { setTool(null); void reload?.(); notify('云端管理员密码已修改，其他设备的旧会话已失效。') }} />}
     {tool === 'viewer' && editable && <ViewerPassword cloud={cloud} onClose={() => setTool(null)} onChanged={async () => { await reload?.(); window.dispatchEvent(new Event('flamescion-security-changed')); setTool(null); notify('查看密码或访问设置已保存，管理员密码与申请数据不变。') }} />}
-    {tool === 'advanced' && editable && <AdvancedAdmin data={data} onClose={() => setTool(null)} onSave={async next => { const ok = await commit(next); if (ok) { setFilter(null); setEditor(null); setHighlighted(null); notify('院校、标签与档位配置已保存。') } return ok }} />}
+     {tool === 'advanced' && editable && <AdvancedAdmin data={data} disabled={busy} onClose={() => setTool(null)} onSave={async (next, businessChange = true) => { const ok = await commit(next, false, businessChange); if (ok) { setFilter(null); setEditor(null); setHighlighted(null); notify('院校、标签与档位配置已保存。') } return ok }} />}
     {tool === 'knowledge' && <UniversityKnowledge cloud={cloud} onClose={() => setTool(null)} />}
-    {tool === 'map' && <SailingMap data={data} onClose={() => setTool(null)} />}
+    {tool === 'map' && <SailingMap key={originScope ?? 'unremembered'} data={data} originScope={originScope} onClose={() => setTool(null)} />}
     {tool === 'news' && <LatestNews cloud={cloud} canSubmit={!shared && account?.role === 'user' && !account.experience} onClose={() => setTool(null)} onRead={news.markSeen} />}
     {tool === 'guide' && editable && <AdminGuide onClose={() => setTool(null)} />}
     {tool === 'code' && editable && cloud && account?.role === 'user' && <UserCode onClose={() => setTool(null)} />}

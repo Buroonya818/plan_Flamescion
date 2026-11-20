@@ -1,5 +1,17 @@
 import type { AppData, Program, SchoolInfo } from '../types'
+import { configFor } from './customization'
 import { parseSchoolInfo } from './schools'
+
+export type ProgramTagKind = 'priority' | 'difficulty'
+export function updateProgramTag(data: AppData, id: string, kind: ProgramTagKind, tagId: string): AppData {
+  const program = data.programs.find(p => p.id === id), config = configFor(data)
+  const tag = config[kind].find(tag => tag.id === tagId)
+  if (!program || !tag) throw new Error('专业或标签已变化，请重新选择。')
+  if ((kind === 'priority' ? program.priority : program.difficultyCode) === tagId) return data
+  const updatedAt = new Date().toISOString()
+  const change = kind === 'priority' ? { priority: tag.id } : { difficultyCode: tag.id, difficulty: tag.label }
+  return { ...data, schemaVersion: 2, customization: config, updatedAt, programs: data.programs.map(p => p.id === id ? { ...p, ...change, updatedAt } : p) }
+}
 
 export function schoolsFor(data: AppData): SchoolInfo[] {
   const schools = new Map((data.schools ?? []).map(s => [s.name, { ...s }]))

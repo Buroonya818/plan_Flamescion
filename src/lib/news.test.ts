@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { hasNewsUpdates, NEWS_SEEN_KEY, parseNewsArticles, parseNewsDraft, parseNewsUpdates, readNewsSeen } from './news'
+import { hasNewsUpdates, NEWS_SEEN_KEY, parseNewsArticles, parseNewsDraft, parseNewsUpdates, readNewsSeen, rememberNewsVersions } from './news'
 import { UNIVERSITIES } from '../data/universities'
 import countries from '../data/newsUniversityCountries.json' with { type: 'json' }
 
@@ -15,22 +15,25 @@ describe('latest developments public schema and unread metadata', () => {
     expect(publicRecord.scope).toBe('schools'); expect(publicRecord).not.toHaveProperty('submitter'); expect(publicRecord).not.toHaveProperty('moderation')
   })
   it('uses only existing destinations, canonical ordering, explicit impact, nonempty bounded plain text', () => {
-    expect(parseNewsDraft({ countries: ['USA', 'GBR'], sentiment: 'positive', content: '  <b>用户原文</b>  ' })).toEqual({ countries: ['GBR', 'USA'], sentiment: 'positive', content: '<b>用户原文</b>' })
-    for (const changes of [{ countries: [] }, { countries: ['XXX'] }, { countries: ['USA', 'USA'] }, { sentiment: 'normal' }, { content: ' ' }, { content: 'x'.repeat(4001) }]) expect(() => parseNewsDraft({ countries: ['USA'], sentiment: 'neutral', content: '原文', ...changes })).toThrow()
+    expect(parseNewsDraft({ countries: ['USA', 'GBR'], languages: ['ja', 'zh-CN'], sentiment: 'positive', content: '  <b>用户原文</b>  ' })).toEqual({ countries: ['GBR', 'USA'], languages: ['zh-CN', 'ja'], sentiment: 'positive', content: '<b>用户原文</b>' })
+    for (const changes of [{ countries: [] }, { countries: ['XXX'] }, { countries: ['USA', 'USA'] }, { languages: [] }, { languages: 'en' }, { languages: ['en', 'en'] }, { languages: ['fr'] }, { sentiment: 'normal' }, { content: ' ' }, { content: 'x'.repeat(4001) }]) expect(() => parseNewsDraft({ countries: ['USA'], sentiment: 'neutral', content: '原文', ...changes })).toThrow()
   })
   it('projects public fields only and rejects malformed ids, versions or timestamps', () => {
     const raw = { id, version: 1, countries: ['USA'], sentiment: 'negative', content: '正文', publishedAt: date, updatedAt: date, submitter: { accountId: id, username: 'Private' }, state: 'published', internal: 'secret' }
-    expect(parseNewsArticles([raw])).toEqual([{ id, version: 1, countries: ['USA'], sentiment: 'negative', content: '正文', publishedAt: date, updatedAt: date }])
+    expect(parseNewsArticles([raw])).toEqual([{ id, version: 1, countries: ['USA'], languages: ['zh-CN'], sentiment: 'negative', content: '正文', publishedAt: date, updatedAt: date }])
     for (const changes of [{ version: 0 }, { version: 1.2 }, { id: '../evil' }, { updatedAt: 'not-date' }]) expect(() => parseNewsArticles([{ ...raw, ...changes }])).toThrow()
     expect(() => parseNewsUpdates([{ id, version: 1 }, { id, version: 2 }])).toThrow()
   })
-  it('unread state tracks only published versions, drops deleted ids and tolerates unavailable or corrupt optional storage', () => {
+  it('unread tracks published versions, including when the reader switches languages', () => {
     const storage = { getItem: (key: string) => key === NEWS_SEEN_KEY ? JSON.stringify({ [id]: 1, invalid: 2 }) : null }
     const seen = readNewsSeen(storage)
     expect(seen).toEqual({ [id]: 1 })
     expect(hasNewsUpdates([{ id, version: 1 }], seen)).toBe(false)
     expect(hasNewsUpdates([{ id, version: 2 }], seen)).toBe(true)
     expect(hasNewsUpdates([], seen)).toBe(false)
+    const other = '00000000-0000-4000-8000-000000000002'
+    expect(rememberNewsVersions({ [id]: 2 }, [{ id: other, version: 3 }, { id, version: 1 }])).toEqual({ [id]: 2, [other]: 3 })
+    expect(rememberNewsVersions(seen, [])).toEqual(seen)
     expect(readNewsSeen({ getItem: () => '{broken' })).toEqual({})
     expect(readNewsSeen({ getItem: () => { throw new Error('blocked') } })).toEqual({})
   })

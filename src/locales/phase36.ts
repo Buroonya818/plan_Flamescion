@@ -1,6 +1,6 @@
 import { CAPACITY_ERROR, CAPACITY_HELP } from '../lib/accountCapacity'
 import * as guide from '../data/release260Guide'
-import { CURRENT_RELEASE as release } from '../data/currentRelease'
+import { RELEASE_260 as release } from '../data/release260'
 
 export const phase36Messages: Record<string, readonly [string, string, string]> = {
   '路线总览': ['Route overview', 'ルート一覧図', 'Routenübersicht'],

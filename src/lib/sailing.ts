@@ -38,17 +38,19 @@ export function sailingRoutes(data: Pick<AppData, 'programs' | 'schools'>, mode:
   return { routes: [...routes.values()], unavailable: [...unavailable] }
 }
 
-export function readSailingOrigin(storage: Pick<Storage, 'getItem'>, cityIds: ReadonlySet<string>): string | null {
+const originKey = (scope: string) => scope === 'local' ? SAILING_ORIGIN_KEY : `${SAILING_ORIGIN_KEY}:${scope}`
+export function readSailingOrigin(storage: Pick<Storage, 'getItem'>, cityIds: ReadonlySet<string>, scope: string | null = 'local'): string | null {
+  if (scope === null) return null
   try {
-    const raw = storage.getItem(SAILING_ORIGIN_KEY)
+    const raw = storage.getItem(originKey(scope))
     if (!raw || raw.length > 128) return null
     const value = JSON.parse(raw)
     return value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === 2 && value.version === 1 && typeof value.cityId === 'string' && cityIds.has(value.cityId) ? value.cityId : null
   } catch { return null }
 }
-export function rememberSailingOrigin(storage: Pick<Storage, 'setItem'>, cityId: string, cityIds: ReadonlySet<string>): boolean {
-  if (!cityIds.has(cityId)) return false
-  try { storage.setItem(SAILING_ORIGIN_KEY, JSON.stringify({ version: 1, cityId })); return true } catch { return false }
+export function rememberSailingOrigin(storage: Pick<Storage, 'setItem'>, cityId: string, cityIds: ReadonlySet<string>, scope: string | null = 'local'): boolean {
+  if (scope === null || !cityIds.has(cityId)) return false
+  try { storage.setItem(originKey(scope), JSON.stringify({ version: 1, cityId })); return true } catch { return false }
 }
 
 export type GlobePoint = readonly [number, number, number]

@@ -3,9 +3,9 @@ import { APP_VERSION, RELEASE_NOTES } from '../src/data/information'
 import { STORAGE_KEY } from '../src/lib/domain'
 
 const key = 'flamescion.release.seen.v1'
-test.use({ storageState: { cookies: [], origins: [] } })
+test.use({ storageState: { cookies: [], origins: [] }, locale: 'zh-CN' })
 
-test('fresh visits receive only the current release, acknowledge locally once, and retain full historical notes separately', async ({ page }) => {
+test('fresh visits receive only the current release, acknowledge locally once, and retain full historical notes separately', { tag: '@release' }, async ({ page }) => {
   await page.goto('/')
   const notice = page.getByRole('dialog', { name: '本次版本更新', exact: true })
   await expect(notice).toBeVisible()

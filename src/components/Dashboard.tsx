@@ -7,7 +7,7 @@ import { Icon } from './Icon'
 import { Modal } from './Modal'
 import { useCustomization } from './CustomizationContext'
 import { configFor, globalComplete, globalOption, optionStyle } from '../lib/customization'
-import { currentLocale, Localized, tr } from '../lib/i18n'
+import { currentLocale, Localized, tf, tr } from '../lib/i18n'
 import { taskUrgency } from '../lib/dates'
 import { useToday } from './WaitingPanel'
 import { useDetailVisibility } from './DetailVisibilityContext'
@@ -16,6 +16,9 @@ import { PreparationPanel } from './PreparationPanel'
 import type { Preparation } from '../types'
 import { finalProgram } from '../lib/finalDecision'
 import { FinalProgramCard } from './FinalDecision'
+import { InterviewTime } from './AdmissionFields'
+import { compareInterview } from '../lib/admission'
+import { schoolDisplay } from '../lib/schoolDisplay'
 
 export function Overview({ programs, tasks, data }: { programs: Program[]; tasks: Task[]; data?: AppData }) {
   const collapse = usePanelCollapse('申请总览')
@@ -40,24 +43,35 @@ export function Overview({ programs, tasks, data }: { programs: Program[]; tasks
   </section></Localized>
 }
 
-export function TaskCalendar({ tasks, programs, onOpen, readOnly = false }: { tasks: Task[]; programs: Program[]; onOpen: (id: string, stage: StageKey) => void; readOnly?: boolean }) {
+export function TaskCalendar({ tasks, programs, schools, onOpen, readOnly = false }: { tasks: Task[]; programs: Program[]; schools?: AppData['schools']; onOpen: (id: string, stage: StageKey) => void; readOnly?: boolean }) {
   const collapse = usePanelCollapse('任务日历')
   const [month, setMonth] = useState(() => { const now = new Date(); return { year: now.getFullYear(), month: now.getMonth() } })
   const [selectedDate, setSelectedDate] = useState<string | null>(null)
   const today = useToday()
   const counts = new Map<string, number>()
-  for (const task of tasks) counts.set(task.date, (counts.get(task.date) ?? 0) + 1)
-  const dayTasks = tasks.filter(task => task.date === selectedDate)
+  const interviewCounts = new Map<string, number>()
+  for (const task of tasks) {
+    counts.set(task.date, (counts.get(task.date) ?? 0) + 1)
+    if (task.interview) interviewCounts.set(task.date, (interviewCounts.get(task.date) ?? 0) + 1)
+  }
+  const dayTasks = tasks.filter(task => task.date === selectedDate).sort((a, b) => a.interview && b.interview ? compareInterview(a.interview, b.interview) : Number(!!b.interview) - Number(!!a.interview))
+  const next = tasks.filter(task => task.interview && task.date >= today).sort((a, b) => compareInterview(a.interview!, b.interview!))[0]
+  const nextProgram = next && programs.find(program => program.id === next.programId)
+  const programName = (program: Program) => `${schoolDisplay(program.school, schools, currentLocale())} · ${currentLocale().startsWith('zh') || !program.nameEn ? program.nameZh : program.nameEn}`
   function move(delta: number) { const next = new Date(month.year, month.month + delta, 1); setMonth({ year: next.getFullYear(), month: next.getMonth() }) }
+  function showDate(date: string) { const [year, month] = date.split('-').map(Number); setMonth({ year, month: month - 1 }); setSelectedDate(date) }
   return <Localized><section className="panel calendar-panel" aria-labelledby="calendar-heading">
     <div className="section-heading"><h2 id="calendar-heading"><Icon name="calendar" />任务日历</h2>{collapse.toggle}</div>
     <CollapseBody {...collapse}>
-    <div className="calendar-inner"><div className="calendar-toolbar"><div className="month-controls"><button className="icon-button" aria-label="上个月" onClick={() => move(-1)}><Icon name="left" size={16} /></button><h3>{new Date(month.year, month.month).toLocaleDateString(currentLocale(), { year: 'numeric', month: 'long' })}</h3><button className="icon-button" aria-label="下个月" onClick={() => move(1)}><Icon name="right" size={16} /></button></div><button className="today-button" onClick={() => { const now = new Date(); setMonth({ year: now.getFullYear(), month: now.getMonth() }) }}>回到今天</button></div>
+    <div className="calendar-inner">
+      {next?.interview && nextProgram && <button className="calendar-interview-banner" type="button" onClick={() => showDate(next.date)}><Icon name="calendar" size={20} /><span><strong>最近的面试</strong><InterviewTime interview={next.interview} /><small data-verbatim>{programName(nextProgram)}</small></span><Icon name="right" size={17} /></button>}
+      <div className="calendar-toolbar"><div className="month-controls"><button className="icon-button" aria-label="上个月" onClick={() => move(-1)}><Icon name="left" size={16} /></button><h3>{new Date(month.year, month.month).toLocaleDateString(currentLocale(), { year: 'numeric', month: 'long' })}</h3><button className="icon-button" aria-label="下个月" onClick={() => move(1)}><Icon name="right" size={16} /></button></div><button className="today-button" onClick={() => { const now = new Date(); setMonth({ year: now.getFullYear(), month: now.getMonth() }) }}>回到今天</button></div>
       <div className="weekdays">{['一','二','三','四','五','六','日'].map(day => <span key={day}>{day}</span>)}</div>
       <div className="calendar-grid">{monthDays(month.year, month.month).map(day => {
         const count = counts.get(day.date) ?? 0
+        const interviews = interviewCounts.get(day.date) ?? 0
         const urgency = taskUrgency(day.date, today)
-        return <button key={day.date} data-testid={`day-${day.date}`} aria-label={`${day.date}，${count} 个待办任务`} title={count ? tr(urgency.label) : undefined} style={count ? { backgroundColor: urgency.background, borderColor: urgency.color } : undefined} aria-current={day.date === today ? 'date' : undefined} className={`calendar-day ${day.inMonth ? '' : 'outside-month'} ${day.date === today ? 'is-today' : ''} ${count ? 'has-tasks' : ''}`} onClick={() => setSelectedDate(day.date)}><span>{day.day}</span>{count > 0 && <strong className="task-count" style={{ backgroundColor: urgency.color, borderColor: urgency.color, color: '#FFFFFF' }}>{count}</strong>}</button>
+        return <button key={day.date} data-testid={`day-${day.date}`} aria-label={interviews ? tf('{0}，{1} 个待办任务，含 {2} 场面试', [day.date, count, interviews]) : `${day.date}，${count} 个待办任务`} title={interviews ? tr('面试提醒') : count ? tr(urgency.label) : undefined} style={count && !interviews ? { backgroundColor: urgency.background, borderColor: urgency.color } : undefined} aria-current={day.date === today ? 'date' : undefined} className={`calendar-day ${day.inMonth ? '' : 'outside-month'} ${day.date === today ? 'is-today' : ''} ${count ? 'has-tasks' : ''}${interviews ? ' has-interview' : ''}`} onClick={() => setSelectedDate(day.date)}><span>{day.day}{interviews > 0 && <i className="interview-day-mark" aria-hidden="true">!</i>}</span>{count > 0 && <strong className="task-count" style={{ backgroundColor: interviews ? '#5b21b6' : urgency.color, borderColor: interviews ? '#5b21b6' : urgency.color, color: '#FFFFFF' }}>{count}</strong>}</button>
       })}</div>
       <div className="calendar-legend"><span><i className="legend-dot" />数字 = 当天未完成任务数</span><span>{tasks.length ? `已安排 ${tasks.length} 项待办` : '设置计划日期，待办会出现在这里'}</span></div>
     </div>
@@ -67,7 +81,7 @@ export function TaskCalendar({ tasks, programs, onOpen, readOnly = false }: { ta
       <div className="day-task-list">{dayTasks.map(task => {
         const program = programs.find(p => p.id === task.programId)!
         const progress = program.stages[task.stage]
-        return <button key={`${task.programId}-${task.stage}`} className="day-task" onClick={() => { setSelectedDate(null); onOpen(task.programId, task.stage) }}><span className="mini-serial">{String(program.serial).padStart(2, '0')}</span><div><strong data-verbatim>{program.school} · {program.nameZh}</strong><div className="task-meta"><span>{STAGES.find(s => s.key === task.stage)!.label}</span><StatusBadge stage={task.stage} status={progress.status} /></div><small>计划日期：{task.date}</small>{progress.note && <p data-verbatim>{progress.note}</p>}</div><Icon name="right" size={17} /></button>
+         return <button key={`${task.programId}-${task.stage}-${task.interview?.id ?? ''}`} className={`day-task${task.interview ? ' day-task-interview' : ''}`} onClick={() => { setSelectedDate(null); onOpen(task.programId, task.stage) }}><span className="mini-serial">{String(program.serial).padStart(2, '0')}</span><div><strong data-verbatim>{programName(program)}</strong><div className="task-meta"><span>{task.interview ? '面试提醒' : STAGES.find(s => s.key === task.stage)!.label}</span><StatusBadge stage={task.stage} status={progress.status} /></div>{task.interview ? <InterviewTime interview={task.interview} /> : <small>计划日期：{task.date}</small>}{progress.note && <p data-verbatim>{progress.note}</p>}</div><Icon name="right" size={17} /></button>
       })}</div>
       <div className="modal-footer"><span /><button className="button" onClick={() => setSelectedDate(null)}>关闭</button></div>
     </Modal>}

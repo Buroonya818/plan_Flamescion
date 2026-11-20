@@ -44,7 +44,7 @@ describe('v2 configurable archives', () => {
     expect(clear.globals.visa).toBe(false)
     expect(() => parseBackup(clear)).not.toThrow()
   })
-  it.each(STAGE_KEYS)('%s recognizes custom status, color, completion and advancement', stage => {
+  it.each(STAGE_KEYS.filter(stage => stage !== 'admission'))('%s recognizes custom status, color, completion and advancement', stage => {
     const data = extended(createInitialData())
     data.customization!.stages[stage].push({ ...custom })
     data.programs[0].stages[stage].status = custom.value
@@ -57,6 +57,19 @@ describe('v2 configurable archives', () => {
     expect(sortPrograms(data.programs, 'progress', [], data.customization)[0].id).toBe('program-001')
     data.customization!.stages[stage].at(-1)!.complete = true
     expect(tasksFor(data.programs, data.customization)).toHaveLength(0)
+  })
+  it('keeps custom admission labels and colors as follow-ups without treating their legacy flags as the main status', () => {
+    const data = extended(createInitialData())
+    const option = { ...custom, color: '#123456', advances: true, complete: true }
+    data.customization!.stages.admission.push(option)
+    const legacy = data.programs[0].stages.admission
+    legacy.status = option.value; legacy.date = '2027-01-01'
+    const next = parseBackup(data)
+    expect(next.programs[0].stages.admission).toMatchObject({ status: '等待中', admissionEvents: [{ kind: option.value, date: legacy.date }] })
+    expect(next.customization!.stages.admission.at(-1)).toEqual(option)
+    expect(statusCounts(next.programs, 'admission', next.customization).get('等待中')).toBe(1)
+    expect(statusCounts(next.programs, 'admission', next.customization).has(option.value)).toBe(false)
+    expect(tasksFor(next.programs, next.customization)).toHaveLength(1)
   })
   it.each(GLOBAL_TASKS)('$key global completion uses semantics rather than string truthiness', ({ key }) => {
     const data = extended(createInitialData())

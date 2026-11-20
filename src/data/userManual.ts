@@ -8,11 +8,12 @@ import { CREST_PRIVACY_GUIDE, NEWS231_GUIDE, VISUAL_RECOMMENDATION_GUIDE } from 
 import { NEWS240_GUIDE } from './release240Guide'
 import { MOBILE250_GUIDE, NEWS250_GUIDE, WAITING250_GUIDE } from './release250Guide'
 import { DIFFICULTY251_GUIDE, FINAL251_GUIDE, WAITING_SORT251_GUIDE } from './release251Guide'
+import { ADMISSION261_GUIDE, EXPENSE261_GUIDE, FILTER261_GUIDE, INTERVIEW261_GUIDE, LANGUAGE261_GUIDE, MAP261_GUIDE, NEWS261_GUIDE, RECOMMENDATION261_GUIDE, TAG261_GUIDE, WAITING261_GUIDE } from './release261Guide'
 /** Public, static help only: no account records, credentials or private source attachments. */
 export const USER_MANUAL = [
   { id: 'start', title: '开始使用与语言', paragraphs: [
     START260_GUIDE,
-    '页面顶部可切换简体中文、繁体中文、英语、日语和德语。学校、专业、备注及自定义名称保留原文；切换语言不会修改申请数据。',
+    LANGUAGE261_GUIDE,
     PERFORMANCE260_GUIDE,
   ] },
   QUICK_GUIDE,
@@ -26,7 +27,8 @@ export const USER_MANUAL = [
     '院校与专业可分别隐藏，等待卡片、阶段表、日历和详情保持一致；受限时相关简称、英文名和官网链接也会隐藏。可见的长名称持续向左滚动，悬停或键盘聚焦可暂停，减少动态时可手动横滚。',
     RECOMMENDER_GUIDE,
     '可按序号、优先度、难度、申请进度或已有自定义置顶顺序查看；被隐藏指标的相关排序暂不可用。进度排序优先最远阶段，同阶段比较档位；放弃和拒信仅在该排序置底。难度和优先度不是完成进度。',
-    '查看顺序左侧可组合筛选单一大学、优先度和难度；只改变专业列表，不修改存档、日历、总览或费用汇总。隐藏的指标不能用于筛选，清除筛选恢复全部列表；从日历定位任务会清除列表条件。',
+    FILTER261_GUIDE,
+    TAG261_GUIDE,
     MOBILE250_GUIDE,
     '网申“填表完成”替代旧“计划递交”，不等于已经递交。旧记录与自定义配色兼容，保留日期、备注及原修改时间；只有真实编辑并保存才写入业务存档。',
     APPLICATION_GUIDE,
@@ -39,13 +41,18 @@ export const USER_MANUAL = [
     NEWS240_GUIDE,
     NEWS231_GUIDE,
     ...SAILING260_GUIDE,
+    MAP261_GUIDE,
     NEWS250_GUIDE,
+    NEWS261_GUIDE,
   ] },
   { id: 'overview', title: '总览、日历与等待', paragraphs: [
     '总览与阶段汇总统计全部专业；点击汇总状态可筛选列表，清除筛选可恢复全部。筛选和只读排序不改存档，也不改变全量统计。',
-    '任务日历只计入有计划日期且未结束的任务；逾期与今天最红，随距今时间渐变至14天后的绿色，文字和计数同时提示。点击日期，再点击任务可定位到对应专业；计划日期不等于实际录取日期。',
+    '普通待办按计划日期显示；点击日期后可定位任务。计划日期不等于实际录取日期。',
+    ADMISSION261_GUIDE,
+    INTERVIEW261_GUIDE,
     WAITING250_GUIDE,
     WAITING_SORT251_GUIDE,
+    WAITING261_GUIDE,
     WAITING_NEW260_GUIDE,
     '排序编辑时卡片轻微摇摆；按住手柄后浮动卡片跟随鼠标或触控移动，原位保留占位，其他卡片平滑让位。松开保留排序草稿，取消恢复；减少动态时关闭摇摆、缩放和让位过渡，但仍可直接拖动或用键盘排序。Offer卡片以暖色和文字共同提示。',
     ...PREPARATION_GUIDE,
@@ -58,7 +65,9 @@ export const USER_MANUAL = [
     CURRENCY_GUIDE,
     '宿舍、机票、存款、体检、Uncon/Firm和签证是6项全局任务，不按专业重复计算。详细模式可查看当前状态，需要更新内容时请联系存档所有者。',
     EXPENSE_GUIDE,
+    EXPENSE261_GUIDE,
     RECOMMENDATION_BOARD_GUIDE,
+    RECOMMENDATION261_GUIDE,
     VISUAL_RECOMMENDATION_GUIDE,
     WORKFLOW_PRIVACY_GUIDE,
     PRIVACY260_GUIDE,

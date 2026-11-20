@@ -22,17 +22,17 @@ const SailingGlobe = deferred<ComponentProps<typeof import('./SailingGlobe').Sai
 
 /** Called only after the user opens the lazy map. Start the saved country's
  * existing in-flight request before React mounts the dialog; never load all countries. */
-export function prepareSailingOrigin() {
+export function prepareSailingOrigin(originScope: string | null) {
   try {
-    const id = readSailingOrigin(localStorage, SAILING_CITY_IDS)
+    const id = readSailingOrigin(localStorage, SAILING_CITY_IDS, originScope)
     const country = id ? SAILING_CITY_COUNTRIES.get(id) : undefined
     if (country) void loadSailingCountry(country).catch(() => { /* The mounted map owns visible failure/retry controls. */ })
   } catch { /* Optional local preferences must not prevent opening the map. */ }
 }
 
-export function SailingMap({ data, onClose }: { data: AppData; onClose: () => void }) {
+export function SailingMap({ data, originScope, onClose }: { data: AppData; originScope: string | null; onClose: () => void }) {
   const locale = useLocale(), hidden = useDetailVisibility().hiddenFields.includes('school')
-  const [originId, setOriginId] = useState(() => { try { return readSailingOrigin(localStorage, SAILING_CITY_IDS) } catch { return null } })
+  const [originId, setOriginId] = useState(() => { try { return readSailingOrigin(localStorage, SAILING_CITY_IDS, originScope) } catch { return null } })
   const [origin, setOrigin] = useState<SailingCity | undefined>(() => cachedSailingCity(originId)), [choosing, setChoosing] = useState(!originId)
   const [originFailed, setOriginFailed] = useState(false), [attempt, setAttempt] = useState(0)
   const [mode, setMode] = useState<SailingMode>('offers'), [view, setView] = useState<'overview' | 'globe'>('overview'), [animate, setAnimate] = useState(false)
@@ -50,8 +50,8 @@ export function SailingMap({ data, onClose }: { data: AppData; onClose: () => vo
   const filtered = routes.filter(route => `${route.school} ${route.location.place}`.normalize('NFKC').toLowerCase().includes(query.trim().normalize('NFKC').toLowerCase()))
   function confirmOrigin(city: SailingCity) {
     let remembered = false
-    try { remembered = rememberSailingOrigin(localStorage, city.id, SAILING_CITY_IDS) } catch { /* Local preference only. */ }
-    setMemoryFailed(!remembered); setOriginId(city.id); setOrigin(city); setChoosing(false); setFocus(null); setSelectedId(null)
+    try { remembered = rememberSailingOrigin(localStorage, city.id, SAILING_CITY_IDS, originScope) } catch { /* Local preference only. */ }
+    setMemoryFailed(originScope !== null && !remembered); setOriginId(city.id); setOrigin(city); setChoosing(false); setFocus(null); setSelectedId(null)
   }
   function select(id: string, scroll = false) {
     const route = routes.find(route => route.id === id)

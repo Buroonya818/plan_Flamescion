@@ -41,6 +41,13 @@ describe('confirmed CNY costs grouped by existing planned dates', () => {
     for (const p of data.programs.slice(0, 2)) p.stages.fee.money!.actual = Number.MAX_SAFE_INTEGER / 200
     expect(expenseSummary(data.programs).fee).toBeNull()
   })
+  it('counts same-currency payments directly and converts other payments with both rates before rounding', () => {
+    const { programs } = sample()
+    expect(expenseSummary(programs, '', '', { currency: 'GBP' })).toMatchObject({ fee: 0, deposit: 100, total: 100, missing: 3 })
+    expect(expenseSummary(programs, '', '', { currency: 'GBP', cnyPerUnit: 8 })).toMatchObject({ fee: 18.75, deposit: 122.75, total: 141.5, missing: 0 })
+    expect(expenseSummary(programs, '2026-10-02', '2026-10-02', { currency: 'HKD', cnyPerUnit: .91 })).toMatchObject({ fee: 0, deposit: 200, total: 200, count: 2, missing: 1 })
+    expect(expenseSummary(programs, '', '', { currency: 'JPY', cnyPerUnit: .05 })).toMatchObject({ fee: 3000, deposit: 3640, total: 6640, missing: 1 })
+  })
 })
 
 describe('expense boundary and historical application status', () => {

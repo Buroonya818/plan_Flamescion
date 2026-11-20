@@ -8,6 +8,7 @@ const paths = {
   right: 'm9 18 6-6-6-6',
   down: 'm6 9 6 6 6-6',
   close: 'm6 6 12 12M6 18 18 6',
+  plus: 'M12 5v14M5 12h14',
   download: 'M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4',
   upload: 'M12 16V4m-5 5 5-5 5 5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4',
   trash: 'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',

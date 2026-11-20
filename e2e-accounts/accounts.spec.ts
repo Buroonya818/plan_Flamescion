@@ -85,7 +85,7 @@ test('platform account cards are dense, searchable by private note, and notes ne
   expect(snapshot).not.toContain('operatorNote'); expect(snapshot).not.toContain('student-alpha')
 })
 
-test('news submissions stay private until platform review; edited publication lights a red dot and renders text without HTML or identity', async ({ page }) => {
+test('news submissions stay private until platform review; language-filtered publication lights the right red dot', { tag: '@release' }, async ({ page }) => {
   await setup(page); await login(page); await admin(page)
   const before = await (await page.request.get('/api/cloud?action=data')).json()
   const knowledge = page.getByRole('button', { name: '院校知识库', exact: true })
@@ -97,6 +97,11 @@ test('news submissions stay private until platform review; edited publication li
   await expect(submitToggle).toHaveClass(/primary/)
   expect(await submitToggle.evaluate(el => el.nextElementSibling?.textContent)).toBe('刷新动向')
   await submitToggle.click()
+  const languages = dialog.getByRole('group', { name: '动向语言' })
+  await expect(languages.getByRole('checkbox', { name: '简体中文', exact: true })).toBeChecked()
+  await languages.getByRole('checkbox', { name: '繁體中文', exact: true }).check()
+  await languages.getByRole('checkbox', { name: 'English', exact: true }).check()
+  await languages.getByRole('checkbox', { name: '简体中文', exact: true }).uncheck()
   await expect(dialog.locator('.news-countries .destination-flag')).toHaveCount(26)
   await expect(dialog.getByRole('checkbox', { name: 'CHN · 中国大陆', exact: true })).toBeVisible()
   await expect(dialog).not.toContainText('独立法人中外合办')
@@ -118,6 +123,7 @@ test('news submissions stay private until platform review; edited publication li
   await dialog.getByRole('checkbox', { name: 'GBR · 英国', exact: true }).check()
   await dialog.locator('.news-school-options label').filter({ hasText: 'Imperial College London' }).getByRole('checkbox').check()
   await dialog.getByLabel('动向倾向', { exact: true }).selectOption('positive')
+  await expect(dialog.getByLabel('动向倾向', { exact: true })).toHaveClass(/news-positive/)
   await dialog.getByLabel('动向正文', { exact: true }).fill('尚未公开的学生投稿')
   await submitToggle.click(); await expect(dialog.getByLabel('动向正文', { exact: true })).toHaveCount(0)
   await submitToggle.click(); await expect(dialog.getByLabel('动向正文', { exact: true })).toHaveValue('尚未公开的学生投稿')
@@ -130,23 +136,41 @@ test('news submissions stay private until platform review; edited publication li
   await expect(manager.locator('.news-article')).toHaveCount(1); await expect(manager).toContainText('Kiana')
   await manager.getByRole('button', { name: '编辑与审核', exact: true }).click()
   dialog = page.getByRole('dialog', { name: '编辑与审核', exact: true })
+  await expect(dialog.getByRole('checkbox', { name: 'English', exact: true })).toBeChecked()
+  await expect(dialog.getByRole('checkbox', { name: '繁體中文', exact: true })).toBeChecked()
+  await expect(dialog.getByRole('checkbox', { name: '简体中文', exact: true })).not.toBeChecked()
   await expect(dialog.getByLabel('涉及对象', { exact: true })).toHaveValue('schools')
   await expect(dialog.locator('.news-selected-schools > span')).toHaveCount(3)
   await dialog.getByLabel('动向正文', { exact: true }).fill('管理员审核后的正文 <img onerror="window.badNews=true">')
   await dialog.getByLabel('动向倾向', { exact: true }).selectOption('negative')
+  await expect(dialog.getByLabel('动向倾向', { exact: true })).toHaveClass(/news-negative/)
   await dialog.getByRole('button', { name: '确认发布', exact: true }).click(); await expect(dialog).toHaveCount(0)
   await page.getByRole('button', { name: '退出账号', exact: true }).click(); await login(page); await admin(page)
   const button = page.getByRole('button', { name: /^最新动向/ })
+  await page.getByLabel('Language / 语言').selectOption('ja')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja')
+  const japaneseStatus = page.waitForResponse(response => response.url().includes('action=news-status') && response.url().includes('language=ja'))
+  expect(await (await japaneseStatus).json()).toEqual({ updates: [] })
+  await expect(page.locator('.news-button .news-dot')).toHaveCount(0)
+  await page.locator('.news-button').click()
+  dialog = page.getByRole('dialog')
+  await expect(dialog.locator('.news-article')).toHaveCount(0)
+  await dialog.locator('.modal-heading .icon-button').click()
+  await page.getByLabel('Language / 语言').selectOption('zh-CN')
   await expect(button.locator('.news-dot')).toBeVisible()
   await button.click(); dialog = page.getByRole('dialog', { name: '最新动向', exact: true })
   await expect(dialog.locator('.news-article')).toContainText('管理员审核后的正文')
   await expect(dialog.locator('.news-article')).toContainText('<img onerror=')
   await expect(dialog.locator('.news-article .news-content img')).toHaveCount(0)
+  await expect(dialog.locator('.news-negative')).toHaveCSS('color', 'rgb(159, 18, 57)')
   await expect(dialog.locator('.news-policy-target')).toContainText('指定院校政策')
   await expect(dialog.locator('.news-policy-target')).toContainText('华盛顿大学')
   await expect(dialog.locator('.news-policy-target li')).toHaveCount(3)
   await expect(dialog.locator('.news-policy-target img')).toHaveCount(0)
   const published = (await (await page.request.get('/api/cloud?action=news')).json()).articles[0]
+  expect(published.languages).toEqual(['zh-TW', 'en'])
+  for (const language of ['zh-TW', 'en']) expect((await (await page.request.get(`/api/cloud?action=news&language=${language}`)).json()).articles).toEqual([published])
+  expect((await page.request.get('/api/cloud?action=news&language=fr')).status()).toBe(400)
   expect(published.universities).toContainEqual({ country: 'USA', knowledgeId: 'usa-universityofwashington' })
   expect(published.universities).not.toContainEqual(expect.objectContaining({ knowledgeId: 'usa-washingtonuniversityinstlouis' }))
   await expect(dialog.locator('.news-article .destination-flag')).toHaveCount(2)
@@ -158,7 +182,88 @@ test('news submissions stay private until platform review; edited publication li
   await page.reload(); await admin(page); await expect(button.locator('.news-dot')).toHaveCount(0)
 })
 
-test('public news reader submission controls and retained drafts fit 320px in five languages', async ({ page }) => {
+test('sailing origins stay separate across signed-in accounts and a read-only share in the same browser', { tag: '@release' }, async ({ page }) => {
+  await setup(page)
+  const key = 'flamescion.sailing.origin.v1'
+  await page.evaluate(key => localStorage.setItem(key, JSON.stringify({ version: 1, cityId: '1668341' })), key)
+  async function openMap() {
+    await page.getByRole('button', { name: '启航地图', exact: true }).click()
+    const modal = page.locator('.sailing-modal')
+    await expect(modal).toBeVisible()
+    return modal
+  }
+  async function choose(modal: Awaited<ReturnType<typeof openMap>>, country: string, region: string, city: string, id: string) {
+    await expect(modal.locator('.sailing-countries input:checked')).toHaveCount(0)
+    await modal.locator(`input[value="${country}"]`).check()
+    await modal.getByLabel('省份／州／地区', { exact: true }).selectOption(region)
+    await modal.getByLabel('搜索出发城市', { exact: true }).fill(city)
+    await modal.getByLabel('选择出发城市', { exact: true }).selectOption(id)
+    await modal.getByRole('button', { name: '从这里启航', exact: true }).click()
+    await expect(modal.locator('.sailing-origin-label')).toContainText(city)
+    await modal.getByRole('button', { name: '关闭', exact: true }).click()
+  }
+  await login(page); await admin(page)
+  const { account: first } = await (await page.request.get('/api/cloud?action=account-status')).json()
+  const baseline = await (await page.request.get('/api/cloud?action=data')).json()
+  await choose(await openMap(), 'CN', 'CN.22', '北京', '1816670')
+  expect(await (await page.request.get('/api/cloud?action=data')).json()).toEqual(baseline)
+  await page.getByRole('button', { name: '退出账号', exact: true }).click()
+  await login(page, 'test'); await admin(page)
+  const { account: second } = await (await page.request.get('/api/cloud?action=account-status')).json()
+  await choose(await openMap(), 'TW', 'TW.04.TPE', '台北', '1668341')
+  await page.getByRole('button', { name: '退出账号', exact: true }).click()
+  await login(page); await admin(page)
+  let modal = await openMap()
+  await expect(modal.locator('.sailing-origin-label')).toContainText('北京')
+  await modal.getByRole('button', { name: '关闭', exact: true }).click()
+  await page.goto('/?view=Kiana')
+  await page.getByRole('button', { name: /^详细模式/ }).click()
+  modal = await openMap()
+  await choose(modal, 'TW', 'TW.04.TPE', '台北', '1668341')
+  await openMap()
+  await expect(page.locator('.sailing-modal input[name="sailing-country"]:checked')).toHaveCount(0)
+  const stored = await page.evaluate(key => Object.fromEntries(Object.keys(localStorage).filter(name => name.startsWith(key)).map(name => [name, JSON.parse(localStorage.getItem(name)!)])), key)
+  expect(stored).toEqual({
+    [key]: { version: 1, cityId: '1668341' },
+    [`${key}:account:${first.id}`]: { version: 1, cityId: '1816670' },
+    [`${key}:account:${second.id}`]: { version: 1, cityId: '1668341' },
+  })
+})
+
+test('waiting refresh reads the newest validated cloud snapshot without writing or bypassing privacy', { tag: '@release' }, async ({ page, baseURL }) => {
+  await setup(page); await login(page); await admin(page)
+  await page.clock.setFixedTime(new Date('2026-11-20T12:00:00'))
+  const before = await (await page.request.get('/api/cloud?action=data')).json()
+  const data = structuredClone(before.data)
+  data.programs[0].stages.admission = { ...data.programs[0].stages.admission, status: '等待中', admissionEvents: [{ id: 'apartment-free-appointment', kind: '面试', date: '2099-11-27', time: '11:47' }] }
+  data.expenseSettlement = { currency: 'GBP', cnyPerUnit: 9.11 }
+  const put = (next: unknown) => page.request.put('/api/cloud?action=save', { headers: { origin: new URL(baseURL!).origin }, data: { revision: before.revision, data: next } })
+  const invalid = structuredClone(data); invalid.programs[0].stages.admission.admissionEvents[0].time = '25:00'
+  expect((await put(invalid)).status()).toBe(400)
+  expect(await (await page.request.get('/api/cloud?action=data')).json()).toEqual(before)
+  const accepted = await put(data); expect(accepted.status()).toBe(200)
+  const stored = await accepted.json(), writes: string[] = []
+  page.on('request', request => { if (!['GET', 'HEAD'].includes(request.method())) writes.push(request.method()) })
+  await expect(page.locator('.waiting-card.is-interview')).toHaveCount(0)
+  await page.getByRole('button', { name: '刷新状态', exact: true }).click()
+  await expect(page.locator('.waiting-card.is-interview')).toContainText('11:47')
+  await expect(page.locator('.expense-currency')).toContainText('GBP')
+  expect(writes).toEqual([])
+  expect(await (await page.request.get('/api/cloud?action=data')).json()).toMatchObject({ ...stored, authenticated: true })
+  const cloudData = (url: URL) => url.pathname === '/api/cloud' && url.searchParams.get('action') === 'data'
+  await page.route(cloudData, route => route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"isolated test outage"}' }))
+  await page.getByRole('button', { name: '刷新状态', exact: true }).click()
+  await expect(page.getByText('刷新状态失败，请稍后重试。', { exact: true })).toBeVisible()
+  await expect(page.locator('.waiting-card.is-interview')).toContainText('11:47')
+  expect(writes).toEqual([])
+  await page.unroute(cloudData)
+  const share = await (await page.request.get('/api/cloud?action=share-data&publicUser=Kiana&conceal=true')).json()
+  expect(share.detailVisibility.restricted).toBe(true)
+  expect(share.data.expenseSettlement).toBeUndefined()
+  expect(share.data.programs[0].stages.admission).not.toHaveProperty('admissionEvents')
+})
+
+test('public news reader submission controls and retained drafts fit 320px in five languages', { tag: '@release' }, async ({ page }) => {
   await setup(page); await login(page); await admin(page)
   const before = await (await page.request.get('/api/cloud?action=data')).json(), submissions: string[] = []
   page.on('request', request => { if (request.url().includes('action=user-news-submit') && request.method() !== 'GET') submissions.push(request.url()) })
@@ -181,6 +286,9 @@ test('public news reader submission controls and retained drafts fit 320px in fi
     }
     await fits()
     await toggle.click()
+    const languageInputs = reader.locator('.news-languages input')
+    await expect(reader.locator('.news-languages input:checked')).toHaveCount(1)
+    await expect(languageInputs.nth(['zh-CN', 'zh-TW', 'en', 'ja', 'de'].indexOf(locale))).toBeChecked()
     await expect(reader.locator('.destination-flag')).toHaveCount(26)
     await reader.locator('textarea').fill('Original student draft')
     await reader.getByRole('checkbox').first().check()
@@ -189,7 +297,11 @@ test('public news reader submission controls and retained drafts fit 320px in fi
     await reader.locator('.news-manual-school input').fill('Missing test school')
     await reader.locator('.news-manual-school > button').click()
     await fits()
-    if (locale === 'en' || locale === 'de') expect(await reader.innerText()).not.toMatch(/[\u3400-\u9fff]/)
+    if (locale === 'en' || locale === 'de') expect(await reader.evaluate(el => {
+      const clone = el.cloneNode(true) as HTMLElement
+      clone.querySelectorAll('.news-languages [data-verbatim]').forEach(label => label.remove())
+      return clone.textContent
+    })).not.toMatch(/[\u3400-\u9fff]/) // Language names are intentionally displayed in their own scripts.
     if (locale === 'de') await dialog.screenshot({ path: 'account-test-results/phase29-news-reader-de-320.png' })
     await toggle.click(); await expect(reader.locator('textarea')).toHaveCount(0)
     await toggle.click(); await expect(reader.locator('textarea')).toHaveValue('Original student draft')

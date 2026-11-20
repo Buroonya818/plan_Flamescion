@@ -57,5 +57,13 @@ export function useApplicationData(editable: boolean) {
     }
   }
 
-  return { data, commit, error, raw, savedAt }
+  function reload() {
+    const latest = initialLoad()
+    setError(latest.error); setRaw(latest.raw)
+    if (latest.error) return false
+    baseline.current = latest.baseline
+    setData(previous => JSON.stringify(previous) === JSON.stringify(latest.data) ? previous : latest.data)
+    return true
+  }
+  return { data, commit, error, raw, savedAt, reload }
 }

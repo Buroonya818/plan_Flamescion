@@ -32,6 +32,9 @@ export interface Money {
   actualCurrency: Currency
   exchangeRate: number | null
 }
+export interface ExpenseSettlement { currency: Currency; cnyPerUnit?: number }
+
+export interface AdmissionEvent { id: string; kind: string; date: string; time?: string }
 
 export interface Progress {
   status: string | null
@@ -40,6 +43,7 @@ export interface Progress {
   missing: MissingItem[]
   money: Money | null
   offerDate?: string
+  admissionEvents?: AdmissionEvent[]
   recommenders?: Recommender[]
   materialFees?: MaterialFee[]
 }
@@ -73,6 +77,7 @@ export interface AppData {
   /** Restricted-detail response only; never accepted in a private archive. */
   finalIdentity?: FinalIdentity
   preparation?: Preparation
+  expenseSettlement?: ExpenseSettlement
 }
 
 export interface FinalDecision { order: string[]; abandoned: string[]; selectedId?: string }
@@ -115,6 +120,7 @@ export interface Task {
   programId: string
   stage: StageKey
   date: string
+  interview?: AdmissionEvent
 }
 
 export interface StatusFilter {

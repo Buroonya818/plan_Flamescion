@@ -9,6 +9,7 @@ import { DETAIL_POLICY_VERSION, upgradeHiddenFields } from '../src/lib/detailAcc
 import type { FeedbackMessage } from '../src/types'
 import { changeAnnouncement, readAnnouncements } from './announcements'
 import { changeNews, publicNews, readNews, submitNews } from './news'
+import { validLocale } from '../src/lib/languages'
 import { readCptFeed } from './cptCache'
 import { CAPACITY_ERROR, exceedsAccountCapacity } from '../src/lib/accountCapacity'
 import type { AccountPlan } from '../src/lib/accountCapacity'
@@ -162,7 +163,9 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
     }
     if (action === 'news' || action === 'news-status') {
       if (request.method !== 'GET') return response({ error: '请求方法不受支持。' }, 405)
-      try { return response(options.enabled ? await publicNews(repo, action === 'news-status') : action === 'news-status' ? { updates: [] } : { articles: [] }) }
+      const language = url.searchParams.get('language') ?? 'zh-CN'
+      if (!validLocale(language)) return response({ error: '请选择至少一种有效的动向语言，不能重复。' }, 400)
+      try { return response(options.enabled ? await publicNews(repo, action === 'news-status', language) : action === 'news-status' ? { updates: [] } : { articles: [] }) }
       catch (failure) { return response({ error: failure instanceof HttpError ? failure.message : '最新动向暂不可用。' }, 503) }
     }
     if (!options.enabled) return action === 'account-status' ? response({ enabled: false }) : legacy(request, context)

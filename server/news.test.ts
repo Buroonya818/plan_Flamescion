@@ -42,7 +42,7 @@ describe('latest developments moderation storage', () => {
     expect(await publicNews(repo)).toEqual({ articles: [] }); expect(await publicNews(repo, true)).toEqual({ updates: [] })
     expect((await changeNews(repo, 'operator-news-save', { ...draft, content: 'reviewed text', id: submitted.id, state: 'published', confirmed: true, revision: rows.revision }, now + 1000, authorized)).status).toBe(200)
     const result = await publicNews(repo), published = (result as { articles: unknown[] }).articles[0]
-    expect(published).toEqual({ ...draft, content: 'reviewed text', id: submitted.id, version: 2, publishedAt: new Date(now + 1000).toISOString(), updatedAt: new Date(now + 1000).toISOString() })
+    expect(published).toEqual({ ...draft, languages: ['zh-CN'], content: 'reviewed text', id: submitted.id, version: 2, publishedAt: new Date(now + 1000).toISOString(), updatedAt: new Date(now + 1000).toISOString() })
     expect(JSON.stringify(result)).not.toMatch(/Submitter|submitter|accountId|private original|createdAt|state/)
     rows = await readNews(repo); const before = structuredClone(repo.entries.get(NEWS_KEY))
     await changeNews(repo, 'operator-news-save', { ...draft, content: 'reviewed text', id: submitted.id, state: 'published', confirmed: true, revision: rows.revision }, now + 2000, authorized)
@@ -52,6 +52,25 @@ describe('latest developments moderation storage', () => {
     rows = await readNews(repo)
     await changeNews(repo, 'operator-news-delete', { id: submitted.id, revision: rows.revision, confirmed: true }, now, authorized)
     expect((await readNews(repo)).articles).toEqual([])
+  })
+  it('filters both public response types by language and allows the two Chinese interfaces to read one another', async () => {
+    const repo = new MemoryRepository()
+    const publish = async (content: string, languages?: string[]) => {
+      const { revision } = await readNews(repo)
+      return changeNews(repo, 'operator-news-save', { ...draft, content, languages, state: 'published', confirmed: true, revision }, now, authorized)
+    }
+    await publish('Legacy')
+    await publish('Traditional and English', ['zh-TW', 'en'])
+    await publish('Japanese only', ['ja'])
+    const all = (await readNews(repo)).articles, before = structuredClone(repo.entries.get(NEWS_KEY))
+    for (const [locale, content] of [['zh-CN', ['Legacy', 'Traditional and English']], ['zh-TW', ['Legacy', 'Traditional and English']], ['en', ['Traditional and English']], ['ja', ['Japanese only']], ['de', []]] as const) {
+      const rows = all.filter(article => (content as readonly string[]).includes(article.content))
+      const result = await publicNews(repo, false, locale)
+      expect(result).toMatchObject({ articles: expect.arrayContaining(rows.map(({ id }) => expect.objectContaining({ id }))) })
+      expect(Object.values(result)[0]).toHaveLength(rows.length)
+      expect(await publicNews(repo, true, locale)).toEqual({ updates: rows.sort((a, b) => b.id.localeCompare(a.id)).map(({ id, version }) => ({ id, version })) })
+    }
+    expect(repo.entries.get(NEWS_KEY)).toEqual(before)
   })
   it('rejects invalid drafts, stale CAS, missing confirmation and revoked authority without replacing content', async () => {
     const repo = new MemoryRepository()
@@ -71,7 +90,7 @@ describe('latest developments moderation storage', () => {
   })
   it('enforces queue bounds and fails closed on corrupt stored records', async () => {
     const repo = new MemoryRepository(), date = new Date(now).toISOString()
-    const rows: NewsRecord[] = Array.from({ length: 20 }, (_, i) => ({ ...draft, sentiment: 'neutral', id: `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`, version: 1, state: 'pending', createdAt: date, updatedAt: date, submitter: { accountId: user.id, username: user.username } }))
+    const rows: NewsRecord[] = Array.from({ length: 20 }, (_, i) => ({ ...draft, languages: ['zh-CN'], sentiment: 'neutral', id: `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`, version: 1, state: 'pending', createdAt: date, updatedAt: date, submitter: { accountId: user.id, username: user.username } }))
     await repo.write(NEWS_KEY, { version: 1, articles: rows }, null)
     await expect(submitNews(repo, draft, user, now, authorized)).rejects.toThrow(/已满/)
     const entry = await repo.read(NEWS_KEY)

@@ -13,6 +13,7 @@ export function setRecommenderStatus(row: Recommender, key: 'communicated' | 'pe
 }
 
 export const recommenderStatus = (row: Recommender) => row.submitted ? '已提交' : row.pending ? '暂未提交' : row.communicated ? '已沟通递交' : '暂未联系'
+export const allRecommendationsSubmitted = (programs: readonly Program[]) => programs.length > 0 && programs.every(program => program.stages.recommendation.status === '全部提交')
 
 export interface RecommendationGroup { name: string; outstanding: { program: Program; recommender: Recommender }[] }
 export function recommendationBoard(programs: readonly Program[]): RecommendationGroup[] {

@@ -18,6 +18,7 @@ import { ExpenseSummary } from './ExpenseSummary'
 import { RecommendationBoard } from './RecommendationBoard'
 import { Modal } from './Modal'
 import { NewsManager } from './LatestNews'
+import { updateProgramTag } from '../lib/programConfiguration'
 
 interface User { id: string; username: string; cleanupPending?: boolean; operatorNote?: string }
 interface Invitation { id: string; expires: number; maxUses: number; used: number; revoked: boolean }
@@ -94,6 +95,13 @@ function SupportArchive({ user, onBack }: { user: User; onBack: () => void }) {
     return () => window.clearInterval(timer)
   }, [deadline])
   const editable = remaining > 0 && snapshot?.editable === true
+  async function refreshStatus() {
+    if (busy) return false
+    setBusy(true); setError('')
+    try { await reload(); return true }
+    catch (failure) { setError(failure instanceof Error ? failure.message : '云端读取失败。'); return false }
+    finally { setBusy(false) }
+  }
   async function save(data: AppData): Promise<boolean> {
     if (!snapshot || !editable || busy) return false
     setBusy(true); setError('')
@@ -116,10 +124,10 @@ function SupportArchive({ user, onBack }: { user: User; onBack: () => void }) {
     <button className="button" disabled={busy} onClick={() => { setEditor(null); setAdvanced(false); void reload().catch(e => setError(e.message)) }}>重新读取档案</button>
     {data && <CustomizationContext.Provider value={data.customization}>
       <Overview programs={data.programs} tasks={tasksFor(data.programs, data.customization)} />
-      <WaitingPanel data={data} readOnly={!editable} disabled={busy} onSave={save} />
+       <WaitingPanel data={data} readOnly={!editable} disabled={busy} onSave={save} onRefresh={refreshStatus} />
       {editable && <button className="button" disabled={busy} onClick={() => setAdvanced(true)}>编辑院校与配置</button>}
-      <ProgramTable programs={data.programs} pinnedIds={data.pinnedIds} sortMode={sort} readOnly={!editable} filter={null} highlighted={null} onSort={async value => { setSort(value) }} onPins={async pinnedIds => { await save({ ...data, pinnedIds }) }} onClearFilter={() => {}} onEdit={(id, stage) => setEditor({ id, stage })} />
-      <div className="supporting-grid"><RecommendationBoard data={data} readOnly={!editable} disabled={busy} onSave={save} /><ExpenseSummary programs={data.programs} /></div>
+       <ProgramTable programs={data.programs} schools={data.schools} pinnedIds={data.pinnedIds} sortMode={sort} readOnly={!editable} disabled={busy} filter={null} highlighted={null} onSort={async value => { setSort(value) }} onPins={async pinnedIds => { await save({ ...data, pinnedIds }) }} onClearFilter={() => {}} onEdit={(id, stage) => setEditor({ id, stage })} onTag={async (id, kind, tag) => editable && save(updateProgramTag(data, id, kind, tag))} />
+       <div className="supporting-grid"><RecommendationBoard data={data} readOnly={!editable} disabled={busy} onSave={save} /><ExpenseSummary programs={data.programs} settlement={data.expenseSettlement} /></div>
       <GlobalTasks data={data} readOnly={!editable} onToggle={async (key, value) => { await save({ ...data, globals: { ...data.globals, [key]: value } }) }} />
       {advanced && <AdvancedAdmin data={data} disabled={!editable} onSave={save} onClose={() => setAdvanced(false)} />}
       {editor && target && <ProgressEditor key={`${editor.id}-${editor.stage}`} program={target} stage={editor.stage} readOnly={!editable} onClose={() => setEditor(null)} onSave={async (progress: Progress) => save(updateProgress(data, editor.id, editor.stage, progress))} />}

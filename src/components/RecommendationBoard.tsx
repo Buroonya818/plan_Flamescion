@@ -1,19 +1,21 @@
 import { useState } from 'react'
 import type { AppData } from '../types'
-import { recommendationBoard, recommenderStatus, updateRecommenderEmail } from '../lib/recommendations'
+import { allRecommendationsSubmitted, recommendationBoard, recommenderStatus, updateRecommenderEmail } from '../lib/recommendations'
 import { currentLocale, Localized, tr } from '../lib/i18n'
 import { schoolDisplay } from '../lib/schoolDisplay'
 import { useDetailVisibility } from './DetailVisibilityContext'
 import { CollapseBody, usePanelCollapse } from './PanelCollapse'
 import { Modal } from './Modal'
 import { PopupNotice } from './PopupNotice'
+import { Icon } from './Icon'
 
 export function RecommendationBoard({ data, readOnly, disabled = false, onSave }: { data: AppData; readOnly: boolean; disabled?: boolean; onSave: (next: AppData) => boolean | Promise<boolean> }) {
   const collapse = usePanelCollapse('推荐人看板')
   const hidden = useDetailVisibility().hiddenFields.includes('notes')
   const [editor, setEditor] = useState<{ programId: string; name: string; emailDate: string } | null>(null)
   const [saving, setSaving] = useState(false), [error, setError] = useState('')
-  const groups = hidden ? [] : recommendationBoard(data.programs)
+  const complete = !hidden && allRecommendationsSubmitted(data.programs)
+  const groups = hidden || complete ? [] : recommendationBoard(data.programs)
   async function save() {
     if (!editor || readOnly || hidden || disabled || saving) return
     setSaving(true); setError('')
@@ -26,7 +28,7 @@ export function RecommendationBoard({ data, readOnly, disabled = false, onSave }
   return <Localized><section className="panel recommendation-board" aria-labelledby="recommendations-heading"><div className="section-heading"><h2 id="recommendations-heading">推荐人看板</h2>{collapse.toggle}</div><CollapseBody {...collapse}>
     {hidden ? <p className="readonly-caption">推荐人信息已隐藏，请验证查看密码后查看。</p> : <>
       <p className="information-intro">按同名推荐人汇总全部专业；已选择但未勾选“已提交”的项目均列在这里。邮件日期由你手动填写，不等于网推计划日期。</p>
-      {groups.length ? <div className="recommendation-groups">{groups.map(group => <article key={group.name} className="recommendation-group"><h3 data-verbatim>{group.name}</h3><ul>{group.outstanding.map(({ program, recommender }) => <li key={program.id}>
+      {complete ? <p className="recommendation-complete" role="status"><Icon name="spark" size={24} /><strong>你已经完成了所有推荐信的提交工作，祝你offer雨下不停！</strong></p> : groups.length ? <div className="recommendation-groups">{groups.map(group => <article key={group.name} className="recommendation-group"><h3 data-verbatim>{group.name}</h3><ul>{group.outstanding.map(({ program, recommender }) => <li key={program.id}>
         <strong data-verbatim>{schoolDisplay(program.school, data.schools, currentLocale())} · {currentLocale().startsWith('zh') || !program.nameEn ? program.nameZh : program.nameEn}</strong>
         <span className="recommendation-state" data-status={recommender.pending ? 'pending' : recommender.communicated ? 'communicated' : 'uncontacted'}>{tr(recommenderStatus(recommender))}</span><span>{tr('邮件日期')}：<time>{recommender.emailDate || tr('未填写')}</time></span>
         {!readOnly && <button className="button small" disabled={disabled || saving} onClick={() => { setEditor({ programId: program.id, name: recommender.name, emailDate: recommender.emailDate ?? '' }); setError('') }}>设置邮件日期</button>}

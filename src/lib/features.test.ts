@@ -9,7 +9,7 @@ describe('各环节状态优先级', () => {
     ['application', ['已递交', '计划递交', '未开始', null]],
     ['fee', ['已缴费', '待缴费', null]],
     ['recommendation', ['全部提交', '不需要·需二次确认', '部分提交', '未开始', null]],
-    ['admission', ['Offer', 'WL', '笔试', '补充材料', '等待中', null, '拒信']],
+    ['admission', ['Offer', 'WL', '等待中', null, '拒信']],
     ['decision', ['已接受', '计划决断', '未开始', null, '已放弃']],
     ['deposit', ['已缴纳', '计划缴纳', '未缴纳', null]],
   ]
@@ -18,11 +18,9 @@ describe('各环节状态优先级', () => {
     programs.forEach((program, index) => { program.stages[stage].status = [...expected].reverse()[index] })
     expect(sortPrograms(programs, 'progress').map(program => program.stages[stage].status)).toEqual(expected)
   })
-  it('笔试和面试等权，再按较早阶段与原序号比较', () => {
+  it('跟进事项不改变主状态排序，同主状态按较早阶段与原序号比较', () => {
     const programs = createInitialData().programs.slice(0, 3)
-    programs[0].stages.admission.status = '面试'
-    programs[1].stages.admission.status = '笔试'
-    programs[2].stages.admission.status = '面试'
+    programs.forEach((program, index) => { program.stages.admission = { ...program.stages.admission, status: '等待中', admissionEvents: [{ id: 'event', kind: ['补充材料', '面试', '笔试'][index], date: '' }] } })
     expect(sortPrograms(programs, 'progress').map(p => p.serial)).toEqual([1, 2, 3])
     programs[1].stages.ps.status = '材料已备全'
     expect(sortPrograms(programs, 'progress').map(p => p.serial)).toEqual([2, 1, 3])

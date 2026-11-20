@@ -12,9 +12,12 @@ import { CREST_PRIVACY_GUIDE, NEWS231_GUIDE, VISUAL_RECOMMENDATION_GUIDE } from 
 import { NEWS240_GUIDE } from './release240Guide'
 import { ADMIN_WAITING250_GUIDE, MOBILE250_GUIDE, NEWS250_GUIDE } from './release250Guide'
 import { DIFFICULTY251_GUIDE, FINAL251_GUIDE, WAITING_SORT251_GUIDE } from './release251Guide'
+import { RELEASE_260 } from './release260'
+import { ADMISSION261_GUIDE, EXPENSE261_GUIDE, FILTER261_GUIDE, INTERVIEW261_GUIDE, LANGUAGE261_GUIDE, MAP261_GUIDE, NEWS261_GUIDE, RECOMMENDATION261_GUIDE, TAG261_GUIDE, WAITING261_GUIDE } from './release261Guide'
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   CURRENT_RELEASE,
+  RELEASE_260,
   { version: '2.5.1', date: '2026-11-04', status: 'accepted', title: '彩票难度、等待排列与最终大卡明文', changes: [
     '新增“A0 彩票”难度与深午夜蓝配色，兼容旧存档并保留自定义标签和颜色。',
     '等待面板默认自定义排列，新增按编号、等待天数长到短、获得Offer时间早到晚；时间排序Offer优先，并列按优先度、编号，拒信置底，不覆盖原自定义顺序。',
@@ -235,6 +238,7 @@ export const ADMIN_GUIDE = [
     TASK260_GUIDE,
     AUTHOR260_GUIDE,
     PERFORMANCE260_GUIDE,
+    LANGUAGE261_GUIDE,
   ] },
   { id: 'modes', title: '模式与权限', paragraphs: [
     '详细模式免密进入且只读，账号登录隔离保持；查看密码仅解锁敏感信息。管理员编辑仍需管理密码，录取模式继续公开当前Offer的安全字段。',
@@ -249,6 +253,7 @@ export const ADMIN_GUIDE = [
     '“管理院校、标签与档位”的“材料多选项”可增删改材料缺少项，改名同步已有选择，删除须确认；与网推等页签共用保存配置／取消。',
     ADMIN_WAITING250_GUIDE,
     WAITING_SORT251_GUIDE,
+    WAITING261_GUIDE,
     WAITING_NEW260_GUIDE,
     DIFFICULTY251_GUIDE,
     '点击“编辑项目顺序”才开启等待卡片拖动；触控可拖动手柄，键盘可用方向键和Home／End。保存项目顺序后持久化，取消不修改；此顺序独立于专业表，不更新业务修改时间。',
@@ -258,10 +263,13 @@ export const ADMIN_GUIDE = [
     '点击专业的进度单元格，选择状态，填写计划日期和备注后保存；取消不保存，清除须确认且只影响当前环节。',
     RECOMMENDER_GUIDE,
     '录取状态选Offer后可另填真实录取日期，不用计划日期代替。',
+    ADMISSION261_GUIDE,
     '报名和押金分别记录计划／实际金额及币种。已缴费或已缴纳须填写实际金额；非人民币汇率由管理员手动填写，不获取在线汇率。',
     '网申“填表完成”替代旧“计划递交”，不等于已经递交。旧记录与自定义配色兼容，保留日期、备注及原修改时间；只有真实编辑并保存才写入业务存档。',
     EXPENSE_GUIDE,
+    EXPENSE261_GUIDE,
     RECOMMENDATION_BOARD_GUIDE,
+    RECOMMENDATION261_GUIDE,
     VISUAL_RECOMMENDATION_GUIDE,
     WORKFLOW_PRIVACY_GUIDE,
     ENGLISH_SCHOOL_GUIDE,
@@ -272,6 +280,7 @@ export const ADMIN_GUIDE = [
     CREST260_GUIDE,
     CREST_PRIVACY_GUIDE,
     ...SAILING260_GUIDE,
+    MAP261_GUIDE,
     ...FINAL251_GUIDE,
     '准备清单和考试在对应窗口统一保存，取消不修改；失败保留草稿。清空7环节和6项全局任务不会清除前期材料／成绩，需在对应记录中明确编辑或删除；完整备份包含准备记录。',
   ] },
@@ -285,14 +294,17 @@ export const ADMIN_GUIDE = [
     NEWS231_GUIDE,
     NEWS_ADMIN_GUIDE,
     NEWS250_GUIDE,
+    NEWS261_GUIDE,
   ] },
   { id: 'calendar', title: '总览、日历与筛选', paragraphs: [
     '日历仅有待办的日期显示紧张度：逾期／今天红色，随距今时间渐变，14天及以后绿色；颜色不改变任务或计数。',
-    '总览和阶段汇总统计全部专业。日历只累计已设计划日期且尚未完成的任务；点击日期可查看任务，再定位到对应专业与环节。',
+    '普通待办按计划日期显示；点击日期后可定位任务。计划日期不等于实际录取日期。',
+    INTERVIEW261_GUIDE,
     '点击汇总状态筛选表格，清除筛选可恢复全部；筛选和排序不改变全量统计。',
   ] },
   { id: 'sorting', title: '排序与自定义置顶', paragraphs: [
-    '查看顺序左侧可组合筛选单一大学、优先度和难度；只改变专业列表，不修改存档、日历、总览或费用汇总。隐藏的指标不能用于筛选，清除筛选恢复全部列表；从日历定位任务会清除列表条件。',
+    FILTER261_GUIDE,
+    TAG261_GUIDE,
     '大学、优先度、难度、查看顺序的标签统一在控件上方，尺寸一致；查看顺序用淡紫色区分。难度D兼容为D1稳妥，并新增D2稳妥偏保、D3保底，不改原序号或自定义颜色。',
     MOBILE250_GUIDE,
     '可按序号、优先度、难度、申请进度或自定义排序。只有申请进度排序将已放弃和拒信置底，拒信更靠后。',

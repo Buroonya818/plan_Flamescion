@@ -21,16 +21,16 @@ export function useCloudData(mode: ViewMode, sharedUser?: string, scope = 'cloud
   const concealed = useRef(mode === 'detail' && detailConcealed(scope))
 
   const reload = useCallback(async (replace = true) => {
-    if (writing.current) return
+    if (writing.current) return false
     const read = ++generation.current
     try {
       const action = mode === 'large' ? 'offers' : 'data'
       const result = parseSnapshot(await cloudRequest<CloudSnapshot>(sharedUser === undefined ? action : `share-${action}`, 'GET', undefined, { ...(sharedUser === undefined ? {} : { publicUser: sharedUser }), ...(mode === 'detail' && concealed.current ? { conceal: 'true' } : {}) }), mode === 'large')
-      if (!active.current || read !== generation.current) return
+      if (!active.current || read !== generation.current) return false
       if (mode === 'admin' && result.authenticated !== true) { expired.current = true; throw new CloudError('管理员会话已失效，请登出并重新登录。', 401) }
       if (mode === 'admin' && snapshot.current && !replace && result.revision !== snapshot.current.revision && JSON.stringify(result.data) !== JSON.stringify(snapshot.current.data)) {
         setError('另一设备已修改云端存档。当前版本与草稿已保留；请先导出需要保留的内容，再载入最新数据。')
-        return
+        return false
       }
       snapshot.current = result
       // Preserve references for identical polls, but compare the payload and policy too:
@@ -39,9 +39,11 @@ export function useCloudData(mode: ViewMode, sharedUser?: string, scope = 'cloud
       const visibility = result.detailVisibility ?? FULL_DETAIL
       setDetailVisibility(previous => JSON.stringify(previous) === JSON.stringify(visibility) ? previous : visibility)
       setReady(true); setError(''); expired.current = false
+      return true
     } catch (failure) {
       if (active.current && read === generation.current && mode === 'detail' && failure instanceof CloudError && [401, 403].includes(failure.status)) { snapshot.current = null; setData(createInitialData()); setReady(false) }
       if (active.current && read === generation.current) setError(failure instanceof Error ? failure.message : '云端读取失败。')
+      return false
     }
   }, [mode, sharedUser])
 

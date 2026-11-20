@@ -53,10 +53,11 @@ export function restrictedDetail(data: AppData, fields: SensitiveField[]): AppDa
     stages: Object.fromEntries(Object.entries(p.stages).map(([key, progress]) => {
       const next = { ...progress, ...(hidden.has('notes') ? { note: '', missing: [] } : {}), ...(hidden.has('money') && ['fee', 'deposit'].includes(key) ? { money: null } : {}) }
       if (hidden.has('money')) delete next.materialFees
-      if (hidden.has('notes')) delete next.recommenders
+      if (hidden.has('notes')) { delete next.recommenders; delete next.admissionEvents }
       return [key, next]
     })) as typeof p.stages,
   }))
+  if (hidden.has('money')) delete next.expenseSettlement
   if (hidden.has('preparation')) delete next.preparation
   else if (hidden.has('notes') && next.preparation) {
     next.preparation.items = Object.fromEntries(Object.entries(next.preparation.items).map(([key, item]) => [key, { ...item, note: '' }]))
