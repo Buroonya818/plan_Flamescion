@@ -2,7 +2,7 @@
 
 更新时间：2026-11-20。
 
-## 当前 Phase37 / 2.6.1（隔离验收通过，准备发布）
+## 当前 Phase37 / 2.6.1（已发布，公网只读核验通过）
 
 - 用户本轮授权开发、两本说明书／README、精简验证与 main 公网发布。已读四份规则并查源码。初始 test/main 同为 `f1a6f8b`，原有未提交 2.6.0 收尾、独立审查和原素材保留，不混入。未启动后台或子 agent。
 - 各项应用首版已落盘：系统语言／按钮、动向语言／红点、地图账号隔离、表格标签和多选、两级录取和敏感投影、日历／等待（面试颜色＋手动只读刷新）、推荐人全提交祝贺、费用币种与手动结算。首轮类型检查与 6 文件 92 单测通过（版本／词典收尾前）。
@@ -12,7 +12,10 @@
 - 本地定向 `sh_1f7215df5001sRRVFd8t7ho5rl` 2/2 过，含三种系统语言与保存偏好、320px面试日期/校徽独立位置；实看截图后进一步减小徽章留位并把移动操作栏改成两列，需最终复验。账号首轮实际 `sh_1f72241cb001Ec5goNy6OaCU0L` 3/5过（地图、投稿审批/简繁/红点、登录五语）。另外2条是测试断言：PUT/GET信封字段本就不同、语言名按原文显示不应按中文漏译计；已针对修正，保留数据与权限验证。目前后台无，待复验。`verify-live.mjs`语法已通过。main 计划按用户要求直接正常推送，不重写分支、不改 Netlify/Blobs 配置。
 - 完整精简门禁 `sh_1f724e958001Ulumrmb25R88ih` 已收成功：构建／类型、45文件381单测、两Function打包安全边界、6本地＋5多账号浏览器全通过。实看320px登录／等待截图，最后仅微调窄屏德文换行和排列控件列宽；仅重做构建与两个受影响浏览器检查。旧舞台、全图片网络核对等不再跑。
 - 窄屏CSS最终复验均已过：构建与Function `sh_1f729271a001JDJQFHwu13JNbC`、面试等待 `sh_1f729273a001QJmoKUQfIGLofS`、登录五语 `sh_1f7292743001teJT2BTlJg2xQ5`；最终入口 `index-BvYR-Eky.js`／`index-H8FLOuOv.css`。无后台。提交前 `diff --cached --check` 提示改名手册测试尾行空白，已删该空行，未改断言；复查后从干净 main 工作树快进推送。不推 test、不改站点设置。
-- `git fetch origin` 成功，主目录 test；`.netlify/release260-main` 为干净 main 工作树。Netlify GET 已核实既有原 site `b4ce07ff-8563-4765-8e88-077edea2cff1`、main/allowed=[main]、生产2.6.0 `f1a6f8b`/`6af9fbf9243c385250faef3c` ready。无上线或写入。后续在全部该跑的检查通过后精确暂存，PLAN/STATE只取本轮块，保留独立审查和用户原件，按授权推进 main 与公网只读。
+- `git fetch origin` 成功；发布前 Netlify GET 核实既有原 site `b4ce07ff-8563-4765-8e88-077edea2cff1`、main/allowed=[main]、2.6.0 `f1a6f8b`/`6af9fbf9243c385250faef3c` ready。73项精确暂存和diff-check通过，PLAN/STATE/ACCEPTANCE只取本轮块，保留独立审查、用户原件和未提交历史规划段。
+- 应用 **`9010783d06490b6ad12cf269f563374b2fad732d`** 已从干净 `.netlify/release260-main` main 工作树正常快进并 `git push origin main` 成功；未推 test。
+- `sh_1f72add76001RZSeMUbhDvo8PW` 已收成功：原 Netlify Production **`6affc9658a1258ed3619c08d`** 匹配应用提交，main/allowed=[main]、production/ready，`2026-11-20T04:15:53.427Z` 发布。公网 `verify-live --match-dist` 通过：入口 JS/CSS 精确匹配，账号/匿名权限、五语动向/简繁共用、英语回退、320px登录＋公开手册和版本通过；未登录生产，写请求、第三方请求和页面错误均为0。
+- 无后台／子 agent、无待开工或部署阻塞。仅更新本轮验证记录，不重发应用或修改站点。原素材、独立安全审查、旧维护工作保留。
 
 ## 当前Phase36 / 2.6.0（完整隔离验收通过，待最终构建与发布）
 
