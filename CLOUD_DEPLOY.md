@@ -4,6 +4,7 @@
 
 ## 2.6.2 发布流程
 
+- 原站生产部署 `6affef1a5323c121579b862a` 对应应用 `0b1077c`，`2026-11-20T06:56:46.868Z` 发布，production/ready。公开产物与只读抽查已通过，见 [验收记录](ACCEPTANCE.md)。
 - 通过 `npm run test:release` 后直接正常推送 `main`，由既有 Git 集成构建完整应用，随后确认 Netlify 生产部署对应本次提交，运行 `node scripts/verify-live.mjs --match-dist` 匿名只读核验。不上 `test`，不改站点、计费、账号或存档；不在生产测试业务写入。
 - 本版只调整前端交互与说明；不需要新环境变量、权限变更或迁移。应用和验收结果见 [验收记录](ACCEPTANCE.md)。
 
