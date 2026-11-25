@@ -74,6 +74,7 @@ test('knowledge keeps its height for small searches, uses popular destinations a
   await page.getByRole('button', { name: '院校知识库', exact: true }).click()
   const dialog = page.getByRole('dialog'), trigger = dialog.locator('.destination-trigger')
   await expect(dialog.locator('.university-body')).toBeVisible() // Measure the loaded feature, not its immediate loading placeholder.
+  await dialog.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished))) // The entrance scale also affects boundingBox().
   const initial = await dialog.boundingBox()
   await dialog.getByLabel('搜索院校', { exact: true }).fill('not-a-real-school-no-results')
   expect((await dialog.boundingBox())!.height).toBe(initial!.height)
@@ -161,8 +162,8 @@ test('community CPT source, clear national ranks, independent NYUAD rank and all
   await dialog.locator('.destination-trigger').click()
   await dialog.getByRole('option', { name: /CHN/ }).click()
   await expect(dialog.locator('.university-partners').first()).toContainText('Overseas partner institution')
-  await dialog.locator('.destination-trigger').click()
   await dialog.getByRole('option', { name: /USA/ }).click()
+  await dialog.getByRole('option', { name: /USA/ }).press('Escape')
   await dialog.getByRole('searchbox').fill('Harvard')
   await expect(harvard.locator('.cpt-status')).toHaveText('Suspended or tightened')
   const referenceUi = await harvard.locator('.university-cpt').evaluate(el => { const copy = el.cloneNode(true) as HTMLElement; copy.querySelectorAll('[data-verbatim]').forEach(node => node.remove()); return copy.textContent })

@@ -231,8 +231,9 @@ test('sailing origins stay separate across signed-in accounts and a read-only sh
 })
 
 test('waiting refresh reads the newest validated cloud snapshot without writing or bypassing privacy', { tag: '@release' }, async ({ page, baseURL }) => {
-  await setup(page); await login(page); await admin(page)
+  // The waiting panel captures the civil day on mount. Set the fixture clock before navigation.
   await page.clock.setFixedTime(new Date('2026-11-20T12:00:00'))
+  await setup(page); await login(page); await admin(page)
   const before = await (await page.request.get('/api/cloud?action=data')).json()
   const data = structuredClone(before.data)
   const program = data.programs[0]

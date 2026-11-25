@@ -14,11 +14,13 @@ import { ADMIN_WAITING250_GUIDE, MOBILE250_GUIDE, NEWS250_GUIDE } from './releas
 import { DIFFICULTY251_GUIDE, FINAL251_GUIDE, WAITING_SORT251_GUIDE } from './release251Guide'
 import { RELEASE_260 } from './release260'
 import { RELEASE_261 } from './release261'
+import { RELEASE_262 } from './release262'
 import { ADMISSION261_GUIDE, LANGUAGE261_GUIDE, MAP261_GUIDE, NEWS261_GUIDE, RECOMMENDATION261_GUIDE, TAG261_GUIDE, WAITING261_GUIDE } from './release261Guide'
 import { DASHBOARD262_GUIDE, EXPENSE262_GUIDE, FILTER262_GUIDE, INTERVIEW262_GUIDE } from './release262Guide'
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   CURRENT_RELEASE,
+  RELEASE_262,
   RELEASE_261,
   RELEASE_260,
   { version: '2.5.1', date: '2026-11-04', status: 'accepted', title: '彩票难度、等待排列与最终大卡明文', changes: [

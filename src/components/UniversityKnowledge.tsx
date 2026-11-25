@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import type { University, UniversityOrder } from '../lib/universities'
-import { orderUniversities, RANKING_KEYS, searchUniversities } from '../lib/universities'
+import { orderUniversities, RANKING_KEYS, RANKING_LABELS, searchUniversities, toggleComparedUniversity, UNIVERSITY_COMPARE_LIMIT } from '../lib/universities'
 import { destinationFor } from '../data/destinations'
 import { tf, tr, useLocale } from '../lib/i18n'
 import { DestinationLabel, DestinationSelector } from './DestinationSelector'
@@ -12,8 +12,8 @@ import { UNIVERSITIES } from '../data/universities'
 import { UNIVERSITY_BRANDING_COUNT, universityBrandingById } from '../lib/universityBranding'
 import { UniversityMark } from './UniversityMark'
 import { MarqueeText } from './MarqueeText'
+import { UniversityComparison } from './UniversityComparison'
 
-const RANKING_LABELS = { qs: 'QS 2027', the: 'THE 2027', usnews: 'U.S. News 2026–2027', arwu: 'ARWU 2026', cs: 'CSRankings 2016–2026' }
 const PAGE_SIZE = 24
 
 export function UniversityKnowledge({ universities = UNIVERSITIES, onClose, cloud = false }: { universities?: readonly University[]; onClose: () => void; cloud?: boolean }) {
@@ -30,10 +30,12 @@ export function UniversityKnowledge({ universities = UNIVERSITIES, onClose, clou
     })
   }, [universities, live.feed])
   const narrow = useNarrowLayout(), [filtersOpen, setFiltersOpen] = useState(false)
-  const [query, setQuery] = useState(''), [country, setCountry] = useState(''), [order, setOrder] = useState<UniversityOrder>('country'), [page, setPage] = useState(0)
-  const results = useMemo(() => orderUniversities(searchUniversities(catalog, query).filter(u => !country || u.country === country), order, locale), [catalog, query, country, order, locale])
+  const [query, setQuery] = useState(''), [countries, setCountries] = useState<string[]>([]), [order, setOrder] = useState<UniversityOrder>('country'), [page, setPage] = useState(0)
+  const [compareIds, setCompareIds] = useState<string[]>([]), [comparisonOpen, setComparisonOpen] = useState(false)
+  const compared = useMemo(() => compareIds.map(id => universities.find(u => u.id === id)).filter(u => u !== undefined), [compareIds, universities])
+  const results = useMemo(() => orderUniversities(searchUniversities(catalog, query, countries), order, locale), [catalog, query, countries, order, locale])
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE)), current = Math.min(page, pages - 1)
-  return <Modal title="院校知识库" wide className="university-modal" onClose={onClose}>
+  return <><Modal title="院校知识库" wide className="university-modal" onClose={onClose}>
     <div className="university-body">
     <p className="readonly-caption">本地参考快照，不读取或修改申请清单。名次保留并列与区间，NA 表示未参与、未收录或无独立适用名次，不代表 0。</p>
     <p className="field-hint">{tf('已支持 {0} 所院校校徽／校标；其余保留文字资料。', [UNIVERSITY_BRANDING_COUNT])} <a href="/university-logos/ATTRIBUTION.md" target="_blank" rel="noreferrer">{tr('校徽来源与许可')}</a></p>
@@ -41,15 +43,19 @@ export function UniversityKnowledge({ universities = UNIVERSITIES, onClose, clou
     {narrow && <button type="button" className="button university-filter-toggle" aria-expanded={filtersOpen} aria-controls="university-filter-fields" onClick={() => setFiltersOpen(value => !value)}>{filtersOpen ? '收起搜索与筛选' : '搜索与筛选'}<span>{tf('共 {0} 所院校', [results.length])}</span></button>}
     <div className="university-filters" id="university-filter-fields" hidden={narrow && !filtersOpen}>
       <label>搜索院校<input type="search" aria-label="搜索院校" value={query} onChange={e => { setQuery(e.target.value); setPage(0) }} maxLength={500} placeholder="名称、英文名或简称" /></label>
-      <DestinationSelector value={country} onChange={code => { setCountry(code); setPage(0) }} label="筛选目的地" emptyLabel="全部目的地" />
+      <DestinationSelector multiple value={countries} onChange={codes => { setCountries(codes); setPage(0) }} label="筛选目的地（可多选）" emptyLabel="全部目的地" />
       <label>院校浏览顺序<select aria-label="院校浏览顺序" value={order} onChange={e => { setOrder(e.target.value as UniversityOrder); setPage(0) }}><option value="country">按目的地三字码</option>{RANKING_KEYS.map(key => <option value={key} key={key}>{RANKING_LABELS[key]}</option>)}</select></label>
     </div>
     <p className="field-hint">排名升序浏览，NA 置后；中外合办院校独立成组，始终保持指定顺序。</p>
     <p className="university-count" role="status">{tf('共 {0} 所院校 · 第 {1} / {2} 页', [results.length, current + 1, pages])}</p>
     <div className="university-results">
-      {results.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE).map(u => { const branding = universityBrandingById(u.id); return <article className="university-card" key={u.id} data-university-id={u.id}>
+      {results.slice(current * PAGE_SIZE, (current + 1) * PAGE_SIZE).map(u => {
+        const branding = universityBrandingById(u.id), selected = compareIds.includes(u.id), atLimit = !selected && compareIds.length >= UNIVERSITY_COMPARE_LIMIT
+        return <article className="university-card" key={u.id} data-university-id={u.id}>
         <div className={`university-heading${branding ? ' has-mark' : ''}`}><h3><MarqueeText text={u.names[locale]} focusable /></h3>{branding && <UniversityMark key={branding.path} branding={branding} />}</div><p data-verbatim className="university-english">{u.nameEn}</p>
-        <div className="university-country"><DestinationLabel destination={destinationFor(u.country)!} /></div>
+        <div className="university-country"><DestinationLabel destination={destinationFor(u.country)!} />
+          <label className="compare-choice"><input type="checkbox" checked={selected} disabled={atLimit} aria-label={tf('加入对比：{0}', [u.names[locale]])} onChange={() => setCompareIds(ids => toggleComparedUniversity(ids, u.id))} />{atLimit ? '对比已满' : '加入对比'}</label>
+        </div>
         <dl className="university-names"><div><dt>本国语言名称</dt><dd data-verbatim>{u.nativeName}</dd></div><div><dt>院校简称</dt><dd data-verbatim>{u.abbreviation}</dd></div></dl>
         <dl className="university-rankings">{RANKING_KEYS.map(key => <div key={key}><dt>{RANKING_LABELS[key]}</dt><dd data-verbatim>{u.rankings[key] ?? 'NA'}</dd></div>)}</dl>
         <UniversityReferenceDetails university={u} universities={universities} automatic={cloud} />
@@ -64,6 +70,8 @@ export function UniversityKnowledge({ universities = UNIVERSITIES, onClose, clou
       <ul><li><a href="https://www.topuniversities.com/world-university-rankings" target="_blank" rel="noreferrer">QS 2027</a></li><li><a href="https://www.timeshighereducation.com/world-university-rankings/latest/world-ranking" target="_blank" rel="noreferrer">THE 2027</a></li><li><a href="https://www.shanghairanking.com/rankings/arwu/2026" target="_blank" rel="noreferrer">ARWU 2026</a></li><li><a href="https://xuanxiao.org/en/rankings/usnews/global-rankings/2027" target="_blank" rel="noreferrer">U.S. News Global 2026–2027</a> / <a href="https://xuanxiao.org/en/rankings/usnews/regional/national-universities/2027" target="_blank" rel="noreferrer">National Universities 2027</a></li><li><a href="https://csrankings.org/#/index?all&world" target="_blank" rel="noreferrer">CSRankings 2016–2026 · All Areas / World</a></li></ul>
       <p>U.S. News 官方站本轮不可达，采用注明官方来源的公开转载并交叉核对版本及部分名次，未声称直接下载官方完整数据。名称参考 Wikidata CC0 结构化资料，简称可有通行变体；请复核大学官网。</p>
     </details></div>
-    <div className="modal-footer"><span /><button type="button" className="button" onClick={onClose}>关闭</button></div>
+    <div className="modal-footer"><button type="button" className="button primary" aria-haspopup="dialog" onClick={() => setComparisonOpen(true)}>{tf('大学对比（{0}/{1}）', [compareIds.length, UNIVERSITY_COMPARE_LIMIT])}</button><button type="button" className="button" onClick={onClose}>关闭</button></div>
   </Modal>
+    {comparisonOpen && <UniversityComparison schools={compared} onRemove={id => setCompareIds(ids => ids.filter(selected => selected !== id))} onClear={() => setCompareIds([])} onClose={() => setComparisonOpen(false)} />}
+  </>
 }

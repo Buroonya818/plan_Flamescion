@@ -22,6 +22,7 @@ import { phase33Messages } from './phase33'
 import { phase36Messages } from './phase36'
 import { phase37Messages } from './phase37'
 import { phase38Messages } from './phase38'
+import { phase39Messages } from './phase39'
 import { historicalStageMessages } from './historicalStage'
 
 // UI-only catalog. Stable data values and user text are never translated on save.
@@ -401,6 +402,7 @@ Object.assign(messages, historicalStageMessages)
 Object.assign(messages, phase36Messages)
 Object.assign(messages, phase37Messages)
 Object.assign(messages, phase38Messages)
+Object.assign(messages, phase39Messages)
 
 // Equivalent failure cases share concise, actionable messages. No original data is changed.
 const errors: [string[], string, string, string][] = [

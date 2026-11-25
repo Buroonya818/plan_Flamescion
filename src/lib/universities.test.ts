@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { orderUniversities, rankNumber, schoolFromUniversity, searchUniversities, universitySearchKey } from './universities'
+import { orderUniversities, rankNumber, schoolFromUniversity, searchUniversities, toggleComparedUniversity, universitySearchKey } from './universities'
 import type { University } from './universities'
 
 const university = (id: string, patch: Partial<University> = {}): University => ({
@@ -15,6 +15,22 @@ describe('offline university search, ranking and draft selection', () => {
     expect(searchUniversities([hku, other], 'missing')).toEqual([])
     expect(searchUniversities([hku, other], '')).toEqual([hku, other])
     expect(universitySearchKey('École 東京')).toBe('ecole東京')
+  })
+  it('searches the union of selected destinations and treats an empty selection as unrestricted', () => {
+    const hkg = university('hkg'), usa = university('usa', { country: 'USA', abbreviation: 'MIT' }), gbr = university('gbr', { country: 'GBR' })
+    const catalog = [hkg, usa, gbr]
+    expect(searchUniversities(catalog, '', ['USA', 'HKG'])).toEqual([hkg, usa])
+    expect(searchUniversities(catalog, 'mit', ['USA', 'HKG'])).toEqual([usa])
+    expect(searchUniversities(catalog, 'mit', ['HKG', 'GBR'])).toEqual([])
+    expect(searchUniversities(catalog, '', [])).toEqual(catalog)
+  })
+  it('keeps five distinct institution IDs in selection order without replacing one at capacity', () => {
+    const five = ['a', 'b', 'c', 'd', 'e'].reduce(toggleComparedUniversity, [] as string[])
+    expect(five).toEqual(['a', 'b', 'c', 'd', 'e'])
+    expect(toggleComparedUniversity(five, 'f')).toBe(five)
+    const removed = toggleComparedUniversity(five, 'b')
+    expect(toggleComparedUniversity(removed, 'f')).toEqual(['a', 'c', 'd', 'e', 'f'])
+    expect(five).toEqual(['a', 'b', 'c', 'd', 'e'])
   })
   it('retains ties and rank bands, places NA last and keeps the entire joint block in user order without a cyclic comparator', () => {
     const first = university('joint-1', { country: 'CHN', jointOrder: 0, rankings: { qs: null, the: null, usnews: null, arwu: null, cs: '348' } })

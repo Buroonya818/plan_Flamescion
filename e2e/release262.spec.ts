@@ -5,7 +5,7 @@ import { visitAdmin } from './helpers'
 
 test.use({ hasTouch: true, reducedMotion: 'reduce' })
 
-test('the overview and calendar align on desktop, collapse independently and stack above usable 320px touch filters', { tag: '@release' }, async ({ page }) => {
+test('the overview and calendar align on desktop, collapse independently and stack above usable 320px touch filters', async ({ page }) => {
   const data = extended(createInitialData())
   data.programs = data.programs.slice(0, 1)
   const [program] = data.programs

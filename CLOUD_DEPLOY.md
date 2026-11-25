@@ -2,7 +2,11 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-## 2.6.2 发布流程
+## 2.6.3 发布流程
+
+- 地区筛选和排名对比只使用既有前端目录，无需迁移、环境变量或新增服务。按精简门禁验证后直接推送 `main`，沿用原站 Git 集成；发布后匿名核验入口、知识库代码与公开说明书。当前状态见 [验收记录](ACCEPTANCE.md)。
+
+## 2.6.2 发布流程（历史）
 
 - 原站生产部署 `6affef1a5323c121579b862a` 对应应用 `0b1077c`，`2026-11-20T06:56:46.868Z` 发布，production/ready。公开产物与只读抽查已通过，见 [验收记录](ACCEPTANCE.md)。
 - 通过 `npm run test:release` 后直接正常推送 `main`，由既有 Git 集成构建完整应用，随后确认 Netlify 生产部署对应本次提交，运行 `node scripts/verify-live.mjs --match-dist` 匿名只读核验。不上 `test`，不改站点、计费、账号或存档；不在生产测试业务写入。

@@ -1,5 +1,5 @@
 import type { University, UniversityRelation } from '../lib/universities'
-import { RANKING_KEYS } from '../lib/universities'
+import { NATIONAL_RANKING_LABEL, RANKING_KEYS, RANKING_LABELS } from '../lib/universities'
 import { Localized, tf, tr, useLocale } from '../lib/i18n'
 
 const CPT_LABELS = { normal: '无变化', review: '审查加强', suspend: '暂停收紧', uncovered: '未覆盖／待核实' }
@@ -10,11 +10,11 @@ export function UniversityReferenceDetails({ university: u, universities, automa
     return { target, name: target?.names[locale] ?? (locale.startsWith('zh') ? relation.nameZh : relation.nameEn) }
   }
   return <Localized>
-    {u.country === 'USA' && <div className="university-national"><strong data-verbatim>U.S. News National Universities 2027: {u.nationalRank ?? 'NA'}</strong>{!u.nationalRank && <p>无独立全美名次记录；不套用其它院校排名。</p>}</div>}
+    {u.country === 'USA' && <div className="university-national"><strong data-verbatim>{NATIONAL_RANKING_LABEL}: {u.nationalRank ?? 'NA'}</strong>{!u.nationalRank && <p>无独立全美名次记录；不套用其它院校排名。</p>}</div>}
     {u.relations?.map((relation, index) => {
       const { target, name } = related(relation)
-      return <div className="university-relation" key={index}><strong>关联院校（非本校排名）</strong><p><a href={relation.source} target="_blank" rel="noreferrer" data-verbatim>{name}</a>{target?.country === 'USA' && <span data-verbatim> · U.S. News National Universities 2027: {target.nationalRank ?? 'NA'}</span>}</p>
-        {target && <dl className="university-rankings">{RANKING_KEYS.map(key => <div key={key}><dt data-verbatim>{key === 'cs' ? 'CSRankings 2016–2026' : `${key === 'usnews' ? 'U.S. News' : key.toUpperCase()} ${key === 'arwu' ? '2026' : key === 'usnews' ? '2026–2027' : '2027'}`}</dt><dd data-verbatim>{target.rankings[key] ?? 'NA'}</dd></div>)}</dl>}
+      return <div className="university-relation" key={index}><strong>关联院校（非本校排名）</strong><p><a href={relation.source} target="_blank" rel="noreferrer" data-verbatim>{name}</a>{target?.country === 'USA' && <span data-verbatim> · {NATIONAL_RANKING_LABEL}: {target.nationalRank ?? 'NA'}</span>}</p>
+        {target && <dl className="university-rankings">{RANKING_KEYS.map(key => <div key={key}><dt data-verbatim>{RANKING_LABELS[key]}</dt><dd data-verbatim>{target.rankings[key] ?? 'NA'}</dd></div>)}</dl>}
       </div>
     })}
     {u.partners && <div className="university-partners"><strong>外方合作院校</strong>{u.partners.map((relation, index) => <p key={index}><a href={relation.source} target="_blank" rel="noreferrer" data-verbatim>{related(relation).name}</a></p>)}</div>}

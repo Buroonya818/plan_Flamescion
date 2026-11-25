@@ -810,7 +810,26 @@ html:not([lang^="zh"]) .status-badge, html:not([lang^="zh"]) .status-option { wh
 .university-card { border: 1px solid var(--border); border-radius: 12px; background: #fbfcff; padding: 1rem; min-width: 0; overflow-wrap: anywhere; }
 .university-card h3 { margin: 0 0 .35rem; font-size: 1rem; }
 .university-english { margin: 0 0 .7rem; font-size: .9rem; color: #5f6f86; }
-.university-country { font-size: .85rem; margin-bottom: .6rem; }
+.university-country { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .35rem .8rem; font-size: .85rem; margin-bottom: .6rem; }
+.compare-choice { display: inline-flex; align-items: center; gap: .4rem; min-height: 34px; padding: .25rem .65rem; border: 1px solid var(--border); border-radius: 8px; background: white; cursor: pointer; }
+.compare-choice input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--blue); }
+.compare-choice:has(:checked) { border-color: #9eb2e8; background: #edf3ff; }
+.compare-choice:has(:disabled) { color: #666f7e; cursor: not-allowed; }
+.modal.modal-wide.comparison-modal { width: min(1050px, calc(100vw - 24px)); }
+.comparison-modal .field-hint { margin: .55rem 0 .75rem; font-size: .8rem; color: #53657b; }
+.comparison-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; border: 1px solid var(--border); border-radius: 10px; }
+.comparison-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; }
+.comparison-table :is(th, td) { min-width: 8rem; padding: .65rem; text-align: center; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.comparison-table thead th { vertical-align: top; background: #edf3ff; }
+.comparison-table th:first-child { position: sticky; left: 0; z-index: 1; min-width: 6.25rem; width: 7.5rem; text-align: left; background: #f2f5fa; font-size: .8rem; border-right: 1px solid var(--border); }
+.comparison-table tbody tr:last-child :is(td, th) { border-bottom: 0; }
+.comparison-table td { font-weight: 650; font-variant-numeric: tabular-nums; }
+.comparison-table .text-button { display: block; margin: .35rem auto 0; white-space: normal; }
+.comparison-code { display: block; margin-bottom: .25rem; color: #506484; font-size: .72rem; letter-spacing: .06em; }
+.comparison-scroll-hint { display: none; }
+@media (min-width: 901px) { .comparison-table th:first-child { width: 11rem; } }
+@media (max-width: 900px) { .comparison-scroll-hint { display: inline; } }
+.comparison-modal .modal-footer .button, .university-modal .modal-footer .button { white-space: normal; overflow-wrap: anywhere; }
 .university-names { display: grid; grid-template-columns: 2fr 1fr; gap: .5rem; margin: .6rem 0; }
 .university-names dt, .university-rankings dt { font-size: .72rem; color: #5f6f86; }
 .university-names dd, .university-rankings dd { margin: .2rem 0 0; font-size: .85rem; }

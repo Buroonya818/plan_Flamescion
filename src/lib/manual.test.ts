@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { USER_MANUAL } from '../data/userManual'
 import { ADMIN_GUIDE } from '../data/information'
 import { messages } from '../locales/messages'
+import { KNOWLEDGE_FILTER_GUIDE, UNIVERSITY_COMPARE_GUIDE } from '../data/universityGuide'
 
 describe('public manual content and translations', () => {
   it('covers ordinary functions with approved quick owner steps and extra links last', () => {
@@ -16,6 +17,12 @@ describe('public manual content and translations', () => {
     const privateText = text.replaceAll('cpt1031.docx', '')
     for (const content of ['高级管理员', '动态验证码', '账号系统初始化', '.docx', '目前生效', 'SSSS', 'Face 2 Face', 'Pets/']) expect(privateText).not.toContain(content)
     expect(ADMIN_GUIDE.some(section => section.id === 'manual')).toBe(true)
+  })
+  it('explains region filters and the five-school comparison in both directory guides', () => {
+    for (const sections of [USER_MANUAL.find(s => s.id === 'programs'), ADMIN_GUIDE.find(s => s.id === 'advanced')]) {
+      expect(sections?.paragraphs).toContain(KNOWLEDGE_FILTER_GUIDE)
+      expect(sections?.paragraphs).toContain(UNIVERSITY_COMPARE_GUIDE)
+    }
   })
   it('attributes relevant private rules without claiming statutory law or a model reuse license', () => {
     const terms = USER_MANUAL.find(s => s.id === 'terms')!.paragraphs.join('\n')

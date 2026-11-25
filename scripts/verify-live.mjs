@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import { chromium, expect } from '@playwright/test'
 
 // Production smoke only: no credentials, private archives, form submissions or mutations.
@@ -24,7 +24,10 @@ assert(assets.some(path => path.endsWith('.js')) && assets.some(path => path.end
 if (matchDist) {
   assert.deepEqual(assets, entryAssets(await readFile('dist/index.html', 'utf8')), 'Unexpected production entry assets')
   const sha = bytes => createHash('sha256').update(bytes).digest('hex')
-  await Promise.all(assets.map(async path => {
+  // The authenticated directory itself is exercised only in isolation. Verify its public bundle here without signing in.
+  const knowledge = (await readdir('dist/assets')).filter(name => /^UniversityKnowledge-[\w-]+\.js$/.test(name))
+  assert.equal(knowledge.length, 1, 'Expected one university directory bundle')
+  await Promise.all([...assets, `/assets/${knowledge[0]}`].map(async path => {
     const response = await get(path)
     assert.equal(sha(Buffer.from(await response.arrayBuffer())), sha(await readFile(`dist${path}`)), path)
   }))
@@ -52,7 +55,7 @@ for (const language of languages) {
   versions.set(language, expected)
 }
 assert.deepEqual(versions.get('zh-CN'), versions.get('zh-TW'))
-console.log(`PASS: production entry assets${matchDist ? ' match dist' : ''}, authentication guards and language-filtered news.`)
+console.log(`PASS: production entry assets${matchDist ? ' and university directory bundle match dist' : ''}, authentication guards and language-filtered news.`)
 
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge' })
 try {
@@ -80,6 +83,8 @@ try {
   await expect(page.getByRole('button', { name: 'Release notes', exact: true })).toContainText(`v${version}`)
   await page.getByRole('button', { name: 'Manual', exact: true }).click()
   const manual = page.getByRole('dialog', { name: 'Manual', exact: true })
+  await expect(manual.locator('#manual-programs')).toContainText('Select one or more destinations to filter the directory')
+  await expect(manual.locator('#manual-programs')).toContainText('Compare up to five universities from any region')
   await expect(manual.locator('#manual-programs')).toContainText('each have a drop-down')
   await expect(manual.locator('#manual-overview')).toContainText('Scheduled interviews')
   await expect(manual.locator('#manual-overview')).toContainText('The waiting cards show days')
