@@ -547,7 +547,8 @@ describe('account-free, viewer-only sharing', () => {
     const read = async (action: string, cookie = '') => { const res = await call(b.handler, action, 'GET', undefined, cookie); expect(res.status).toBe(200); return res.json() }
     const before = await read('data', b.admin), otherBefore = await read('data', other)
     const id = before.data.programs[1].id
-    const queue = { id: 'private-q', name: 'private-simulation-only', view: 'map', order: [id], nodes: [{ id, parent: null, mark: 'offer' }] }
+    const second = before.data.programs[2].id
+    const queue = { id: 'private-q', name: 'private-simulation-only', view: 'map', order: [id, second], nodes: [id, second].map(v => ({ id: v, parent: null, mark: 'offer' })), groups: [[id, second]], links: [[id, second]] }
     const data = { ...before.data, rankingQueues: [queue] }, body = { data, revision: before.revision }
     expect((await call(b.handler, 'save', 'PUT', body, b.admin)).status).toBe(200)
     const saved = await read('data', b.admin)
@@ -555,6 +556,9 @@ describe('account-free, viewer-only sharing', () => {
     expect((await call(b.handler, 'save', 'PUT', body, b.admin)).status).toBe(409)
     const invalid = structuredClone(data); invalid.rankingQueues[0].nodes[0].parent = id
     expect((await call(b.handler, 'save', 'PUT', { data: invalid, revision: saved.revision }, b.admin)).status).toBe(400)
+    for (const patch of [{ links: [[id, second], [second, id]] }, { links: [[id, 'absent']] }, { groups: [[second, id]] }]) {
+      expect((await call(b.handler, 'save', 'PUT', { data: { ...data, rankingQueues: [{ ...queue, ...patch }] }, revision: saved.revision }, b.admin)).status).toBe(400)
+    }
     const viewer = await b.shareLogin(), operator = await b.login('admin'), users = await read('operator-users', operator)
     for (const [action, cookie] of [['data', b.account], ['share-data&publicUser=Kiana', ''], ['share-data&publicUser=Kiana', viewer], ['share-offers&publicUser=Kiana', viewer], [`operator-data&accountId=${users.users[0].id}`, operator]]) {
       const response = await read(action, cookie); expect(response.data).not.toHaveProperty('rankingQueues'); expect(JSON.stringify(response)).not.toContain(queue.name)

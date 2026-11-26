@@ -7,6 +7,8 @@ const paths = {
   left: 'm15 18-6-6 6-6',
   right: 'm9 18 6-6-6-6',
   down: 'm6 9 6 6 6-6',
+  expand: 'M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5',
+  collapse: 'M3 8h5V3m13 5h-5V3M3 16h5v5m13-5h-5v5',
   close: 'm6 6 12 12M6 18 18 6',
   plus: 'M12 5v14M5 12h14',
   download: 'M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4',

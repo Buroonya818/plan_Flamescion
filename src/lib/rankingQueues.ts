@@ -1,5 +1,7 @@
 import type { AppData, RankingMark, RankingNode, RankingQueue, RankingView } from '../types'
 
+import { frameOf, parseGraphExtras, pruneGraph } from './rankingGraph'
+
 export const RANKING_VIEWS = { list: '列表', pyramid: '金字塔', map: '导图' } as const
 export const RANKING_MARKS = { default: '默认', offer: 'Offer', rejected: '被拒', eliminated: 'Offer淘汰' } as const
 export const QUEUE_LIMIT = 100
@@ -26,7 +28,7 @@ export function parseRankingQueues(raw: unknown, programs: ReadonlySet<string>):
   if (!Array.isArray(raw) || raw.length > QUEUE_LIMIT) return fail()
   const queueIds = new Set<string>()
   return raw.map((q: unknown) => {
-    if (!record(q) || !keysAre(q, ['id', 'name', 'view', 'order', 'nodes']) || typeof q.id !== 'string' || !/^[a-zA-Z0-9_-]{1,100}$/.test(q.id) || queueIds.has(q.id) || !validQueueName(q.name) || typeof q.view !== 'string' || !Object.hasOwn(RANKING_VIEWS, q.view)) return fail()
+    if (!record(q) || !keysAre(q, ['id', 'name', 'view', 'order', 'nodes', 'groups', 'links']) || typeof q.id !== 'string' || !/^[a-zA-Z0-9_-]{1,100}$/.test(q.id) || queueIds.has(q.id) || !validQueueName(q.name) || typeof q.view !== 'string' || !Object.hasOwn(RANKING_VIEWS, q.view)) return fail()
     queueIds.add(q.id)
     if (!Array.isArray(q.order) || q.order.length > programs.size || !Array.isArray(q.nodes) || q.nodes.length !== q.order.length) return fail()
     const order = new Set<string>()
@@ -40,7 +42,7 @@ export function parseRankingQueues(raw: unknown, programs: ReadonlySet<string>):
     let reached = 0
     while (stack.length) { const n = stack.pop()!; reached++; stack.push(...groups.get(n.id) ?? []) }
     if (reached !== nodes.length) return fail() // disconnected cycle, including a self-parent
-    return { id: q.id, name: q.name, view: q.view as RankingView, order: [...order], nodes }
+    return { id: q.id, name: q.name, view: q.view as RankingView, order: [...order], nodes, ...parseGraphExtras(q, nodes, groups) }
   })
 }
 
@@ -70,25 +72,28 @@ export function branchIds(nodes: RankingNode[], root: string): Set<string> {
 
 /** A move changes only this node's parent and sibling position; its children travel with it. */
 export function placeBranch(q: RankingQueue, id: string, target: string | null, relation: 'child' | 'peer'): RankingQueue {
-  const anchor = q.nodes.find(n => n.id === target)
-  if (target !== null && (!anchor || branchIds(q.nodes, id).has(target))) return q
-  const next = addMember(q, id), rest = next.nodes.filter(n => n.id !== id)
-  const node = { ...next.nodes.find(n => n.id === id)!, parent: anchor ? relation === 'child' ? anchor.id : anchor.parent : null }
-  rest.splice(anchor && relation === 'peer' ? rest.findIndex(n => n.id === target) + 1 : rest.length, 0, node)
+  const moving = frameOf(q, id), anchors = target === null ? [] : frameOf(q, target)
+  const anchor = q.nodes.find(n => n.id === anchors[0]), movingSet = new Set(moving)
+  if (target !== null && (!anchor || movingSet.has(target) || branchIds(q.nodes, moving[0]).has(anchors[0]))) return q
+  const next = addMember(q, id), rest = next.nodes.filter(n => !movingSet.has(n.id))
+  const parent = anchor ? relation === 'child' ? anchor.id : anchor.parent : null
+  const items = next.nodes.filter(n => movingSet.has(n.id)).map(n => ({ ...n, parent }))
+  rest.splice(anchor && relation === 'peer' ? rest.findIndex(n => n.id === anchors.at(-1)) + 1 : rest.length, 0, ...items)
   return { ...next, nodes: rest }
 }
 
 /** Removing a parent promotes surviving children in place, even for multi-school deletions. */
 export function withoutMembers(q: RankingQueue, removed: ReadonlySet<string>): RankingQueue {
   if (!q.order.some(id => removed.has(id))) return q
-  const groups = groupedNodes(q.nodes), nodes: RankingNode[] = []
+  const pruned = pruneGraph(q, removed)
+  const groups = groupedNodes(pruned.nodes), nodes: RankingNode[] = []
   const stack = (groups.get(null) ?? []).slice().reverse().map(n => ({ n, parent: null as string | null }))
   while (stack.length) {
     const { n, parent } = stack.pop()!, keep = !removed.has(n.id)
     if (keep) nodes.push({ ...n, parent })
     for (const child of (groups.get(n.id) ?? []).slice().reverse()) stack.push({ n: child, parent: keep ? n.id : parent })
   }
-  return { ...q, order: q.order.filter(id => !removed.has(id)), nodes }
+  return { ...pruned, order: q.order.filter(id => !removed.has(id)), nodes }
 }
 
 export function withoutPrivateRankings(data: AppData): AppData {

@@ -16,12 +16,14 @@ import { RELEASE_260 } from './release260'
 import { RELEASE_261 } from './release261'
 import { RELEASE_262 } from './release262'
 import { RELEASE_263 } from './release263'
+import { RELEASE_264 } from './release264'
 import { RANKING_GUIDE, RANKING_BACKUP_GUIDE, WAITING264_GUIDE } from './rankingGuide'
 import { ADMISSION261_GUIDE, LANGUAGE261_GUIDE, MAP261_GUIDE, NEWS261_GUIDE, RECOMMENDATION261_GUIDE, TAG261_GUIDE } from './release261Guide'
 import { DASHBOARD262_GUIDE, EXPENSE262_GUIDE, FILTER262_GUIDE, INTERVIEW262_GUIDE } from './release262Guide'
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   CURRENT_RELEASE,
+  RELEASE_264,
   RELEASE_263,
   RELEASE_262,
   RELEASE_261,
