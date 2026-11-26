@@ -96,7 +96,6 @@ export function StageSummary({ data, filter, onFilter, readOnly, disabled, onPre
   const customization = useCustomization()
   return <Localized><section className="panel summary-panel" aria-labelledby="summary-heading"><div className="section-heading"><h2 id="summary-heading"><Icon name="chart" />阶段汇总</h2>{collapse.toggle}</div>
     <CollapseBody {...collapse}>
-    <p className="subtle-label">统计全部 {data.programs.length} 个专业 · 点击状态筛选</p>
     <div className="stage-tabs" role="tablist" aria-label="申请阶段">{tabs.map((item, index) => <button key={item.id} id={`tab-${item.id}`} role="tab" aria-selected={tab === item.id} aria-controls="stage-content" tabIndex={tab === item.id ? 0 : -1} className={`stage-tab tab-${item.id} ${tab === item.id ? 'active' : ''}`} onClick={() => setTab(item.id)} onKeyDown={event => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); const next = tabs[(index + (event.key === 'ArrowRight' ? 1 : 2)) % 3]; setTab(next.id); document.getElementById(`tab-${next.id}`)?.focus() } }}><span>{item.label}</span><span className="tab-separator">|</span>{item.desc}</button>)}</div>
     <div id="stage-content" role="tabpanel" aria-labelledby={`tab-${tab}`}>
       {tab === 'after' ? <div className="post-summary"><div className="post-summary-icon"><Icon name="plane" size={30} /></div><div><h3>入学准备，统一管理</h3><p>6 个全局任务，不按专业重复填写，也不受 Offer 状态限制。</p></div><a href="#post-tasks" className="button">查看全局任务 <Icon name="right" size={15} /></a><span className="post-ratio">{complete}<small> / 6 已完成</small></span></div>

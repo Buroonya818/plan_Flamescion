@@ -1,3 +1,4 @@
+import { RANKING_GUIDE, RANKING_BACKUP_GUIDE, WAITING264_GUIDE } from './rankingGuide'
 import { PREPARATION_GUIDE } from './preparation'
 import { CURRENCY_GUIDE, UNIVERSITY_GUIDE } from './universityGuide'
 import { ENGLISH_SCHOOL_GUIDE, EXPENSE_GUIDE, RECOMMENDER_GUIDE, WORKFLOW_PRIVACY_GUIDE } from './workflowGuide'
@@ -8,7 +9,7 @@ import { CREST_PRIVACY_GUIDE, NEWS231_GUIDE, VISUAL_RECOMMENDATION_GUIDE } from 
 import { NEWS240_GUIDE } from './release240Guide'
 import { MOBILE250_GUIDE, NEWS250_GUIDE, WAITING250_GUIDE } from './release250Guide'
 import { DIFFICULTY251_GUIDE, FINAL251_GUIDE, WAITING_SORT251_GUIDE } from './release251Guide'
-import { ADMISSION261_GUIDE, LANGUAGE261_GUIDE, MAP261_GUIDE, NEWS261_GUIDE, RECOMMENDATION261_GUIDE, TAG261_GUIDE, WAITING261_GUIDE } from './release261Guide'
+import { ADMISSION261_GUIDE, LANGUAGE261_GUIDE, MAP261_GUIDE, NEWS261_GUIDE, RECOMMENDATION261_GUIDE, TAG261_GUIDE } from './release261Guide'
 import { DASHBOARD262_GUIDE, EXPENSE262_GUIDE, FILTER262_GUIDE, INTERVIEW262_GUIDE } from './release262Guide'
 /** Public, static help only: no account records, credentials or private source attachments. */
 export const USER_MANUAL = [
@@ -54,9 +55,10 @@ export const USER_MANUAL = [
     INTERVIEW262_GUIDE,
     WAITING250_GUIDE,
     WAITING_SORT251_GUIDE,
-    WAITING261_GUIDE,
+    WAITING264_GUIDE,
     WAITING_NEW260_GUIDE,
-    '排序编辑时卡片轻微摇摆；按住手柄后浮动卡片跟随鼠标或触控移动，原位保留占位，其他卡片平滑让位。松开保留排序草稿，取消恢复；减少动态时关闭摇摆、缩放和让位过渡，但仍可直接拖动或用键盘排序。Offer卡片以暖色和文字共同提示。',
+    ...RANKING_GUIDE,
+    RANKING_BACKUP_GUIDE,
     ...PREPARATION_GUIDE,
     WAITING_COLOR_GUIDE,
     CREST260_GUIDE,

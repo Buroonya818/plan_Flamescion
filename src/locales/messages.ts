@@ -23,6 +23,7 @@ import { phase36Messages } from './phase36'
 import { phase37Messages } from './phase37'
 import { phase38Messages } from './phase38'
 import { phase39Messages } from './phase39'
+import { phase40Messages } from './phase40'
 import { historicalStageMessages } from './historicalStage'
 
 // UI-only catalog. Stable data values and user text are never translated on save.
@@ -211,8 +212,6 @@ PS 已完成|PS completed|PS完了|PS abgeschlossen
 申请后|After applying|出願後|Nach der Bewerbung
 入学后置|Enrollment preparation|入学準備|Einschreibung vorbereiten
 阶段汇总|Stage summary|段階別集計|Phasenübersicht
-统计全部|All |全|Alle 
-个专业 · 点击状态筛选|programs · Click a status to filter|専攻 · 状態を選んで絞り込み|Studiengänge · Status zum Filtern anklicken
 申请阶段|Application stages|出願段階|Bewerbungsphasen
 入学准备，统一管理|Enrollment preparations in one place|入学準備をまとめて管理|Einschreibung zentral vorbereiten
 6 个全局任务，不按专业重复填写，也不受 Offer 状态限制。|Six global tasks, independent of programs and Offers.|6つの共通タスク。専攻や合格状況に関係なく管理できます。|Sechs globale Aufgaben, unabhängig von Studiengängen und Zusagen.
@@ -402,7 +401,7 @@ Object.assign(messages, historicalStageMessages)
 Object.assign(messages, phase36Messages)
 Object.assign(messages, phase37Messages)
 Object.assign(messages, phase38Messages)
-Object.assign(messages, phase39Messages)
+Object.assign(messages, phase39Messages, phase40Messages)
 
 // Equivalent failure cases share concise, actionable messages. No original data is changed.
 const errors: [string[], string, string, string][] = [

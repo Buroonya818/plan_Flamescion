@@ -7,6 +7,7 @@ import { isDate, localDate } from './dates'
 import { parseWaiting, parseWaitingSort, settleWaiting } from './waiting'
 import { parsePreparation } from './preparation'
 import { parseSchoolInfo, publicUniversityId } from './schools'
+import { parseRankingQueues } from './rankingQueues'
 import { parseFinalDecision, parseFinalIdentity, reconcileFinalDecision } from './finalDecision'
 import { activeInterviews, isPrimaryAdmission, parseAdmissionEvents, upgradeAdmission } from './admission'
 export { isDate, localDate } from './dates'
@@ -321,6 +322,8 @@ export function parseBackup(input: unknown, publicProjection = false, hiddenMone
   }
   const waitingOrder = input.waitingOrder
   if (waitingOrder !== undefined && (!Array.isArray(waitingOrder) || waitingOrder.some(id => typeof id !== 'string' || !ids.has(id)) || new Set(waitingOrder).size !== waitingOrder.length)) throw new Error('等待排序包含未知或重复的专业 ID。')
+   if ((restrictedProjection || publicProjection) && input.rankingQueues !== undefined) throw new Error('受限视图包含受保护内容，已停止读取。')
+   const rankingQueues = parseRankingQueues(input.rankingQueues, ids)
    const preparation = parsePreparation(input.preparation)
    const finalDecision = parseFinalDecision(input.finalDecision, programs)
    const waitingSort = parseWaitingSort(input.waitingSort)
@@ -328,7 +331,7 @@ export function parseBackup(input: unknown, publicProjection = false, hiddenMone
    const expenseSettlement = parseExpenseSettlement(input.expenseSettlement)
    if (hiddenMoney && expenseSettlement) throw new Error('受限费用视图包含结算设置，已停止读取。')
    if (publicProjection && (expenseSettlement || programs.some(program => program.stages.admission.admissionEvents !== undefined))) throw new Error('公开录取视图包含私人跟进或结算设置。')
-   return { schemaVersion: v2 ? 2 : 1, programs: v2 ? programs : PROGRAMS.map(seed => byId.get(seed.id) ?? createProgram(seed)), globals, sortMode, pinnedIds: [...pinnedIds], updatedAt: parseUpdatedAt(input.updatedAt), ...(customization ? { customization } : {}), ...(schools ? { schools } : {}), ...(waitingOrder !== undefined ? { waitingOrder: [...waitingOrder as string[]] } : {}), ...(waitingSort ? { waitingSort } : {}), ...(finalDecision ? { finalDecision } : {}), ...(finalIdentity ? { finalIdentity } : {}), ...(preparation ? { preparation } : {}), ...(expenseSettlement ? { expenseSettlement } : {}) }
+   return { schemaVersion: v2 ? 2 : 1, programs: v2 ? programs : PROGRAMS.map(seed => byId.get(seed.id) ?? createProgram(seed)), globals, sortMode, pinnedIds: [...pinnedIds], updatedAt: parseUpdatedAt(input.updatedAt), ...(customization ? { customization } : {}), ...(schools ? { schools } : {}), ...(waitingOrder !== undefined ? { waitingOrder: [...waitingOrder as string[]] } : {}), ...(waitingSort ? { waitingSort } : {}), ...(rankingQueues !== undefined ? { rankingQueues } : {}), ...(finalDecision ? { finalDecision } : {}), ...(finalIdentity ? { finalIdentity } : {}), ...(preparation ? { preparation } : {}), ...(expenseSettlement ? { expenseSettlement } : {}) }
 }
 
 export interface LoadResult { data: AppData; error: string; raw: string | null }

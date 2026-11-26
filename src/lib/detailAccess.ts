@@ -29,6 +29,7 @@ export function restrictedDetail(data: AppData, fields: SensitiveField[]): AppDa
   const defaults = defaultCustomization()
   const config = configFor(next)
   // This exception belongs only to the final card, never the ordinary program row.
+  delete next.rankingQueues // Queue names and simulated preferences are private, regardless of hidden fields.
   delete next.finalIdentity
   const selected = finalProgram(data)
   if (selected) {

@@ -30,7 +30,6 @@ const rows = `
 最终决策设置无效。|Invalid final decision settings.|最終進路の設定が無効です。|Ungültige Einstellungen der endgültigen Auswahl.
 最终决策只能引用未重复的真实 Offer，最终专业不能标记放弃。|Final decisions require unique true Offers; the final choice cannot be marked declined.|実際のOfferを重複なく選んでください。最終専攻に辞退マークは付けられません。|Nur eindeutige echte Zusagen sind zulässig; die endgültige Wahl darf nicht als verzichtet markiert sein.
 只能选定未放弃的 Offer。|Choose an Offer that is not marked declined.|辞退マークのないOfferを選んでください。|Wähle eine nicht als verzichtet markierte Zusage.
-按每个专业选定环节的日期计时；Offer 和拒信后冻结，拒信灰色置底保留。|Count from each program’s selected stage date. Offers and rejections freeze the duration; rejections remain gray at the bottom.|専攻ごとの指定段階の日付から計測し、Offer・不合格で固定します。不合格は灰色で下部に残ります。|Ab dem gewählten Phasendatum zählen. Zusagen und Ablehnungen frieren die Dauer ein; Ablehnungen bleiben grau unten erhalten.
 再接再厉 ·|Keep going ·|次への一歩 ·|Weiter geht’s ·
 过程用时 {0} 天|Process took {0} days|所要日数 {0} 日|Verfahren: {0} Tage
 拒信结束日期未记录|Rejection end date was not recorded|不合格の終了日は未記録です|Enddatum der Ablehnung nicht erfasst

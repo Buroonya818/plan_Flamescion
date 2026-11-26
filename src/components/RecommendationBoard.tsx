@@ -27,7 +27,6 @@ export function RecommendationBoard({ data, readOnly, disabled = false, onSave }
   }
   return <Localized><section className="panel recommendation-board" aria-labelledby="recommendations-heading"><div className="section-heading"><h2 id="recommendations-heading">推荐人看板</h2>{collapse.toggle}</div><CollapseBody {...collapse}>
     {hidden ? <p className="readonly-caption">推荐人信息已隐藏，请验证查看密码后查看。</p> : <>
-      <p className="information-intro">按同名推荐人汇总全部专业；已选择但未勾选“已提交”的项目均列在这里。邮件日期由你手动填写，不等于网推计划日期。</p>
       {complete ? <p className="recommendation-complete" role="status"><Icon name="spark" size={24} /><strong>你已经完成了所有推荐信的提交工作，祝你offer雨下不停！</strong></p> : groups.length ? <div className="recommendation-groups">{groups.map(group => <article key={group.name} className="recommendation-group"><h3 data-verbatim>{group.name}</h3><ul>{group.outstanding.map(({ program, recommender }) => <li key={program.id}>
         <strong data-verbatim>{schoolDisplay(program.school, data.schools, currentLocale())} · {currentLocale().startsWith('zh') || !program.nameEn ? program.nameZh : program.nameEn}</strong>
         <span className="recommendation-state" data-status={recommender.pending ? 'pending' : recommender.communicated ? 'communicated' : 'uncontacted'}>{tr(recommenderStatus(recommender))}</span><span>{tr('邮件日期')}：<time>{recommender.emailDate || tr('未填写')}</time></span>

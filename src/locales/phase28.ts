@@ -13,7 +13,6 @@ export const phase28Messages: Record<string, readonly [string, string, string]> 
 设置邮件日期|Set email date|メール送信日を設定|E-Mail-Datum festlegen
 未填写|Not entered|未入力|Nicht eingetragen
 暂无待提交的推荐信。|No recommendation letters awaiting submission.|未提出の推薦状はありません。|Keine ausstehenden Empfehlungsschreiben.
-按同名推荐人汇总全部专业；已选择但未勾选“已提交”的项目均列在这里。邮件日期由你手动填写，不等于网推计划日期。|All programs are grouped by exact recommender name. Every selected recommender not marked submitted appears here. Enter email dates manually; they are separate from planned recommendation dates.|全専攻を同じ推薦者名でまとめます。選択済みで「提出済み」でない項目を表示します。メール送信日は手入力で、推薦の予定日とは別です。|Alle Studiengänge werden nach genau gleichem Empfehlungsnamen gruppiert. Jede ausgewählte, nicht als eingereicht markierte Empfehlung steht hier. E-Mail-Daten werden manuell erfasst und sind unabhängig vom geplanten Empfehlungstermin.
 推荐人提交状态或邮件日期无效。|Invalid recommender submission status or email date.|推薦者の提出状況またはメール送信日が無効です。|Ungültiger Empfehlungsstatus oder ungültiges E-Mail-Datum.
 推荐人选择已变化，请关闭窗口后重试。|Recommender selection changed. Close this window and try again.|推薦者の選択が変わりました。ウィンドウを閉じて再試行してください。|Die Empfehlungsauswahl wurde geändert. Fenster schließen und erneut versuchen.
 搜索用户名或备注|Search username or account note|ユーザー名・管理メモを検索|Benutzernamen oder Kontonotiz suchen

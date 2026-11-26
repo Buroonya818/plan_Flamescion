@@ -27,7 +27,10 @@ if (matchDist) {
   // The authenticated directory itself is exercised only in isolation. Verify its public bundle here without signing in.
   const knowledge = (await readdir('dist/assets')).filter(name => /^UniversityKnowledge-[\w-]+\.js$/.test(name))
   assert.equal(knowledge.length, 1, 'Expected one university directory bundle')
-  await Promise.all([...assets, `/assets/${knowledge[0]}`].map(async path => {
+  const studio = (await readdir('dist/assets')).filter(name => /^RankingStudio-[\w-]+\.(?:js|css)$/.test(name))
+  assert.equal(studio.filter(name => name.endsWith('.js')).length, 1, 'Expected one ranking studio bundle')
+  assert.equal(studio.filter(name => name.endsWith('.css')).length, 1, 'Expected ranking studio styles')
+  await Promise.all([...assets, `/assets/${knowledge[0]}`, ...studio.map(name => `/assets/${name}`)].map(async path => {
     const response = await get(path)
     assert.equal(sha(Buffer.from(await response.arrayBuffer())), sha(await readFile(`dist${path}`)), path)
   }))
@@ -55,7 +58,7 @@ for (const language of languages) {
   versions.set(language, expected)
 }
 assert.deepEqual(versions.get('zh-CN'), versions.get('zh-TW'))
-console.log(`PASS: production entry assets${matchDist ? ' and university directory bundle match dist' : ''}, authentication guards and language-filtered news.`)
+console.log(`PASS: production entry assets${matchDist ? ' and directory/ranking studio bundles match dist' : ''}, authentication guards and language-filtered news.`)
 
 const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || 'msedge' })
 try {
@@ -86,6 +89,8 @@ try {
   await expect(manual.locator('#manual-programs')).toContainText('Select one or more destinations to filter the directory')
   await expect(manual.locator('#manual-programs')).toContainText('Compare up to five universities from any region')
   await expect(manual.locator('#manual-programs')).toContainText('each have a drop-down')
+  await expect(manual.locator('#manual-overview')).toContainText('open Ranking studio beside Celebrate')
+  await expect(manual.locator('#manual-overview')).toContainText('The mind map keeps its own branches')
   await expect(manual.locator('#manual-overview')).toContainText('Scheduled interviews')
   await expect(manual.locator('#manual-overview')).toContainText('The waiting cards show days')
   await expect(manual.locator('#manual-money')).toContainText('Recommendation options and currency settings')

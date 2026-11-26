@@ -63,7 +63,8 @@ test('waiting reordering is opt-in, supports pointer and keyboard, persists inde
   await page.getByRole('button', { name: '编辑项目顺序', exact: true }).click()
   const handle = page.getByTestId(`waiting-${original[0]}`).locator('.waiting-drag')
   const card = page.getByTestId(`waiting-${original[0]}`)
-  await expect(card).toHaveCSS('animation-name', 'waiting-wiggle')
+  await expect(card).toHaveCSS('animation-name', 'none')
+  await expect(card).toHaveCSS('border-top-style', 'dashed')
   await handle.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
   const start = (await handle.boundingBox())!, target = (await page.getByTestId(`waiting-${original[1]}`).boundingBox())!
   await page.mouse.move(start.x + 10, start.y + 10); await page.mouse.down()

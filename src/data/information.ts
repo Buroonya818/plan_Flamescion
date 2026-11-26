@@ -15,11 +15,14 @@ import { DIFFICULTY251_GUIDE, FINAL251_GUIDE, WAITING_SORT251_GUIDE } from './re
 import { RELEASE_260 } from './release260'
 import { RELEASE_261 } from './release261'
 import { RELEASE_262 } from './release262'
-import { ADMISSION261_GUIDE, LANGUAGE261_GUIDE, MAP261_GUIDE, NEWS261_GUIDE, RECOMMENDATION261_GUIDE, TAG261_GUIDE, WAITING261_GUIDE } from './release261Guide'
+import { RELEASE_263 } from './release263'
+import { RANKING_GUIDE, RANKING_BACKUP_GUIDE, WAITING264_GUIDE } from './rankingGuide'
+import { ADMISSION261_GUIDE, LANGUAGE261_GUIDE, MAP261_GUIDE, NEWS261_GUIDE, RECOMMENDATION261_GUIDE, TAG261_GUIDE } from './release261Guide'
 import { DASHBOARD262_GUIDE, EXPENSE262_GUIDE, FILTER262_GUIDE, INTERVIEW262_GUIDE } from './release262Guide'
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   CURRENT_RELEASE,
+  RELEASE_263,
   RELEASE_262,
   RELEASE_261,
   RELEASE_260,
@@ -258,11 +261,12 @@ export const ADMIN_GUIDE = [
     '“管理院校、标签与档位”的“材料多选项”可增删改材料缺少项，改名同步已有选择，删除须确认；与网推等页签共用保存配置／取消。',
     ADMIN_WAITING250_GUIDE,
     WAITING_SORT251_GUIDE,
-    WAITING261_GUIDE,
+    WAITING264_GUIDE,
     WAITING_NEW260_GUIDE,
     DIFFICULTY251_GUIDE,
     '点击“编辑项目顺序”才开启等待卡片拖动；触控可拖动手柄，键盘可用方向键和Home／End。保存项目顺序后持久化，取消不修改；此顺序独立于专业表，不更新业务修改时间。',
-    '排序编辑时卡片轻微摇摆；按住手柄后浮动卡片跟随鼠标或触控移动，原位保留占位，其他卡片平滑让位。松开保留排序草稿，取消恢复；减少动态时关闭摇摆、缩放和让位过渡，但仍可直接拖动或用键盘排序。Offer卡片以暖色和文字共同提示。',
+    ...RANKING_GUIDE,
+    RANKING_BACKUP_GUIDE,
     '“调整等待起点”右侧的红色“删除项目计时”需要再次确认，只移除该项目等待起点和冻结用时，保留专业、进度与录取日期；以后可重新新建。',
     ADMIN_RECOMMENDER_GUIDE,
     '点击专业的进度单元格，选择状态，填写计划日期和备注后保存；取消不保存，清除须确认且只影响当前环节。',

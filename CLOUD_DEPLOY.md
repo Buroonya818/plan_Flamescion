@@ -2,7 +2,11 @@
 
 目标：[kiana-planflamescion-applymaster](https://kiana-planflamescion-applymaster.netlify.app/)，siteId `b4ce07ff-8563-4765-8e88-077edea2cff1`。生产分支 `main`；每次发布前重新核对目标与配置。
 
-## 2.6.3 发布流程
+## 2.6.4 发布流程
+
+- 排名队列是档案的可选字段；旧档无需迁移，无新环境变量。必须一起部署前端和 Function，以便验证分支引用，并从只读响应中移除私人队列。隔离验收后直接推 main，通过既有 Netlify Git 集成发布；生产只匿名核验入口、排名工作区静态产物和公开手册，不登录或试写个人队列。
+
+## 2.6.3 发布流程（历史）
 
 - 地区筛选和排名对比只使用既有前端目录，无需迁移、环境变量或新增服务。应用 `897d77d` 已直接推送 `main`，原站部署 `6b06a661d5c50ed21bd9bc2c` production/ready。入口、知识库代码与公开说明书的匿名核验已通过，见 [验收记录](ACCEPTANCE.md)。
 

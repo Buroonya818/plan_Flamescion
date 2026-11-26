@@ -542,6 +542,26 @@ describe('account-free, viewer-only sharing', () => {
     expect((await call(b.handler, 'save', 'PUT', { data, revision: saved.revision }, viewer)).status).toBe(401)
     expect(await (await call(b.handler, 'data', 'GET', undefined, b.admin)).json()).toEqual(saved)
   })
+  it('keeps simulated rankings private across accounts, including unlocked shares; invalid and stale saves are atomic', async () => {
+    const b = await sharedReady(), other = await b.mode(await b.login('test'))
+    const read = async (action: string, cookie = '') => { const res = await call(b.handler, action, 'GET', undefined, cookie); expect(res.status).toBe(200); return res.json() }
+    const before = await read('data', b.admin), otherBefore = await read('data', other)
+    const id = before.data.programs[1].id
+    const queue = { id: 'private-q', name: 'private-simulation-only', view: 'map', order: [id], nodes: [{ id, parent: null, mark: 'offer' }] }
+    const data = { ...before.data, rankingQueues: [queue] }, body = { data, revision: before.revision }
+    expect((await call(b.handler, 'save', 'PUT', body, b.admin)).status).toBe(200)
+    const saved = await read('data', b.admin)
+    expect(saved.data).toEqual(data); expect(saved.revision).not.toBe(before.revision)
+    expect((await call(b.handler, 'save', 'PUT', body, b.admin)).status).toBe(409)
+    const invalid = structuredClone(data); invalid.rankingQueues[0].nodes[0].parent = id
+    expect((await call(b.handler, 'save', 'PUT', { data: invalid, revision: saved.revision }, b.admin)).status).toBe(400)
+    const viewer = await b.shareLogin(), operator = await b.login('admin'), users = await read('operator-users', operator)
+    for (const [action, cookie] of [['data', b.account], ['share-data&publicUser=Kiana', ''], ['share-data&publicUser=Kiana', viewer], ['share-offers&publicUser=Kiana', viewer], [`operator-data&accountId=${users.users[0].id}`, operator]]) {
+      const response = await read(action, cookie); expect(response.data).not.toHaveProperty('rankingQueues'); expect(JSON.stringify(response)).not.toContain(queue.name)
+    }
+    expect(await read('data', other)).toEqual(otherBefore)
+    expect(await read('data', b.admin)).toEqual(saved)
+  })
   it('isolates final choices, validates atomically, projects hidden ids and only exposes the exact public Offer crest identity', async () => {
     const b = await sharedReady(), other = await b.mode(await b.login('test'))
     const otherBefore = await (await call(b.handler, 'data', 'GET', undefined, other)).json()

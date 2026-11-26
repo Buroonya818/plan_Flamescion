@@ -518,9 +518,7 @@ html:not([lang^="zh"]) .status-badge, html:not([lang^="zh"]) .status-option { wh
 .waiting-card.is-offer .waiting-offer::before { content: '✦ '; }
 .waiting-card.is-inactive { background: #edf0f3; border-color: #d3d9df; }
 .waiting-card.is-inactive .waiting-label { color: #56616d; }
-.waiting-grid.is-editing .waiting-card { border: 1px dashed #82a8d4; transform-origin: 50% 65%; animation: waiting-wiggle 280ms ease-in-out infinite alternate; }
-.waiting-grid.is-editing .waiting-card:nth-child(2n) { animation-delay: -180ms; animation-duration: 310ms; }
-.waiting-grid.is-editing .waiting-card:nth-child(3n) { animation-delay: -90ms; }
+.waiting-grid.is-editing .waiting-card { border: 1px dashed #82a8d4; }
 .waiting-grid.is-editing .waiting-card.is-offer { border-color: #d94949; }
 .waiting-grid.is-editing .waiting-card.is-placeholder { animation: none; background: #e8eef7; border: 2px dashed #7796bd; }
 .waiting-card.is-placeholder > * { visibility: hidden; }
@@ -531,7 +529,6 @@ html:not([lang^="zh"]) .status-badge, html:not([lang^="zh"]) .status-option { wh
 .waiting-entry-button span { font-size: 12px; }
 .waiting-dialog { max-height: 68dvh; overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
 .waiting-dialog .waiting-panel { margin-top: 0; }
-@keyframes waiting-wiggle { from { rotate: -.55deg; } to { rotate: .55deg; } }
 @media (prefers-reduced-motion: reduce) {
   .waiting-card { transition: none; }
   .waiting-grid.is-editing .waiting-card { animation: none; }

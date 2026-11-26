@@ -17,6 +17,10 @@ import { UniversityMark } from './UniversityMark'
 import { useDetailVisibility } from './DetailVisibilityContext'
 import { FinalDecision, FinalProgramCard } from './FinalDecision'
 import { finalProgram } from '../lib/finalDecision'
+import { deferred } from './Deferred'
+import type { RankingStudioProps } from './RankingStudio'
+
+const RankingStudio = deferred<RankingStudioProps>(() => import('./RankingStudio').then(m => ({ default: m.RankingStudio })), '模拟排序')
 
 /** Refresh civil-day counts even when a workspace stays open past midnight. */
 export function useToday() {
@@ -53,10 +57,10 @@ function WaitingRecords({ data, onSave, onRefresh, readOnly = false, disabled: s
   const brandingFor = (program: Program) => hiddenSchool ? undefined : schoolBranding(data.programs.find(row => row.id === program.id)?.school ?? program.school, data.schools)
   const themeFor = (program: Program) => hiddenSchool ? undefined : schoolTheme(data.programs.find(row => row.id === program.id)?.school ?? program.school, data.schools)
   const [configure, setConfigure] = useState<'new' | 'edit' | null>(null), [id, setId] = useState(''), [source, setSource] = useState<WaitingSource | ''>('')
-  const [decisionOpen, setDecisionOpen] = useState(false)
+  const [decisionOpen, setDecisionOpen] = useState(false), [rankingsOpen, setRankingsOpen] = useState(false)
   const selected = finalProgram(data)
   const [saving, setSaving] = useState(false), [error, setError] = useState('')
-  const [refreshing, setRefreshing] = useState(false), [refreshed, setRefreshed] = useState(false)
+  const [refreshing, setRefreshing] = useState(false), [refreshNotice, setRefreshNotice] = useState(0)
   const disabled = storeDisabled || refreshing
   const displayProgram = (p: Program) => ({ ...p, school: schoolDisplay(p.school, data.schools, currentLocale()) })
    const candidates = waitingCandidates(data).map(displayProgram)
@@ -131,11 +135,11 @@ function WaitingRecords({ data, onSave, onRefresh, readOnly = false, disabled: s
   }
   async function refreshStatus() {
     if (disabled || saving || editingOrder) return
-    setRefreshing(true); setRefreshed(false); setError('')
+    setRefreshing(true); setError('')
     try {
-      if (await onRefresh()) setRefreshed(true)
-      else setError('刷新状态失败，请稍后重试。')
-    } catch { setError('刷新状态失败，请稍后重试。') }
+      if (await onRefresh()) setRefreshNotice(n => n + 1)
+      else { setRefreshNotice(0); setError('刷新状态失败，请稍后重试。') }
+    } catch { setRefreshNotice(0); setError('刷新状态失败，请稍后重试。') }
     finally { setRefreshing(false) }
   }
   const nameFor = (program: Program) => `${program.school} · ${currentLocale().startsWith('zh') || !program.nameEn ? program.nameZh : program.nameEn}`
@@ -151,11 +155,10 @@ function WaitingRecords({ data, onSave, onRefresh, readOnly = false, disabled: s
       {!selected && <label className="waiting-sort">等待排列方式<select aria-label="等待排列方式" value={sort} disabled={disabled || saving || editingOrder} onChange={event => void changeSort(event.target.value as WaitingSort)}>{WAITING_SORTS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>}
       {!readOnly && !editingOrder && <button className="button small" disabled={disabled || saving || !candidates.length} onClick={() => { choose(candidates[0]); setConfigure('new') }}>新建等待记录表</button>}
       <button className="button small celebrate-button" disabled={disabled || saving || editingOrder} onClick={() => setDecisionOpen(true)}>最终决策</button>
-      <div className="waiting-actions waiting-feedback-actions"><Celebration /><button type="button" className="button small" disabled={disabled || saving || editingOrder} onClick={() => void refreshStatus()}>{refreshing ? '正在刷新状态…' : '刷新状态'}</button></div>
+      <div className="waiting-actions waiting-feedback-actions"><Celebration />{!readOnly && <button type="button" className="button small" disabled={disabled || saving || editingOrder} onClick={() => setRankingsOpen(true)}>模拟排序</button>}<button type="button" className="button small" disabled={disabled || saving || editingOrder} onClick={() => void refreshStatus()}>{refreshing ? '正在刷新状态…' : '刷新状态'}</button></div>
     </div>
-    {refreshed && <p className="field-hint" role="status">等待状态已刷新。</p>}
+    {refreshNotice > 0 && <PopupNotice key={refreshNotice} text="等待状态已刷新。" error={false} onClose={() => setRefreshNotice(0)} />}
     {!readOnly && !candidates.length && <p className="field-hint">所有专业都已有等待记录，可在对应卡片调整起点；删除计时后可重新新建。</p>}
-    <p className="field-hint">按每个专业选定环节的日期计时；Offer 和拒信后冻结，拒信灰色置底保留。</p>
     {selected && !readOnly && <p className="final-instruction">如需撤销，请划到页面最下面，点击“撤销最终专业”。</p>}
     {editingOrder && <p className="field-hint" role="status">拖动排序手柄，或聚焦手柄使用方向键、Home／End；保存后生效，取消不修改。</p>}
     {error && !configure && !colorTarget && <PopupNotice text={error} onClose={() => setError('')} />}
@@ -186,6 +189,7 @@ function WaitingRecords({ data, onSave, onRefresh, readOnly = false, disabled: s
     })}</div> : <p className="waiting-empty">尚未设置等待起点。</p>}
     {pickup && (() => { const program = tracked.find(p => p.id === pickup.id); if (!program) return null; const { state, branding, backgroundColor } = presentation(program), result = waitingResult(program, today)!; return createPortal(<Localized><article ref={floating} className={`waiting-card waiting-floating is-dragging${state}`} aria-hidden="true" style={{ left: pickup.left, top: pickup.top, width: pickup.width, minHeight: pickup.height, backgroundColor }}><span className="button small waiting-drag">↕ {tr('拖动排序')}</span><strong className="waiting-name" data-verbatim>{nameFor(program)}</strong><div className="waiting-details">{branding && <UniversityMark key={branding.path} branding={branding} className="waiting-school-mark" />}<WaitingLabel program={program} today={today} /><small>{WAITING_SOURCES.find(s => s.value === program.waiting!.source)!.label} · {result.start || tr('起点日期未设置')}</small></div></article></Localized>, grid.current?.closest('dialog') ?? document.body) })()}
     </CollapseBody>
+    {rankingsOpen && !readOnly && <RankingStudio data={data} disabled={disabled} onSave={next => onSave(next, false)} onClose={() => setRankingsOpen(false)} />}
     {decisionOpen && <FinalDecision data={data} readOnly={readOnly} disabled={disabled} onSave={onSave} onClose={() => setDecisionOpen(false)} />}
     {configure && !readOnly && <Modal title="设置等待起点" onClose={() => { if (!saving) setConfigure(null) }}><form className="cloud-tool-form" onSubmit={event => { event.preventDefault(); void save() }}>
       <fieldset className="editor-fieldset" disabled={saving || disabled}>

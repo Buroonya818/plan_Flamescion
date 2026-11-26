@@ -1,5 +1,6 @@
 import { createHash, randomBytes, randomInt, randomUUID, timingSafeEqual } from 'node:crypto'
 import { createInitialData, parseBackup } from '../src/lib/domain'
+import { withoutPrivateRankings } from '../src/lib/rankingQueues'
 import { extended } from '../src/lib/customization'
 import type { Credential } from '../src/lib/auth'
 import type { Entry, Repository } from './repository'
@@ -483,7 +484,7 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         if (!entry) throw new HttpError(404, '用户档案不可用。')
         const archive = parseArchive(entry.data)
         const consent = user.consent, editable = !!consent && consent.expires > now() && consent.redeemedBy === auth.tokenHash
-        if (action === 'operator-data') return response({ data: archive.data, revision: entry.etag, editable, expires: editable ? consent!.expires : null, serverNow: now() })
+        if (action === 'operator-data') return response({ data: editable ? archive.data : withoutPrivateRankings(archive.data), revision: entry.etag, editable, expires: editable ? consent!.expires : null, serverNow: now() })
         if (action !== 'operator-save') throw new HttpError(404, '接口不存在。')
         if (!editable) throw new HttpError(403, '用户授权已过期或尚未提供，请保持只读。')
         if (body.revision !== entry.etag) throw new HttpError(409, '用户档案已变化，草稿未保存，请先复制内容再重新读取。')

@@ -4,6 +4,7 @@ import { useApplicationData } from './hooks/useApplicationData'
 import { useCloudData } from './hooks/useCloudData'
 import { clearApplicationProgress, formatUpdatedAt, localDate, parseBackup, tasksFor, updateProgress } from './lib/domain'
 import { AUTH_KEY, DETAIL_ACCESS_KEY, VIEWER_KEY, detailPasswordRequired, grantLocalDetail, localDetailGranted, localHiddenFields, revokeLocalDetail } from './lib/auth'
+import { withoutPrivateRankings } from './lib/rankingQueues'
 import { FULL_DETAIL, restrictedDetail, SENSITIVE_FIELDS } from './lib/detailAccess'
 import type { DetailVisibility } from './lib/detailAccess'
 import type { AppData, Progress, SortMode, StageKey, StatusFilter, ViewMode } from './types'
@@ -117,7 +118,8 @@ function Workspace({ mode, onExit, onCloud, onMode, cloud, store, sharedUser }: 
   const account = useAccount()
   const locale = useLocale()
   const originScope = shared ? null : !cloud ? 'local' : account?.id ? `account:${account.id}` : account ? null : 'cloud:legacy'
-  const { data, commit, error, raw, savedAt, busy = false, ready = true, reload, detailVisibility = FULL_DETAIL, hideSensitive, revealSensitive } = store
+  const { commit, error, raw, savedAt, busy = false, ready = true, reload, detailVisibility = FULL_DETAIL, hideSensitive, revealSensitive } = store
+  const data = editable ? store.data : withoutPrivateRankings(store.data)
   const [tool, setTool] = useState<'migration' | 'password' | 'viewer' | 'advanced' | 'knowledge' | 'map' | 'news' | 'guide' | 'login' | 'logout' | 'code' | 'unlock' | 'conceal' | null>(null)
   const news = useNewsUpdates(cloud && mode !== 'large', locale)
   const [switching, setSwitching] = useState(false)

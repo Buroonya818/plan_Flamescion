@@ -73,12 +73,20 @@ export interface AppData {
   schools?: SchoolInfo[]
   waitingOrder?: string[]
   waitingSort?: WaitingSort
+  /** Private simulations, never actual admission results. Absent in older archives and viewer projections. */
+  rankingQueues?: RankingQueue[]
   finalDecision?: FinalDecision
   /** Restricted-detail response only; never accepted in a private archive. */
   finalIdentity?: FinalIdentity
   preparation?: Preparation
   expenseSettlement?: ExpenseSettlement
 }
+
+export type RankingView = 'list' | 'pyramid' | 'map'
+export type RankingMark = 'default' | 'offer' | 'rejected' | 'eliminated'
+export interface RankingNode { id: string; parent: string | null; mark: RankingMark }
+/** order is the linear rank. Within nodes, array order determines left-to-right siblings. */
+export interface RankingQueue { id: string; name: string; view: RankingView; order: string[]; nodes: RankingNode[] }
 
 export interface FinalDecision { order: string[]; abandoned: string[]; selectedId?: string }
 export interface FinalIdentity { programId: string; school: string; nameZh: string; nameEn: string; schoolNameEn?: string; schoolId?: string | null }

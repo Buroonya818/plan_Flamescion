@@ -15,8 +15,7 @@ export function ExpenseSummary({ programs, settlement = DEFAULT_SETTLEMENT }: { 
   const amount = (value: number | null) => value === null ? tr('超出可计算范围') : `${formatAmount(value)} ${settlement.currency}`
   return <Localized><section className="panel expense-panel" aria-labelledby="expenses-heading"><div className="section-heading"><h2 id="expenses-heading">实际费用统计</h2>{collapse.toggle}</div><CollapseBody {...collapse}>
     {hidden ? <p className="readonly-caption">费用金额已隐藏，请验证查看密码后查看。</p> : <>
-      <p className="information-intro">统计全部专业已缴材料费用、报名费与押金，按计划日期分组；不代表实际付款日期，不随专业筛选变化。</p>
-      <p className="expense-currency"><strong>{tf('结算币种：{0}', [settlement.currency])}</strong><span>跨币折算使用手动汇率。</span></p>
+      <p className="expense-currency"><strong>{tf('结算币种：{0}', [settlement.currency])}</strong></p>
       <div className="expense-range"><label>起始计划日期<input aria-label="起始计划日期" type="date" min="1000-01-01" max="9999-12-31" value={from} onChange={e => setFrom(e.target.value)} /></label><label>结束计划日期<input aria-label="结束计划日期" type="date" min="1000-01-01" max="9999-12-31" value={to} onChange={e => setTo(e.target.value)} /></label><button className="button small" onClick={() => { setFrom(''); setTo('') }}>全部日期</button></div>
       {error && <p className="form-error" role="alert">{error}</p>}
       {summary && <><div className="expense-totals">{([['materials', '材料费用'], ['fee', '报名费'], ['deposit', '押金'], ['total', '费用总计']] as const).map(([key, label]) => <div key={key}><span>{label}</span><strong>{amount(summary![key])}</strong></div>)}</div>

@@ -33,7 +33,7 @@ test('first visit uses browser language, English fallback, and a saved override 
 })
 
 test('interviews stay on the calendar, waiting cards keep counting days, and refresh does not save', { tag: '@release' }, async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2026-11-20T12:00:00'))
+  await page.clock.install({ time: new Date('2026-11-20T12:00:00') })
   const data = extended(createInitialData())
   data.programs = data.programs.slice(0, 2)
   const [a, b] = data.programs
@@ -46,6 +46,10 @@ test('interviews stay on the calendar, waiting cards keep counting days, and ref
   const waiting = page.getByRole('region', { name: '美好即将抵达......', exact: true })
   await expect(card).toContainText('已等待 10 天')
   await expect(waiting.locator('.waiting-card')).toHaveCount(1)
+  await expect(waiting).not.toContainText('按每个专业选定环节的日期计时')
+  await expect(page.locator('.summary-panel')).not.toContainText('点击状态筛选')
+  await expect(page.locator('.recommendation-board')).not.toContainText('邮件日期由你手动填写')
+  await expect(page.locator('.expense-panel')).not.toContainText(/统计全部专业已缴材料费用|跨币折算使用手动汇率/)
   await expect(calendar.locator('.calendar-interview-banner')).toContainText('时间待定')
   await openStage(page, a.id, /^录取状态/)
   const editor = page.getByRole('dialog', { name: '事件 · 录取状态' })
@@ -92,7 +96,7 @@ test('interviews stay on the calendar, waiting cards keep counting days, and ref
   const editOrder = await toolbar.getByRole('button', { name: '编辑项目顺序' }).boundingBox()
   const sort = await toolbar.getByLabel('等待排列方式').boundingBox()
   expect(Math.abs(editOrder!.y - sort!.y)).toBeLessThan(2)
-  expect(await toolbar.getByRole('button', { name: '庆祝', exact: true }).evaluate(el => el.nextElementSibling?.textContent)).toBe('刷新状态')
+  expect(await toolbar.getByRole('button', { name: '庆祝', exact: true }).evaluate(el => [el.nextElementSibling?.textContent, el.nextElementSibling?.nextElementSibling?.textContent])).toEqual(['模拟排序', '刷新状态'])
   const newest = structuredClone(saved)
   newest.programs[0].stages.admission.status = 'Offer'
   newest.programs[0].stages.admission.offerDate = '2026-11-20'
@@ -100,7 +104,10 @@ test('interviews stay on the calendar, waiting cards keep counting days, and ref
   await page.evaluate(({ key, value }) => localStorage.setItem(key, JSON.stringify(value)), { key: STORAGE_KEY, value: newest })
   await expect(card.locator('.waiting-label')).toHaveText('已等待 10 天')
   await toolbar.getByRole('button', { name: '刷新状态', exact: true }).click()
-  await expect(waiting).toContainText('等待状态已刷新')
+  const refreshed = waiting.locator('.popup-notice[role="status"]')
+  await expect(refreshed).toBeVisible(); await expect(refreshed).toContainText('等待状态已刷新。')
+  await page.clock.fastForward(6600)
+  await expect(refreshed).toHaveCount(0)
   await expect(card).toHaveClass(/is-offer/)
   await expect(card.locator('.waiting-label')).toContainText('Offer 用时 10 天')
   await expect(day).not.toHaveClass(/has-interview/)

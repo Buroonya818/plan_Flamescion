@@ -8,6 +8,7 @@ import type { Entry, Repository } from './repository'
 import { settleWaiting, waitingResult } from '../src/lib/waiting'
 import { DETAIL_POLICY_VERSION, FULL_DETAIL, parseHiddenFields, restrictedDetail, upgradeHiddenFields } from '../src/lib/detailAccess'
 import type { SensitiveField } from '../src/lib/detailAccess'
+import { withoutPrivateRankings } from '../src/lib/rankingQueues'
 import { publicUniversityId } from '../src/lib/schools'
 
 export const SITE_ORIGIN = 'https://kiana-planflamescion-applymaster.netlify.app'
@@ -194,7 +195,7 @@ export function createHandler(repo: Repository, options: Options = {}) {
         const admin = await authenticated(request, current.doc)
         const restricted = action === 'data' && (url.searchParams.get('conceal') === 'true' || current.doc.detailPasswordRequired && !admin && !await authenticated(request, current.doc, 'detail'))
         const hiddenFields = parseHiddenFields(current.doc.hiddenFields)
-        return response({ data: restricted ? restrictedDetail(current.doc.data, hiddenFields) : publicData(current.doc.data, action === 'offers'), detailVisibility: restricted ? { restricted: true, hiddenFields } : FULL_DETAIL, revision: current.entry.etag, authenticated: admin })
+        return response({ data: restricted ? restrictedDetail(current.doc.data, hiddenFields) : action === 'data' && !admin ? withoutPrivateRankings(current.doc.data) : publicData(current.doc.data, action === 'offers'), detailVisibility: restricted ? { restricted: true, hiddenFields } : FULL_DETAIL, revision: current.entry.etag, authenticated: admin })
       }
       if (action === 'logout' || action === 'detail-logout') {
         await readBody(request)
