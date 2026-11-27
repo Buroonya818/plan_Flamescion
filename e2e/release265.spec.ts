@@ -24,14 +24,15 @@ test('board fullscreen, pointer-centred wheel zoom and reversible live insertion
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message)); const {initial,ids}=await seed(page), [a,b,c]=ids
   const board=page.locator('.rank-canvas'), stage=page.locator('.rank-stage'), zoom=btn(page,'恢复 100%'), ghost=page.locator('.rank-ghost')
   await expect(btn(page,'编辑模式')).toHaveAttribute('aria-pressed','false'); await expect(page.locator('[data-rank-source]')).toHaveCount(0)
-  await card(page,b).press('ArrowUp'); await btn(page,'金字塔').click(); await btn(page,'列表').click(); await expect(btn(page,'保存队列')).toBeDisabled()
+  await card(page,b).press('ArrowUp'); await btn(page,'金字塔').click(); await btn(page,'列表').click(); await expect(btn(page,'保存队列')).toHaveCount(0)
   await btn(page,'全屏排序区').click(); await expect(btn(page,'退出全屏')).toBeVisible(); await expect.poll(()=>board.evaluate(el=>el.clientHeight/innerHeight)).toBeGreaterThan(.65)
   expect(await page.evaluate(()=>!document.fullscreenEnabled || document.fullscreenElement?.classList.contains('rank-editor'))).toBe(true)
   const oldWidth=(await card(page,a).boundingBox())!.width; await btn(page,'放大排序区').click(); await expect(zoom).toHaveText('110%'); expect((await card(page,a).boundingBox())!.width/oldWidth).toBeCloseTo(1.1,1)
   const r=(await board.boundingBox())!, point={x:r.x+r.width*.45,y:r.y+r.height*.4}
   const anchor=()=>stage.evaluate((el,pt)=>{const b=el.getBoundingClientRect(),scale=Number((el as HTMLElement).style.zoom)||1;return [(pt.x-b.left)/scale,(pt.y-b.top)/scale]},point)
-  const before=await anchor(); await page.mouse.move(point.x,point.y); await page.mouse.wheel(0,-120); await expect.poll(()=>zoom.innerText()).not.toBe('110%'); const after=await anchor(); expect(Math.abs(after[0]-before[0])).toBeLessThan(3); expect(Math.abs(after[1]-before[1])).toBeLessThan(3)
-  expect(await board.evaluate(el=>el.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,ctrlKey:true,deltaY:-100})))).toBe(true)
+  await page.mouse.move(point.x,point.y); const top=await board.evaluate(el=>el.scrollTop); await page.mouse.wheel(0,160); await expect.poll(()=>board.evaluate(el=>el.scrollTop)).toBeGreaterThan(top); await expect(zoom).toHaveText('110%')
+  const before=await anchor(); await page.keyboard.down('Control'); await page.mouse.wheel(0,-120); await page.keyboard.up('Control'); await expect.poll(()=>zoom.innerText()).not.toBe('110%'); const after=await anchor(); expect(Math.abs(after[0]-before[0])).toBeLessThan(3); expect(Math.abs(after[1]-before[1])).toBeLessThan(3)
+  expect(await board.evaluate(el=>el.dispatchEvent(new WheelEvent('wheel',{bubbles:true,cancelable:true,deltaY:-100})))).toBe(true)
   await zoom.click(); await expect(zoom).toHaveText('100%'); await btn(page,'放大排序区').click(); await btn(page,'编辑模式').click()
   async function preview() { await board.evaluate(async el=>{ await Promise.allSettled(el.getAnimations({subtree:true}).map(a=>a.finished)); el.scrollTo({left:0,top:0,behavior:'instant'}) }); const from=(await card(page,a).boundingBox())!, to=(await card(page,c).boundingBox())!; await page.mouse.move(from.x+55,from.y+15); await page.mouse.down(); await page.mouse.move(from.x+62,from.y+16); await expect(ghost).toBeVisible(); await expect(ghost.locator('img')).toBeVisible(); await page.mouse.move(to.x+80,to.y+to.height*.85,{steps:4}); await expect(page.locator('.rank-list > button').nth(2)).toHaveAttribute('data-rank-card',a); await expect(card(page,a)).toHaveAttribute('data-placeholder','true') }
   await preview(); expect(await stored(page)).toEqual(initial); await page.keyboard.press('Escape'); await page.mouse.up(); await expect(ghost).toBeHidden(); await expect(page.locator('.rank-list > button').first()).toHaveAttribute('data-rank-card',a); await expect(btn(page,'退出全屏')).toBeVisible()
@@ -39,11 +40,11 @@ test('board fullscreen, pointer-centred wheel zoom and reversible live insertion
   await btn(page,'保存队列').click(); const saved=await stored(page); expect(saved.rankingQueues![0].order.slice(0,3)).toEqual([b,c,a]); expect({...saved,rankingQueues:initial.rankingQueues}).toEqual(initial); expect(errors).toEqual([])
 })
 
-test('right-click associations, multi-frame Shift merge, split, leftmost branches, delete confirmation and saved reload', {tag:'@release'},async({page})=>{
+test('right-click associations, multi-frame Shift merge, split, leftmost branches, delete confirmation and saved reload', async({page})=>{
   const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message)); const {initial,ids:[a,b,c,d,e,f,g]}=await seed(page,true)
   await btn(page,'编辑模式').click(); await btn(page,'收起专业抽屉').click()
   await card(page,d).click({button:'right'}); await item(page,'关联').click(); await card(page,c).click()
-  const line=page.locator(`g[data-link-from="${d}"][data-link-to="${c}"] path`); await expect(line).toHaveAttribute('d',/^M.+(?:C|V).+/); await expect(line).toHaveCSS('stroke-dasharray','5px, 3px')
+  const line=page.locator(`g[data-link-from="${d}"][data-link-to="${c}"] .rank-link-stroke`); await expect(line).toHaveAttribute('d',/^M.+(?:C|V).+/); await expect(line).toHaveCSS('stroke-dasharray','5px, 3px')
   await card(page,c).click(); await card(page,a).click({modifiers:['Shift']}); await card(page,b).click({modifiers:['Shift']}); await expect(page.locator('[data-marked]')).toHaveCount(3)
   await card(page,a).click({button:'right'}); await item(page,'合并').click(); const group=page.locator('.rank-composite'); await expect(group.locator('button')).toHaveCount(3); expect(await group.locator('button').evaluateAll(els=>els.map(el=>el.getAttribute('data-rank-card')))).toEqual([a,b,c]); for(const id of [d,e,g])await expect(card(page,id).locator('..')).toHaveAttribute('data-branch-parent',a);await expect(card(page,f).locator('..')).toHaveAttribute('data-branch-parent',e)
   const rects=await group.locator('button').evaluateAll(els=>els.map(el=>({left:el.getBoundingClientRect().left,top:el.getBoundingClientRect().top}))); expect(rects[0].left).toBeLessThan(rects[1].left);expect(rects[2].top).toBe(rects[0].top);await expect(line).toBeVisible(); expect(await stored(page)).toEqual(initial)

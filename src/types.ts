@@ -83,10 +83,13 @@ export interface AppData {
 }
 
 export type RankingView = 'list' | 'pyramid' | 'map'
-export type RankingMark = 'default' | 'offer' | 'rejected' | 'eliminated'
+export type RankingMark = 'default' | 'offer' | 'rejected' | 'eliminated' | 'notAttending'
 export interface RankingNode { id: string; parent: string | null; mark: RankingMark }
+export type LinkColor = 'red' | 'orange' | 'yellow' | 'green' | 'cyan' | 'blue' | 'purple'
+/** Bend coordinates are fractions of the unzoomed map, not viewport pixels. */
+export interface LinkStyle { color?: LinkColor; bend?: [number, number] }
+export type RankingLink = [string, string] | [string, string, LinkStyle]
 /** order is the linear rank. Within nodes, array order determines left-to-right siblings. */
-export type RankingLink = [string, string]
 export interface RankingQueue {
   id: string; name: string; view: RankingView; order: string[]; nodes: RankingNode[]
   /** Group members are consecutive siblings, left to right; only the first owns branches. */

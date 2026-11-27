@@ -1,3 +1,4 @@
+import { OVERVIEW_GUIDE } from './overviewGuide'
 import { CURRENT_RELEASE } from './currentRelease'
 import type { ReleaseNote } from './currentRelease'
 export { APP_VERSION } from './currentRelease'
@@ -16,6 +17,7 @@ import { RELEASE_260 } from './release260'
 import { RELEASE_261 } from './release261'
 import { RELEASE_262 } from './release262'
 import { RELEASE_263 } from './release263'
+import { RELEASE_265 } from './release265'
 import { RELEASE_264 } from './release264'
 import { RANKING_GUIDE, RANKING_BACKUP_GUIDE, WAITING264_GUIDE } from './rankingGuide'
 import { ADMISSION261_GUIDE, LANGUAGE261_GUIDE, MAP261_GUIDE, NEWS261_GUIDE, RECOMMENDATION261_GUIDE, TAG261_GUIDE } from './release261Guide'
@@ -23,6 +25,7 @@ import { DASHBOARD262_GUIDE, EXPENSE262_GUIDE, FILTER262_GUIDE, INTERVIEW262_GUI
 
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   CURRENT_RELEASE,
+  RELEASE_265,
   RELEASE_264,
   RELEASE_263,
   RELEASE_262,
@@ -309,6 +312,7 @@ export const ADMIN_GUIDE = [
   ] },
   { id: 'calendar', title: '总览、日历与筛选', paragraphs: [
     DASHBOARD262_GUIDE,
+    ...OVERVIEW_GUIDE,
     '日历仅有待办的日期显示紧张度：逾期／今天红色，随距今时间渐变，14天及以后绿色；颜色不改变任务或计数。',
     '普通待办按计划日期显示；点击日期后可定位任务。计划日期不等于实际录取日期。',
     INTERVIEW262_GUIDE,

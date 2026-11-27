@@ -3,7 +3,7 @@ import type { AppData, RankingMark, RankingNode, RankingQueue, RankingView } fro
 import { frameOf, parseGraphExtras, pruneGraph } from './rankingGraph'
 
 export const RANKING_VIEWS = { list: '列表', pyramid: '金字塔', map: '导图' } as const
-export const RANKING_MARKS = { default: '默认', offer: 'Offer', rejected: '被拒', eliminated: 'Offer淘汰' } as const
+export const RANKING_MARKS = { default: '默认', offer: 'Offer', rejected: '被拒', eliminated: 'Offer淘汰', notAttending: '已拿不去' } as const
 export const QUEUE_LIMIT = 100
 export const QUEUE_NAME_LIMIT = 80
 export const invalidQueue = '排名队列无效，请检查名称、专业和分支关系。'
@@ -12,6 +12,18 @@ const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v ===
 const keysAre = (o: Record<string, unknown>, keys: string[]) => Object.keys(o).every(k => keys.includes(k))
 export const validQueueName = (name: unknown): name is string => typeof name === 'string' && !!name.trim() && name === name.trim() && name.length <= QUEUE_NAME_LIMIT && !/[\u0000-\u001f\u007f]/u.test(name)
 export const newQueue = (id: string, name: string): RankingQueue => ({ id, name, view: 'list', order: [], nodes: [] })
+
+/** Server validation can reorder object keys; member, child and edge array order still matters. */
+export function sameQueue(a: RankingQueue | undefined, b: RankingQueue) {
+  function equal(x: unknown, y: unknown): boolean {
+    if (x === y) return true
+    if (Array.isArray(x)) return Array.isArray(y) && x.length === y.length && x.every((v,i) => equal(v, y[i]))
+    if (!record(x) || !record(y)) return false
+    const keys = Object.keys(x)
+    return keys.length === Object.keys(y).length && keys.every(k => Object.hasOwn(y, k) && equal(x[k], y[k]))
+  }
+  return equal(a, b)
+}
 
 export function groupedNodes(nodes: RankingNode[]) {
   const groups = new Map<string | null, RankingNode[]>()

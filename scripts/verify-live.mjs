@@ -92,6 +92,7 @@ try {
   await expect(manual.locator('#manual-overview')).toContainText('open Ranking studio beside Celebrate')
   await expect(manual.locator('#manual-overview')).toContainText('The mind map keeps its own branches')
   for (const text of ['Turn on Edit mode', 'Choose Full-screen board', 'Shift-click two or more frames', 'A dashed line marks the association']) await expect(manual.locator('#manual-overview')).toContainText(text)
+  for (const text of ['Ctrl+wheel zooms only the canvas', 'Offer received, not attending', 'Select any of the six overview cards', 'Results received counts offers plus rejections']) await expect(manual.locator('#manual-overview')).toContainText(text)
   await expect(manual.locator('#manual-overview')).toContainText('Scheduled interviews')
   await expect(manual.locator('#manual-overview')).toContainText('The waiting cards show days')
   await expect(manual.locator('#manual-money')).toContainText('Recommendation options and currency settings')

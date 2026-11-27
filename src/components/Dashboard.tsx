@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { GLOBAL_TASKS, STAGES } from '../data/stages'
-import { isComplete, monthDays, optionFor, statusCounts } from '../lib/domain'
+import { monthDays, optionFor, statusCounts } from '../lib/domain'
 import type { AppData, GlobalKey, Program, StageKey, StatusFilter, Task } from '../types'
-import { StatusBadge } from './Badges'
 import { Icon } from './Icon'
 import { Modal } from './Modal'
 import { useCustomization } from './CustomizationContext'
@@ -10,38 +9,14 @@ import { configFor, globalComplete, globalOption, optionStyle } from '../lib/cus
 import { currentLocale, Localized, tf, tr } from '../lib/i18n'
 import { taskUrgency } from '../lib/dates'
 import { useToday } from './WaitingPanel'
-import { useDetailVisibility } from './DetailVisibilityContext'
 import { CollapseBody, usePanelCollapse } from './PanelCollapse'
 import { PreparationPanel } from './PreparationPanel'
 import type { Preparation } from '../types'
-import { finalProgram } from '../lib/finalDecision'
-import { FinalProgramCard } from './FinalDecision'
 import { InterviewTime } from './AdmissionFields'
 import { compareInterview } from '../lib/admission'
-import { schoolDisplay } from '../lib/schoolDisplay'
+import { TaskList, programTitle } from './TaskList'
 
-export function Overview({ programs, tasks, data }: { programs: Program[]; tasks: Task[]; data?: AppData }) {
-  const collapse = usePanelCollapse('申请总览')
-  const customization = useCustomization()
-  const { hiddenFields } = useDetailVisibility()
-  const stats = [
-    { label: '材料 已备全', value: programs.filter(p => isComplete('ps', p.stages.ps.status, customization)).length, tone: 'purple', unit: '份材料清单', icon: 'edit' },
-    { label: '网申已递交', value: programs.filter(p => isComplete('application', p.stages.application.status, customization)).length, tone: 'blue', unit: '个申请', icon: 'plane' },
-    { label: '已获得 Offer', value: programs.filter(p => p.stages.admission.status === 'Offer').length, tone: 'green', unit: '个好消息', icon: 'spark' },
-    { label: '待办任务', value: tasks.length, tone: 'orange', unit: '项已安排', icon: 'calendar' },
-  ] as const
-  const submitted = stats[1].value
-  const selected = data && finalProgram(data)
-  if (data && selected) return <Localized><section className="panel overview-panel final-overview" aria-labelledby="overview-heading"><div className="section-heading"><h2 id="overview-heading"><Icon name="chart" />申请总览</h2>{collapse.toggle}</div><CollapseBody {...collapse}><FinalProgramCard data={data} program={selected} compact /></CollapseBody></section></Localized>
-  return <Localized><section className="panel overview-panel" aria-labelledby="overview-heading">
-    <div className="section-heading"><h2 id="overview-heading"><Icon name="chart" />申请总览</h2>{collapse.toggle}</div>
-    <CollapseBody {...collapse}>
-    <div className="overview-hero"><div><span className="hero-label">目标申请专业</span><div className="hero-number">{programs.length}<span>个</span></div><span className="hero-caption">{hiddenFields.includes('school') ? '院校信息已隐藏' : tr(`跨越 ${new Set(programs.map(p => p.school)).size} 所院校，奔赴下一段旅程`)}</span></div><div className="hero-symbol"><Icon name="plane" size={42} /></div></div>
-    <div className="overview-stats">{stats.map(stat => <div className={`stat-card stat-${stat.tone}`} key={stat.label}><span className="stat-icon"><Icon name={stat.icon} size={17} /></span><span className="stat-label">{stat.label}</span><div className="stat-number">{stat.value}<small>{stat.unit}</small></div></div>)}</div>
-    <div className="overview-progress"><div><span>网申递交情况</span><strong>{submitted} / {programs.length}</strong></div><div className="track"><span style={{ width: `${submitted / (programs.length || 1) * 100}%` }} /></div><p>不必一步到位，每一次推进都值得记录。</p></div>
-    </CollapseBody>
-  </section></Localized>
-}
+export { Overview } from './Overview'
 
 export function TaskCalendar({ tasks, programs, schools, onOpen, readOnly = false }: { tasks: Task[]; programs: Program[]; schools?: AppData['schools']; onOpen: (id: string, stage: StageKey) => void; readOnly?: boolean }) {
   const collapse = usePanelCollapse('任务日历')
@@ -57,14 +32,13 @@ export function TaskCalendar({ tasks, programs, schools, onOpen, readOnly = fals
   const dayTasks = tasks.filter(task => task.date === selectedDate).sort((a, b) => a.interview && b.interview ? compareInterview(a.interview, b.interview) : Number(!!b.interview) - Number(!!a.interview))
   const next = tasks.filter(task => task.interview && task.date >= today).sort((a, b) => compareInterview(a.interview!, b.interview!))[0]
   const nextProgram = next && programs.find(program => program.id === next.programId)
-  const programName = (program: Program) => `${schoolDisplay(program.school, schools, currentLocale())} · ${currentLocale().startsWith('zh') || !program.nameEn ? program.nameZh : program.nameEn}`
   function move(delta: number) { const next = new Date(month.year, month.month + delta, 1); setMonth({ year: next.getFullYear(), month: next.getMonth() }) }
   function showDate(date: string) { const [year, month] = date.split('-').map(Number); setMonth({ year, month: month - 1 }); setSelectedDate(date) }
   return <Localized><section className="panel calendar-panel" aria-labelledby="calendar-heading">
     <div className="section-heading"><h2 id="calendar-heading"><Icon name="calendar" />任务日历</h2>{collapse.toggle}</div>
     <CollapseBody {...collapse}>
     <div className="calendar-inner">
-      {next?.interview && nextProgram && <button className="calendar-interview-banner" type="button" onClick={() => showDate(next.date)}><Icon name="calendar" size={20} /><span><strong>最近的面试</strong><InterviewTime interview={next.interview} /><small data-verbatim>{programName(nextProgram)}</small></span><Icon name="right" size={17} /></button>}
+      {next?.interview && nextProgram && <button className="calendar-interview-banner" type="button" onClick={() => showDate(next.date)}><Icon name="calendar" size={20} /><span><strong>最近的面试</strong><InterviewTime interview={next.interview} /><small data-verbatim>{programTitle(nextProgram, schools)}</small></span><Icon name="right" size={17} /></button>}
       <div className="calendar-toolbar"><div className="month-controls"><button className="icon-button" aria-label="上个月" onClick={() => move(-1)}><Icon name="left" size={16} /></button><h3>{new Date(month.year, month.month).toLocaleDateString(currentLocale(), { year: 'numeric', month: 'long' })}</h3><button className="icon-button" aria-label="下个月" onClick={() => move(1)}><Icon name="right" size={16} /></button></div><button className="today-button" onClick={() => { const now = new Date(); setMonth({ year: now.getFullYear(), month: now.getMonth() }) }}>回到今天</button></div>
       <div className="weekdays">{['一','二','三','四','五','六','日'].map(day => <span key={day}>{day}</span>)}</div>
       <div className="calendar-grid">{monthDays(month.year, month.month).map(day => {
@@ -78,11 +52,7 @@ export function TaskCalendar({ tasks, programs, schools, onOpen, readOnly = fals
     </CollapseBody>
     {selectedDate && <Modal title={`${selectedDate} · 待办任务`} onClose={() => setSelectedDate(null)}>
       <p className="day-intro">{dayTasks.length ? `共 ${dayTasks.length} 项未完成任务，点击可${tr(readOnly ? '查看' : '编辑')}对应进度。` : '这一天没有已安排的未完成任务。'}</p>
-      <div className="day-task-list">{dayTasks.map(task => {
-        const program = programs.find(p => p.id === task.programId)!
-        const progress = program.stages[task.stage]
-         return <button key={`${task.programId}-${task.stage}-${task.interview?.id ?? ''}`} className={`day-task${task.interview ? ' day-task-interview' : ''}`} onClick={() => { setSelectedDate(null); onOpen(task.programId, task.stage) }}><span className="mini-serial">{String(program.serial).padStart(2, '0')}</span><div><strong data-verbatim>{programName(program)}</strong><div className="task-meta"><span>{task.interview ? '面试提醒' : STAGES.find(s => s.key === task.stage)!.label}</span><StatusBadge stage={task.stage} status={progress.status} /></div>{task.interview ? <InterviewTime interview={task.interview} /> : <small>计划日期：{task.date}</small>}{progress.note && <p data-verbatim>{progress.note}</p>}</div><Icon name="right" size={17} /></button>
-      })}</div>
+      <TaskList tasks={dayTasks} programs={programs} schools={schools} onOpen={(id, stage) => { setSelectedDate(null); onOpen(id, stage) }} />
       <div className="modal-footer"><span /><button className="button" onClick={() => setSelectedDate(null)}>关闭</button></div>
     </Modal>}
   </section></Localized>

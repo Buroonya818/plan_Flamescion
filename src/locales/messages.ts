@@ -24,6 +24,7 @@ import { phase37Messages } from './phase37'
 import { phase38Messages } from './phase38'
 import { phase39Messages } from './phase39'
 import { phase40Messages } from './phase40'
+import { phase42Messages } from './phase42'
 import { phase41Messages } from './phase41'
 import { historicalStageMessages } from './historicalStage'
 
@@ -402,7 +403,7 @@ Object.assign(messages, historicalStageMessages)
 Object.assign(messages, phase36Messages)
 Object.assign(messages, phase37Messages)
 Object.assign(messages, phase38Messages)
-Object.assign(messages, phase39Messages, phase40Messages, phase41Messages)
+Object.assign(messages, phase39Messages, phase40Messages, phase41Messages, phase42Messages)
 
 // Equivalent failure cases share concise, actionable messages. No original data is changed.
 const errors: [string[], string, string, string][] = [

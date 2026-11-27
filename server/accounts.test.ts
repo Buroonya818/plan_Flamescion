@@ -548,7 +548,7 @@ describe('account-free, viewer-only sharing', () => {
     const before = await read('data', b.admin), otherBefore = await read('data', other)
     const id = before.data.programs[1].id
     const second = before.data.programs[2].id
-    const queue = { id: 'private-q', name: 'private-simulation-only', view: 'map', order: [id, second], nodes: [id, second].map(v => ({ id: v, parent: null, mark: 'offer' })), groups: [[id, second]], links: [[id, second]] }
+    const queue = { id: 'private-q', name: 'private-simulation-only', view: 'map', order: [id, second], nodes: [id, second].map(v => ({ id: v, parent: null, mark: v === id ? 'notAttending' : 'offer' })), groups: [[id, second]], links: [[id, second, { color: 'cyan', bend: [0.28, 0.61] }]] }
     const data = { ...before.data, rankingQueues: [queue] }, body = { data, revision: before.revision }
     expect((await call(b.handler, 'save', 'PUT', body, b.admin)).status).toBe(200)
     const saved = await read('data', b.admin)
@@ -556,7 +556,7 @@ describe('account-free, viewer-only sharing', () => {
     expect((await call(b.handler, 'save', 'PUT', body, b.admin)).status).toBe(409)
     const invalid = structuredClone(data); invalid.rankingQueues[0].nodes[0].parent = id
     expect((await call(b.handler, 'save', 'PUT', { data: invalid, revision: saved.revision }, b.admin)).status).toBe(400)
-    for (const patch of [{ links: [[id, second], [second, id]] }, { links: [[id, 'absent']] }, { groups: [[second, id]] }]) {
+    for (const patch of [{ links: [[id, second], [second, id]] }, { links: [[id, 'absent']] }, { links: [[id, second, { color: 'gray' }]] }, { links: [[id, second, { bend: [0.1, 1.01] }]] }, { groups: [[second, id]] }]) {
       expect((await call(b.handler, 'save', 'PUT', { data: { ...data, rankingQueues: [{ ...queue, ...patch }] }, revision: saved.revision }, b.admin)).status).toBe(400)
     }
     const viewer = await b.shareLogin(), operator = await b.login('admin'), users = await read('operator-users', operator)

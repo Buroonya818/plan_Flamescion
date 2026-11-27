@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { AppData, RankingQueue } from '../types'
-import { newQueue, QUEUE_LIMIT, QUEUE_NAME_LIMIT, validQueueName } from '../lib/rankingQueues'
+import { newQueue, QUEUE_LIMIT, QUEUE_NAME_LIMIT, sameQueue, validQueueName } from '../lib/rankingQueues'
 import { schoolBranding } from '../lib/universityBranding'
 import { Localized, tf } from '../lib/i18n'
 import { Icon } from './Icon'
@@ -8,6 +8,7 @@ import { Modal } from './Modal'
 import { PopupNotice } from './PopupNotice'
 import { UniversityMark } from './UniversityMark'
 import { RankingEditor } from './RankingEditor'
+import { RankingHelp } from './RankingHelp'
 import './ranking.css'
 
 export interface RankingStudioProps { data: AppData; disabled: boolean; onSave: (data: AppData) => Promise<boolean> | boolean; onClose: () => void }
@@ -25,7 +26,7 @@ export function RankingStudio({ data, disabled, onSave, onClose }: RankingStudio
     return false
   }
   function unchanged(q: RankingQueue) {
-    if (JSON.stringify(queues.find(other => other.id === q.id)) === JSON.stringify(q)) return true
+    if (sameQueue(queues.find(other => other.id === q.id), q)) return true
     setError('该队列已在别处更改，请返回队列列表后重新打开。'); return false
   }
   async function saveName() {
@@ -42,7 +43,7 @@ export function RankingStudio({ data, disabled, onSave, onClose }: RankingStudio
     return false
   }} />
   return <Modal title="模拟排序" wide closeOnBackdrop={false} onClose={() => { if (!locked) onClose() }}><Localized><div className="rank-library">
-    <div className="rank-library-bar"><button className="button primary" disabled={locked || queues.length >= QUEUE_LIMIT} onClick={() => { setName(''); setNaming('new') }}><Icon name="plus" size={16} />新建排名队列</button><span>{tf('共 {0} 个队列', [queues.length])}</span></div>
+    <div className="rank-library-bar"><button className="button primary" disabled={locked || queues.length >= QUEUE_LIMIT} onClick={() => { setName(''); setNaming('new') }}><Icon name="plus" size={16} />新建排名队列</button><span>{tf('共 {0} 个队列', [queues.length])}</span><RankingHelp disabled={locked} /></div>
     <p className="field-hint">模拟标记不改变录取结果，队列不会出现在只读分享中。</p>
     {queues.length === 0 ? <div className="rank-empty"><Icon name="list" size={28} /><strong>还没有排名队列</strong><span>可以按兴趣、费用或就业方向分别排一次。</span></div> : <div className="rank-queues">{queues.map(q => <article className="rank-tile" key={q.id}>
       <button type="button" className="rank-open" disabled={locked} onClick={() => setOpen(q)}><strong data-verbatim>{q.name}</strong><span>{tf('已排 {0} 个专业', [q.order.length])}</span><span className="rank-preview" aria-hidden="true">{q.order.slice(0, 3).map(id => { const p = data.programs.find(p => p.id === id), b = p && schoolBranding(p.school, data.schools); return b ? <UniversityMark key={id} branding={b} /> : null })}</span></button>

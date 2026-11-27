@@ -1,7 +1,7 @@
 import { formatUpdatedAt, sortPrograms } from '../lib/domain'
 import type { AppData } from '../types'
 import { currentLocale, Localized } from '../lib/i18n'
-import { WaitingLabel } from './WaitingPanel'
+import { WaitingLabel } from './WaitingCard'
 import { PopupNotice } from './PopupNotice'
 import { finalProgram } from '../lib/finalDecision'
 import { FinalProgramCard } from './FinalDecision'

@@ -46,6 +46,11 @@ export function colorWaiting(data: AppData, id: string, color: WaitingColor): Ap
 export function waitingCandidates(data: AppData): Program[] { return data.programs.filter(program => !program.waiting) }
 
 export function waitingPrograms(data: AppData, order = data.waitingOrder ?? [], mode = data.waitingSort ?? 'custom', today = localDate()): Program[] {
+  return sortedWaitingPrograms(data, data.programs.filter(p => p.waiting), mode, today, order)
+}
+
+/** Sort a projected selection without requiring a timer or changing the saved order. */
+export function sortedWaitingPrograms(data: AppData, programs: readonly Program[], mode: WaitingSort, today = localDate(), order = data.waitingOrder ?? []): Program[] {
   const positions = new Map(order.map((id, index) => [id, index]))
   const priorities = new Map(configFor(data).priority.map((tag, i) => [tag.id, i]))
   const priority = (a: Program, b: Program) => (priorities.get(a.priority) ?? Infinity) - (priorities.get(b.priority) ?? Infinity) || a.serial - b.serial
@@ -57,7 +62,7 @@ export function waitingPrograms(data: AppData, order = data.waitingOrder ?? [], 
     const result = waitingResult(p, today)
     return result && (!result.end || result.end <= today) ? result.days : null
   }
-  return data.programs.filter(p => p.waiting).sort((a, b) => {
+  return [...programs].sort((a, b) => {
     const rejected = Number(a.stages.admission.status === '拒信') - Number(b.stages.admission.status === '拒信')
     if (rejected) return rejected
     if (mode === 'custom') return (positions.get(a.id) ?? Infinity) - (positions.get(b.id) ?? Infinity) || 0

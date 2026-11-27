@@ -27,8 +27,8 @@ export function useRankingZoom(canvas: RefObject<HTMLDivElement | null>, stage: 
     const el = canvas.current!
     let frame = 0, delta = 0, x = 0, y = 0
     function wheel(e: WheelEvent) {
-      // Leave browser zoom, horizontal scrolling and modified wheel gestures to the browser.
-      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.cancelable) return
+      // Plain wheel events keep their native scroll; intercept Ctrl+wheel only inside the canvas.
+      if (!e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || !e.cancelable) return
       e.preventDefault()
       if (blocked.current) return
       const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientHeight : 1)

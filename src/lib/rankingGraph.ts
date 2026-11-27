@@ -1,4 +1,11 @@
-import type { RankingLink, RankingNode, RankingQueue } from '../types'
+import type { LinkColor, LinkStyle, RankingLink, RankingNode, RankingQueue } from '../types'
+
+export const LINK_COLORS = {
+  red: { label: '红色', stroke: '#c73241' }, orange: { label: '橙色', stroke: '#c15b12' },
+  yellow: { label: '黄色', stroke: '#aa8100' }, green: { label: '绿色', stroke: '#2f8552' },
+  cyan: { label: '青色', stroke: '#008592' }, blue: { label: '蓝色', stroke: '#2869bd' },
+  purple: { label: '紫色', stroke: '#7647a4' },
+} satisfies Record<LinkColor, { label: string; stroke: string }>
 
 export const MAX_RANK_LINKS = 5000
 const invalid = (): never => { throw new Error('导图组合或关联无效。') }
@@ -8,6 +15,33 @@ export function frameIndex(q: RankingQueue) {
   const map = new Map<string, string[]>()
   for (const group of q.groups ?? []) for (const id of group) map.set(id, group)
   return map
+}
+function parseStyle(raw: unknown): LinkStyle {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return invalid()
+  const style = raw as Record<string, unknown>, keys = Object.keys(style)
+  if (!keys.length || keys.some(k => k !== 'color' && k !== 'bend')) return invalid()
+  const result: LinkStyle = {}
+  if ('color' in style) {
+    if (typeof style.color !== 'string' || !Object.hasOwn(LINK_COLORS, style.color)) return invalid()
+    result.color = style.color as LinkColor
+  }
+  if ('bend' in style) {
+    const p = style.bend, valid = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1
+    if (!Array.isArray(p) || p.length !== 2 || !valid(p[0]) || !valid(p[1])) return invalid()
+    result.bend = [p[0], p[1]]
+  }
+  return result
+}
+/** Keep unstyled associations in the original two-endpoint format. */
+export function styleAssociation(q: RankingQueue, a: string, b: string, style: LinkStyle): RankingQueue {
+  if (!q.links) return q
+  const next = Object.keys(style).length ? parseStyle(style) : {}
+  if (next.color === 'purple') delete next.color // the original automatic purple needs no metadata
+  return { ...q, links: q.links.map(edge => {
+    const [x, y] = edge
+    if (linkKey(x, y) !== linkKey(a, b)) return edge
+    return next.color || next.bend ? [x, y, next] : [x, y]
+  }) }
 }
 export function parseGraphExtras(raw: Record<string, unknown>, nodes: RankingNode[], children: Map<string | null, RankingNode[]>): Pick<RankingQueue, 'groups' | 'links'> {
   const result: Pick<RankingQueue, 'groups' | 'links'> = {}, byId = new Map(nodes.map(n => [n.id, n]))
@@ -28,10 +62,10 @@ export function parseGraphExtras(raw: Record<string, unknown>, nodes: RankingNod
     if (!Array.isArray(raw.links) || raw.links.length > Math.min(MAX_RANK_LINKS, nodes.length * (nodes.length - 1) / 2)) return invalid()
     const seen = new Set<string>()
     result.links = raw.links.map((edge: unknown): RankingLink => {
-      if (!Array.isArray(edge) || edge.length !== 2) return invalid()
+      if (!Array.isArray(edge) || (edge.length !== 2 && edge.length !== 3)) return invalid()
       const [a, b] = edge
       if (!byId.has(a) || !byId.has(b) || a === b || seen.has(linkKey(a, b))) return invalid()
-      seen.add(linkKey(a, b)); return [a, b]
+      seen.add(linkKey(a, b)); return edge.length === 2 ? [a, b] : [a, b, parseStyle(edge[2])]
     })
   }
   return result

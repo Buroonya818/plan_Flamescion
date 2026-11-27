@@ -15,6 +15,7 @@ import { ADMIN_GUIDE, RELEASE_NOTES } from '../data/information'
 import { RELEASE_261 } from '../data/release261'
 import { RELEASE_262 } from '../data/release262'
 import { RELEASE_263 } from '../data/release263'
+import { RELEASE_265 } from '../data/release265'
 import { RELEASE_264 } from '../data/release264'
 import { WAITING264_GUIDE } from '../data/rankingGuide'
 import { USER_MANUAL } from '../data/userManual'
@@ -131,7 +132,7 @@ describe('2.6.1 admission, configuration and local preferences', () => {
   it('ships the current workflow in both localized manuals and preserves translated 2.6.1 history', () => {
     expect(RELEASE_262.version).toBe('2.6.2')
     expect(APP_VERSION).toBe(CURRENT_RELEASE.version)
-    expect(RELEASE_NOTES.slice(0, 5)).toEqual([CURRENT_RELEASE, RELEASE_264, RELEASE_263, RELEASE_262, RELEASE_261])
+    expect(RELEASE_NOTES.slice(0, 6)).toEqual([CURRENT_RELEASE, RELEASE_265, RELEASE_264, RELEASE_263, RELEASE_262, RELEASE_261])
     const { WAITING261_GUIDE: superseded, ...retained } = guide
     expect(messages[superseded]).toHaveLength(3)
     for (const text of [...Object.values(retained), WAITING264_GUIDE, DASHBOARD262_GUIDE, EXPENSE262_GUIDE, FILTER262_GUIDE, INTERVIEW262_GUIDE]) {
@@ -140,7 +141,7 @@ describe('2.6.1 admission, configuration and local preferences', () => {
       expect(messages[text].every(value => value && value !== text)).toBe(true)
     }
     expect(EXPENSE262_GUIDE).toContain(RECOMMENDATION_CURRENCY_TAB)
-    for (const text of [RECOMMENDATION_CURRENCY_TAB, ...[CURRENT_RELEASE, RELEASE_264, RELEASE_263, RELEASE_262, RELEASE_261].flatMap(release => [release.title, ...release.changes])]) {
+    for (const text of [RECOMMENDATION_CURRENCY_TAB, ...[CURRENT_RELEASE, RELEASE_265, RELEASE_264, RELEASE_263, RELEASE_262, RELEASE_261].flatMap(release => [release.title, ...release.changes])]) {
       expect(messages[text]).toHaveLength(3)
       expect(messages[text].every(value => value && value !== text)).toBe(true)
     }

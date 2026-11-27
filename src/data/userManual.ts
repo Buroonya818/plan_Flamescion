@@ -1,3 +1,4 @@
+import { OVERVIEW_GUIDE } from './overviewGuide'
 import { RANKING_GUIDE, RANKING_BACKUP_GUIDE, WAITING264_GUIDE } from './rankingGuide'
 import { PREPARATION_GUIDE } from './preparation'
 import { CURRENCY_GUIDE, UNIVERSITY_GUIDE } from './universityGuide'
@@ -52,6 +53,7 @@ export const USER_MANUAL = [
     '普通待办按计划日期显示；点击日期后可定位任务。计划日期不等于实际录取日期。',
     ADMISSION261_GUIDE,
     DASHBOARD262_GUIDE,
+    ...OVERVIEW_GUIDE,
     INTERVIEW262_GUIDE,
     WAITING250_GUIDE,
     WAITING_SORT251_GUIDE,

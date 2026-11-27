@@ -54,7 +54,7 @@ export function useMapActions(q: RankingQueue, active: boolean, selected: string
   function cancelOverlay() {
     if (menu) { setMenu(null); return true }; if (remove) { setRemove(null); return true }; if (from || multi || validMarks.length > 1) { clear(); return true }; return false
   }
-  const frame = menu ? frameOf(q, menu.id) : [], edges = menu ? (q.links ?? []).filter(edge => edge.includes(menu.id)) : []
+  const frame = menu ? frameOf(q, menu.id) : [], edges = menu ? (q.links ?? []).filter(([a, b]) => a === menu.id || b === menu.id) : []
   const canMerge = validMarks.length >= 2 && validMarks.every(id => parentOf(id) === parentOf(validMarks[0]))
   const tools = active && <Localized><div className="rank-map-tools"><button className="button small" aria-pressed={multi} disabled={!!from} onClick={() => { setMulti(!multi); setMarked([]); message('') }}>多选同级框</button><button className="button small" disabled={!selected || !q.order.includes(selected) || !!from} onClick={e => openFromButton(selected, e.currentTarget)}>框操作</button>{(multi || validMarks.length > 1) && <span role="status">{tf('已选 {0} 个框', [validMarks.length])}</span>}
     {from && <div className="rank-link-prompt" role="status"><strong data-verbatim>{name(from)}</strong><span>点击另一个专业建立关联。</span><button className="text-button" onClick={() => { setFrom(''); setProblem('') }}>取消关联操作</button>{problem && <span role="alert">{problem}</span>}</div>}

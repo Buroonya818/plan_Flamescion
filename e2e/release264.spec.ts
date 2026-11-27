@@ -24,7 +24,7 @@ async function drag(page: Page, from: Locator, to: Locator, xRatio = .5, yRatio 
   await page.mouse.move(b.x + b.width * xRatio, b.y + b.height * yRatio, { steps: 8 }); await page.mouse.up(); await expect(page.locator('.rank-ghost')).toBeHidden()
 }
 
-test('ranking studio: direct edit-mode drag, shared pyramid ranks, nested and peer branches, marks, persistence and named queue deletion', { tag: '@release' }, async ({ page }) => {
+test('ranking studio: direct edit-mode drag, shared pyramid ranks, nested and peer branches, marks, persistence and named queue deletion', async ({ page }) => {
   const data = base(), [a,b,c,d,e,f] = data.programs.map(p => p.id), errors: string[] = []; page.on('pageerror', e => errors.push(e.message))
   await start(page, data); await named(page, '兴趣'); await named(page, '预算'); await page.locator('.rank-open').filter({ hasText: '兴趣' }).click()
   await btn(page,'编辑模式').click()

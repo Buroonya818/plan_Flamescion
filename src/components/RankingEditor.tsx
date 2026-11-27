@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import type { AppData, RankingMark, RankingQueue, RankingView } from '../types'
-import { addMember, branchIds, groupedNodes, placeBranch, placeLinear, pyramidRows, RANKING_MARKS, RANKING_VIEWS, withoutMembers } from '../lib/rankingQueues'
+import { addMember, branchIds, groupedNodes, placeBranch, placeLinear, pyramidRows, RANKING_MARKS, RANKING_VIEWS, sameQueue, withoutMembers } from '../lib/rankingQueues'
 import type { RankDrop } from '../lib/rankingCanvas'
 import { currentLocale, Localized, tf, tr } from '../lib/i18n'
 import { schoolDisplay } from '../lib/schoolDisplay'
@@ -16,8 +16,10 @@ import { Icon } from './Icon'
 import { UniversityMark } from './UniversityMark'
 
 import { RankingMap } from './RankingMap'
+import { RankingHelp } from './RankingHelp'
 import { useMapActions } from './RankingMapActions'
-import { frameIndex } from '../lib/rankingGraph'
+import { frameIndex, styleAssociation } from '../lib/rankingGraph'
+import { PopupNotice } from './PopupNotice'
 
 interface Props { initial: RankingQueue; data: AppData; disabled: boolean; error: ReactNode; onBack: () => void; onSave: (next: RankingQueue) => Promise<boolean> }
 export function RankingEditor({ initial, data, disabled, error, onBack, onSave }: Props) {
@@ -29,7 +31,7 @@ export function RankingEditor({ initial, data, disabled, error, onBack, onSave }
   const narrow = useNarrowLayout(), [drawerOverride, setDrawer] = useState<boolean | null>(null)
   const [fullDrawer, setFullDrawer] = useState(false), [fullInspector, setFullInspector] = useState(false)
   const drawer = editing && (screen.full ? fullDrawer : drawerOverride ?? !narrow)
-  const dirty = useMemo(() => JSON.stringify(initial) !== JSON.stringify(q), [initial, q])
+  const dirty = useMemo(() => !sameQueue(initial, q), [initial, q])
   const locale = currentLocale()
   const catalog = useMemo(() => new Map([...data.programs].sort((a, b) => a.serial - b.serial).map(p => [p.id, {
     school: schoolDisplay(p.school, data.schools, locale), name: locale.startsWith('zh') || !p.nameEn ? p.nameZh : p.nameEn, serial: p.serial,
@@ -101,10 +103,10 @@ export function RankingEditor({ initial, data, disabled, error, onBack, onSave }
     </button>
   }
   const search = query.trim().toLocaleLowerCase(), filtered = drawer ? [...catalog].filter(([, p]) => `${p.serial} ${p.school} ${p.name}`.toLocaleLowerCase().includes(search)) : []
-  const save = <button className="button primary" disabled={locked || !dirty} onClick={async () => { if (await onSave(q)) setMessage('队列已保存。') }}>保存队列</button>
-  return <Modal title="模拟排序" wide className={`rank-modal${screen.full ? ' rank-fullscreen' : ''}`} closeOnBackdrop={false} onClose={back}><Localized><div className={`rank-editor${screen.full ? ' is-fullscreen' : ''}${editing ? ' is-editing' : ''}`} ref={root} {...drag.events} onKeyDown={e => { if (e.key === 'Escape' && (mapActions.cancelOverlay() || screen.full && (screen.exit(), true))) { e.preventDefault(); e.stopPropagation() } }}>
+  const save = dirty && <button className="button primary" disabled={locked} onClick={async () => { if (await onSave(q)) setMessage('队列已保存。') }}>保存队列</button>
+  return <Modal title="模拟排序" wide className={`rank-modal${screen.full ? ' rank-fullscreen' : ''}`} closeOnBackdrop={false} onClose={back}><Localized><div className={`rank-editor${screen.full ? ' is-fullscreen' : ''}${editing ? ' is-editing' : ''}`} ref={root} {...drag.events} onKeyDown={e => { if (e.key === 'Escape' && (e.target as Element).closest('dialog') === e.currentTarget.closest('dialog') && (mapActions.cancelOverlay() || screen.full && (screen.exit(), true))) { e.preventDefault(); e.stopPropagation() } }}>
     {!screen.full && <div className="rank-heading"><button className="text-button" disabled={locked} onClick={back}><Icon name="left" size={15} />队列列表</button><h3 data-verbatim>{q.name}</h3>{save}</div>}
-    <div className="rank-tools"><div className="rank-edit-tools"><button className="button small rank-edit-toggle" aria-pressed={editing} disabled={locked} onClick={toggleEdit}><Icon name="edit" size={15} />编辑模式</button>{editing && <button className="button small" aria-expanded={drawer} disabled={locked} onClick={toggleDrawer}><Icon name="list" size={15} />{drawer ? '收起专业抽屉' : '展开专业抽屉'}</button>}</div><div role="group" aria-label="排列模式" className="rank-views">{(Object.keys(RANKING_VIEWS) as RankingView[]).map(v => <button key={v} disabled={locked} aria-pressed={view === v} onClick={() => chooseView(v)}>{RANKING_VIEWS[v]}</button>)}</div>{screen.full && dirty && save}</div>
+    <div className="rank-tools"><div className="rank-edit-tools"><button className="button small rank-edit-toggle" aria-pressed={editing} disabled={locked} onClick={toggleEdit}><Icon name="edit" size={15} />编辑模式</button>{editing && <button className="button small" aria-expanded={drawer} disabled={locked} onClick={toggleDrawer}><Icon name="list" size={15} />{drawer ? '收起专业抽屉' : '展开专业抽屉'}</button>}<RankingHelp disabled={locked} /></div><div role="group" aria-label="排列模式" className="rank-views">{(Object.keys(RANKING_VIEWS) as RankingView[]).map(v => <button key={v} disabled={locked} aria-pressed={view === v} onClick={() => chooseView(v)}>{RANKING_VIEWS[v]}</button>)}</div>{screen.full && dirty && save}</div>
     {mapActions.tools}
     <div className={`rank-layout${drawer ? ' with-drawer' : ''}`}>
       {drawer && <aside data-rank-drawer className="rank-drawer" data-over={over?.area === 'drawer' || undefined}><h4>专业抽屉</h4><input type="search" aria-label="搜索专业" placeholder="搜索专业" value={query} onChange={e => setQuery(e.target.value)} /><div className="rank-inventory" data-rank-scroll>{filtered.map(([id]) => card(id, true))}{!filtered.length && <p className="field-hint">没有符合条件的专业。</p>}</div></aside>}
@@ -114,7 +116,7 @@ export function RankingEditor({ initial, data, disabled, error, onBack, onSave }
         {!screen.full && <p className="field-hint">{help}</p>}
         <div ref={canvas} className={`rank-canvas is-${view}`} data-rank-scroll tabIndex={0} role="region" aria-label={tr('排序画布')}>
           <div ref={stage} className="rank-stage">{!order.length ? <div className="rank-empty"><Icon name="list" size={24} /><strong>从专业抽屉开始</strong><span>{editing ? '点选或直接拖入第一个专业。' : '打开编辑模式，添加第一个专业。'}</span>{editing && !drawer && <button className="button small" onClick={toggleDrawer}>展开专业抽屉</button>}</div>
-            : view === 'list' ? <div className="rank-list">{order.map(id => card(id))}</div> : view === 'pyramid' ? <div className="rank-pyramid">{pyramidRows(order).map((row, i) => <div className="rank-tier" key={i} aria-label={tf('第 {0} 层', [i + 1])}>{row.map(id => card(id))}</div>)}</div> : <RankingMap childrenByParent={groups} frames={frames} render={card} context={mapActions.context} links={q.links} />}</div>
+            : view === 'list' ? <div className="rank-list">{order.map(id => card(id))}</div> : view === 'pyramid' ? <div className="rank-pyramid">{pyramidRows(order).map((row, i) => <div className="rank-tier" key={i} aria-label={tf('第 {0} 层', [i + 1])}>{row.map(id => card(id))}</div>)}</div> : <RankingMap childrenByParent={groups} frames={frames} render={card} context={mapActions.context} links={q.links} actions={{ editable: editing && !locked && !mapActions.blockDrag, name: schoolName, onStyle: (a, b, style) => change(styleAssociation(q, a, b, style)) }} />}</div>
         </div>
       </section>
     </div>
@@ -124,7 +126,7 @@ export function RankingEditor({ initial, data, disabled, error, onBack, onSave }
       {view === 'map' && <div className="rank-controls rank-relations"><label>参照专业<select aria-label="参照专业" disabled={locked} value={target} onChange={e => setAnchor(e.target.value)}><option value="">选择参照专业</option>{choices.map(id => <option key={id} value={id} data-verbatim>{schoolName(id)}</option>)}</select></label>
         <button className="button small" disabled={locked || !target} onClick={() => change(placeBranch(q, selected, target, 'child'), selected, true)}>作为下级分支</button><button className="button small" disabled={locked || !target} onClick={() => change(placeBranch(q, selected, target, 'peer'), selected, true)}>放在右侧并列</button><button className="button small" disabled={locked || current.parent === null} onClick={() => change(placeBranch(q, selected, null, 'peer'), selected, true)}>移到顶层</button></div>}
     </section>}
-    <div className="rank-save-status" role="status">{message || (dirty ? '有未保存的更改' : '')}</div>{error}
+    {message === '队列已保存。' ? <PopupNotice text={message} className="rank-saved-notice" error={false} onClose={() => setMessage('')} /> : <div className="rank-save-status" role="status">{message || (dirty ? '有未保存的更改' : '')}</div>}{error}
     <div ref={drag.ghost} hidden className="rank-ghost" aria-hidden="true" />
     {mapActions.overlays}
     {discard && <Modal title="放弃未保存的排序？" closeOnBackdrop={false} onClose={() => setDiscard(false)}><p>返回列表会丢弃本次编辑，已保存的队列不变。</p><div className="modal-footer"><button className="button" autoFocus onClick={() => setDiscard(false)}>继续编辑</button><button className="button danger-quiet" onClick={onBack}>放弃更改</button></div></Modal>}

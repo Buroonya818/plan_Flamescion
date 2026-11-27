@@ -39,8 +39,16 @@
 .rank-card:focus-visible, .rank-open:focus-visible { outline: 2px solid #245eab; outline-offset: -3px; }
 .rank-card.is-selected { box-shadow: inset 0 0 0 2px #456188; }
 .rank-card[data-mark=offer] { background: linear-gradient(125deg,#ffded8,#fff0c6); border-color: #ce8052; color: #7c2a26; }
-.rank-card[data-mark=rejected], .rank-card[data-mark=eliminated] { filter: grayscale(1); color: #454545; background: #e9e9e9; border-color: #909090; }
-.rank-card[data-mark=eliminated] { border-inline-start-style: double; }
+.rank-card[data-mark=rejected] { filter: grayscale(1); color: #fafafa; background: #424242; border-color: #252525; }
+.rank-card[data-mark=rejected] .rank-number { color: #f2f2f2; }
+.rank-card[data-mark=rejected] .rank-status { background: #292929; }
+.rank-card[data-mark=rejected] .university-mark { background: #f6f6f6; padding: 2px; border-radius: 4px; }
+.rank-card[data-mark=eliminated] { filter: grayscale(1); color: #414141; background: #ededed; border-color: #969696; border-inline-start-style: double; }
+.rank-card[data-mark=notAttending] { color: #455d58; background: #ecf6f1; border-color: #a3c5b8; }
+.rank-card[data-mark=notAttending] .university-mark { filter: saturate(.45); }
+.rank-saved-notice { background: #e6f7ec; border-color: #69ae81; color: #215e38; }
+.rank-quick-help { display: grid; gap: 12px; padding-inline-start: 1.6em; line-height: 1.55; }
+.rank-library-bar .rank-help-button { margin-inline-start: auto; }
 .rank-card-top, .rank-card-foot { justify-content: space-between; width: 100%; }
 .rank-card .university-mark { width: 33px; height: 29px; flex-shrink: 0; pointer-events: none; }
 .rank-number, .rank-status { font-size: 11px; font-weight: 700; }
@@ -83,7 +91,7 @@
 .rank-zoom button:focus-visible { outline-offset: -3px; }
 .rank-zoom button:nth-child(2) { min-width: 49px; font-variant-numeric: tabular-nums; border-inline: 1px solid #dee5ef; font-size: 12px; }
 .rank-zoom button:disabled { opacity: .42; cursor: default; }
-.rank-canvas { position: relative; overflow-anchor: none; scrollbar-gutter: stable; }
+.rank-canvas { position: relative; overflow-anchor: none; overscroll-behavior-y: auto; scrollbar-gutter: stable; }
 .rank-stage { width: var(--rank-base-width,100%); margin-inline: auto; }
 .rank-canvas:not(.is-list) .rank-stage { width: max-content; min-width: var(--rank-base-width,100%); }
 .rank-editor.is-editing .rank-card:not(:disabled) { cursor: grab; }
@@ -112,15 +120,23 @@
 .rank-editor.is-fullscreen .rank-save-status:empty { display: none; }
 .rank-map { position: relative; isolation: isolate; --node-width: 142px; }
 .rank-map.has-links { padding: 26px 8px 8px; }
-.rank-associations { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
+/* Chromium handles touch-action at the outer SVG. Only the hit stroke can receive a pointer;
+   cards and the rest of the canvas still scroll normally. */
+.rank-associations { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; touch-action: none; z-index: 1; }
 .rank-ghost .rank-composite .rank-card { width: var(--node-width); flex-shrink: 0; }
 .rank-link-key { margin-inline-start: 9px; }
 .rank-link-key::before { content: ""; display: inline-block; width: 16px; margin-inline-end: 4px; vertical-align: middle; border-top: 2px dashed #7647a4; }
-.rank-associations path { fill: none; stroke: #7647a4; stroke-width: 2; stroke-dasharray: 5 3; }
-.rank-associations circle { fill: #7647a4; }
+.rank-link-stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 5 3; stroke-linejoin: round; }
+.rank-associations circle { fill: currentColor; }
+.rank-link-hit { fill: none; stroke: transparent; stroke-width: 18; pointer-events: stroke; touch-action: none; cursor: grab; outline: none; }
+.rank-link-hit:active { cursor: grabbing; }
+.rank-associations g:has(.rank-link-hit:is(:hover,:focus-visible)) .rank-link-stroke { stroke-width: 3.5; }
+.rank-link-palette { display: grid; grid-template-columns: repeat(auto-fit,minmax(74px,1fr)); gap: 8px; }
+.rank-link-palette button { justify-content: flex-start; }
+.rank-link-palette button[aria-pressed=true] { outline: 2px solid currentColor; outline-offset: -2px; }
+.rank-link-palette i { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
 .rank-map .rank-card { z-index: 2; }
-.rank-composite { position: relative; padding: 17px 5px 5px; border: 2px solid #7186a8; border-radius: 12px; background: #ecf1fa; }
-.rank-composite > small { position: absolute; inset: 0 auto auto 7px; font-size: 10px; font-weight: 700; color: #445675; }
+.rank-composite { position: relative; padding: 5px; border: 2px solid #7186a8; border-radius: 12px; background: #ecf1fa; }
 .rank-composite > div { display: flex; gap: 6px; }
 .rank-group-item > .rank-branches::before { left: calc(50% - var(--group-offset)); height: 6px; }
 .rank-group-item > .rank-branches::after { content: ''; position: absolute; left: calc(50% - var(--group-offset)); width: var(--group-offset); top: 6px; height: 6px; border-block-start: 1px solid #7f95ae; border-inline-end: 1px solid #7f95ae; }

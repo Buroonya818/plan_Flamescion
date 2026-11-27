@@ -123,7 +123,7 @@ function SupportArchive({ user, onBack }: { user: User; onBack: () => void }) {
     <form className="panel account-invite-form" onSubmit={e => { e.preventDefault(); void authorize() }}><label>用户动态验证码<input inputMode="numeric" pattern="[0-9]{6}" minLength={6} maxLength={6} required value={code} disabled={busy} onChange={e => setCode(e.target.value)} autoComplete="one-time-code" /></label><button className="button primary" disabled={busy}>验证临时授权</button><span role="status">{editable ? tr('临时编辑剩余秒数：') + remaining : '当前为只读档案'}</span></form>
     <button className="button" disabled={busy} onClick={() => { setEditor(null); setAdvanced(false); void reload().catch(e => setError(e.message)) }}>重新读取档案</button>
     {data && <CustomizationContext.Provider value={data.customization}>
-      <Overview programs={data.programs} tasks={tasksFor(data.programs, data.customization)} />
+      <Overview data={data} tasks={tasksFor(data.programs, data.customization)} readOnly={!editable} disabled={busy} onOpen={(id, stage) => setEditor({ id, stage })} onSave={save} />
        <WaitingPanel data={data} readOnly={!editable} disabled={busy} onSave={save} onRefresh={refreshStatus} />
       {editable && <button className="button" disabled={busy} onClick={() => setAdvanced(true)}>编辑院校与配置</button>}
        <ProgramTable programs={data.programs} schools={data.schools} pinnedIds={data.pinnedIds} sortMode={sort} readOnly={!editable} disabled={busy} filter={null} highlighted={null} onSort={async value => { setSort(value) }} onPins={async pinnedIds => { await save({ ...data, pinnedIds }) }} onClearFilter={() => {}} onEdit={(id, stage) => setEditor({ id, stage })} onTag={async (id, kind, tag) => editable && save(updateProgramTag(data, id, kind, tag))} />
