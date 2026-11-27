@@ -2,24 +2,13 @@
 
 更新时间：2026-11-27。
 
-## 当前 Phase42 / 2.7.1（隔离验收通过，待发布）
+## 当前 Phase42 / 2.7.1（已上线，公网只读核验通过）
 
-- 用户授权本轮排序与申请总览开发、双手册与 README 同步、隔离验证后直接推 main 并上原公网。无子 agent。已核 Git：本机 test / 干净 main 工作树 / fetch 后 origin/main 同为 dfb7acf；PLAN、STATE、ACCEPTANCE、两个维护文档及原件已有未提交差异，不夹带，不推 test。
-- 已核源码：排序边原为两项端点、全路径静态 SVG；保存与冲突检查在 RankingStudio；总览原四项、等待列表只取已建计时者，推荐人看板独立校验编辑与备注权限。下一步扩展可选边外观和编辑手势，复用同一等待排序及推荐人详情，不伪造无计时专业的天数。
-
-- 排序首版已写入 types、rankingGraph/Queues、RankingEditor/Map/Associations/Studio、ranking.css、useRankingViewport 与 rankingQuickHelp：私有边兼容两端点，可选第三项受限七色／归一化折点，鼠标触摸与方向键、Esc 取消、恢复自动、弹窗换色、浅彩／深浅灰标记、按需保存与绿色成功提示。已更新旧滚轮断言，待真实浏览器验收。第一次类型检查正遇等待排序抽取的未完成语句（新参数未使用），已修为排序传入集合；待复验。正在复用 WaitingCard 和 RecommendationBoardBody 实现六项总览。无子 agent。
-
-- 总览首版完成：新增 Overview、overviewProgress，六项统计与其清单由同一已投影档案派生；共享 WaitingCard / sortedWaitingPrograms、TaskList 和 RecommendationBoardBody，最终选定后仍保留大卡。空项目不误报全完成，非空全递交沿用原动画／减少动态并变绿。App 与平台协助页接入原有权限/保存。修复中途类型错误后，10 项既有排序单测、类型检查、总览接入后的类型检查及源码 diff-check 均通过；尚需新定向测试及发布门禁。
-
-- 两本网页说明书已采用新版 rankingGuide 与 overviewGuide；队列列表单独的四步说明、五语 phase42、版本历史、README／CHANGELOG／CLOUD_DEPLOY 与 verify-live 新版手册断言已接入。package/lock 更新 2.7.1，未引入依赖或技术。独立档案与浏览器定向验证进行中，尚未发布。
-
-- 新 data/存档/服务端及文档定向 pwsh-618113a5d5f84eef：类型和 57/57 单测通过（含 5 项新增），覆盖归一化折点、七色、原边格式、跨账号与解锁分享不公开、非法写入／并发以及两组结果全量排序。首轮 11 个隔离浏览器 pwsh-4717bd8e5a8746e9：9 过、2 失败；六项总览、全完成／空档、权限、常规与 Ctrl 滚轮、旧拖排合并均过。已查看桌面总览、德文 320px 与两张失败截图。桌面拖线／换色／重载和绿色保存已过，最后断言错把所有自动路由都假定是曲线；另有手机拖线未生效，正在记录实际触屏事件 pwsh-6aef22b9d77d445b。生产基线 GET 核实 site/b4ce07ff、main/allowed=[main]、2.6.5 部署 6b0842da0d4baecb8f5faa58/699cb4a ready；未写生产、未推送。
-
-- 手机诊断实测 stroke 收到 pointerdown/move 后被浏览器 pointercancel。仅对外层 SVG 设置 touch-action（背景与卡面仍原生滚动），并按 pointerup 区分点按与拖动，不依赖触摸生成的 click；组合内外同排按纵向相交判断，恢复正确上拱自动路由。桌面拖动／换色／重载／键盘复原通过，pwsh-bb09659ba5444373 真触屏拖动和橙色点选复验通过。已移除临时事件日志，补存储失败不报成功、解锁只读及任务定位断言。准备最终定向与集中门禁。
-
-- 最终定向 pwsh-08668dad1cae4c64 8/8（本轮五例＋原画布三例），含保存失败重试、聚焦微调、真正拖线换色、五语窄屏、全完成、已选最终专业的受限和解锁只读。简明说明提取 RankingHelp，可在列表或编辑中单独点开而不离开草稿。版本标为 accepted，开始原精简发布门禁；旧 2.6.4／2.6.5 排序回归仍保留，两个常规 @release 名额换成本轮六项总览及可调关联流程。
-
-- 最终门禁 pwsh-f8d250934f2246c4：`npm run test:release` 成功，48 文件 400/400 单测、类型与生产构建、两 Function 与静态隔离、8 本地＋3 隔离账号发布流程全过（含编辑中开启简明说明不丢草稿）。产物 index-DYFgW9k4.js / index-C0S_oaVP.css，RankingStudio-J5072qKM.js / RankingStudio-4LRZpePn.css。脚本语法、diff-check 通过。已重新 fetch，main 工作树干净且与 dfb7acf 起点一致，待仅暂存本轮内容、推 main、只读验收。无后台、无子 agent。
+- 已完成可自由调走向／七色的导图关联、去组合计数、独立简明说明、普通滚轮浏览和 Ctrl＋滚轮缩放、浅薄荷「已拿不去」与深浅灰标记、绿色保存弹窗和仅脏草稿可保存。旧边与私有备份兼容，实际申请和业务时间不变。说明可在队列列表及编辑器中打开。
+- 总览六卡三列两行；材料／网申看未完成、网推共用推荐人看板、真实 Offer 按获得先后、未出结果按等待长短、待办共用日历；无计时也列入，不猜时间。网申全递交后绿色流动，尊重减少动态；非空才祝贺全完成。保留最终专业大卡与其它项目的保护。五语、双手册、README 与历史同步，无新增依赖。
+- 初测发现分组内外同排高度差、触摸 SVG 被浏览器平移取消及轻点换色的问题，已修正并用 Edge 320px 触摸模拟和桌面实测。pwsh-08668dad1cae4c64 定向 8/8 通过（五语、保存失败重试、限制及解锁后仍只读、无起点与全完成等）。实看桌面／窄屏。最终发布门禁 pwsh-f8d250934f2246c4：类型／构建、48 文件 400 单测、两项 Function／静态隔离、8 本地＋3 隔离账号浏览器全过。
+- 49 个精确发布路径及本轮文档块；应用 6e8eebf7b2c01117363046063619eeb916a794a6 已从干净 main 工作树直接正常推送。原站 Netlify 6b0949f518a7a617f5585034 对应该提交，2026-11-27T09:14:50.147Z production/ready，main/allowed=[main]。pwsh-8c4909313af3468d 已收成功：verify-live --match-dist 验入口 index-DYFgW9k4.js / index-C0S_oaVP.css、知识库、RankingStudio-J5072qKM.js / RankingStudio-4LRZpePn.css 与本地构建一致；匿名账号保护、五语动向、320px 公开手册及版本正确。独立浏览器也看到 v2.7.1「可调关联线与申请总览详情」。未登录或写入生产档案。
+- 无后台／子 agent，无待验收项。仅同步本轮文档发布记录，不重发应用、不推 test。原维护差异、独立审查与用户素材保持。
 
 ## Phase41 / 2.6.5（已上线，公网只读核验通过）
 
