@@ -329,6 +329,8 @@ input[type="checkbox"] { accent-color: var(--blue); width: 15px; height: 15px; }
 .admission-event-row { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 8px 10px; padding: 10px 0; border-bottom: 1px solid #eee7f7; }
 .admission-event-row label { display: grid; gap: 5px; flex: 1 1 136px; min-width: 0; font-size: .8rem; }
 .admission-event-row select, .admission-event-row input { width: 100%; min-width: 0; padding-inline: 8px; }
+.admission-event-row .check-label { display: inline-flex; flex: 0 1 auto; align-items: center; gap: 6px; min-height: 36px; }
+.admission-event-row .check-label input { width: auto; }
 .admission-event-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 6px 0; }
 .admission-fields > .button { margin-top: 10px; }
 .readonly-caption { margin-bottom: 14px; color: #6d7f9b; font-size: 12px; }
@@ -364,13 +366,18 @@ input[type="checkbox"] { accent-color: var(--blue); width: 15px; height: 15px; }
 .password-control input::-ms-reveal { display: none; }
 .account-toolbar { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 20px; }
 .account-primary-action { width: 100%; min-height: 44px; }
-.registration-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 8px; }
-.registration-actions > .button { min-width: 0; min-height: 42px; padding-inline: 8px; white-space: normal; overflow-wrap: anywhere; }
-.registration-actions > .button:only-child, .registration-actions > .text-button { grid-column: 1 / -1; }
+.registration-actions, .login-primary-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 8px; }
+:is(.registration-actions, .login-primary-row) > .button { min-width: 0; min-height: 42px; padding-inline: 8px; white-space: normal; overflow-wrap: anywhere; }
+:is(.registration-actions, .login-primary-row) > .button:only-child, .registration-actions > .text-button { grid-column: 1 / -1; }
 .registration-actions > .text-button { text-align: center; margin-top: 6px; }
+.login-primary-row > .account-primary-action:not(:only-child) { grid-column: span 2; }
+.security-questions { min-width: 0; margin: 18px 0; border: 1px solid var(--border); padding: 12px; border-radius: 10px; }
+.security-questions legend { font-weight: 600; padding: 0 6px; }
+.security-question { border-top: 1px solid var(--border); padding-top: 12px; margin-top: 12px; }
+.security-question select { width: 100%; min-width: 0; }
 .registration-actions [aria-pressed="true"] { background: #e9f1ff; border-color: #8eafe3; color: #215698; }
 @media (max-width: 380px) {
-  .registration-actions > .button { font-size: 11px; padding-inline: 4px; hyphens: auto; text-wrap: balance; }
+  :is(.registration-actions, .login-primary-row) > .button { font-size: 11px; padding-inline: 4px; hyphens: auto; text-wrap: balance; }
 }
 .experience-button { border-color: #a6c8c1; color: #22685a; background: #edf8f4; }
 .account-experience-notice, .account-capacity-notice { max-width: 1120px; margin: 0 auto 14px; padding: 12px 18px; border: 1px solid #cddfee; border-radius: 12px; background: #f3f8ff; color: #36516c; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }

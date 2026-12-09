@@ -34,7 +34,7 @@ export interface Money {
 }
 export interface ExpenseSettlement { currency: Currency; cnyPerUnit?: number }
 
-export interface AdmissionEvent { id: string; kind: string; date: string; time?: string }
+export interface AdmissionEvent { id: string; kind: string; date: string; time?: string; completed?: boolean }
 
 export interface Progress {
   status: string | null
@@ -86,8 +86,9 @@ export type RankingView = 'list' | 'pyramid' | 'map'
 export type RankingMark = 'default' | 'offer' | 'rejected' | 'eliminated' | 'notAttending'
 export interface RankingNode { id: string; parent: string | null; mark: RankingMark }
 export type LinkColor = 'red' | 'orange' | 'yellow' | 'green' | 'cyan' | 'blue' | 'purple'
-/** Bend coordinates are fractions of the unzoomed map, not viewport pixels. */
-export interface LinkStyle { color?: LinkColor; bend?: [number, number] }
+export type LinkPoint = [number, number]
+/** Ordered interior anchors in unzoomed map fractions. `bend` is the 2.7.1 single-anchor format. */
+export interface LinkStyle { color?: LinkColor; bend?: LinkPoint; points?: LinkPoint[] }
 export type RankingLink = [string, string] | [string, string, LinkStyle]
 /** order is the linear rank. Within nodes, array order determines left-to-right siblings. */
 export interface RankingQueue {
@@ -138,7 +139,7 @@ export interface Task {
   programId: string
   stage: StageKey
   date: string
-  interview?: AdmissionEvent
+  followUp?: AdmissionEvent
 }
 
 export interface StatusFilter {

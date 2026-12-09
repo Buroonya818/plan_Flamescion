@@ -8,6 +8,7 @@ export const LINK_COLORS = {
 } satisfies Record<LinkColor, { label: string; stroke: string }>
 
 export const MAX_RANK_LINKS = 5000
+export const MAX_LINK_POINTS = 32
 const invalid = (): never => { throw new Error('导图组合或关联无效。') }
 const linkKey = (a: string, b: string) => a < b ? `${a}\0${b}` : `${b}\0${a}`
 export const frameOf = (q: RankingQueue, id: string) => q.groups?.find(g => g.includes(id)) ?? [id]
@@ -19,16 +20,23 @@ export function frameIndex(q: RankingQueue) {
 function parseStyle(raw: unknown): LinkStyle {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return invalid()
   const style = raw as Record<string, unknown>, keys = Object.keys(style)
-  if (!keys.length || keys.some(k => k !== 'color' && k !== 'bend')) return invalid()
+  if (!keys.length || keys.some(k => !['color', 'bend', 'points'].includes(k)) || ('bend' in style && 'points' in style)) return invalid()
   const result: LinkStyle = {}
   if ('color' in style) {
     if (typeof style.color !== 'string' || !Object.hasOwn(LINK_COLORS, style.color)) return invalid()
     result.color = style.color as LinkColor
   }
-  if ('bend' in style) {
-    const p = style.bend, valid = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1
+  function point(p: unknown): [number, number] {
+    const valid = (n: unknown) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= 1
     if (!Array.isArray(p) || p.length !== 2 || !valid(p[0]) || !valid(p[1])) return invalid()
-    result.bend = [p[0], p[1]]
+    return [p[0],p[1]]
+  }
+  if ('points' in style) {
+    if (!Array.isArray(style.points) || !style.points.length || style.points.length > MAX_LINK_POINTS) return invalid()
+    result.points = style.points.map(point)
+  }
+  if ('bend' in style) {
+    result.bend = point(style.bend)
   }
   return result
 }
@@ -40,7 +48,7 @@ export function styleAssociation(q: RankingQueue, a: string, b: string, style: L
   return { ...q, links: q.links.map(edge => {
     const [x, y] = edge
     if (linkKey(x, y) !== linkKey(a, b)) return edge
-    return next.color || next.bend ? [x, y, next] : [x, y]
+    return next.color || next.bend || next.points ? [x, y, next] : [x, y]
   }) }
 }
 export function parseGraphExtras(raw: Record<string, unknown>, nodes: RankingNode[], children: Map<string | null, RankingNode[]>): Pick<RankingQueue, 'groups' | 'links'> {

@@ -42,7 +42,7 @@ export function AccountPassword({ onClose, onChanged }: { onClose: () => void; o
     finally { setBusy(false) }
   }
   return <Modal title="修改登录密码" onClose={() => { if (!busy) onClose() }}><form className="cloud-tool-form" onSubmit={e => { e.preventDefault(); void save() }}>
-    <p>登录密码可与模式密码重复。此处只修改账号登录密码，不改变模式密码或申请存档；其他旧账号会话将失效。</p>
+    <p>登录和管理员模式共用此密码。修改后旧会话失效，查看密码与申请记录不变。</p>
     <PasswordInput label="原登录密码" autoComplete="current-password" required minLength={6} maxLength={256} disabled={busy} value={oldPassword} onChange={e => setOldPassword(e.target.value)} />
     <PasswordInput label="新登录密码" autoComplete="new-password" required minLength={6} maxLength={256} disabled={busy} value={newPassword} onChange={e => setNewPassword(e.target.value)} />
     {error && <PopupNotice text={error} onClose={() => setError('')} />}

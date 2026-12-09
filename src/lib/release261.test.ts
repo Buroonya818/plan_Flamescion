@@ -1,3 +1,4 @@
+import { RELEASE_271 } from '../data/release271'
 import { describe, expect, it } from 'vitest'
 import { createInitialData, loadData, parseBackup, statusCounts, tasksFor, updateProgress } from './domain'
 import { compareInterview } from './admission'
@@ -45,13 +46,13 @@ describe('2.6.1 admission, configuration and local preferences', () => {
     expect(statusCounts(load.data.programs, 'admission', load.data.customization).get('等待中')).toBe(2)
   })
 
-  it('retains independent follow-ups and exposes only dated, active interviews to the calendar', () => {
+  it('retains independent follow-ups and exposes only dated, active follow-ups to the calendar', () => {
     const data = createInitialData(), program = data.programs[0]
     const undated = { id: 'interview-tbc', kind: '面试', date: '' }
     const later = { ...interview, id: 'interview-2', date: '2026-12-14', time: '09:00' }
     const saved = updateProgress(data, program.id, 'admission', { ...program.stages.admission, status: 'WL', admissionEvents: [undated, material, later, interview] })
     expect(saved.programs[0].stages.admission.admissionEvents).toEqual([undated, material, later, interview])
-    expect(tasksFor(saved.programs).map(task => task.interview!).sort(compareInterview)).toEqual([interview, later])
+    expect(tasksFor(saved.programs).map(task => task.followUp!).sort(compareInterview)).toEqual([material, interview, later])
     for (const status of ['Offer', '拒信']) {
       const ended = updateProgress(saved, program.id, 'admission', { ...saved.programs[0].stages.admission, status })
       expect(ended.programs[0].stages.admission.admissionEvents).toHaveLength(4)
@@ -132,7 +133,7 @@ describe('2.6.1 admission, configuration and local preferences', () => {
   it('ships the current workflow in both localized manuals and preserves translated 2.6.1 history', () => {
     expect(RELEASE_262.version).toBe('2.6.2')
     expect(APP_VERSION).toBe(CURRENT_RELEASE.version)
-    expect(RELEASE_NOTES.slice(0, 6)).toEqual([CURRENT_RELEASE, RELEASE_265, RELEASE_264, RELEASE_263, RELEASE_262, RELEASE_261])
+    expect(RELEASE_NOTES.slice(0, 7)).toEqual([CURRENT_RELEASE, RELEASE_271, RELEASE_265, RELEASE_264, RELEASE_263, RELEASE_262, RELEASE_261])
     const { WAITING261_GUIDE: superseded, ...retained } = guide
     expect(messages[superseded]).toHaveLength(3)
     for (const text of [...Object.values(retained), WAITING264_GUIDE, DASHBOARD262_GUIDE, EXPENSE262_GUIDE, FILTER262_GUIDE, INTERVIEW262_GUIDE]) {
@@ -141,7 +142,7 @@ describe('2.6.1 admission, configuration and local preferences', () => {
       expect(messages[text].every(value => value && value !== text)).toBe(true)
     }
     expect(EXPENSE262_GUIDE).toContain(RECOMMENDATION_CURRENCY_TAB)
-    for (const text of [RECOMMENDATION_CURRENCY_TAB, ...[CURRENT_RELEASE, RELEASE_265, RELEASE_264, RELEASE_263, RELEASE_262, RELEASE_261].flatMap(release => [release.title, ...release.changes])]) {
+    for (const text of [RECOMMENDATION_CURRENCY_TAB, ...[CURRENT_RELEASE, RELEASE_271, RELEASE_265, RELEASE_264, RELEASE_263, RELEASE_262, RELEASE_261].flatMap(release => [release.title, ...release.changes])]) {
       expect(messages[text]).toHaveLength(3)
       expect(messages[text].every(value => value && value !== text)).toBe(true)
     }

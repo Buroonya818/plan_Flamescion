@@ -1,3 +1,4 @@
+import { enrolledFixture, questions } from './testing-recovery'
 import { describe, expect, it } from 'vitest'
 import { ACCOUNTS_KEY, ACCOUNT_COOKIE, SHARE_COOKIE, createAccountHandler } from './accounts'
 import { createHandler, PLANNER_KEY, SITE_ORIGIN, COOKIE_NAME, VIEWER_COOKIE_NAME } from './handler'
@@ -36,11 +37,11 @@ async function prepared() {
   const original = structuredClone(repo.entries.get(PLANNER_KEY)!)
   const handler = createAccountHandler(repo, options)
   const setupBody = { setupToken: ownerToken, sourceAdminPassword: adminPassword, kianaPassword: loginPassword, testPassword: loginPassword, operatorPassword, copyConfirmed: true }
-  async function initialize() { const result = await call(handler, 'account-setup', 'POST', setupBody); expect(result.status).toBe(201) }
+  async function initialize() { const result = await call(handler, 'account-setup', 'POST', setupBody); expect(result.status).toBe(201); await enrolledFixture(repo) }
   async function login(username = 'Kiana', password = username === 'admin' ? operatorPassword : loginPassword) {
     const r = await call(handler, 'account-login', 'POST', { username, password }); expect(r.status).toBe(200); return cookieOf(r)
   }
-  async function mode(account: string, password = adminPassword) { const r = await call(handler, 'login', 'POST', { password }, account); expect(r.status).toBe(200); return `${account}; ${cookieOf(r)}` }
+  async function mode(account: string, password = loginPassword) { const r = await call(handler, 'login', 'POST', { password }, account); expect(r.status).toBe(200); return `${account}; ${cookieOf(r)}` }
   return { repo, handler, original, setupBody, initialize, login, mode, setNow: (value: number) => { now = value }, clock: () => now }
 }
 async function active() { const base = await prepared(); await base.initialize(); return base }
@@ -207,13 +208,13 @@ describe('account initialization and isolation', () => {
     expect((await (await call(b.handler, 'data', 'GET', undefined, kiana)).json()).data).toEqual(read.data)
     expect(JSON.stringify([...b.repo.entries.values()])).not.toContain(loginPassword)
   })
-  it('separates account and mode credentials, binds namespaces and ignores forged target IDs', async () => {
+  it('separates account and mode sessions, binds namespaces and ignores forged target IDs', async () => {
     const b = await active(), kianaAccount = await b.login(), kiana = await b.mode(kianaAccount), testAccount = await b.login('test')
     const kianaMode = kiana.split('; ')[1]
     expect((await call(b.handler, 'data', 'GET', undefined, kianaMode)).status).toBe(401)
     expect((await (await call(b.handler, 'data', 'GET', undefined, `${testAccount}; ${kianaMode}`)).json()).detailVisibility.restricted).toBe(true)
     expect((await (await call(b.handler, 'data', 'GET', undefined, kianaAccount)).json()).detailVisibility.restricted).toBe(true)
-    expect((await call(b.handler, 'login', 'POST', { password: loginPassword }, kianaAccount)).status).toBe(401)
+    expect((await call(b.handler, 'login', 'POST', { password: adminPassword }, kianaAccount)).status).toBe(401)
     expect((await call(b.handler, 'operator-users', 'GET', undefined, kiana)).status).toBe(403)
     const test = await b.mode(testAccount), read = await (await call(b.handler, 'data&accountId=kiana', 'GET', undefined, test)).json()
     read.data.programs[0].stages.ps.note = 'cannot-write-Kiana'
@@ -233,14 +234,14 @@ describe('account initialization and isolation', () => {
   })
 })
 
-describe('atomic activation and independent login password', () => {
-  it('registers only with activation, starts empty and permits the login and mode password to repeat', async () => {
+describe('atomic activation and unified login password', () => {
+  it('registers only with activation, starts empty and uses the login password for mode verification', async () => {
     const b = await active(), operator = await b.login('admin'), activation = await invite(b, operator)
-    for (const username of ['admin', 'kIaNa', 'TEST', 'ab', 'Ｋiana', '../user']) expect((await call(b.handler, 'account-register', 'POST', { username, password: adminPassword, activationCode: activation.code })).status).toBe(400)
-    expect((await call(b.handler, 'account-register', 'POST', { username: 'NewUser', password: adminPassword, activationCode: 'wrong' })).status).toBe(400)
-    const registered = await call(b.handler, 'account-register', 'POST', { username: ' NewUser ', password: adminPassword, activationCode: activation.code })
+    for (const username of ['admin', 'kIaNa', 'TEST', 'ab', 'Ｋiana', '../user']) expect((await call(b.handler, 'account-register', 'POST', { questions, username, password: adminPassword, activationCode: activation.code })).status).toBe(400)
+    expect((await call(b.handler, 'account-register', 'POST', { questions, username: 'NewUser', password: adminPassword, activationCode: 'wrong' })).status).toBe(400)
+    const registered = await call(b.handler, 'account-register', 'POST', { questions, username: ' NewUser ', password: adminPassword, activationCode: activation.code })
     expect(registered.status).toBe(201)
-    const account = cookieOf(registered), admin = await b.mode(account)
+    const account = cookieOf(registered), admin = await b.mode(account, adminPassword)
     const snapshot = await (await call(b.handler, 'data', 'GET', undefined, admin)).json()
     expect(snapshot.data.programs).toEqual([])
     expect(snapshot.data.schemaVersion).toBe(2)
@@ -256,10 +257,10 @@ describe('atomic activation and independent login password', () => {
   })
   it('atomically consumes the last activation and case-insensitive username under concurrency', async () => {
     const b = await active(), operator = await b.login('admin'), activation = await invite(b, operator)
-    const results = await Promise.all(['Alice', 'Bob'].map(username => call(b.handler, 'account-register', 'POST', { username, password: loginPassword, activationCode: activation.code })))
+    const results = await Promise.all(['Alice', 'Bob'].map(username => call(b.handler, 'account-register', 'POST', { questions, username, password: loginPassword, activationCode: activation.code })))
     expect(results.map(r => r.status).sort()).toEqual([201, 409])
     const many = await invite(b, operator, 5)
-    const duplicate = await Promise.all(['Carol', 'cAROl'].map(username => call(b.handler, 'account-register', 'POST', { username, password: loginPassword, activationCode: many.code })))
+    const duplicate = await Promise.all(['Carol', 'cAROl'].map(username => call(b.handler, 'account-register', 'POST', { questions, username, password: loginPassword, activationCode: many.code })))
     expect(duplicate.map(r => r.status).sort()).toEqual([201, 409])
     const list = await (await call(b.handler, 'operator-invites', 'GET', undefined, operator)).json()
     expect(list.invitations.find((i: { id: string }) => i.id === many.id).used).toBe(1)
@@ -272,7 +273,7 @@ describe('atomic activation and independent login password', () => {
       if (key === ACCOUNTS_KEY && result.modified) throw new Error('isolated lost acknowledgement after commit')
       return result
     }
-    const result = await call(b.handler, 'account-register', 'POST', { username: 'CommittedUser', password: loginPassword, activationCode: activation.code })
+    const result = await call(b.handler, 'account-register', 'POST', { questions, username: 'CommittedUser', password: loginPassword, activationCode: activation.code })
     expect(result.status).toBe(503)
     b.repo.write = write
     const account = await b.login('CommittedUser'), admin = await b.mode(account, loginPassword)
@@ -290,7 +291,7 @@ describe('atomic activation and independent login password', () => {
       if (key.startsWith('accounts/') && key.endsWith('/planner-v1')) b.setNow(initial + 24 * 3600_000)
       return result
     }
-    const result = await call(b.handler, 'account-register', 'POST', { username: 'ExpiredDuringRegistration', password: loginPassword, activationCode: activation.code })
+    const result = await call(b.handler, 'account-register', 'POST', { questions, username: 'ExpiredDuringRegistration', password: loginPassword, activationCode: activation.code })
     expect(result.status).toBe(400)
     b.repo.write = write; b.setNow(initial)
     const list = await (await call(b.handler, 'operator-invites', 'GET', undefined, operator)).json()
@@ -305,7 +306,7 @@ describe('atomic activation and independent login password', () => {
     expect((await call(b.handler, 'operator-revoke', 'POST', body, operator, context, 'https://wrong.invalid')).status).toBe(403)
     expect((await call(b.handler, 'operator-revoke', 'POST', body, operator, { ...context, production: false })).status).toBe(403)
     expect((await call(b.handler, 'operator-revoke', 'POST', body, operator)).status).toBe(200)
-    expect((await call(b.handler, 'account-register', 'POST', { username: 'RevokedUser', password: loginPassword, activationCode: activation.code })).status).toBe(400)
+    expect((await call(b.handler, 'account-register', 'POST', { questions, username: 'RevokedUser', password: loginPassword, activationCode: activation.code })).status).toBe(400)
     expect((await call(b.handler, 'save', 'PUT', {}, `${ACCOUNT_COOKIE}=${'a'.repeat(64)}`)).status).toBe(401)
   })
   it('login password changes revoke old account and mode epochs even after signing in again', async () => {
@@ -318,13 +319,13 @@ describe('atomic activation and independent login password', () => {
     expect((await call(b.handler, 'data', 'GET', undefined, admin)).status).toBe(401)
     expect((await call(b.handler, 'account-login', 'POST', { username: 'Kiana', password: loginPassword })).status).toBe(401)
     expect((await call(b.handler, 'account-login', 'POST', { username: 'Kiana', password: adminPassword })).status).toBe(200)
-    const current = await b.mode(updatedAccount)
+    const current = await b.mode(updatedAccount, adminPassword)
     expect((await call(b.handler, 'data', 'GET', undefined, current)).status).toBe(200)
   })
   it('disabling the mode password never makes full account data anonymously readable', async () => {
     const b = await active(), account = await b.login(), admin = await b.mode(account)
     const status = await (await call(b.handler, 'status', 'GET', undefined, admin)).json()
-    expect((await call(b.handler, 'detail-access', 'POST', { revision: status.revision, adminPassword, passwordRequired: false, sharingConfirmed: true }, admin)).status).toBe(200)
+    expect((await call(b.handler, 'detail-access', 'POST', { revision: status.revision, adminPassword: loginPassword, passwordRequired: false, sharingConfirmed: true }, admin)).status).toBe(200)
     expect((await call(b.handler, 'data')).status).toBe(401)
     expect((await call(b.handler, 'data', 'GET', undefined, account)).status).toBe(200)
     const other = await b.login('test')
@@ -502,7 +503,7 @@ describe('public announcements with operator-only CAS mutations', () => {
 const viewingPassword = 'isolated-sharing-viewing-password'
 async function sharedReady() {
   const b = await active(), account = await b.login(), admin = await b.mode(account)
-  expect((await call(b.handler, 'detail-password', 'POST', { adminPassword, newPassword: viewingPassword }, admin)).status).toBe(200)
+  expect((await call(b.handler, 'detail-password', 'POST', { adminPassword: loginPassword, newPassword: viewingPassword }, admin)).status).toBe(200)
   async function shareLogin() {
     const result = await call(b.handler, 'share-login&publicUser=Kiana', 'POST', { password: viewingPassword })
     expect(result.status).toBe(200)
@@ -679,14 +680,14 @@ describe('account-free, viewer-only sharing', () => {
   it('allows account-free details only with protection off and invalidates old share grants when protection or passwords change', async () => {
     const b = await sharedReady(), cookie = await b.shareLogin()
     let status = await (await call(b.handler, 'status', 'GET', undefined, b.admin)).json()
-    expect((await call(b.handler, 'detail-access', 'POST', { revision: status.revision, adminPassword, passwordRequired: false, sharingConfirmed: true }, b.admin)).status).toBe(200)
+    expect((await call(b.handler, 'detail-access', 'POST', { revision: status.revision, adminPassword: loginPassword, passwordRequired: false, sharingConfirmed: true }, b.admin)).status).toBe(200)
     expect((await call(b.handler, 'share-data&publicUser=Kiana')).status).toBe(200)
     expect((await call(b.handler, 'data')).status).toBe(401)
     status = await (await call(b.handler, 'status', 'GET', undefined, b.admin)).json()
-    expect((await call(b.handler, 'detail-access', 'POST', { revision: status.revision, adminPassword, passwordRequired: true }, b.admin)).status).toBe(200)
+    expect((await call(b.handler, 'detail-access', 'POST', { revision: status.revision, adminPassword: loginPassword, passwordRequired: true }, b.admin)).status).toBe(200)
     expect((await (await call(b.handler, 'share-data&publicUser=Kiana', 'GET', undefined, cookie)).json()).detailVisibility.restricted).toBe(true)
     const renewed = await b.shareLogin()
-    expect((await call(b.handler, 'detail-password', 'POST', { adminPassword, newPassword: 'isolated-new-sharing-password' }, b.admin)).status).toBe(200)
+    expect((await call(b.handler, 'detail-password', 'POST', { adminPassword: loginPassword, newPassword: 'isolated-new-sharing-password' }, b.admin)).status).toBe(200)
     expect((await (await call(b.handler, 'share-data&publicUser=Kiana', 'GET', undefined, renewed)).json()).detailVisibility.restricted).toBe(true)
   })
   it('share logout and expiry revoke only sharing; deleted accounts cannot be shared', async () => {
@@ -857,7 +858,7 @@ describe('strong self-service account deletion', () => {
   })
   it('reminds only new registrations until they explicitly configure viewing access, surviving a fresh login', async () => {
     const b = await active(), operator = await b.login('admin'), activation = await invite(b, operator)
-    const result = await call(b.handler, 'account-register', 'POST', { username: 'NeedsSetup', password: loginPassword, activationCode: activation.code })
+    const result = await call(b.handler, 'account-register', 'POST', { questions, username: 'NeedsSetup', password: loginPassword, activationCode: activation.code })
     const account = cookieOf(result)
     expect((await (await call(b.handler, 'account-status', 'GET', undefined, account)).json()).account.needsSetup).toBe(true)
     // Existing v1.2 registrations have no newRegistration flag. They must not silently miss first-use setup.

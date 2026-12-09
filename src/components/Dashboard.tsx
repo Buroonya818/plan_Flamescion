@@ -27,10 +27,10 @@ export function TaskCalendar({ tasks, programs, schools, onOpen, readOnly = fals
   const interviewCounts = new Map<string, number>()
   for (const task of tasks) {
     counts.set(task.date, (counts.get(task.date) ?? 0) + 1)
-    if (task.interview) interviewCounts.set(task.date, (interviewCounts.get(task.date) ?? 0) + 1)
+    if (task.followUp?.kind === '面试') interviewCounts.set(task.date, (interviewCounts.get(task.date) ?? 0) + 1)
   }
-  const dayTasks = tasks.filter(task => task.date === selectedDate).sort((a, b) => a.interview && b.interview ? compareInterview(a.interview, b.interview) : Number(!!b.interview) - Number(!!a.interview))
-  const next = tasks.filter(task => task.interview && task.date >= today).sort((a, b) => compareInterview(a.interview!, b.interview!))[0]
+  const dayTasks = tasks.filter(task => task.date === selectedDate).sort((a, b) => Number(b.followUp?.kind === '面试') - Number(a.followUp?.kind === '面试') || (a.followUp && b.followUp ? compareInterview(a.followUp, b.followUp) : 0))
+  const next = tasks.filter(task => task.followUp?.kind === '面试' && task.date >= today).sort((a, b) => compareInterview(a.followUp!, b.followUp!))[0]
   const nextProgram = next && programs.find(program => program.id === next.programId)
   function move(delta: number) { const next = new Date(month.year, month.month + delta, 1); setMonth({ year: next.getFullYear(), month: next.getMonth() }) }
   function showDate(date: string) { const [year, month] = date.split('-').map(Number); setMonth({ year, month: month - 1 }); setSelectedDate(date) }
@@ -38,7 +38,7 @@ export function TaskCalendar({ tasks, programs, schools, onOpen, readOnly = fals
     <div className="section-heading"><h2 id="calendar-heading"><Icon name="calendar" />任务日历</h2>{collapse.toggle}</div>
     <CollapseBody {...collapse}>
     <div className="calendar-inner">
-      {next?.interview && nextProgram && <button className="calendar-interview-banner" type="button" onClick={() => showDate(next.date)}><Icon name="calendar" size={20} /><span><strong>最近的面试</strong><InterviewTime interview={next.interview} /><small data-verbatim>{programTitle(nextProgram, schools)}</small></span><Icon name="right" size={17} /></button>}
+      {next?.followUp && nextProgram && <button className="calendar-interview-banner" type="button" onClick={() => showDate(next.date)}><Icon name="calendar" size={20} /><span><strong>最近的面试</strong><InterviewTime interview={next.followUp} /><small data-verbatim>{programTitle(nextProgram, schools)}</small></span><Icon name="right" size={17} /></button>}
       <div className="calendar-toolbar"><div className="month-controls"><button className="icon-button" aria-label="上个月" onClick={() => move(-1)}><Icon name="left" size={16} /></button><h3>{new Date(month.year, month.month).toLocaleDateString(currentLocale(), { year: 'numeric', month: 'long' })}</h3><button className="icon-button" aria-label="下个月" onClick={() => move(1)}><Icon name="right" size={16} /></button></div><button className="today-button" onClick={() => { const now = new Date(); setMonth({ year: now.getFullYear(), month: now.getMonth() }) }}>回到今天</button></div>
       <div className="weekdays">{['一','二','三','四','五','六','日'].map(day => <span key={day}>{day}</span>)}</div>
       <div className="calendar-grid">{monthDays(month.year, month.month).map(day => {

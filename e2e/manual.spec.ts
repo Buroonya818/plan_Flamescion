@@ -13,7 +13,7 @@ async function manual(page: Page) {
   await expect(dialog.locator('.guide-section').last()).toContainText('额外链接')
   await expect(dialog).not.toContainText('高级管理员')
   await expect(dialog).not.toContainText('动态验证码')
-  for (const text of ['校徽特色方案（实验）', '258所', '221所', '1:50m', '中华台北奥运旗', '仅已录取', 'GeoNames', '不进入申请备份', '共享test账号', '合计15个', '不要求捐款', '原管理密码', '只播放一遍', '历史素材署名与权利', '神帝宇']) await expect(dialog).toContainText(text)
+  for (const text of ['校徽特色方案（实验）', '258所', '221所', '1:50m', '中华台北奥运旗', '仅已录取', 'GeoNames', '不进入申请备份', '共享test账号', '合计15个', '不要求捐款', '账号登录密码', '安保问题', '只播放一遍', '历史素材署名与权利', '神帝宇']) await expect(dialog).toContainText(text)
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)
   await expect(page.getByRole('button', { name: '说明书', exact: true })).toBeFocused()

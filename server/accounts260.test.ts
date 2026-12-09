@@ -1,3 +1,4 @@
+import { enrolledFixture, questions } from './testing-recovery'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { ACCOUNTS_KEY, createAccountHandler } from './accounts'
 import { createHandler, PLANNER_KEY, SITE_ORIGIN } from './handler'
@@ -19,6 +20,7 @@ beforeAll(async () => {
   const repo = new MemoryRepository()
   expect((await call(createHandler(repo, options), 'bootstrap', { setupToken, password, data: createInitialData(), sharingConfirmed: true })).status).toBe(201)
   expect((await call(createAccountHandler(repo, options), 'account-setup', { setupToken, sourceAdminPassword: password, kianaPassword: password, testPassword: password, operatorPassword: password, copyConfirmed: true })).status).toBe(201)
+  await enrolledFixture(repo)
   fixture = structuredClone(repo.entries)
 })
 function fresh() {
@@ -27,7 +29,7 @@ function fresh() {
   const handler = createAccountHandler(repo, { ...options, now: () => now })
   const send = (action: string, body?: unknown, cookie = '') => call(handler, action, body, cookie)
   const login = async (username = 'admin') => { const r = await send('account-login', { username, password }); expect(r.status).toBe(200); return cookieOf(r) }
-  const direct = async (username = 'Limited') => { const r = await send('account-register-direct', { username, password, plan: 'unlimited' }); expect(r.status).toBe(201); return cookieOf(r) }
+  const direct = async (username = 'Limited') => { const r = await send('account-register-direct', { questions, username, password, plan: 'unlimited' }); expect(r.status).toBe(201); return cookieOf(r) }
   const mode = async (account: string) => { const r = await send('login', { password }, account); expect(r.status).toBe(200); return `${account}; ${cookieOf(r)}` }
   const invite = async (operator: string, maxUses = 1) => { const list = await (await send('operator-invites', undefined, operator)).json(); const r = await send('operator-invite', { revision: list.revision, hours: 1, maxUses }, operator); expect(r.status).toBe(201); return r.json() }
   return { repo, handler, send, login, direct, mode, invite, clock: () => now, advance: (ms: number) => { now += ms } }
@@ -45,7 +47,7 @@ describe('2.6.0 direct registration and existing activation capacity', () => {
     const status = await (await b.send('account-status', undefined, account)).json()
     expect(status.account).toMatchObject({ username: 'Limited', plan: 'limited', needsSetup: true })
     expect((await (await b.send('data', undefined, await b.mode(account))).json()).data.programs).toEqual([])
-    for (const username of ['admin', 'Kiana', 'TEST', 'limited']) expect((await b.send('account-register-direct', { username, password })).status).toBe(400)
+    for (const username of ['admin', 'Kiana', 'TEST', 'limited']) expect((await b.send('account-register-direct', { questions, username, password })).status).toBe(400)
     expect((await (await b.send('account-status', undefined, await b.login('Kiana'))).json()).account.plan).toBe('unlimited')
     expect(b.repo.entries.get(PLANNER_KEY)).toEqual(before)
   })
@@ -71,7 +73,7 @@ describe('2.6.0 direct registration and existing activation capacity', () => {
     expect(b.repo.entries.get(id)).toEqual(before)
     const second = createAccountHandler(b.repo, { ...options, now: b.clock })
     expect((await (await call(second, 'account-status', undefined, account)).json()).account.plan).toBe('unlimited')
-    const reg = await b.send('account-register', { username: 'Invited', password, activationCode: activation.code }); expect(reg.status).toBe(201)
+    const reg = await b.send('account-register', { questions, username: 'Invited', password, activationCode: activation.code }); expect(reg.status).toBe(201)
     expect((await (await b.send('account-status', undefined, cookieOf(reg))).json()).account.plan).toBe('unlimited')
     expect((await (await b.send('operator-invites', undefined, operator)).json()).invitations[0].used).toBe(2)
     const admin = await b.mode(account), snapshot = await (await b.send('data', undefined, admin)).json()
@@ -87,7 +89,7 @@ describe('2.6.0 direct registration and existing activation capacity', () => {
   })
   it('races registration against expansion for one last use without overspending', async () => {
     const b = fresh(), account = await b.direct(), operator = await b.login(), activation = await b.invite(operator)
-    const results = await Promise.all([b.send('account-upgrade', { activationCode: activation.code }, account), b.send('account-register', { username: 'Competing', password, activationCode: activation.code })])
+    const results = await Promise.all([b.send('account-upgrade', { activationCode: activation.code }, account), b.send('account-register', { questions, username: 'Competing', password, activationCode: activation.code })])
     expect(results.filter(r => r.ok)).toHaveLength(1)
     expect(results.filter(r => r.status === 409 || r.status === 400)).toHaveLength(1)
     expect((await (await b.send('operator-invites', undefined, operator)).json()).invitations[0].used).toBe(1)

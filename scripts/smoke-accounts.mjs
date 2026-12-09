@@ -54,10 +54,17 @@ async function open() {
 const password = 'isolated-persistence-test-password'
 const origin = `http://127.0.0.1:${port}`
 const post = (api, action, data) => api.post(`${origin}/api/cloud?action=${action}`, { headers: { origin }, data })
-async function loginAccount(page, username) {
+async function loginAccount(page, username, accountPassword = password) {
   await page.getByLabel('用户名', { exact: true }).fill(username)
-  await page.getByLabel('登录密码', { exact: true }).fill(password)
+  await page.getByLabel('登录密码', { exact: true }).fill(accountPassword)
   await page.getByRole('button', { name: '登录账号', exact: true }).click()
+  const gate=page.getByRole('heading',{name:'设置安保问题',exact:true})
+  await expect(gate.or(page.locator('.account-toolbar'))).toBeVisible()
+  if (await gate.isVisible()) {
+    await page.getByLabel('当前登录密码',{exact:true}).fill(accountPassword)
+    for(let i=1;i<=3;i++) await page.getByLabel('答案 '+i,{exact:true}).fill('isolated smoke answer '+i)
+    await page.getByRole('button',{name:'保存安保问题',exact:true}).click(); await expect(gate).toHaveCount(0)
+  }
 }
 async function login(page, username) {
   await loginAccount(page, username)
@@ -376,10 +383,12 @@ try {
   await expect(mapDialog.locator('.sailing-countries')).toHaveCount(0)
   await mapBrowser.close(); mapBrowser = null
   await page.getByRole('button', { name: '退出账号', exact: true }).click()
+  await loginAccount(page, 'test') // Only the password-authenticated owner enrolls the shared account.
+  await page.getByRole('button', { name: '退出账号', exact: true }).click()
   // The original test principal survives real process/browser restarts; experience grants no mode access.
   await page.getByRole('button', { name: '体验', exact: true }).click()
   await expect(page.locator('.account-toolbar > span')).toHaveText('test')
-  await expect(page.locator('.account-experience-notice')).toContainText('管理员模式仍需原管理密码')
+  await expect(page.locator('.account-experience-notice')).toContainText('管理员模式仍需账号登录密码')
   expect((await (await page.request.get(`${origin}/api/cloud?action=status`)).json()).authenticated).toBe(false)
   expect((await post(page.request, 'login', { password: 'isolated-wrong-experience-password' })).status()).toBe(401)
   expect((await post(page.request, 'login', { password })).status()).toBe(200)
@@ -480,6 +489,7 @@ try {
   await page.getByRole('button', { name: '直接注册', exact: true }).click()
   await page.getByLabel('用户名', { exact: true }).fill('LimitedRestart260')
   await page.getByLabel('登录密码', { exact: true }).fill(password)
+  for(let i=1;i<=3;i++) await page.getByLabel('答案 '+i,{exact:true}).fill('isolated smoke answer '+i)
   await page.getByRole('button', { name: '注册并登录', exact: true }).click()
   await page.getByRole('button', { name: '稍后设置', exact: true }).click()
   await expect(page.locator('.account-capacity-notice')).toContainText('5所院校、15个专业')
@@ -508,12 +518,17 @@ try {
   await page.getByRole('button', { name: '兑换并解除容量限制', exact: true }).click()
   await expect(page.locator('.account-capacity-notice')).toHaveCount(0)
   expect(await (await page.request.get(`${origin}/api/cloud?action=data`)).json()).toEqual(limitedSnapshot)
+  const recoveredPassword = 'isolated-restart-recovered-280'
+  const recovery = await post(page.request,'account-recovery-questions',{username:'LimitedRestart260'})
+  expect(recovery.status()).toBe(200)
+  expect((await post(page.request,'account-recovery-reset',{username:'LimitedRestart260',challenge:(await recovery.json()).challenge,index:2,answer:'isolated smoke answer 3',newPassword:recoveredPassword})).status()).toBe(200)
+  expect((await page.request.get(origin+'/api/cloud?action=data')).status()).toBe(401)
   await browser.close(); browser = null; await stop()
-  await start(); page = await open(); await loginAccount(page, 'LimitedRestart260')
+  await start(); page = await open(); await loginAccount(page, 'LimitedRestart260', recoveredPassword)
   await page.getByRole('button', { name: '稍后设置', exact: true }).click()
   expect((await (await page.request.get(`${origin}/api/cloud?action=account-status`)).json()).account.plan).toBe('unlimited')
   await expect(page.locator('.account-capacity-notice')).toHaveCount(0)
-  expect((await post(page.request, 'login', { password })).status()).toBe(200)
+  expect((await post(page.request, 'login', { password: recoveredPassword })).status()).toBe(200)
   expect(await (await page.request.get(`${origin}/api/cloud?action=data`)).json()).toEqual(limitedSnapshot)
   expect((await page.request.put(`${origin}/api/cloud?action=save`, { headers: { origin }, data: { revision: limitedSnapshot.revision, data: overLimit } })).status()).toBe(200)
   // A replay after the real restart is idempotent and does not spend the old activation twice.
@@ -525,7 +540,7 @@ try {
     expect(persistedInvites.invitations).toHaveLength(1)
     expect(persistedInvites.invitations[0].used).toBe(1)
   } finally { await capacityOperator.close() }
-  console.log('PASS: real service/browser restarts preserve direct-account limits, rejection without overwrite, original-code free expansion, unchanged archive/password and exactly one activation use. Existing test experience still needs its original management password.')
+  console.log('PASS: real service/browser restarts preserve direct-account limits, rejection without overwrite, original-code free expansion, unchanged archive and exactly one activation use. The security-question reset and unified password survive a real service/browser restart; shared test experience still requires its account password for management.')
   console.log('PASS: isolated service/browser restarts preserve credentials, sensitive settings, material configuration, progress, frozen waiting, feedback/account deletion and announcement publication/deletion. Persistent browser receipts survive restart and a renewed reminder reopens them. No production API or daily profile used.')
 } finally {
   await mapBrowser?.close(); await receiptBrowser?.close(); await browser?.close(); await stop(); await rm(directory, { recursive: true, force: true })

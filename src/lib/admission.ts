@@ -22,18 +22,18 @@ export function parseAdmissionEvents(value: unknown, customization?: Customizati
   if (!Array.isArray(value) || value.length > ADMISSION_EVENT_LIMIT) throw new Error(message)
   const kinds = new Set(admissionEventOptions(customization).map(option => option.value)), seen = new Set<string>()
   return value.map(row => {
-    if (!row || typeof row !== 'object' || Array.isArray(row) || Object.keys(row).some(key => !['id', 'kind', 'date', 'time'].includes(key)) ||
+    if (!row || typeof row !== 'object' || Array.isArray(row) || Object.keys(row).some(key => !['id', 'kind', 'date', 'time', 'completed'].includes(key)) || row.completed !== undefined && typeof row.completed !== 'boolean' ||
         typeof row.id !== 'string' || !/^[A-Za-z0-9_-]{1,100}$/.test(row.id) || seen.has(row.id) || typeof row.kind !== 'string' || !kinds.has(row.kind) ||
         typeof row.date !== 'string' || row.date !== '' && !isDate(row.date) ||
         row.time !== undefined && (row.kind !== '面试' || !row.date || typeof row.time !== 'string' || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(row.time))) throw new Error(message)
     seen.add(row.id)
-    return { id: row.id, kind: row.kind, date: row.date, ...(row.time !== undefined ? { time: row.time } : {}) }
+    return { id: row.id, kind: row.kind, date: row.date, ...(row.completed === true ? { completed: true } : {}), ...(row.time !== undefined ? { time: row.time } : {}) }
   })
 }
 
-export function activeInterviews(program: Program): AdmissionEvent[] {
+export function pendingFollowUps(program: Program): AdmissionEvent[] {
   const admission = program.stages.admission
-  return admission.status === 'Offer' || admission.status === '拒信' || program.stages.decision.status === '已放弃' ? [] : (admission.admissionEvents ?? []).filter(event => event.kind === '面试')
+  return admission.status === 'Offer' || admission.status === '拒信' || program.stages.decision.status === '已放弃' ? [] : (admission.admissionEvents ?? []).filter(event => !event.completed)
 }
 export function compareInterview(a: AdmissionEvent, b: AdmissionEvent) {
   return Number(!a.date) - Number(!b.date) || a.date.localeCompare(b.date) || (a.time ?? '24:00').localeCompare(b.time ?? '24:00')

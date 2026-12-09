@@ -9,7 +9,7 @@ import { parsePreparation } from './preparation'
 import { parseSchoolInfo, publicUniversityId } from './schools'
 import { parseRankingQueues } from './rankingQueues'
 import { parseFinalDecision, parseFinalIdentity, reconcileFinalDecision } from './finalDecision'
-import { activeInterviews, isPrimaryAdmission, parseAdmissionEvents, upgradeAdmission } from './admission'
+import { pendingFollowUps, isPrimaryAdmission, parseAdmissionEvents, upgradeAdmission } from './admission'
 export { isDate, localDate } from './dates'
 
 export const STORAGE_KEY = 'flamescion.applications.v1'
@@ -104,12 +104,12 @@ export function filterPrograms(programs: readonly Program[], filter: StatusFilte
 
 export function tasksFor(programs: readonly Program[], customization?: Customization): Task[] {
   return programs.flatMap(program => {
-    const interviews = activeInterviews(program).filter(event => event.date)
+    const events = pendingFollowUps(program).filter(event => event.date)
     const tasks: Task[] = STAGE_KEYS.flatMap(stage => {
       const task = program.stages[stage]
-      return task.date && !isComplete(stage, task.status, customization) && !(stage === 'admission' && interviews.some(event => event.date === task.date)) ? [{ programId: program.id, stage, date: task.date }] : []
+      return task.date && !isComplete(stage, task.status, customization) && !(stage === 'admission' && task.admissionEvents?.some(event => event.date === task.date)) ? [{ programId: program.id, stage, date: task.date }] : []
     })
-    return [...tasks, ...interviews.map(interview => ({ programId: program.id, stage: 'admission' as const, date: interview.date, interview }))]
+    return [...tasks, ...events.map(followUp => ({ programId: program.id, stage: 'admission' as const, date: followUp.date, followUp }))]
   })
 }
 

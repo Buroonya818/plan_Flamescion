@@ -14,6 +14,8 @@ import { validLocale } from '../src/lib/languages'
 import { readCptFeed } from './cptCache'
 import { CAPACITY_ERROR, exceedsAccountCapacity } from '../src/lib/accountCapacity'
 import type { AccountPlan } from '../src/lib/accountCapacity'
+import { LEGACY_COLLISION, NEEDS_QUESTIONS, VIEWER_COLLISION } from '../src/lib/securityQuestions'
+import { answerFrom, challenge, parseRecovery, protectQuestions, validChallenge, type AccountSecret } from './recovery'
 
 export const ACCOUNTS_KEY = 'accounts-control-v1'
 export const ACCOUNT_COOKIE = 'flamescion_account'
@@ -27,9 +29,9 @@ const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v ===
 const hex = (v: unknown, size: number): v is string => typeof v === 'string' && new RegExp(`^[a-f0-9]{${size}}$`).test(v)
 const uuid = (v: unknown): v is string => typeof v === 'string' && /^[a-f0-9-]{36}$/.test(v)
 interface Consent { nonce: string; hash: string; expires: number; attempts: number; redeemedBy?: string }
-interface User { id: string; username: string; normalized: string; credential: Credential; epoch: string; archiveKey: string; deleted: boolean; consent?: Consent; newRegistration?: boolean; cleanupPending?: boolean; operatorNote?: string; plan?: AccountPlan }
+interface User extends AccountSecret { viewerCredential?: Credential; id: string; username: string; normalized: string; archiveKey: string; deleted: boolean; consent?: Consent; newRegistration?: boolean; cleanupPending?: boolean; operatorNote?: string; plan?: AccountPlan }
 interface Invitation { id: string; hash: string; expires: number; maxUses: number; used: number; revoked: boolean }
-interface Control { version: 1; operator: { credential: Credential; epoch: string }; users: User[]; invitations: Invitation[] }
+interface Control { version: 1; operator: AccountSecret; users: User[]; invitations: Invitation[] }
 interface AccountSession { role: 'user' | 'operator'; accountId?: string; epoch: string; expires: number; experience?: boolean }
 interface Actor { session: AccountSession; tokenHash: string; user?: User }
 export interface AccountOptions extends Options { enabled?: boolean; accountSetupToken?: string; allowEmptySetup?: boolean }
@@ -63,7 +65,7 @@ function parseControl(raw: unknown): Control {
     if (value.newRegistration !== undefined && typeof value.newRegistration !== 'boolean' || value.cleanupPending !== undefined && typeof value.cleanupPending !== 'boolean') throw new Error('user flags')
     if (value.operatorNote !== undefined && (typeof value.operatorNote !== 'string' || value.operatorNote.length > 200)) throw new Error('operator note')
     if (value.plan !== undefined && value.plan !== 'limited' && value.plan !== 'unlimited') throw new Error('account plan')
-    return { id: value.id, ...name, epoch: value.epoch, archiveKey: String(value.archiveKey), deleted: value.deleted, credential: credentialFrom(value.credential), ...(consent ? { consent } : {}), ...(value.newRegistration === true ? { newRegistration: true } : {}), ...(value.cleanupPending === true ? { cleanupPending: true } : {}), ...(value.operatorNote !== undefined ? { operatorNote: value.operatorNote as string } : {}), ...(value.plan !== undefined ? { plan: value.plan as AccountPlan } : {}) }
+    return { id: value.id, ...name, epoch: value.epoch, archiveKey: String(value.archiveKey), deleted: value.deleted, credential: credentialFrom(value.credential), recovery: parseRecovery(value.recovery), ...(value.viewerCredential === undefined ? {} : { viewerCredential: credentialFrom(value.viewerCredential) }), ...(consent ? { consent } : {}), ...(value.newRegistration === true ? { newRegistration: true } : {}), ...(value.cleanupPending === true ? { cleanupPending: true } : {}), ...(value.operatorNote !== undefined ? { operatorNote: value.operatorNote as string } : {}), ...(value.plan !== undefined ? { plan: value.plan as AccountPlan } : {}) }
   })
   const invitationIds = new Set<string>()
   const invitations = raw.invitations.map(v => {
@@ -71,7 +73,7 @@ function parseControl(raw: unknown): Control {
     invitationIds.add(v.id)
     return { id: v.id, hash: v.hash, expires: v.expires, maxUses: Number(v.maxUses), used: Number(v.used), revoked: v.revoked }
   })
-  return { version: 1, operator: { credential: credentialFrom(raw.operator.credential), epoch: raw.operator.epoch }, users, invitations }
+  return { version: 1, operator: { credential: credentialFrom(raw.operator.credential), epoch: raw.operator.epoch, recovery: parseRecovery(raw.operator.recovery) }, users, invitations }
 }
 function parseArchive(value: unknown): Document {
   if (!object(value) || value.version !== 1 || typeof value.authEpoch !== 'string' || value.authEpoch.length < 16 || value.detailPasswordRequired !== undefined && typeof value.detailPasswordRequired !== 'boolean') throw new Error('archive')
@@ -95,12 +97,12 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
     if (!entry) return null
     try { return { doc: parseControl(entry.data), entry } } catch { throw new HttpError(503, '账号存储校验失败，已停止操作；请保留数据库，不要重新初始化。') }
   }
-  async function rateLimit(key: string) {
+  async function rateLimit(key: string, limit = 20) {
     for (let attempt = 0; attempt < 5; attempt++) {
       const path = `account-limits/${hash(key)}`, entry = await repo.read(path), value = entry?.data
       const active = object(value) && typeof value.start === 'number' && now() - value.start < 15 * 60 * 1000 && typeof value.count === 'number'
       const count = active ? Number(value.count) : 0
-      if (count >= 20) throw new HttpError(429, '尝试过于频繁，请15分钟后重试。')
+      if (count >= limit) throw new HttpError(429, '尝试过于频繁，请15分钟后重试。')
       if ((await repo.write(path, { start: active ? value.start : now(), count: count + 1 }, entry?.etag ?? null)).modified) return
     }
     throw new HttpError(429, '请求过于密集，请稍后重试。')
@@ -125,6 +127,24 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
     const result = await repo.write(ACCOUNTS_KEY, doc, expected)
     if (!result.modified || !result.etag) throw new HttpError(409, '账号状态已变化，请重新读取后重试；未覆盖其他操作。')
     return result.etag
+  }
+  // Account password, answer verifiers and any replacement viewer verifier share one CAS.
+  // The legacy viewer verifier remains effective until the owner explicitly changes it.
+  async function legacyArchive(user: User) {
+    const entry = await repo.read(user.archiveKey)
+    if (!entry) throw new HttpError(503, '用户档案不可用。')
+    return parseArchive(entry.data)
+  }
+  async function distinctFromViewer(user: User | undefined, password: string) {
+    if (!user) return
+    const viewer = user.viewerCredential ?? (await legacyArchive(user)).viewerCredential
+    if (viewer && await matches(password, viewer)) throw new HttpError(400, VIEWER_COLLISION)
+  }
+  async function rotate(current: { doc: Control; entry: Entry }, principal: User | 'operator', patch: Partial<Pick<AccountSecret, 'credential' | 'recovery'>>) {
+    const epoch = randomUUID(), update = { ...patch, epoch }
+    await storeControl(principal === 'operator' ? { ...current.doc, operator: { ...current.doc.operator, ...update } }
+      : { ...current.doc, users: current.doc.users.map(u => u.id === principal.id ? { ...u, ...update, consent: undefined } : u) }, current.entry.etag)
+    return epoch
   }
   function requireOperator(value: Actor | null): Actor {
     if (value?.session.role !== 'operator') throw new HttpError(403, '此操作需要平台管理账号。')
@@ -174,7 +194,7 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
       const shareActions: Record<string, string> = { 'share-status': 'status', 'share-login': 'detail-login', 'share-logout': 'detail-logout', 'share-data': 'data', 'share-offers': 'offers' }
       const methods: Record<string, string> = { 'share-status': 'GET', 'share-login': 'POST', 'share-logout': 'POST', 'share-data': 'GET', 'share-offers': 'GET', 'account-status': 'GET', 'account-setup': 'POST', 'account-login': 'POST', 'account-register': 'POST', 'account-logout': 'POST', 'account-password': 'POST', 'account-delete-intent': 'POST', 'account-delete': 'POST', 'user-feedback': 'POST', 'operator-feedback': 'GET', 'operator-feedback-resolve': 'POST', 'operator-feedback-delete': 'POST', 'user-code': 'POST', 'operator-users': 'GET', 'operator-invites': 'GET', 'operator-invite': 'POST', 'operator-revoke': 'POST', 'operator-delete': 'POST', 'operator-data': 'GET', 'operator-authorize': 'POST', 'operator-save': 'PUT' }
       Object.assign(methods, { 'operator-announcements': 'GET', 'operator-announcement-send': 'POST', 'operator-announcement-remind': 'POST', 'operator-announcement-delete': 'POST' })
-      Object.assign(methods, { 'operator-user-note': 'POST', 'account-experience': 'POST', 'account-register-direct': 'POST', 'account-upgrade': 'POST' })
+      Object.assign(methods, { 'operator-user-note': 'POST', 'account-experience': 'POST', 'account-register-direct': 'POST', 'account-upgrade': 'POST', 'account-security-setup': 'POST', 'account-recovery-questions': 'POST', 'account-recovery-reset': 'POST' })
       Object.assign(methods, { 'user-news-submit': 'POST', 'operator-news': 'GET', 'operator-news-save': 'POST', 'operator-news-delete': 'POST' })
       const method = methods[action]
       if (method && request.method !== method) throw new HttpError(405, '请求方法不受支持。')
@@ -183,16 +203,18 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         if (request.headers.get('origin') !== origin) throw new HttpError(403, '请求来源无效。')
       }
       const current = await control(), auth = current ? await actor(request, current.doc) : null
+      const secret = auth?.user ?? (auth?.session.role === 'operator' ? current?.doc.operator : undefined)
+      const needsRecovery = !!auth && !auth.session.experience && !secret?.recovery
       if (action === 'account-status') {
         let needsSetup = false
         // v1.2 registrations predate newRegistration. Migrated reserved accounts are not new-user targets.
-        if (auth?.user && (auth.user.newRegistration || !['kiana', 'test'].includes(auth.user.normalized))) {
+        if (!needsRecovery && auth?.user && (auth.user.newRegistration || !['kiana', 'test'].includes(auth.user.normalized))) {
           const raw = await repo.read(auth.user.archiveKey)
           if (!raw) throw new HttpError(503, '用户档案不可用。')
           const archive = parseArchive(raw.data)
-          needsSetup = !archive.viewerCredential && archive.detailPasswordRequired
+          needsSetup = !auth.user.viewerCredential && !archive.viewerCredential && archive.detailPasswordRequired
         }
-        return response({ enabled: true, initialized: !!current, setupAvailable: (options.accountSetupToken?.length ?? 0) >= 32, account: auth?.user ? { ...profile(auth.user), role: 'user', needsSetup, plan: auth.user.plan ?? 'unlimited', experience: auth.session.experience === true } : auth?.session.role === 'operator' ? { username: 'admin', role: 'operator' } : null })
+        return response({ enabled: true, initialized: !!current, setupAvailable: (options.accountSetupToken?.length ?? 0) >= 32, account: auth?.user ? { ...profile(auth.user), role: 'user', needsSetup, needsRecovery, plan: auth.user.plan ?? 'unlimited', experience: auth.session.experience === true } : auth?.session.role === 'operator' ? { username: 'admin', role: 'operator', needsRecovery } : null })
       }
       if (action === 'account-setup') {
         if (current) throw new HttpError(409, '账号系统已初始化，禁止重复覆盖。')
@@ -238,7 +260,7 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         const sharedUrl = new URL(request.url); sharedUrl.search = new URLSearchParams({ action: mapped, ...(url.searchParams.get('conceal') === 'true' ? { conceal: 'true' } : {}) }).toString()
         const init: RequestInit & { duplex: 'half' } = { method: request.method, headers, body: request.method === 'GET' ? undefined : request.body, duplex: 'half' }
         const scoped = accountRepository(repo, { ...user, id: `${user.id}/sharing` })
-        const result = await createHandler(scoped, { ...options, setupToken: undefined })(new Request(sharedUrl, init), context)
+        const result = await createHandler(scoped, { ...options, setupToken: undefined, modeAuth: { admin: user.credential, viewer: user.viewerCredential } })(new Request(sharedUrl, init), context)
         if (action === 'share-data' && result.status === 401) return response({ error: '查看会话已失效，请返回模式选择并输入查看密码。' }, 401)
         if (action === 'share-login' && result.status === 403) return response({ error: '尚未设置查看密码，请联系档案所有者。' }, 403)
         if (action === 'share-status' && result.ok) {
@@ -248,6 +270,28 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         const outgoing = new Headers(result.headers); outgoing.delete('set-cookie')
         for (const cookie of result.headers.getSetCookie()) outgoing.append('set-cookie', cookie.replace(`${VIEWER_COOKIE_NAME}=`, `${SHARE_COOKIE}=`))
         return new Response(result.body, { status: result.status, headers: outgoing })
+      }
+      if (action === 'account-recovery-questions' || action === 'account-recovery-reset') {
+        if (auth?.session.experience) throw new HttpError(403, '请退出体验账号后再找回本人的密码。')
+        const lookup = action === 'account-recovery-questions'
+        await rateLimit(action + ':' + context.ip)
+        const body = await readBody(request), { normalized } = usernameFrom(body.username)
+        const user = current.doc.users.find(u => !u.deleted && u.normalized === normalized)
+        const principal = normalized === 'admin' ? 'operator' : user
+        const target = principal === 'operator' ? current.doc.operator : principal
+        const signer = target ?? current.doc.operator
+        if (lookup) return response(challenge(signer, normalized, now(), target?.recovery))
+        await rateLimit('reset-target:' + (target ? normalized : 'unknown:' + hash(normalized).slice(0,2)), 5)
+        const index = body.index, valid = validChallenge(body.challenge, signer, normalized, now())
+        const row = valid && typeof index === 'number' && Number.isInteger(index) && index >= 0 && index < 3 ? target?.recovery?.[index] : undefined
+        const correct = await matches(answerFrom(body.answer), row?.verifier ?? signer.credential)
+        if (!principal || !row || !correct) throw new HttpError(401, '无法验证安保答案，请检查账号和答案，或重新获取问题。')
+        const next = passwordFrom(body.newPassword)
+        await distinctFromViewer(user,next)
+        const credential = await makeCredential(next)
+        if (!validChallenge(body.challenge, signer, normalized, now())) throw new HttpError(401, '验证已过期，请重新获取问题。')
+        await rotate(current,principal,{ credential })
+        return response({ ok: true }) // No automatic login or mode grant after recovery.
       }
       if (action === 'account-login') {
         await rateLimit(`login:${context.ip}`)
@@ -282,11 +326,12 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         if (['admin', 'kiana', 'test'].includes(name.normalized) || current.doc.users.some(u => u.normalized === name.normalized) || current.doc.users.length >= 1000) throw new HttpError(400, '用户名不可用或激活码无效。')
         const invitation = !direct && typeof body.activationCode === 'string' && body.activationCode.length <= 256 ? current.doc.invitations.find(i => same(i.hash, hash(String(body.activationCode).trim()))) : undefined
         if (!direct && (!invitation || invitation.revoked || invitation.expires <= now() || invitation.used >= invitation.maxUses)) throw new HttpError(400, '用户名不可用或激活码无效。')
-        const credential = await makeCredential(passwordFrom(body.password)), id = randomUUID()
+        const password = passwordFrom(body.password), recovery = await protectQuestions(body.questions)
+        const credential = await makeCredential(password), id = randomUUID()
         const data = extended(createInitialData()); data.programs = []
         const archive: Document = { version: 1, data, credential, authEpoch: randomUUID(), viewerCredential: null, viewerEpoch: null, detailPasswordRequired: true }
         if (!(await repo.write(archiveKey(id), archive, null)).modified) throw new HttpError(409, '账号创建冲突，请重试。')
-        const user: User = { id, ...name, credential, epoch: randomUUID(), archiveKey: archiveKey(id), deleted: false, newRegistration: true, plan: direct ? 'limited' : 'unlimited' }
+        const user: User = { id, ...name, credential, recovery, epoch: randomUUID(), archiveKey: archiveKey(id), deleted: false, newRegistration: true, plan: direct ? 'limited' : 'unlimited' }
         const doc: Control = { ...current.doc, users: [...current.doc.users, user], invitations: current.doc.invitations.map(i => i.id === invitation?.id ? { ...i, used: i.used + 1 } : i) }
         // A rejected/lost storage response does not prove that the CAS failed to commit.
         // Keep the archive: unreferenced drafts are private, whereas deleting here could destroy a committed account.
@@ -312,7 +357,36 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         return createHandler(accountRepository(repo, user), options)(request, context)
       }
       if (!auth) throw new HttpError(401, '账号会话已失效，请重新登录。')
-      if (auth.session.experience && ['account-password', 'account-delete-intent', 'account-delete', 'user-code', 'account-upgrade', 'user-feedback', 'user-news-submit'].includes(action)) throw new HttpError(403, '体验会话仅供浏览；请登录自己的账号使用此功能。管理员模式仍需管理密码。')
+      const requireLiveSession = async () => {
+        const latest = await control(), still = latest && await actor(request,latest.doc)
+        if (!still || still.tokenHash !== auth.tokenHash || still.session.epoch !== auth.session.epoch) throw new HttpError(401, '账号会话已失效，请重新登录。')
+      }
+      if (action === 'account-security-setup') {
+        if (auth.session.experience || !secret) throw new HttpError(403, '请使用本人的登录密码设置安保问题。')
+        if (secret.recovery) throw new HttpError(409, '安保问题已设置，请勿重复提交。')
+        await rateLimit('security-setup:' + auth.session.epoch)
+        const body = await readBody(request), password = passwordFrom(body.password)
+        if (!await matches(password,secret.credential)) throw new HttpError(401, '用户名或登录密码不正确。')
+        let next = password
+        if (auth.user) {
+          const archive = await legacyArchive(auth.user), viewer = auth.user.viewerCredential ?? archive.viewerCredential
+          // Some old accounts reused a shared viewer password for sign-in. Knowledge of that
+          // shared password alone must not grant ownership during the migration.
+          if (viewer && await matches(password,viewer)) {
+            if (!body.newPassword || !body.legacyAdminPassword || !await matches(passwordFrom(body.legacyAdminPassword),archive.credential)) throw new HttpError(400, LEGACY_COLLISION)
+            next = passwordFrom(body.newPassword)
+            if (await matches(next,viewer)) throw new HttpError(400, VIEWER_COLLISION)
+          }
+        }
+        const recovery = await protectQuestions(body.questions)
+        const patch = { recovery, ...(next !== password ? { credential: await makeCredential(next) } : {}) }
+        await requireLiveSession()
+        const epoch = await rotate(current,auth.session.role === 'operator' ? 'operator' : auth.user!,patch)
+        return response({ ok: true }, 200, [await session(auth.session.role,epoch,auth.user?.id), ...clearModes()])
+      }
+      if (needsRecovery) throw new HttpError(403, NEEDS_QUESTIONS)
+      if (auth.session.experience && !auth.user?.recovery && !['status','data','offers','detail-login','detail-logout','logout'].includes(action)) throw new HttpError(403, '请由体验账号所有者先登录并设置安保问题。')
+      if (auth.session.experience && ['password', 'detail-password', 'detail-access', 'account-password', 'account-delete-intent', 'account-delete', 'user-code', 'account-upgrade', 'user-feedback', 'user-news-submit'].includes(action)) throw new HttpError(403, '体验会话仅供浏览；请登录自己的账号使用此功能。管理员模式仍需管理密码。')
       if (action === 'account-upgrade') {
         if (!auth.user) throw new HttpError(403, '仅普通账号可以兑换扩容。')
         await rateLimit(`upgrade:${auth.user.id}:${context.ip}`)
@@ -366,7 +440,7 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         if (!(await repo.write(path, { ...proof, used: true }, entry.etag)).modified) throw new HttpError(409, '注销确认已使用，请重新验证。')
         const latest = await control(), still = latest ? await actor(request, latest.doc) : null
         if (!latest || !still?.user || still.user.id !== auth.user.id) throw new HttpError(401, '账号会话已失效，请重新登录。')
-        await storeControl({ ...latest.doc, users: latest.doc.users.map(u => u.id === auth.user!.id ? { ...u, deleted: true, cleanupPending: true, epoch: randomUUID(), consent: undefined } : u) }, latest.entry.etag)
+        await storeControl({ ...latest.doc, users: latest.doc.users.map(u => u.id === auth.user!.id ? { ...u, deleted: true, cleanupPending: true, recovery: undefined, viewerCredential: undefined, epoch: randomUUID(), consent: undefined } : u) }, latest.entry.etag)
         const cleaned = await purge(auth.user)
         return response({ ok: true, cleanupPending: !cleaned }, 200, [accountCookie('', 0), ...clearModes()])
       }
@@ -415,9 +489,12 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         const body = await readBody(request)
         await rateLimit(`password:${auth.user.id}:${context.ip}`)
         if (!await matches(passwordFrom(body.oldPassword), auth.user.credential)) throw new HttpError(401, '原登录密码不正确。')
-        const updated: User = { ...auth.user, credential: await makeCredential(passwordFrom(body.newPassword)), epoch: randomUUID(), consent: undefined }
-        await storeControl({ ...current.doc, users: current.doc.users.map(u => u.id === updated.id ? updated : u) }, current.entry.etag)
-        return response({ ok: true }, 200, [await session('user', updated.epoch, updated.id), ...clearModes()])
+        const next = passwordFrom(body.newPassword)
+        await distinctFromViewer(auth.user,next)
+        const credential = await makeCredential(next)
+        await requireLiveSession()
+        const epoch = await rotate(current,auth.user,{ credential })
+        return response({ ok: true }, 200, [await session('user', epoch, auth.user.id), ...clearModes()])
       }
       if (action === 'user-code') {
         if (!auth.user) throw new HttpError(403, '只有用户本人可生成动态验证码。')
@@ -464,7 +541,7 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
         if (!user) throw new HttpError(404, '用户不存在或已删除。')
         if (action === 'operator-delete') {
           if (body.username !== user.username || body.revision !== current.entry.etag) throw new HttpError(409, '删除确认或账号版本不匹配，请重新读取。')
-          if (!user.deleted) await storeControl({ ...current.doc, users: current.doc.users.map(u => u.id === user.id ? { ...u, deleted: true, cleanupPending: true, epoch: randomUUID(), consent: undefined } : u) }, current.entry.etag)
+          if (!user.deleted) await storeControl({ ...current.doc, users: current.doc.users.map(u => u.id === user.id ? { ...u, deleted: true, cleanupPending: true, recovery: undefined, viewerCredential: undefined, epoch: randomUUID(), consent: undefined } : u) }, current.entry.etag)
           if (!await purge(user)) throw new HttpError(503, '账号已禁用，档案清理未完成；请重试清理。')
           return response({ ok: true })
         }
@@ -500,7 +577,11 @@ export function createAccountHandler(repo: Repository, options: AccountOptions =
       }
       if (!auth.user) throw new HttpError(403, '平台管理账号不能直接进入用户管理模式。')
       // Never trust a caller-supplied accountId. Mode credentials and tokens live in this account namespace.
-      return createHandler(accountRepository(repo, auth.user), { ...options, validateSave: async data => {
+      return createHandler(accountRepository(repo, auth.user), { ...options, modeAuth: {
+        admin: auth.user.credential, viewer: auth.user.viewerCredential, requireLiveSession,
+        viewerOnly: auth.session.experience && !auth.user.recovery,
+        setViewer: async verifier => { await requireLiveSession(); await storeControl({ ...current.doc, users: current.doc.users.map(u => u.id === auth.user!.id ? { ...u, viewerCredential: verifier } : u) },current.entry.etag) },
+      }, validateSave: async data => {
         const latest = await control(), still = latest ? await actor(request, latest.doc) : null
         if (!still?.user || still.user.id !== auth.user!.id) throw new HttpError(401, '账号会话已失效，请重新登录。')
         if (exceedsAccountCapacity(data, still.user.plan)) throw new HttpError(403, CAPACITY_ERROR)

@@ -30,7 +30,9 @@ if (matchDist) {
   const studio = (await readdir('dist/assets')).filter(name => /^RankingStudio-[\w-]+\.(?:js|css)$/.test(name))
   assert.equal(studio.filter(name => name.endsWith('.js')).length, 1, 'Expected one ranking studio bundle')
   assert.equal(studio.filter(name => name.endsWith('.css')).length, 1, 'Expected ranking studio styles')
-  await Promise.all([...assets, `/assets/${knowledge[0]}`, ...studio.map(name => `/assets/${name}`)].map(async path => {
+  const manuals = (await readdir('dist/assets')).filter(name => /^InformationDialogs-[\w-]+\.js$/.test(name))
+  assert.equal(manuals.length, 1, 'Expected the shared public/administrator manual bundle')
+  await Promise.all([...assets, `/assets/${knowledge[0]}`, ...[...studio, ...manuals].map(name => `/assets/${name}`)].map(async path => {
     const response = await get(path)
     assert.equal(sha(Buffer.from(await response.arrayBuffer())), sha(await readFile(`dist${path}`)), path)
   }))
@@ -38,6 +40,10 @@ if (matchDist) {
 const account = await (await get('/api/cloud?action=account-status')).json()
 assert.equal(account.enabled, true); assert.equal(account.initialized, true); assert.equal(account.account, null)
 await Promise.all(['data', 'operator-news', 'operator-feedback'].map(action => get(`/api/cloud?action=${action}`, 401)))
+// GET is rejected before any challenge, session or rate-limit entry can be created.
+for (const action of ['account-security-setup', 'account-recovery-questions', 'account-recovery-reset']) {
+  assert.equal((await get(`/api/cloud?action=${action}`, 405)).headers.get('set-cookie'), null)
+}
 
 const languages = ['zh-CN', 'zh-TW', 'en', 'ja', 'de']
 const chinese = language => language === 'zh-CN' || language === 'zh-TW'
@@ -79,8 +85,8 @@ try {
   const primary = page.getByRole('button', { name: 'Sign in to account', exact: true })
   const actions = page.locator('.registration-actions')
   await expect(actions.getByRole('button')).toHaveCount(3)
-  const [button, group] = await Promise.all([primary.boundingBox(), actions.boundingBox()])
-  assert(button && group && Math.abs(button.width - group.width) < 1 && Math.abs(button.x - group.x) < 1)
+  const [button, first, second, third, recovery] = await Promise.all([primary, ...await actions.getByRole('button').all(), page.getByRole('button',{name:'Recover password',exact:true})].map(b => b.boundingBox()))
+  assert(button && first && second && third && recovery && Math.abs(button.x-first.x)<1 && Math.abs(button.x+button.width-second.x-second.width)<1 && Math.abs(recovery.x-third.x)<1 && Math.abs(recovery.width-third.width)<1)
   const notice = page.getByRole('dialog', { name: 'Site announcements', exact: true })
   if (await notice.count()) await notice.getByRole('button', { name: 'Got it', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Release notes', exact: true })).toContainText(`v${version}`)
@@ -93,6 +99,9 @@ try {
   await expect(manual.locator('#manual-overview')).toContainText('The mind map keeps its own branches')
   for (const text of ['Turn on Edit mode', 'Choose Full-screen board', 'Shift-click two or more frames', 'A dashed line marks the association']) await expect(manual.locator('#manual-overview')).toContainText(text)
   for (const text of ['Ctrl+wheel zooms only the canvas', 'Offer received, not attending', 'Select any of the six overview cards', 'Results received counts offers plus rejections']) await expect(manual.locator('#manual-overview')).toContainText(text)
+  await expect(manual.locator('#manual-registration')).toContainText('Select Recover password beside Sign in to account')
+  await expect(manual.locator('#manual-registration')).toContainText('Answer any one of the three')
+  for (const text of ['Drag different stretches to shape a smooth curve', 'New waiting records default to Application fee', 'Save a follow-up as Completed']) await expect(manual.locator('#manual-overview')).toContainText(text)
   await expect(manual.locator('#manual-overview')).toContainText('Scheduled interviews')
   await expect(manual.locator('#manual-overview')).toContainText('The waiting cards show days')
   await expect(manual.locator('#manual-money')).toContainText('Recommendation options and currency settings')

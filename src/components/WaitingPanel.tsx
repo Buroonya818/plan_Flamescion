@@ -88,7 +88,7 @@ function WaitingRecords({ data, onSave, onRefresh, readOnly = false, disabled: s
     previousRects.current.clear()
   }, [layoutKey])
   useEffect(() => () => { for (const animation of animations.current.values()) animation.cancel() }, [])
-  function choose(program?: Program) { setId(program?.id ?? ''); setSource(program?.waiting?.source ?? ''); setError('') }
+  function choose(program?: Program) { setId(program?.id ?? ''); setSource(program?.waiting?.source ?? 'fee'); setError('') }
   async function save() {
     if (!target || readOnly || disabled) return
     setSaving(true); setError('')

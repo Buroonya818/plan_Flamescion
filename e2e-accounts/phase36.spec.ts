@@ -1,3 +1,4 @@
+import { fillAnswers } from './recovery-helpers'
 import { expect, test } from '@playwright/test'
 import type { APIRequestContext, Page } from '@playwright/test'
 import { createInitialData } from '../src/lib/domain'
@@ -9,6 +10,12 @@ const post = (api: APIRequestContext, action: string, data: unknown) => api.post
 test.beforeEach(async ({ context, page }, info) => {
   await context.setExtraHTTPHeaders({ 'x-flamescion-test-id': info.testId })
   expect((await post(page.request, 'account-setup', { setupToken: owner, sourceAdminPassword: password, kianaPassword: password, testPassword: password, operatorPassword: password, copyConfirmed: true })).status()).toBe(201)
+  // These existing regressions use the shared account and activation issuer after enrollment.
+  for (const username of ['test','admin']) {
+    expect((await post(page.request,'account-login',{username,password})).status()).toBe(200)
+    expect((await post(page.request,'account-security-setup',{password,questions:[1,2,3].map(n=>({question:'Demo '+n,answer:'Fixture '+n}))})).status()).toBe(200)
+  }
+  expect((await post(page.request,'account-logout',{})).status()).toBe(200)
   await context.addInitScript(() => localStorage.setItem('flamescion.storage-channel.v1', 'cloud'))
   await page.goto('/')
   if (await page.getByRole('button', { name: '使用云端共享存档', exact: true }).count()) await page.getByRole('button', { name: '使用云端共享存档', exact: true }).click()
@@ -19,6 +26,7 @@ async function direct(page: Page) {
   await expect(page.getByLabel('激活码', { exact: true })).toHaveCount(0)
   await page.getByLabel('用户名', { exact: true }).fill('LimitedBrowser')
   await page.getByLabel('登录密码', { exact: true }).fill(password)
+  await fillAnswers(page)
   await page.getByRole('button', { name: '注册并登录', exact: true }).click()
   await page.getByRole('button', { name: '稍后设置', exact: true }).click()
 }
@@ -30,7 +38,7 @@ test('experience is passwordless only for the fixed test account, explains priva
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.getByRole('button', { name: '体验', exact: true }).click()
   await expect(page.locator('.account-toolbar > span')).toHaveText('test')
-  await expect(page.locator('.account-experience-notice')).toContainText('管理员模式仍需原管理密码')
+  await expect(page.locator('.account-experience-notice')).toContainText('管理员模式仍需账号登录密码')
   await expect(page.getByRole('button', { name: '注销账号', exact: true })).toHaveCount(0)
   await expect(page.getByRole('button', { name: '修改登录密码', exact: true })).toHaveCount(0)
   expect((await (await page.request.get('/api/cloud?action=status')).json()).authenticated).toBe(false)
@@ -105,7 +113,10 @@ test('all five languages keep sign-in aligned with the entry buttons at 320px', 
     const primary = (await page.locator('.account-primary-action').boundingBox())!
     const actions = (await page.locator('.registration-actions').boundingBox())!
     const children = await Promise.all((await page.locator('.registration-actions > .button').all()).map(button => button.boundingBox()))
-    expect(Math.abs(actions.width - primary.width)).toBeLessThan(1)
+    const recovery = (await page.locator('.login-primary-row > button').nth(1).boundingBox())!
+    expect(Math.abs(primary.x + primary.width - children[1]!.x - children[1]!.width)).toBeLessThan(1)
+    expect(Math.abs(recovery.x - children[2]!.x)).toBeLessThan(1)
+    expect(Math.abs(recovery.width - children[2]!.width)).toBeLessThan(1)
     expect(Math.abs(actions.x - primary.x)).toBeLessThan(1)
     expect(children.every(box => box && Math.abs(box.width - children[0]!.width) < 1)).toBe(true)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)

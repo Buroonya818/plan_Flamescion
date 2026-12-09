@@ -57,7 +57,7 @@ export function Overview({ tasks, onOpen, ...board }: OverviewProps) {
       {open === 'recommendations' && <RecommendationBoardBody {...board} />}
       {open === 'offers' && <OutcomeCards data={data} rows={progress.offers} offers />}
       {open === 'results' && <OutcomeCards data={data} rows={progress.waiting} offers={false} />}
-      {open === 'tasks' && (tasks.length ? <TaskList tasks={[...tasks].sort((a,b) => a.date.localeCompare(b.date) || (a.interview?.time ?? '').localeCompare(b.interview?.time ?? ''))} programs={programs} schools={data.schools} onOpen={(id,stage) => { setOpen(null); onOpen(id,stage) }} /> : <Empty text="当前暂无待办任务" />)}
+      {open === 'tasks' && (tasks.length ? <TaskList tasks={[...tasks].sort((a,b) => a.date.localeCompare(b.date) || (a.followUp?.time ?? '').localeCompare(b.followUp?.time ?? ''))} programs={programs} schools={data.schools} onOpen={(id,stage) => { setOpen(null); onOpen(id,stage) }} /> : <Empty text="当前暂无待办任务" />)}
     </Modal>}
   </section></Localized>
 }

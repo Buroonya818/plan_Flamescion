@@ -1,3 +1,4 @@
+import { finishEnrollment, fillAnswers } from './recovery-helpers'
 import { expect, test } from '@playwright/test'
 import type { BrowserContext, Page } from '@playwright/test'
 import { baselineCpt } from '../server/cptCache'
@@ -23,9 +24,9 @@ async function login(page: Page, username = 'Kiana', password = username === 'ad
   await page.getByLabel('用户名', { exact: true }).fill(username)
   await page.getByLabel('登录密码', { exact: true }).fill(password)
   await page.getByRole('button', { name: '登录账号', exact: true }).click()
-  await expect(page.getByRole('button', { name: '退出账号', exact: true })).toBeVisible()
+  await finishEnrollment(page,password)
 }
-async function admin(page: Page, password = MODE) {
+async function admin(page: Page, password = LOGIN) {
   await page.getByRole('button', { name: '管理员模式', exact: false }).click()
   await page.getByLabel('管理员密码', { exact: true }).fill(password)
   await page.getByRole('button', { name: '登录', exact: true }).click()
@@ -451,6 +452,7 @@ test('activation registration starts empty and can immediately add a program usi
   await page.getByLabel('用户名', { exact: true }).fill('NewStudent')
   await page.getByLabel('登录密码', { exact: true }).fill(LOGIN)
   await page.getByLabel('激活码', { exact: true }).fill(code)
+  await fillAnswers(page)
   await page.getByRole('button', { name: '注册并登录', exact: true }).click()
   await expect(page.getByRole('dialog', { name: '你就是自己档案的管理员', exact: true })).toBeVisible()
   await page.getByRole('dialog').screenshot({ path: 'account-test-results/phase156-first-step-desktop.png' })
@@ -498,7 +500,7 @@ const VIEWING = 'isolated-browser-viewing-password'
 async function setViewingPassword(page: Page) {
   await page.getByRole('button', { name: '设置查看密码', exact: true }).click()
   const dialog = page.getByRole('dialog')
-  await dialog.getByLabel('管理员密码', { exact: true }).fill(MODE)
+  await dialog.getByLabel('管理员密码', { exact: true }).fill(LOGIN)
   await dialog.getByLabel('新查看密码', { exact: true }).fill(VIEWING)
   await dialog.getByLabel('确认查看密码', { exact: true }).fill(VIEWING)
   await dialog.getByRole('button', { name: '保存设置', exact: true }).click()
@@ -507,7 +509,7 @@ async function setViewingPassword(page: Page) {
 async function setProtection(page: Page, required: boolean) {
   await page.getByRole('button', { name: '设置查看密码', exact: true }).click()
   const dialog = page.getByRole('dialog')
-  await dialog.getByLabel('管理员密码', { exact: true }).fill(MODE)
+  await dialog.getByLabel('管理员密码', { exact: true }).fill(LOGIN)
   await dialog.getByRole('checkbox', { name: '详细模式查看敏感信息需要密码', exact: true }).setChecked(required)
   if (!required) page.once('dialog', async confirmation => { expect(confirmation.message()).toContain('分享链接'); await confirmation.accept() })
   await dialog.getByRole('button', { name: '保存设置', exact: true }).click()
@@ -532,7 +534,7 @@ test('viewer settings hide password inputs when protection is off and one workin
   await dialog.getByLabel('详细模式查看敏感信息需要密码', { exact: true }).check()
   await expect(dialog.getByLabel('新查看密码', { exact: true })).toBeVisible()
   await page.screenshot({ path: 'account-test-results/viewer-settings-password-visible.png' })
-  await dialog.getByLabel('管理员密码', { exact: true }).fill(MODE)
+  await dialog.getByLabel('管理员密码', { exact: true }).fill(LOGIN)
   await dialog.getByLabel('新查看密码', { exact: true }).fill(first)
   await dialog.getByLabel('确认查看密码', { exact: true }).fill(first)
   await dialog.getByRole('button', { name: '保存设置', exact: true }).click()
@@ -555,7 +557,7 @@ test('viewer settings hide password inputs when protection is off and one workin
   await page.getByRole('button', { name: '设置查看密码', exact: true }).click()
   dialog = page.getByRole('dialog')
   await expect(dialog.locator('.viewer-password-section')).toHaveCount(0)
-  await dialog.getByLabel('管理员密码', { exact: true }).fill(MODE)
+  await dialog.getByLabel('管理员密码', { exact: true }).fill(LOGIN)
   await dialog.getByLabel('详细模式查看敏感信息需要密码', { exact: true }).check()
   await expect(dialog.getByLabel('新查看密码', { exact: true })).toBeVisible()
   await dialog.getByLabel('新查看密码', { exact: true }).fill(second)
@@ -582,7 +584,7 @@ test('four sensitive settings persist independently per account and sharing revo
   await expect(dialog.locator('.sensitive-options input')).toHaveCount(7)
   await dialog.getByLabel('专业', { exact: true }).uncheck()
   await dialog.getByLabel('难度', { exact: true }).uncheck()
-  await dialog.getByLabel('管理员密码', { exact: true }).fill(MODE)
+  await dialog.getByLabel('管理员密码', { exact: true }).fill(LOGIN)
   await dialog.getByRole('button', { name: '保存设置', exact: true }).click()
   await expect(dialog).toHaveCount(0)
   await page.reload(); await admin(page)
@@ -622,7 +624,7 @@ test('four sensitive settings persist independently per account and sharing revo
     dialog = page.getByRole('dialog')
     await dialog.getByLabel('专业', { exact: true }).check()
     await dialog.getByLabel('难度', { exact: true }).check()
-    await dialog.getByLabel('管理员密码', { exact: true }).fill(MODE)
+    await dialog.getByLabel('管理员密码', { exact: true }).fill(LOGIN)
     await dialog.getByRole('button', { name: '保存设置', exact: true }).click()
     await expect(dialog).toHaveCount(0)
     await visitor.evaluate(() => window.dispatchEvent(new Event('focus')))
@@ -660,7 +662,7 @@ test('cost privacy hides server amounts and mobile details, viewing unlock resto
     await page.getByRole('button', { name: '设置查看密码', exact: true }).click()
     const dialog = page.getByRole('dialog')
     for (const label of ['院校', '专业', '难度', '优先度']) await dialog.getByLabel(label, { exact: true }).uncheck()
-    await dialog.getByLabel('管理员密码', { exact: true }).fill(MODE)
+    await dialog.getByLabel('管理员密码', { exact: true }).fill(LOGIN)
     await dialog.getByRole('button', { name: '保存设置', exact: true }).click()
     await expect(dialog).toHaveCount(0)
     await visitor.evaluate(() => window.dispatchEvent(new Event('focus')))
@@ -823,6 +825,7 @@ test('account login and registration support five languages on a 320px phone wit
     await page.locator('input[autocomplete=username]').fill('Kiana')
     await page.locator('input[autocomplete=current-password]').fill(LOGIN)
     await page.locator('.login-form button[type=submit]').click()
+    if (locale === 'zh-CN') await finishEnrollment(page,LOGIN)
     await expect(page.locator('.account-toolbar')).toContainText('Kiana')
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
     if (locale === 'en' || locale === 'de') expect(await page.locator('.mode-panel').innerText()).not.toMatch(/[\u3400-\u9fff]/)
@@ -1128,6 +1131,7 @@ test('first-step welcome is immediate, remains pending after deferral, and retur
   await page.getByLabel('用户名', { exact: true }).fill('FirstSteps')
   await page.getByLabel('登录密码', { exact: true }).fill(LOGIN)
   await page.getByLabel('激活码', { exact: true }).fill(code)
+  await fillAnswers(page)
   await page.getByRole('button', { name: '注册并登录', exact: true }).click()
   await expect(page.getByRole('dialog', { name: '你就是自己档案的管理员', exact: true })).toBeVisible()
   await page.getByRole('dialog').getByRole('button', { name: '稍后设置', exact: true }).click()

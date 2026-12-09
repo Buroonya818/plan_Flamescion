@@ -26,7 +26,9 @@ type Role = 'admin' | 'detail'
 export interface Document { version: 1; data: AppData; credential: Credential; authEpoch: string; viewerCredential: Credential | null; viewerEpoch: string | null; detailPasswordRequired: boolean; hiddenFields?: SensitiveField[]; detailPolicyVersion?: number }
 interface Session { epoch: string; expires: number; role: Role; detailPolicyVersion?: number }
 export interface CloudContext { ip: string; production: boolean }
-export interface Options { setupToken?: string; origin?: string; now?: () => number; validateSave?: (data: AppData) => Promise<void> }
+/** In account mode credentials change under the account-control CAS. Legacy archives remain readable without rewriting business data. */
+export interface ModeAuth { viewerOnly?: boolean; requireLiveSession?: () => Promise<void>; admin: Credential; viewer?: Credential; setViewer?: (verifier: Credential) => Promise<void> }
+export interface Options { modeAuth?: ModeAuth; setupToken?: string; origin?: string; now?: () => number; validateSave?: (data: AppData) => Promise<void> }
 export class HttpError extends Error { constructor(public status: number, message: string) { super(message) } }
 
 export function credentialFrom(value: unknown): Credential {
@@ -146,17 +148,20 @@ export function createHandler(repo: Repository, options: Options = {}) {
       return { entry, doc: { version: 1, authEpoch: raw.authEpoch, credential: credentialFrom(raw.credential), data: parseBackup(raw.data), viewerCredential, viewerEpoch: typeof raw.viewerEpoch === 'string' ? raw.viewerEpoch : null, detailPasswordRequired: raw.detailPasswordRequired !== false, hiddenFields: upgradeHiddenFields(raw.hiddenFields, raw.detailPolicyVersion), detailPolicyVersion: DETAIL_POLICY_VERSION } }
     } catch { throw new HttpError(503, '云端存档无法校验，已停止写入。请在 Netlify 备份数据库后检查，不要重新初始化。') }
   }
+  const viewerOf = (doc: Document) => options.modeAuth?.viewer ?? doc.viewerCredential
+  const epochFor = (doc: Document, role: Role) => role === 'admin' ? doc.authEpoch : (doc.viewerEpoch ?? doc.authEpoch) + (options.modeAuth?.viewer ? ':' + options.modeAuth.viewer.salt : '')
   async function authenticated(request: Request, doc: Document, role: Role = 'admin'): Promise<boolean> {
+    if (role === 'admin' && options.modeAuth?.viewerOnly) return false
     const token = sessionToken(request, role)
     if (!token) return false
     const session = await repo.read(`sessions/${digest(token)}`)
     const value = session?.data
     // Only old administrator sessions may omit role; a detail session can never upgrade itself.
-    return object(value) && (value.role === role || role === 'admin' && value.role === undefined) && (role === 'admin' || value.detailPolicyVersion === DETAIL_POLICY_VERSION) && typeof value.expires === 'number' && value.expires > now() && value.epoch === (role === 'admin' ? doc.authEpoch : doc.viewerEpoch ?? doc.authEpoch)
+    return object(value) && (value.role === role || role === 'admin' && value.role === undefined) && (role === 'admin' || value.detailPolicyVersion === DETAIL_POLICY_VERSION) && typeof value.expires === 'number' && value.expires > now() && value.epoch === epochFor(doc,role)
   }
   async function newSession(doc: Document, role: Role = 'admin'): Promise<string> {
     const token = randomBytes(32).toString('hex')
-    const result = await repo.write(`sessions/${digest(token)}`, { epoch: role === 'admin' ? doc.authEpoch : doc.viewerEpoch ?? doc.authEpoch, expires: now() + SESSION_MS, role, ...(role === 'detail' ? { detailPolicyVersion: DETAIL_POLICY_VERSION } : {}) } satisfies Session, null)
+    const result = await repo.write(`sessions/${digest(token)}`, { epoch: epochFor(doc,role), expires: now() + SESSION_MS, role, ...(role === 'detail' ? { detailPolicyVersion: DETAIL_POLICY_VERSION } : {}) } satisfies Session, null)
     if (!result.modified) throw new HttpError(503, '无法创建登录会话，请重试。')
     return cookieFor(token, SESSION_MS / 1000, role)
   }
@@ -188,7 +193,7 @@ export function createHandler(repo: Repository, options: Options = {}) {
       const current = await planner()
       if (action === 'status') {
         const admin = current ? await authenticated(request, current.doc) : false
-        return response({ initialized: current !== null, authenticated: admin, detailPasswordSet: Boolean(current?.doc.viewerCredential), detailPasswordRequired: current?.doc.detailPasswordRequired ?? true, hiddenFields: parseHiddenFields(current?.doc.hiddenFields), setupAvailable: (options.setupToken?.length ?? 0) >= 32, ...(admin ? { revision: current!.entry.etag } : {}) })
+        return response({ initialized: current !== null, authenticated: admin, detailPasswordSet: Boolean(current && viewerOf(current.doc)), detailPasswordRequired: current?.doc.detailPasswordRequired ?? true, hiddenFields: parseHiddenFields(current?.doc.hiddenFields), setupAvailable: (options.setupToken?.length ?? 0) >= 32, ...(admin ? { revision: current!.entry.etag } : {}) })
       }
       if (action === 'data' || action === 'offers') {
         if (!current) throw new HttpError(409, '云端尚未初始化，请先从原本机迁移存档。')
@@ -232,7 +237,7 @@ export function createHandler(repo: Repository, options: Options = {}) {
         await rateLimit(context.ip, action)
         const body = await readBody(request)
         const password = passwordFrom(body.password)
-        const credential = role === 'admin' ? current.doc.credential : current.doc.viewerCredential
+        const credential = role === 'admin' ? options.modeAuth?.admin ?? current.doc.credential : viewerOf(current.doc)
         if (!credential) throw new HttpError(403, '尚未设置详细模式查看密码，请联系管理员在管理员模式中设置。')
         if (!await matches(password, credential)) throw new HttpError(401, '密码不正确，请重试。')
         return response({ ok: true }, 200, await newSession(current.doc, role))
@@ -250,14 +255,15 @@ export function createHandler(repo: Repository, options: Options = {}) {
       }
       if (action === 'detail-access') {
         await rateLimit(context.ip, action)
-        if (!await matches(passwordFrom(body.adminPassword), current.doc.credential)) throw new HttpError(401, '管理员密码不正确。')
+        if (!await matches(passwordFrom(body.adminPassword), options.modeAuth?.admin ?? current.doc.credential)) throw new HttpError(401, '管理员密码不正确。')
         if (typeof body.passwordRequired !== 'boolean') throw new HttpError(400, '查看密码设置无效。')
         let hiddenFields: SensitiveField[]
         try { hiddenFields = parseHiddenFields(body.hiddenFields === undefined ? current.doc.hiddenFields : body.hiddenFields) } catch { throw new HttpError(400, '敏感信息选项无效。') }
         if (body.revision !== current.entry.etag) throw new HttpError(409, '访问设置已变化，请重新打开设置后重试。')
         if (!body.passwordRequired && body.sharingConfirmed !== true) throw new HttpError(400, '关闭密码将公开全部详细数据，请先确认。')
-        if (body.passwordRequired && !current.doc.viewerCredential) throw new HttpError(400, '请先设置查看密码，再开启密码保护。')
+        if (body.passwordRequired && !viewerOf(current.doc)) throw new HttpError(400, '请先设置查看密码，再开启密码保护。')
         if (body.passwordRequired === current.doc.detailPasswordRequired && JSON.stringify(hiddenFields) === JSON.stringify(current.doc.hiddenFields)) return response({ ok: true, revision: current.entry.etag })
+        await options.modeAuth?.requireLiveSession?.()
         const next: Document = { ...current.doc, detailPasswordRequired: body.passwordRequired, hiddenFields, viewerEpoch: randomUUID() }
         const result = await repo.write(PLANNER_KEY, next, current.entry.etag)
         if (!result.modified) throw new HttpError(409, '访问设置已变化，请重新打开设置后重试。')
@@ -265,15 +271,22 @@ export function createHandler(repo: Repository, options: Options = {}) {
       }
       if (action === 'detail-password') {
         await rateLimit(context.ip, action)
-        if (!await matches(passwordFrom(body.adminPassword), current.doc.credential)) throw new HttpError(401, '管理员密码不正确。')
+        if (!await matches(passwordFrom(body.adminPassword), options.modeAuth?.admin ?? current.doc.credential)) throw new HttpError(401, '管理员密码不正确。')
         const password = passwordFrom(body.newPassword)
-        if (await matches(password, current.doc.credential)) throw new HttpError(400, '查看密码不能与管理员密码相同。')
-        const next: Document = { ...current.doc, viewerCredential: await makeCredential(password), viewerEpoch: randomUUID() }
+        if (await matches(password, options.modeAuth?.admin ?? current.doc.credential)) throw new HttpError(400, '查看密码不能与管理员密码相同。')
+        const verifier = await makeCredential(password)
+        if (options.modeAuth) {
+          if (!options.modeAuth.setViewer) throw new HttpError(403, '此操作需要档案所有者。')
+          await options.modeAuth.setViewer(verifier)
+          return response({ ok: true })
+        }
+        const next: Document = { ...current.doc, viewerCredential: verifier, viewerEpoch: randomUUID() }
         const result = await repo.write(PLANNER_KEY, next, current.entry.etag)
         if (!result.modified) throw new HttpError(409, '云端状态已改变，请刷新后重试，查看密码未修改。')
         return response({ ok: true })
       }
       if (action === 'password') {
+        if (options.modeAuth) throw new HttpError(403, '请通过账号栏修改登录密码，管理员模式使用同一个密码。')
         await rateLimit(context.ip, 'password')
         if (!await matches(passwordFrom(body.oldPassword), current.doc.credential)) throw new HttpError(401, '原密码不正确。')
         const password = passwordFrom(body.newPassword)
