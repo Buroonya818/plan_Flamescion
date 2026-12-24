@@ -1,6 +1,6 @@
 # Plan_Flamescion · University Application Planner
 
-**English** · [简体中文](README.zh-CN.md) | [Open the app](https://kiana-planflamescion-applymaster.netlify.app/) and select **Try it** to explore the shared demo.
+**English summary** · [Full English guide](README.en.md) · [简体中文](README.zh-CN.md) | [Open the app](https://kiana-planflamescion-applymaster.netlify.app/) and select **Try it** to explore the shared demo.
 
 ## Executive Summary
 

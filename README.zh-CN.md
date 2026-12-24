@@ -1,6 +1,6 @@
 # Plan_Flamescion · 留学申请规划（云端共享／离线本地）
 
-[English](README.md) · **简体中文** | [打开网站](https://kiana-planflamescion-applymaster.netlify.app/)后选择「体验」，可免注册查看共享示例。
+[English summary](README.md) · [Full English guide](README.en.md) · **简体中文** | [打开网站](https://kiana-planflamescion-applymaster.netlify.app/)后选择「体验」，可免注册查看共享示例。
 
 <p align="center">
   <a href="https://app.netlify.com/projects/kiana-planflamescion-applymaster/deploys"><img alt="Netlify deploy status" src="https://api.netlify.com/api/v1/badges/b4ce07ff-8563-4765-8e88-077edea2cff1/deploy-status"></a>
